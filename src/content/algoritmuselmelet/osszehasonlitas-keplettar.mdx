@@ -96,8 +96,6 @@ Mindkettő $O(1)$ segédtárral megoldható. Egy rendezetlen tömb egyszeri átn
 ## Összehasonlítás: melyik szerkezet mire jó?
 
 
-### Összehasonlítás: melyik szerkezet mire jó?
-
 | Szerkezet | Elsődleges művelet | Idő és előfeltétel |
 | --- | --- | --- |
 | Indexelhető tömb | Pozíció szerinti olvasás | $\Theta(1)$. Középre beszúrásnál az eltolás legrosszabb esetben $\Theta(n)$. |
@@ -121,8 +119,6 @@ A kiegyensúlyozás és a terhelés fogalmának háttere. <SourceLink id="algel-
 
 ## Összehasonlítás: bejárás és optimalizálás
 
-
-### Összehasonlítás: bejárás és optimalizálás
 
 <Block id="algel-osszehasonlitas-03-bekezdes-01">
 
@@ -154,8 +150,6 @@ Szomszédsági mátrixszal egy teljes BFS vagy DFS minden csúcshoz végignézi 
 
 ## Összehasonlítás: melyik legrövidebbút-eljárás?
 
-
-### Összehasonlítás: melyik legrövidebbút-eljárás?
 
 <Block id="algel-osszehasonlitas-04-bekezdes-01">
 
@@ -194,8 +188,6 @@ Floyd–Warshall után a negatív $D_{kk}$ olyan $k$ csúcsot jelöl, amelyből 
 ## Összehasonlító fogalomtár
 
 
-### Összehasonlító fogalomtár
-
 | Fogalom | Mit kell megmutatni? |
 | --- | --- |
 | P | Döntési algoritmus, amely minden bemeneten a kódolt hossz polinomjában megáll. |
@@ -221,8 +213,6 @@ Ha $A\le_p B$, akkor egy $B$-döntő algoritmussal eldönthetjük $A$-t: kiszám
 
 ## Problémakatalógus gráfos feladatokhoz
 
-
-### Problémakatalógus gráfos feladatokhoz
 
 <Block id="algel-osszehasonlitas-06-bekezdes-01">
 
@@ -252,8 +242,6 @@ A tanú oszlop megadja, mit elég egy igen-válasz ellenőrzéséhez bemutatni. 
 ## Problémakatalógus halmazokhoz és számokhoz
 
 
-### Problémakatalógus halmazokhoz és számokhoz
-
 | Feladat | Bemenet és az igen-válasz feltétele |
 | --- | --- |
 | Háromdimenziós párosítás | Három azonos méretű diszjunkt halmazból megadott hármasok. Tökéletes párosításnál mindhárom halmaz minden elemét pontosan egyszer használja a kiválasztás. |
@@ -280,8 +268,6 @@ Egy nemnegatív részhalmazösszeg-feladatból hátizsákpéldány készíthető
 
 ## Összehasonlítás és gyakori hibák
 
-
-### Összehasonlítás és gyakori hibák
 
 | Minta | Állapot | Perem, költség és tipikus hiba |
 | --- | --- | --- |
@@ -349,7 +335,153 @@ Válassz két összevethető eljárást, adj egy kis bemenetet, amelyen eltér a
 
 </ExamExample>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Súlyozatlan gráfon az élek számát minimalizáljuk egy forrásból. Melyik eljárás illik hozzá?
+
+- **a)** Szélességi bejárás.
+- **b)** Mélységi bejárás rögzített szomszédsorrenddel.
+- **c)** Kruskal.
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) Szélességi bejárás.** A BFS a forrástól mért éltávolságok rétegeiben halad.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Irányított körmentes gráfban negatív él is van. Melyik lineáris eljárással számolhatunk egy forrásból?
+
+- **a)** Kruskal.
+- **b)** A topologikus sorrendben végzett relaxálás.
+- **c)** A lezárt csúcsú Dijkstra.
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) A topologikus sorrendben végzett relaxálás.** Az összes lehetséges elődöt feldolgozzuk, mielőtt a csúcsból kiinduló éleket relaxáljuk.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Adott AB=3, BC=4 és AC=6. Mennyi a minimális feszítőfa összsúlya és az A–C távolság az eredeti gráfban?
+
+- **a)** 6 és 7.
+- **b)** 7 és 7.
+- **c)** 7 és 6.
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) 7 és 6.** A feszítőfa a 3 és 4 súlyú élt használja. Az eredeti gráfban a közvetlen él 6 súlyú.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Melyik szerkezet ad O(log n) felső korlátot a minimum kivételére és a beszúrásra?
+
+- **a)** Bináris minimumkupac.
+- **b)** Rendezetlen tömb.
+- **c)** Egyszerű FIFO sor.
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) Bináris minimumkupac.** A beszúrás és a kivétel egyetlen gyökér–levél irányú út mentén állítja vissza a kupacrendet.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Hogyan tartja meg az összefésülés az egyenlő kulcsúak eredeti sorrendjét?
+
+- **a)** Egyezéskor jobbról választ.
+- **b)** Egyezéskor balról választ.
+- **c)** Egyezéskor mindkét elemet eldobja.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) Egyezéskor balról választ.** Az eredeti tömbben a bal rész példánya megelőzte az azonos kulcsú jobb oldali rekordot.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+Ismerten NP-teljes X-ből hogyan igazolható Y NP-nehézsége?
+
+- **a)** Y ≤p X.
+- **b)** Y és X ugyanannyi különböző kulcsot használ.
+- **c)** X ≤p Y.
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**c) X ≤p Y.** Y megoldásával a redukció után X-et is megoldanánk.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+Mit jelent egy pozitív válasz a 3-színezhetőségre?
+
+- **a)** Adható legfeljebb három olyan csúcsszín, amely mellett minden él két különböző színt köt össze.
+- **b)** A gráfban van háromelemű klikk.
+- **c)** A gráf három összefüggő komponensből áll.
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**a) Adható legfeljebb három olyan csúcsszín, amely mellett minden él két különböző színt köt össze.** A tanú csúcsonként megadja a színt, az ellenőrző pedig minden élt megvizsgál.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+Egy 2 súlyú, 3 értékű tárgy és 4 kapacitás mellett mit ad a helyes 0–1 DP?
+
+- **a)** 6-ot, mert a tárgy kétszer elfér.
+- **b)** 3-at, mert a tárgy egyszer választható.
+- **c)** 0-t, mert a kapacitást pontosan ki kell tölteni.
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**b) 3-at, mert a tárgy egyszer választható.** A 0–1 változat legfeljebb egyszer használ minden tárgyat, és a kapacitás felső korlát.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+Floyd–Warshall után D[k,k] negatív. i eléri k-t, k pedig eléri j-t. Mi igaz az i–j távolságra?
+
+- **a)** Mindig nulla.
+- **b)** A kiszámított véges szám mindig a minimum.
+- **c)** Az útköltségek alulról korlátlanok.
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**c) Az útköltségek alulról korlátlanok.** Az i–j útba tetszőlegesen sokszor beiktatható a k-ból elérhető negatív kör, amely után k-ba is visszajutunk.
+
+</Reveal>
+
+</ExamExample>
 
 ## Bevezetés
 
@@ -426,8 +558,6 @@ A Képlettárban a jelölés mellett az is szerepel, mit számolunk. Egy ciklus 
 ## Képlettár magyarázatokkal
 
 
-### Képlettár magyarázatokkal
-
 <Block id="algel-keplettar-02-bekezdes-01">
 
 Az alábbi képletekben $n$ a kulcsok száma. A döntési fa kérdései kétkimenetűek. A keresésnél egy középső pozíció feldolgozását számoljuk egy vizsgálatnak.
@@ -457,8 +587,6 @@ Az alábbi képletekben $n$ a kulcsok száma. A döntési fa kérdései kétkime
 
 ## Képlettár: kulcstartomány és inverziók
 
-
-### Képlettár: kulcstartomány és inverziók
 
 #### F5–F7. Ládák és számjegyek
 
@@ -518,8 +646,6 @@ Az $[5,2,5,1,4]$ bemenet első 5-öse három kisebb kulcs előtt áll. A 2-es eg
 ## Képlettár — kupacos rendezés
 
 
-### Képlettár — kupacos rendezés
-
 <Block id="algel-keplettar-04-bekezdes-01">
 
 A maximumkupac alakja teljes bináris fa, az utolsó szintet balról töltjük. A szülő kulcsa egyik közvetlen gyereke kulcsánál sem kisebb. Így a gyökér az aktív rész maximuma, a tömb többi elemére a szülő és gyerek közötti feltétel érvényes.
@@ -567,8 +693,6 @@ A maximumkupacban az inorder bejárás általában nem rendezett. Bináris keres
 ## Képlettár I. – fák és kupacok
 
 
-### Képlettár I. – fák és kupacok
-
 #### F3.1–F3.3. Három keresőfa, három számolási konvenció
 
 | Szerkezet | Mit számolunk? | Kereséshez használható tény |
@@ -603,8 +727,6 @@ A 2–3 fában $3^4<218\le3^5$, ezért legalább 5 él kell. Mivel $2^7\le218<2^
 
 ## Képlettár II. – hasítás és költségek
 
-
-### Képlettár II. – hasítás és költségek
 
 <Block id="algel-keplettar-06-bekezdes-01">
 
@@ -642,8 +764,6 @@ A váltakozó kvadratikus változat eltolásai $0,+1^2,-1^2,+2^2,-2^2,\dots$. Ha
 ## Képlettár I. – szerkezet és párosítás
 
 
-### Képlettár I. – szerkezet és párosítás
-
 | Képlet | Szükséges feltétel |
 | --- | --- |
 | F4.1. $\sum_{v\in V}\deg(v)=2m$ | Irányítatlan gráf $m$ éllel. Irányított gráfban a be- és kifokok külön-külön $m$-re adódnak. |
@@ -675,8 +795,6 @@ Páros gráfban indulj a bal oldal szabad csúcsaiból, járd be balról jobbra 
 
 ## Képlettár II. – súlyozott utak
 
-
-### Képlettár II. – súlyozott utak
 
 <Block id="algel-keplettar-08-bekezdes-01">
 
@@ -714,8 +832,6 @@ Floyd után a negatív $F_n(k,k)$ értékből jelölhetők az érintett párok: 
 ## Képlettár I. Osztályok és redukciók
 
 
-### Képlettár I. Osztályok és redukciók
-
 | Képlet | Mit kell megadni? |
 | --- | --- |
 | F5.1. $\ell(U)=1+\lfloor\log_2 U\rfloor$ | Pozitív egész $U$ bináris bithossza vezető nullák nélkül. A $0$ egyszámjegyű kódja külön eset. |
@@ -739,8 +855,6 @@ Floyd után a negatív $F_n(k,k)$ értékből jelölhetők az érintett párok: 
 
 ## Képlettár II. Konkrét konstrukciók
 
-
-### Képlettár II. Konkrét konstrukciók
 
 | Képlet | Miért működik? |
 | --- | --- |
@@ -769,8 +883,6 @@ Floyd után a negatív $F_n(k,k)$ értékből jelölhetők az érintett párok: 
 
 ## Képlettár magyarázatokkal
 
-
-### Képlettár magyarázatokkal
 
 | Képlet | Perem és erőforrás |
 | --- | --- |
@@ -846,8 +958,153 @@ Egy $h$ magasságú csúcsból legfeljebb $h$ szintet süllyedünk. A legalább 
 
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
 
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Hány vizsgálat lehet a legtöbb egy 16 elemű tömb zárt intervallumos bináris keresésében?
+
+- **a)** 4
+- **b)** 5
+- **c)** 16
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**b) 5** A középső pozíciók vizsgálata a legrosszabb esetben ⌊log₂16⌋ + 1 = 5.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Mennyi a 13, 6, 3 és 1 fázishossz összege?
+
+- **a)** 23
+- **b)** 26
+- **c)** 27
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**a) 23** Az összeg 23, a képlet felső korlátja 26, szigorú egyenlőtlenséggel.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Hány bit 128 pozitív bináris kódja?
+
+- **a)** 7
+- **b)** 8
+- **c)** 129
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**b) 8** 128 = 2⁷, így egy vezető egyes és hét nulla szükséges.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Mennyi a kupacépítés alulról felfelé, egy n elemű tömbből?
+
+- **a)** Θ(n log n)
+- **b)** Θ(log n)
+- **c)** Θ(n)
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**c) Θ(n)** A csúcsok magasságából az összes lesüllyesztési munka O(n), és minden belső csúcsot feldolgozunk.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+A kettős hasításnál M=12, h(k)=1 és d(k)=8. Hány különböző cellát érint a próbálás?
+
+- **a)** 3
+- **b)** 8
+- **c)** 12
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**a) 3** A sorozat 1, 5, 9 után visszatér 1-re. A periódus 12 / lnko(12, 8).
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+Mennyi egy 11 csúcsú, 4 komponensű erdő élszáma?
+
+- **a)** 4
+- **b)** 7
+- **c)** 10
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**b) 7** Komponensenként eggyel kevesebb él van, mint csúcs, így összesen 11−4 = 7.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+Az élek s→a (5), a→t (−4), s→t (3). Mi a Bellman–Ford táblás változatában D₁(t) és D₂(t)?
+
+- **a)** 1 és 3
+- **b)** 1 és 1
+- **c)** 3 és 1
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**c) 3 és 1** A második él csak a második sorban használható, mert a számítás az előző sorból olvas.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+Egy négypontos útból hány él kerül a háromszín-jelöltes konstrukcióba?
+
+- **a)** 21
+- **b)** 12
+- **c)** 9
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**a) 21** Négy háromszög 12 élt ad. Mindhárom eredeti élhez további három színütközési él tartozik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+Súlyok 2 és 3, értékek 4 és 7, a 0–1 hátizsák kapacitása 4. Mennyi a legjobb érték?
+
+- **a)** 4
+- **b)** 7
+- **c)** 11
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**b) 7** A két tárgy együtt 5 súlyú. A megengedett egyelemű választások közül 7 adódik optimumnak.
+
+</Reveal>
+
+</ExamExample>
 
 <SourceLink id="algel-bsz2-grafalapok">BME – fokszámösszeg és erdők</SourceLink>
 

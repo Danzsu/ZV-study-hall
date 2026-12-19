@@ -6,7 +6,7 @@
   "topic": "dinamikus-programozas",
   "n": "07",
   "topicTitle": "Dinamikus programozás",
-  "anchor": "61-állapotból-algoritmus",
+  "anchor": "állapotból-algoritmus",
   "also": []
  },
  {
@@ -103,7 +103,7 @@
   "topic": "kereses",
   "n": "04",
   "topicTitle": "Keresés és rendezés",
-  "anchor": "22-bináris-keresés",
+  "anchor": "bináris-keresés",
   "also": []
  },
  {
@@ -153,7 +153,7 @@
   "topic": "nagysagrendek",
   "n": "03",
   "topicTitle": "Függvények nagyságrendje",
-  "anchor": "13-ciklusok-és-összegek",
+  "anchor": "ciklusok-és-összegek",
   "also": []
  },
  {
@@ -303,7 +303,7 @@
   "topic": "kereses",
   "n": "04",
   "topicTitle": "Keresés és rendezés",
-  "anchor": "22-bináris-keresés",
+  "anchor": "bináris-keresés",
   "also": []
  },
  {
@@ -370,7 +370,7 @@
   "topic": "kereses",
   "n": "04",
   "topicTitle": "Keresés és rendezés",
-  "anchor": "26-kupacos-rendezés",
+  "anchor": "kupacos-rendezés",
   "also": [
    {
     "topic": "adatszerkezetek",
@@ -487,7 +487,7 @@
   "topic": "kereses",
   "n": "04",
   "topicTitle": "Keresés és rendezés",
-  "anchor": "25-gyorsrendezés-konkrét-változat",
+  "anchor": "gyorsrendezés-konkrét-változat",
   "also": []
  },
  {
@@ -523,7 +523,7 @@
     "topic": "grafalgoritmusok",
     "n": "06",
     "topicTitle": "Gráfalgoritmusok",
-    "anchor": "46-súlyozott-utak-és-relaxálás"
+    "anchor": "súlyozott-utak-és-relaxálás"
    }
   ]
  },
@@ -604,7 +604,7 @@
   "topic": "kereses",
   "n": "04",
   "topicTitle": "Keresés és rendezés",
-  "anchor": "29-radixrendezés",
+  "anchor": "radixrendezés",
   "also": []
  },
  {
@@ -614,7 +614,7 @@
   "topic": "grafalgoritmusok",
   "n": "06",
   "topicTitle": "Gráfalgoritmusok",
-  "anchor": "42-szélességi-bejárás--bfs",
+  "anchor": "szélességi-bejárás--bfs",
   "also": []
  },
  {

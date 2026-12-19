@@ -1,6 +1,6 @@
 ---
 title: "Objektumorientált modellezés és UML"
-n: "05"
+n: "04"
 order: 5
 minutes: 35
 objectives: ["Kiválasztani és olvasni a szerkezeti, interakciós és viselkedési UML-nézeteket."]
@@ -18,13 +18,13 @@ Az objektumnak identitása, állapota és viselkedése van. Az osztály tulajdon
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-02">
 
-Az asszociáció tartós szerkezeti kapcsolatot jelölhet. A multiplicitás mindig az ellenkező végen álló egyetlen példányhoz olvasandó. Kompozíciónál a kitöltött rombusz az egész oldalán áll, a rész egyidejűleg legfeljebb egy kompozit egészhez tartozhat. Általánosításkor a folytonos, üres háromszög a szülőre mutat, interfészrealizációnál ugyanilyen háromszög szaggatott vonallal kapcsolódik az interfészhez. A függőség szaggatott nyila a felhasznált elemre mutat [S1, 7–11. fejezet].
+Az asszociáció tartós szerkezeti kapcsolatot jelölhet. A multiplicitás mindig az ellenkező végen álló egyetlen példányhoz olvasandó. Kompozíciónál a kitöltött rombusz az egész oldalán áll, a rész egyidejűleg legfeljebb egy kompozit egészhez tartozhat. Általánosításkor a folytonos, üres háromszög a szülőre mutat, interfészrealizációnál ugyanilyen háromszög szaggatott vonallal kapcsolódik az interfészhez. A függőség szaggatott nyila a felhasznált elemre mutat.
 
 </Block>
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-03">
 
-A navigálhatóság nyitott nyílhegye az elérhető asszociációvég felé mutat. Nyíl nélküli vég értelmezéséhez vedd figyelembe az ábra jelölési konvencióját. Példa. Ha egy Foglalás objektumból az Eszköz felé lehet navigálni, és az Eszköz oldali multiplicitás 1, az F82 objektumon keresztül egy E19 érhető el. Az E19-ből visszafelé bejárhatósághoz a másik asszociációvég külön jelölése szükséges. A multiplicitás és a navigálhatóság külön állítás [S1].
+A navigálhatóság nyitott nyílhegye az elérhető asszociációvég felé mutat. Nyíl nélküli vég értelmezéséhez vedd figyelembe az ábra jelölési konvencióját. Példa. Ha egy Foglalás objektumból az Eszköz felé lehet navigálni, és az Eszköz oldali multiplicitás 1, az F82 objektumon keresztül egy E19 érhető el. Az E19-ből visszafelé bejárhatósághoz a másik asszociációvég külön jelölése szükséges. A multiplicitás és a navigálhatóság külön állítás.
 
 </Block>
 
@@ -32,7 +32,7 @@ A navigálhatóság nyitott nyílhegye az elérhető asszociációvég felé mut
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-04">
 
-A szereplő külső szerepet képvisel, az ellipszis célorientált rendszerszolgáltatás, a doboz a vizsgált rendszer határa. A folytonos asszociáció részvételt jelöl. Az «include» nyila a befogadó esettől a beillesztett, újrahasznált viselkedés felé mutat. Az «extend» a kiterjesztő esettől az önmagában értelmes alap felé mutat. A használati eset mellé szövegben add meg a lépések sorrendjét és az eltérő kimeneteket [S1, 18. fejezet].
+A szereplő külső szerepet képvisel, az ellipszis célorientált rendszerszolgáltatás, a doboz a vizsgált rendszer határa. A folytonos asszociáció részvételt jelöl. Az «include» nyila a befogadó esettől a beillesztett, újrahasznált viselkedés felé mutat. Az «extend» a kiterjesztő esettől az önmagában értelmes alap felé mutat. A használati eset mellé szövegben add meg a lépések sorrendjét és az eltérő kimeneteket.
 
 </Block>
 
@@ -42,7 +42,7 @@ A szereplő külső szerepet képvisel, az ellipszis célorientált rendszerszol
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-05">
 
-Az ábra szándékosan a tartományi modellt mutatja. Egy Foglaláshoz pontosan egy Hallgató és egy Eszköz tartozik, mindkét oldalon több korábbi foglalás lehet. Az aktív foglalásokra vonatkozó korlátot az Eszköz melletti megjegyzés rögzíti. Ha az eszköznek még nincs előzménye, a 0..* ezt is megengedi. Egy példányszintű rajzon a H07 hallgató, E19 eszköz és F82 foglalás közötti linkek a modell megengedett állapotát mutatják [S1, 9. és 11. fejezet].
+Az ábra szándékosan a tartományi modellt mutatja. Egy Foglaláshoz pontosan egy Hallgató és egy Eszköz tartozik, mindkét oldalon több korábbi foglalás lehet. Az aktív foglalásokra vonatkozó korlátot az Eszköz melletti megjegyzés rögzíti. Ha az eszköznek még nincs előzménye, a 0..* ezt is megengedi. Egy példányszintű rajzon a H07 hallgató, E19 eszköz és F82 foglalás közötti linkek a modell megengedett állapotát mutatják.
 
 </Block>
 
@@ -58,7 +58,7 @@ A szekvenciadiagramon az életvonalak résztvevőket jelölnek. Egy életvonalon
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-07">
 
-A kommunikációs diagram ugyanezt az interakciót a résztvevői linkek és a számozott üzenetek oldaláról mutatja. Példánkban az 1.1-es hívás az 1-es üzenet kiszolgálásának része. A két ábra ugyanazt a sikeres útvonalat mutatja, a hibás szabály vagy ütközés alternatíváját az aktivitásdiagram és a szöveges szerződés egészíti ki [S1, 17. fejezet].
+A kommunikációs diagram ugyanezt az interakciót a résztvevői linkek és a számozott üzenetek oldaláról mutatja. Példánkban az 1.1-es hívás az 1-es üzenet kiszolgálásának része. A két ábra ugyanazt a sikeres útvonalat mutatja, a hibás szabály vagy ütközés alternatíváját az aktivitásdiagram és a szöveges szerződés egészíti ki.
 
 </Block>
 
@@ -88,19 +88,19 @@ Az <Term name="alt fragmentum" variant="highlight">alt fragmentumban</Term> az �
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-08">
 
-Az állapotgép egy adott objektum eseményekre adott reakcióját írja le. Az átmenet alakja esemény [őr] / hatás. Az őr logikai feltétel az átmenet engedélyezéséhez, az esemény az átmenetet kiváltó inger. Az entry, do és exit az állapothoz kötődő viselkedés. A Foglalás aktívként jön létre. Időeseményre lejár, a tulajdonos eseményére lemondottá válik. A két állapot megmarad lekérdezhető történeti állapotként, ezért a rajz nem viszi őket külön UML végállapotba [S1, 14. fejezet].
+Az állapotgép egy adott objektum eseményekre adott reakcióját írja le. Az átmenet alakja esemény [őr] / hatás. Az őr logikai feltétel az átmenet engedélyezéséhez, az esemény az átmenetet kiváltó inger. Az entry, do és exit az állapothoz kötődő viselkedés. A Foglalás aktívként jön létre. Időeseményre lejár, a tulajdonos eseményére lemondottá válik. A két állapot megmarad lekérdezhető történeti állapotként, ezért a rajz nem viszi őket külön UML végállapotba.
 
 </Block>
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-09">
 
-Az aktivitásdiagram akciók közötti vezérlési és esetenként adatáramlást mutat. A döntés egy alternatív élt választ, a merge az alternatív ágakat egyesíti. A fork párhuzamos ágakat nyit, a join alapértelmezésben a bejövő ágakat szinkronizálja. Egy sikertelen szabályellenőrzés közvetlenül elutasításhoz vezet, míg az atomi mentés eredménye külön döntés a foglalás létrejöttéről [S1, 15. fejezet].
+Az aktivitásdiagram akciók közötti vezérlési és esetenként adatáramlást mutat. A döntés egy alternatív élt választ, a merge az alternatív ágakat egyesíti. A fork párhuzamos ágakat nyit, a join alapértelmezésben a bejövő ágakat szinkronizálja. Egy sikertelen szabályellenőrzés közvetlenül elutasításhoz vezet, míg az atomi mentés eredménye külön döntés a foglalás létrejöttéről.
 
 </Block>
 
 <Block id="szoftvertechnologia-uml-jegyzet-bekezdes-10">
 
-Párhuzamossági mintafeladat. A foglalási azonosító előállítása után a szolgáltatás párhuzamosan készíti elő a visszaigazolást (A) és a könyvtári naplóbejegyzést (B), majd mindkettő elkészülte után küld vissza választ (C). A fork egy tokent ad mindkét ágnak. Ha A előbb végez, az A-ág tokenje a joinnál vár B-re. Megengedett sorrend az A, B, C és a B, A, C. Az A, C, B nem megengedett a megadott join mellett. Önellenőrzés. Mi történne merge esetén? Megoldás. A merge nem szinkronizálja a két tokent, ezért a válasz a másik ág készülte előtt elindulhat, és két beérkező token két futást is eredményezhet [S1].
+Párhuzamossági mintafeladat. A foglalási azonosító előállítása után a szolgáltatás párhuzamosan készíti elő a visszaigazolást (A) és a könyvtári naplóbejegyzést (B), majd mindkettő elkészülte után küld vissza választ (C). A fork egy tokent ad mindkét ágnak. Ha A előbb végez, az A-ág tokenje a joinnál vár B-re. Megengedett sorrend az A, B, C és a B, A, C. Az A, C, B nem megengedett a megadott join mellett. Önellenőrzés. Mi történne merge esetén? Megoldás. A merge nem szinkronizálja a két tokent, ezért a válasz a másik ág készülte előtt elindulhat, és két beérkező token két futást is eredményezhet.
 
 </Block>
 

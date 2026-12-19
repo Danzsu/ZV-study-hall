@@ -84,8 +84,6 @@ Az **inverzió** olyan $i<j$ indexpár, ahol az $i$-edik kulcs nagyobb a $j$-edi
 ## Lineáris keresés
 
 
-### 2.1. Lineáris keresés
-
 <Block id="algel-kereses-02-bekezdes-01">
 
 Egy raktári leolvasó a $[31,7,18,7,24,2]$ kulcsokat az érkezés sorrendjében tárolja. Ha a 7 első előfordulását keressük, a 31 próbája sikertelen, a következő rekord egyezik. A visszaadott tömbindex 1. A második 7-et a keresés már nem vizsgálja.
@@ -138,8 +136,6 @@ Az első egyezés az 1., a második a 3. indexen van. Egyezéskor eltesszük az 
 
 ## Bináris keresés
 
-
-### 2.2. Bináris keresés
 
 <Block id="algel-kereses-03-bekezdes-01">
 
@@ -297,8 +293,6 @@ Hat kulcs-összehasonlítást és öt cserét végeztünk. Egy csere két tömb�
 ## Beszúrásos rendezés
 
 
-### 2.3. Beszúrásos rendezés
-
 <Block id="algel-kereses-04-bekezdes-01">
 
 Öt munkajegy érkezik a következő prioritásokkal: $[6_a,2,4,6_b,1]$. Az $a$ és $b$ azonos prioritású, külön rekordot jelöl. Az a cél, hogy növekvő kulcs szerint rendezzünk, és egyforma prioritásnál megmaradjon a beérkezési sorrend.
@@ -386,8 +380,6 @@ A módosított feltétel $6_a$-t is jobbra tolja. Az azonos kulcsok így $6_b,6_
 
 ## Összefésüléses rendezés
 
-
-### 2.4. Összefésüléses rendezés
 
 <Block id="algel-kereses-05-bekezdes-01">
 
@@ -526,8 +518,6 @@ Bal oldali elsőbbséggel a befejezés $6_a,6_b$, jobb oldali elsőbbséggel $6_
 ## Gyorsrendezés: konkrét változat
 
 
-### 2.5. Gyorsrendezés: konkrét változat
-
 <Block id="algel-kereses-06-bekezdes-01">
 
 Az aktuális szakasz jobb szélén álló rekord a **pivot**. A többi rekordot balról jobbra vizsgáljuk. A $b$ határ az első még üres hely a pivotnál legfeljebb akkora rekordok számára. Ha az aktuális kulcs oda tartozik, az aktuális rekordot a határnál állóval cseréljük fel, majd a határt eggyel jobbra toljuk.
@@ -626,8 +616,6 @@ Az 5 a pivot. A 9 túl nagy, a 2 bekerül a bal rész elejére, a 7 marad a nagy
 
 ## Kupacos rendezés
 
-
-### 2.6. Kupacos rendezés
 
 <Block id="algel-kereses-07-bekezdes-01">
 
@@ -746,8 +734,6 @@ Először a nagyobbik gyerek, $6_b$ kerül a gyökérbe, a 4 az eredeti helyén 
 ## Alsó korlát az összehasonlításokra
 
 
-### 2.7. Alsó korlát az összehasonlításokra
-
 <Block id="algel-kereses-08-bekezdes-01">
 
 Három, A, B és C címkéjű csomagot kell tömeg szerint sorba rendezni. Minden tömeg különbözik. A mérleg egyszerre csak két csomagról mondja meg, melyik a könnyebb. A csomagok tömegét az algoritmus más módon nem ismeri meg.
@@ -852,8 +838,6 @@ Az öt csomaghoz $5!=120$ sorrend tartozik. Hat összehasonlítás legfeljebb $2
 ## Ládarendezés
 
 
-### 2.8. Ládarendezés
-
 <Block id="algel-kereses-09-bekezdes-01">
 
 Hat csomag címkéje $[23_a,12,23_b,9,31,20]$. A címkén az egyesek számjegye jelöli az első feldolgozóállomást. Most az állomások száma szerint csoportosítunk, miközben az ugyanoda érkező csomagok sorrendjét megőrizzük.
@@ -923,8 +907,6 @@ A 0, 1 és 2 kulcshoz összesen három rekord tartozik, ezért a 3-as láda a 3.
 
 ## Radixrendezés
 
-
-### 2.9. Radixrendezés
 
 <Callout kind="tip" title="Mire figyelj a feladatban?">
 
@@ -1122,4 +1104,87 @@ Az egyesek menetében $[50,21,52_a,52_b,24]$ adódik. A tízesek szerint a 2-es 
 
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Mi a lineáris keresés első találata a [6, 12, 6, 9] tömbben, ha a cél 6 és az indexelés 0-tól indul?
+
+- **a)** 0. index
+- **b)** 2. index
+- **c)** Nincs találat
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) 0. index** Az első kulcs már egyezik. A keresés ekkor megáll.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+A [2, 8, 13, 19, 27] tömbben a 19-et keressük. Az első középindex 2. Melyik zárt tartomány marad?
+
+- **a)** [0, 1]
+- **b)** [3, 4]
+- **c)** [2, 4]
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) [3, 4]** A 13 kisebb 19-nél, ezért a középső és minden korábbi index kiesik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+A [5a, 1, 5b, 3] tömbben mennyi a szigorúan fordított kulcspár darabszáma?
+
+- **a)** 2
+- **b)** 4
+- **c)** 3
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) 3** Az 5a az 1 és a 3 előtt, az 5b a 3 előtt képez inverziót. Az egyenlő kulcsú pár nem inverzió.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Legalább hány összehasonlítás kell a legrosszabb esetben négy különböző kulcs rendezéséhez?
+
+- **a)** 5
+- **b)** 4
+- **c)** 3
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) 5** Négy kulcsnál 24 sorrend lehetséges. Négy összehasonlítás csupán 16 levelet adhat, öt már legfeljebb 32-t.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Az egyesek szerint a 30 a 32 elé került. Azonos tízes számjegy mellett mit tesz a stabil tízesmenet?
+
+- **a)** Felcseréli őket.
+- **b)** Meghagyja a 30, 32 sorrendet.
+- **c)** A két rekordból csak az egyiket írja ki.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) Meghagyja a 30, 32 sorrendet.** Azonos új számjegy mellett a stabil menet megtartja a két rekord előző sorrendjét.
+
+</Reveal>
+
+</ExamExample>
+

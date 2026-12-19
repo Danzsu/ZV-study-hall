@@ -75,8 +75,6 @@ Az elemzés elején mondd ki, mit jelöl a változó, mi az alapművelet, és me
 ## Az O, Ω és Θ jelölés
 
 
-### 1.1. Az O, Ω és Θ jelölés
-
 <Block id="algel-nagysagrendek-02-bekezdes-01">
 
 Egy adatellenőrző eszköz minden futásban 18 egységnyi előkészítést végez, majd rekordonként négy műveletet számolunk. A pontos költség $T(n)=4n+18$. A nagyságrendhez azt vizsgáljuk, hogy ez a szám elég nagy $n$ mellett hogyan aránylik például $n$-hez.
@@ -176,8 +174,6 @@ Az $O$ és az $\Omega$ egy már megadott függvényt hasonlít össze a becslés
 ## Növekedési sorrend és átalakítások
 
 
-### 1.2. Növekedési sorrend és átalakítások
-
 <Block id="algel-nagysagrendek-03-bekezdes-01">
 
 Két műhely ugyanazt a csomagjegyzéket ellenőrzi. Az első minden rekordra 540 állandó költségű ellenőrzést számol. A második egy rendezési és egy páronkénti vizsgálati szakasz együttes költségét becsüli. A két műveletszám legyen $X(n)=540n$ és $Y(n)=9n\log_2 n+2n^2$. A táblázatban $n$ kettőhatvány, ezért a logaritmus egész. A képletek modellszámok, így a táblázat a megadott függvényeket hasonlítja össze.
@@ -269,8 +265,6 @@ Konkrét bemenetnél számold ki mindkét költséget. Aszimptotikus sorrendnél
 
 ## Ciklusok és összegek
 
-
-### 1.3. Ciklusok és összegek
 
 <Callout kind="tip" title="Mire figyelj a feladatban?">
 
@@ -560,4 +554,87 @@ A méretek 20, 6 és 2. A kötegenkénti olvasásszám $20+6+2=28$, a teljes bej
 
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Legyen T(n)=3n+16. Melyik felső korlát igaz minden n≥4 mellett?
+
+- **a)** T(n)≤7n
+- **b)** T(n)≤6n
+- **c)** T(n)≤3n
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) T(n)≤7n** Az n≥4 feltételből 16≤4n. Ezért 3n+16≤7n; n=4 mellett a korlát egyenlőséggel teljesül.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Tíz rekordnál az i. kör az i. rekordtól az utolsóig olvas. Hány olvasás történik összesen?
+
+- **a)** 45
+- **b)** 55
+- **c)** 100
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) 55** Az egyes körök hossza 10, 9, …, 1. Ezek összege 10·11/2=55.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+A kötegméret 22-ről indul, majd lefelé kerekítve feleződik. A nulla méret kimarad. Hány rekordolvasás történik?
+
+- **a)** 110
+- **b)** 40
+- **c)** 41
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) 41** A kötegméretek 22, 11, 5, 2 és 1. Ezek összege 41.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Tizenöt rekordban pontosan egy találat van, minden pozíció azonos eséllyel. Mennyi a lineáris keresés várható összehasonlításszáma?
+
+- **a)** 8
+- **b)** 7
+- **c)** 15
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) 8** A lehetséges költségek 1 és 15 közötti egész számok, azonos valószínűséggel. Az átlag (1+15)/2=8.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Hogyan viszonyul n·log₃(n) és n·log₂(n) nagyságrendje?
+
+- **a)** Az első lineáris, a második nem.
+- **b)** Azonos a nagyságrendjük, mert a logaritmusok hányadosa állandó.
+- **c)** A második négyzetes.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) Azonos a nagyságrendjük, mert a logaritmusok hányadosa állandó.** Az alapváltás képlete szerint log₃(n)=log₂(n)/log₂(3). A szorzótényező nem függ n-től.
+
+</Reveal>
+
+</ExamExample>
+

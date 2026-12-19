@@ -1,6 +1,6 @@
 ---
 title: "Mélyítő jegyzet és vizsgaműhely"
-n: "10"
+n: "09"
 order: 10
 minutes: 90
 objectives: ["Számszerű elfogadási kritériumot és tesztbizonyítékot adni.","Vezérlési gráfot, kapacitáskorlátot és projektmutatót kis feladaton végigvezetni.","Egy folyamatváltozás hatását két összefüggő mutatóval értelmezni."]
@@ -66,7 +66,7 @@ Kohézió és csatolás. Ha a Foglalás objektum maga ellenőrzi a megengedett �
 
 Új követelmény, hogy a külső értesítő átmeneti kiesésekor a foglalás továbbra is létrejöjjön.
 
-**Megoldás.** A mentés és a továbbítás legyen külön megfigyelhető állapot. Az egyik változatban a foglalással együtt tartósan rögzítünk egy kiküldendő eseményt, majd az adapter később próbálkozik. A rendszer azonos eseményazonosítóhoz ugyanazt a szándékot kezeli. Kell teszt átmeneti kiesésre, visszatérésre és ismételt próbára. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, 44–56. o., B2, 3. o.].</SourceLink>
+**Megoldás.** A mentés és a továbbítás legyen külön megfigyelhető állapot. Az egyik változatban a foglalással együtt tartósan rögzítünk egy kiküldendő eseményt, majd az adapter később próbálkozik. A rendszer azonos eseményazonosítóhoz ugyanazt a szándékot kezeli. Kell teszt átmeneti kiesésre, visszatérésre és ismételt próbára. <SourceLink id="szoftvertechnologia-b1">Forrásminta.</SourceLink>
 
 </Reveal>
 
@@ -88,7 +88,7 @@ Aktivitásban a döntés egy alternatív utat választ. A forkkal két ág indul
 
 A lemondás eredményéhez rendeld hozzá a modellt. „Mit kap vissza a kliens?”
 
-**Megoldás.** Szekvencia. „Másodszorra engedélyezett-e?” Megoldás. Állapotgép vagy műveleti szerződés. „Az eszköz melyik korábbi foglalásokat őrzi?” Megoldás. A konkrét objektumdiagram vagy az adatok vizsgálata. <SourceLink id="szoftvertechnologia-b4">Forrásminta [B4, 3–45., 58–132. o., S1].</SourceLink>
+**Megoldás.** Szekvencia. „Másodszorra engedélyezett-e?” Megoldás. Állapotgép vagy műveleti szerződés. „Az eszköz melyik korábbi foglalásokat őrzi?” Megoldás. A konkrét objektumdiagram vagy az adatok vizsgálata. <SourceLink id="szoftvertechnologia-b4">Forrásminta.</SourceLink>
 
 </Reveal>
 
@@ -108,7 +108,7 @@ Vezérlési gráf. A belépés után D1 ellenőrzi az érvényességet. Hamis es
 
 <Figure assetId="szoftvertechnologia-melyito-32-vezerlesi-graf" caption="32. ábra. Három döntés és egy visszatérő él egyetlen be- és kilépéssel. Saját vezérlési gráf." />
 
-**Számolás.** Az egyszerű összefüggő vezérlési gráfban 10 él és 8 csúcs van. A ciklomatikus komplexitás 10 − 8 + 2 = 4. A négy mintautat úgy választjuk, hogy mindegyik adjon olyan ágat, amely az előzőekben nem szerepelt. P1 érvénytelen. P2 érvényes, ép és üres sor. P3 érvényes, sérült és üres sor. P4 érvényes, ép és egy elem a sorban. Ez négy szerkezeti alaputat ad, feltéve, hogy az esetek megvalósíthatók. Két vagy több iteráció vizsgálata külön szükséges lehet, ha a hiba csak ismétlés után jelentkezik. A tényleges tesztcélt a specifikáció, a kockázat és a választott kritérium alapján állapítjuk meg. [D2]
+**Számolás.** Az egyszerű összefüggő vezérlési gráfban 10 él és 8 csúcs van. A ciklomatikus komplexitás 10 − 8 + 2 = 4. A négy mintautat úgy választjuk, hogy mindegyik adjon olyan ágat, amely az előzőekben nem szerepelt. P1 érvénytelen. P2 érvényes, ép és üres sor. P3 érvényes, sérült és üres sor. P4 érvényes, ép és egy elem a sorban. Ez négy szerkezeti alaputat ad, feltéve, hogy az esetek megvalósíthatók. Két vagy több iteráció vizsgálata külön szükséges lehet, ha a hiba csak ismétlés után jelentkezik. A tényleges tesztcélt a specifikáció, a kockázat és a választott kritérium alapján állapítjuk meg.
 
 <Reveal title="Önellenőrzés">
 
@@ -126,7 +126,7 @@ A projektterv az elvégzendő munka felosztásából indul. Egy munkacsomagnak l
 
 <Figure assetId="szoftvertechnologia-melyito-33-evm" caption="33. ábra. Tervérték, teljesített érték és tényleges költség azonos státuszdátumon. Saját ábra." />
 
-**Projektállapot, kiegészítő számpélda.** A státusznapig a jóváhagyott terv 100 egység értékű munkát várt (PV), a ténylegesen befejezett, elfogadott munka költségvetési értéke 80 (EV), a tényleges költség 120 (AC). Ekkor SV = 80 − 100 = −20, CV = 80 − 120 = −40. Az ütemezési mutató SPI = 80/100 = 0,80, a költséghatékonysági mutató CPI = 80/120 ≈ 0,67. Az SV a költségvetési értékben mért elmaradást jelzi, a késést napokban az ütemterv és a kritikus út mutatja. A mutatók csak akkor összevethetők, ha ugyanahhoz a státusznaphoz és értékelési szabályhoz tartoznak. <SourceLink id="szoftvertechnologia-b3">Forrásminta [B3, 21–34. o., D1].</SourceLink>
+**Projektállapot, kiegészítő számpélda.** A státusznapig a jóváhagyott terv 100 egység értékű munkát várt (PV), a ténylegesen befejezett, elfogadott munka költségvetési értéke 80 (EV), a tényleges költség 120 (AC). Ekkor SV = 80 − 100 = −20, CV = 80 − 120 = −40. Az ütemezési mutató SPI = 80/100 = 0,80, a költséghatékonysági mutató CPI = 80/120 ≈ 0,67. Az SV a költségvetési értékben mért elmaradást jelzi, a késést napokban az ütemterv és a kritikus út mutatja. A mutatók csak akkor összevethetők, ha ugyanahhoz a státusznaphoz és értékelési szabályhoz tartoznak. <SourceLink id="szoftvertechnologia-b3">Forrásminta.</SourceLink>
 
 Változás és baseline. A fejlesztői ág mutatója követheti a legújabb munkát, a kiadási tag egy konkrét állapothoz köt. A baseline ezen túl összeköti a jóváhagyott követelményt, a konfiguráció revízióját, a buildhez szükséges függőségeket, a migrációt, a csomag lenyomatát és a futtatott tesztet. Ha a K4 telepítése elakad, egy commitazonosító önmagában kevés a visszaállításhoz. Tudni kell a K3 csomag és a korábbi konfiguráció azonosítóját, az adatfrissítés irányát és az ellenőrző tesztet. Egy irreverzibilis adatátalakítás esetén külön visszaállítási eljárás kell.
 
@@ -246,7 +246,7 @@ A V5 kiadás után vissza kellene állni a V4 alkalmazásra. A produkciós adats
 
 <SourceLink id="szoftvertechnologia-d2" />
 
-A 25–37. ábra az eszközkölcsönzőhöz készült saját szemléltetés. A kiegészítő tananyaghoz a korábban átadott 2022-es előkészítő [B1–B3], az UML gyakorlatok [B4], az összefoglaló és a hosszabb jegyzet [B5–B6] adta a kiindulópontot.
+A 25–37. ábra az eszközkölcsönzőhöz készült saját szemléltetés. A kiegészítő tananyaghoz a korábban átadott 2022-es előkészítő, az UML gyakorlatok, az összefoglaló és a hosszabb jegyzet adta a kiindulópontot.
 
 </Sources>
 

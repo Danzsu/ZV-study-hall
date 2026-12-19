@@ -89,8 +89,6 @@ A gráfokkal kapcsolatos jelölésekhez a Gráfok, utak és élsorozatok lecke a
 ## Gráfok, utak és élsorozatok
 
 
-### 4.1. Gráfok, utak és élsorozatok
-
 <Block id="algel-grafalgoritmusok-02-bekezdes-01">
 
 A gráfot csúcsok és az őket összekapcsoló élek alkotják. Irányított él esetén megkülönböztetjük az induló és a célcsúcsot. Irányítatlan él esetén a két végpont felcserélhető. Egyszerű irányítatlan gráfban a fokszám a szomszédok száma. Irányított gráfban a beérkező élek száma a befok, a kimenőké a kifok.
@@ -243,8 +241,6 @@ Az A sor B oszlopában és a B sor A oszlopában az 1 nullára vált. A D sor E 
 
 ## Szélességi bejárás – BFS
 
-
-### 4.2. Szélességi bejárás – BFS
 
 <Block id="algel-grafalgoritmusok-03-bekezdes-01">
 
@@ -496,8 +492,6 @@ Az irányított változat felfedezési sorrendje A, B, D, F, C, E, G. F belépé
 ## Körök és összefüggőség vizsgálata
 
 
-### 4.3. Körök és összefüggőség vizsgálata
-
 <Block id="algel-grafalgoritmusok-04-bekezdes-01">
 
 Irányítatlan gráfban az egy csúcsból indított BFS vagy DFS pontosan a csúcs komponensét járja be. Ha maradt jelöletlen csúcs, indíts onnan új keresést. Minden új kezdőcsúcs egy új komponenst jelent. Szomszédlistákkal az összes bejárás ideje együtt $O(n+m)$.
@@ -657,8 +651,6 @@ A körmentes változatban a kezdeti sor A, B. Kiírásuk után C és D, majd E �
 
 ## Párosítás páros gráfban
 
-
-### 4.4. Párosítás páros gráfban
 
 <Block id="algel-grafalgoritmusok-05-bekezdes-01">
 
@@ -966,8 +958,6 @@ A csúcsváltozatban minden végponttól különböző csúcsot egy belépő és
 ## Minimális költségű feszítőfa
 
 
-### 4.5. Minimális költségű feszítőfa
-
 <Block id="algel-grafalgoritmusok-06-bekezdes-01">
 
 Összefüggő, irányítatlan gráfban a feszítőfa minden csúcsot tartalmaz, és körmentes. Minden feszítőfának $n-1$ éle van. A minimalizált mennyiség az élek súlyösszege, $w(F)=\sum_{e\in F}w(e)$. Negatív és nulla súlyú él is szerepelhet a fában.
@@ -1184,8 +1174,6 @@ Növekvő súly szerint haladunk. Egy azonos súlyú csoport előtt húzd össze
 
 ## Súlyozott utak és relaxálás
 
-
-### 4.6. Súlyozott utak és relaxálás
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-01">
 
@@ -1889,4 +1877,151 @@ Hogyan különítenéd el a Bellman–Ford és a Floyd–Warshall részfeladatai
 Bellman–Fordnál egy forrást rögzítünk, és egyre több él használatát engedjük. n−1 menet után egy további szigorú javulás elérhető negatív kört jelez. Floyd–Warshallnál minden csúcspárhoz számolunk, a köztes csúcsok halmazát bővítve. Negatív főátlónál ellenőrizzük, hogy az induló csúcs eléri-e a kört, és a körből elérhető-e a cél.
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Az A-ból induló BFS-ben a B és C kerül először sorba. B feldolgozása után a sor C, D. C szomszédai között D és E szerepel. Ha E eddig jelöletlen, mi lesz a sor C után?
+
+- **a)** D, E
+- **b)** D, D, E
+- **c)** E, D
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) D, E** D már a sorban áll, ezért csak az új E kerül a végére.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Irányított DFS-ben mit bizonyít, ha az u → v él célja a jelenleg is aktív v csúcs?
+
+- **a)** Az él keresztél, a v hívása már befejeződött.
+- **b)** Az u → v él és az aktív v–u DFS-faút irányított kört alkot.
+- **c)** Az u és v közti út élszáma minimális.
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) Az u → v él és az aktív v–u DFS-faút irányított kört alkot.** A szürke v az aktív ágon u őse, vagy hurokél esetén maga u. Az u → v él bezárja a kört.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Kahn algoritmusa egy B → C → B kör mellett D-t sem tudja kiírni. C → D az egyetlen D-re illeszkedő él. Miért marad D?
+
+- **a)** D-nek mindig nullára kell csökkennie, mert nyelő.
+- **b)** D szükségképpen irányított körön fekszik.
+- **c)** A C → D él megmarad, így D befoka nem lesz nulla.
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) A C → D él megmarad, így D befoka nem lesz nulla.** C a kör miatt nem távolítható el. D egyetlen bejövő éle érvényben marad, de nem tudunk D-ből visszatérni a körbe.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Egy javítóút öt éléből kettő szerepel a jelenlegi párosításban. Mennyivel nő a párosítás az átfordítás után?
+
+- **a)** Eggyel
+- **b)** Kettővel
+- **c)** Hárommal
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) Eggyel** A két kijelölt él kikerül, és a három eddig kívül lévő él bekerül. A méretváltozás három mínusz kettő.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Kruskal eddig A–B és B–C éleket fogadott el. Miért hagyja el a soron következő A–C élt?
+
+- **a)** Egy háromcsúcsú komponens már nem bővíthető.
+- **b)** A–C az A–B–C faúttal kört zárna.
+- **c)** A és C két külön komponens része.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) A–C az A–B–C faúttal kört zárna.** A és C ugyanabban a komponensben van. Egy későbbi, külön komponenshez vezető él még felvehető.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+S → A súlya 2, S → B súlya 5, B → A súlya −4. Miért hibás a standard Dijkstra korai véglegesítése?
+
+- **a)** Az ötös súlyú élt egyáltalán nem szabad megnézni.
+- **b)** A valódi S → A távolság 5.
+- **c)** A 2-es véglegesített címkénél kisebb az S → B → A út 1-es súlya.
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**c) A 2-es véglegesített címkénél kisebb az S → B → A út 1-es súlya.** A negatív B → A él miatt a később kivett B javíthatná a már véglegesített A-t. A gráf körmentessége nem garantálja Dijkstra helyességét.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+A két tömbös Bellman–Fordban melyik sorból számítjuk az A → C éllel kapott jelöltet D₃(C)-hez?
+
+- **a)** D₂(A)-ból
+- **b)** D₃(A)-ból
+- **c)** D₀(C)-ből minden esetben
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**a) D₂(A)-ból** Két élt engedünk A-ig, majd az A → C lehet a harmadik él. A friss harmadik sor visszaolvasása akár négy élt is figyelembe venne.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+S elér egy negatív kört. A körből T elérhető, X viszont csak közvetlenül S-ből érhető el egy 4 súlyú élen. Mi a két cél távolsága?
+
+- **a)** Mindkettő −∞.
+- **b)** T távolsága −∞, X távolsága 4.
+- **c)** T távolsága +∞, X távolsága 4.
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**b) T távolsága −∞, X távolsága 4.** T felé az út a negatív körön tetszőlegesen sokszor átmehet. X felé nincs út a körből.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+Floyd–Warshallban a B-fázis előtt d(A,C)=10, d(A,B)=3 és d(B,C)=−2. Mekkora lesz d(A,C)?
+
+- **a)** 10
+- **b)** 5
+- **c)** 1
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**c) 1** A B-n át vezető út súlya 3−2=1. A régi 10 és az új 1 közül a kisebb kerül a következő mátrixba.
+
+</Reveal>
+
+</ExamExample>
+

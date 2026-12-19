@@ -77,8 +77,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 ## Definíciótár
 
 
-### Definíciótár
-
 | Fogalom | Mit vizsgálunk? |
 | --- | --- |
 | Rekord és kulcs | A rekord a tárolt egység, a kulcs a kereséshez vagy rendezéshez kiválasztott mező vagy mezőkombináció. |
@@ -106,8 +104,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 
 ## Definíciótár – fák és műveletek
 
-
-### Definíciótár – fák és műveletek
 
 | Fogalom | Mit jelöl? |
 | --- | --- |
@@ -138,8 +134,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 ## Definíciótár – hash és prioritásos sor
 
 
-### Definíciótár – hash és prioritásos sor
-
 | Fogalom | Mit ír le? |
 | --- | --- |
 | D3.6. Hasítás és ütközés | A függvény a kulcsból kezdőcímet képez. Ütközésről beszélünk, ha két különböző kulcs kezdőcíme azonos. |
@@ -165,8 +159,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 
 ## Definíciótár I. – gráfszerkezet és bejárás
 
-
-### Definíciótár I. – gráfszerkezet és bejárás
 
 | Fogalom | Mit kell ellenőrizni? |
 | --- | --- |
@@ -196,8 +188,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 
 ## Definíciótár II. – optimalizálási fogalmak
 
-
-### Definíciótár II. – optimalizálási fogalmak
 
 | Fogalom | Definíció |
 | --- | --- |
@@ -233,8 +223,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 ## Definíciótár I. A bonyolultsági keret
 
 
-### Definíciótár I. A bonyolultsági keret
-
 | Fogalom | Meghatározás |
 | --- | --- |
 | D5.1. Döntési probléma és példány | A döntési probléma az igen-választ adó bemenetek nyelve. A példány egy konkrét kódolt bemenet. |
@@ -262,8 +250,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 
 ## Definíciótár II. A nevezetes problémák
 
-
-### Definíciótár II. A nevezetes problémák
 
 | Fogalom | Milyen tanú vagy feltétel tartozik hozzá? |
 | --- | --- |
@@ -296,8 +282,6 @@ A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyi
 
 ## Definíciótár
 
-
-### Definíciótár
 
 | Fogalom | Szerep a megoldásban |
 | --- | --- |
@@ -370,8 +354,169 @@ Az $a$ és $c$ fokszáma 3, a $b$ és $d$ fokszáma 2. A $(4,x),(1,z),(4,y)$ bem
 
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
 
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Mit kell megadni, hogy a várható költség számszerűen értelmezhető legyen?
+
+- **a)** Az alkalmazott valószínűségi modellt.
+- **b)** Az utolsó futás időtartamát.
+- **c)** Csak a bemenet hosszát.
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) Az alkalmazott valószínűségi modellt.** A várható értékhez azonosítani kell a véletlen forrását és eloszlását.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Melyik kimenet stabil a (2,a), (1,c), (2,b) bemenethez?
+
+- **a)** (1,c), (2,b), (2,a)
+- **b)** (1,c), (2,a), (2,b)
+- **c)** (2,a), (2,b), (1,c)
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) (1,c), (2,a), (2,b)** A stabil rendezett kimenet növekvő kulcssorrend mellett megtartja a két 2-es relatív sorrendjét.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Melyik feltétel sérül, ha a 10 bal részfájában 12 szerepel?
+
+- **a)** A minimális kulcs kiválasztása.
+- **b)** A levélmélységek azonossága.
+- **c)** A bináris keresőfa teljes részfára érvényes kulcsrendje.
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) A bináris keresőfa teljes részfára érvényes kulcsrendje.** A 10 bal részfájának minden kulcsa 10-nél kisebb kell legyen.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Mi történik egy sikertelennek látszó nyílt címzésű keresésben, ha törlési jelhez érünk?
+
+- **a)** A próbasor következő címére lépünk.
+- **b)** Megállunk, mint egy üres cellánál.
+- **c)** Mindig újrahasítjuk az egész táblát.
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) A próbasor következő címére lépünk.** Korábbi ütközés miatt a keresett rekord a törölt hely után is állhat.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Mit mond meg egy egyszerű irányítatlan gráf csúcsának fokszáma?
+
+- **a)** A csúcsból induló összes út számát.
+- **b)** A csúcsra illeszkedő élek számát.
+- **c)** Az adott komponens összes élének számát.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) A csúcsra illeszkedő élek számát.** Egyszerű irányítatlan gráfban ez a közvetlen élkapcsolatok száma.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+A négypontos út középső éléből álló párosítás miért tartalmazás szerint maximális, de kisebb a maximális számosságnál?
+
+- **a)** A középső él érinti mind a négy csúcsot.
+- **b)** Mindhárom él együtt párosítás.
+- **c)** Egy szélső él sem adható közvetlenül hozzá, de a két szélső él együtt jobb.
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**c) Egy szélső él sem adható közvetlenül hozzá, de a két szélső él együtt jobb.** Az egész út javítóút. A középső él cseréjével a számosság egyről kettőre nő.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+Mit kell mutatni az A ≤p B redukcióhoz?
+
+- **a)** Egy polinomidős f transzformációt, amely pontosan megőrzi az igen-választ.
+- **b)** Két, azonos elemszámú igen-példányt.
+- **c)** Egy módszert, amely csak az igen-példányokat alakítja át.
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**a) Egy polinomidős f transzformációt, amely pontosan megőrzi az igen-választ.** Minden bemeneten ekvivalencia kell, és az átalakítás polinomidőben fusson.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+A háromszög tartalmazza a háromcsúcsú út mintáját?
+
+- **a)** Igen, indukált részgráfként is.
+- **b)** Igen részgráfként, de az indukált változat feltétele elbukik.
+- **c)** Egyik változatban sem.
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**b) Igen részgráfként, de az indukált változat feltétele elbukik.** A mintához két él szükséges. Az indukált háromcsúcsú gazdarész mindhárom élt tartalmazza.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+Melyik jellemzi a tabulálást a dinamikus programozásban?
+
+- **a)** Minden részfeladatot újraszámolunk minden kérésre.
+- **b)** Véletlen sorrendben töltjük a táblát.
+- **c)** A szükséges korábbi állapotok elérhetőségét biztosító sorrendben töltünk.
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**c) A szükséges korábbi állapotok elérhetőségét biztosító sorrendben töltünk.** Az állapotfüggések meghatározzák a megengedett feldolgozási sorrendet.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="10. kérdés">
+
+A négyzethez hozzáadjuk az ac átlót. Milyen az \{a,c\} halmaz?
+
+- **a)** Kételemű klikk.
+- **b)** Független halmaz.
+- **c)** Két élből álló párosítás.
+
+<Reveal title="Megoldás · 10. kérdés">
+
+**a) Kételemű klikk.** Az átló közvetlen élt ad a két kiválasztott csúcs közé.
+
+</Reveal>
+
+</ExamExample>
 
 <SourceLink id="algel-bsz2-grafalapok">BME – gráfos definíciók</SourceLink>
 

@@ -77,8 +77,6 @@ A gráfok explicit módon adottak, az egész számokat binárisan kódoljuk, ha 
 ## Döntés, keresés és optimalizálás
 
 
-### 5.1. Döntés, keresés és optimalizálás
-
 <Block id="algel-bonyolultsagelmelet-02-bekezdes-01">
 
 A probléma egy bemenetcsaládra definiált kérdés. A példány ennek egy konkrét bemenete. Egy döntési problémát az IGEN-példányok kódolásának halmazával is leírhatunk. Ha ez a halmaz L, akkor $x\in L$ azt jelenti, hogy az x példányra IGEN a válasz.
@@ -202,8 +200,6 @@ Egy lassú megoldás létezése csak felső korlátot ad a probléma megoldható
 
 ## A P problémaosztály
 
-
-### 5.2. A P problémaosztály
 
 <Block id="algel-bonyolultsagelmelet-03-bekezdes-01">
 
@@ -335,8 +331,6 @@ Az NP-teljesség nem ismert exponenciális alsó korlát. A besorolás a teljes 
 ## Polinomiális Karp-visszavezetés
 
 
-### 5.3. Polinomiális Karp-visszavezetés
-
 <Block id="algel-bonyolultsagelmelet-04-bekezdes-01">
 
 $A\le_p B$ azt jelenti, hogy A tetszőleges x bemenetéből polinomiális időben egyetlen B-bemenet készíthető. Az f leképezésnek a két feladat válaszát egyezővé kell tennie.
@@ -447,8 +441,6 @@ Egy vizsgabizonyításban írd le, melyik a forrás, melyik a cél. Ha a két ir
 
 ## Független halmaz és klikk
 
-
-### 5.4. Független halmaz és klikk
 
 <Block id="algel-bonyolultsagelmelet-05-bekezdes-01">
 
@@ -575,8 +567,6 @@ A minta lineáris számú gráfelemből áll. A célprobléma tanújának hossza
 
 ## Hármasokból teljes lefedés
 
-
-### 5.5. Hármasokból teljes lefedés
 
 <Block id="algel-bonyolultsagelmelet-06-bekezdes-01">
 
@@ -705,8 +695,6 @@ A kapacitás szerint indexelt hátizsáktábla $O(n(B+1))$ állapotot használ. 
 
 ## Döntőalgoritmusból optimumérték
 
-
-### 5.6. Döntőalgoritmusból optimumérték
 
 <Block id="algel-bonyolultsagelmelet-07-bekezdes-01">
 
@@ -1270,4 +1258,151 @@ Miért ad a megduplázott minimális feszítőfa legfeljebb kétszeres költség
 Bármely optimális kör egy élét elhagyva feszítőutat kapunk. A minimális feszítőfa súlya ennél legfeljebb ugyanakkora, a megduplázott fa Euler-körsétájának hossza pedig a fa súlyának kétszerese. A már meglátogatott csúcsok átugrása a háromszög-egyenlőtlenség miatt nem növeli a súlyt.
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Egy NP-feladatnál az ellenőrző elutasít egy megadott rövid tanút. Mi következik az egyetlen elutasításból?
+
+- **a)** Ez a jelölt nem igazolja az IGEN választ.
+- **b)** A példány biztosan NEM.
+- **c)** A probléma biztosan kívül esik NP-n.
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) Ez a jelölt nem igazolja az IGEN választ.** Egy IGEN-példányhoz elég egy elfogadott jelölt. Egy rossz jelölt mellett létezhet másik, amelyik elfogadható.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+A ismert NP-teljes. A Karp-visszavezetés A-ból B-be vezet. B-ről mit kell még igazolni a teljességhez?
+
+- **a)** B P-beliségét.
+- **b)** B NP-tagságát.
+- **c)** A redukció függvényének megfordíthatóságát.
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) B NP-tagságát.** Az A-ból induló redukció már igazolja B NP-nehézségét. B-hez külön rövid tanút és polinomiális ellenőrzőt adunk.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Két diszjunkt hármasnak hat különböző elemet kell lefednie. Ha mindkét választott hármas ugyanazt a b₁ elemet használja, miért bukik meg a tanú?
+
+- **a)** Mert két hármasból sosem lehet hat elemet lefedni.
+- **b)** Mert a hármasokat előbb súly szerint rendezni kell.
+- **c)** B₁ kétszer szerepel, így legfeljebb öt különböző elem fedett.
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) B₁ kétszer szerepel, így legfeljebb öt különböző elem fedett.** A pontos fedés minden alapelemhez egyetlen előfordulást enged. A közös elem egy fedetlen elemet eredményez.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+A bináris kapacitás 32-ről 64-re nő. Hogyan változik a leírás hossza és B értéke?
+
+- **a)** A leírás egy bittel nő, B kétszeresére nő.
+- **b)** A leírás kétszeresére nő, B csak eggyel nő.
+- **c)** Sem a leírás, sem az érték nem változik.
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) A leírás egy bittel nő, B kétszeresére nő.** A 32 alakja 100000, a 64-é 1000000. A jobb oldalra tett nulla megkétszerezi az értéket.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Egy legalább k értéket vizsgáló döntő 6-ra IGEN-t, 7-re NEM-et válaszol. Mennyi a keresett egész optimum?
+
+- **a)** 5
+- **b)** 6
+- **c)** 7
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) 6** Az érték legalább 6, de kisebb 7-nél. A két határ szomszédos egész.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+Maximalizálásnál már van 5 értékű megoldásunk. Egy ág felső korlátja 5. Mit tehetünk, ha egyetlen optimumot keresünk?
+
+- **a)** Végig kell járni az ágat, mert a korlát nem szigorú.
+- **b)** Az ág biztosan tartalmaz egy 5 értékű megoldást.
+- **c)** Az ág levágható, mert nem adhat 5-nél jobbat.
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**c) Az ág levágható, mert nem adhat 5-nél jobbat.** Az egyenlő felső korlát elég, mert az 5 értékű megoldás már rendelkezésre áll. Minden optimum felsorolásakor az ágban lehet másik tanú.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+Az a–b–c–d úton a mohó párosítás először a b–c élt választja. Mennyi a kiválasztott méret aránya az optimumhoz?
+
+- **a)** 1/2
+- **b)** 1
+- **c)** 2
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**a) 1/2** A középső él mindkét szélsőt blokkolja. A két szélső él együtt viszont megengedett és optimális.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+First Fit kapacitása 10. Mennyi láda kell a 4, 4, 6, 6 sorrendben, illetve csökkenő sorrendben?
+
+- **a)** Eredetiben 2, csökkenőben 3.
+- **b)** Eredetiben 3, csökkenőben 2.
+- **c)** Mindkét sorrendben 3.
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**b) Eredetiben 3, csökkenőben 2.** Eredeti sorrendben a két 4-es együtt kerül, ezért a 6-osok külön ládát kapnak. Csökkenő sorrendben mindegyik 6-os mellé kerül egy 4-es.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+A metrikus utazóügynök-algoritmus az Euler-körséta ismételt csúcsait átugorja. Mi igazolja, hogy ez nem növeli a kör költségét?
+
+- **a)** Az élsúlyok mind egyformák.
+- **b)** Minden csúcs fokszáma eredetileg kettő volt.
+- **c)** A háromszög-egyenlőtlenség.
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**c) A háromszög-egyenlőtlenség.** A közvetlen él metrikus súlya legfeljebb az átugrott út élsúlyainak összege.
+
+</Reveal>
+
+</ExamExample>
+

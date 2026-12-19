@@ -35,7 +35,7 @@
   "title": "Szoftvertechnikák",
   "art": "tech",
   "blurb": ".NET, C#, többszálúság, architektúrák és a vizsgázó tervezési minták.",
-  "hasIntro": false,
+  "hasIntro": true,
   "hasGlossaryAppendix": false,
   "topics": [
    {
@@ -87,74 +87,67 @@
   "title": "Szoftvertechnológia",
   "art": "st",
   "blurb": "Folyamatmodellek, követelmények, UML, tesztelés és menedzsment, megoldott feladatokkal.",
-  "hasIntro": false,
+  "hasIntro": true,
   "hasGlossaryAppendix": false,
   "topics": [
    {
     "n": "01",
-    "slug": "vizsgahatar",
-    "title": "Vizsgahatár és források",
-    "minutes": 10,
-    "labs": 0
-   },
-   {
-    "n": "02",
     "slug": "folyamatmodellek",
     "title": "Fejlesztési folyamatok és modellek",
     "minutes": 20,
     "labs": 0
    },
    {
-    "n": "03",
+    "n": "02",
     "slug": "kovetelmenyek",
     "title": "Követelménykezelés és specifikáció",
     "minutes": 20,
     "labs": 0
    },
    {
-    "n": "04",
+    "n": "03",
     "slug": "tervezes",
     "title": "Architekturális és részletes tervezés",
     "minutes": 20,
     "labs": 0
    },
    {
-    "n": "05",
+    "n": "04",
     "slug": "uml",
     "title": "Objektumorientált modellezés és UML",
     "minutes": 35,
     "labs": 1
    },
    {
-    "n": "06",
+    "n": "05",
     "slug": "teszteles",
     "title": "Verifikáció, validáció és tesztelés",
     "minutes": 35,
     "labs": 1
    },
    {
-    "n": "07",
+    "n": "06",
     "slug": "menedzsment",
     "title": "Projekt-, minőség- és konfigurációmenedzsment",
     "minutes": 25,
     "labs": 1
    },
    {
-    "n": "08",
+    "n": "07",
     "slug": "folyamatfejlesztes",
     "title": "Folyamatfejlesztés",
     "minutes": 20,
     "labs": 0
    },
    {
-    "n": "09",
+    "n": "08",
     "slug": "feladatbank",
     "title": "Ábrás feladatbank",
     "minutes": 60,
     "labs": 1
    },
    {
-    "n": "10",
+    "n": "09",
     "slug": "melyito",
     "title": "Mélyítő jegyzet és vizsgaműhely",
     "minutes": 90,

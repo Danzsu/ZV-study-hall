@@ -77,8 +77,6 @@ A levélorientált fák példáiban ki kell mondani az elválasztó jelentését
 ## Műveletek és költségmodell
 
 
-### 3.1. Műveletek és költségmodell
-
 <Block id="algel-adatszerkezetek-02-bekezdes-01">
 
 Három javítási kérés érkezik A, B, C sorrendben. A sürgősségük rendre 4, 9 és 6, a nagyobb érték sürgősebb. A FIFO-sor A-t, a verem C-t, a maximum-prioritásos sor B-t adja vissza. A példában a művelet jelentése mondja meg, melyik kérés következik.
@@ -121,8 +119,6 @@ A fejezetben $n$ a rekordok száma. A belső táras modellben a rövid kulcs ös
 
 ## Bináris keresőfa: az invariáns
 
-
-### 3.2. Bináris keresőfa: az invariáns
 
 <Block id="algel-adatszerkezetek-03-bekezdes-01">
 
@@ -457,8 +453,6 @@ Itt $m=3$ és $n=4$, tehát $4\ge 2\cdot2^{k-2}$, amiből $k\le 3$. A példában
 ## Piros-fekete fa
 
 
-### 3.4. Piros-fekete fa
-
 <Block id="algel-adatszerkezetek-05-bekezdes-01">
 
 Ez egy bináris keresőfa, ezért a bal és jobb részfák kulcstartományai változatlanul érvényesek. A kulcsokat a belső csúcsok tárolják. A hiányzó gyerek helyén fekete, kulcs nélküli NIL-levelet értünk.
@@ -550,8 +544,6 @@ A 10 a 20 bal oldali piros gyereke lesz. A 20 és a 60 feketére színezhető. A
 
 ## Hasítás és láncolás
 
-
-### 3.5. Hasítás és láncolás
 
 <Block id="algel-adatszerkezetek-06-bekezdes-01">
 
@@ -699,8 +691,6 @@ $$
 
 ## Bináris kupac: két külön feltétel
 
-
-### 3.6. Bináris kupac: két külön feltétel
 
 <Block id="algel-adatszerkezetek-07-bekezdes-01">
 
@@ -878,4 +868,87 @@ A 26-ot kivesszük, a 7 kerül a gyökérbe. Az alakot a régi utolsó pozíció
 
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Kétgyerekes keresőfacsúcs törlésekor melyik rekord választható a jobb részfából a helyére?
+
+- **a)** A jobb részfa minimuma.
+- **b)** A jobb részfa maximuma minden esetben.
+- **c)** Bármelyik levél.
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) A jobb részfa minimuma.** A jobb részfa minimumánál minden megmaradó jobb oldali kulcs nagyobb, és a régi bal oldal továbbra is kisebb.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Egy levélorientált 2–3 fa hat rekordot tárol. Mennyi a magassága élekben?
+
+- **a)** 1
+- **b)** 2
+- **c)** 3
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) 2** Egy él esetén legfeljebb három levél lehetne, három él esetén már legalább nyolc kellene.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+A fejezet B-fa-változatában az elválasztó a bal részfa maximuma. Melyik irányba lépünk, ha a cél az elválasztóval egyenlő?
+
+- **a)** Jobbra
+- **b)** A belső lapot találatnak vesszük
+- **c)** Balra
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) Balra** Az egyenlő érték a bal részfa maximuma. A tényleges rekordot a levélben keressük.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Mi történik egy törölt cellánál lineáris próbás keresés közben?
+
+- **a)** A próbasor következő címére lépünk.
+- **b)** Azonnal sikertelennek jelöljük a keresést.
+- **c)** A törlési jelet találatnak tekintjük.
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) A próbasor következő címére lépünk.** Egy később meglátogatott cím még tartalmazhatja a keresett kulcsot.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Melyik a 4. indexű kupacrekord szülőjének indexe, ha 0-tól számozunk?
+
+- **a)** 2
+- **b)** 1
+- **c)** 0
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) 1** A szülő indexe az (i−1)/2 lefelé kerekített értéke, a 4. indexnél ez 1.
+
+</Reveal>
+
+</ExamExample>
+

@@ -74,8 +74,6 @@ Ugyanaz a táblázatos munkamód háromféle választ adhat. Egy útvonalnál k�
 ## Állapotból algoritmus
 
 
-### 6.1. Állapotból algoritmus
-
 <Block id="algel-dinamikus-programozas-02-bekezdes-01">
 
 Egy ellenőrző eszköz a nulladik állomásról indul. Egy művelettel egy vagy három állomást haladhat előre. Minden érkezésnél az adott állomás költségét fizeti. A cél a 7. állomás elérése a lehető legkisebb összköltséggel.
@@ -279,8 +277,6 @@ Szabadon egymás mellé helyezhető 1 és 3 hosszú sávdarabokkal pontos lefed�
 ## Binomiális együtthatók
 
 
-### Binomiális együtthatók
-
 <Block id="algel-dinamikus-programozas-03-bekezdes-01">
 
 Egy ipari robot öt mezővel jobbra és négy mezővel felfelé halad a kiindulópontjától. Minden lépésben egy mezőt léphet valamelyik irányban. Egy út kilenc utasításból áll, és már a négy felfelé lépés helye meghatározza az egész utat. A lehetőségek száma ezért $\binom{9}{4}$.
@@ -440,8 +436,6 @@ Vizsgán nevezd meg a cella jelentését és kezdőértékeit, vezesd le a két 
 
 ## A 0/1 hátizsák állapotai
 
-
-### 6.3. A 0/1 hátizsák állapotai
 
 <Block id="algel-dinamikus-programozas-04-bekezdes-01">
 
@@ -724,4 +718,87 @@ A $d[c-5]$ cellának még az előző sorhoz kell tartoznia. Jobbról balra szám
 
 </Reveal>
 
-### Fejezetvégi kérdés
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Mi határozza meg, milyen sorrendben tölthető egy dinamikus programozási tábla?
+
+- **a)** Minden cella az általa olvasott állapotok után következzen.
+- **b)** Mindig a legkisebb számértékkel kezdődő cellát kell kitölteni.
+- **c)** A kezdőértékeket a cél után kell megadni.
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) Minden cella az általa olvasott állapotok után következzen.** Az átmenet által használt állapotoknak már rendelkezésre kell állniuk. Ezért a sorrend a függőségekből következik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Mennyi C(8,3), ha C(7,2)=21 és C(7,3)=35?
+
+- **a)** 35
+- **b)** 56
+- **c)** 735
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) 56** A két különböző eset darabszáma összeadódik. Az eredmény 21 + 35 = 56.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+A régi hátizsáksorban K[6]=11 és K[2]=5. Az új tárgy súlya 4 és értéke 9. Mennyi lesz az új K[6]?
+
+- **a)** 20
+- **b)** 11
+- **c)** 14
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) 14** Kihagyva 11 az érték. Felvéve csak 2 kapacitás marad a régi tárgyakra, ezért 9 + 5 = 14.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Kezdetben minden cella 0. Egyetlen 4 tömegű, 6 értékű tárgy mellett, növekvő kapacitássorrendben mi a hibás eredmény a 8-as cellában?
+
+- **a)** 12
+- **b)** 6
+- **c)** 0
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) 12** Az új 8-as cella a már frissített 4-es cellához adja a 6 értéket, így kétszer számolja a tárgyat.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+4096-os kapacitásnál hány oszlopból áll egy teljes hátizsáksor, és hány bit a kapacitás bináris leírása?
+
+- **a)** 4096 oszlop és 12 bit
+- **b)** 4097 oszlop és 13 bit
+- **c)** 13 oszlop és 4097 bit
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) 4097 oszlop és 13 bit** A kapacitás 0-tól 4096-ig szerepel, ezért 4097 oszlop van. A 4096 a 2 tizenkettedik hatványa, így 13 biten írható le.
+
+</Reveal>
+
+</ExamExample>
+

@@ -4,7 +4,7 @@
   "term": "alt fragmentum",
   "definition": "A szekvenciadiagram feltételes alternatívákat ábrázoló kerete. Az egyes ágakhoz őrfeltétel tartozik, az else ág akkor alkalmazható, ha a többi feltétel hamis.",
   "topic": "uml",
-  "n": "05",
+  "n": "04",
   "topicTitle": "Objektumorientált modellezés és UML",
   "anchor": "próbáld-ki-az-alt-ágakat",
   "also": []
@@ -14,7 +14,7 @@
   "term": "Architekturális döntés",
   "definition": "A rendszer fő részeinek kapcsolatát, felelősségét vagy együttműködését meghatározó döntés, amely több részletmegoldásra is kihat.",
   "topic": "tervezes",
-  "n": "04",
+  "n": "03",
   "topicTitle": "Architekturális és részletes tervezés",
   "anchor": "31-a-döntések-szintje",
   "also": []
@@ -24,7 +24,7 @@
   "term": "Burndown diagram",
   "definition": "Idősor, amely a hátralévő munka pillanatnyi becslését mutatja ugyanabban a mértékegységben.",
   "topic": "folyamatmodellek",
-  "n": "02",
+  "n": "01",
   "topicTitle": "Fejlesztési folyamatok és modellek",
   "anchor": "burndown-és-a-hátralévő-munka",
   "also": []
@@ -34,7 +34,7 @@
   "term": "Döntési lefedettség",
   "definition": "A megfigyelt és az összes vizsgált (döntés, kimenet) pár számának aránya. Ha $m$ külön párt figyeltünk meg az összes $n$ vizsgált párból, a lefedettség $m/n$. Itt két logikai döntéshez külön-külön két kimenet tartozik, ezért $n=4$.",
   "topic": "teszteles",
-  "n": "06",
+  "n": "05",
   "topicTitle": "Verifikáció, validáció és tesztelés",
   "anchor": "54-interaktív-gyakorlat--döntési-kimenetek-és-teljes-utak",
   "also": []
@@ -44,7 +44,7 @@
   "term": "Ekvivalenciapartíció",
   "definition": "Olyan bemenetek csoportja, amelyek a tesztelt viselkedés szempontjából a specifikáció szerint ugyanabba az esetbe esnek.",
   "topic": "teszteles",
-  "n": "06",
+  "n": "05",
   "topicTitle": "Verifikáció, validáció és tesztelés",
   "anchor": "52-specifikációalapú-teszttervezés",
   "also": []
@@ -54,7 +54,7 @@
   "term": "Elfogadási kritérium",
   "definition": "Megfigyelhető feltétel, amely alapján a megoldás megfelelése eldönthető. Mért jellemzőnél a küszöb mellett a mértékegységet és a mérési körülményeket is érdemes megadni.",
   "topic": "kovetelmenyek",
-  "n": "03",
+  "n": "02",
   "topicTitle": "Követelménykezelés és specifikáció",
   "anchor": "21-az-igénytől-a-tesztelhető-állításig",
   "also": []
@@ -63,10 +63,10 @@
   "id": "elofeltetel",
   "term": "Előfeltétel",
   "definition": "A megoldás előtt ellenőrzendő ismeret vagy feltétel, amely nélkül a további levezetés megszakad.",
-  "topic": "vizsgahatar",
-  "n": "01",
-  "topicTitle": "Vizsgahatár és források",
-  "anchor": "hogyan-használd-a-tételkört",
+  "topic": "index",
+  "n": "00",
+  "topicTitle": "Bevezető",
+  "anchor": null,
   "also": []
  },
  {
@@ -74,7 +74,7 @@
   "term": "Folyamatképesség",
   "definition": "Egy kiválasztott folyamat működésének és intézményesülésének, meghatározott modell skáláján igazolt szintje.",
   "topic": "folyamatfejlesztes",
-  "n": "08",
+  "n": "07",
   "topicTitle": "Folyamatfejlesztés",
   "anchor": "érettség-folyamatképesség-és-minőségi-szabványok",
   "also": []
@@ -84,7 +84,7 @@
   "term": "Join csomópont",
   "definition": "UML-aktivitás csomópontja, amely több bejövő ágat szinkronizál. Alapesetben minden bejövő ágról kell token a továbblépéshez.",
   "topic": "uml",
-  "n": "05",
+  "n": "04",
   "topicTitle": "Objektumorientált modellezés és UML",
   "anchor": "45-állapotgép-és-aktivitásdiagram",
   "also": []
@@ -94,7 +94,7 @@
   "term": "Konfigurációs baseline",
   "definition": "Azonosított és elfogadott referenciaállapot, amelyhez ellenőrzött változtatások tartoznak.",
   "topic": "menedzsment",
-  "n": "07",
+  "n": "06",
   "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
   "anchor": "63-konfigurációmenedzsment",
   "also": []
@@ -104,7 +104,7 @@
   "term": "Kontrollmutató",
   "definition": "Kiegészítő mérőszám, amely jelzi, ha a javítani kívánt mutató kedvező változása mellett más fontos eredmény romlik.",
   "topic": "folyamatfejlesztes",
-  "n": "08",
+  "n": "07",
   "topicTitle": "Folyamatfejlesztés",
   "anchor": "megoldott-vizsgafeladat--pdca",
   "also": []
@@ -114,7 +114,7 @@
   "term": "Követelmény-nyomonkövethetőség",
   "definition": "A követelmény kapcsolata a forrásával, a megvalósító elemekkel és az ellenőrző bizonyítékokkal.",
   "topic": "kovetelmenyek",
-  "n": "03",
+  "n": "02",
   "topicTitle": "Követelménykezelés és specifikáció",
   "anchor": "nyomon-követés-a-követelménytől-a-tesztig",
   "also": []
@@ -124,7 +124,7 @@
   "term": "Kritikus út",
   "definition": "Az adott időtartamokkal és függőségekkel a projekt kezdete és vége közti leghosszabb út. Hossza a projekt legkorábbi befejezését adja korlátlan erőforrás mellett. Több azonos hosszú kritikus út is lehet.",
   "topic": "menedzsment",
-  "n": "07",
+  "n": "06",
   "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
   "anchor": "megoldott-vizsgafeladat--kritikus-út",
   "also": []
@@ -134,7 +134,7 @@
   "term": "Minőségköltség",
   "definition": "A megelőzés, az értékelés és a belső vagy külső hibák kezelésének költségeiből összetevődő nézőpont.",
   "topic": "melyito",
-  "n": "10",
+  "n": "09",
   "topicTitle": "Mélyítő jegyzet és vizsgaműhely",
   "anchor": "97-minőségköltség-mérési-terv-és-folyamatfejlesztés",
   "also": []
@@ -144,7 +144,7 @@
   "term": "Műveleti szerződés",
   "definition": "Egy művelet megfigyelhető viselkedésének leírása. Rögzíti a bemenet feltételeit és a garantált eredményt, valamint azt, mi történik elutasítás esetén.",
   "topic": "tervezes",
-  "n": "04",
+  "n": "03",
   "topicTitle": "Architekturális és részletes tervezés",
   "anchor": "32-foglalási-komponensek-és-szerződés",
   "also": []
@@ -154,7 +154,7 @@
   "term": "Összetett állapot",
   "definition": "UML-állapot belső állapotokat tartalmazó régióval. Egyrégiós modellben a befoglaló állapot mellett egy belső állapot is aktív; kilépéskor a ténylegesen elhagyott állapotok akcióit kell követni.",
   "topic": "uml",
-  "n": "05",
+  "n": "04",
   "topicTitle": "Objektumorientált modellezés és UML",
   "anchor": "összetett-állapot-és-akciósorrend",
   "also": []
@@ -164,7 +164,7 @@
   "term": "Teljes tartalék",
   "definition": "Ennyivel csúszhat a tevékenység kezdete a projekt legkorábbi befejezésének eltolása nélkül, ha a többi ütemezési feltétel adott. A legkésőbbi és legkorábbi kezdés különbsége.",
   "topic": "menedzsment",
-  "n": "07",
+  "n": "06",
   "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
   "anchor": "megoldott-vizsgafeladat--kritikus-út",
   "also": []
@@ -173,10 +173,10 @@
   "id": "tetelkor",
   "term": "Tételkör",
   "definition": "A felkészüléshez közzétett témacsoportok határa. Az előkészítéshez jelzi, mely fogalmakat és feladattípusokat érdemes gyakorolni.",
-  "topic": "vizsgahatar",
-  "n": "01",
-  "topicTitle": "Vizsgahatár és források",
-  "anchor": "hogyan-használd-a-tételkört",
+  "topic": "index",
+  "n": "00",
+  "topicTitle": "Bevezető",
+  "anchor": null,
   "also": []
  },
  {
@@ -184,7 +184,7 @@
   "term": "Útlefedettség",
   "definition": "A bejárással ténylegesen lefedett teljes végrehajtási utak aránya a vizsgált, megvalósítható utakhoz képest. Egy teljes út a döntések kimeneteinek sorrendjét is megőrzi. Ezért a teljes döntési lefedettség mellett is maradhat bejáratlan út.",
   "topic": "teszteles",
-  "n": "06",
+  "n": "05",
   "topicTitle": "Verifikáció, validáció és tesztelés",
   "anchor": "54-interaktív-gyakorlat--döntési-kimenetek-és-teljes-utak",
   "also": []
@@ -194,7 +194,7 @@
   "term": "V-modell",
   "definition": "Fejlesztési modell, amelynek bal oldali specifikációs és tervezési szintjeihez a jobb oldalon tesztelési szintek tartoznak.",
   "topic": "folyamatmodellek",
-  "n": "02",
+  "n": "01",
   "topicTitle": "Fejlesztési folyamatok és modellek",
   "anchor": "12-modellválasztás",
   "also": []
@@ -204,7 +204,7 @@
   "term": "Változáshatás-elemzés",
   "definition": "A módosítás miatt érintett követelmények, megvalósítási elemek és tesztek azonosítása.",
   "topic": "feladatbank",
-  "n": "09",
+  "n": "08",
   "topicTitle": "Ábrás feladatbank",
   "anchor": "b-követelmény-elfogadási-teszt-és-változáshatás",
   "also": []
