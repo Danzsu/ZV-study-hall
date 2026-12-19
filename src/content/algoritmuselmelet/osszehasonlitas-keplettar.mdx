@@ -1,0 +1,856 @@
+---
+title: "Összehasonlító táblázatok és képlettár"
+n: "09"
+order: 9
+minutes: 20
+objectives: ["A rendezési és keresési eljárások összevetése a stabilitás, a bemenet és a memóriaigény alapján.","Az adatszerkezet kiválasztása a domináns művelet és a garantált költség alapján.","A gráf bejárása, sorrendezése, párosítása és összekötése közötti különbség felismerése.","A legrövidebbút-eljárás kiválasztása a súlyok és a lekérdezések szerkezete alapján.","A döntési osztályok, a tanú és a redukció megkülönböztetése."]
+---
+
+import { SortingComparison } from '@/components/sequence-labs'
+import { SortingLab } from '@/components/sequence-labs'
+import { RadixSortLab } from '@/components/radix-sort-lab'
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Élszám vagy költség?">
+
+S-ből T-be egy közvetlen él költsége 9, egy kétélű alternatív út költsége 2 + 3. Melyiket adná az élszámot minimalizáló BFS, és melyik a kisebb összsúlyú út?
+
+Elakadtál? <LessonLink id="bsz2-grafalapok" anchor="melyik-feltételt-nézd-meg-először">BSz2 · A súly szerepe a módszerválasztásban</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Élszám vagy költség?">
+
+A BFS a közvetlen élt választaná. A kétélű út összsúlya 5, ezért súly szerint az a jobb.
+
+</Reveal>
+
+<ExamExample title="2. Egy drága művelet">
+
+Egy bővítés néha az egész tömböt átmásolja, miközben egy hosszú műveletsor összköltsége lineáris. Állandó lehet-e egy beszúrás amortizált költsége?
+
+Elakadtál? <LessonLink id="bsz2-algel-szamlalas" anchor="várható-költség-és-amortizált-költség">BSz2 · Várható és amortizált költség</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Egy drága művelet">
+
+Igen. Az összköltséget a műveletsor hosszával osztjuk el, így egy drága művelet mellett is lehet konstans az amortizált költség.
+
+</Reveal>
+
+<Block id="algel-osszehasonlitas-01-bekezdes-01">
+
+A döntést a kulcsok típusa, az eredeti sorrend megtartása és a rendelkezésre álló memória együtt határozza meg. Jelölje $b$ az egész kulcsok tartományának méretét, radixrendezésnél az alapot, $d$ pedig a feldolgozott számjegyek számát.
+
+</Block>
+
+| Tömbös eljárás | Legjobb idő | Legrosszabb idő | Átlag vagy várható idő | Stabilitás és segédtár |
+| --- | --- | --- | --- | --- |
+| Buborékos, korai leállással | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ egyenletes permutáción | Stabil szigorú cserével, $O(1)$ |
+| Beszúrásos | $\Theta(n)$ | $\Theta(n^2)$ | $\Theta(n^2)$ egyenletes permutáción | Stabil szigorú eltolással, $O(1)$ |
+| Összefésüléses, korai kihagyás nélkül | $\Theta(n\log n)$ | $\Theta(n\log n)$ | $\Theta(n\log n)$ | Stabil balról oldott egyezéssel, $\Theta(n)$ |
+| Gyorsrendezés, kétutas partícióval | $\Theta(n\log n)$ | $\Theta(n^2)$ | $\Theta(n\log n)$ véletlen pivottal és különböző kulcsokkal | A helyben cserélő változat instabil. Egyszerű rekurzióval $O(n)$ verem, várhatóan $O(\log n)$ az előbbi feltételekkel |
+| Kupacos, iteratív lesüllyesztéssel | $\Theta(n)$ azonos kulcsok és azonnal leálló lesüllyesztés mellett | $\Theta(n\log n)$ | $O(n\log n)$ | Instabil, $O(1)$ |
+| Leszámláló, a rekordokat megőrző változat | $\Theta(n+b)$ | $\Theta(n+b)$ | $\Theta(n+b)$ | Stabil, ha kulcsonként megőrzi a sorrendet, $\Theta(n+b)$ |
+| LSD radix, stabil leszámláló menetekkel | $\Theta(d(n+b))$ | $\Theta(d(n+b))$ | $\Theta(d(n+b))$ | Stabil minden menet stabilitása mellett, $\Theta(n+b)$ |
+
+Az egyenletes permutáció különböző kulcsokat feltételez. Sok egyező kulcsnál a kétutas Lomuto-partíció véletlen pivot mellett is rendre csak egy rekorddal zsugorodhat. A buborékos változatot kiegészítő példaként tárgyaljuk. <SourceLink id="algel-sorting-formulas-mit">MIT – rendezési futásidők</SourceLink> <SourceLink id="algel-counting-radix-mit">MIT – leszámláló és radixrendezés</SourceLink>
+
+### Futtasd egymás mellett a rendezéseket
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Műveletszámlálás" variant="highlight">Műveletszámlálás</Term>. Két tervet azonos bemeneten és azonos mértékegységben mérj. Az összehasonlítás, csere és memóriaigény külön mutató.
+
+</Callout>
+
+<Block id="algel-osszehasonlitas-01-bekezdes-02">
+
+Azonos kulcsú, eltérő címkéjű rekordokon hasonlítsd össze a kimenetet. Jegyezd fel, hol cserélődhet fel a két azonos kulcsú rekord.
+
+</Block>
+
+<SortingComparison client:visible />
+
+| Keresés | Előfeltétel | Legrosszabb idő | Ismétlődő kulcs |
+| --- | --- | --- | --- |
+| Lineáris | Tetszőleges sorrend | $\Theta(n)$ | Balról indulva az első találat |
+| Bináris, iteratív | Rendezett tömb, konstans idejű indexelés | $\Theta(\log(n+1))$ | A találat lehet belső példány. Az elsőhöz bal határt keresünk. |
+
+Mindkettő $O(1)$ segédtárral megoldható. Egy rendezetlen tömb egyszeri átnézése lineáris. Változatlan tömbön $q$ lekérdezésnél az egyszeri összehasonlító rendezéssel a teljes idő $O(n\log n+q\log(n+1))$, keresésenkénti átnézéssel $O(qn)$. <SourceLink id="algel-binary-search-bme">BME – bináris keresés</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+- <LessonLink id="bsz2-grafalapok">Irány, elérhetőség, séta, út és kör</LessonLink>
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+
+## Összehasonlítás: melyik szerkezet mire jó?
+
+
+### Összehasonlítás: melyik szerkezet mire jó?
+
+| Szerkezet | Elsődleges művelet | Idő és előfeltétel |
+| --- | --- | --- |
+| Indexelhető tömb | Pozíció szerinti olvasás | $\Theta(1)$. Középre beszúrásnál az eltolás legrosszabb esetben $\Theta(n)$. |
+| Egyláncú lista | Beszúrás egy ismert előd után | $\Theta(1)$. Az előd vagy egy kulcs felkutatása a fej felől $O(n)$. |
+| Bináris keresőfa | Kulcskeresés, beszúrás, törlés | $O(h)$, és kiegyensúlyozás nélkül $h$ lehet lineáris. |
+| 2–3-fa, piros-fekete fa | Rendezett szótár | Mindhárom szótárművelet $O(\log(n+1))$ legrosszabb esetben az invariánsok fenntartása mellett. |
+| B-fa | Rendezett szótár lapokra bontott tárolón | $O(\log_t(n+1))$ laphozzáférés teljes méretnél, ha $t\ge 2$ a minimális fokszám. A lapon belüli CPU-költség külön mérőszám. |
+| Bináris minimumkupac | Minimum olvasása és kivétele | Minimumolvasás $\Theta(1)$, beszúrás és kivétel $O(\log(n+1))$. Tetszőleges kulcs helye lineáris keresést igényelhet. |
+| Láncolt hash-tábla | Pontos egyezés | Egyenletes hasheléssel $O(1+\alpha)$ várható keresés, ahol $\alpha$ az elemszám és a rekeszszám hányadosa. Rossz ütközéseknél $O(n)$. |
+| Nyílt címzés | Pontos egyezés | Egyenletes próbálás és 1-től korlátosan elválasztott foglaltság mellett várható $O(1)$. A törölt jelölők a sikertelen keresés útjában maradnak. Legrosszabb esetben $O(M)$ próbálkozás kell $M$ cellán. |
+
+#### Műveletből válassz
+
+<Block id="algel-osszehasonlitas-02-bekezdes-01">
+
+Egy eseményfeldolgozóhoz minimumkupac illik, ha mindig a legkorábbi időbélyegű eseményt veszi ki. Egy dátum szerinti intervallumokat listázó katalógushoz rendezett fa illik: megkereshető az alsó határ, majd sorban bejárható a tartomány. Lapokra tárolt nagy indexnél a B-fa a lapműveleteket mérsékli. Egy rendszám szerinti pontos egyezéshez a hash-tábla jó választás, ha a terhelés és az ütközések kezeltek.
+
+</Block>
+
+A kiegyensúlyozás és a terhelés fogalmának háttere. <SourceLink id="algel-bfa-bme">BME – B-fa</SourceLink> <SourceLink id="algel-hash-chaining-mit">MIT – láncolt hash-táblák</SourceLink> <SourceLink id="algel-open-addressing-mit">MIT – nyílt címzés</SourceLink>
+
+## Összehasonlítás: bejárás és optimalizálás
+
+
+### Összehasonlítás: bejárás és optimalizálás
+
+<Block id="algel-osszehasonlitas-03-bekezdes-01">
+
+Szomszédsági listával, $n$ csúcsra és $m$ élre az alábbi idők adódnak. Egy teljes bejárás minden komponensen végigmegy.
+
+</Block>
+
+| Cél | Eljárás és feltétel | Idő |
+| --- | --- | --- |
+| Elérhetőség és minimális élszám | BFS, a sor növekvő távolság szerint adja ki a csúcsokat | $O(n+m)$ |
+| Bejárási erdő, ciklus- és lezárási információ | DFS, megfelelő színezéssel vagy állapotjelzéssel | $O(n+m)$ |
+| Függőségek érvényes sorrendje | Topologikus rendezés, irányított körmentes gráfon | $O(n+m)$ |
+| Legnagyobb elemszámú párosítás | Páros gráfban ismételt javítóút, sikertelen keresésig | $O(n(n+m))$ egyszerű keresésekkel |
+| Legkisebb súlyú összekötés | Kruskal, súlyozott irányítatlan gráfon. Komponensenként feszítőfát ad. | $O(m\log n)$ egyszerű összefüggő gráfon, méret szerinti halmazegyesítéssel, $n\ge 2$ |
+
+<Block id="algel-osszehasonlitas-03-bekezdes-02">
+
+Szomszédsági mátrixszal egy teljes BFS vagy DFS minden csúcshoz végignézi mind az $n$ lehetséges szomszédot, így $\Theta(n^2)$ az idő. Párosításban a javítóút éleinek státuszát megfordítva a párosítás pontosan egy éllel nő. Az aktuálisan szabad élek egyszeri mohó felvétele megakadhat a maximum előtt.
+
+</Block>
+
+<Block id="algel-osszehasonlitas-03-bekezdes-03">
+
+**Példa.** A háromszögön $AB=3$, $BC=4$, $AC=6$. Kruskal az $AB$ és $BC$ élt választja, így az összsúly $7$. Ezen a fán $A$ és $C$ távolsága $7$, az eredeti gráfban a közvetlen $AC$ éllel $6$. A két eljárás más mennyiséget optimalizál.
+
+</Block>
+
+<SourceLink id="algel-bsz2-javitout">BME – javítóutas párosítás</SourceLink> <SourceLink id="algel-kruskal-bme">BME – Kruskal algoritmusa</SourceLink> <SourceLink id="algel-mit-graftarolas">MIT – gráftárolás</SourceLink>
+
+## Összehasonlítás: melyik legrövidebbút-eljárás?
+
+
+### Összehasonlítás: melyik legrövidebbút-eljárás?
+
+<Block id="algel-osszehasonlitas-04-bekezdes-01">
+
+$\delta(s,v)$ legyen az $s$ forrásból $v$-be vezető utak minimális összsúlya. Először a források számát, a súlyok előjelét és az esetleges körmentességet ellenőrizd.
+
+</Block>
+
+| Bemenet, feladat | Eljárás | Idő és tárolás |
+| --- | --- | --- |
+| Egységnyi súly, egy forrás | BFS | $O(n+m)$ listás tárolással |
+| Irányított körmentes gráf, akár negatív él, egy forrás | Relaxálás topologikus sorrendben | $O(n+m)$ listás tárolással |
+| Nemnegatív élek, egy forrás | Dijkstra | $O((n+m)\log(n+1))$ listával és indexelt bináris kupaccal, $O(n^2+m)$ tömbös minimumkereséssel |
+| Negatív élek is lehetnek, egy forrás | Bellman–Ford | $O(n+nm)$ éllistás, helyben relaxáló változattal. Egy további menet jelzi a forrásból elérhető negatív kör hatását. |
+| Minden rendezett csúcspár, negatív élek is lehetnek | Floyd–Warshall | $\Theta(n^3)$ idő, $\Theta(n^2)$ mátrixtár |
+
+<Block id="algel-osszehasonlitas-04-bekezdes-02">
+
+Súlyozott gráfon az él darabszáma más célfüggvény. Ha $s\to a$ költsége $2$, $a\to t$ költsége $3$, és $s\to t$ költsége $8$, súly szerint az $s,a,t$ út a jobb, összesen $5$-tel. Ez egy DAG, ezért elég a topologikus relaxálás is.
+
+</Block>
+
+<Block id="algel-osszehasonlitas-04-bekezdes-03">
+
+Floyd–Warshall után a negatív $D_{kk}$ olyan $k$ csúcsot jelöl, amelyből elérhető egy visszajutást is engedő negatív kör. Ha $i$ eléri $k$-t, és $k$ eléri $j$-t, akkor az $i,j$ párhoz nincs véges minimum: a kör ismétlésével tetszőlegesen csökkenthető az összsúly. Az érintettséget az elérhetőség alapján külön jelöljük.
+
+</Block>
+
+<SourceLink id="algel-mit-sulyozott-utak">MIT – súlyozott legrövidebb utak</SourceLink> <SourceLink id="algel-floyd-illinois">University of Illinois – Floyd–Warshall</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-szelessegi-bejaras">Szélességi bejárás és éltávolság</LessonLink>
+- <LessonLink id="bsz2-dijkstra">Relaxálás és Dijkstra feltétele</LessonLink>
+- <LessonLink id="bsz2-negativ-elsulyok">Negatív él, negatív kör és DAG</LessonLink>
+
+## Összehasonlító fogalomtár
+
+
+### Összehasonlító fogalomtár
+
+| Fogalom | Mit kell megmutatni? |
+| --- | --- |
+| P | Döntési algoritmus, amely minden bemeneten a kódolt hossz polinomjában megáll. |
+| NP | Az igen-példányhoz létezik polinom hosszú tanú. Determinisztikus polinomidőben ellenőrizhető, és egyetlen nem-példányhoz sem fogadható el tanú. |
+| coNP | A komplementernyelv NP-beli. Az eredeti feladat nem-példányaihoz adható ellenőrizhető tanú. |
+| NP-nehéz | Minden NP-beli döntési feladat polinomidőben visszavezethető rá. A nehézség bizonyításához elég egy ismert NP-teljes feladatból redukálni. |
+| NP-teljes | Az NP-tagság és az NP-nehézség egyaránt teljesül. |
+| Pszeudopolinomiális | A futásidő valamely számszerű paraméter értékében polinomiális lehet, miközben a bináris bemenethosszban exponenciális. |
+
+<Block id="algel-osszehasonlitas-05-bekezdes-01">
+
+Ha $A\le_p B$, akkor egy $B$-döntő algoritmussal eldönthetjük $A$-t: kiszámítjuk $f(x)$-et, majd a $B$-döntőnek adjuk. Egy bizonyításban mindkét irány kell az $x\in A\Leftrightarrow f(x)\in B$ állításhoz. A komplementálás az igen és nem példányok cseréje ugyanazon bemenettéren. A $P\subseteq NP\cap coNP$ tartalmazás ismert, a $P=NP$ kérdés nyitott.
+
+</Block>
+
+<Block id="algel-osszehasonlitas-05-bekezdes-02">
+
+**Nagyságrendi minta.** Ha a kapacitás $C=2^{20}$, a kapacitás kódja 21 bitből áll, egy $C+1$ oszlopos táblának viszont 1 048 577 oszlopa van. A különbség magyarázza a 0–1 hátizsák szokásos $O(nC)$ algoritmusának minősítését.
+
+</Block>
+
+<SourceLink id="algel-np-ellenorzo-mit">MIT – polinomiális ellenőrzés</SourceLink> <SourceLink id="algel-np-redukcio-bme">BME – polinomidejű visszavezetés</SourceLink> <SourceLink id="algel-knapsack-complexity-mit">MIT – a hátizsákfeladat futásideje</SourceLink>
+
+## Problémakatalógus gráfos feladatokhoz
+
+
+### Problémakatalógus gráfos feladatokhoz
+
+<Block id="algel-osszehasonlitas-06-bekezdes-01">
+
+A tanú oszlop megadja, mit elég egy igen-válasz ellenőrzéséhez bemutatni. A táblázat egyszerű irányítatlan gráfról szól, a Hamilton-feladatok irányított változataiban az élek irányát is ellenőrizni kell.
+
+</Block>
+
+| Döntési feladat | A tanú ellenőrzése |
+| --- | --- |
+| 2-színezhetőség | Adj színt minden csúcshoz, és ellenőrizd az élek két végét. BFS-rétegezéssel polinomidőben megoldható. |
+| 3-színezhetőség | Ugyanez három megengedett színnel. Az általános döntési feladat NP-teljes. |
+| $k$ méretű független halmaz | Adj $k$ különböző csúcsot. A kiválasztottak között egyetlen él sem lehet. |
+| $k$ méretű klikk | Adj $k$ különböző csúcsot. Minden kiválasztott csúcspár között kell él. |
+| Hamilton-út | Adj permutációt az összes csúcsra. Minden egymást követő pár szomszéd. |
+| Adott végpontú Hamilton-út | Az út feltételein túl ellenőrizd a kezdő- és végcsúcsot. |
+| Hamilton-kör | Az út feltételein túl ellenőrizd a visszazáró élt is, szokásosan legalább három csúccsal. |
+| Részgráf-izomorfia | Adj injektív csúcsleképezést, amely a minta éleit megőrzi. Indukált változatban a hiányzó éleket is meg kell őrizni. |
+
+<Block id="algel-osszehasonlitas-06-bekezdes-02">
+
+**Minta.** Az $a,b,c,d$ csúcsú úton a Hamilton-út sorrendje $a,b,c,d$. Hamilton-körhöz hiányzik a $da$ él. A komplementerben $a$ és $c$ szomszéd, mert az eredeti gráfban független párt alkotnak. Általánosan a $k$ csúcsú független halmazból $k$ csúcsú klikk lesz a komplementerben. Euler-bejárásnál az élek egyszeri használata a feltétel; egy csúcs többször is előfordulhat.
+
+</Block>
+
+<SourceLink id="algel-bme-np-grafos">BME – gráfos döntési feladatok</SourceLink> <SourceLink id="algel-mit-klikk">MIT – klikk</SourceLink>
+
+## Problémakatalógus halmazokhoz és számokhoz
+
+
+### Problémakatalógus halmazokhoz és számokhoz
+
+| Feladat | Bemenet és az igen-válasz feltétele |
+| --- | --- |
+| Háromdimenziós párosítás | Három azonos méretű diszjunkt halmazból megadott hármasok. Tökéletes párosításnál mindhárom halmaz minden elemét pontosan egyszer használja a kiválasztás. |
+| Pontos fedés hármasokkal (X3C) | Egy $3q$ méretű alaphalmaz és háromelemű részhalmazai. Pontosan $q$ olyan részhalmaz kell, amelyek diszjunktak és lefednek mindent. |
+| Részhalmazösszeg | Adott egész számokból és célösszegből válassz indexhalmazt, amely pontosan a célösszeget adja. Azonos értékű elemek külön indexei külön választhatók. |
+| Partíció | Az összes megadott szám példányát oszd két diszjunkt, egyenlő összegű részre. |
+| 0–1 hátizsák döntési változata | Minden tárgynak súlya és értéke van. Kiválasztható-e legfeljebb $C$ súlyú, legalább $V$ értékű részhalmaz? |
+| Ládapakolás döntési változata | Minden tárgyat rendelj hozzá a legfeljebb $k$ darab, egyenként $C$ kapacitású láda egyikéhez. |
+| Egészértékű lineáris megengedettség | Adj egész megoldásvektort, amely az összes megadott lineáris korlátot kielégíti. |
+
+<Block id="algel-osszehasonlitas-07-bekezdes-01">
+
+**Minta.** A $2,3,7$ számokból az $5$ célösszeg előáll a $2$ és $3$ választásával. Ugyanezeket a számokat nem lehet egyenlő összegű részekre bontani: a teljes összeg $12$, de nincs $6$ összegű részhalmaz. Két $6$ kapacitású ládába se férnek el, mert a $7$ súlyú elem önmagában túllépi a láda kapacitását.
+
+</Block>
+
+<Block id="algel-osszehasonlitas-07-bekezdes-02">
+
+Egy nemnegatív részhalmazösszeg-feladatból hátizsákpéldány készíthető: azonos súlyt és értéket adunk minden tárgyhoz, majd a célösszeget állítjuk be maximális súlynak és minimális értéknek. Mindkét korlát egyszerre csak a pontos összegnél teljesül.
+
+</Block>
+
+<SourceLink id="algel-bme-np-lefedes">BME – pontos lefedés</SourceLink> <SourceLink id="algel-bme-np-gyakorlat-harmas">BME – háromdimenziós párosítás</SourceLink> <SourceLink id="algel-ilp-papadimitriou">Papadimitriou – egészértékű lineáris programozás</SourceLink>
+
+## Összehasonlítás és gyakori hibák
+
+
+### Összehasonlítás és gyakori hibák
+
+| Minta | Állapot | Perem, költség és tipikus hiba |
+| --- | --- | --- |
+| Pascal-tábla | $P[i,j]=\binom{i}{j}$, $0\le j\le i$ | $P[i,0]=P[i,i]=1$. Belső cella a bal felső és felső összege. Az első $n+1$ sorban $\Theta(n^2)$ összeadási művelet. |
+| Leghosszabb közös részsorozat | $L[i,j]$ az $i$ és $j$ hosszú prefix közös részsorozatának maximális hossza | Üres prefixszel $0$. Egyezéskor az átló adja az előzményt. Eltéréskor a felső és bal cella maximuma. |
+| Szerkesztési távolság | $D[i,j]$ az első $i$ jel átalakításának költsége az első $j$ jellé | Egységköltségnél a perem $i$ vagy $j$. Az átló csak egyezéskor ingyenes. |
+| 0–1 hátizsák | $K[i,c]$ az első $i$ tárgyból elérhető legjobb érték legfeljebb $c$ összsúllyal | $K[0,c]=0$, pozitív tárgysúlyokkal $K[i,0]=0$. Az adott tárgy kihagyása és megengedett felvétele között maxot veszünk. $O(n(C+1))$ idő. |
+
+<Block id="algel-osszehasonlitas-08-bekezdes-01">
+
+LCS és szerkesztési távolság esetén $O((m+1)(n+1))$ táblacella szükséges a teljes táblához. Ha csak az érték kell, elegendő egy előző és egy aktuális sor. A konkrét megoldás visszafejtéséhez a döntések tárolása vagy újbóli kiszámítása kell.
+
+</Block>
+
+<Block id="algel-osszehasonlitas-08-bekezdes-02">
+
+**Egy sor helyben.** Pascalnál az előző sor belső értékei jobbról balra olvashatók biztonságosan. Ha a negyedik sorból, $[1,4,6,4,1]$, balról jobbra indulsz, $j=1$-nél már $5$-öt írsz. Így $j=2$-nél hibásan $6+5=11$ adódik a helyes $6+4=10$ helyett.
+
+</Block>
+
+<Block id="algel-osszehasonlitas-08-bekezdes-03">
+
+0–1 hátizsáknál a kapacitás csökkenő bejárása ugyanezért szükséges. Egyetlen $(w,v)=(2,3)$ tárgynál, $C=4$ esetén növekvő sorrendben előbb $K[2]=3$, majd ebből $K[4]=6$ adódna: ugyanaz a tárgy kétszer szerepelne. Csökkenő bejárással a helyes eredmény $K[4]=3$.
+
+</Block>
+
+<SourceLink id="algel-dp-method-mit">MIT – dinamikus programozás</SourceLink> <SourceLink id="algel-pascal-mit">MIT – binomiális együtthatók</SourceLink> <SourceLink id="algel-knapsack-mit">MIT – a 0–1 hátizsákfeladat</SourceLink>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+Egy vizsgaválaszban nevezd meg a bemenetet, az eljárást és az invariánst. Az időigényhez mondd meg a tárolást és azt is, mely paramétereket használod. A döntési feladatokhoz fogalmazd meg a kérdést igen–nem alakban, és mondd el, mit ellenőriznél a tanún.
+
+</Summary>
+
+### Gondold végig
+
+1. Egy ügyféllistában a regisztráció ideje szerinti sorrend adott. Kategóriára rendezed úgy, hogy kategórián belül az időrend megmaradjon. Milyen feltétel kell az összefésüléshez?
+2. Egy szolgáltatási gráf körmentes, egyik élköltsége negatív, és csak egy forrásból kérünk távolságot. Melyik feldolgozási sorrend ad helyes választ?
+3. Ismert, hogy $X$ NP-teljes. Melyik irányú redukciót kell megadni $Y$ NP-nehézségéhez?
+4. Egyetlen 3 súlyú és 5 értékű tárgy mellett, 6-os kapacitásig mit számolna a növekvő kapacitású egytömbös hátizsák-DP?
+
+<Reveal title="A négy minta megoldása">
+1. Stabil rendezés kell. Egyenlő kategóriánál az összefésülés a bal rész elemeit választja előbb.
+2. Topologikus sorrendben relaxálhatunk. Mire egy csúcsra sor kerül, a lehetséges bejövő éleit már feldolgoztuk.
+3. $X\le_p Y$. Így $Y$ megoldása az ismerten nehéz $X$-et is megoldaná.
+4. A 3-as helyre $5$ kerül, majd ezt a 6-os hely kiszámítása újra felhasználja, így hibásan $10$ adódik. A helyes optimum $5$.
+</Reveal>
+
+### Szóbeli felkészülés
+
+<ExamExample title='Önálló szóbeli gyakorlat'>
+
+<Block id="algel-osszehasonlitas-09-bekezdes-01">
+
+Válassz két összevethető eljárást, adj egy kis bemenetet, amelyen eltér a választásuk vagy az eredményük, majd vezesd le az eltérés okát. Jó példa egy pozitív súlyú háromszög feszítőfája és forrásból vett legrövidebbút-fája, vagy egy-két ismétlődő kulcsú rekord rendezése.
+
+</Block>
+
+<SourceLink id="algel-mit-sulyozott-utak">MIT – súlyozott legrövidebb utak</SourceLink>
+
+</ExamExample>
+
+### Fejezetvégi kérdés
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Képlet alkalmazási feltétele" variant="highlight">Képlet alkalmazási feltétele</Term>. A képlet mellé írd oda, hogy átlagos vagy legrosszabb esetet ad, és mit jelentenek a változók. Egységellenőrzéssel szűrd ki a rossz választ.
+
+</Callout>
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Kiválasztás vagy sorrend?">
+
+Öt különböző elemből kettőt választunk. Hány lehetőség van, ha csak az számít, melyik kettőt választottuk?
+
+Elakadtál? <LessonLink id="bsz2-algel-szamlalas" anchor="rendezési-kimenetek-és-pascal">BSz2 · Binomiális együttható</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Kiválasztás vagy sorrend?">
+
+$\binom{5}{2}=10$. Ha a sorrend is számítana, 20 lehetőség lenne, mert minden pár kétféleképpen rendezhető.
+
+</Reveal>
+
+<ExamExample title="2. A képlet feltétele">
+
+Egy teljesen kitöltött bináris fa magassága 2. Hány csúcsa van? Lehet-e ugyanilyen magas bináris fa csak három csúccsal?
+
+Elakadtál? <LessonLink id="bsz2-algel-fak" anchor="ugyanaz-a-fa-három-nézőpontból">BSz2 · Famagasság és csúcsszám</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · A képlet feltétele">
+
+A kitöltött fában 7 csúcs van. Egy háromcsúcsú lánc is 2 magas, így a magasság egyedül nem határozza meg a méretet.
+
+</Reveal>
+
+<Block id="algel-keplettar-01-bekezdes-01">
+
+A Képlettárban a jelölés mellett az is szerepel, mit számolunk. Egy ciklus iterációszáma, egy gráf élvizsgálatainak száma és egy egész szám bithossza különböző mérték.
+
+</Block>
+
+| Képlet | Használati feltétel |
+| --- | --- |
+| F1.1. $f\in O(g)$, ha $\lvert f(n)\rvert\le c\lvert g(n)\rvert$ | Ugyanaz a $c>0$ érvényes minden $n\ge n_0$ esetén. |
+| F1.2. $f\in\Omega(g)$, ha $\lvert f(n)\rvert\ge c\lvert g(n)\rvert$ | Szükséges egy rögzített pozitív konstans és egy küszöb. |
+| F1.3. $f\in\Theta(g)$, ha $c_1\lvert g(n)\rvert\le\lvert f(n)\rvert\le c_2\lvert g(n)\rvert$ | A két pozitív konstans ugyanattól a küszöbtől alkalmazható. |
+| F1.4. $\sum_{i=1}^{n}i=n(n+1)/2$ | Rögzítsd, hogy a belső ciklus 0-tól vagy 1-től indul. |
+| F1.5. $n\le\sum_{j=0}^{\lfloor\log_2 n\rfloor}\lfloor n/2^j\rfloor<2n$ | $n$ pozitív egész. Az alsó korlát az első tagból, a felső a végtelen geometriai sorból adódik. |
+| F1.6. $\log_a n=(\log_2 n)/(\log_2 a)$ | Nagyságrendben az alaptól csak állandó szorzó függ, ha $a>1$ rögzített. |
+
+<Block id="algel-keplettar-01-bekezdes-02">
+
+**Minta.** Ha $n=10$, és egy fázis $\lfloor n/2^j\rfloor$ elemet jár be, a fázisok hossza $10,5,2,1$. Az összeg $18$, ami a fenti $[10,20)$ intervallumba esik. Egy háromszög alakú, $1$-től $10$-ig hosszabbodó ciklus ezzel szemben $55$ iterációt végez.
+
+</Block>
+
+<SourceLink id="algel-growth-mit">MIT – aszimptotikus nagyságrendek</SourceLink>
+
+<SourceLink id="algel-runtime-model-mit">MIT – a futásidő modellje</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+
+## Képlettár magyarázatokkal
+
+
+### Képlettár magyarázatokkal
+
+<Block id="algel-keplettar-02-bekezdes-01">
+
+Az alábbi képletekben $n$ a kulcsok száma. A döntési fa kérdései kétkimenetűek. A keresésnél egy középső pozíció feldolgozását számoljuk egy vizsgálatnak.
+
+</Block>
+
+| Képlet | Indoklás |
+| --- | --- |
+| F1. $C_{\max}(n)=\lfloor\log_2n\rfloor+1$ | Rendezett, nemüres tömbön a szokásos zárt intervallumos bináris keresésben egy vizsgálat után legfeljebb $\lfloor n/2\rfloor$ kulcs marad. $C_{\max}(0)=0$. |
+| F2. $S_{\max}(n)=n(n-1)/2$ | Különböző, csökkenő kulcsoknál a beszúrások $0,1,\dots,n-1$ korábbi rekordot tolnak. Csak az eltolásokat számoljuk. |
+| F3. $T(n)=2T(n/2)+\Theta(n)$ | $n=2^k$, $T(1)=\Theta(1)$, minden szinten lineáris az összefésülés összes munkája. Ez $\Theta(n\log n)$ időt ad $n\ge 2$ esetén. |
+| F4. $h\ge\lceil\log_2(n!)\rceil$ | Az $n!$ különböző bemeneti sorrend mindegyikéhez kell levél. Egy $h$ magasságú kétágú fa legfeljebb $2^h$ levelet ad. |
+
+<Block id="algel-keplettar-02-bekezdes-02">
+
+**Minta.** Hat különböző kulcs rendezésének döntési fájában legalább $720$ levél szükséges. A $2^9=512$ kevés és $2^{10}=1024$ elég levélhelyet ad, így az alsó korlát 10 összehasonlítás. Ugyanezen a hat rekordon a beszúrás akár $15$ tolást is végezhet. Ez külön művelet, így a két darabszám közvetlenül nem hasonlítható össze.
+
+</Block>
+
+<SourceLink id="algel-binary-search-bme">BME – bináris keresés</SourceLink>
+
+<SourceLink id="algel-insertion-mit">MIT – beszúrásos rendezés</SourceLink>
+
+<SourceLink id="algel-merge-mit">MIT – összefésüléses rendezés</SourceLink>
+
+<SourceLink id="algel-comparison-lower-bound-mit">MIT – az összehasonlító rendezés alsó korlátja</SourceLink>
+
+## Képlettár: kulcstartomány és inverziók
+
+
+### Képlettár: kulcstartomány és inverziók
+
+#### F5–F7. Ládák és számjegyek
+
+Ha $n$ csomagot egy közvetlenül indexelhető, $b$ elemű kódtartomány szerint rendezel, minden csomagot elhelyezel, és az üres ládákat is végigveszed. Ezzel $\Theta(n+b)$ műveletet számolsz. A rekordok számában akkor lineáris ez a változat, ha $b=O(n)$. Csak a ténylegesen előforduló kódok száma alapján nem lehet kihagyni a teljes tartomány bejárását. <SourceLink id="algel-sorting-formulas-mit" />
+
+<Block id="algel-keplettar-03-bekezdes-01">
+
+Az LSD radixrendezés ennek megfelelő stabil menetet végez a legkisebb helyi értéktől a legnagyobbig. Nulla és $K$ közti egész kulcsoknál, $b\ge2$ alappal, a maximális számjegyszám $d=\lfloor\log_b K\rfloor+1$ ($K\ge1$). Ha $K=0$, minden kulcs egyforma. Állandó idejű számjegykinyeréssel:
+
+</Block>
+
+$$
+T_{\mathrm{radix}}=\Theta(d(n+b)),\qquad S_{\text{segéd}}=O(n+b).
+$$
+
+<Block id="algel-keplettar-03-bekezdes-02">
+
+A segédtömb és a ládák helye minden menetben újrahasználható. A tízes alapú saját példában a kisebb kulcsot 041 alakban kezeljük.
+
+</Block>
+
+| Menet | Eredmény |
+| --- | --- |
+| Bemenet | 312, 204, 112, 041, 203 |
+| Egyesek | 041, 312, 112, 203, 204 |
+| Tízesek | 203, 204, 312, 112, 041 |
+| Százasok | 041, 112, 203, 204, 312 |
+
+<Block id="algel-keplettar-03-bekezdes-03">
+
+A tízesek szerint 203 és 204 egy ládába kerülnek. A sorrendjük az egyesek szerinti menet eredményét őrzi meg. A harmadik menet ugyanezt teszi az alacsonyabb két számjegy rendezésével.
+
+</Block>
+
+<RadixSortLab client:visible initialValues="312, 204, 112, 41, 203" />
+
+#### F8. Inverziók és tényleges tolások
+
+<Block id="algel-keplettar-03-bekezdes-04">
+
+A szigorú inverzió olyan korábban és később álló elempár, amelyikben a korábbi kulcs nagyobb. A jobbra toló beszúrásos rendezés pontosan egyszer tolja át egymáson az ilyen párokat. Az $n$ elem feldolgozásához szükséges alapmunka mellett ezért $I(A)$ tolást számolunk.
+
+</Block>
+
+$$
+T_{\text{beszúró}}=\Theta(n+I(A)).
+$$
+
+<SortingLab client:visible initial="insertion" initialValues="5, 2, 5, 1, 4" />
+
+<Reveal title="Számold meg az inverziókat">
+
+Az $[5,2,5,1,4]$ bemenet első 5-öse három kisebb kulcs előtt áll. A 2-es egy kisebb kulcs előtt, a második 5-ös két kisebb kulcs előtt áll. A többi elem hozzájárulása nulla. Összesen $3+1+2=6$ inverzió és hat tolás történik. Az egyenlő kulcsok párja kimarad a szigorú számlálásból.
+
+</Reveal>
+
+## Képlettár — kupacos rendezés
+
+
+### Képlettár — kupacos rendezés
+
+<Block id="algel-keplettar-04-bekezdes-01">
+
+A maximumkupac alakja teljes bináris fa, az utolsó szintet balról töltjük. A szülő kulcsa egyik közvetlen gyereke kulcsánál sem kisebb. Így a gyökér az aktív rész maximuma, a tömb többi elemére a szülő és gyerek közötti feltétel érvényes.
+
+</Block>
+
+#### F9. Építés és válogatás
+
+Építéskor az utolsó belső indextől haladunk a gyökérig. Az éppen javított csúcs gyerekei alatt már teljesül a kupacfeltétel. A csúcsot a nagyobb gyerekkel cseréljük addig, amíg a helyi feltétel helyreáll. Az alacsony részfákból sok van, így a magasságok összege $n$-nel arányos felső becslést ad. Az építés minden belső csúcsot megvizsgál, ezért $\Theta(n)$. Ha külön-külön illesztjük be az elemeket, növekvő kulcsoknál minden új maximum a gyökérig jut. Ennél az építési módnál a legrosszabb összköltség $\Theta(n\log n)$. <SourceLink id="algel-heap-formulas-mit" />
+
+<Block id="algel-keplettar-04-bekezdes-02">
+
+A példában hat rekordon dolgozunk. A táblázat minden sora az adott művelet teljes visszasüllyesztése utáni állapot.
+
+</Block>
+
+| Művelet | Aktív kupac vagy bemenet | Végleges jobb oldali rész |
+| --- | --- | --- |
+| Kiindulás | 4, 11, 7, 2, 9, 5 | üres |
+| Alulról épített kupac | 11, 9, 7, 2, 4, 5 | üres |
+| Első maximum helyre kerül | 9, 5, 7, 2, 4 | 11 |
+| Második maximum helyre kerül | 7, 5, 4, 2 | 9, 11 |
+| Rendezés vége | üres | 2, 4, 5, 7, 9, 11 |
+
+<SortingLab client:visible initial="heap" initialValues="4, 11, 7, 2, 9, 5" />
+
+<Block id="algel-keplettar-04-bekezdes-03">
+
+Minden kivételnél a gyökér az aktív rész utolsó elemével cserél helyet. Ezután az aktív rész eggyel rövidebb. Egy javítás legfeljebb $O(\log n)$, és legfeljebb $n-1$ kivételre van szükség. Ez $O(n\log n)$ felső korlát. Mivel az eljárás összehasonlítással rendez tetszőleges különböző kulcsokat, a döntési fás alsó korlát miatt a legrosszabb eseti idő $\Theta(n\log n)$.
+
+</Block>
+
+<Block id="algel-keplettar-04-bekezdes-04">
+
+A táblázat két oszlopa ugyanannak a tömbnek két szakasza. Iteratív visszasüllyesztéssel csak néhány index és egy cserehely szükséges. A segédtár ezért $\Theta(1)$. Rekurzív süllyesztésnél a hívási vermet külön kell számolni.
+
+</Block>
+
+<Reveal title="Miben más a keresőfa?">
+
+A maximumkupacban az inorder bejárás általában nem rendezett. Bináris keresőfában minden csúcs bal oldali kulcsai kisebbek, a jobb oldaliak nagyobbak, ezért különböző kulcsoknál az inorder bejárás rendezett. A kupacos rendezés a gyökér ismételt kivételére épít.
+
+</Reveal>
+
+## Képlettár I. – fák és kupacok
+
+
+### Képlettár I. – fák és kupacok
+
+#### F3.1–F3.3. Három keresőfa, három számolási konvenció
+
+| Szerkezet | Mit számolunk? | Kereséshez használható tény |
+| --- | --- | --- |
+| Bináris keresőfa | $n$ kulcs, a magasság $h$ él a gyökértől a legmélyebb kulcsig. | Egy keresés egyetlen lefelé vezető úton legfeljebb $h+1$ kulcsot vizsgál. Egy elágazás nélküli fában $h=n-1$. |
+| Levélorientált 2–3 fa | $n$ rekordlevél, mindegyik mélysége $h$. | Szintenként kétszeres és háromszoros elágazás közé esünk, ezért $2^h\le n\le3^h$. |
+| Piros-fekete fa | $n$ kulcsos belső csúcs, magasság a legmélyebb NIL-levélig. | Két piros csúcs nem követi egymást és minden út fekete mélysége azonos. A magasság legfeljebb $2\log_2(n+1)$. |
+
+A 2–3 fás egyenlőtlenségben a belső útjelzők nem rekordok. A piros-fekete fában a NIL-levelek számítanak az út hosszába, a kulcsok számába nem. <SourceLink id="algel-two-three-formulas-bme" /> <SourceLink id="algel-red-black-height-mit" />
+
+#### F3.4–F3.6. A kupac tömbalakja és építési korlátja
+
+<Block id="algel-keplettar-05-bekezdes-01">
+
+Nullától indexelve az $i$ csúcs gyerekei $2i+1$ és $2i+2$, amennyiben az index az aktív tömbrészben van. A szülő indexe $\lfloor(i-1)/2\rfloor$ az $i>0$ esetben. A $j$ él mély legbaloldalibb leszármazott indexe $2^j(i+1)-1$. Ezért egy $n$ elemű kupacban pontosan $\lfloor n/2^j\rfloor$ csúcs alatt van legalább $j$ él mély leszármazott.
+
+</Block>
+
+Egy csúcs süllyesztése nem lehet hosszabb saját részfája magasságánál. A teljes alulról építésnél az összes lehetséges lefelé lépést úgy korlátozzuk, hogy minden mélységhez megszámoljuk a megfelelő csúcsokat. <SourceLink id="algel-heap-formulas-mit" />
+
+$$
+h=\lfloor\log_2 n\rfloor,\qquad
+\sum_{j=1}^{h}\left\lfloor\frac{n}{2^j}\right\rfloor < n
+\quad(n\ge1).
+$$
+
+<Reveal title="218 rekord egy 2–3 fában és egy kupacban">
+
+A 2–3 fában $3^4<218\le3^5$, ezért legalább 5 él kell. Mivel $2^7\le218<2^8$, a magasság legfeljebb 7. A kupac alakjánál ugyanez az utóbbi egyenlőtlenség pontosan 7-es magasságot ad. A kupacépítés lehetséges lefelé lépéseinek felső korlátja $109+54+27+13+6+3+1=213$. Ez legfeljebb ennyi él menti haladás, a kulcsok összehasonlításait a süllyesztés lépésenként végzi.
+
+</Reveal>
+
+## Képlettár II. – hasítás és költségek
+
+
+### Képlettár II. – hasítás és költségek
+
+<Block id="algel-keplettar-06-bekezdes-01">
+
+A tábla mérete $M\ge1$. Nyílt címzésnél az itt használt próbasorrend az alappozíciótól visszafelé indul. A modulo eredmény mindig $0$ és $M-1$ közötti.
+
+</Block>
+
+| Képlet | Mire figyelj? |
+| --- | --- |
+| F3.7. $\alpha=n/M$ | Az élő rekordok és a cellák hányadosa. Láncolásban nagyobb is lehet egynél. |
+| F3.8. $p_i(k)=(h(k)-i)\bmod M$ | Lineáris próbálás, $i$ értéke 0-tól $M-1$-ig megy. |
+| F3.9. $p_i(k)=(h(k)-i\,d(k))\bmod M$ | Kettős hasításnál pontosan akkor érint minden cellát a sorozat, ha $\gcd(d(k),M)=1$. |
+| F3.10. $\mathbb E[T]=O(1+\alpha)$ | Láncolt tábla egyenletes hasheléssel és konstans idejű kulcsműveletekkel. |
+| F3.11. $\mathbb E[T]\le 1/(1-\alpha)$ | Sikertelen keresés egyenletes próbálási sorrend, $\alpha<1$ és törlési jelek nélküli állapot mellett. A lineáris próbálás csoportosulására külön elemzés kell. |
+| F3.12. $\sum_{i=0}^r M_i < M_r q/(q-1)$ | Pontos geometriai növelés, $M_i=M_0q^i$, $q>1$. Az újraméretezések összes költsége $O(M_r)$, ha minden érintett lépés várhatóan lineáris az adott kapacitásban. |
+
+<Block id="algel-keplettar-06-bekezdes-02">
+
+A váltakozó kvadratikus változat eltolásai $0,+1^2,-1^2,+2^2,-2^2,\dots$. Ha $M$ egy $4r+3$ alakú prím, a $(M-1)/2$ pozitív négyzet különböző nemnulla maradék. Ezek ellentettjei mind nemnégyzetek, ezért a nullával együtt minden cella pontosan egyszer szerepel az első $M$ próbában.
+
+</Block>
+
+<Block id="algel-keplettar-06-bekezdes-03">
+
+**Minta.** $M=12$, $h(k)=1$, $d(k)=8$ esetén a próbasor eleje $1,5,9,1$. A rekord csak három cellát érhet el, hiszen $\gcd(12,8)=4$. $d(k)=5$ esetén a relatív prím lépés 12 különböző cellát jár be.
+
+</Block>
+
+<SourceLink id="algel-hash-chaining-mit">MIT – láncolt hash-tábla</SourceLink>
+
+<SourceLink id="algel-open-addressing-mit">MIT – nyílt címzés</SourceLink>
+
+<SourceLink id="algel-hash-practice-bme">BME – hasítási gyakorlat</SourceLink>
+
+## Képlettár I. – szerkezet és párosítás
+
+
+### Képlettár I. – szerkezet és párosítás
+
+| Képlet | Szükséges feltétel |
+| --- | --- |
+| F4.1. $\sum_{v\in V}\deg(v)=2m$ | Irányítatlan gráf $m$ éllel. Irányított gráfban a be- és kifokok külön-külön $m$-re adódnak. |
+| F4.2. $m=n-c$ | Irányítatlan erdő $n$ csúccsal és $c$ komponenssel. Fánál $c=1$. Egyszerű, teljes gráfban minden csúcspár szomszéd, így $m=\binom n2$. |
+| F4.3. $d(v)=d(\pi(v))+1$ | Egy forrásból végzett BFS-ben $v$ a bejárási fa nemgyökér csúcsa, $\pi(v)$ a felfedező szülő. |
+| F4.4. $\operatorname{be}(u)<\operatorname{be}(v)<\operatorname{ki}(v)<\operatorname{ki}(u)$ | Egy időszámlálót használó DFS-ben ez pontosan akkor áll, ha $u$ valódi őse $v$-nek. |
+| F4.5. $M'=M\triangle E(P)$, $\lvert M'\rvert=\lvert M\rvert+1$ | $P$ alternáló egyszerű út, amelynek mindkét végpontja szabad. Az első és utolsó él $M$-en kívüli. |
+| F4.6. $\lvert M\rvert\le\lvert C\rvert$ | $C$ minden él legalább egyik végpontját tartalmazó csúcslefogás. A párosítás éleinek diszjunkt végpontjai külön lefogó csúcsokat igényelnek. |
+
+<Block id="algel-keplettar-07-bekezdes-01">
+
+Páros gráfban indulj a bal oldal szabad csúcsaiból, járd be balról jobbra a párosításon kívüli éleket, visszafelé a párosításéleket. Ha teljes kereséssel sincs javítóút, az elért csúcsok $Z$ halmazából $C=(L\setminus Z)\cup(R\cap Z)$ csúcslefogást kapunk, és $\lvert C\rvert=\lvert M\rvert$.
+
+</Block>
+
+<Block id="algel-keplettar-07-bekezdes-02">
+
+**Minta.** Legyen az élhalmaz $\{ax,ay,bx\}$ és $M=\{ax\}$. A $b,x,a,y$ út után $M'=\{bx,ay\}$. A két bal oldali csúcs lefog minden élt, ezért a kettes párosítás maximális számosságú.
+
+</Block>
+
+<SourceLink id="algel-bsz2-grafalapok">BME – gráfelméleti alapok</SourceLink>
+
+<SourceLink id="algel-mit-bfs">MIT – szélességi bejárás</SourceLink>
+
+<SourceLink id="algel-mit-dfs">MIT – mélységi bejárás</SourceLink>
+
+<SourceLink id="algel-bsz2-javitout">BME – párosítás és javítóút</SourceLink>
+
+## Képlettár II. – súlyozott utak
+
+
+### Képlettár II. – súlyozott utak
+
+<Block id="algel-keplettar-08-bekezdes-01">
+
+Legyen $w(u,v)$ az él súlya. Minimumfeladatban a kiinduló csúcs címkéje $0$, a többié $+\infty$. Utat csak elérhető elődcímkéből hosszabbítunk.
+
+</Block>
+
+| Képlet | Értelmezés |
+| --- | --- |
+| F4.7. $d(v)\gets\min(d(v),d(u)+w(u,v))$ | Egy ismert elődből próbálunk javítani. Szigorú javuláskor az elődmutató is frissíthető. |
+| F4.8. $D_k(v)=\min(D_{k-1}(v),\min_{u\to v}(D_{k-1}(u)+w(u,v)))$ | Bellman–Ford táblás változata, legfeljebb $k$ él. A jobb oldal végig az előző sorból olvas. |
+| F4.9. $d_{\min}(v)=\min_{u\to v}(d_{\min}(u)+w(u,v))$ | DAG, $v\ne s$. A topologikus sorrend minden elődöt előbb tárgyal. Az üres minimum $+\infty$. |
+| F4.10. $d_{\max}(v)=\max_{u\to v}(d_{\max}(u)+w(u,v))$ | DAG, $v\ne s$. Maximumnál a forrás kivételével $-\infty$ a kezdőérték és az üres maximum. |
+| F4.11. $\delta(s,t)=-\infty$ | Pontosan akkor, ha van $s$-ből elérhető negatív kör, amelyből $t$ is elérhető. |
+| F4.12. $F_k(i,j)=\min(F_{k-1}(i,j),F_{k-1}(i,k)+F_{k-1}(k,j))$ | Floyd–Warshall. A közbülső csúcsok köre az első $k$ csúcsra bővül. $F_0$ a direkt élek minimuma és az üres út lehetősége a főátlón. |
+
+<Block id="algel-keplettar-08-bekezdes-02">
+
+**Minta.** $s\to a$ költsége $5$, $a\to t$ költsége $-4$, $s\to t$ költsége $3$. Bellman–Ford első, előző sorból számolt lépésében $D_1(t)=3$. A másodikban az $a$ előddel $D_2(t)=\min(3,5-4)=1$. Floydnál az $a$ közbülső csúcs engedélyezése ugyanígy 3-ról 1-re csökkenti a cellát. A DAG topologikus feldolgozása ugyanezt egyetlen végigjárással adja.
+
+</Block>
+
+<Block id="algel-keplettar-08-bekezdes-03">
+
+Floyd után a negatív $F_n(k,k)$ értékből jelölhetők az érintett párok: $i$ eléri $k$-t és $k$ eléri $j$-t. Az ilyen párokhoz $-\infty$ tartozik, az elérhetetlen párokhoz $+\infty$.
+
+</Block>
+
+<SourceLink id="algel-mit-sulyozott-utak">MIT – súlyozott legrövidebb utak</SourceLink>
+
+<SourceLink id="algel-bsz2-topologia">BME – topologikus sorrend</SourceLink>
+
+<SourceLink id="algel-floyd-illinois">University of Illinois – Floyd–Warshall</SourceLink>
+
+## Képlettár I. Osztályok és redukciók
+
+
+### Képlettár I. Osztályok és redukciók
+
+| Képlet | Mit kell megadni? |
+| --- | --- |
+| F5.1. $\ell(U)=1+\lfloor\log_2 U\rfloor$ | Pozitív egész $U$ bináris bithossza vezető nullák nélkül. A $0$ egyszámjegyű kódja külön eset. |
+| F5.2. $T(x)\le c\lvert x\rvert^k$ minden kellően hosszú $x$ esetén | Polinomiális futásidő, ha $c,k$ a konkrét bemenettől függetlenek. $\lvert x\rvert$ a teljes kódolt hossz. |
+| F5.3. $x\in A\iff\exists y:\ \lvert y\rvert\le p(\lvert x\rvert),\ V(x,y)=1$ | NP-ellenőrzés: $p$ polinom, $V$ determinisztikus polinomidőben fut. Mindkét irány kell. |
+| F5.4. $\mathrm P\subseteq\mathrm{NP}\cap\mathrm{coNP}$ | P-beli feladatnál a döntő önmagában ellenőrző. A P-beli döntő válaszának megfordítása a komplementert adja. |
+| F5.5. $A\le_p B$ ha $x\in A\iff f(x)\in B$ | $f$ polinomidőben kiszámítható. A megoldó a transzformáció után $B$-re fut. |
+| F5.6. $B\in\mathrm{NP}$ és minden $A\in\mathrm{NP}$ esetén $A\le_p B$ | Az NP-teljesség két követelményből áll. Az NP-nehézséghez ismert NP-teljes kiindulópont jellemzően elég. |
+
+<Block id="algel-keplettar-09-bekezdes-01">
+
+**Minta.** $U=512$ kódolása tíz bitet, $U=511$ kódolása kilenc bitet igényel. Ha a program az összes $0,\dots,U$ értéket külön ellenőrzi, a két esetben 513 és 512 iterációt végez. Általánosan $\ell$ biten $U$ akár $2^\ell-1$ is lehet.
+
+</Block>
+
+<SourceLink id="algel-mit-komplexitas">MIT – polinomidő és bonyolultsági osztályok</SourceLink>
+
+<SourceLink id="algel-np-ellenorzo-mit">MIT – polinomiális ellenőrző</SourceLink>
+
+<SourceLink id="algel-np-redukcio-bme">BME – polinomidejű visszavezetés</SourceLink>
+
+## Képlettár II. Konkrét konstrukciók
+
+
+### Képlettár II. Konkrét konstrukciók
+
+| Képlet | Miért működik? |
+| --- | --- |
+| F5.7. $(G,k)\mapsto(\overline G,k)$ | A független $k$-as a komplementerben klikk. Megfordítva a klikkből az eredeti gráfban független halmaz lesz. |
+| F5.8–F5.9. $\lvert V(H)\rvert=3n$, $\lvert E(H)\rvert=3n+3m$ | A háromszínezési redukcióban minden eredeti csúcs helyére három színjelölt kerül egy háromszögben. Eredeti élenként az egyező színjelölteket összekötjük. |
+| F5.10. $G\mapsto(G,C_n)$ | Egy $n\ge3$ csúcsú egyszerű irányítatlan gráf Hamilton-köre pontosan egy $C_n$-nel izomorf részgráf. A részgráf-izomorfia itt megengedi a gazda többletéleit. |
+| F5.11. $x_v\in\{0,1\}$, $x_u+x_v\le1$ minden $uv\in E$ élre, $\sum_v x_v\ge k$ | Az egészértékű rendszer megoldása azokból a csúcsokból képez független halmazt, amelyeknél $x_v=1$. A független halmaz indikátorvektora teljesíti a rendszert. |
+
+<Block id="algel-keplettar-10-bekezdes-01">
+
+**A színezési konstrukció ellenőrzése.** Az $n$ darab háromszög miatt egy független halmaz mindegyikből legfeljebb egy jelöltet használhat. Egy $n$ méretű független halmaz mindegyikből éppen egyet vesz fel. Az eredeti élek mentén a kiválasztott színek eltérnek, mert egyforma színhez tiltó él tartozik. Egy szabályos színezés megfordítva ugyanígy kijelöl egy $n$ méretű független halmazt.
+
+</Block>
+
+<Block id="algel-keplettar-10-bekezdes-02">
+
+**Minta.** Az $a,b,c,d$ csúcsú útnál $n=4$, $m=3$, így a színjelöltgráf $12$ csúcsot és $21$ élt tartalmaz. Ebből $12$ a háromszögek belső éle, $9$ az eredeti három él színkorlátja.
+
+</Block>
+
+<SourceLink id="algel-bme-np-grafos">BME – gráfos NP-teljes feladatok</SourceLink>
+
+<SourceLink id="algel-mit-klikk">MIT – klikk és komplementer</SourceLink>
+
+<SourceLink id="algel-ilp-papadimitriou">Papadimitriou – egészértékű lineáris korlátok</SourceLink>
+
+## Képlettár magyarázatokkal
+
+
+### Képlettár magyarázatokkal
+
+| Képlet | Perem és erőforrás |
+| --- | --- |
+| F6.1. $\binom nk=\frac{n!}{k!(n-k)!}$ | A $k$ elemű részhalmazok száma $n$ különböző elemből. $0\le k\le n$, $0!=1$. |
+| F6.2. $\binom ij=\binom{i-1}{j-1}+\binom{i-1}{j}$ | Döntünk egy rögzített elem bevételéről. A perem $\binom i0=\binom ii=1$. Az érvénytelen oszlopok értéke nulla. |
+| F6.3. $K_{i,c}=\max(K_{i-1,c},v_i+K_{i-1,c-w_i})$ | $w_i\le c$ esetén két megengedett ág van. Egyébként $K_{i,c}=K_{i-1,c}$. A nulladik sor $0$. |
+| F6.4. $r=\min(k,n-k)$, $O((n+1)(r+1))$ összeadás | A binomiális azonosság szimmetriája miatt csak az első $r+1$ oszlop kell. Nagy egészeknél a bitekben mért költség külön becslést igényel. |
+| F6.5. $\Theta(n(C+1))$ táblaművelet és $O(C+1)$ tárolt szám | $n\ge1$ mellett a teljes állapottér minden sorát kitöltjük. Az optimumértékhez elegendő egy sor csökkenő kapacitási sorrendben. |
+| F6.6. $\ell(C)=\lfloor\log_2 C\rfloor+1$ | Pozitív $C$ esetén a DP-kapacitás exponenciális lehet a saját bithosszában, ezért a kapacitásban polinomiális módszer pszeudopolinomiális. |
+
+<Block id="algel-keplettar-11-bekezdes-01">
+
+**Minta.** Az első tárgy súlya 2, értéke 4, a másodiké 3 és 7. A kapacitás 4. Az első sor 4-es oszlopában 4 áll. A második sorban a felvétel $7+K_{1,1}=7$, a kihagyás $K_{1,4}=4$. A cella 7 lesz. Mivel az első sor 1-es oszlopában álló 0 is számít, a megmaradt helyet nem kell pontosan kitölteni.
+
+</Block>
+
+<Block id="algel-keplettar-11-bekezdes-02">
+
+Az egytömbös megoldás értéket tárol. A választott tárgyak visszakereséséhez tartsd meg a szükséges döntéseket vagy számítsd újra az érintett részfeladatokat.
+
+</Block>
+
+<SourceLink id="algel-pascal-mit">MIT – binomiális együtthatók</SourceLink>
+
+<SourceLink id="algel-dp-method-mit">MIT – dinamikus programozás</SourceLink>
+
+<SourceLink id="algel-knapsack-mit">MIT – hátizsákrekurzió</SourceLink>
+
+<SourceLink id="algel-knapsack-complexity-mit">MIT – pszeudopolinomiális költség</SourceLink>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- A behelyettesítés előtt rögzítsd, mit jelentenek a változók és milyen műveletet számolsz.
+- A gráf állapota és tárolása határozza meg, mely képletek használhatók.
+- A dinamikus programozásnál add meg az állapotot, a peremet és a biztonságos kitöltési sorrendet.
+
+</Summary>
+
+### Gondold végig
+
+<Block id="algel-keplettar-12-bekezdes-01">
+
+Egy nyolccsúcsú irányítatlan erdőben három komponens van. Egy másik, szintén nyolccsúcsú gráf fokszámösszege 14. Számold ki mindkét élszámot. Elegendő-e a második gráf élszáma a faság bizonyításához?
+
+</Block>
+
+<Reveal title="Az erdő és a fokszámösszeg megoldása">
+
+Az erdőben $8-3=5$ él van. A második gráf élszáma $14/2=7$. Egy nyolccsúcsú gráfból egy háromszög és egy ötelemű út szintén 7 élt ad két komponensben. A fasághoz a 7 él mellett például az összefüggőséget is igazolni kell.
+
+</Reveal>
+
+### Szóbeli felkészülés
+
+<ExamExample title="Kupacépítés és kapacitás">
+
+<Block id="algel-keplettar-12-bekezdes-02">
+
+Indokold, hogy a tömb alulról felfelé történő kupacosítása lineáris. Ezután mondd meg, hogy $C=128$ kapacitásból hány oszlop lesz a hátizsáktáblában és hány bit a kapacitás bináris kódja.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A szóbeli mintaválasz">
+
+Egy $h$ magasságú csúcsból legfeljebb $h$ szintet süllyedünk. A legalább $h$ magas csúcsok száma legfeljebb $\lfloor n/2^h\rfloor$, így az összes potenciális süllyedési lépés összege $O(n)$. A belső csúcsok indítása lineáris alsó korlátot ad. A hátizsák 0-tól 128-ig 129 oszlopot használ, és 128 binárisan 8 bites.
+
+</Reveal>
+
+### Fejezetvégi kérdés
+
+
+<SourceLink id="algel-bsz2-grafalapok">BME – fokszámösszeg és erdők</SourceLink>
+
+<SourceLink id="algel-heap-formulas-mit">MIT – kupacépítés</SourceLink>
+
+<SourceLink id="algel-knapsack-complexity-mit">MIT – kapacitás és bithossz</SourceLink>

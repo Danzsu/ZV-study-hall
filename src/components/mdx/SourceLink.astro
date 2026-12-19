@@ -1,0 +1,8 @@
+---
+const { id } = Astro.props
+const sources = Object.values(import.meta.glob('../../data/*/sources.json', { eager: true, import: 'default' })).flat() as { id: string; title: string; url?: string }[]
+const source = sources.find(s => s.id === id)
+---
+{source?.url
+  ? <a class="source-link" href={source.url} target="_blank" rel="noreferrer" title={source.title}><slot /></a>
+  : <span class="source-link"><slot /></span>}

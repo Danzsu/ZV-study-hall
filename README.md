@@ -1,1 +1,38 @@
-# ZV-study-hall
+# ZV Study Hall
+
+Statikus felkészítő oldal a BME VIK mérnökinformatikus záróvizsgához: négy tárgy (Adatbázisok, Szoftvertechnikák, Szoftvertechnológia, Algel + BSZ2), témakörönként egy végiggörgethető oldallal, interaktív laborokkal és tárgyanként egy fogalomtárral.
+
+## Fejlesztés
+
+Node 24 és pnpm 12 kell (a pnpm verzióját a `packageManager` mező rögzíti).
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:4321 – a kereső itt nem működik
+pnpm build      # dist/ + Pagefind keresőindex
+pnpm preview    # a kész build kiszolgálása, kereséssel együtt
+```
+
+A `pnpm-workspace.yaml` 7 napos minimális kiadási kort ír elő minden függőségre, a GitHub Actions és az npm frissítéseknél pedig a Dependabot `cooldown` ugyanezt teszi.
+
+## Felépítés
+
+| Hely | Tartalom |
+| --- | --- |
+| `src/content/<tárgy>/<témakör>.mdx` | A témakörök jegyzetei. `_intro.mdx` és `_glossary-appendix.mdx` opcionális kiegészítők. |
+| `src/data/` | `subjects.json` (tárgyak, témakörök sorrendje), `<tárgy>/glossary.json` (fogalomtár), `<tárgy>/sources.json`, `assets.json`, `lessons.json` |
+| `src/pages/` | Kezdőlap, tárgy-bevezető, témakör-oldal, fogalomtár |
+| `src/components/mdx/` | A jegyzetekben import nélkül használható elemek (`Callout`, `Reveal`, `Figure`, `Diagram`, `FrameSequence`…) |
+| `src/zv/` | Az interaktív laborok (React-szigetek, `client:visible`) |
+| `src/lib/rehype-terms.mjs` | A fogalomtár kifejezéseinek automatikus jelölése a jegyzetekben (első előfordulás kiemelve, hover-definíció) |
+| `src/scripts/` | Kliensoldali viselkedés: téma, pomodoro, tartalomjegyzék, kereső, scroll story, Mermaid |
+| `public/` | Pixel-art hátterek (`lands/`), companion gifek, a jegyzetek képei (`media/`) |
+| `design-preview/` | Az elfogadott statikus design-előnézet, referenciának |
+
+A tartalmat egyszer másoltuk át a ZV Hub-ból (`scripts/import-from-zv-hub.mjs`). A szerkesztés már itt történik, ezért **ne futtasd újra az importot**: felülírná a `src/content`, `src/data` és `src/zv` mappákat.
+
+## Telepítés
+
+A `.github/workflows/pages.yml` minden `main`-re pusholt változás után GitHub Pages-re buildel. A repó beállításaiban a *Pages → Source* értéke legyen **GitHub Actions**.
+
+Az alútvonalat a `SITE_BASE` környezeti változó adja (Pages-en `/ZV-study-hall/`, ezt a workflow automatikusan beállítja). Más hoszton, például Vercelen, elég a `pnpm build` parancs `SITE_BASE` nélkül, és a `dist/` könyvtár kiszolgálása.

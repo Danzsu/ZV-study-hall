@@ -1,0 +1,149 @@
+---
+title: "Bevezető"
+objectives: ["Ismerd fel a ZVE01 Algoritmusok témakörét és a kapcsolódó tantárgyakat.","Egy feladathoz nevezd meg a bemenetet, a megoldás feltételét és az elemzett költséget.","Rendeld a kari tematika hat egységét a tanulótér megfelelő fejezetéhez.","Ismerd fel, melyik témánál érdemes lépéssort, helyességet vagy költséget gyakorolni.","Találd meg a következő tanulási lépést a Hub fejezeteiben."]
+---
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Sorrend">
+
+A $[6,2,8,1]$ tömbből megkapható-e a $[6,8,1]$ és a $[8,6]$ részsorozat?
+
+Elakadtál? <LessonLink id="bsz2-algel-halmazok" anchor="mikor-számít-a-hely-és-az-ismétlődés">BSz2 · Tömb és részsorozat</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Sorrend">
+
+Az első megkapható az 1., 3. és 4. pozícióból. A másodikhoz vissza kellene lépni a tömbben.
+
+</Reveal>
+
+<ExamExample title="2. Egy állítás megfordítása">
+
+Minden fa összefüggő. Igaz-e, hogy minden összefüggő gráf fa? Adj ellenpéldát, ha tudsz.
+
+Elakadtál? <LessonLink id="bsz2-algel-bizonyitas" anchor="egyirányú-állítás-és-ekvivalencia">BSz2 · Szükséges és elégséges feltétel</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Egy állítás megfordítása">
+
+A háromszög összefüggő, de kört tartalmaz, ezért nem fa.
+
+</Reveal>
+
+### Felkészülés a ZVE01 írásbelire
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Döntési feladat" variant="highlight">Döntési feladat</Term>. Gyakorlás előtt írd át a kérdést egy igen–nem mondattá, ha besorolást vagy redukciót kérnek. Önállóan álljon meg a bemenet és az eldöntendő feltétel.
+
+</Callout>
+
+Az Algoritmusok részben az Algoritmuselmélet és a Bevezetés a számításelméletbe 2. fogalmait együtt használjuk. Az írásbeli vizsga további témáihoz a Hubban külön Adatbázisok, Szoftvertechnológia és Szoftvertechnikák jegyzet készült. A kar 2026-os közös felkészítőjében az Algoritmusok és a Szoftverismeretek is szerepelnek. <SourceLink id="algel-zve01-course-2026" />
+
+A kari képzési program műszaki tétellistája adja a felkészülés szerkezetét. A 2026 szeptemberében hatályba lépő dokumentum a 2026/27-es tanév első félévétől kezdő hallgatók képzési programja. A saját vizsgaalkalom feltételeihez a saját képzésedre vonatkozó kari tájékoztatót használd. <SourceLink id="algel-zve01-program-2026" />
+
+<Block id="algel-attekintes-01-bekezdes-01">
+
+Egy gyakorlófeladatnál előbb írd fel, mit kapsz és mit kell visszaadnod. Ezután kövesd végig a módszert egy kis példán, és ellenőrizz egy szélső esetet is. A megoldás indoklásában mondd ki azt is, melyik műveletet számolod, és milyen bemeneti feltételt használsz.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-grafalapok">Irány, elérhetőség, séta, út és kör</LessonLink>
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+
+## A BSc írásbeli Algoritmusok témakörei
+
+
+### A hat tételcsoport a tanulótérben
+
+A táblázat a kari ZVE01 részletes követelményei és az Algoritmusok felkészülési oldal alapján mutatja, hol érdemes gyakorolni az egyes módszereket. <SourceLink id="algel-zve01-program-2026" /> <SourceLink id="algel-zve01-preparation" />
+
+| Tételcsoport | Hol kezdd, mire készülj? |
+| --- | --- |
+| 1. Keresés és rendezés | A Keresés és rendezés fejezetben hasonlítsd össze a lineáris és felező keresést. Kövesd a buborék-, beszúrásos, összefésüléses, gyors-, láda- és radixrendezés lépéseit. Az összehasonlításos alsó korlátnál számold meg, hány különböző sorrendet kell megkülönböztetni. |
+| 2. Adatszerkezetek | Az Adatszerkezetek fejezetben keresd végig a bináris keresőfa, a 2–3 fa és a B-fa útvonalát. Hash-táblánál mutasd meg, mi történik ütközéskor, és milyen feltételtől függ a költség. |
+| 3. Gráfalgoritmusok | A Gráfalgoritmusok fejezetben a BFS és DFS mellett gyakorold az elérhetőséget, a körmentességet és a topologikus sorrendet. A magyar módszer páros gráfban javítóutakat használ. A Kruskal-tananyag feszítőfát keres, a Dijkstra-, Bellman–Ford- és Floyd–Warshall-leckék úthosszakat számítanak. |
+| 4. Bonyolultságelmélet | A Bonyolultságelmélet fejezetben válaszd szét a P és NP definícióját, az NP-tagságot és az NP-nehézséget. Egy visszavezetésnél írd le az átalakítást, a helyes irányt és az IGEN válaszok megfelelését. |
+| 5. Tervezési módszerek | Az összefésüléses rendezés az oszd meg és uralkodj elvet mutatja. Az elágazás és korlátozás példáját a Bonyolultságelmélet fejezetben, a részállapotokat a Dinamikus programozás fejezetben keresd. |
+| 6. Közelítés | A Közelítő algoritmusok leckében a független élek, a ládapakolás és az utazóügynök-probléma saját példái alapján vizsgáld, milyen megoldást ad a módszer, és melyik állítás igényel előfeltételt. |
+
+<Block id="algel-attekintes-02-bekezdes-01">
+
+A Nagyságrendek fejezetet előkészítésként használd. Az Összehasonlítás, a Képlettár és a Definíciótár a feladatmegoldás közben előkerülő fogalmak visszakereséséhez ad segítséget.
+
+</Block>
+
+## Tartalomjegyzék és jelölések
+
+
+### Tartalomjegyzék és jelölések
+
+A fejezetek a Hub tárgyoldaláról és a leckék navigációjából érhetők el. A kari tételsorrend és a Hub tanulási sorrendje együtt használható. <SourceLink id="algel-zve01-preparation" />
+
+| Ha ezen dolgozol… | Ebből a fejezetből indulj |
+| --- | --- |
+| Számlált művelet és növekedési sorrend | Függvények nagyságrendje |
+| Kulcsok keresése és rendezése | Keresés és rendezés |
+| Tárolási mód és műveleti költség | Adatszerkezetek |
+| Bejárási fa, útvonal vagy párosítás | Gráfalgoritmusok |
+| Ellenőrizhető tanú és problémaátalakítás | Bonyolultságelmélet |
+| Részproblémák és megoldás visszafejtése | Dinamikus programozás |
+| Egy képlet validitása vagy egy definíció pontos alakja | Összehasonlítás, Képlettár vagy Definíciótár |
+
+#### Mit mér az adott betű?
+
+<Block id="algel-attekintes-03-bekezdes-01">
+
+Tömbnél az $n$ rendszerint az elemek száma. Gráfnál érdemes megkülönböztetni a csúcsok $|V|$ és az élek $|E|$ számát. A $h$ egy fa magassága, de a képletnél külön ellenőrizd, hogy élekben vagy szintekben számolunk.
+
+</Block>
+
+A számok mérete és a bemenet hossza két külön mennyiség. Ha egy hátizsák kapacitása $C$, az egész számos táblázat oszlopainak száma $C+1$. Magához $C$ bináris leírásához ennél jóval kevesebb, $C\ge1$ mellett $\lfloor\log_2 C\rfloor+1$ bit kell. A költségmodell megnevezése segít elkerülni, hogy a két méretet összekeverd. <SourceLink id="algel-runtime-model-mit" />
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+Írd fel, melyik bemenet érvényes, milyen választ kell visszaadni és melyik műveletet számolod. Ha egy kis bemeneten végigvezetted az algoritmust, keress olyan esetet is, ahol az első feltételvizsgálat vagy az utolsó lépés dönt.
+
+</Summary>
+
+### Gondold végig
+
+<ExamExample title="A tömb üres, vagy csak a keresett kulcs hiányzik?">
+
+<Block id="algel-attekintes-04-bekezdes-01">
+
+Állj meg az első egyezésnél. Keresd a 8-at, majd a 4-et a $[6,1,8,1,3]$ tömbben. Hány kulcs-összehasonlítást végzel? Mit ad ugyanez a keresés üres tömbön?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Ellenőrizd az érvelésedet">
+
+A 8 a 2. indexen található, nullától indexelve. Három kulcs-összehasonlítás után állunk meg. A 4 nincs a tömbben, amit öt sikertelen összehasonlítás igazol. Üres tömbben nulla kulcs-összehasonlítás van, a ciklus belépési feltétele rögtön hamis.
+
+A vizsgált prefixum minden lépés előtt kizárható. Találat hiányában az üres hátralévő tartomány adja a befejezés feltételét. A kulcs-összehasonlítások száma különbözik a ciklusfeltételek teljes számától. <SourceLink id="algel-runtime-model-mit" />
+
+</Reveal>
+
+### Fejezetvégi kérdés

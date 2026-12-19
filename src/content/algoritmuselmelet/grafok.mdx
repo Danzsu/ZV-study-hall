@@ -1,0 +1,358 @@
+---
+title: "Gráfelmélet (BSZ2)"
+n: "02"
+order: 2
+minutes: 45
+objectives: ["Megkülönböztetni a sétát, utat, kört és a feszítőfát.","Elmagyarázni, mely kiinduló feltételek változtatják meg egy gráfalgoritmus alkalmazhatóságát.","Leolvasni egy csúcs éltávolságát a kezdőcsúcstól.","Megmagyarázni, hogyan ad a sor rétegenkénti bejárást.","Megindokolni a legkisebb ideiglenes távolság véglegesítését."]
+---
+
+import { GraphAlgorithmLab } from '@/components/graph-algorithm-lab'
+import { BipartiteLab } from '@/components/bipartite-lab'
+
+## A gráfok nyelve az algoritmusokhoz
+
+
+### Mit látunk az éleken?
+
+Irányítatlan él két végpontot köt össze. Irányított élen csak a nyíl irányában haladunk. A fokszám az illeszkedő élek száma, hurok esetén két hozzájárulással. Irányított gráfban külön számoljuk a befokot és a kifokot. Szomszédsági listában egy irányítatlan él két listában szerepel. Ezért az összes fokszám $2|E|$, és a teljes lista bejárása $O(|V|+|E|)$.
+
+A BSz2 szóhasználata szerint az élsorozatban csúcs és él is ismétlődhet. Sétában minden él különböző, útban pedig minden csúcs különböző. A kör legalább egy élből álló zárt séta, amelyben csak a kezdő- és végcsúcs egyezik meg. Az ábrán az A–B–A élsorozat ugyanazt az élt kétszer használja. A D–C–A–B–C séta C-t kétszer érinti négy külön élen. A D–C–B út, az A–B–C–A kör.
+
+A feszítőfa minden csúcsot tartalmazó, összefüggő és körmentes részgráf. Az elérhetőség irányított gráfban irányfüggő. Egy véges irányított gráf pontosan akkor körmentes, ha van topologikus sorrendje, amelyben minden él előre mutat.
+
+<SourceLink id="bsz2-bme-grafalapok">A BME BSz2-jegyzet fogalmai és megkülönböztetései</SourceLink>
+
+<Diagram kind="mermaid" title="Háromszög és híd" description="A, B és C háromszöget alkot. D csak C-hez kapcsolódik, ezért a CD él törlése leválasztja D-t." code={"graph LR\n  A --- B\n  B --- C\n  C --- A\n  C --- D"} />
+
+### Melyik feltételt nézd meg először?
+
+- Súlyozatlan gráfban a BFS az élek számát minimalizálja. A költség változó súlyok mellett az élsúlyok összege.
+- A Dijkstra-algoritmus feltétele a nemnegatív élsúly. Negatív élnél ellenőrizd a gráf szerkezetét, és azt is, hogy elérhető-e negatív kör.
+- Euler-körséta minden élt egyszer használ. Hamilton-kör minden csúcsot egyszer látogat meg. A kiinduló csúcsba mindkettő visszatér.
+- Páros gráfban az élek a két csúcsosztály között futnak. A párosítás élei nem osztozhatnak végponton. Hálózati folyamnál az élek kapacitást kapnak, és a köztes csúcsokban a befolyó és kifolyó összeg megegyezik.
+
+<ExamExample title="Melyik él hagyható el?">
+
+A fenti gráfban készíts feszítőfát, és magyarázd meg, miért kötelező benne a CD él.
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Például válaszd az AB, BC és CD éleket. Mind a négy csúcs egy komponensbe kerül, kör nélkül. CD nélkül D izolált lenne. Az AC elhagyható, mert az A és C közötti út megmarad B-n át.
+
+</Reveal>
+
+## Szélességi bejárás
+
+
+### Mi kerül a sorba?
+
+<Callout kind="definition" title="Kezdőpont és éltávolság">
+
+Az $s$ <Term name="Kezdőcsúcs" variant="underline">kezdőcsúcs</Term> önmagától mért távolsága nulla. Egy elérhető $v$ csúcs <Term name="Éltávolság">éltávolságát</Term> az $s$ és $v$ közötti legrövidebb út éleinek száma adja.
+
+</Callout>
+
+A sor elejéről kivett csúcs még fel nem fedezett szomszédait a sor végére tesszük. Amikor egy szomszédot először sorba állítunk, beírjuk az elődjét és az elődénél eggyel nagyobb <Term name="Éltávolság" variant="highlight">éltávolságot</Term>.
+
+<Callout kind="theorem" title="A sor távolság szerint rendez">
+
+Súlyozatlan gráfban a kezdőcsúcsból elérhető csúcsokat a szélességi bejárás nem csökkenő éltávolság szerint dolgozza fel.
+
+</Callout>
+
+### Olvasd le a rétegeket
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="BFS-réteg" variant="highlight">BFS-réteg</Term>. Egy lehetséges új él két végpontjára számold ki a rétegek különbségét. Ha pontosan egy, a szülőjelöltek feldolgozási sorrendje is számít.
+
+</Callout>
+
+Futtasd végig a bejárást két különböző kezdőcsúcsból. Nézd meg, hogyan változnak a rétegek, és hasonlítsd össze az egyes lépésekben a sor és a távolságtábla állapotát.
+
+<GraphAlgorithmLab client:visible algorithm="bfs" />
+
+## Legrövidebb utak nemnegatív élsúlyokkal
+
+
+### A távolság és az előd
+
+Egy súlyozott út hossza a bejárt élek súlyának összege. Egy kijelölt kezdőcsúcsból keressük a többi csúcsba vezető legkisebb ilyen összeget. Dijkstra algoritmusában minden élsúly nemnegatív.
+
+A kezdőcsúcs becslése nulla, a többié kezdetben végtelen. A legkisebb véges becslésű, még nyitott csúcs értékét véglegesítjük.
+
+<Callout kind="definition" title="Távolságjavítás és előd">
+
+Az él <Term name="Relaxálás" variant="highlight">relaxálásakor</Term> összevetjük az új út hosszát a célcsúcs aktuális becslésével. Javulás esetén átírjuk a távolságot és az elődöt. A kész út a célcsúcsból az elődöket visszafelé követve olvasható ki.
+
+</Callout>
+
+### Miért végleges a minimum?
+
+<Callout kind="theorem" title="A kiválasztott csúcs távolsága végleges">
+
+Nemnegatív élsúlyok mellett a legkisebb véges becslésű nyitott csúcs becslése megegyezik a legrövidebb út hosszával.
+
+</Callout>
+
+<Callout kind="proof" title="Az első nyitott csúcs az úton">
+
+A kezdőcsúcs értéke helyes, mert önmagába nulla hosszú út vezet. A következő kiválasztott $u$ csúcs egy legrövidebb útján legyen $x$ az első még nyitott csúcs. Az $x$ előtti, már véglegesített csúcsból a relaxálás figyelembe vette az út $x$-ig tartó előtagját. Így $x$ becslése legfeljebb az előtag hossza, az előtag pedig a nemnegatív súlyok miatt legfeljebb a teljes út hossza. A kiválasztás szerint $u$ becslése $x$ becslésénél sem nagyobb. Mivel $u$ véges becslése egy tényleges út hossza, a legrövidebb útnál sem lehet kisebb, ezért a kettő azonos.
+
+</Callout>
+
+### Próbáld ki a távolságjavítást
+
+A mintában keresd meg azt a lépést, amelyikben az A csúcs elődje megváltozik. Lépj vissza, és hasonlítsd össze a két távolságot. Ezután válaszd célként az izolált Z csúcsot.
+
+<GraphAlgorithmLab client:visible algorithm="dijkstra" />
+
+## Legrövidebb utak negatív élsúlyokkal
+
+
+A Dijkstra-lecke kiegészítése az Algoritmuselmélet témáihoz.
+
+### Mit tudunk egy menet után?
+
+A kezdőcsúcs címkéje nulla, a többié végtelen. A laborban az él kezdőpontjához mindig az előző menet végén rögzített címkét használjuk. Az első menet után így a legfeljebb egy, a második után a legfeljebb két élt tartalmazó élsorozatok legjobb összsúlyát ismerjük. Ezekben az élek ismétlődhetnek. Ha a teljes menetben egyetlen címke sem javul, a következő menet eredménye is ugyanaz lesz.
+
+### Melyik célpontot érinti a negatív kör?
+
+<Callout kind="theorem" title="Mikor éri el a célt egy negatív kör?">
+
+Ha egy célhoz véges minimum tartozik, van hozzá legfeljebb |V| − 1 élből álló optimális út. Ha ennyi menet után valamelyik él még mindig javítana a címkén, akkor a forrásból elérhető <Term name="Negatív kör" variant="both">negatív kör</Term> hatása eljut az él céljáig. A hatás onnan a kimenő éleken továbbterjed. Az érintett csúcsok távolsága −∞, az elérhetetleneké ∞.
+
+</Callout>
+
+### Kövesd a címkéket
+
+Futtasd végig a mintát S forrásból T célba. Az X–Y kör az S csúcsból elérhetetlen. Adj hozzá egy `A B 1` élt, és futtasd újra. Ellenőrizd, hogy T és S közül melyiket éri el az új kör hatása.
+
+<GraphAlgorithmLab client:visible algorithm="bellman-ford" />
+
+### Ha a gráfban nincs irányított kör
+
+Irányított körmentes gráfban minden él előre mutat a topologikus sorrendben. Amikor egy csúcs sorra kerül, a lehetséges bejövő éleit előzőleg már megvizsgáltuk. A címkéje ekkor akkor is végleges, ha vannak negatív élsúlyok. A topologikus rendezéssel és a relaxálással együtt a futásidő szomszédsági listával O(|V| + |E|).
+
+A mintában S-ből A kap először kisebb címkét, mégis B kerül előbb sorra. Figyeld meg, milyen hatással van a B → A él az A elődjére. Ezután adj hozzá egy A → B élt. A kör miatt válts Bellman–Fordra, ha a súlyozott feladatot tovább vizsgálnád.
+
+<GraphAlgorithmLab client:visible algorithm="dag-shortest-path" />
+
+## Euler-séták és Euler-körséták
+
+
+### Minden élen pontosan egyszer
+
+**Jelmagyarázat.** Az $AB$ az $A$ és $B$ közötti irányítatlan él. Az $A \to B$ azt mutatja, merre haladunk rajta. A $d(v)$ a $v$ csúcs fokszáma, vagyis az oda illeszkedő élvégek száma. [Ugrás a terminológiához](#terminológia)
+
+<Callout kind="definition" title="Éleket járunk be">
+
+Egy Euler-séta a gráf minden élét egyszer használja. Az <Term name="Euler-körséta" variant="underline">Euler-körséta</Term> a kezdőcsúcsába tér vissza. Egy csúcs többször is előfordulhat a bejárásban.
+
+</Callout>
+
+<Callout kind="theorem" title="1. tétel – Az Euler-körséta feltétele">
+
+Legalább egy élt tartalmazó, véges irányítatlan gráfban pontosan akkor létezik Euler-körséta, ha minden fokszám páros, és az élek egy komponenshez tartoznak.
+
+</Callout>
+
+Az éleknek egy közös komponensben kell lenniük, hiszen a bejárás egyetlen sétát alkot. Zárt bejáráskor minden belépéshez tartozik egy kilépés, ezért minden fokszám páros. Ha a komponensfeltétel teljesül, és pontosan két csúcs páratlan fokú, a két páratlan csúcs között nyílt Euler-séta adható meg.
+
+**Miért számít a két páratlan végpont?** Nyílt sétánál a kezdőcsúcsban az első kilépés, a végcsúcsban az utolsó belépés marad pár nélkül. Fordítva, ha éppen két páratlan fokú csúcs van, és minden él egy komponensben van, kössük össze őket egy ideiglenes, megjelölt éllel. Ha már szomszédosak, ehhez a bizonyításhoz párhuzamos élt használunk. Így minden fok páros. A tétel szerinti körsétát a megjelölt él után kezdve, azt az egy élt kihagyva éppen a keresett nyílt sétát kapjuk.
+
+**Ellenpélda arra, hogy a páros fokszám önmagában elég.** Rajzolj két különálló háromszöget. Mind a hat csúcs foka kettő. Az első háromszögből mégsem juthatsz át a másodikba, így három él biztosan kimarad.
+
+Egy **izolált csúcs** viszont egyetlen élhez sem tartozik. Ha egy háromszög mellé egy magányos pontot teszel, a háromszög körbejárásával továbbra is minden élt bejársz. Az összefüggőséget tehát a pozitív fokú csúcsok között kell vizsgálni.
+
+### Hogyan rakjuk össze a körsétát?
+
+<Callout kind="proof" title="Zárt részséták összefűzése">
+
+Indulj egy élt tartalmazó csúcsból, és haladj még fel nem használt éleken, amíg visszaérsz. Másik csúcsban nem állhatsz meg, mert ott eggyel többször léptél be, mint ki, így a páros fokszám mellett még van fel nem használt él. A zárt részséta eltávolítása után minden megmaradt fokszám páros. Ha maradt él, az eredeti összefüggőség miatt a megmaradt élek valamelyike az eddigi séta egy csúcsához illeszkedik. Innen indíts új zárt részsétát, és illeszd be a meglévőbe. Minden körben fogy a bejáratlan élek száma, így végül minden él bekerül.
+
+</Callout>
+
+### Próbáld ki a részkörök összefűzését
+
+**Indítás előtt dönts.** Két háromszög, $ABC$ és $CDE$ találkozik a $C$ csúcsban. Egyetlen vonallal szeretnéd megrajzolni a hat élt úgy, hogy minden élen pontosan egyszer haladj át. Visszaérhetsz-e $A$-ba, ha onnan indulsz? Számold meg a $C$-hez illeszkedő élvégeket, majd jósolj újra arra az esetre, ha a $DE$ élt elhagynád.
+
+A két mintaháromszög közös csúcsánál találkozik a két részkör. Futtasd végig a bejárást, majd töröld a D és E közötti élt. Az előfeltétel ellenőrzésénél látni fogod, mely csúcsok lettek páratlan fokúak.
+
+<GraphAlgorithmLab client:visible algorithm="euler" />
+
+**Levezetés.** Az $A,B,C,D,E$ sorrendben a fokszámok $2,2,4,2,2$. A közös $C$ csúcson át minden él elérhető, így mindkét feltétel teljesül.
+
+1. Járd be az első háromszöget az $A \to B \to C \to A$ sorrendben.
+2. A második háromszög három éle még szabad. A $C$ csúcsnál illeszd be a $C \to D \to E \to C$ részt.
+3. Az eredmény $A \to B \to C \to D \to E \to C \to A$. A két $C$ közé pontosan a három hiányzó él került.
+
+**Ellenpróba egyetlen él törlésével.** A $DE$ elhagyása csak $D$ és $E$ fokát csökkenti eggyel. A fokszámok most $2,2,4,1,1$. Minden él továbbra is elérhető $C$-ből, de a két páratlan fok miatt nincs Euler-körséta. A labor itt megáll. Próbáld meg $D$-ből indulva bejárni az öt élt.
+
+A $D \to C \to A \to B \to C \to E$ nyílt Euler-séta mind az öt megmaradt élt pontosan egyszer használja.
+
+**Még egy próba.** Állítsd vissza a $DE$ élt, majd vegyél fel egy $F$ csúcsot új él nélkül. Melyik lépést kell átírnod az eredeti körsétában? Egyiket sem, hiszen $d(F)=0$, és a hat él változatlan.
+
+### Terminológia
+
+- **Euler-séta** – minden élt pontosan egyszer használó séta. [Vissza a jelölésekhez](#minden-élen-pontosan-egyszer)
+- **Euler-körséta** – ugyanabban a csúcsban kezdődő és végződő Euler-séta. [Vissza a tételhez](#minden-élen-pontosan-egyszer)
+- **Részséta** – a séta egymást követő lépéseiből álló szakasz. [Vissza az összefűzéshez](#hogyan-rakjuk-össze-a-körsétát)
+- **Izolált csúcs** – nulla fokú csúcs. [Vissza a gyakorlathoz](#próbáld-ki-a-részkörök-összefűzését)
+
+## Párosítás és Hall tétele
+
+
+### Egy korábbi pár átrendezése
+
+<Callout kind="definition" title="Melyik út növeli a párosítást?">
+
+A <Term name="Javítóút párosításban" variant="both">javítóút</Term> két szabad csúcs között halad. Felváltva használ a párosításon kívüli és a párosításban lévő éleket. Ha az út éleinek tagságát megfordítjuk, az összes belső csúcshoz továbbra is egy kiválasztott él tartozik, és a két végpont is párt kap. Így a párosítás mérete eggyel nő.
+
+</Callout>
+
+### Mikor fedhető le a bal oldal?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Szomszédhalmaz" variant="highlight">Szomszédhalmaz</Term>. Ha három bal oldali csúcs összesen ugyanazt a két jobb oldali szomszédot látja, a háromelemű halmaz már ellenpélda. Az azonos szomszédot egyszer számold.
+
+</Callout>
+
+<Callout kind="theorem" title="Hall feltétele">
+
+A bal oldal pontosan akkor fedhető le párosítással, ha minden bal oldali $X$ részhalmaznak legalább $|X|$ különböző szomszédja van, azaz $|N(X)| \ge |X|$. Egyetlen ezt sértő részhalmaz elég annak igazolására, hogy nincs a bal oldalt lefedő párosítás.
+
+</Callout>
+
+Futtasd végig a párosítást, majd kapcsold ki a b–3 élt. Hall módban keresd meg azt az X halmazt, amelynek már nincs elég szomszédja.
+
+<BipartiteLab client:visible />
+
+## Maximális folyam és minimális vágás
+
+
+### Mennyi folyam jut el a nyelőig?
+
+Egy irányított él kapacitása felső korlátot ad az élen küldhető folyamra. A forrás és a nyelő kivételével minden csúcsba ugyanannyi folyam érkezik, amennyi onnan távozik. A cél a forrásból nettó kiáramló folyam maximalizálása.
+
+### Javítóutak a maradékgráfban
+
+<Callout kind="definition" title="Szabad kapacitás és visszavonás">
+
+Ha egy él kapacitása 5, és már 3 egység folyik rajta, előrefelé még 2 egységet küldhetünk. A <Term name="Maradékgráf" variant="highlight">maradékgráfban</Term> visszafelé 3 egységnyi kapacitás jelenik meg. Ezzel korábban elküldött folyamot vonhatunk vissza, hogy másik útvonalat használhassunk.
+
+</Callout>
+
+Az Edmonds–Karp-algoritmus szélességi kereséssel talál forrástól nyelőig vezető javítóutat. Az út mentén a legkisebb maradékkapacitás mondja meg, mennyivel növelhető a folyam.
+
+### Próbáld ki a maximális folyamot
+
+Lépj a második javítóútig. Figyeld meg a C → A visszaélt, amely az A → C élen korábban küldött folyamot vonja vissza. Ezután az **Élek és kapacitások** mezőben írd át az `S B 1` sort `S B 0`-ra, alkalmazd a gráfot, és futtasd újra.
+
+### Folyamfelbontás utakra és körökre
+
+A **Mód** menüben válaszd a **Folyamfelbontás** lehetőséget. Ugyanazon a hálózaton indulunk a kiszámított maximális folyamból. A pozitív folyamú éleken keresünk forrás–nyelő utat, majd minden élén ugyanannyit vonunk le. A levonást az út legkisebb folyamértéke és a még hátralévő nettó folyam korlátozza.
+
+Ha a nettó folyam elfogyott, az éleken még maradhat körfolyam. Egy irányított kör minden éléről ugyanannyit vonunk le, amíg valamelyik éle kiürül. A mintagráfon a **Körfolyam hozzáadása a szabad kapacitásokból** kapcsolóval az A → C → A kör is kipróbálható. Ekkor a két út lefejtése után a nettó folyam már nulla, miközben a kör két élén még egy-egy egység marad.
+
+<GraphAlgorithmLab client:visible algorithm="max-flow" />
+
+### Miért minimális a kapott vágás?
+
+Amikor nincs több javítóút, a forrásoldal a maradékgráfban a forrásból még elérhető csúcsok halmaza. Az innen a nyelőoldalra mutató eredeti élek telítettek. A nyelőoldalról visszamutató eredeti éleken nulla a folyam, különben a hozzájuk tartozó maradékéllel tovább lehetne jutni a forrásoldalról. A vágás kapacitása így megegyezik a folyam értékével.
+
+## Menger tétele és minimális elválasztók
+
+
+### Élfüggetlen és belső csúcsfüggetlen utak
+
+<Callout kind="definition" title="Mit oszthat meg két út?">
+
+Két út élfüggetlen, ha egyetlen élük sem közös. <Term name="Belső csúcsfüggetlenség" variant="underline">Belső csúcsfüggetlenségnél</Term> a közös kezdő- és végcsúcs megengedett, minden más csúcs legfeljebb az egyik úton szerepelhet.
+
+</Callout>
+
+<Callout kind="theorem" title="Menger él- és csúcsváltozata">
+
+Két különböző csúcs között az élfüggetlen utak maximális száma az őket elválasztó élhalmaz legkisebb mérete. Két különböző, **nem szomszédos** csúcs között a belső csúcsfüggetlen utak maximális száma a végpontokat nem tartalmazó legkisebb csúcselválasztó mérete.
+
+</Callout>
+
+### Próbáld ki Menger tételét
+
+A mintában két út halad át C-n eltérő éleken. Válts élfüggetlenségről belső csúcsfüggetlenségre, és hasonlítsd össze az elválasztókat. Ezután adj hozzá egy közvetlen S–T élt. Az élváltozat továbbra is alkalmazható, a csúcsváltozatban pedig látszik, miért nem választhatók el a végpontok belső csúcsok törlésével.
+
+<GraphAlgorithmLab client:visible algorithm="menger" />
+
+### Hogyan segít a maximális folyam?
+
+Az élváltozatban minden irányítatlan élt két egységkapacitású irányított él képvisel. Az ugyanazon az élen ellentétes irányba küldött folyamok kiolthatók. A megmaradt egészértékű folyamot utakra bontjuk, a minimális vágás pedig megadja az elválasztó éleket.
+
+A csúcsváltozatban minden belső csúcsot egy belépő és egy kilépő csúcsra bontunk. Egyetlen egységkapacitású él köti össze őket, az eredeti összeköttetések kapacitása ennél nagyobb. Így több egység nem haladhat át ugyanazon a belső csúcson, és a minimális vágás az elválasztó csúcsokat adja meg.
+
+## Összefüggőség, hidak és elvágó csúcsok
+
+
+### Mikor esik szét egy gráf?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Artikulációs pont" variant="highlight">Artikulációs pont</Term>. Hídnál élt, artikulációs pontnál csúcsot törölj. A DFS-gyökeret külön vizsgáld, ott a különálló fagyerekek száma dönt.
+
+</Callout>
+
+<Callout kind="definition" title="Mit választ szét a törlés?">
+
+A <Term name="Híd" variant="both">híd</Term> olyan él, amelynek törlése növeli az összefüggő komponensek számát. Az elvágó csúcs törlésekor a rá illeszkedő éleket is eltávolítjuk. A csúcs akkor elvágó, ha ezután több komponens marad. Ez a meghatározás eleve több komponensből álló gráfra is használható.
+
+</Callout>
+
+### Próbáld ki az összefüggőséget
+
+Töröld a C–D élt, majd próbáld ki C csúcs törlését is. Mindkétszer két komponens marad, de a csúcstörlés után C már egyikben sincs. Az A–B él törlésekor megmarad az A–C–B kerülőút.
+
+<GraphAlgorithmLab client:visible algorithm="connectivity" />
+
+### Mit lát a mélységi bejárás?
+
+A DFS megjegyzi minden csúcs belépési idejét és azt, hogy az alatta bejárt részfából visszaélen milyen korán felfedezett csúcsba lehet eljutni. Ha a gyermek részfájából az apa vagy egy őse sem érhető el így, a köztük lévő faél híd. Egy nem gyökér csúcs elvágó, ha van olyan gyermek-részfája, amelyből a csúcs szigorú ősei sem érhetők el visszaélen. A DFS-gyökér akkor elvágó, ha legalább két gyermeke van.
+
+## Minimális összsúlyú feszítőfa
+
+
+### Minden csúcsot lefedő fa
+
+<Callout kind="definition" title="A feszítőfa feltételei">
+
+Egy összefüggő, irányítatlan gráf <Term name="Feszítőfa" variant="highlight">feszítőfája</Term> tartalmazza az összes csúcsot, összefüggő és körmentes. Súlyozott gráfban az a cél, hogy a választott élek összsúlya a lehető legkisebb legyen.
+
+</Callout>
+
+Kruskal algoritmusa növekvő súly szerint nézi az éleket. Egy él felvétele két külön komponens egyesítésével jár. Ha a két végpont már egy komponenshez tartozik, a korábban felvett élek között már vezet út köztük, ezért az új él kört zárna.
+
+### Miért vehető fel a legolcsóbb összekötő él?
+
+Tegyük fel, hogy egy optimális fa tartalmaz minden eddig elfogadott élt. Ha az új él hiányzik belőle, hozzáadása kört hoz létre. A körön van egy másik él, amely kilép az új él egyik végpontjának aktuális komponenséből. Ez az él még nincs a kiválasztottak között, és súlya legalább az új él súlya. A kettő cseréjével továbbra is feszítőfát kapunk, legfeljebb az eredeti összsúllyal.
+
+### Próbáld ki, mikor záródna kör
+
+A mintában figyeld meg az A és C közötti él elutasítását. Adj a csúcslistához egy új, izolált csúcsot is, és hasonlítsd össze a két futás eredményét.
+
+<GraphAlgorithmLab client:visible algorithm="kruskal" />
+
+### Fejezetvégi ismétlés
+
+<Summary>
+  Dijkstra a kezdőcsúcsból mért úthosszakat javítja. Hierholzer minden élet egyszer használó zárt sétát épít. Kruskal külön komponenseket köt össze, hogy a feszítőfa összsúlya minimális legyen.
+</Summary>
+
+<ExamExample title="A háromszög harmadik éle">
+  Az AB, BC, AC és CD él súlya rendre 1, 2, 3 és 4. Miért hagyja ki Kruskal a 3 súlyú AC élt, miközben D még külön komponens?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  Az első két él után a két végpont között már van út. A harmadik él ezt az utat körré zárná.
+</Reveal>

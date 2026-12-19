@@ -1,0 +1,8 @@
+---
+import lessons from '../../data/lessons.json'
+import { topicHref } from '../../lib/site'
+const { id, anchor } = Astro.props
+const target = (lessons as Record<string, { subject: string; topic: string }>)[id]
+const href = target && (target.topic === 'index' ? topicHref(target.subject, '').replace(/\/\/$/, '/') : topicHref(target.subject, target.topic))
+---
+{href ? <a href={anchor ? `${href}#${anchor}` : href}><slot /></a> : <slot />}

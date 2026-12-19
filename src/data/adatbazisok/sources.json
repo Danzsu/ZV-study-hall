@@ -1,0 +1,164 @@
+[
+ {
+  "id": "adatbazisok-b-plus-cs186",
+  "title": "B+ Trees, Spring 2023, 3. oldal",
+  "author": "Jenny Huang, UC Berkeley CS 186",
+  "url": "https://cs186berkeley.net/resources/static/notes/n04-B%2BTrees.pdf#page=3"
+ },
+ {
+  "id": "adatbazisok-kari",
+  "title": "BME VIK, kari felkészülési témakörök",
+  "author": "BME VIK",
+  "url": "https://www.vik.bme.hu/kepzes/mesterk%C3%A9pz%C3%A9s/jelentkez%C3%A9s/354.html"
+ },
+ {
+  "id": "adatbazisok-slot-cs186",
+  "title": "Disks and Files, Pages with Variable Length Records",
+  "author": "UC Berkeley CS 186",
+  "url": "https://cs186berkeley.net/notes/note3/#pages-with-variable-length-records"
+ },
+ {
+  "id": "adatbazisok-zv",
+  "title": "A 2026/27-es őszi félév záróvizsga-tájékoztatója, 6. dia",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/document/8297/original/MSc%20program%20BME%20VIK%202026%20osz.pdf#page=6"
+ },
+ {
+  "id": "adatbazisok-uj",
+  "title": "Mérnökinformatikus BSc képzési program a 2026-tól belépőknek, 27. oldal",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/document/7979/original/BSc_Info_K%EF%BF%BDpz%EF%BF%BDsi_program_HU_2026.pdf#page=27"
+ },
+ {
+  "id": "adatbazisok-zv-tmit",
+  "title": "BME TMIT · Záróvizsgák, 2026/27. őszi félév",
+  "author": "BME TMIT",
+  "url": "https://hsnlab.tmit.bme.hu/zarovizsgak"
+ },
+ {
+  "id": "adatbazisok-korabbi",
+  "title": "A BSc képzési programja 2022-től, V3.5, 35–36. oldal",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/document/475/original/VIK_BSc_program_R.pdf#page=35"
+ },
+ {
+  "id": "adatbazisok-targy",
+  "title": "Adatbázisok (VITMAB04) tanszéki tárgyoldal",
+  "author": "BME TMIT",
+  "url": "https://www.db.bme.hu/adatbazisok/"
+ },
+ {
+  "id": "adatbazisok-minta",
+  "title": "Adatbázisok, kari mintapéldák",
+  "author": "BME VIK",
+  "url": "https://www.vik.bme.hu/document/1716/original/adatb-minta.pdf"
+ },
+ {
+  "id": "adatbazisok-fiz",
+  "title": "Fizikai adatszervezés, 2026-os diasor",
+  "author": "BME TMIT",
+  "url": "https://www.db.bme.hu/adatbazisok/files/Fizikai_adatszervezes.pdf"
+ },
+ {
+  "id": "adatbazisok-opt",
+  "title": "Relációs lekérdezések optimalizálása, 2023",
+  "author": "BME TMIT",
+  "url": "https://www.db.bme.hu/adatbazisok/files/optimalizalas2023.pdf"
+ },
+ {
+  "id": "adatbazisok-sql",
+  "title": "PostgreSQL 18, SELECT",
+  "author": "PostgreSQL Global Development Group",
+  "url": "https://www.postgresql.org/docs/18/sql-select.html"
+ },
+ {
+  "id": "adatbazisok-constraints",
+  "title": "PostgreSQL 18, kényszerek",
+  "author": "PostgreSQL Global Development Group",
+  "url": "https://www.postgresql.org/docs/18/ddl-constraints.html"
+ },
+ {
+  "id": "adatbazisok-privileges",
+  "title": "PostgreSQL 18, jogosultságok",
+  "author": "PostgreSQL Global Development Group",
+  "url": "https://www.postgresql.org/docs/18/ddl-priv.html"
+ },
+ {
+  "id": "adatbazisok-views",
+  "title": "PostgreSQL 18, CREATE VIEW",
+  "author": "PostgreSQL Global Development Group",
+  "url": "https://www.postgresql.org/docs/18/sql-createview.html"
+ },
+ {
+  "id": "adatbazisok-isolation",
+  "title": "PostgreSQL 18, tranzakciós izoláció",
+  "author": "PostgreSQL Global Development Group",
+  "url": "https://www.postgresql.org/docs/18/transaction-iso.html"
+ },
+ {
+  "id": "adatbazisok-wal",
+  "title": "PostgreSQL 18, írás előtti naplózás",
+  "author": "PostgreSQL Global Development Group",
+  "url": "https://www.postgresql.org/docs/18/wal-intro.html"
+ },
+ {
+  "id": "adatbazisok-txn",
+  "title": "Database Systems — Transactions and Recovery",
+  "author": "Illinois Institute of Technology",
+  "url": "https://cs.iit.edu/~cs425/slides/ch09-transactions-handout.pdf#page=5"
+ },
+ {
+  "id": "adatbazisok-gajdos-2019",
+  "title": "Gajdos Sándor, Adatbázisok (2019)",
+  "author": "Gajdos Sándor",
+  "url": "https://db.bme.hu/~gajdos/Adatbazisok2019.pdf"
+ },
+ {
+  "id": "adatbazisok-gajdos-2026",
+  "title": "Gajdos Sándor, Adatbázisok (2026)",
+  "author": "Gajdos Sándor",
+  "url": "https://db.bme.hu/~gajdos/Adatbazisok2026.pdf"
+ },
+ {
+  "id": "adatbazisok-lossless-join",
+  "title": "University of Wisconsin–Madison, CS 564, 7. előadás",
+  "author": "University of Wisconsin–Madison",
+  "url": "https://pages.cs.wisc.edu/~paris/cs564-s18/lectures/lecture-07.pdf#page=10"
+ },
+ {
+  "id": "adatbazisok-msc-segedlet-2020",
+  "title": "Adatbázisok. Oktatási segédanyag a BME VIK informatika szakos MSc-felvételihez (2020). Fizikai tárolás 15–29., SQL 44., illesztési költségek 60–64., tranzakciók 89–117. o.",
+  "author": "Gajdos Sándor"
+ },
+ {
+  "id": "adatbazisok-blokkmuveletek-keziras",
+  "title": "Blokkműveletek, egyoldalas kéziratos segédlet, 1. o.",
+  "author": "Ismeretlen"
+ },
+ {
+  "id": "adatbazisok-bme-vodros-hash",
+  "title": "Adatbázisok elmélete, 17. előadás – Hashelés külső táron",
+  "author": "Katona Gyula Y., BME SZIT",
+  "url": "https://www.cs.bme.hu/~kiskat/adatbazis/04ea17-4.pdf#page=1"
+ },
+ {
+  "id": "adatbazisok-helyi-jegyzet-2022",
+  "title": "Adatbázisok – teljes jegyzet, 2022. ősz",
+  "author": "Csia Kitti, összeállító"
+ },
+ {
+  "id": "adatbazisok-helyi-fizikai-2026",
+  "title": "Fizikai adatszervezés, 2026",
+  "author": "Dr. Gajdos Sándor, Dr. Erős Levente diáinak felhasználásával"
+ },
+ {
+  "id": "adatbazisok-helyi-fogalomjegyzek",
+  "title": "Fogalomjegyzék – Adatbázisok",
+  "author": "A helyi példány szerzője nincs feltüntetve"
+ },
+ {
+  "id": "adatbazisok-helyi-beugro",
+  "title": "Adatbázisok VITMAB04 – beugró fogalomlista",
+  "author": "A helyi példány szerzője nincs feltüntetve"
+ }
+]

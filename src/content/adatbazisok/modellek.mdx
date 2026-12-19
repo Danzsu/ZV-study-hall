@@ -1,0 +1,752 @@
+---
+title: "Adatmodell, tárolás és fogalmi tervezés"
+n: "01"
+order: 1
+minutes: 65
+objectives: ["Azonosítani a DBMS részeit és a három sémaszintet.","Megkülönböztetni a logikai és fizikai adatfüggetlenséget.","Kiszámolni az adatrekordok, adatlapok és indexszintek helyigényét.","Követni a ritka index és a hash keresési útját.","Megadni a kapcsolatok kétirányú kardinalitását."]
+---
+
+import { DatabasePractice } from '@/components/database-practice'
+import { BPlusInsertLab } from '@/components/b-plus-insert-lab'
+import { SparseIndexLab } from '@/components/sparse-index-lab'
+import { SlottedPageLab } from '@/components/slotted-page-lab'
+
+## Adatbázis-kezelők és adatfüggetlenség
+
+
+### A vizsga témakörei
+
+Ez a felkészülési jegyzet a kari témakörlista mind a kilenc Adatbázisok-blokkját követi. A 2026 szeptemberében indulók programja ugyanezeket a témákat közli az újonnan belépő évfolyam számára. A tantárgy teljes anyagában további témák is szerepelnek. <SourceLink id="adatbazisok-kari">Kari témakörlista</SourceLink> <SourceLink id="adatbazisok-uj">Képzési program</SourceLink>
+
+A mérnökinformatikus BSc közös írásbelije 2027. január 4-én lesz. A kari prezentáció szerint a vizsga jelenléti és Moodle-ben zajlik. <SourceLink id="adatbazisok-zv">Kari prezentáció, 6. dia</SourceLink> <SourceLink id="adatbazisok-zv-tmit">TMIT időpontok szakonként</SourceLink>
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-01">
+
+A számolós példáknál figyeld a köztes állapotokat és a mértékegységet. A PK elsődleges kulcs, a FK idegen kulcs. B(R) lapok száma, T(R) sorok száma, V(R,A) különböző értékek száma. A többi jelölés a használat helyén szerepel.
+
+</Block>
+
+### A probléma és a megoldás
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-02">
+
+Egy adatbázis a feladat szempontjából összetartozó, tartósan tárolt adatok és kapcsolatok együttese. A DBMS az ezeket kezelő szoftver. A relációs adatbázis táblákban, kényszerekkel írja le az állapotot. Az adatbázisséma az adatok megengedett szerkezetét, az adatbázispéldány az adott pillanatban tárolt értékeket adja meg. A rendszerkatalógus metaadatokat tart fenn a sémákról, indexekről, jogosultságokról és statisztikákról.
+
+</Block>
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-03">
+
+Egy SQL-parancsnál az elemző felismeri a nyelvi szerkezetet, a névfeloldás azonosítja az objektumokat és a típusokat, az optimalizáló végrehajtási tervet választ, a végrehajtó pedig elindítja a terv műveleteit. A pufferkezelő lapokat tart a memóriában, a tároláskezelő lapokat és rekordokat ér el a háttértáron. A konkurenciavezérlés kezeli az egyidejű műveleteket, a naplózás és a helyreállítás pedig a hibák utáni állapotot.
+
+</Block>
+
+### A három sémaszint
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Külső séma" variant="highlight">Külső séma</Term>. A rekordlap cseréjét a belső szinthez rendeld. A megváltozott nézet és a minden nézet alapjául szolgáló szerkezet másik két szint.
+
+</Callout>
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-04">
+
+A külső szint az egyes felhasználóknak vagy alkalmazásoknak mutatott szerkezet. Egy jelentés például csak a teremnevet és a foglalások darabszámát láthatja. A fogalmi szint az egész adatbázis logikai sémája, benne az összes releváns táblával és kényszerrel. A belső szint a lapokat, rekordformátumot, fájlokat és indexeket írja le. A szintek közötti leképezések a felhasználói nézetet az alatta levő sémához kapcsolják.
+
+</Block>
+
+<Callout kind="definition" title="Mi változik, ha lecseréljük az indexet?">
+
+A <Term name="Fizikai adatfüggetlenség" variant="highlight">fizikai adatfüggetlenség</Term> a tárolást és a logikai sémát választja szét. Az ábra megnyitása előtt tippeld meg, melyik szinten cserélnéd le az indexet. Ezután kövesd az Adminnézet és az index közti útvonalat.
+
+</Callout>
+
+<Diagram kind="mermaid" title="1. ábra. Három sémaszint" description="A Jelentés és az Adminnézet ugyanarra a fogalmi sémára épül. A séma tábláihoz az adatlapok, az index és a napló tartoznak a belső szinten." code={"flowchart TD\n    J[\"Külső: Jelentés\"] --> F[\"Fogalmi: Terem, Foglalás, Tag\"]\n    A[\"Külső: Adminnézet\"] --> F\n    F --> B[\"Belső: Adatlapok, index, napló\"]"} />
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-05">
+
+*1. ábra. Ugyanahhoz a logikai sémához több külső nézet tartozhat. Saját ábra.*
+
+</Block>
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-06">
+
+A fizikai adatfüggetlenség miatt megváltoztatható például az index vagy a rekordszervezés, miközben a fogalmi séma változatlanul használható. A logikai adatfüggetlenség a fogalmi séma módosítását rejti el a külső szint elől, amennyiben megőrizhető a külső szerződés. Példa a tag elérhetőségének külön táblába vitele, miközben egy illesztéses nézet továbbra is ugyanazokat az oszlopokat mutatja. Ellenőrizni kell az értékek, a sorok számossága és az írhatóság megőrzését is.
+
+</Block>
+
+### Integritás, szinkronizálás és adatbiztonság
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-07">
+
+Az integritás a megengedett állapotokat korlátozza. Az idegen kulcs létező teremhez köti a foglalást, a CHECK feltétel korlátozza az értéktartományt, az elsődleges kulcs egyedivé teszi a sorokat. A szinkronizáció az egyidejű hozzáféréseket szabályozza. Az adatbiztonság része a hozzáférések hitelesítése és engedélyezése, a mentés, a helyreállítás és a hozzáférés naplózása. Egy mentés megléte akkor jelent valós helyreállítási lehetőséget, ha a visszaállítása is működik.
+
+</Block>
+
+### Kidolgozott példa
+
+<Block id="adatbazisok-adatbazis-kezelok-bekezdes-08">
+
+A szabály szerint egy terembe egy napon legfeljebb egy foglalás kerülhet. A foglalási táblában a (terem_id, nap) pár legyen UNIQUE, mindkét oszlop kötelező. Ha két tranzakció ugyanarra a párra próbál sort beszúrni, a DBMS a műveleteket úgy kezeli, hogy két azonos pár végül ne kerülhessen be. Ha az első tranzakció véglegesít, a második beszúrása az egyediség miatt meghiúsulhat. Ha az első visszagörget, a másik beszúrás megvalósulhat. Egy külön előzetes SELECT közös adatbázis-kényszer nélkül mindkét tranzakcióban üres eredményt adhat.
+
+</Block>
+
+### Mit őriz meg az adatbázis-kezelő?
+
+<Block id="adatbazisok-adatbazis-kezelok-bovites-01">
+
+Kövesd egy szintetikus foglalás útját. A hallgatói nézet csak az azonosítót, a napot és a terem nevét adja ki. A fogalmi sémában a Foglalás a Terem táblára hivatkozik. A fizikai tárolásnál a rendszer indexlapokat és adatlapokat kezel. Ha a foglalásokhoz később (terem_id, nap) indexet hozunk létre, a logikai sorok és a hallgatói nézet szerződése változatlanul érvényes. Fizikai adatfüggetlenséget használunk. Ha a terem címét külön épülettáblába visszük, a külső nézetet úgy definiálhatjuk újra, hogy ugyanazokat az oszlopokat adja vissza. Ez a logikai adatfüggetlenség példája.
+
+</Block>
+
+<Block id="adatbazisok-adatbazis-kezelok-bovites-02">
+
+**Műveletsor.** A lekérdezés elemzője ellenőrzi a nyelvi formát, a névfeloldás azonosítja a táblát és oszlopokat, az optimalizáló tervet választ, a végrehajtó pedig pufferelt lapokhoz jut. Módosítás közben ellenőrizni kell a kényszereket, kezelni kell az ütköző tranzakciókat, és hibából visszaállítható állapotot kell fenntartani. Két egyidejű, azonos teremre és napra kért foglalásnál a kezdeti üres SELECT mindkettőnek sikerülhet. Az egyediségi kényszer akadályozza meg, hogy mindkét foglalás véglegessé váljon.
+
+</Block>
+
+<Block id="adatbazisok-adatbazis-kezelok-bovites-03">
+
+**Négy rövid ellenpróba.** A hiányzó teremsor idegenkulcs-sértés. Az értéktartományon kívüli értékelés CHECK-sértés. A jogosulatlan módosítás hozzáférési kérdés. A félbemaradt foglalás utáni állapot helyreállítási kérdés. Vizsgán nevezd meg a konkrét hibát, és mondd ki, melyik rendszermechanizmus kezeli. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 11–18. o.</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+A három sémaszintet összekeverni a felület, üzleti logika és adatbázisszerver telepítési rétegeivel. A sémaszintek az adatok leírási nézeteit jelölik.
+
+</Callout>
+
+<DatabasePractice client:visible topic="schemas" />
+
+<Summary>
+
+A DBMS a tárolás, lekérdezés és módosítás mellett integritást, konkurenciavezérlést és helyreállítást biztosít. A külső, fogalmi és belső séma szétválasztása kétféle adatfüggetlenséget tesz lehetővé.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+Az index törlése után azonos eredményt ad a lekérdezés, de lassabban. Melyik szint változott? Mi őrzi meg az eredményt?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A belső szint változott. A lekérdezés fogalmi jelentése megmarad, a végrehajtó más elérési utat használ. Rendezettséget csak kifejezett ORDER BY ígér.
+
+</Reveal>
+
+## Lapok, állományok és indexek
+
+
+### A lap mint költségegység
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-01">
+
+A háttértárról vagy a puffertárból a rendszer általában lapokat mozgat. B(R) jelöli R lapjainak számát, T(R) a sorok számát, V(R, A) pedig az A oszlop különböző értékeinek számát. Az egyszerű költségmodell a háttértári lapműveleteket számolja, és külön jelzi a cache-t, az eredmény kiírását és a szekvenciális, illetve véletlen műveletek eltérő költségét. Memóriarezidens rendszernél más tényezők, például a cache-lokálitás is döntők lehetnek.
+
+</Block>
+
+<Diagram kind="mermaid" title="2. ábra. Slotos adatlap" description="A fejlécet követő slotok az adatlap két rekordjára mutatnak. A szabad terület külön helyezkedik el. Átrendezéskor a slot bejegyzése frissül." code={"flowchart LR\n    H[\"Lapszintű fejléc\"] --- S[\"Slotkönyvtár\"]\n    S --- F[\"Szabad hely\"]\n    F --- R[\"Rekordok\"]\n    S --> A[\"slot0 → rekord A\"]\n    S --> B[\"slot1 → rekord B\"]"} />
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-02">
+
+*2. ábra. A lapazonosító és a slot sorszáma az oldalon mozgatott rekord címét is stabilan jelölheti. Saját ábra, sematikus elrendezés.*
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-03">
+
+A slot bejegyzése tárolhat eltolást és hosszt. A rekordformátum használhat fix fejlécet, NULL-bittérképet és változó mezőkhöz hosszakat vagy eltolásokat. Tömörítéskor a rekord új helyre kerülhet ugyanazon a lapon, a slot azonosítója megmarad. Nagy mezők kiszervezhetők külön lapokra. Rekordnövekedéskor új lapra költözés, továbbító hivatkozás vagy új rekordváltozat is lehetséges, a motortól függően.
+
+</Block>
+
+#### Változó hosszúságú rekordok egy lapon
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-04">
+
+Ebben a saját példában a lap 128 bájtos, a lapfejléc 16 bájt és egy slot 4 bájt. A slotkönyvtár az elejétől, a rekordterület a végétől növekszik. Üres slotot újrahasználunk, és beszúrás előtt szükség esetén lapon belül tömörítünk. Egy rekord teljes hosszát számoljuk, a saját rekordfejlécével együtt. A szabad bájtok száma $F = L - H - s \cdot n - \sum_i r_i$, ahol $L$ a lapméret, $H$ a lapfejléc, $s$ egy slot mérete, $n$ az összes lefoglalt slot száma, $r_i$ pedig az élő rekordok hossza.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-05">
+
+A, B és C rendre 28, 24 és 20 bájtos rekord. A lapon belüli tartományok végpontja már a következő szabad bájtot jelöli, így például `[100, 128)` pontosan 28 bájt.
+
+</Block>
+
+<Callout kind="definition" title="Miért maradhat stabil a rekord hivatkozása?" headingLevel="4">
+
+A <Term name="Slotkönyvtár" variant="highlight">slotkönyvtár</Term> a rekordok helyét tárolja. Amikor a laborban tömöríted a lapot, figyeld meg, hogy az élő rekordok kezdőpozíciója megváltozhat. A slot száma közben megmarad. Egy törölt rekord slotja később újrahasználható.
+
+</Callout>
+
+<SlottedPageLab client:visible headingLevel="4" />
+
+| Állapot | 0. slot | 1. slot | 2. slot | Szabad összesen | Legnagyobb összefüggő hely |
+| --- | --- | --- | --- | ---: | ---: |
+| Kezdet | A `[100, 128)` | B `[76, 100)` | C `[56, 76)` | 28 B | 28 B |
+| B törlése | A `[100, 128)` | üres | C `[56, 76)` | 52 B | 28 B |
+| Tömörítés | A `[100, 128)` | üres | C `[80, 100)` | 52 B | 52 B |
+| D beszúrása | A `[100, 128)` | D `[40, 80)` | C `[80, 100)` | 12 B | 12 B |
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-06">
+
+A 40 bájtos D a törlés után még tömörítést igényel, mert a két szabad tartomány közül egyik sem elég nagy. A tömörítés C eltolását 56-ról 80-ra változtatja, miközben C címe a lap és a 2. slot azonosítójaként ugyanaz marad. D a törölt B slotját használja, ezért most nincs új slotköltség.
+
+</Block>
+
+<ExamExample title="Ellenpróba: még egy rekord">
+
+A D beszúrása után egy 9 bájtos E érkezik. Elfér? Mekkora rekord férne be pontosan a megmaradt helyre?
+
+</ExamExample>
+
+<Reveal title="A következő beszúrás számítása">
+
+Mindhárom slot foglalt. E-hez új, 4 bájtos slot kell, így 9 + 4 = 13 bájtot igényel a megmaradt 12-ből. Egy 8 bájtos rekord a 4 bájtos új slottal pontosan kitöltené a lapot.
+
+</Reveal>
+
+<SourceLink id="adatbazisok-slot-cs186">UC Berkeley CS 186, Disks and Files, változó hosszúságú rekordok lapformátuma. A bájtméretek és a műveletsor saját példa.</SourceLink>
+
+### Heap és hash
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-07">
+
+Heapben a rekordok tárolási sorrendje szabad. Beszúráskor szabad helyet keresünk. Index nélkül egy teljes keresés B(R) lapot olvas, egy egyedi találat átlagosan nagyjából ennek felénél jöhet elő egyenletes eloszlás és hideg cache mellett. A heap jó alap gyakori beszúrásra vagy teljes bejárásra.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-08">
+
+Hash-állományban a h(k) függvény kosárhoz rendeli a k kulcsot. Az ütközés önmagában normális. Telt kosárhoz statikus esetben túlcsordulási lapok lánca tartozhat. Egyenlőségi kereséskor a kosár és a szükséges túlcsordulási lapok olvasandók. Intervallumnál a hash-sorrendből nem következik a kulcssorrend. Erős torzulás megnöveli a láncokat. Dinamikus hasításnál a kosarak száma növekedhet a terheléssel.
+
+</Block>
+
+#### Vödrös hash. Találathiány, teljes vödör és fordított becslés
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Vödörlánc" variant="highlight">Vödörlánc</Term>. Először jelöld, megállhat-e a keresés az első találatnál. Végigjárásnál a teljes láncot, véletlen találatnál a találati lapok megfelelő súlyát számold.
+
+</Callout>
+
+<Block id="adatbazisok-fizikai-szervezes-hash-io">
+
+A memóriában tartott vödörkatalógus megadja, melyik lapláncot kell bejárni. **Saját példa.** Legyen $h(k)=k\bmod 4$, egy rekord foglaljon egy lapot, és a 2-es vödörben a 6, 14 és 18 kulcs legyen. A 22-es kulcs ugyanide kerülne. A sikertelen kereséshez mindhárom lapot bejárjuk. Egyedi kulcs ismert sikeres keresésénél az első találatnál megállhatunk. Nem egyedi kulcs összes találatához a teljes vödröt olvassuk, ha a lánc nincs rendezve és nincs külön mutató az utolsó előforduláshoz.
+
+**Fordított számítás.** A vödrök egyenlő lapszámúak, összesen 480 adatlap van. Hideg indulásnál egy lap beolvasása 0,25 ms, a lekérdezéshez minden alkalommal a kiválasztott vödör teljes láncát olvassuk, az I/O-keret 3 ms. Egy vödörbe legfeljebb $3/0{,}25=12$ lap fér bele a keret szerint, ezért legalább $\lceil 480/12\rceil=40$ vödör kell. Pontosan 40 vödör esetén mindegyikben 12 lap van. Ha csak az egyedi, sikeres találat átlagát mérnénk, és a találati lap egyenletes lenne, $L$ lapos láncnál $(L+1)/2$ volna az átlag, így a következtetés eltérne. Egyenetlen foglaltságnál a lekérdezések vödrönkénti valószínűségével kell súlyozni.
+
+<SourceLink id="adatbazisok-bme-vodros-hash">BME SZIT, külső táras hash-állomány</SourceLink>
+
+</Block>
+
+#### Átlagos találati lap és kitöltöttség
+
+<Block id="adatbazisok-fizikai-szervezes-hash-atlag">
+
+Egy vödör 22 rekordot tartalmaz, egy lapra legfeljebb 8 fér, egymás után töltünk, és egyedi sikeres keresést végzünk a vödörlánc elejéről. Ha a találat rekord szerint egyenletes, az első és második lap súlya 8–8, a harmadiké 6. Az átlag $(8\cdot1+8\cdot2+6\cdot3)/22=42/22$ lap. Ha a modell egyszerűen egyformán valószínű találati lapot feltételez, akkor $(1+2+3)/3=2$ lapot ad. Két milliszekundumos lappal ez rendre körülbelül 3,82 és 4 ms. A teljes vödör végigolvasása mindkét modellben 3 lap.
+
+Külön jegyezd fel, van-e plusz adatlap, amikor indexből jutsz a rekordhoz. A **laponkénti bejegyzésszám** és a **belső csomópont elágazási tényezője** eltérhet. Ha egy belső lap $p$ gyerekmutatót és $p-1$ elválasztó kulcsot tárol, feltételezett fejlécterület nélkül $p\,s_{mutató}+(p-1)\,s_{kulcs}\le B$. A legnagyobb egész $p$ a felső korlát. Egy levél külön rekordmutatókat és akár a következő levél mutatóját tárolhatja, így eltér a képlete. Költségből magasságot számolva csak azokat az olvasásokat tulajdonítsd az indexnek, amelyek valóban a fa indexlapjain történnek.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, Adatbázisok, fizikai szervezés</SourceLink>
+
+</Block>
+
+#### Rendezett állományban az első egyezéstől az utolsóig
+
+<Block id="adatbazisok-fizikai-szervezes-rendezett-talalatsor">
+
+**Saját példa.** Egy rendezett állomány 4 096 lapos, minden lapon 16 rekord van. Egy vizsgált, nem egyedi keresőkulcs 128 rekordja egymás mellett és lapra igazítva fekszik. Index nincs, az első érintett lapot bináris kereséssel keressük meg. A döntéshez vizsgáljuk a lap határkulcsait, egyezéskor az első találati lap felé keressünk tovább. A találati tartomány nyolc lapos. A tankönyvi költségbecslés a belépéshez $\log_2(4096)=12$ lapolvasással számol, majd ha az azonosított első lap már memóriában van, további hét olvasást ad hozzá. Az így kapott becslés 19 olvasás. A konkrét bináris keresési változat és a megállási feltétel befolyásolja a pontos felső korlátot. Lapra nem igazított tartomány két szélső részlapot érinthet, és ezért akár kilenc lapra is átnyúlhat.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, Adatbázisok, állományszervezés</SourceLink>
+
+</Block>
+
+### Ritka, sűrű és invertált index
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-09">
+
+Ritka indexben kulcstartományt jelölő bejegyzéseket tárolunk, például adatlapok első kulcsait, ezért az adatoknak az index kulcsa szerint rendezettnek kell lenniük. A keresett k kulcshoz az utolsó olyan bejegyzést követjük, amelynek kulcsa legfeljebb k. Egyenlő határkulcs ismétlődésekor az összes találathoz az első lehetséges lapot kell megkeresni. Sűrű indexben minden keresési kulcs közvetlenül elérhető, ismétlődő kulcsnál rekordmutató-listával vagy soronkénti bejegyzéssel. Másodlagos indexnél a rendezetlen, szétszórt találati sorok miatt több adatlapi olvasás lehet szükséges.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-10">
+
+Többszintű indexnél a felső szint az alsó index lapjait címezi. A BME diasora B*-fának nevezi a kiegyensúlyozott többszintű ritka indexet, amelynek összeláncolt alsó indexlapjai az intervallumkeresést is segítik. Egy K elválasztótól balra minden kulcs kisebb K-nál, jobbra legalább K. Beszúráskor egy teli adatlap felosztása az indexszinteken is továbbterjedhet. A gyökér hasításakor új szint keletkezik. A gyakori nemzetközi B+ elnevezés a belső útbaigazító kulcsokat és a levélszinten található adatmutatókat emeli ki. A szakirodalom egy része a B* név alatt nagyobb telítettséget célzó, testvérlapok között újraelosztó változatot ért. Vizsgán a BME diasor definícióját és a feladat elválasztókulcs-szabályát kövesd.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-11">
+
+Invertálásnál másodlagos attribútumértékekhez a megfelelő rekordazonosítók listáját rendeljük. Például állapot = aktív ↦ \{2, 8, 11\}, terem = 4 ↦ \{3, 8, 11\}. Az együttes feltétel metszete \{8, 11\}, a megengedő vagy uniónak felel meg. A mutatók lapcím szerinti rendezése csökkentheti a véletlen lapolvasást.
+
+</Block>
+
+### Mikor terjed fel a hasítás a gyökérig?
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-12">
+
+A gyökér két elválasztója 12 és 24. Beszúrás előtt számítsd ki, melyik levélbe kerül a 7. A levélhasításnál a jobb levél első kulcsa bekerül a szülőbe, miközben a levélben is megmarad. A gyökérhasításnál a középső elválasztó az új gyökérbe kerül, a mellette lévő mutatókból épül a két új belső lap. A levelek végig azonos mélységben vannak.
+
+</Block>
+
+<Callout kind="definition" title="Melyik kulcs irányítja a keresést?">
+
+A mintában az <Term name="Elválasztó kulcs" variant="underline">elválasztó kulcs</Term> $k$ értékénél a kisebb kulcsok balra, a legalább $k$ értékűek jobbra kerülnek. A levél hasításakor a jobb levél első kulcsa a szülőbe is bekerül. Válaszd a 7-es vagy a 15-ös kulcsot, majd keresd meg a lépést, amelyikben ez a másolás történik.
+
+</Callout>
+
+<BPlusInsertLab client:visible />
+
+<ExamExample title="Ellenpróba másik kulccsal">
+
+Jósolj a kezdőállapotból. A 15 vagy a 25 beszúrásánál keletkezik új szint? Ha a fa magasabb lesz, melyik kulcs kerül az új gyökérbe?
+
+</ExamExample>
+
+<Reveal title="A 15 és a 25 beszúrásának eredménye">
+
+A 15 a középső, teli levélbe kerül. A 12, 15 és a 16, 19 kulcspár két levélre válik, ezért a szülőbe a 16 kerül. Négy gyereke lenne, így hasad, és a 16 az új gyökér elválasztója lesz. A jobb oldali levélben a 25 még elfér a 24 és 28 között, így a gyökér változatlan.
+
+</Reveal>
+
+<SourceLink id="adatbazisok-b-plus-cs186">UC Berkeley CS 186, B+ Trees, 3. oldal. A levél és a belső lap eltérő hasítási szabályának háttere. A kulcsok és az ellenpróba saját példák.</SourceLink>
+
+### Melyik szinten van a mutató?
+
+<ExamExample title="Visszaszámolás I/O-ból, két elrendezéssel">
+
+A hideg keresés során négy, egyenként 0,4 ms-os blokkolvasást mérünk. A gyökeret is olvassuk, egy csomópont legfeljebb hat gyermekre mutat, a fában ezen az útvonalon minden szint részt vesz. Hány alsó **fabeli** indexlap fér el teljes kitöltés mellett, ha a fa az adatállományra mutat, és hány, ha külön sűrű indexállományra?
+
+<Reveal title="Megoldás lapról lapra">
+
+Az első elrendezésben három fabeli indexlap és egy adatlap olvasása adja a négy műveletet. A gyökér a nulladik mélység, így a legalsó fabeli indexszint mélysége kettő, kapacitása $6^2=36$ indexlap. A második elrendezésben két fabeli indexlap, egy sűrű indexlap és egy adatlap adja a négy műveletet. A legalsó **fabeli** szint mélysége egy, legfeljebb hat indexlappal. A külön sűrű index kapacitása más kérdés. A fa oldalankénti elágazása az egyik, a sűrű indexoldal rekordmutatóinak kapacitása a másik adat.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 3.4.3. Többszintű index, valamint a sűrű indexre épített fa példája a 12. fejezetben</SourceLink>
+
+<SourceLink id="adatbazisok-helyi-fizikai-2026">Fizikai adatszervezés, 2026, PDF 27–40. oldal. A két keresési út és a számpélda saját kidolgozás.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="warning" title="Mitől függ a kulcsméret hatása?">
+
+Egy fix méretű vödörkatalógusban vödrönként egy mutató van. Ha viszont a kulcs a tárolt rekord része, a kulcs növekedése csökkentheti a laponkénti rekordszámot. Faindexben külön a kulcs és a mutató bájtjából kapsz elágazási tényezőt. Mindig írd oda, hogy a kérdés katalógusméretet, adatblokkot, indexlapot vagy rekord-összehasonlítást számol.
+
+</Callout>
+
+<ExamExample title="Hosszabb kulcs, négy eltérő költség">
+
+384 rekordunk van, egy blokk hasznos mérete 96 bájt. A kulcs 4-ről 12 bájtra nő, a rekord többi része 12 bájt, egy mutató 4 bájt. Nyolc vödörbe mutató memóriakatalógust és az adatlapokra épített B*-fát hasonlítunk össze. A kétciklusos illesztés blokkonként beolvassa a belső, öt adatlapos állományt. Mi változik?
+
+<Reveal title="Megoldás">
+
+| Számított jellemző | Kisebb kulcs | Nagyobb kulcs |
+| --- | ---: | ---: |
+| Rekordhossz | 16 B | 24 B |
+| Rekord adatblokkonként | 6 | 4 |
+| Heap adatlapjai | 64 | 96 |
+| Fa maximális elágazása | 12 | 6 |
+| Teljesen kitöltött index szükséges szintjei | 2 | 3 |
+| Memóriában tárolt vödörkatalógus | 32 B | 32 B |
+| Blokkonkénti ciklikus illesztés olvasásai | 384 | 576 |
+
+A fa elágazása $\lfloor (b+k)/(p+k)\rfloor$, mert az első mutató elé nem kell elválasztó. A katalógus mérete $B\cdot p$, itt nyolcszor négy bájt. A teljes adatállomány méretétől eltérő mennyiség. A feladatban a rekordhossz a kulccsal együtt nőtt. Olyan költségmodellben, amelyben a rekordhossz, lapszám és a kulcs-összehasonlítás műveletegysége rögzített, ugyanakkor a heap lapolvasásai és a nested loop műveletszáma is változatlan lehet.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 3.4.3. és 6.2. fejezet, valamint a vödörkatalógus kapacitásának példája, 243–244. oldal.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: a hash tábla mérete">
+
+Ha a kérdésben a hash tábla alatt a vödörkatalógust értik, akkor annak bájtmérete a vödrök számából és a mutatók hosszából adódik. A korábbi írásbeli javítása ezt az értelmezést vette. Ha a vödrök száma a rekordméret változásakor újraszámolandó, akkor a katalógus mérete is változhat.
+
+</Callout>
+
+#### Kulcshossz és lapigény
+
+A vizsgán rögzített katalógussal számoltak. A próba során a kulcs a rekord része, így a hossza a rekordonként elfoglalt helyet is befolyásolja. Rögzített rekordhosszal a teljes beolvasás költsége változatlan maradna.
+
+### Kidolgozott példa: kosár és index
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-13">
+
+A lap 4 096 B, a fejléc 96 B, a fix rekord 96 B, a slot 4 B. Egy lapra $\left\lfloor\frac{4096-96}{96+4}\right\rfloor=40$ rekord fér. Összesen 96 000 rekordhoz 2 400 adatlap kell. Egy ritka indexben adatlapok első kulcsaihoz 20 B-os bejegyzéseket tárolunk. Ugyanilyen fejléc mellett $\left\lfloor\frac{4000}{20}\right\rfloor=200$ fér egy indexlapra, ezért az alsó indexszint 12 lap. A felső szint 12 bejegyzése egy lapon elfér. Hideg cache és egyedi kulcs mellett 1 felső indexlap + 1 alsó indexlap + 1 adatlap, azaz 3 I/O. A memóriában tartott gyökér esetén 2 I/O.
+
+</Block>
+
+#### Mikor kell egy új indexszint?
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-14">
+
+Válaszd ki az 1 600 001 rekordos állományt. A 40 000 telt adatlap mellé kell még egy az utolsó rekordnak. Figyeld meg, hogyan lesz a 40 001 adatlapból előbb 201, majd 2, végül 1 indexlap. A keresés így hideg gyorsítótárral négy lapot olvas, a pufferelt gyökérrel hármat. A 6 400 rekordos esetben már az első indexszint egyetlen lapra fér.
+
+</Block>
+
+<Callout kind="definition" title="Hogyan foglalunk össze egy teljes lapot?" headingLevel="4">
+
+A <Term name="Ritka index">ritka index</Term> következő szintjére minden alsó szintű lap után egy bejegyzés jut. Ha az alsó szinten $N$ lap van és egy indexlapra $E$ bejegyzés fér, a következő szint $\lceil N/E\rceil$ lapot igényel. A nagy bemeneten kövesd az utolsó, részben telt indexlapot.
+
+</Callout>
+
+<SparseIndexLab client:visible headingLevel="4" />
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-15">
+
+Hash-ellenpróba: négy, egyenként két rekordot befogadó kosárnál legyen h(k) = k mod 4. A 6, 10 és 14 kulcs mind a 2-es kosárba kerül. A 6 és 10 az első lapra, a 14 a túlcsordulási lapra kerül. A 14 azonosításához két lapolvasás kell, a 10-hez egy, a 18 hiányának igazolásához kettő. A 8–14 intervallum elemei a 2-es kosáron kívül is lehetnek, mert a 8 és a 12 a 0-s kosárba tartozik.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bekezdes-16">
+
+Ritka index ellenpróbája: P₁ első kulcsa 10, P₂-é 30, P₃-é 55. K = 42 esetén a 30-as bejegyzés jelöli a P₂ lapot, de az index alapján a 42 létezése még kérdéses. A P₂ lap [30,39,47] kulcsai között a 42 hiányzik. K = 55 esetén a P₃-at olvassuk, és az első kulcs találat. A BME-féle váltakozó mutató–kulcs formátumban m mutató mellé m − 1 elválasztó kell. 4 000 hasznos bájttal, 8 B-os mutatóval és 12 B-os kulccsal $8m+12(m-1)\le 4000$, innen m ≤ $\left\lfloor\frac{4012}{20}\right\rfloor=200$. Az előző, páros bejegyzésű számolás más elrendezési szabályból jutott ugyanide.
+
+</Block>
+
+### Fizikai tárolás lépésenként
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-01">
+
+Egy tárolási feladatban először írd le, mi van a háttértáron, mi van már a pufferben, és melyik műveletért kell egy I/O-t számolni. A következő példák egy háttértári lap olvasását vagy írását tekintik egy blokkműveletnek. A lap beolvasása után a lapon belüli összehasonlítás, másolás és bináris keresés memóriaművelet. A számok mind saját, szintetikus példák. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 22–38. o.</SourceLink>
+
+</Block>
+
+#### Lapméretből állományméret
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-02">
+
+Feladat. Egy 4 096 B-os lap fejléce 96 B. Egy fix méretű rekord 150 B, a hozzá tartozó slot 4 B. Egy rekord nem lépheti át a laphatárt. Hány adatlap tárol 50 013 rekordot, ha minden lapon a lehetséges legtöbb rekordot helyezzük el?
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-03">
+
+1. A fejléc után 4 000 B marad. Egy rekordhely a slottal együtt 154 B.
+2. ⌊4000 / 154⌋ = 25. A 25 rekordhely 3 850 B-ot foglal. A fennmaradó 150 B nem elég a 26. rekord és slot együttes tárolására.
+3. ⌈50013 / 25⌉ = 2 001 adatlap. Kétezer teli lap 50 000 rekordot ad, az utolsóra 13 kerül.
+4. A teljes állomány átolvasása 2 001 háttértári művelet hideg pufferből. Ha csak egy rekordkódot keresünk heapben, és az első lapról indulunk, az utolsó sor és a nem létező kulcs ugyanezt a költséget adja. Az első lapon található kulcshoz egy olvasás elég.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-04">
+
+Ellenpróba. Ha a 4 B-os slotot kihagyod, laponként 26 rekordot számolsz. Egy ilyen lap a tényleges tárolási szabály szerint 26 × 154 = 4 004 B-ot kérne a 4 000 B-os hasznos területen. Az idealizált telt lapos becslést különítsd el az átlagos telítettségtől. A tartalék hely megkönnyítheti a későbbi beszúrásokat, viszont nő a teljes bejárás költsége.
+
+</Block>
+
+#### Rekordlap. A teljes szabad hely és a legnagyobb rés
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-05">
+
+A korábbi 128 B-os példában az A, B és C rekord ugyanabban a lapban van. A törlés után a [28,56) és [76,100) rés együtt 52 B, de a nagyobb rés csak 28 B. Az üres 1. slot újrahasználható, így az új D számára most nincs új slotköltség.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-06">
+
+A három választható ág. 24 B esetén D közvetlenül elfér a [76,100) résben, C eltolása 56 marad. 40 B esetén előbb a tömörítés mozgatja C-t a [80,100) tartományba. Az így egybefüggő [28,80) területből D a [40,80) részt kapja. 56 B esetén a teljes 52 B is kevés, ezért másik lapra kell helyezni D-t.
+
+</Block>
+
+<Figure assetId="adatbazisok-rekordlap-tomorites" caption="7. ábra. Ugyanazon a bájtskálán látható B törlése, C mozgatása és D beszúrása. Saját ábra a Hub rekordlap-példájához." />
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-07">
+
+**Ellenőrzés.** A C rekord a tömörítés előtt és után is a 2. slothoz tartozik. A lapcím és a slotszám együtt változatlan. A byte-offset 56-ról 80-ra változik. A rekord átköltöztetése egy másik lapra külön eset, ekkor az azonosító megőrzése a tárolórendszer szabályától függ.
+
+</Block>
+
+#### Heap és hash. Ugyanaz a kérdés, eltérő olvasási út
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-08">
+
+A heap itt az adatrekordok rendezetlen állománya. Ha külön szabadhely-térkép megadja, melyik lapon fér el az új rekord, a beszúráshoz elég lehet azt az oldalt elérni és módosítani. A szabadhely-térkép és az adatlap költsége külön számolandó. Törlés után a szabad slot újrahasználható. Ha megváltozik egy rekord tárolási hossza, a döntés sorrendje a helyben elférés, a lapon belüli tömörítés lehetősége, majd másik lap keresése. Az olvasási költségtől külön számold a módosított lapok írását.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-09">
+
+A hash-állomány két külön lépést végez. A h(k) érték a kosarat azonosítja, a kosár lapjain még ellenőrizni kell a valódi kulcsot. Legyen h(k)=k mod 4, laponként két hely. Az 1. kosár első lapján 9 és 13 áll, a túlcsordulási lapon 17 és 21. A katalógus a memóriában van, az adatlapok hidegek. 13 keresése 1 olvasás. 21 keresése 2 olvasás. 25 keresése is 2 olvasás, az üres eredményt csak a lánc végén tudjuk igazolni. A [12,22] tartomány többi kosarat is érintheti, mert például a 14 a 2. kosárba kerülne.
+
+</Block>
+
+<Figure assetId="adatbazisok-hash-kosarlanc" caption="8. ábra. A 21 és a 25 ugyanabba a kosárba jut. Az egyik keresés találattal, a másik a lánc végén igazolt hiánnyal áll meg. Saját ábra." />
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-10">
+
+**Törlés és újrafelhasználás.** Töröld a 13-at, majd adj hozzá 25-öt. A 13 helye felszabadul, a lánc elérhető marad. Ha az egyediséget külön ellenőrizni kell, a 25 mellett az egész kosárláncot átnézzük, mielőtt az első lap üres helyére írunk. A rögzített példa tehát 2 olvasás és 1 módosított lap írása, amennyiben a katalógus nem változik. Ha egy művelet előzőleg betöltött lapokon fut, kevesebb háttértári olvasása lehet.
+
+</Block>
+
+#### Egyszintű ritka index. Keresés, törlés és szétosztás
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-11">
+
+A rendezett adatlapok legyenek P0=[10,18,24], P1=[30,39,47], P2=[55,64,70], P3=[81,90,98]. A ritka index a 10→P0, 30→P1, 55→P2, 81→P3 párokat tárolja. Ha a teljes index egy lapon van, a 42 keresése hideg pufferből egy indexlap- és egy adatlapolvasás. A 30 és 55 közti tartomány P1-hez tartozik, de P1-en belül a 42 nincs. A 10-nél kisebb kulcsot az index alapján rögtön kizárhatjuk, ha az első kulcs valóban az állomány minimuma.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-12">
+
+Beszúrás 42-vel. P1 már tele van, az ideiglenes sorrend [30,39,42,47]. Az adott felezési szabály szerint P1=[30,39] és az új P4=[42,47]. Az indexbe 42→P4 kerül. Meglévő mutató és új mutató két külön nyilvántartási művelet. Ha ezután töröljük 42-t, és a példában az egyrekordos lap megengedett, P4 minimuma 47 lesz, tehát az indexbejegyzés 47→P4-re módosul. Ha egy nem legkisebb rekordot törlünk, a lap első kulcsa változatlan maradhat. Más minimális telítettség esetén kölcsönzés vagy egyesítés is szükségessé válhat.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-13">
+
+**Ellenőrzés.** A 42 beszúrása után a 41 keresése P1-re, a 42-é P4-re jut. Az index a tartományt határolja. A konkrét találathoz az adatlap kulcsait olvassuk ki.
+
+</Block>
+
+#### Többszintű ritka index. Amikor a hasítás eléri a gyökeret
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-14">
+
+Legyen egy belső lapnak legfeljebb három gyermeke, így A, B, C adatlap fölött a gyökér két elválasztója kezdetben 30 és 55. A három adatlap kulcsai [10,18,24], [30,39,47] és [55,64,70]. A labormodell a jobb oldali részfa első kulcsát használja elválasztóként. Egyezéskor jobbra megyünk.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-15">
+
+1. A 42 beszúrása B-re jut. Négy rekordot ideiglenesen egy helyre sorolunk, így B túlcsordul.
+2. B két lapra válik: BL=[30,39], BR=[42,47]. A 42 új elválasztó kerül a gyökérbe. A gyökér átmenetileg [30,42,55], négy gyermekkel.
+3. A túlcsordult gyökeret két indexlapra osztjuk. I0 elválasztója 30, gyermekei A és BL. I1 elválasztója 55, gyermekei BR és C. Az új gyökér egyetlen elválasztója 42.
+4. Az új fában a 42 útja új gyökér → I1 → BR. Mindhárom lap hideg, így három olvasás. Ha a gyökér a pufferben van, kettő. A fa egy szinttel magasabb lett, minden adatlap egyformán mélyen maradt.
+
+</Block>
+
+<Figure assetId="adatbazisok-ritka-index-hasitas" caption="9. ábra. A 42 beszúrása után a két részre oszló adatlap miatt az index gyökere is kettéválik. Saját ábra." />
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-16">
+
+**Tartománykeresés.** A [38,60] kérés kezdete BL, ezért 39, 42, 47 és 55 az eredmény. Ebben a példában az adatlapok közvetlenül is egymásra mutatnak: az első út gyökér, I0, BL, majd BR és C következik. A 64-nél megállunk. Közvetlen adatlánc és hideg puffer mellett ez 5 olvasás. Ha csak az alsó indexlapok láncoltak, a következő alsó indexlap elérése is költség lehet. A feladat szerinti mutatókat kövesd.
+
+</Block>
+
+#### Sűrű index. Mi történik több egyforma keresési kulcsnál?
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-17">
+
+Három rendezetlen adatlap. P0=[41,12,77], P1=[35,18,41], P2=[53,24,66]. Az index rendezett bejegyzései a rekordok helyére mutatnak, például 18→(P1,1), 41→(P0,0) és 41→(P1,2), ahol a második szám a slot. Az ismétlődő kulcs két bejegyzést kaphat, vagy egy kulcs alatt két mutatót. A 41 indexkeresése után mindkét adatlap kell, ha teljes rekordokat adunk vissza. Ha egy lista több, azonos lapra mutató találatot tartalmaz, egy lapolvasásból több rekord is kiolvasható. A sűrű index fölé újabb, ritka szint tehető a rendezett indexlapok első kulcsai alapján, miközben az adatlapok rendezetlenek maradnak.
+
+</Block>
+
+<Figure assetId="adatbazisok-suru-index-mutatoi" caption="10. ábra. Két 41-es indexbejegyzés két külön adatlap rekordjára mutat. Saját ábra." />
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-18">
+
+**Ellenpróba.** A P0-ra elég volna egyetlen mutató az adatlap beolvasásához, de a kulcs szintjén a 41-es találatok mindegyikét meg kell őrizni. Csak az index oszlopaiból megválaszolható kérdésnél a tárolórendszer és a láthatósági szabályok döntik el, megspórolható-e az adatlap olvasása.
+
+</Block>
+
+#### Invertált listák és a tényleges adatlapok
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-19">
+
+Két keresési feltételhez tárolj rendezett rekordazonosító-listát. A „terem = Q” listája [2,5,8,11], az „állapot = aktív” listája [1,5,8,12]. Metszetnél kezdd a két lista elején. 2 és 1 közül előrelép az 1-es mutató, 2 és 5 közül a 2-es. Az 5 közös, ezért felvesszük és mindkét mutatót léptetjük. A 8 is közös. A 11 és 12 többé nem találkozik, így a metszet [5,8]. Unió esetén [1,2,5,8,11,12] az eredmény, azonos ID egyszer szerepel.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-20">
+
+**Fizikai ellenpróba.** Az 5-ös és 8-as rekord ugyanazon Q2 adatlapon lakik. A kész listából teljes rekordot kérve ez egy adatlap-olvasás, az invertált listák megszerzésének költségén felül. Ha a listák logikai kulcsot tárolnak, az adatlap előtt még az elsődleges elérési úton is navigálni kellhet.
+
+</Block>
+
+#### Vizsgafeladat. Az állományszervezés kiválasztása
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-21">
+
+Egy többmilliós naplóba folyamatosan szúrunk be. Három lekérdezés tartja terhelés alatt: tetszőleges azonosítóra keresés, dátum szerinti havi tartomány, és több feltétel szerinti részhalmaz (típus ÉS állapot). Milyen struktúrát választanál, és melyik műveleten fizetünk érte?
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-22">
+
+Megoldás. Az általános beszúrásnál egyszerű a heap, ha külön indexek segítik a lekérdezést. A gyakori, pontos azonosító-kereséshez hash vagy rendezett faindex is megfontolható. Havi dátumtartományhoz rendezett faindex indokolt, a hash rendje nem ad dátumsorrendet. Típus és állapot esetén indexlisták metszete vagy megfelelő összetett index használható. A döntéshez figyelembe vesszük a feltételek szelektivitását, az oszlopsorrendet, a rekordok fizikai szétszórtságát és az indexkarbantartás írási költségét. Ha a havi tartomány a tábla nagy részét lefedi, a teljes bejárás olcsóbb is lehet.
+
+</Block>
+
+<Block id="adatbazisok-fizikai-szervezes-bovites-23">
+
+**Gyors ellenőrzés.** Írd körbe a választ négy számmal: a vizsgált adatlapok száma, az index- vagy katalóguslapok száma, az olvasások száma és az írások száma. Írd mellé, mi van eleve memóriában. Ha ezek közül valamelyiket nem adja meg a feladat, nevezd meg a feltételezést, amellyel számolsz.
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+Az osztás eredményét lefelé kell kerekíteni a lapkapacitásnál és felfelé a szükséges lapszámnál. A fan-out és a lapankénti rekordkapacitás két külön érték.
+
+</Callout>
+
+<DatabasePractice client:visible topic="storage" />
+
+<Summary>
+
+Heapben olcsó lehet a beszúrás, a hash az egyenlőségi feltételt támogatja, a faindex az egyenlőséget és a tartományt is. A ritka index rendezett alsó szintet feltételez.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+Egy lap 4 000 hasznos bájtot ad, a rekord és a slot együtt 84 B. Hány lap kell 4 701 rekordnak? Hideg cache esetén mi a teljes bejárás költsége?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Egy lapra $\left\lfloor\frac{4000}{84}\right\rfloor=47$ rekord fér. Száz lap 4 700 sort tárol, így 101 lap és teljes bejárásnál 101 lapolvasás kell.
+
+</Reveal>
+
+## Fogalmi tervezés ER-modellel
+
+
+### Mit rögzít az ER-modell?
+
+<Block id="adatbazisok-er-modell-bekezdes-01">
+
+Az egyed egy megkülönböztethető tárgy vagy fogalom, az egyedhalmaz az azonos tulajdonságtípusokkal leírt egyedek gyűjteménye. Egy attribútum tartományból vesz fel értéket. Lehet egyszerű, összetett, többértékű vagy levezetett. Például az e-mail-cím lehet egyszerű és egyértékű, a cím bontható irányítószámra és településre, a telefonszám többértékű lehet, a foglalások száma pedig számítható. A modellben a választott azonosító minden megengedett állapotban megkülönbözteti az egyedeket.
+
+</Block>
+
+<Block id="adatbazisok-er-modell-bekezdes-02">
+
+A kapcsolat egyedek között fennálló szabályt vagy tényt rögzít. Lehet saját attribútuma, például egy tag adott kurzusra jelentkezésének időpontja. A számosságnál azt kérdezd, hogy az egyik oldali egyedhez legalább és legfeljebb hány másik oldali egyed tartozhat. Az 1:N a felső korlátokat fejezi ki. A (0,N) vagy (1,N) a részvétel kötelezőségét is megadja. Önkapcsolatnál használj szerepneveket, például mentor és mentorált.
+
+</Block>
+
+### Gyenge egyed és specializáció
+
+<Block id="adatbazisok-er-modell-bekezdes-03">
+
+Gyenge egyednél a saját megkülönböztető attribútum csak a tulajdonos adott egyedén belül egyedi. Egy teremben a szék sorszáma azonosít, az egész adatbázisban a terem azonosítója és a sorszám együtt. A gyenge egyed teljes részvétellel kapcsolódik a tulajdonoshoz. Chen-jelölésnél a gyenge egyedet kettős téglalap, az azonosító kapcsolatot kettős rombusz, a parciális kulcsot szaggatott aláhúzás jelölheti. Az ábrán mindig rögzítsd az alkalmazott jelölést.
+
+</Block>
+
+<Block id="adatbazisok-er-modell-bekezdes-04">
+
+Specializációval egy kiinduló egyedtípusból képezünk részhalmazokat a különbségeik alapján. <Term name="Általánosítás" variant="highlight">Általánosításkor</Term> a már azonosított, közös tulajdonságú egyedtípusokból emeljük ki a közös szupertípust. A két tervezési irány ugyanahhoz az ISA-kapcsolathoz vezethet. Az altípus örökli a szupertípus azonosítóját és közös attribútumait. A lefedés teljes, ha minden szupertípus-egyed legalább egy altípushoz tartozik, különben részleges. Diszjunkt esetben legfeljebb egy altípus megengedett, átfedő esetben több is. A két döntés egymástól független.
+
+</Block>
+
+<ExamExample title="Általánosítás két külön kiinduló egyedtípusból">
+
+Egy kölcsönzőnél a Laptop és a Projektor típushoz azonos leltári azonosító, gyártó és beszerzési év tartozik. A laptopnak akkumulátorkapacitása, a projektornak fényereje van. Később egyéb eszközfajták is szerepelnek a rendszerben. Milyen közös egyedtípust alakítanál ki, milyen tulajdonságokat emelnél oda, és milyen a lefedés?
+
+<Reveal title="A közös és fajtaspecifikus adatok helye">
+
+Az Eszköz szupertípushoz tartozik a leltári azonosító, gyártó és beszerzési év. A Laptop és Projektor altípusok ugyanezt az azonosítót használják, a saját külön mezőiket az altípusok tartják. A két altípus alapján a lefedés részleges, hiszen például egy hangszóró egyik altípusba sem tartozhat. Ha minden eszközfajtát felvennénk és kötelezővé tennénk az egyik altípusba tartozást, teljes lefedéshez jutnánk. Ha a modellben egy eszköz csak egy fajtába sorolható, a specializáció diszjunkt.
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="definition" title="Mikor elég a szék sorszáma?">
+
+A szék sorszáma <Term name="Parciális kulcs" variant="underline">parciális kulcs</Term>. Tippeld meg, hogy két külön teremben létezhet-e egyaránt 7-es szék. A válaszhoz az ábrán keresd meg, melyik egyedtípus egyetlen példányához tartozik egy szék.
+
+</Callout>
+
+<Diagram kind="mermaid" title="3. ábra. Specializáció és gyenge egyed" description="A hallgató és az oktató a személy altípusa. Egy szék pontosan egy teremhez tartozik, egy teremhez nulla vagy több szék tartozhat. A szék részazonosítója a sorszám." code={"flowchart TD\n    P[\"Személy\"] --> H[\"Hallgató\"]\n    P --> O[\"Oktató\"]\n    T[\"Terem\"] -->|\"egy teremhez 0 vagy több szék\"| S[\"Szék, részazonosító: sorszám\"]\n    S -->|\"minden székhez pontosan 1 terem\"| T"} />
+
+<Block id="adatbazisok-er-modell-bekezdes-05">
+
+*3. ábra. Fent részleges, átfedő altipizálás megengedhető. Lent egy széknek egy terme van, egy teremhez nulla vagy több szék tartozhat. Saját ábra.*
+
+</Block>
+
+### Kidolgozott példa
+
+<Block id="adatbazisok-er-modell-bekezdes-06">
+
+Egy terembe több foglalás kerülhet, de minden foglalás pontosan egy teremre és egy tagra vonatkozik. A tag terem nélkül is létezhet. Adott terem és nap csak egyszer foglalható. Ha a foglalás saját azonosítót és állapotot kap, érdemes egyedként modellezni. A foglalás → terem és foglalás → tag irányban pontosan egy cél kötelező. A terem → foglalás és tag → foglalás irányban 0..N. A (terem, nap) összetett egyediség további üzleti szabály, amelyet külön feljegyzünk. Ha a foglalást egyszerű tag–terem kapcsolatként vennénk fel csak egy nappal mint kapcsolat-attribútummal, ugyanaz a tag–terem pár több külön napon is szerepelhetne, amit a szokásos bináris kapcsolathalmaz egy párra adott egy kapcsolatelőfordulása nem fejez ki.
+
+</Block>
+
+<Block id="adatbazisok-er-modell-bekezdes-07">
+
+Háromszereplős példában az (oktató, tárgy, félév) hármas egyetlen oktatási hozzárendelés lehet. Ha három bináris kapcsolatra bontjuk a hármasokat, visszaillesztéskor előállhat olyan kombináció is, amelyet senki nem rögzített. A tárolási döntéshez vizsgáld, hogy a szabály magára a teljes hármasra vonatkozik-e.
+
+</Block>
+
+<Block id="adatbazisok-er-modell-bekezdes-08">
+
+A téves bináris felbontás konkrét ellenpéldája. Jelöljük az oktatókat O₁ és O₂, a tárgyakat T₁ és T₂, a féléveket F₁ és F₂ jellel. Vegyük fel az (O₁,T₁,F₂), (O₁,T₂,F₁), (O₂,T₁,F₁) hármasokat. A páronkénti vetületekben külön szerepel (O₁,T₁), (O₁,F₁) és (T₁,F₁). A három vetület illesztése ezért előállítja a hamis (O₁,T₁,F₁) hármast.
+
+</Block>
+
+### Számosság vizsgafeladaton
+
+<Block id="adatbazisok-er-modell-bovites-01">
+
+Példa. Egy karbantartási esemény pontosan egy géphez tartozik, és egy géphez 0 vagy több esemény tartozhat. Egy eseményt legalább egy szerelő végez, egy szerelőnek lehet nulla eseménye. Az első kapcsolat gép felől (0,N), esemény felől (1,1). A második kapcsolat szerelő felől (0,N), esemény felől (1,N). A második kapcsolat külön tulajdonsága az adott szerelő ráfordított ideje. Az idő egy szerelő és egy esemény párosához tartozik.
+
+</Block>
+
+<Block id="adatbazisok-er-modell-bovites-02">
+
+A gépet a gépazonosító, az eseményt a gépazonosító és a gépen belüli eseménysorszám együtt különbözteti meg. Ez gyenge egyed. Ha ugyanaz az eseménysorszám két külön gépen szerepel, a két esemény külön egyed. A gép helyadata összetett tulajdonság lehet épület, emelet, helyiség részekkel. A kapcsolattartói telefonszám többértékű lehet, a nyitott események száma levezetett.
+
+</Block>
+
+<Block id="adatbazisok-er-modell-bovites-03">
+
+**Specializációs ellenpróba.** Ha minden szerelő vagy belső, vagy külső, és egyszerre csak az egyik lehet, a specializáció teljes és diszjunkt. Ha gyakornokok egyik altípusba sem tartoznak, a lefedés részleges. Ha a szerepkör ugyanazon szerelőnél egyszerre többször is érvényes lehet, az átfedést külön modellezd. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 39–47. o.</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+Az 1:N jelölésből kötelező részvételt következtetni. A minimumot külön add meg, és olvasd el a kardinalitást mindkét irányban.
+
+</Callout>
+
+<DatabasePractice client:visible topic="er" />
+
+<Summary>
+
+Az ER egyedeket, attribútumokat és kapcsolati szabályokat ír le. A gyenge egyed azonosításához tulajdonosi kulcs kell, az altípusok pedig a szupertípus azonosítóját öröklik.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+Egy dolgozó lehet oktató és kutató is. Lehet egyik sem. Milyen az altípusok lefedése és átfedése?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A lefedés részleges, mert a két altípuson kívüli dolgozó megengedett. A specializáció átfedő, mert egy dolgozó mindkét altípushoz tartozhat.
+
+</Reveal>
+
+#### Mit korlátoz a ternáris kapcsolat nyila?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Ternáris kapcsolat" variant="highlight">Ternáris kapcsolat</Term>. A szöveges kényszert először írd le úgy, hogy mely két szerep együtt határozza meg a harmadikat. Utána helyezd el a nyilat vagy a szuperkulcsot.
+
+</Callout>
+
+<Block id="adatbazisok-er-modell-ternaris-meghatarozas">
+
+Legyen három egyedhalmaz Telephely, Terméktípus és SzállításiMód. Ha egy adott telephely egy adott terméktípushoz legfeljebb egy módot jelölhet ki, a megszorítás két attribútum együtteséből következtet a harmadikra. A telephely és a terméktípus együtt határozza meg a módot. Ehhez a szokásos nyílkonvencióban a nyíl a SzállításiMód felé mutat. Másik irányba rajzolt nyíl másik pár egyediségét kényszeríti ki.
+
+Egy relációs megvalósításban a `Kijelölés(telephely_id, típus_id, mód_id)` első két oszlopa együtt kulcs, a három oszlop rendre idegen kulcs. A választott párból legfeljebb egy sor lehet. Ha **minden** megengedett párhoz kötelező a kijelölés, ezt külön lefedettségi feltételként kell érvényesíteni. Három külön bináris kapcsolat az összetartozó hármasokat általában nem tudja visszaállítani.
+
+</Block>
+
+### Fejezetvégi ismétlés
+
+<Summary>
+
+A DBMS három sémaszintje különíti el a külső nézeteket, a fogalmi szerkezetet és a fizikai szervezést. Az ER-modell a megengedett kapcsolatokat írja le, az indexek a hozzáférés költségét alakítják.
+
+</Summary>

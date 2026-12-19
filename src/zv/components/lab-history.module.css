@@ -1,0 +1,151 @@
+button[data-playback]:has(.elapsed) { position: relative; }
+.standardControls:has(> [data-playback]) {
+  align-items: center;
+  row-gap: .3rem;
+  margin-bottom: .75rem;
+}
+:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback]) {
+  min-height: 44px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  color: var(--accent);
+  padding-inline: .35rem;
+}
+.standardControls:has(> [data-playback]) > button[aria-keyshortcuts='End'],
+.standardControls:has(> [data-playback]) > button[aria-keyshortcuts='Home'] {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  font-weight: 550;
+}
+.standardControls:has(> [data-playback]) > label {
+  border: none;
+  padding: 0;
+  background: transparent;
+}
+:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback], [aria-disabled='true']):is(:hover,:focus-visible) {
+  background: var(--wash);
+}
+.elapsed { position: absolute; inset: auto .35rem .18rem; height: 2px; background: currentColor; transform-origin: left; }
+/* Full motion overrides the system setting; with reduced motion the bar changes length at once. */
+:global(:root:not([data-motion='off'],[data-motion='reduced'])) .elapsed { transition: transform .24s ease; }
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not([data-motion='full'],[data-motion='off'])) .elapsed { transition: none; }
+}
+.standardControls button[data-playback] { min-inline-size: min(100%, 9.5rem); }
+@media (max-width: 40rem) {
+  .standardControls:has(> [data-playback]) {
+    container: transport / inline-size;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: .2rem;
+  }
+  .standardControls:has(> [data-playback]) > button:is([aria-keyshortcuts='End'],[aria-keyshortcuts='Home']) { grid-column: span 2; }
+  .standardControls:has(> [data-playback]) > button[aria-keyshortcuts^='Arrow'] span { display: none; }
+  .standardControls:has(> [data-playback]) > button[aria-keyshortcuts^='Arrow'] svg { display: block; width: 20px; height: 20px; }
+  .standardControls button[data-playback] {
+    grid-column: span 2;
+    min-inline-size: 0;
+    min-height: 44px;
+    padding-inline: .2rem;
+    gap: .25rem;
+    overflow-wrap: anywhere;
+  }
+  .standardControls button[data-playback='replay'] > span[aria-hidden]:first-child { display: none; }
+}
+@container transport (width < 11.5rem) {
+  .standardControls button[data-playback] > span:nth-child(2) { display: none; }
+  .standardControls button[data-playback] > svg { width: 1.1rem; height: 1.1rem; }
+  .standardControls button[data-playback='replay'] > span[aria-hidden]:first-child { display: inline; }
+  .standardControls:has(> [data-playback]) > button:is([aria-keyshortcuts='End'],[aria-keyshortcuts='Home']) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 23rem) {
+  .standardControls > button {
+    min-height: 44px;
+  }
+
+  .standardControls > button[aria-keyshortcuts^="Arrow"] svg {
+    display: none;
+  }
+}
+
+details.history {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+  padding-inline: clamp(.55rem, 3%, .9rem);
+}
+
+.history summary,
+.history button {
+  scroll-margin-block: 9rem 2rem;
+}
+
+.history summary span {
+  display: inline-block;
+  font: 650 1rem/1.5 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.history > p {
+  margin: .25rem 0 .6rem;
+  line-height: 1.4;
+}
+
+.history > ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.history > ol > li {
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.history button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .25rem 1rem;
+  align-items: baseline;
+  width: 100%;
+  min-height: 44px;
+  padding: .65rem .25rem;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  line-height: 1.45;
+  text-align: start;
+  color: inherit;
+}
+
+.history button strong {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.history button:is(:hover, :focus-visible) {
+  background: var(--wash);
+}
+
+.history button:is(:hover, :focus-visible) strong {
+  text-decoration: underline;
+}
+
+@container (min-width: 32rem) {
+  .history button {
+    grid-template-columns: 10rem minmax(0, 1fr);
+  }
+}
+
+:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback]) {
+  border: 1px solid var(--control-border); background: var(--surface);
+  color: var(--text); box-shadow: 0 2px var(--control-border); padding-inline: .5rem; text-decoration: none;
+}
+:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback], [aria-disabled='true']):is(:hover,:focus-visible) {
+  border-color: var(--accent); background: var(--wash); color: var(--accent);
+}
+:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback], [aria-disabled='true']):active { box-shadow: none; transform: translateY(2px); }

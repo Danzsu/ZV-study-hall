@@ -1,0 +1,34 @@
+---
+// A frame sequence reads as a scroll story: the image stays in place while the step texts scroll past.
+import assets from '../../data/assets.json'
+import { withBase } from '../../lib/site'
+const { assetIds, title } = Astro.props
+const registry = assets as Record<string, { src: string; alt: string; width?: number; height?: number }>
+const frames = String(assetIds).split(',').map(id => registry[id.trim()]).filter(Boolean)
+---
+{frames.length > 1 && (
+  <section class="story wide" aria-label={title}>
+    <div class="story-steps">
+      {frames.map((frame, i) => (
+        <div class="story-step" data-step={i}><div class="card"><div class="step-no">{i + 1}. lépés</div><p>{frame.alt}</p></div></div>
+      ))}
+    </div>
+    <figure class="story-figure">
+      <div class="story-figure-head">
+        <span class="pixel">{title}</span>
+        <div class="story-controls">
+          <div class="story-dots" aria-hidden="true">{frames.map(() => <i />)}</div>
+          <button class="btn icon story-prev" type="button" aria-label="Előző lépés" hidden>‹</button>
+          <button class="btn icon story-next" type="button" aria-label="Következő lépés" hidden>›</button>
+          <button class="btn story-mode" type="button">Léptetés kézzel</button>
+        </div>
+      </div>
+      <div class="story-frames">
+        {frames.map((frame, i) => (
+          <img src={withBase(frame.src)} alt={frame.alt} width={frame.width} height={frame.height} loading="lazy" data-frame={i} class:list={[{ on: i === 0 }]}>
+        ))}
+      </div>
+    </figure>
+  </section>
+)}
+<script>import '../../scripts/story'</script>

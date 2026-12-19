@@ -1,0 +1,223 @@
+---
+title: "Verifikáció, validáció és tesztelés"
+n: "06"
+order: 6
+minutes: 35
+objectives: ["Specifikációból és kódból teszteket tervezni, lefedettséget számolni."]
+---
+
+import { DecisionCoverageLab } from '@/components/decision-coverage-lab'
+
+## 5.1 Fogalmak és tesztszintek
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-01">
+
+Verifikáció során azt igazoljuk, hogy egy munkatermék megfelel az előírt követelménynek vagy az előző fázis eredményének. Validáció során a rendeltetésszerű felhasználásra való alkalmasságot vizsgáljuk. Egy teljesítményteszt verifikálhatja a 300 ms-os célt, egy könyvtárossal végzett próba validálhatja, hogy valós sorban is kezelhető a kölcsönzés. Egy vizsgálat mindkét kérdéshez adhat bizonyítékot. Statikus ellenőrzés például specifikáció-átvizsgálás, kódreview vagy statikus analízis. Dinamikus tesztnél futtatunk, megfigyelünk, és egy orákulumhoz hasonlítjuk az eredményt.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-02">
+
+Emberi tévedésből hiba kerülhet a munkatermékbe. Futáskor aktiválódva téves belső állapotot, majd megfigyelhető meghibásodást okozhat. Teszteléskor a viselkedést figyeljük, hibakereséskor a kiváltó okot keressük és javítjuk.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-03">
+
+Tesztvezérelt fejlesztés az R3 módosításával. Elsőként írj tesztet aktív, hosszabbítható fiókra 7 nappal, OK elvárással. Feltételezve, hogy a régi megvalósítás mindenkire 3 napos maximumot alkalmaz, a teszt TILT eredménnyel megbukik (Red). A jogosultsági szabály legkisebb szükséges bővítése után lefut (Green). A 3 és 7 napos határok elnevezett konstansokká alakítása és a teljes tesztcsomag újrafuttatása a viselkedést megőrző Refactor lépés. Önellenőrzés. Melyik új bemenet zárja ki, hogy a javítás minden 7 napos kérést elfogad? Megoldás. Aktív fiók, 7 nap, hamis hosszabbítási jogosultság. Elvárt kimenet TILT.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-04">
+
+A komponensszint egy szabályfüggvényt vizsgál. A komponensintegrációs szint a szolgáltatás és a tároló együttműködését. A rendszerteszt a foglaló rendszert vizsgálja végponttól végpontig. A rendszerintegrációs szint külső azonosító vagy eszközolvasó kapcsolódását vizsgálja. Az elfogadási teszt a használati alkalmasságot és az elfogadási kritériumokat értékeli. A javítás ellenőrzése újrafuttatja a korábban hibás esetet. A regressziós teszt a változás másutt okozott káros hatását keresi.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-05">
+
+Tesztelési folyamat. A cél és kockázat alapján tervezünk, a tesztalapból feltételeket azonosítunk, bemenetet és elvárt eredményt tervezünk, környezetet és adatot készítünk, végrehajtunk, eltérést jegyzünk fel és lezáráskor összegzünk. Kockázatalapúan az üzletileg jelentős és valószínű hibák kapnak korábbi vagy részletesebb tesztet. Az R2 megsértése például két embernek ígérheti ugyanazt az eszközt.
+
+</Block>
+
+## 5.2 Specifikációalapú teszttervezés
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Ekvivalenciapartíció" variant="highlight">Ekvivalenciapartíció</Term>. Az érvénytelen tartományokat is oszd osztályokra. Először képviselőt válassz, majd a határértékek két oldaláról vegyél külön tesztet.
+
+</Callout>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-06">
+
+Ekvivalenciapartíció. A specifikáció szerint hasonlóan viselkedő bemenetek osztályából képviselőt választunk. Az egész napokra R3 szerint a ≤0, 1–3, 4–7, ≥8 tartományok adódnak, a fiók és a jogosultság további dimenzió. Határértékelemzés. A váltópont közelében tesztelünk. A kétértékű határteszthez megfelelő párok a 0/1, 3/4 és 7/8, a 3/4 párt aktív, hosszabbítás nélküli fiókkal kell vizsgálni a látható váltáshoz. A háromértékű variáns a vizsgált határérték közvetlen szomszédait is bevonja.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-07">
+
+Döntési tábla. Egy oszlop egy szabály, a nem releváns feltételt „mindegy” jelzi. Az eredményeket a következő öt kizáró szabály teljesen meghatározza.
+
+</Block>
+
+| Szabály | Aktív | Napok | Jogosultság | Eredmény |
+| --- | --- | --- | --- | --- |
+| A | nem | mindegy | mindegy | FIÓK |
+| B | igen | 1 alatt vagy 7 fölött | mindegy | NAP |
+| C | igen | 1–3 | mindegy | OK |
+| D | igen | 4–7 | igen | OK |
+| E | igen | 4–7 | nem | TILT |
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-08">
+
+Az állapotátmeneti tesztnél az eseménysor is bemenet. Egy új foglalás lemondása a tulajdonostól aktívból lemondott állapotba vezet. Nem tulajdonos lemondásakor a művelet elutasítandó, és az állapot továbbra is aktív. A döntési tábla az egyszeri szabályértékelést, az állapotgép az előzményfüggő viselkedést támogatja.
+
+</Block>
+
+## 5.3 Kidolgozott lefedettségi példa
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-09">
+
+Az alábbi függvény az R3-at vizsgálja. A napok egész számok, az aktív és hosszabbíthat logikai értékek. Az OK a szabályvizsgálat eredménye. A foglalási ütközést a későbbi atomi mentés kezeli.
+
+</Block>
+
+~~~text
+foglalható(aktív, napok, hosszabbíthat):
+    eredmény ← TILT                                    # S1
+    ha nem aktív:                                      # D1
+        vissza FIÓK                                    # S2
+    ha napok < 1 vagy napok > 7:                       # D2
+        vissza NAP                                     # S3
+    ha napok ≤ 3 vagy hosszabbíthat:                   # D3
+        eredmény ← OK                                  # S4
+    vissza eredmény                                    # S5
+~~~
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-10">
+
+**F1. Lefedettség**
+
+</Block>
+
+$$
+C = 100\% \cdot \frac{\lvert E_{\mathrm{futtatott}}\rvert}{\lvert E_{\text{vizsgált}}\rvert}
+$$
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-11">
+
+A számlálóban halmaz szerepel, ezért az ismételt végrehajtás nem növeli a lefedett elemek számát. Az utasításpéldában az öt megjelölt S-utasítás a nevező. A döntési kimenetekhez két kimenet tartozik döntésenként, így 6 az összes. Az egyszerűsített vezérlési gráf teljes éllistája a D2 és D3 rövidzáras részkifejezéseit egy-egy döntéssé vonja össze. Az ISTQB élalapú áglefedettsége a feltétel nélküli éleket is magában foglalja [S2, §4.3]. Ha egy vizsgafeladat döntési ágakat kér, a döntési kimeneteket számold. Mindig tedd egyértelművé a nevezőt.
+
+</Block>
+
+<Figure assetId="szoftvertechnologia-coverage" caption="A rövidzáras részkifejezéseket összevonó, 12 élből álló vezérlési gráf." alt="Belépés, S1, D1. D1 igazból S2, hamisból D2. D2 igazból S3, hamisból D3. D3 igazból S4 és S5, hamisból közvetlenül S5. S2, S3 és S5 a kilépéshez ér." />
+
+| Teszt | Bemenet (aktív, napok, hosszabbíthat) | Elvárt | D1/D2/D3 |
+| --- | --- | --- | --- |
+| T1 | (igaz, 3, hamis) | OK | H/H/I |
+| T2 | (hamis, 3, hamis) | FIÓK | I/–/– |
+| T3 | (igaz, 8, igaz) | NAP | H/I/– |
+| T4 | (igaz, 4, hamis) | TILT | H/H/H |
+| T5 | (igaz, 4, igaz) | OK | H/H/I |
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-12">
+
+T1 lefedi S1, S4 és S5 lépést, tehát 3/5 = 60%. A három érintett döntési kimenet 3/6 = 50%. T1+T2+T3 együtt lefedi mind az öt S-utasítást, és öt döntési kimenetet. A kimaradó kimenet D3 hamis, mert csak az OK-t eredményező út ment át D3-on. Az utasításlefedettség 100%, a döntési kimeneteké 5/6 ≈ 83,3%, az éllefedettség 11/12 ≈ 91,7%. T4 végrehajtja a D3 hamis → S5 élt, így mindhárom mérték 100%. T5 a hosszabbítási jogosultság működését ellenőrzi, és ugyanazt az egyszerűsített utat járja be, mint T1.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-13">
+
+A feltétellefedettség az atomi részfeltételek igaz és hamis értékeit vizsgálja. A T1–T4 csomagban napok < 1 soha nincs igazra értékelve. D3 második részfeltétele csak akkor értékelődik ki, amikor napok ≤ 3 hamis. Ez T4-ben hamis, T5-ben igaz. Adjuk hozzá T6-ként az (igaz, 0, hamis) bemenetet NAP elvárással. Ekkor D2 mindkét részfeltételének igaz és hamis kiértékelésére van példa. MC/DC-nél ezen túl minden részfeltétel önálló hatását kell demonstrálni a döntés kimenetére. Például D3 esetén a T4/T5 pár a jogosultság hatását mutatja változatlan 4 nap mellett. Az összes megvalósítható út lefedése külön elvárás. Ciklusok esetén már az útvonalak száma is lehet korlátlan.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-14">
+
+**Gyakori hiba.** A két kontextusban ugyanazt az útvonalat bejáró teszteket kétszer számolni. Hiányzó „else” blokk mellett is van hamis döntési ág. A lefedettség az érintett szerkezetet méri, az orákulum helyességét vagy a hibamentességet külön nem igazolja.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-15">
+
+**Rövid vizsgaválasz.** Add meg a tesztalapot, a választott kritériumot és nevezőjét, sorold fel a lefedett és kimaradt elemeket, végül adj új tesztet a hiányzó elemhez, elvárt eredménnyel.
+
+</Block>
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-16">
+
+**Önellenőrzés.** T1–T4 mellett a D3-ban a ≤3 feltételt ≤2-re változtatják. Észrevesszük a hibát? Megoldás. Igen. T1-nél 3 nap és hamis jogosultság mellett az elvárt OK helyett TILT jönne ki. A megfigyelést az elvárt eredmény összevetése adja, a lefedettségi érték önmagában nem.
+
+</Block>
+
+## 5.4 Interaktív gyakorlat – döntési kimenetek és teljes utak
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-17">
+
+A labor a foglalási esettanulmány egy külön, pontszámos példáját vizsgálja. Két döntés fut egymás után minden kérésnél: a pontszám eléri-e az 50-et, illetve késve érkezett-e a kérés. A négy lehetséges teljes út a két logikai kimenet négy rendezett párja. Az <Term name="Útlefedettség">útlefedettség</Term> ezeket a teljes párokat számolja.
+
+</Block>
+
+<DecisionCoverageLab client:visible />
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-18">
+
+<Callout kind="definition" title="Mit számol a döntési lefedettség?">
+
+Írd fel minden teszt után a két döntés eredményét. A <Term name="Döntési lefedettség" variant="underline">döntési lefedettség</Term> a megfigyelt és az összes vizsgált (döntés, kimenet) pár számának aránya. Itt két logikai döntés van, ezért a nevező négy. Egy igaz kimenet az első és a második döntésnél két külön pár. A táblázat utolsó két oszlopa az addig lefedett kimeneteket és utakat összesíti.
+
+</Callout>
+
+</Block>
+
+| Bemenet | Út (elérte az 50 pontot, késett) | Döntési kimenetek | Teljes utak |
+| --- | --- | --- | --- |
+| 40 pont, időben | hamis, hamis | 2/4 | 1/4 |
+| 60 pont, időben | igaz, hamis | 3/4 | 2/4 |
+| 50 pont, késett | igaz, igaz | 4/4 | 3/4 |
+| 40 pont, késett | hamis, igaz | 4/4 | 4/4 |
+
+<Block id="szoftvertechnologia-teszteles-jegyzet-bekezdes-19">
+
+A harmadik teszt után mindkét döntés külön-külön volt már igaz és hamis. A két kimenet hamis–igaz kombinációját a negyedik teszt járja be először. A laborban visszalépéssel megvizsgálhatod, melyik kimenet vagy út jelent meg az adott lépésben.
+
+</Block>
+
+### Letölthető vizsgagyakorlat
+
+<ExamExample title="Mikor teljes a döntési lefedettség?">
+
+Az új tesztcsomag sorrendben 49 ponttal késve, 50 ponttal késve, 50 ponttal időben és 49 ponttal időben érkező kérést futtat. A kitöltetlen táblázatban minden sorhoz jelöld a két döntés kimenetét. Add meg a sorig lefedett döntési kimenetek és teljes utak számát a négyből. Melyik út hiányzik a harmadik teszt után?
+
+</ExamExample>
+
+<Attachment assetId="szoftvertechnologia-lefedettsegi-munkalap" title="Döntési lefedettség munkalap (CSV)" />
+
+<Reveal title="A munkalap megoldása">
+
+| Teszt | Eléri az 50 pontot | Késett | Lefedett döntési kimenet | Lefedett teljes út |
+| --- | --- | --- | --- | --- |
+| M1 | hamis | igaz | 2/4 | 1/4 |
+| M2 | igaz | igaz | 3/4 | 2/4 |
+| M3 | igaz | hamis | 4/4 | 3/4 |
+| M4 | hamis | hamis | 4/4 | 4/4 |
+
+A harmadik teszt után a döntési lefedettség 100%, az útlefedettség 75%. A hamis–hamis út hiányzik. A negyedik teszt ezt az utat járja be, de új döntési kimenetet már nem fed le.
+
+</Reveal>
+
+<Summary>
+
+- Verifikációkor a specifikáció teljesítését, validációkor az érintettek igényeinek kielégítését ellenőrizzük.
+- A specifikáció alapján döntési táblát vagy határértékeket választhatunk. A kód alapján utasításokat és döntési kimeneteket ellenőrizhetünk.
+- A lefedettséghez mindig add meg, mit számolsz. A döntések mindkét kimenetének lefedése mellett is maradhatnak bejáratlan végrehajtási utak.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Melyik kimenet hiányzik a T1+T2+T3 tesztcsomagból?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  D3 hamis. T3 a D2 igaz kimenetét lefedi, D3 hamis útját a T4 adja.
+</Reveal>

@@ -1,0 +1,380 @@
+---
+title: "Definíciótár"
+---
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Ellenpélda" variant="highlight">Ellenpélda</Term>. Egy feltétel lehagyásakor próbálj két-három elemű ellenpéldát alkotni. Ellenőrizd, hogy valóban teljesül minden megmaradt előfeltevés.
+
+</Callout>
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Séta és út">
+
+Egy irányítatlan háromszögben végigmegyünk az A–B–C–A alakzaton. Melyik két fogalom illik rá a séta, út és kör közül?
+
+Elakadtál? <LessonLink id="bsz2-grafalapok" anchor="mit-látunk-az-éleken">BSz2 · A séta, az út és a kör definíciója</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Séta és út">
+
+Séta és kör. Minden él különböző, de A a kezdő- és a végcsúcs is, ezért ez nem út.
+
+</Reveal>
+
+<ExamExample title="2. Döntés és optimalizálás">
+
+A „van legalább négy csúcsú klikk?” és a „mekkora a legnagyobb klikk?” közül melyik döntési feladat?
+
+Elakadtál? <LessonLink id="bsz2-algel-redukcio" anchor="igennem-kérdés-és-tanú">BSz2 · Döntési és optimalizálási feladat</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Döntés és optimalizálás">
+
+Az első, mert IGEN vagy NEM a válasz. A második a keresett optimum értékét kéri.
+
+</Reveal>
+
+<Block id="algel-definiciotar-01-bekezdes-01">
+
+A futásidő becslését három kérdés előzi meg. Mi a bemenet mérete? Melyik műveletet számoljuk? A költség melyik függvényét fogjuk becsülni?
+
+</Block>
+
+| Fogalom | Definíció |
+| --- | --- |
+| D1.1. Nagy ordó, $O(g)$ | $f$ abszolút értéke egy küszöbtől felülről korlátos $g$ abszolút értékének pozitív konstansszorosával. |
+| D1.2. Nagy ómega, $\Omega(g)$ | $f$ abszolút értéke egy küszöbtől alulról korlátos $g$ abszolút értékének pozitív konstansszorosával. |
+| D1.3. Nagy théta, $\Theta(g)$ | Ugyanahhoz a $g$-hez felső és alsó korlát is létezik. |
+| D1.4. Legjobb és legrosszabb költség | A rögzített méretű bemenetek között vett minimum és maximum. Véletlen algoritmusnál külön rögzíthető, melyik mennyiséget vesszük a véletlen döntések felett. |
+| Várható költség | Várható érték a megadott bemeneti eloszlás, az algoritmus véletlen döntései vagy mindkettő szerint. |
+| Költségmodell | A bemenet, a bemenetméret, a számolt művelet és annak egységköltsége. |
+
+<Block id="algel-definiciotar-01-bekezdes-02">
+
+**Példa és határeset.** A balról kereső algoritmus első helyen lévő találatnál egy kulcsot vizsgál, sikertelen keresésnél mind az $n$ kulcsot. Legjobb költsége $\Theta(1)$, legrosszabb költsége $\Theta(n)$. Ezzel együtt $O(n^2)$ felső korlát is igaz, de az $O(n)$ korlát pontosabban jellemzi a növekedést.
+
+</Block>
+
+<SourceLink id="algel-growth-mit">MIT – aszimptotikus jelölés</SourceLink>
+
+<SourceLink id="algel-runtime-model-mit">MIT – költségmodell</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-grafalapok">Irány, elérhetőség, séta, út és kör</LessonLink>
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+
+## Definíciótár
+
+
+### Definíciótár
+
+| Fogalom | Mit vizsgálunk? |
+| --- | --- |
+| Rekord és kulcs | A rekord a tárolt egység, a kulcs a kereséshez vagy rendezéshez kiválasztott mező vagy mezőkombináció. |
+| Nemcsökkenő sorrend | Mindegyik szomszéd bal oldali kulcsa legfeljebb akkora, mint a jobb oldali. |
+| Stabil rendezés | Azonos kulcsú rekordok minden párja megőrzi a bemeneti relatív sorrendjét. |
+| Segédtár és helyben rendezés | A segédtárba a kiegészítő adatszerkezetek és a hívási verem tartoznak. Itt helyben rendezésnél a teljes segédtár $O(1)$. |
+| Ciklusinvariáns | Kijelölt ciklusponton érvényes állítás. A bizonyítás az inicializálást, a megőrzést és a kilépési következményt vizsgálja. |
+| Szigorú inverzió | Olyan $(i,j)$ indexpár, ahol $i<j$ és $A[i]>A[j]$. |
+| Pivot és particionálás | A választott pivot kulcs a csoportok határa. A partíció a pivothoz viszonyítva alakítja ki a csoportokat. |
+| Összehasonlítási döntési fa | Belső csúcsban kulcsokat hasonlítunk össze, az eredmény meghatározza a következő ágat, levélben a kimeneti sorrend áll. |
+| LSD radixrendezés | Stabil rendezési menet minden számjegyre, a legkisebb helyi értéktől a legnagyobbig. |
+| Kupacos rendezés | A felépített maximumkupac gyökere sorban a tömb jobb végére kerül, miközben a kupactartomány csökken. |
+
+<Block id="algel-definiciotar-02-bekezdes-01">
+
+**Példa és határeset.** A $[(2,a),(1,c),(2,b)]$ rekordlistát kulcs szerint rendezve mind az $[(1,c),(2,a),(2,b)]$, mind az $[(1,c),(2,b),(2,a)]$ kimenet nemcsökkenő. Csak az első őrzi meg $a$ és $b$ eredeti sorrendjét. A bemenet egyetlen szigorú inverziója a $(2,a)$ és $(1,c)$ pár.
+
+</Block>
+
+<SourceLink id="algel-sorting-formulas-mit">MIT – rendezési algoritmusok</SourceLink>
+
+<SourceLink id="algel-comparison-lower-bound-mit">MIT – összehasonlítási alsó korlát</SourceLink>
+
+<SourceLink id="algel-counting-radix-mit">MIT – leszámlálás és radixrendezés</SourceLink>
+
+## Definíciótár – fák és műveletek
+
+
+### Definíciótár – fák és műveletek
+
+| Fogalom | Mit jelöl? |
+| --- | --- |
+| D3.1. Absztrakt adattípus és szótár | A műveletek szerződése. A szótár kulccsal azonosított tartalmat kezel, a szerződés része az ismétlődő kulcsok szabálya. |
+| Invariáns és magasság | Az invariáns minden kész állapotban teljesül. A nemüres fa magassága itt a leghosszabb gyökér–levél út élszáma. |
+| D3.2. Bináris keresőfa | Egyedi kulcsoknál minden csúcs bal részfájában kizárólag kisebb, jobb részfájában kizárólag nagyobb kulcsok vannak. |
+| D3.3. Előd, követő és inorder | Az előd a kulcs alatti maximum, a követő a kulcs feletti minimum. Inorder sorrendben a bal részfa után a csúcs, majd a jobb részfa következik. |
+| D3.4. Levélorientált 2–3 fa | A rekordok a levelekben vannak. Minden belső csúcs két vagy három gyerekű, a levelek mélysége egyforma. |
+| Szeparátor, vágás, kölcsönzés, összevonás | Ebben a 2–3 fa modellben a szeparátor a jobbra eső részfa minimumának másolata. Túlnövekedéskor kettéosztunk, hiánynál szomszédos testvértől kölcsönzünk vagy összevonunk. |
+| D3.5. Piros-fekete fa | Bináris keresőfa, fekete gyökérrel és fekete NIL-levelekkel. Piros csúcs gyerekei feketék, minden csúcsból egyforma a fekete csúcsszám a NIL-levelekhez. |
+| Fekete magasság | Egy adott csúcsból bármely NIL-ig számolt fekete csúcsok száma. A kezdőcsúcs kimarad, a NIL beleszámít. |
+| B-fa | Kiegyensúlyozott többágú keresőfa, rendezett lapon belüli kulcsokkal, azonos levélmélységgel és fokszám szerinti foglaltsági korlátokkal. |
+
+<Block id="algel-definiciotar-03-bekezdes-01">
+
+**Példa és határeset.** A 10 gyökér bal gyereke 5, az 5 jobb gyereke 12. A közvetlen gyerekek kulcsviszonyai szabályosnak tűnnek, de a 12 a 10 bal részfájába került. Az inorder sorozat $5,12,10$, ami megmutatja a keresőfa-invariáns sérülését.
+
+</Block>
+
+<SourceLink id="algel-bst-bme">BME – bináris keresőfa</SourceLink>
+
+<SourceLink id="algel-two-three-leaf-bme">BME – 2–3 fa</SourceLink>
+
+<SourceLink id="algel-red-black-insert-mit">MIT – piros-fekete fák</SourceLink>
+
+<SourceLink id="algel-bfa-bme">BME – B-fa</SourceLink>
+
+## Definíciótár – hash és prioritásos sor
+
+
+### Definíciótár – hash és prioritásos sor
+
+| Fogalom | Mit ír le? |
+| --- | --- |
+| D3.6. Hasítás és ütközés | A függvény a kulcsból kezdőcímet képez. Ütközésről beszélünk, ha két különböző kulcs kezdőcíme azonos. |
+| D3.7. Láncolás | Egy rekesz az oda képzett rekordok tárolójára mutat, például egy listára. |
+| D3.8. Nyílt címzés | Minden rekord a tábla egyik cellájában van. A kulcs próbasorozata megadja a felkeresendő címeket. |
+| D3.9. Terhelés, törlési jel és újrahasítás | A terhelés az élő rekordok és a cellák aránya. A törlési jel továbbengedi a keresést. Újrahasításkor az élő rekordok az új tábla szabályai szerint kerülnek be. |
+| Várható és amortizált költség | A várható költség valószínűségi modellből jön. Az amortizált korlát egész műveletsorozat összköltségét osztja el a lépéseken. |
+| D3.10. Prioritásos sor és minimumkupac | A prioritásos sor egyik művelete a legkisebb prioritású rekord kivétele. A bináris minimumkupac utolsó szintje balról töltött, minden korábbi szint teljes, a szülő kulcsa legfeljebb gyerekeié. |
+| Lefelé kupacolás | Már rendezett gyerekrészfák mellett a kisebbik gyerek felé mozgatjuk a túl nagy szülőkulcsot a kupacrend helyreállításához. |
+| Kulcscsökkentés és pozíciótábla | Az ismert elemet szükség esetén felfelé mozgatjuk. A pozíciótábla az azonosítójából megadja a pillanatnyi indexét, amit cserénél frissítünk. |
+
+<Block id="algel-definiciotar-04-bekezdes-01">
+
+**Példa és határeset.** Két azonos kezdőcímű kulcs egymás utáni cellába kerül nyílt címzéssel. Az első törlésekor a második keresése a törlési jel után továbbmegy, üres cellánál viszont megállna. Kupacban a $[1,6,3]$ tömb érvényes minimumkupac, bár a testvérek között 6 áll előbb.
+
+</Block>
+
+<SourceLink id="algel-hash-chaining-mit">MIT – láncolt hash-táblák</SourceLink>
+
+<SourceLink id="algel-open-addressing-mit">MIT – nyílt címzés</SourceLink>
+
+<SourceLink id="algel-heap-operations-mit">MIT – kupacműveletek</SourceLink>
+
+## Definíciótár I. – gráfszerkezet és bejárás
+
+
+### Definíciótár I. – gráfszerkezet és bejárás
+
+| Fogalom | Mit kell ellenőrizni? |
+| --- | --- |
+| D4.1. Gráf és fokszám | $G=(V,E)$ csúcsokból és élekből áll. Egyszerű irányítatlan gráfban a <Term name="Fokszám" variant="underline">fokszám</Term> a csúcsra illeszkedő élek száma. |
+| Élsorozat, séta, út és kör | Az élsorozat csatlakozó éleket sorol fel. A BSz2 szóhasználatában a séta élismétlés nélküli, az út csúcsismétlés nélküli. A pozitív hosszú kör csak a kezdőcsúcsot ismétli a végén, és minden éle különböző. |
+| D4.2. Összefüggőség és komponens | Irányítatlan gráf összefüggő, ha bármely csúcspár között van út. A komponens az egymást kölcsönösen elérő csúcsok teljes osztálya. |
+| D4.3. Fa, erdő és feszítőfa | Az erdő körmentes irányítatlan gráf. A fa egykomponensű erdő. A feszítőfa az eredeti gráf összes csúcsát az eredeti élek egy részével kapcsolja össze. |
+| D4.4. Páros gráf | Két diszjunkt csúcsosztály adható úgy, hogy minden él az osztályok között halad. |
+| D4.5. Szomszédsági lista | Csúcsonként tárolja a kimenő éleket a végpontjukkal, súlyozás esetén a súlyukkal együtt. |
+| D4.6. BFS | FIFO sor szervezi a bejárást. Az elért csúcsok a forrástól mért legkisebb élszám nemcsökkenő sorrendjében kerülnek ki. |
+| D4.7. DFS és visszaél | A folyamatban lévő ág egy fel nem fedezett szomszéd felé folytatódik, majd visszalép. Irányított gráfban az aktív ősbe mutató él egy irányított kört zár. |
+| D4.8. DAG és topologikus sorrend | Egy irányított körmentes gráf csúcsai sorba állíthatók úgy, hogy minden él előbbi csúcsból későbbibe mutasson. |
+
+<Block id="algel-definiciotar-05-bekezdes-01">
+
+**Példa és határeset.** Az $A,B,C,A,D$ élsorozat legyen egy háromszög és az $AD$ él bejárása. Minden élt egyszer vesz igénybe, így séta. Az $A$ ismétlése miatt a teljes sorozatban sérül az út csúcsfeltétele, a $D$ végpont miatt a zártság is hiányzik. Az $A,B,C,A$ rész külön kör.
+
+</Block>
+
+<SourceLink id="algel-bsz2-grafalapok">BME – gráfos definíciók</SourceLink>
+
+<SourceLink id="algel-mit-bfs">MIT – szélességi bejárás</SourceLink>
+
+<SourceLink id="algel-mit-dfs">MIT – mélységi bejárás</SourceLink>
+
+<SourceLink id="algel-bsz2-topologia">BME – topologikus rendezés</SourceLink>
+
+## Definíciótár II. – optimalizálási fogalmak
+
+
+### Definíciótár II. – optimalizálási fogalmak
+
+| Fogalom | Definíció |
+| --- | --- |
+| D4.9. Párosítás és fedettség | A kiválasztott élek végpontjai páronként diszjunktak. Egy csúcs fedett, ha valamelyik kiválasztott él végpontja, egyébként szabad. Teljes párosítás minden csúcsot lefed. |
+| Maximális számosság és helyi bővíthetőség | Maximális számosságú a legtöbb élt választó párosítás. Tartalmazás szerint maximális, ha egyetlen új él közvetlen hozzáadása is sértené a diszjunkt végpontok feltételét. |
+| D4.10. Javítóút | Az aktuális párosítás szabad csúcsait összekötő út. A párosításon kívüli és belüli élek váltakoznak. A státuszok megfordítása eggyel több párosításélt ad. |
+| D4.11. Csúcslefogás | Olyan csúcshalmaz, amely az összes élhez legalább egy végpontot tartalmaz. |
+| D4.12. Minimális feszítőfa | Összefüggő irányítatlan súlyozott gráf feszítőfái közül minimális az éleinek összsúlya. |
+| D4.13. Vágás és átmenő élei | A csúcshalmaz felosztása két nemüres részre. A vágáson átmenő élek két végpontja különböző oldalon fekszik. |
+| D4.14. Diszjunkt halmazok | Az elemek felosztását tároló szerkezet, amely megkeresi egy elem halmazának képviselőjét és két halmazt egyesít. |
+| D4.15. Súlyozott távolság | Az $s$-ből $v$-be vezető élsorozatok súlyainak infimuma. Az elérhetetlenség $+\infty$, a lefelé korlátlan súly $-\infty$. |
+| D4.16. Konzervatív súlyozás | Minden irányított kör súlyösszege legalább nulla. |
+| D4.17. Relaxálás | Megnézzük, hogy az $u$ aktuális címkéjét az $uv$ éllel meghosszabbítva javul-e $v$ címkéje. Javuláskor rögzítjük a címkét és az elődöt. |
+| D4.18. DAG-útsúlyok | A forrásból elérhető utak súlyának minimuma vagy maximuma. Elérhetetlen cél esetén rendre $+\infty$ vagy $-\infty$. |
+| D4.19. Dijkstra | Nemnegatív élsúlyokon a legkisebb ideiglenes címkét véglegesíti, majd az onnan kiinduló éleket relaxálja. |
+| D4.20. Bellman–Ford táblás állapota | $D_k(v)$ az $s$-ből $v$-be menő, legfeljebb $k$ élű élsorozatok minimumsúlya. |
+| Floyd–Warshall állapota | A távolság minden rendezett csúcspárra, az engedélyezett közbülső csúcsok halmaza mellett. |
+
+<Block id="algel-definiciotar-06-bekezdes-01">
+
+**Példa és határeset.** Egy négypontos út középső éle önmagában tartalmazás szerint maximális párosítás: mindkét másik élnek foglalt az egyik végpontja. A két szélső él együtt mégis nagyobb párosítás. Az egész út javítóút, amely a középső él kivételével egyszerre mindkét szélső élt hozzáadja.
+
+</Block>
+
+<SourceLink id="algel-bsz2-javitout">BME – javítóutas párosítás</SourceLink>
+
+<SourceLink id="algel-kruskal-bme">BME – Kruskal algoritmusa</SourceLink>
+
+<SourceLink id="algel-mit-sulyozott-utak">MIT – súlyozott legrövidebb utak</SourceLink>
+
+<SourceLink id="algel-floyd-illinois">University of Illinois – Floyd–Warshall</SourceLink>
+
+## Definíciótár I. A bonyolultsági keret
+
+
+### Definíciótár I. A bonyolultsági keret
+
+| Fogalom | Meghatározás |
+| --- | --- |
+| D5.1. Döntési probléma és példány | A döntési probléma az igen-választ adó bemenetek nyelve. A példány egy konkrét kódolt bemenet. |
+| D5.2–D5.3. Bemenethossz és polinomidő | A bemenethossz a választott ábécé jeleinek darabszáma. Polinomidőnél a legrosszabb futásidőt e hossz rögzített polinomja korlátozza. |
+| D5.4. P | A determinisztikus polinomidőben eldönthető nyelvek osztálya. |
+| D5.5–D5.6. Tanú és NP | Igen-példányhoz létezik a bemenethossz polinomjával korlátos tanú, amelyet egy egységes determinisztikus polinomidős ellenőrző elfogad. Nem-példányon minden tanú elutasított. |
+| D5.7. coNP | A komplementernyelv NP-beli. Az ellenőrizhető rövid tanú az eredeti probléma nem-válaszát igazolja. |
+| D5.8. Karp-redukció | Polinomidőben kiszámított $f$, amelyre minden $x$ esetén $x\in A$ pontosan akkor igaz, ha $f(x)\in B$. |
+| D5.9–D5.10. NP-nehéz, NP-teljes | NP-nehéz problémára minden NP-beli probléma redukálható. Az NP-teljes feladat ehhez az NP-tagságot is teljesíti. |
+| D5.23. Pszeudopolinomiális algoritmus | Az idő a bemenethossz és egyes számadatok értékének polinomjával becsülhető. A számérték a kódhosszához képest akár exponenciális is lehet. |
+
+<Block id="algel-definiciotar-07-bekezdes-01">
+
+**Példa és határeset.** A „van-e legalább három kiválasztott csúccsal klikk” döntési kérdésre a tanú három csúcs listája. Az ellenőrző három élt keres a megadott gráfban. A gráf komplementere ugyanazokat a csúcsokat tartalmazza fordított szomszédsággal. A döntési nyelv komplementere ehelyett ugyanazon gráfok között cseréli fel az igen- és nem-választ.
+
+</Block>
+
+<SourceLink id="algel-mit-komplexitas">MIT – bonyolultsági osztályok</SourceLink>
+
+<SourceLink id="algel-np-ellenorzo-mit">MIT – polinomidejű ellenőrzés</SourceLink>
+
+<SourceLink id="algel-np-redukcio-bme">BME – Karp-redukció</SourceLink>
+
+<SourceLink id="algel-knapsack-complexity-mit">MIT – pszeudopolinomiális futásidő</SourceLink>
+
+## Definíciótár II. A nevezetes problémák
+
+
+### Definíciótár II. A nevezetes problémák
+
+| Fogalom | Milyen tanú vagy feltétel tartozik hozzá? |
+| --- | --- |
+| D5.11. Független halmaz | A kiválasztott csúcsok által feszített részgráf élhalmaza üres. A maximális elemszám $\alpha(G)$. |
+| D5.12. Klikk | A kiválasztott csúcsok minden különböző párja szomszéd. A maximális elemszám $\omega(G)$. |
+| D5.13. Csúcsszínezés | Adj minden csúcshoz színt úgy, hogy az élek végpontjai eltérő színűek legyenek. A legkisebb színszám $\chi(G)$. |
+| D5.14. Hamilton-út és Hamilton-kör | Minden csúcsot tartalmazó út, illetve minden csúcsot tartalmazó kör. A kör sorrendjében az utolsó csúcsból vissza kell jutni az elsőbe egy éllel. |
+| D5.15. Részgráf-izomorfia | Injektív csúcsleképezés, amely minden mintaélt gazdaélre képez. Az indukált változat a nemszomszédságot is megőrzi. Teljes gráfizomorfiánál bijekció és kétirányú szomszédságőrzés kell. |
+| D5.16. Háromdimenziós párosítás | Három diszjunkt halmaz között megengedett hármasokból választunk. Tökéletes párosításnál mindhárom halmaz minden eleme pontosan egyszer szerepel. |
+| D5.17. X3C | Háromelemű megadott részhalmazokból olyanokat választunk, amelyek minden alapelemet egyszer fednek. |
+| D5.18. Részhalmazösszeg | Megadott indexeken szereplő számpéldányok egy részének összege pontosan a célérték. |
+| D5.19. Partíció | Minden számpéldány az egyik vagy a másik oldalra kerül, a két oldal összege egyezik. |
+| D5.20. 0–1 hátizsák döntési alakja | A kiválasztott tárgyak súlya legfeljebb a kapacitás, értékük legalább a küszöb. |
+| D5.21. Ládapakolás | Minden tárgy pontosan egy ládába kerül. A ládák száma korlátozott, és mindegyikben teljesül az adott kapacitás. |
+| D5.22. Egészértékű lineáris megengedettség | Olyan egész vektort kell találni, amely a megadott lineáris korlátokat teljesíti. Optimalizálás döntési alakjában egy célküszöb is lehet köztük. |
+
+<Block id="algel-definiciotar-08-bekezdes-01">
+
+**Példa és határeset.** Háromszögben elfér egy háromcsúcsú út részgráfként: a minta két élét kijelölhetjük. A háromszög egyetlen háromcsúcsú indukált részgráfjából viszont a harmadik gazdaél is bekerül, ezért az indukált minta feltétele elbukik.
+
+</Block>
+
+<SourceLink id="algel-bme-np-grafos">BME – gráfos döntési problémák</SourceLink>
+
+<SourceLink id="algel-bme-np-lefedes">BME – pontos lefedés</SourceLink>
+
+<SourceLink id="algel-bme-np-gyakorlat-harmas">BME – háromdimenziós párosítás</SourceLink>
+
+<SourceLink id="algel-ilp-papadimitriou">Papadimitriou – egészértékű lineáris programozás</SourceLink>
+
+## Definíciótár
+
+
+### Definíciótár
+
+| Fogalom | Szerep a megoldásban |
+| --- | --- |
+| D6.1. Részfeladat és állapot | A részfeladat pontos kérdés. Az állapotparamétereknek minden olyan információt tartalmazniuk kell, amely a későbbi döntésekhez szükséges. |
+| D6.2. Dinamikus programozás | Az állapotok értékét korábban meghatározott függőségeikből állítjuk elő és tároljuk az újrafelhasználáshoz. |
+| D6.3. Memoizálás | Igény szerinti, rekurzív számítás, az állapotérték első kiszámítása után gyorsítótárazással. |
+| D6.4. Tabulálás | Az állapotok bejárása olyan előre választott sorrendben, amelyben a szükséges értékek már készen vannak. |
+| D6.5. Optimális részstruktúra | A részmegoldás javítása a hozzátartozó feltételek mellett a teljes megoldás megengedettségét megtartja és az értékét javítja vagy megőrzi. |
+| D6.6. Binomiális együttható | A $k$ elemű részhalmazok száma $n$ különböző elemből. A Pascal-rekurzió egymást kizáró választásokat ad össze. |
+| D6.7. 0–1 hátizsák | A súlyhatár mellett értékmaximumot keresünk. Az adott tárgy felvétele egyszer megengedett. |
+| D6.8. Pszeudopolinomiális költség | A számszerű kapacitásban polinomiális futásidő hosszú lehet a kapacitás rövid bináris kódjához képest. |
+| Visszafejtés | Az optimumértékhez vezető választásokból egy optimális megoldást állítunk elő. Döntéseket tárolhatunk, vagy a szükséges részütemet újraszámolhatjuk. |
+
+<Block id="algel-definiciotar-09-bekezdes-01">
+
+**Példa és határeset.** A hátizsákban a $K[i,c]$ állapot megmondja, melyik prefix tárgyait használhatjuk és mekkora a súlykeret. A puszta $c$ kapacitás az előző sor megőrzése vagy csökkenő frissítési sorrend nélkül elveszíti az egyszer használhatóságot: 2 súlyú, 4 értékű egyetlen tárgyból növekvő frissítéssel már 8 is kerülhet a 4-es cellába. A helyes optimum 4.
+
+</Block>
+
+<SourceLink id="algel-dp-method-mit">MIT – dinamikus programozás</SourceLink>
+
+<SourceLink id="algel-pascal-mit">MIT – binomiális együtthatók</SourceLink>
+
+<SourceLink id="algel-knapsack-mit">MIT – hátizsák</SourceLink>
+
+<SourceLink id="algel-knapsack-complexity-mit">MIT – hátizsák és bemenethossz</SourceLink>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- A definíciót a feltételeivel együtt mondd ki: melyik objektumról és melyik tulajdonságról szól?
+- Keresőfában a teljes részfára, kupacban a közvetlen szülő és gyerek kapcsolatára ellenőrizzük a kulcsviszonyt.
+- A gráfban egy csúcshalmaz és egy élhalmaz más kérdéseket igazol. Mindig nevezd meg, melyiket választod.
+
+</Summary>
+
+### Gondold végig
+
+<Block id="algel-definiciotar-10-bekezdes-01">
+
+Egy egyszerű irányítatlan négyzet csúcssorrendje $a,b,c,d$, átlói hiányoznak. Melyik feltétel igaz az $\{a,c\}$ csúcspárra és az $\{ab,bc\}$ élpárra? Hogyan változik az első válasz az $ac$ él felvétele után?
+
+</Block>
+
+<Reveal title="A négyzetes példa megoldása">
+
+Az $a,c$ csúcsok függetlenek, mert az eredeti négyzetben hiányzik köztük az él. Az $ab,bc$ élpár közös $b$ végponttal rendelkezik, tehát sérti a párosítás feltételét. Az $ac$ átló felvétele után az $\{a,c\}$ csúcspár már kételemű klikk.
+
+</Reveal>
+
+### Szóbeli felkészülés
+
+<ExamExample title="A fokszám és a stabilitás feltételei">
+
+<Block id="algel-definiciotar-10-bekezdes-02">
+
+Számold ki a négyzet minden csúcsának fokszámát az $ac$ átló felvétele után. Ezután adj olyan két rendezett kimenetet, amelyek azonos kulcsmultihalmazt tartalmaznak, de csak egyikük stabil az eredeti bemenethez képest.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A szóbeli mintaválasz">
+
+Az $a$ és $c$ fokszáma 3, a $b$ és $d$ fokszáma 2. A $(4,x),(1,z),(4,y)$ bemenet rendezett kimenete lehet $(1,z),(4,x),(4,y)$ vagy $(1,z),(4,y),(4,x)$. Az első megtartja a két 4-es rekord egymáshoz viszonyított sorrendjét. A második megfordítja.
+
+</Reveal>
+
+### Fejezetvégi kérdés
+
+
+<SourceLink id="algel-bsz2-grafalapok">BME – gráfos definíciók</SourceLink>
+
+<SourceLink id="algel-bsz2-javitout">BME – javítóút</SourceLink>
+
+<SourceLink id="algel-insertion-mit">MIT – beszúrásos rendezés</SourceLink>

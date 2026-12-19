@@ -1,0 +1,341 @@
+.lab { display: grid; gap: .85rem; min-width: 0; }
+.lab > p, .editor p, .feedback p, .state p { margin: 0; }
+.edgeEditor { min-width: 0; border: 1px solid var(--control-border); border-radius: .55rem; background: var(--surface); }
+.edgeEditor > summary { min-height: 2.75rem; padding: .5rem .75rem; font-weight: 750; cursor: pointer; }
+.edgeWorkspace { display: grid; min-width: 0; gap: .55rem; padding: 0 .75rem .75rem; }
+.edgeWorkspace > p { margin: 0; overflow-wrap: anywhere; }
+.editableDiagram { position: relative; width: min(100%, 37rem); aspect-ratio: 440 / 272; justify-self: center; container-type: inline-size; }
+.vertexButton {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inline-size: clamp(1.75rem, 11%, 2.75rem);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  isolation: isolate;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-radius: 50%;
+  font: 750 .84rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.vertexButton::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inline-size: min(8.18cqw, 2.75rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--control-border);
+  border-radius: inherit;
+  background: var(--surface);
+  pointer-events: none;
+}
+.vertexButton[data-picked] { color: var(--on-accent); }
+.vertexButton[data-picked]::before { background: var(--accent); border-color: var(--accent); }
+.vertexButton[data-picked='second']::before { box-shadow: inset 0 0 0 2px var(--surface); }
+[data-delete-vertex] .vertexButton::before { border-style: dashed; }
+.vertexButton:focus-visible { z-index: 1; outline-offset: 3px; }
+@media (hover: hover) { .vertexButton:hover { outline: 2px solid var(--accent); outline-offset: 2px; } }
+.edgeActions { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem .65rem; }
+.edgeActions label { display: grid; gap: .2rem; font-weight: 650; }
+.edgeActions input { width: 7rem; min-height: 2.75rem; padding: .3rem .55rem; border: 1px solid var(--control-border); border-radius: .35rem; background: var(--background); color: var(--text); }
+.edgeActions button[aria-disabled='true'] { opacity: .65; cursor: default; }
+.edgeActions button[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
+.inspectGraph { justify-self: start; }
+.traceStart:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
+.workspace[role='group'] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  margin: 0;
+  container-type: inline-size;
+}
+.deck { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+.deck, .deck > * { min-width: 0; }
+.workspace .feedback { margin: 0; line-height: 1.45; }
+.workspace .feedback strong { font-variant-numeric: tabular-nums; }
+.visual { align-self: start; }
+.visual .vertex [data-short] { font-size: 21px; }
+.visual .weight, .visual .distance { font-size: 17px; }
+.visual .denseFigure { margin: 0; font-size: .9rem; line-height: 1.3; overflow-wrap: anywhere; }
+.denseFigure figcaption { margin-top: .35em; }
+.denseFigure .diagram .vertex [data-short] { font-size: 25px; }
+.denseFigure .diagram g:not([data-active],[data-state]) line { opacity: .58; }
+.denseFigure .diagram [data-active] line { stroke-width: 5; }
+.transport, .tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .5rem;
+}
+.transport:has(> :nth-child(3)) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) 2.75rem; }
+.workspace .transport button, .workspace .tools button {
+  min-block-size: max(44px, 2.75rem);
+  gap: .25rem;
+  padding-inline: .25rem;
+  overflow-wrap: anywhere;
+}
+.playLabel { display: none; }
+.pause { width: .85rem; height: 1rem; border-inline: .3rem solid currentColor; }
+.tools { grid-column: 1 / -1; }
+.tools > button:first-child { grid-column: 1; }
+.tools > button:first-child svg { display: none; }
+.speed { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.tools .speed {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  font-size: .88rem;
+}
+@container (min-width: 34rem) {
+  .visual { grid-row: 1 / 3; grid-column: 1; }
+  .deck { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr auto; }
+  .transport, .deck > .feedback, .deck > .traceStart { grid-column: 2; }
+  .transport { align-self: start; }
+  .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; }
+  .tools > label { grid-column: auto; }
+  .tools .speed { display: grid; grid-column: auto; gap: .2rem; }
+}
+@container (min-width: 42rem) {
+  .transport:has(> :nth-child(3)) { grid-template-columns: .8fr 1.1fr 1.1fr; }
+  .playLabel { display: inline; }
+}
+/* The visual has a physical minimum width. Enlarging text alone should not
+   push it a screen away from the instruction on a short laptop display. */
+@container (min-width: 560px) {
+  .deck:has([data-code-line]) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: auto 1fr auto;
+    gap: min(.65rem, 12px);
+  }
+  .deck:has([data-code-line]) .visual { grid-column: 1; grid-row: 1 / 3; }
+  .deck:has([data-code-line]) :is(.transport, .feedback, .traceStart) { grid-column: 2; }
+  .deck:has([data-code-line]) .feedback {
+    padding: .38em .52em;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+}
+@container (width < 560px) {
+  .deck:has([data-code-line]):not(:has(.traceStart)) .transport { grid-row: 1; }
+  .deck:has([data-code-line]) .feedback { font-size: 1rem; padding: .35em .45em; line-height: 1.35; }
+}
+@container (width < 15rem) {
+  .deck:has([data-code-line]) .transport:has(> :nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .deck:has([data-code-line]) .transport button[aria-keyshortcuts] span { display: none; }
+  .deck:has([data-code-line]) .transport button svg { width: 1.1rem; height: 1.1rem; }
+}
+@container (width < 12rem) {
+  .deck:has([data-code-line]) .tools { grid-template-columns: minmax(0,1fr); gap: .15rem; }
+  .deck:has([data-code-line]) .tools > button { padding: .2rem; min-block-size: 44px; }
+}
+@container (min-width: 560px) and (width < 30rem) {
+  .deck:has([data-code-line]) {
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+    gap: 8px;
+  }
+  .deck:has([data-code-line]) .transport button[aria-keyshortcuts] svg { display: none; }
+  .deck:has([data-code-line]) .transport button { min-block-size: 2rem; padding: .14rem; }
+  .deck:has([data-code-line]) .feedback { line-height: 1.25; padding: .18em .34em; }
+}
+/* A long single row needs the entire width so its operand cells stay together. */
+.deck:has([data-series]):has([data-code-line]) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto;
+  gap: .4rem;
+}
+.deck:has([data-series]):has([data-code-line]) > :is(.visual, .transport, .feedback) { grid-column: 1; }
+.deck:has([data-series]):has([data-code-line]) .visual { grid-row: 3; }
+.deck:has([data-series]):has([data-code-line]) .transport { grid-row: 1; }
+.deck:has([data-series]):has([data-code-line]) .feedback { grid-row: 2; }
+/* On a short phone the learner may scroll to the end of the explanation.
+   Keep the step buttons immediately above it, without a floating overlay. */
+@media (max-width: 36rem) and (max-height: 48rem) {
+  :global(.lab):has(.workspace [data-code-line]) { padding-inline: .4rem; }
+  .deck:has([data-code-line]) { gap: .35rem; }
+  .deck:has([data-code-line]):not(:has([data-series])) > .visual { grid-row: 1; }
+  .deck:has([data-code-line]):not(:has([data-series])) > .transport { grid-row: 2; }
+  .deck:has([data-code-line]) .transport button { min-block-size: 44px; padding-block: .2em; }
+  .deck:has([data-code-line]) .feedback { padding: .3em .38em; line-height: 1.3; }
+  @container (width < 22rem) {
+    /* Reserve the second line when the active edge changes to a vertex. */
+    .denseFigure figcaption { min-block-size: 2lh; }
+  }
+}
+:global(:root[data-theme^='arcade-']) .edgeEditor { border-radius: .25rem; }
+
+.editor {
+  display: grid;
+  gap: .65rem;
+  padding: .8rem;
+  border: 1px solid var(--control-border);
+  border-radius: .55rem;
+  background: var(--wash);
+}
+.editor label { display: block; margin-bottom: .25rem; font-weight: 650; }
+.editor input, .editor textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--control-border);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.editor textarea { resize: vertical; font-family: var(--font-mono, monospace); }
+.editor .help { margin-top: .3rem; font-size: .9rem; }
+@media (min-width: 64rem) {
+  .lab > form.editor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+  .lab > form.editor > :has(> textarea) { grid-column: 2; grid-row: 1 / 3; }
+  .lab > form.editor > .actions { grid-column: 1; }
+  .lab > form.editor > [role=alert] { grid-column: 1 / -1; }
+}
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; }
+.actions label { display: flex; gap: .45rem; align-items: center; }
+.actions select { max-width: 9rem; }
+.actions .modeSelect { max-width: 100%; }
+.flowToggle { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; cursor: pointer; }
+.flowToggle input { inline-size: 1.15rem; block-size: 1.15rem; flex: none; accent-color: var(--accent); }
+.feedback {
+  padding: .55rem .8rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--wash);
+  overflow-wrap: anywhere;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: .9rem;
+}
+.layout[data-code-trace] { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+.layout[data-code-trace] .table thead th { white-space: nowrap; }
+.diagram {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--control-border);
+  border-radius: .55rem;
+  background: var(--wash);
+}
+.diagram line { stroke: var(--muted); stroke-width: 1.5; }
+.diagram [data-state='selected'] line { stroke: var(--accent); stroke-width: 3; }
+.diagram [data-state='rejected'] line { stroke-dasharray: 4 5; }
+.diagram [data-state='walking'] line, .diagram [data-active] line {
+  stroke: var(--accent);
+  stroke-dasharray: 7 3;
+  stroke-width: 3;
+}
+.diagram [data-edge-preview] line { stroke: var(--accent); stroke-width: 4; }
+.diagram [data-edge-preview='new'] line { stroke-dasharray: 8 5; }
+.diagram text { fill: var(--text); text-anchor: middle; dominant-baseline: central; font-weight: 750; }
+.weight { font-size: 13px; stroke: var(--wash); stroke-width: 4px; paint-order: stroke; }
+.vertex circle { fill: var(--surface); stroke: var(--control-border); stroke-width: 2; }
+.vertex[data-active] circle { stroke: var(--accent); stroke-width: 4; }
+.diagram[data-euler] {
+  border: none;
+  background: radial-gradient(circle, var(--border) .8px, transparent 1px) 0 0 / 16px 16px;
+}
+.diagram[data-euler] [data-state='walking'] line { stroke: var(--raster-warm); stroke-width: 4; }
+.diagram[data-euler] .vertex[data-active] circle { fill: var(--raster-warm); stroke: var(--surface); }
+.diagram[data-euler] .vertex[data-active] text { fill: var(--surface); }
+.traveller { fill: var(--raster-warm); stroke: var(--surface); stroke-width: 2; }
+/* Full motion overrides the system setting; reduced motion gets a short fade on the shared tokens, without travel. */
+:global(:root:not([data-motion='off'],[data-motion='reduced'])) .traveller { animation: traverseEdge .5s ease-in-out; }
+:global(:root[data-motion='reduced']) .traveller { animation: travellerFade var(--motion-enter) ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not([data-motion='full'],[data-motion='off'])) .traveller { animation: travellerFade var(--motion-enter) ease-out; }
+}
+@keyframes traverseEdge { from { transform: var(--departure); } to { transform: translate(0,0); } }
+@keyframes travellerFade { from { opacity: 0; } }
+.vertex[data-cut] circle { stroke: var(--accent); stroke-width: 4; }
+.vertex[data-unbounded] circle { stroke: var(--accent); stroke-width: 4; stroke-dasharray: 4 3; }
+.vertex[data-articulation] circle { stroke: var(--accent); }
+.vertex[data-component] circle { stroke-width: 3; }
+.componentNumber { font-size: 15px; }
+.diagram [data-separator] line, .vertex[data-separator] circle {
+  stroke: var(--accent);
+  stroke-dasharray: 5 3;
+  stroke-width: 4;
+}
+.traversal dd ol { margin: 0; padding-inline-start: 1.25rem; }
+.state { min-width: 0; display: grid; gap: .45rem; overflow-wrap: anywhere; }
+.table { overflow-x: auto; }
+.table table { width: 100%; }
+.table th, .table td { padding: .35rem .4rem; }
+.table[data-euler] th { overflow-wrap: normal; }
+@media (max-width: 26rem) {
+  .table[data-euler] :is(th,td) { padding: .4rem .24rem; font-size: .88rem; }
+  .table[data-distance] :is(th,td) { padding: .4rem .2rem; font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .table[data-distance] thead th { overflow-wrap: normal; font-size: .8125rem; padding-inline: .12rem; }
+  .lab .visual .weight { font-size: 23px; }
+  .lab .visual .vertex [data-short] { font-size: 24px; }
+  .lab .code { padding: .35rem .25rem .35rem 1.85rem; font-size: .9375rem; line-height: 1.5; }
+  .lab .code li { padding-inline: .35rem; }
+}
+.visual .diagram[data-euler] .vertex [data-short] { font-size: 24px; }
+.visual .diagram[data-euler] .vertex circle { r: 20px; }
+.workspace:has([data-playback]) .tools > button {
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.workspace:has([data-playback]) .tools > label { border: none; background: transparent; padding: 0; }
+.table tr[data-active] > :first-child { box-shadow: inset 3px 0 var(--accent); }
+.nodeNumber { display: inline-block; margin-inline-end: .3rem; color: var(--muted); }
+.traversal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .45rem;
+  margin: 0;
+}
+.traversal > div { min-width: 0; border: 1px solid var(--control-border); border-radius: .4rem; padding: .5rem .65rem; }
+.traversal dt { font-weight: 700; }
+.traversal dt small { font-weight: 400; }
+.traversal dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
+.code {
+  margin: 0;
+  padding: .5rem .5rem .5rem 2.8rem;
+  border: 1px solid var(--control-border);
+  border-radius: .55rem;
+}
+.code li { padding: .2rem .45rem; overflow-wrap: anywhere; }
+.code li[aria-current='step'] {
+  background: var(--wash);
+  box-shadow: inset 3px 0 var(--accent);
+  font-weight: 750;
+}
+.code code { white-space: pre-wrap; }
+
+@media (max-width: 46rem) {
+  .layout, .layout[data-code-trace] { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 35rem) {
+  .stackedActions label { display: grid; min-width: 0; max-width: 100%; }
+}
+.distance { font-size: 15px; paint-order: stroke; stroke: var(--wash); stroke-width: 4px; }
+.vertex[data-stack] circle { stroke-dasharray: 4 2; }
+.vertex[data-finished] circle { fill: var(--accent); }
+.vertex[data-finished] text:not(.distance) { fill: var(--on-accent); }
+@media (max-width: 35rem) {
+  .lab, .editor { grid-template-columns: minmax(0, 1fr); }
+  .actions label { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+  .actions select { min-width: 0; max-width: 100%; }
+  .lab > *, .editor > * { min-width: 0; }
+}
+
+.diagram[data-euler] { background: var(--wash); }
+.diagram [data-state='selected'] line { stroke: #43b97a; stroke-width: 3.5; }
+.diagram [data-state='walking'] line, .diagram [data-active] line { stroke: #f59a38; stroke-width: 4; }
+.vertex[data-active] circle { stroke: #f59a38; stroke-width: 4; }
+.vertex[data-finished] circle { fill: #a9efb6; stroke: #409966; }
+.vertex[data-finished] text:not(.distance) { fill: #123b1d; }
+.vertex[data-stack] circle { stroke: #a78bfa; stroke-width: 3; }

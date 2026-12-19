@@ -1,0 +1,38 @@
+.block { min-width: 0; }
+:global(.lesson .prose) .block { max-width: 100%; }
+.viewport { position: relative; }
+
+.formula,
+.formula > .viewport,
+.formula .hint { display: block; }
+.formula { min-width: 0; max-width: 100%; }
+.formula :global(.katex-display > .katex) { width: max-content; min-width: 100%; }
+
+.viewport::before,
+.viewport::after {
+  position: absolute;
+  inset-block: 1px;
+  inline-size: .75rem;
+  pointer-events: none;
+}
+
+.viewport[data-overflow-start='true']::before {
+  content: '';
+  inset-inline-start: 1px;
+  background: linear-gradient(to right, color-mix(in srgb, var(--text) 20%, transparent), transparent);
+}
+
+.viewport[data-overflow-end='true']::after {
+  content: '';
+  inset-inline-end: 1px;
+  background: linear-gradient(to left, color-mix(in srgb, var(--text) 20%, transparent), transparent);
+}
+
+.viewport:dir(rtl)::before,
+.viewport:dir(rtl)::after { transform: scaleX(-1); }
+
+.hint {
+  margin-block: .4rem 0;
+  color: var(--muted);
+  font-size: .875rem;
+}

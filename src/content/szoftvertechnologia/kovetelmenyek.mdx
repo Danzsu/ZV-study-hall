@@ -1,0 +1,141 @@
+---
+title: "Követelménykezelés és specifikáció"
+n: "03"
+order: 3
+minutes: 20
+objectives: ["Egyértelmű követelményt, tesztet és kétirányú nyomkövetést megadni."]
+---
+
+## 2.1 Az igénytől a tesztelhető állításig
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-01">
+
+Gyűjtéskor az érintettek céljait és a rendszer környezetét ismerjük meg (interjú, megfigyelés, műhely, meglévő folyamat vagy dokumentum vizsgálata). Elemzéskor szétválasztjuk az igényeket, feloldjuk az ellentmondásokat, és megállapodunk a prioritásról. Specifikációkor az eredményt egyértelműen rögzítjük. Validáláskor az érintettekkel mintákat, modelleket és elfogadási eseteket nézünk végig. Kezeléskor a változás jóváhagyható, verziózható és visszakövethető.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-02">
+
+Funkcionális követelmény írja le a nyújtott viselkedést. Minőségi követelményhez mérőszám, küszöb, mértékegység és mérési környezet tartozik. A megoldási korlát előírhat például adott külső interfészt. Az üzleti szabály több funkciót is megszoríthat. A jó követelmény egyértelmű, ellenőrizhető, megvalósítható és azonosítható. A követelménykészletben az egyedi követelmények egymással is legyenek összhangban.
+
+</Block>
+
+Ha a specifikáció alkalmazza a BCP 14 jelölését, a `MUST` és `SHALL` kötelező előírást, a `SHOULD` indokolt esetben felülbírálható ajánlást, a `MAY` megengedett lehetőséget jelöl. A külön jelentés a nagybetűs alakhoz tartozik. <SourceLink id="szoftvertechnologia-s5">RFC 2119 – követelményszintek</SourceLink> <SourceLink id="szoftvertechnologia-s6">RFC 8174 – a nagybetűs alak szerepe</SourceLink>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-03">
+
+Az eszközkölcsönzőben az R2 szerint kötelező, hogy eszközönként egyszerre legfeljebb egy aktív foglalás legyen. Az e-mailes visszaigazolás választható, ha az alkalmazásban megjelenő azonosító már teljesíti a visszajelzési követelményt. Egy kötelező szabály megvalósításának ütemezése ettől külön döntés.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-04">
+
+User story. Szerep, cél és érték röviden, például hallgatóként szeretném lemondani a foglalásomat, hogy más használhassa az eszközt. Az elfogadási kritérium konkretizálja a határt. Használati eset. Szereplő, előfeltétel, indító esemény, fő folyamat, alternatívák és utófeltétel. Szerződés. Az előfeltétel a hívó kötelessége, az utófeltétel a művelet garantált hatása, az invariáns az objektum érvényes állapotaiban megmaradó szabály.
+
+</Block>
+
+<Callout kind="definition" title="Mitől ellenőrizhető egy válaszidőcél?">
+
+Egy <Term name="Elfogadási kritérium" variant="underline">elfogadási kritérium</Term> azt is rögzíti, milyen körülmények között mérünk. A „foglalás válasza egy másodpercen belül érkezik” állításhoz milyen két adatot adnál meg, hogy két tesztelő megismételhesse ugyanazt a próbát?
+
+</Callout>
+
+<Reveal title="Ellenőrizd a feltételeidet">
+
+Rögzítheted például a párhuzamos felhasználók számát és a használt tesztkörnyezetet. Azt is add meg, hogy minden válaszra vagy a mérések meghatározott hányadára vonatkozik a küszöb.
+
+</Reveal>
+
+### Nyomon követés a követelménytől a tesztig
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Követelmény-nyomonkövethetőség" variant="highlight">Követelmény-nyomonkövethetőség</Term>. Egy követelmény változásakor nevezd meg a kódon túl azt a tesztet és az érintett döntést is, amelyet frissíteni kell.
+
+</Callout>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-nyomonkovetes">
+
+Egy követelményhez adj stabil azonosítót, majd kösd össze a felelős tervrésszel, kóddal és az ellenőrző teszttel. Például a `R-14` a maximum egyszerre letölthető jelentések száma. Rögzítjük, hogy a jelentéskiszolgáló limitere érvényesíti, az integrációs teszt pedig a határon és fölötte ellenőrzi. Az azonosító kódkommentben is megjelenhet, a kapcsolatok nyilvántarthatók követelménykezelőben vagy követési táblában is. A követelmény teljes szövegét egyetlen irányadó helyen tartsd. Új limitnél az azonosító alapján megkereshető a megvalósítás és az érintett teszt.
+
+</Block>
+
+## 2.2 Foglalási szabályok a fejezetek példáihoz
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-05">
+
+R1. Az aktív hallgató olyan szabad eszközre foglalhat, amely megfelel a szabályoknak. A sikeres kérés aktív foglalást hoz létre. Ha a foglalás pillanatában az eszköz foglalt, a kérés elutasítandó akkor is, ha a listázáskor szabadnak látszott.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-06">
+
+R2. Egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozhat. A tulajdonos lemondhatja saját aktív foglalását, ekkor az inaktívvá válik. A határidőkor a még aktív foglalás lejár. A lemondott és a lejárt foglalás megmarad a történetben.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-07">
+
+R3. A foglalási idő egész napban adható meg, minimum 1 nap. Aktív fióknál az 1–3 napos foglalás bármelyik hallgatói jogosultság esetén engedélyezett. A 4–7 naposhoz hosszabbítási jogosultság kell. A 7 nap fölötti igény minden esetben elutasítandó. Inaktív fióknál minden kérés elutasítandó.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-08">
+
+R4. A foglalási végpont válaszidejének 95. percentilise legfeljebb 300 ms, 100 egyidejű virtuális kliens, az előírt terhelési profil és tízperces mérés mellett. A profilnak tartalmaznia kell a sikeres és elutasított esetek arányát, a tesztkörnyezetet és az időmérés két pontját.
+
+</Block>
+
+## Megoldott vizsgafeladat
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-09">
+
+A megrendelő minden diáknak automatikus egynapos hosszabbítást kér lejárat előtt. Mely artefaktumokra hat?
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-10">
+
+**Megoldás.** A követelményhez külön változásazonosítót kell adni. Először tisztázandó az automatikus hosszabbítás engedélye, a maximális napok betartása és az ütközés foglalás-várólistával. R2 állapotgépének időeseményei és R3 küszöbei érintettek. A Foglalás objektum lejárati ideje, az ütemező és a konkurens ellenőrzés módosulhat. Az elfogadási tesztek határai (lejárat előtt/pontosan/után) és a regressziós esetek azonosíthatók. Döntés után az új baseline verziója köti össze a jóváhagyott igényt, tervet és tesztet.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-11">
+
+Nyomkövetési példa. R2 → aktív foglalás adatbáziskényszere → T-ATOM, két egyidejű kérés. A visszirányú kapcsolatból látszik, mely követelmény miatt van T-ATOM. Egy követelményhez kapcsolódhat több teszt, egy teszthez több követelmény.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-12">
+
+**Gyakori hiba.** A „legyen gyors” konkrét mérési feltételek nélkül marad. A „95% lefedettség” más mennyiséget mér, mint a 95. percentilis.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-13">
+
+**Rövid vizsgaválasz.** A követelmény életciklusa a gyűjtéstől a kontrollált változtatásig tart. A specifikáció tételesen ellenőrizhető, a nyomkövetés pedig a változás hatásának elemzéséhez szükséges.
+
+</Block>
+
+<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-14">
+
+**Önellenőrzés.** 1 000 mintából 940 válasz legfeljebb 300 ms. Teljesült R4 az empirikus legközelebbi ranggal? Megoldás. Nem. A rendezett mintában a 950. érték is 300 ms fölötti, mert a 300 ms-ig terjedő tartományban csak 940 minta van.
+
+</Block>
+
+<Summary>
+
+- Egy ellenőrizhető követelmény megadja a helyzetet, az elvárt eredményt és az elfogadási feltételt.
+- A funkcionális elvárás a rendszer viselkedését, a minőségi elvárás annak mérhető tulajdonságait írja le.
+- A kétirányú nyomkövetés követelményből a tervhez és a teszthez vezet, tesztből pedig vissza ahhoz az elváráshoz, amelyet igazol.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Melyik állítás alkalmas 95. percentilis ellenőrzésére 1 000 mintán?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  A növekvően rendezett 950. adat legfeljebb 300 ms. A percentilishez a minták rangja szükséges.
+</Reveal>

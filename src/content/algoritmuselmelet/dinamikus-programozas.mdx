@@ -1,0 +1,727 @@
+---
+title: "Dinamikus programozás"
+n: "07"
+order: 7
+minutes: 20
+objectives: ["Felismerni a három vizsgapéldában, hogy mit tárol egy állapot.","A fejezet végére önállóan felírni egy átmenetet, majd ellenőrizni a számolást.","Pontos mondatban megadni egy dinamikus programozási állapot jelentését.","Felsorolni az összes megengedett átmenetet, és választani érvényes számítási sorrendet.","Visszafejteni egy optimális megoldást, és külön becsülni az idő- és tárigényt."]
+---
+
+import { EditDistanceLab } from '@/components/dynamic-programming-labs'
+import { FibonacciLab } from '@/components/dynamic-programming-labs'
+import { LcsLab } from '@/components/dynamic-programming-labs'
+import { LisLab } from '@/components/dynamic-programming-labs'
+import { PascalLab } from '@/components/dynamic-programming-labs'
+import { KnapsackLab } from '@/components/knapsack-lab'
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Kitöltési sorrend">
+
+Egy cella csak a felette és balra lévő szomszédtól függ. A felső sor és a bal szélső oszlop adott. Jó sorrend a balról jobbra kitöltés soronként?
+
+Elakadtál? <LessonLink id="bsz2-algel-fak" anchor="egy-probléma-több-hívással-és-egy-táblázattal">BSz2 · Állapotok függése</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Kitöltési sorrend">
+
+Igen. A felső szomszéd a kész előző sorban van, a bal oldalit pedig már kiszámoltuk ebben a sorban.
+
+</Reveal>
+
+<ExamExample title="2. Kapacitás és bitszám">
+
+A 0/1 hátizsáktábla 0-tól $W$-ig indexeli a kapacitást. Mi változik, ha 15 helyett 30 a kapacitás?
+
+Elakadtál? <LessonLink id="bsz2-algel-szamok" anchor="mit-jelent-a-bemenet-mérete">BSz2 · Számérték és bemenethossz</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Kapacitás és bitszám">
+
+16 helyett 31 oszlop kell. A bináris leírás csak egy bittel nő, négyről ötre.
+
+</Reveal>
+
+### Mit választunk meg a számolás előtt?
+
+<Block id="algel-dinamikus-programozas-01-bekezdes-01">
+
+Ugyanaz a táblázatos munkamód háromféle választ adhat. Egy útvonalnál két befejezés közül a kisebb költséget keressük. A Pascal-táblában két diszjunkt eset darabszámát összeadjuk. A hátizsákban a bevétel és kihagyás elérhető értékei közül a nagyobbat választjuk. Az állapot jelentése és a cél határozza meg, melyik művelet a helyes.
+
+</Block>
+
+| Lecke | Mit érdemes kipróbálni? |
+| --- | --- |
+| Állapotból algoritmus | Kövesd, melyik állomásról érkezik az optimális út. Figyeld meg a memoizálás és a táblakitöltés különbségét. |
+| Binomiális együtthatók | Számítsd ki ugyanazt a Pascal-sort táblából és jobbról balra frissített tömbből. |
+| A 0/1 hátizsák állapotai | Változtasd meg a kapacitást. Ellenőrizd az új maximumot és azt is, melyik tárgyak adják. |
+| Ellenőrző feladatok és fejezetvégi önellenőrzés | Oldd meg a feladatokat először a megoldás nélkül. A szóbeli mintában mondd ki az állapot jelentését és a költséget is. |
+
+<SourceLink id="algel-zve01-program-2026">Mérnökinformatikus BSc képzési program, 2026.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+
+## Állapotból algoritmus
+
+
+### 6.1. Állapotból algoritmus
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-01">
+
+Egy ellenőrző eszköz a nulladik állomásról indul. Egy művelettel egy vagy három állomást haladhat előre. Minden érkezésnél az adott állomás költségét fizeti. A cél a 7. állomás elérése a lehető legkisebb összköltséggel.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-02">
+
+Az állapot legyen az állomás sorszáma, $i$. Az eltárolt $D[i]$ érték az indulástól pontosan az $i$-edik állomásig elérhető legkisebb összköltség. Két különböző út érhet ugyanoda, de azután ugyanazok az ugrások és díjak érhetők el. Ezért mindkét előzmény helyett elég a jobbik költségét megőrizni.
+
+</Block>
+
+| Kérdés | Válasz a példában |
+| --- | --- |
+| Mi a bázis? | $D[0]=0$. Az indulás díjmentes. |
+| Mely előzmények jöhetnek szóba? | Az $i-1$ és $i-3$ állomás, ha az index legalább nulla. |
+| Hogyan választunk? | A két előzmény közül a kisebb költségűt folytatjuk. |
+| Milyen sorrendben számolunk? | Növekvő állomásszám szerint. Mindkét előzmény ekkor már kész. |
+| Hol a válasz? | $D[7]$ a költség; a választott előzményekből az út is megkapható. |
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-03">
+
+Legyen $p[i]$ az érkezési díj. A képletben a nullánál kisebb index értékét $+\infty$-nek vesszük:
+
+</Block>
+
+$$
+D[i]=p[i]+\min\{D[i-1],D[i-3]\}\quad (i\ge1).
+$$
+
+| Állomás $i$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Érkezési díj | 0 | 5 | 1 | 7 | 3 | 8 | 2 | 4 |
+| Legkisebb költség $D[i]$ | 0 | 5 | 6 | 7 | 8 | 14 | 9 | **12** |
+| Választott előzmény | – | 0 | 1 | 0 | 1 | 2 | 3 | 4 |
+
+<Diagram kind="mermaid" title="Két előzmény a célhoz" description="A 7. állomás díja 4. A 6. állomásról érkezve 9 plusz 4, a 4. állomásról érkezve 8 plusz 4 a költség. Az utóbbi ad 12-es optimumot." code={"flowchart LR\n  A[\"6. állomás: D[6] = 9\"] -->|egy ugrás, díj 4| C[\"7. állomás: D[7] = 12\"]\n  B[\"4. állomás: D[4] = 8\"] -->|három állomás, díj 4| C"} />
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-04">
+
+Az utolsó ugrás csak a két vizsgált hely valamelyikéről jöhet. Ha az optimális út addigi szakaszánál találunk olcsóbb, ugyanoda érkező szakaszt, azt a befejezés megtartásával behelyettesíthetjük. Ez indokolja, hogy az előzmény legjobb értéke elegendő. Növekvő index szerinti indukcióval a bázis és az átmenet együtt minden cella helyességét igazolja.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-05">
+
+A 7. állomástól a tárolt előzményeken visszafelé haladunk: $7,4,1,0$. A megfordított út $0,1,4,7$, költsége $5+3+4=12$.
+
+</Block>
+
+<SourceLink id="algel-dp-method-mit">Az állapot, a függőségi sorrend és az előzmények tárolásának módszertani háttere az MIT 17. előadásán.</SourceLink>
+
+### Tárolás és a számolás sorrendje
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-06">
+
+**Tabuláláskor** előre választunk egy sorrendet. A példában a 0. állomástól indulva minden későbbi állomás költségét kiszámítjuk. Az $n$ állomáshoz $O(n)$ művelet kell, mert állapotonként legfeljebb két jelölt van. Az út visszafejtéséhez $O(n)$ előzményt tárolhatunk. Ha csak a költség kell, elég az előző három értéket körkörösen felülírni.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-07">
+
+**Memoizáláskor** a célból indulunk és igény szerint számolunk. A $D[7]$ két ága közül a $D[6]$ ág $D[5]$-ön keresztül szintén használja $D[4]$-et. A legelőször kiszámított $D[4]$ értéket ezért elmentjük. A következő hívás már kiolvassa az eredményt. A „még nincs kiszámolva” jelölés legyen külön a nullától és az elérhetetlenséget jelentő végtelentől.
+
+</Block>
+
+<ExamExample title="A 4. állomáson tilos megállni">
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-08">
+
+Az ugrás a lezárt állomás fölött megengedett. Melyik egyetlen cellát kell elérhetetlennek nyilvánítani? Mekkora lesz a legjobb költség és melyik út adja?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás és visszafejtés">
+
+A 4. cella értéke $+\infty$. Az 5. állomás elérhető a 2. állomás felől, teljes költsége 14. A 6. állomás továbbra is 9 költséggel érhető el a 3. felől. A célhoz csak a 6. állomás felől lehet érvényesen folytatni, így az új optimum $9+4=13$, az út pedig $0,3,6,7$.
+
+</Reveal>
+
+### Fibonacci-számok egy sorban
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-09">
+
+A Fibonacci-laborban $F_0=0$ és $F_1=1$. Minden további elem a két előző összege. Állítsd az indexet 7-re, és ellenőrizd a 13-as végeredményt. Figyeld meg, hogy itt két állapot **összege** kell. Az állomásos feladat két költségből a **kisebbet** választja.
+
+</Block>
+
+<Callout kind="definition" title="Melyik cella lesz a következő?">
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-10">
+
+Az <Term name="Állapot" variant="underline">állapotot</Term> a Fibonacci-példában az $i$ index azonosítja. A hozzá tartozó érték $F_i$. Az első két érték adott, utána a következő cellát az $F_i=F_{i-1}+F_{i-2}$ szabály tölti ki. Kövesd, melyik korábbi két cella adja az új értéket.
+
+</Block>
+
+</Callout>
+
+<FibonacciLab client:visible />
+
+### Leghosszabb közös részsorozat
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-11">
+
+A $L[i,j]$ cella az első szöveg első $i$, illetve a második első $j$ karakterének közös részsorozathosszát adja. Az üres prefixekhez nulla tartozik. Egyező utolsó karaktereknél az átlós előzményhez egyet adunk. Különböző utolsó karaktereknél a felső és a bal oldali előzmény maximumát vesszük. A visszafejtés az egyező karaktereket is megőrzi.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-12">
+
+Írd be a **KERT** és **KERET** szavakat. A hossz 4, mert a teljes rövidebb szó megkapható a másodikból egy E kihagyásával. A részsorozat elemeinek sorrendje kötött, a helyük között lehet kihagyás.
+
+</Block>
+
+<LcsLab client:visible />
+
+<SourceLink id="algel-dp-lcs-mit">Az MIT 16. előadása ugyanezt a feladatot szuffixumokkal fogalmazza meg.</SourceLink>
+
+### Szerkesztési távolság
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-13">
+
+A $T[i,j]$ cella az első szöveg $i$ hosszú prefixéből a második $j$ hosszú prefixébe vezető legkevesebb szerkesztés. Az üres szöveg és egy $j$ hosszú prefix között $j$ beszúrásra van szükség. A fordított irányban minden karaktert törölni kell. Az átmenet a törlés, a beszúrás és az átlós egyeztetés költségéből választ minimumot. Átlósan az egyezés nulla, a csere egy művelet.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-14">
+
+Próbáld ki ugyanazt a két szót. A **KERT → KERET** átírás távolsága 1. Keresd meg a visszafejtett lépések között az E beszúrását.
+
+</Block>
+
+<EditDistanceLab client:visible />
+
+<SourceLink id="algel-dp-edit-mit">A szerkesztési távolság állapotai és határértékei az MIT 16. gyakorlatán.</SourceLink>
+
+### Leghosszabb növekvő részsorozat
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-15">
+
+A tömb minden helyéhez eltároljuk az ott végződő leghosszabb szigorúan növekvő részsorozat hosszát. Korábbi elem után akkor folytathatjuk a részsorozatot, ha az aktuális érték nagyobb. Az elemek között lehet kihagyás.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-02-bekezdes-16">
+
+Az elődpozíció mutatja, melyik korábbi elemtől kaptuk a legjobb hosszt. A kész táblában egy maximális hosszú állapottól indulunk, majd az elődpozíciókat követve megkapjuk a kiválasztott elemeket.
+
+</Block>
+
+<LisLab client:visible />
+
+### Új állapot tervezése fán, prefixen és rácson
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Átmenet" variant="highlight">Átmenet</Term>. A képlet előtt írj mondatot az állapotról. Külön kérdés, hol indulhatunk, melyik lépés szabályos, és melyik állapotból olvassuk ki a választ.
+
+</Callout>
+
+<Block id="algel-dinamikus-programozas-02-fa-prefix-racs">
+
+A cél és az állapot jelentése rögzíti, hogy összegezzük a független részek hozzájárulásait, minimumot vagy maximumot választunk, esetleg az egymást kizáró lehetőségeket számoljuk. A kezdőértékeket az átfogalmazott részproblémára válaszolva kapjuk.
+
+**Részfa összege.** Az 1-től indexelt, tömbben tárolt hétcsúcsú bináris fa mezői sorrendben $5,-2,4,0,3,-8,2$. Adjuk meg az egyes részfák negatív mezőinek összegét. Legyen $T[i]$ az $i$ gyökerű részfa keresett összege, $w_i=\min(A[i],0)$. A leveleknél $T[i]=w_i$. Belső csúcsnál $T[i]=w_i+T[2i]+T[2i+1]$, hiányzó gyereknél nulla hozzájárulással. A két részfa diszjunkt. Csökkenő index szerint számolva a levélsor $0,0,-8,0$, majd $T[3]=-8$, $T[2]=-2$ és $T[1]=-10$. Az idő lineáris a csúcsok számában.
+
+**Prefix fedése.** Egy 7 egység hosszú sávot 1 és 3 egységnyi elemekkel töltünk ki, egymás melletti hosszú elemek nélkül. Legyen $S[j]$ a röviddel végződő kitöltések száma és $H[j]$ a hosszúval végződőké. Technikai kezdőállapotként $S[0]=1$, $H[0]=0$ jelenti az üres kitöltést, a negatív indexek értéke nulla. Ekkor $S[j]=S[j-1]+H[j-1]$ és $H[j]=S[j-3]$. A két sor $j=1$-től $7$-ig rendre $1,1,1,2,3,4,5$ és $0,0,1,1,1,1,2$. A válasz $5+2=7$. A végállás jelzője azért része az állapotnak, mert meghatározza, hozzáfűzhetünk-e hosszú elemet.
+
+**Rács, optimális út.** A háromsoros súlytábla legyen $(3,-5,2)$, $(2,4,-3)$ és $(-1,6,2)$. Indulni az első sor bármelyik oszlopából lehet, lépni lefelé vagy jobbra, a cél a jobb alsó sarok. A $T[i,j]$ ide érkező optimális összeg. Az első sorban új út indítható: $T[1,j]=A[1,j]+\max(0,T[1,j-1])$, a bal szél előtti fiktív értékkel $T[1,0]=-\infty$. Lejjebb a bal és a felső előd maximumából jövünk, a hiányzó előd értéke $-\infty$. A kitöltés sorai $(3,-2,2)$, $(5,9,6)$, $(4,15,17)$. A célérték 17, ezt a 3, 2, 4, 6 és 2 súlyú cellák sorrendje adja.
+
+**Rács, utak száma.** Három sor és három oszlop, az első oszlop bármely mezője indulópont, lépni csak a következő oszlopba lehet, azonos sorba vagy eggyel lejjebb. Az első oszlop középső mezője zsákutca. A $T[i,j]$ az oda **érkező** utak száma, az induló oszlopban $1,1,1$. Átmenetkor csak olyan előd értékét add hozzá, amelyből ki lehet lépni. Így a második oszlop $1,1,1$, a harmadik $1,2,2$, összesen öt lehetséges teljes út. Ha egy mezőre belépni tilos, az a célmező ellenőrzését igényli, ezért a kezdő- és átmeneti képlet is eltérhet.
+
+<SourceLink id="algel-source-031">BME SZIT, Dinamikus programozás, előadás</SourceLink>
+
+</Block>
+
+#### Esetek kizárása a kezdőérték és az átmenet előtt
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Kezdőérték" variant="highlight">Kezdőérték</Term>. Próbaként válassz negatív értékű egyetlen csúcsot vagy üres prefixet. Látszani fog, hogy nulla, egy vagy elérhetetlenséget jelentő érték kell.
+
+</Callout>
+
+<Block id="algel-dinamikus-programozas-02-hatar-esetek">
+
+Az előző részfaállapotból részfamaximum is tervezhető. A levél értéke a saját súlya, a belső csúcsé a saját súly és a létező gyerekek állapotainak maximuma. A hiányzó gyerekhez $-\infty$ tartozik, mert minden valódi szám negatív is lehet. Például $-9$ gyökér és $-4$, $-7$ levél esetén az állapotok $-4,-7$, a gyökéré $-4$. A választott szintbeli állapot egyben bizonyítja, hogy a gyökér eredménye ténylegesen felvett érték.
+
+Szabadon egymás mellé helyezhető 1 és 3 hosszú sávdarabokkal pontos lefedésnél az első darab hossza két egymást kizáró esetet ad. A redukált feladat ugyanaz a rövidebb prefixen. Ezért $D[n]=D[n-1]+D[n-3]$, $D[0]=1$, $D[1]=D[2]=1$. A második esetben a három egységnyi darabot egyetlen választásként kezeljük. Ha például további szabály tiltja, hogy két hosszú darab egymást kövesse, az előző, kétállapotú számolás kell.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+
+## Binomiális együtthatók
+
+
+### Binomiális együtthatók
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-01">
+
+Egy ipari robot öt mezővel jobbra és négy mezővel felfelé halad a kiindulópontjától. Minden lépésben egy mezőt léphet valamelyik irányban. Egy út kilenc utasításból áll, és már a négy felfelé lépés helye meghatározza az egész utat. A lehetőségek száma ezért $\binom{9}{4}$.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-02">
+
+Általánosan $\binom nk$ azt adja meg, hány különböző $k$ elemű részhalmaza van egy $n$ elemű halmaznak. Ha a kiválasztott elemeket sorrendben számoljuk, $n(n-1)\cdots(n-k+1)$ lehetőség adódik. Egy részhalmaz mind a $k!$ sorrendjében szerepel, így a pontos darabszám
+
+</Block>
+
+$$
+\binom nk=\frac{n(n-1)\cdots(n-k+1)}{k!}=\frac{n!}{k!(n-k)!}
+\qquad (0\le k\le n).
+$$
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-03">
+
+Az üres kiválasztás egy lehetőség. Ha $k<0$ vagy $k>n$, a darabszám nulla. A kiválasztott és a kimaradó elemek felcserélése kölcsönösen egyértelmű megfeleltetés, ezért $\binom nk=\binom n{n-k}$.
+
+</Block>
+
+### Pascal-tábla és egy teljes példa
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-04">
+
+A robot célmezőjét kétféleképp érheti el. Az utolsó utasítás jobbra visz az $(x-1,y)$ mezőről, vagy felfelé visz az $(x,y-1)$ mezőről. Ezek különböző utak, így a két előzmény darabszáma összeadódik.
+
+</Block>
+
+<Diagram kind="mermaid" title="Egy cella két előzménye" description="Az öt jobbra és négy felfelé lépés céljához az előző vízszintes mezőről 70, az előző függőleges mezőről 56 út vezet. A cél darabszáma 126." code={"flowchart LR\n  A[\"4 jobbra, 4 fel: 70 út\"] --> C[\"5 jobbra, 4 fel: 126 út\"]\n  B[\"5 jobbra, 3 fel: 56 út\"] --> C"} />
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-05">
+
+A lépések számával indexelve legyen $B[i,j]$ az $i$ utasításból álló, pontosan $j$ felfelé lépést tartalmazó utak darabszáma. Ha az utolsó utasítás jobbra mutat, a korábbi $i-1$ helyre még $j$ felfelé lépés jut. Ha az utolsó utasítás felfelé mutat, a korábbi helyeken $j-1$ ilyen lépés marad.
+
+</Block>
+
+$$
+B[i,j]=B[i-1,j]+B[i-1,j-1]=\binom ij.
+$$
+
+| Teljes lépésszám | 0 felfelé | 1 felfelé | 2 felfelé | 3 felfelé | 4 felfelé |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 0 |
+| 2 | 1 | 2 | 1 | 0 | 0 |
+| 3 | 1 | 3 | 3 | 1 | 0 |
+| 4 | 1 | 4 | 6 | 4 | 1 |
+| 5 | 1 | 5 | 10 | 10 | 5 |
+| 6 | 1 | 6 | 15 | 20 | 15 |
+| 7 | 1 | 7 | 21 | 35 | 35 |
+| 8 | 1 | 8 | 28 | 56 | 70 |
+| 9 | 1 | 9 | 36 | 84 | **126** |
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-06">
+
+A cél utolsó két előzménye $B[8,4]=70$ és $B[8,3]=56$. Független ellenőrzésként a szorzatos képlet $\frac{9\cdot8\cdot7\cdot6}{4\cdot3\cdot2\cdot1}=126$.
+
+</Block>
+
+<SourceLink id="algel-pascal-mit">Az azonosság és a szimmetria kombinatorikus indoklása az MIT jegyzetének 14.10. szakaszában.</SourceLink>
+
+### Binomiális együttható számítása és költsége
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-07">
+
+A táblát soronként lehet kitölteni, mert az átmenet csak a megelőző sorból olvas. Az első oszlop minden sorban egy, mert végig jobbra egyféleképpen léphetünk. A $j>i$ cellák nullák. Ezek az értékek elégségesek ahhoz, hogy az átmenet indukcióval az összes szükséges cellára helyes darabszámot adjon.
+
+</Block>
+
+```text
+BINOM-TÁBLA(n, k)   # n nemnegatív egész
+  ha k < 0 vagy k > n: vissza 0
+  r ← min(k, n-k)
+  ha r = 0: vissza 1
+  B[0…n, 0…r] ← 0
+  i = 0…n:
+    B[i, 0] ← 1
+  i = 1…n:
+    j = 1…min(i, r):
+      B[i, j] ← B[i-1, j-1] + B[i-1, j]
+  vissza B[n, r]
+```
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-08">
+
+A szimmetria miatt elég $r=\min(k,n-k)$ oszlopig menni. Ha $r\ge1$, az idő és a tár $\Theta(nr)$ táblaművelet, illetve tárolt egész szám. A költségmodell számít. Egy együttható legfeljebb $2^n$, ezért legfeljebb $n+1$ bitet igényel. Lineáris idejű egészösszeadással a futásra $O(n^2r)$ bitművelet adható felső korlátként.
+
+</Block>
+
+### Pascal-sor egyetlen tömbben
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-09">
+
+A teljes tábla helyett használható egy $r+1$ elemű tömb. A következő sorhoz jobbról balra frissítsd. A $b[j]$ írásakor saját régi értéke és a bal szomszéd régi értéke is elérhető.
+
+</Block>
+
+```text
+b[0] ← 1
+b[1…r] ← 0
+i = 1…n:
+  j = min(i, r)…1 csökkenő sorrendben:
+    b[j] ← b[j] + b[j-1]
+vissza b[r]
+```
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-10">
+
+Az idő továbbra is $\Theta(nr)$, a tár $\Theta(r+1)$ tárolt egész szám. A nyolcadik sor $[1,8,28,56,70]$. A csökkenő frissítés elsőként $b[4]=70+56=126$ értéket állít elő. Növekvő sorrendben a már átírt cellák ismét bekerülnének az összegbe, így $[1,9,37,93,163]$ adódna.
+
+</Block>
+
+### Próbáld ki a Pascal-átmenetet
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-11">
+
+Állíts be 9 elemet és 4 kiválasztást. Kövesd a két előzményt az utolsó celláig. Próbáld ki a $k=0$ és a $k>n$ értékeket is.
+
+</Block>
+
+<Callout kind="definition" title="Egy cella jelentése">
+
+A <Term name="Binomiális együttható" variant="highlight">binomiális együttható</Term> azt számolja meg, hányféle részhalmazt választhatunk. A $B[i,j]$ cella az első $i$ elemből választ $j$-t. Az előző sor bal oldali előzménye azt az esetet számolja, amikor az $i$-edik elem bekerül, a fölötte levő cella pedig azt, amikor kimarad.
+
+</Callout>
+
+<PascalLab client:visible />
+
+<ExamExample title="Hány út kerül el egy kijelölt mezőt?">
+
+<Block id="algel-dinamikus-programozas-03-bekezdes-12">
+
+Az eredeti feladatban a robot nem haladhat át a $(2,1)$ mezőn. Írd fel külön, hány út ér oda, és hány út jut onnan a célmezőbe. Hány megengedett út marad?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás és ellenőrzés">
+
+A kijelölt mezőig két jobbra és egy felfelé lépés kell, így $\binom31=3$ út ér oda. Onnan három jobbra és három felfelé lépés visz a célba, így $\binom63=20$ folytatás adódik. A két rész az egyesítés után egyértelműen visszafejthető, ezért $3\cdot20=60$ út halad át a mezőn. A megengedett utak száma $126-60=66$. Táblázatos ellenpróbában a kijelölt cellát nullára állítjuk, az összes többi cellában a két érkező irány darabszámát adjuk össze.
+
+</Reveal>
+
+<Summary>
+
+Vizsgán nevezd meg a cella jelentését és kezdőértékeit, vezesd le a két eset összegét, majd indokold, hogy a táblázat vagy a tömb frissítése megőrzi az előző sor szükséges értékeit.
+
+</Summary>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## A 0/1 hátizsák állapotai
+
+
+### 6.3. A 0/1 hátizsák állapotai
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-01">
+
+Egy terepi mérésre nyolc egységnyi felszerelés vihető. Mindegyik eszközből egy darab van. A teljes tömegnek bele kell férnie a keretbe, az összértéket pedig maximalizálni szeretnénk.
+
+</Block>
+
+| Sorszám | Eszköz | Tömeg | Érték |
+| --- | --- | --- | --- |
+| 1 | Kábelkészlet | 2 | 6 |
+| 2 | Szenzormodul | 3 | 8 |
+| 3 | Adatgyűjtő | 5 | 12 |
+| 4 | Pótakku | 6 | 13 |
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-02">
+
+Legyen $K[i,c]$ a legnagyobb összérték, amelyet az első $i$ eszközből legfeljebb $c$ össztömeggel elérhetünk. A kiinduló sor $K[0,c]=0$, mert az üres felszerelés bármekkora kapacitásba belefér. Pozitív tömegek mellett $K[i,0]=0$ is. A cél $K[n,C]$.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-03">
+
+A kihagyás az előző sor ugyanazon oszlopába mutat. A bevétel feltétele $c\ge w_i$. Ekkor az $i$-edik eszköz $v_i$ értéket ad, a többire $c-w_i$ kapacitás jut az előző sorban.
+
+</Block>
+
+$$
+K[i,c]=
+\begin{cases}
+ K[i-1,c], & c<w_i,\\
+ \max\{K[i-1,c],\ v_i+K[i-1,c-w_i]\}, & c\ge w_i .
+\end{cases}
+$$
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-04">
+
+Ha a feladat *pontosan* $c$ össztömeget kér, a kezdősorban csak $K[0,0]=0$. A pozitív kapacitások ekkor elérhetetlenek, ezért külön értékkel, például $-\infty$-vel jelöljük őket. Egyetlen háromegységes eszköz esetén a négyegységes keretbe befér az eszköz, pontosan négy egység viszont elérhetetlen.
+
+</Block>
+
+<SourceLink id="algel-knapsack-mit">Az állapot, az átmenet és a feldolgozási sorrend az MIT 18. gyakorlatán.</SourceLink>
+
+### Hátizsák teljes táblával és visszafejtéssel
+
+| Első i eszköz | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 6 | 6 | 6 | 6 | 6 | 6 | 6 |
+| 2 | 0 | 0 | 6 | 8 | 8 | 14 | 14 | 14 | 14 |
+| 3 | 0 | 0 | 6 | 8 | 8 | 14 | 14 | 18 | 20 |
+| 4 | 0 | 0 | 6 | 8 | 8 | 14 | 14 | 18 | **20** |
+
+<Diagram kind="mermaid" title="Két döntés az utolsó eszközről" description="A pótakku kihagyásakor a K3,8 állapot 20 értéke marad. Bevételkor a K3,2 állapot 6 értékéhez 13 adódna, vagyis 19. A kihagyás nyer." code={"flowchart LR\n  A[\"Kihagyás: K[3,8] = 20\"] --> C[\"K[4,8] = 20\"]\n  B[\"Bevétel: 13 + K[3,2] = 19\"] --> C"} />
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-05">
+
+Visszafelé indulj $(4,8)$-ból. Ha a cella értéke egyenlő a fölötte lévővel, az adott eszköz kihagyásával is elérhető az optimum, tehát egy sort felfelé léphetsz. Különben az eszközt kiválasztod, majd a sort eggyel, a kapacitást a tömegével csökkented. Ezzel azonos értéknél következetesen a kihagyást választod.
+
+</Block>
+
+| Állapot | Döntés | Következő állapot |
+| --- | --- | --- |
+| $(4,8)$ | A pótakku kimarad, mert $20=20$. | $(3,8)$ |
+| $(3,8)$ | Az adatgyűjtő bekerül, mert $20>14$. | $(2,3)$ |
+| $(2,3)$ | A szenzormodul bekerül, mert $8>6$. | $(1,0)$ |
+| $(1,0)$ | A kábelkészlet kimarad. | $(0,0)$ |
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-06">
+
+Az optimum a szenzormodul és az adatgyűjtő. Tömegük $3+5=8$, értékük $8+12=20$. Az érték/tömeg arányt követő mohó módszer előbb a kábelkészletet, majd a szenzormodult teszi be. Az így maradó három egységbe egyik másik eszköz sem fér, az összérték csak 14.
+
+</Block>
+
+### Hátizsák algoritmus és bizonyítás
+
+```text
+K[0…n, 0…C] ← 0
+i = 1…n:
+  c = 0…C:
+    K[i,c] ← K[i-1,c]
+    ha w[i] ≤ c:
+      K[i,c] ← max(K[i,c], v[i] + K[i-1,c-w[i]])
+vissza K[n,C]
+```
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-07">
+
+A helyességet soronként igazolhatjuk. Az üres sor helyes. Tegyük fel, hogy az előző sor minden kerethez helyes optimumot ad. Egy optimális felszerelés vagy tartalmazza az új eszközt, vagy kihagyja. Mindkét ágban az előző sor megfelelő cellája a maradék rész elérhető felső korlátja, és az ottani választás valóban eléri ezt az értéket. Így a két megvalósítható ág maximuma pontosan az új optimum.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-08">
+
+A táblázat kiszámítása $\Theta(n(C+1))$ műveletet, tárolása $\Theta((n+1)(C+1))$ számot igényel. A tárgylista visszafejtése $O(n)$ lépés.
+
+</Block>
+
+### A hátizsák helytakarékos változata
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-09">
+
+Ha csak az összérték kell, egy $C+1$ elemű tömb elegendő. Induláskor minden cella nulla. Egy tárgy feldolgozásakor $c=C,C-1,\dots,w_i$ sorrendben számítsd ki:
+
+</Block>
+
+$$
+d[c]\leftarrow\max\{d[c],v_i+d[c-w_i]\}.
+$$
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-10">
+
+A kisebb $c-w_i$ index az adott körben még az előző sor értékét tartalmazza. Ez megakadályozza, hogy ugyanazt a tárgyat kétszer számoljuk. Például egy háromegységnyi tömegű, nyolc értékű szenzort hatos kapacitásnál növekvő sorrendben kétszer számolnánk. A $d[3]=8$ értéket felhasználva $d[6]=16$ keletkezne. A helyes optimum 8.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-11">
+
+A tömb tárigénye $\Theta(C+1)$, a műveletszám felső korlátja $O(n(C+1))$. A felülírt sorok miatt a táblázatos visszafejtéshez külön döntésadatokra vagy újraszámolásra van szükség.
+
+</Block>
+
+### Miért pszeudopolinomiális a hátizsák DP?
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-12">
+
+A költség a kapacitás számértékétől függ. A $C=2^{15}$ szám 16 biten leírható, a teljes táblában mégis 32 769 oszlop tartozik hozzá. Ha $C=2^{16}$, egyetlen plusz kódolóbit mellett az oszlopok száma 65 537. A műveletszám polinomiális $n$-ben és $C$-ben, a bináris bemenethossz függvényében viszont exponenciális is lehet. Ezért a módszer pszeudopolinomiális.
+
+</Block>
+
+<SourceLink id="algel-knapsack-complexity-mit">A kapacitás számértéke és bináris kódhossza az MIT 19. gyakorlatán.</SourceLink>
+
+### Próbáld ki a 0/1 hátizsákot
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-13">
+
+Illeszd be a négy sort a tárgymezőbe, és a kapacitást állítsd 8-ra. Ugrás a végére után ellenőrizd az összértéket és a bekerült tárgyak sorszámát.
+
+</Block>
+
+```text
+2 6
+3 8
+5 12
+6 13
+```
+
+<Callout kind="definition" title="Mit tárol a hátizsáktábla cellája?">
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-14">
+
+A <Term name="Kapacitáskorlát" variant="both">kapacitáskorlát</Term> $c$ a legtöbb megengedett összsúly. A $D[i,c]$ cella az első $i$ tárgyból elérhető legnagyobb összértéket tárolja ebben a keretben. Ha a következő tárgy belefér, a labor összeveti a kihagyását a felvételével. Mindkét ág az előző sorból indul.
+
+</Block>
+
+</Callout>
+
+<KnapsackLab client:visible />
+
+<ExamExample title="Mi változik egy egységgel nagyobb keretnél?">
+
+<Block id="algel-dinamikus-programozas-04-bekezdes-15">
+
+Emeld 9-re a kapacitást. Számold ki a végső cella két ágát, majd nevezd meg a kiválasztott eszközöket.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás és visszafejtés">
+
+A pótakku nélkül $K[3,9]=20$. A pótakkuval $13+K[3,3]=13+8=21$. A kilencegységes keretben így a pótakku és a szenzormodul adja az optimumot. A visszafejtett tárgylista változott annak ellenére, hogy az érték csak eggyel nőtt.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+
+## Ellenőrző feladatok
+
+
+### Önellenőrző feladatok
+
+<ExamExample title="1. Pascal-tábla és határeset">
+
+<Block id="algel-dinamikus-programozas-05-bekezdes-01">
+
+Tíz különböző feladatkártyából négy kerül a gyakorlósorba, a sorrend érdektelen. Adott $\binom{9}{3}=84$ és $\binom{9}{4}=126$. Hány négyes részhalmaz választható? Mi lesz az eredmény, ha ugyanebből a készletből nulla vagy tizenegy kártyát kérünk?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az első feladat megoldása">
+
+A tizedik kártyával együtt $84$, nélküle $126$ választás adódik, összesen $210$. Nulla kártyát egyféleképp lehet választani, tizenegyet egyáltalán nem. A két esetet az választja szét, hogy benne van-e a rögzített kártya.
+
+</Reveal>
+
+<ExamExample title="2. Melyik cellánál vész el a régi sor?">
+
+<Block id="algel-dinamikus-programozas-05-bekezdes-02">
+
+A Pascal-tömb eleje $[1,6,15,20]$. Készítsd el a következő sor első négy értékét csökkenő és növekvő oszlopsorrendben. Melyik az első hibás cella?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A második feladat megoldása">
+
+Jobbról balra a helyes eredmény $[1,7,21,35]$. Balról jobbra az első frissítés $6+1=7$. Ezt a friss értéket a következő cella már tévesen beolvassa, így $15+7=22$ lesz. Ezután $20+22=42$ adódik, tehát a hibás sor $[1,7,22,42]$.
+
+</Reveal>
+
+<ExamExample title="3. Kapacitásváltozás és visszafejtés">
+
+<Block id="algel-dinamikus-programozas-05-bekezdes-03">
+
+Három tárgy tömeg–érték párja $(2,4)$, $(3,7)$ és $(4,9)$. Számítsd ki az optimumot először 6, majd 7 kapacitás mellett. A számok mellett add meg, melyik tárgyak kerülnek be.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A harmadik feladat megoldása">
+
+Hatos kapacitásnál a harmadik tárgy kihagyása 11 értéket ad az első kettőből. A harmadik bevételével 2 szabad kapacitás marad, amelybe az első tárgy fér. Az optimum $9+4=13$, az első és harmadik tárggyal.
+
+Hetes kapacitásnál kihagyva szintén 11 az érték. A harmadik tárgy mellé ezúttal a második is befér. Az optimum $9+7=16$, a második és harmadik tárggyal.
+
+</Reveal>
+
+<ExamExample title="4. Közös részsorozat és átalakítás">
+
+<Block id="algel-dinamikus-programozas-05-bekezdes-04">
+
+A két szó **MINTA** és **MINA**. Adj meg egy leghosszabb közös részsorozatot és egy minimális szerkesztéssorozatot. Az egységköltségű szerkesztésben beszúrás, törlés és csere megengedett.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A negyedik feladat megoldása">
+
+A **MINA** közös részsorozat. Hossza 4, ennél hosszabb a rövidebb szó miatt nem lehetséges. A szerkesztési távolság 1. A **T** törlése elég, nulla művelet pedig csak azonos szavaknál lenne elegendő.
+
+</Reveal>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- Egy jó állapotot egy pontos mondattal lehet leírni. A még megengedett döntésekhez minden szükséges feltétel szerepel benne.
+- A bázis és az átmenet a feladat jelentéséből következik. A sorrend azt biztosítja, hogy minden olvasott érték már rendelkezésre álljon.
+- A tárolási mód és az optimális megoldás visszafejtése külön kérdés. Az összevont táblában a frissítési sorrend védi az előző sor szükséges értékeit.
+
+</Summary>
+
+### Gondold végig
+
+<ExamExample title="Szóbeli mintafeladat">
+
+<Block id="algel-dinamikus-programozas-06-bekezdes-01">
+
+Magyarázd el, miért frissítjük csökkenő kapacitássorrendben a hátizsák egytömbös változatát. Mutasd be egyetlen, öt egység tömegű és hét értékű tárggyal, hogy tízes kapacitásnál mi történne a fordított sorrendben. Hogyan tartanád meg a választott tárgyak listáját?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A mintaválasz megnyitása">
+
+A $d[c-5]$ cellának még az előző sorhoz kell tartoznia. Jobbról balra számolva a tízes cella a régi $d[5]=0$ értéket olvassa, így a maximum 7. Balról jobbra $d[5]$ korábban már 7 lett, ezért a tízes cella tévesen 14-et ad. A választott tárgyak későbbi visszafejtéséhez megtartom a teljes táblát vagy az egyes állapotokhoz tartozó döntéseket.
+
+</Reveal>
+
+### Fejezetvégi kérdés

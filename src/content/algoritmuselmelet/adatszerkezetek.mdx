@@ -1,0 +1,881 @@
+---
+title: "Adatszerkezetek"
+n: "05"
+order: 5
+minutes: 45
+objectives: ["A szükséges műveletek alapján csoportosítani a fejezet adatszerkezeteit.","Értelmezni a két eltérő útjelző-konvenciót.","Megkülönböztetni a művelet jelentését az azt megvalósító reprezentációtól.","Megmondani, milyen alapműveletet, esetet és méretet használ a becslés.","Elkülöníteni a várható és amortizált időt."]
+---
+
+import { BTreeInsertionLab } from '@/components/b-tree-insertion-lab'
+import { HashProbeLab } from '@/components/hash-probe-lab'
+import { SortingLab } from '@/components/sequence-labs'
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Fa magassága">
+
+A gyökértől az egyik levélhez két, a másikhoz négy él vezet. A gyökér mélysége nulla. Mekkora a fa magassága?
+
+Elakadtál? <LessonLink id="bsz2-algel-fak" anchor="ugyanaz-a-fa-három-nézőpontból">BSz2 · Mélység és famagasság</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Fa magassága">
+
+Négy. A magasság a legnagyobb mélység, vagyis a leghosszabb gyökértől induló út éleinek száma.
+
+</Reveal>
+
+<ExamExample title="2. Hasítórekesz">
+
+A rekesz sorszáma $x\bmod 5$. Külön rekeszbe kerül-e a 12 és a 17?
+
+Elakadtál? <LessonLink id="bsz2-algel-szamok" anchor="a-hányados-és-a-maradék-két-külön-információ">BSz2 · Maradékos osztás</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Hasítórekesz">
+
+Mindkét szám maradéka 2. A két kulcs ugyanabba a rekeszbe kerül, ezért ütközést kell kezelni.
+
+</Reveal>
+
+### Mit kell hatékonyan elérni?
+
+<Block id="algel-adatszerkezetek-01-bekezdes-01">
+
+Egy raktárban előfordulhat, hogy egy azonosítóra keresünk, két kulcs közötti rekordokat kérünk vagy a legsürgősebb munkajegyet vesszük ki. Ezekhez eltérő műveletekre van szükségünk. A kiválasztott reprezentáció meghatározza, hol tároljuk a rekordot, melyik részt vizsgáljuk meg, és milyen szabályt kell helyreállítani egy módosítás után.
+
+</Block>
+
+| Mire kell válaszolni? | Hol jelenik meg a fejezetben? |
+| --- | --- |
+| Melyik rekordhoz tartozik egy megadott kulcs? | Keresőfák és láncolt vagy nyílt címzésű hasítás |
+| Mi a következő kulcs, és hogyan járom be sorrendben a rekordokat? | Bináris keresőfa és rendezést megőrző változatai |
+| Hogyan rövidíthető a keresési út? | Piros-fekete fa, 2–3 fa és B-fa |
+| Melyik a soron következő legnagyobb prioritás? | Bináris maximumkupac |
+
+<Block id="algel-adatszerkezetek-01-bekezdes-02">
+
+A levélorientált fák példáiban ki kell mondani az elválasztó jelentését. A 2–3 fában a jobbra kezdődő részfa minimuma irányít. A B-fa fejezetbeli példája a balra végződő részfa maximumát használja. A két konvenció az egyenlőséget eltérő irányba küldi.
+
+</Block>
+
+<SourceLink id="algel-zve01-program-2026">Mérnökinformatikus BSc képzési program, 2026.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+
+## Műveletek és költségmodell
+
+
+### 3.1. Műveletek és költségmodell
+
+<Block id="algel-adatszerkezetek-02-bekezdes-01">
+
+Három javítási kérés érkezik A, B, C sorrendben. A sürgősségük rendre 4, 9 és 6, a nagyobb érték sürgősebb. A FIFO-sor A-t, a verem C-t, a maximum-prioritásos sor B-t adja vissza. A példában a művelet jelentése mondja meg, melyik kérés következik.
+
+</Block>
+
+| Adattípus | Jellemző művelet és jelentés |
+| --- | --- |
+| Verem | Betétel, tetejének lekérdezése és legutóbbi elem kivétele |
+| FIFO-sor | Sorba állítás és a legrégebbi elem kivétele |
+| Szótár | Kulcshoz tartozó rekord keresése, beszúrása vagy törlése |
+| Rendezett szótár | Szótárműveletek, minimum, maximum, előd és rákövetkező |
+| Maximum-prioritásos sor | Beszúrás, maximum lekérdezése és maximum kivétele |
+
+<Block id="algel-adatszerkezetek-02-bekezdes-02">
+
+Ugyanazt a prioritásos sort rendezetlen tömbbel vagy kupaccal is meg lehet valósítani. Tömbben gyorsan lehet a végére írni, a maximum kivétele viszont végigkeresést kérhet. Kupacban a gyökér adja a maximumot. Beszúrás vagy kivétel után meg kell javítani a kupactulajdonságot. A költségeket a konkrét megvalósításhoz rendeljük.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-02-bekezdes-03">
+
+A fejezetben $n$ a rekordok száma. A belső táras modellben a rövid kulcs összehasonlítása, egy tömbindex elérése vagy egy mutató követése egységnyi művelet lehet. Hosszú kulcsnál a kulcs feldolgozása további munkát igényel. A B-fa példájában lapelérést számolunk, így egy teljes lap beolvasása az egység.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-02-bekezdes-04">
+
+**Várható idő.** A hasítási címek vagy a bemenetek eloszlásából átlagos költséget számolunk. Egy konkrét, kedvezőtlen bemenet költsége ennél nagyobb lehet.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-02-bekezdes-05">
+
+**Amortizált idő.** Egy műveletsor összköltségét korlátozzuk, majd ezt terítjük szét a műveletekre. Ha egy 1 kapacitású üres tömb hét beszúrás alatt 2, 4, majd 8 kapacitásúra nő, a bővítéseknél $1+2+4=7$ régi rekordot másolunk. Az új hét rekord írásával együtt 14 írást számolunk. Ebben a műveletsorban átlagosan két írás jut egy beszúrásra, bár közülük néhány bővítést is indít.
+
+</Block>
+
+<SourceLink id="algel-runtime-model-mit">Az interfész és a reprezentáció elkülönítése az MIT 6.006 első előadásán.</SourceLink>
+
+## Bináris keresőfa: az invariáns
+
+
+### 3.2. Bináris keresőfa: az invariáns
+
+<Block id="algel-adatszerkezetek-03-bekezdes-01">
+
+Egy nyilvántartásban különböző kulcsú rekordokat tárolunk. Valamely csúcs bal részfájában minden kulcs kisebb a csúcs kulcsánál, a jobb részfájában pedig minden kulcs nagyobb. Az állítás az adott csúcs összes leszármazottjára vonatkozik. Ha például a 30 bal gyereke 16, akkor a 16 jobb részfájába csak 16-nál nagyobb és 30-nál kisebb kulcs kerülhet.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-03-bekezdes-02">
+
+A $30,16,48,9,23,37,59,41$ sorrendű beszúrás az alábbi fát hozza létre.
+
+</Block>
+
+<Diagram kind="mermaid" title="Keresőfa és a jobb részfa minimuma" description="A gyökér 30, gyerekei 16 és 48. A 16 gyerekei 9 és 23. A 48 gyerekei 37 és 59, a 37 jobb gyereke 41. A 30 rákövetkezője a jobb részfa bal szélén levő 37." code={"flowchart TD\n  A[30] -->|bal| B[16]\n  A -->|jobb| C[48]\n  B -->|bal| D[9]\n  B -->|jobb| E[23]\n  C -->|bal| F[37]\n  C -->|jobb| G[59]\n  F -->|jobb| H[41]"} />
+
+### Keresőfa: kulcsok útja
+
+<Callout kind="definition" title="Melyik részfába lépjünk?">
+
+A <Term name="Keresőfa-invariáns" variant="both">keresőfa-invariáns</Term> a teljes részfára vonatkozik. A 30-as csúcs alatt a 23-at balra keressük, a 16-os csúcsnál pedig jobbra. A 16 jobb részfájában csak olyan $k$ kulcs állhat, amelyre $16<k<30$.
+
+</Callout>
+
+### Keresés, beszúrás és szomszédos kulcsok
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Örökölt kulcstartomány" variant="highlight">Örökölt kulcstartomány</Term>. Keresési út ellenőrzésekor minden elágazás után szűkítsd a teljes intervallumot. Egyetlen jó szülő–gyerek összehasonlítás még nem elég.
+
+</Callout>
+
+<Block id="algel-adatszerkezetek-03-bekezdes-03">
+
+A 41 keresésekor a meglátogatott kulcsok $30,48,37,41$. Minden csúcsnál a kulcspróba kizárja a másik részfát. Hiányzó kulcsnál egy üres mutatóhoz jutunk. Ha beszúrást kértek, oda kerül az új levél. A 25 például a 23 jobb gyereke lenne, mert a keresési út $30,16,23$.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-03-bekezdes-04">
+
+A minimumhoz addig követjük a bal mutatót, amíg lehet. A maximumhoz jobbra haladunk. A csúcs **rákövetkezője** a legkisebb nála nagyobb kulcs. Jobb részfa esetén az ottani minimum. Jobb részfa hiányában az első olyan ős, amelyhez bal részfából érünk vissza. Ha ilyen ős sincs, nincs rákövetkező. A **megelőző** fordított szabály szerint adódik. Így a 30 megelőzője 23, a 41 rákövetkezője 48.
+
+</Block>
+
+<SourceLink id="algel-bst-bme">Keresés, beszúrás és törlés a BME keresőfa-előadásában.</SourceLink>
+
+### Törlés: a három eset
+
+| Törlendő csúcs | Javítás |
+| --- | --- |
+| Levél | A szülő rá mutató mutatóját töröljük. |
+| Egy gyereke van | A szülőt közvetlenül a megmaradó gyerekhez kapcsoljuk. Gyökérnél a gyerek lesz az új gyökér. |
+| Két gyereke van | A jobb részfa legkisebb rekordját a törlendő helyére mozgatjuk, majd az eredeti helyén javítjuk a kapcsolatot. |
+
+<Block id="algel-adatszerkezetek-03-bekezdes-05">
+
+A kétgyerekes példában töröljük a 30-at. A jobb részfa minimuma 37, így ez a rekord kerül a gyökérbe. A 37-nek az eredeti helyén bal gyereke biztosan nincs. Jobb gyereke viszont van, a 41. Ezt a 48 bal gyerekévé kell tenni, hogy a rekord a fában maradjon.
+
+</Block>
+
+<Diagram kind="mermaid" title="A 30 törlése után" description="Az új gyökér 37, bal gyereke 16, jobb gyereke 48. A 16 alatt 9 és 23 marad. A 48 bal gyereke 41, jobb gyereke 59." code={"flowchart TD\n  A[37] -->|bal| B[16]\n  A -->|jobb| C[48]\n  B -->|bal| D[9]\n  B -->|jobb| E[23]\n  C -->|bal| F[41]\n  C -->|jobb| G[59]"} />
+
+<Block id="algel-adatszerkezetek-03-bekezdes-06">
+
+A régi bal részfa minden kulcsa 30-nál kisebb, tehát 37-nél is kisebb. A jobb részfából kiemeltük annak minimumát, így a jobb oldalon maradó összes kulcs 37-nél nagyobb. A szülői mutató átállítása megőrzi a részfák helyes kulcstartományait.
+
+</Block>
+
+### Bejárások és a kiegyensúlyozás szüksége
+
+<Block id="algel-adatszerkezetek-03-bekezdes-07">
+
+Az **inorder** bejárás bal részfa, csúcs, jobb részfa sorrendű. A keresőfa invariánsa miatt ez növekvően adja ki a kulcsokat. **Preorder** esetén a csúcs kerül előre, **postorder** esetén a két gyereke után.
+
+</Block>
+
+| Bejárás | A 30 törlése utáni fa kulcsai |
+| --- | --- |
+| Inorder | 9, 16, 23, 37, 41, 48, 59 |
+| Preorder | 37, 16, 9, 23, 48, 41, 59 |
+| Postorder | 9, 23, 16, 41, 59, 48, 37 |
+
+<Block id="algel-adatszerkezetek-03-bekezdes-08">
+
+A bejárások egyszer minden csúcsot meglátogatnak, így idejük $\Theta(n)$. A keresésnek, beszúrásnak és törlésnek az időigényét a fa élekben mért $h$ magassága korlátozza: $O(h+1)$. Növekvő beszúrási sorrend láncot is hozhat létre, $h=n-1$ magassággal. Kiegyensúlyozott magasságnál ugyanezek a műveletek logaritmikusak.
+
+</Block>
+
+### Bináris fák bejárása rekurzív eljárással
+
+```text
+Inorder(csúcs):
+  ha csúcs üres: vissza
+  Inorder(csúcs.bal)
+  írd ki csúcs.rekordját
+  Inorder(csúcs.jobb)
+```
+
+<Block id="algel-adatszerkezetek-03-bekezdes-09">
+
+Preordernél az írás mindkét hívás előtt, postordernél mindkettő után áll. Az üres gyermekkapcsolat mindhárom változatban a rekurzió bázisa.
+
+</Block>
+
+<ExamExample title="Törölj a már módosított fából">
+
+<Block id="algel-adatszerkezetek-03-bekezdes-10">
+
+A 30 törlése után szúrd be a 25-öt, majd töröld a 23-at. Ki lesz a 16 jobb gyereke?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az egygyerekes törlés ellenőrzése">
+
+A 25 a 23 jobb gyereke lesz. A 23 törlésekor ezt az egyetlen gyereket kötjük közvetlenül a 16-hoz, így a 16 jobb gyereke a 25.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## 2–3 fa: rekord és útjelző
+
+
+### 3.3. 2–3 fa: rekord és útjelző
+
+<Block id="algel-adatszerkezetek-04-bekezdes-01">
+
+A levélorientált változatban egy levél egy rekordot tárol, a rekordkulcsok balról jobbra növekednek. Minden belső csúcsnak két vagy három gyereke van, és minden levél azonos mélységben van. Egyszerű alapeset az üres fa és a gyökérből álló egylevelű fa.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-04-bekezdes-02">
+
+Egy kétgyerekes csúcs útjelzője a jobb részfa minimuma. Ha három gyereke van, a középső és a jobb részfa minimumát tárolja útjelzőként. A kisebbik útjelzőnél kisebb kulcs balra, a nagyobbik útjelzőt elérő kulcs jobbra, a közbenső kulcs középre kerül. Egyenlőségnél a választott részfába továbbmegyünk. Találatot a levélben ellenőrzünk.
+
+</Block>
+
+<Diagram kind="mermaid" title="Három részfa és két útjelző" description="A gyökér útjelzője 14 és 40. A bal részfa rekordjai 2 és 8, a középsőé 14, 20 és 27, a jobbé 40 és 56. A 14 az útjelzőnél a középső részfába irányít." code={"flowchart TD\n  R[\"14 | 40\"] --> A[\"8\"]\n  R --> B[\"20 | 27\"]\n  R --> C[\"56\"]\n  A --> A1[2]\n  A --> A2[8]\n  B --> B1[14]\n  B --> B2[20]\n  B --> B3[27]\n  C --> C1[40]\n  C --> C2[56]"} />
+
+<Block id="algel-adatszerkezetek-04-bekezdes-03">
+
+Például a 14 a gyökér első útjelzőjével egyezik, így a középső részfába jut. Ott 20-nál kisebb, ezért a 14-es levél adja a találatot. A 25 is a középső részfába jut, de a 20-as levélen nincs egyezés.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-04-bekezdes-04">
+
+Élekben mért $h$ magasság és $n\ge1$ levél esetén $2^h\le n\le3^h$. Ebből $\lceil\log_3n\rceil\le h\le\lfloor\log_2n\rfloor$. Szintenként legfeljebb két útjelzőt vizsgálunk, ezért a keresés $O(\log(n+1))$.
+
+</Block>
+
+<SourceLink id="algel-two-three-leaf-bme">A levélorientált 2–3 fa definíciója és magassága a BME SZIT diasorában.</SourceLink>
+
+### 2–3 fa: beszúrás és felfelé terjedő vágás
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Csomópont-hasítás" variant="highlight">Csomópont-hasítás</Term>. Külön jelöld, mi történik az adat rekordjával és mi kerül útjelzőként a szülőbe. Csak gyökérhasításkor kell új szint.
+
+</Callout>
+
+<Block id="algel-adatszerkezetek-04-bekezdes-05">
+
+Szúrjuk be a 25-öt a fenti fába. A gyökér a középső részfába irányít. A beszúrt levél a 20 és 27 rekord közé kerül, így átmenetileg négy gyerek jut egyetlen csúcs alá.
+
+</Block>
+
+| Lépés | Faállapot | Útjelző |
+| --- | --- | --- |
+| A 25 beszúrása | A középső lista $[14,20,25,27]$. | Négy gyereket kell két csúcsra osztani. |
+| Első vágás | A lista kettéválik $[14,20]$ és $[25,27]$ csoportokra. | A két új csúcs útjelzője 20 és 27. |
+| Második vágás | A régi gyökér négy gyereke két párrá válik. Balra $[2,8]$ és $[14,20]$, jobbra $[25,27]$ és $[40,56]$ kerül. | A két köztes csúcs útjelzője 14 és 40. |
+| Új gyökér | A két pár az új gyökér két gyereke. | Az új útjelző 25. |
+
+<Block id="algel-adatszerkezetek-04-bekezdes-06">
+
+A csúcs kettévágása négy sorrendbe tett gyerekből két kétgyerekes csúcsot képez. Az új jobb csúcs a szülő gyereklistájába kerül. Ha ott is négy gyerek jön létre, a javítás felfelé halad. A gyökérvágás új szintet ad minden levél fölé, így az azonos levélmélység megmarad.
+
+</Block>
+
+<SourceLink id="algel-two-three-practice-bme">A levélorientált beszúrás gyakorló példái a BME nyolcadik gyakorlatán.</SourceLink>
+
+### 2–3 fa: törlés kölcsönzéssel
+
+<Block id="algel-adatszerkezetek-04-bekezdes-07">
+
+A törlendő rekord levelét eltávolítjuk. Három gyerekből kettő szabályos marad. Két gyerekből egy maradva a szomszédos, közös szülőjű testvéreket kell megnézni. Háromgyerekes jobb testvértől a legbaloldalibb gyerek vehető át. Bal testvértől a legjobboldalibb vehető át. A levélsorrend így megmarad.
+
+</Block>
+
+| Állapot | Bal részfa levelei | Jobb részfa levelei | A gyökér útjelzője |
+| --- | --- | --- | --- |
+| Kezdet | 7, 18 | 34, 43, 61 | 34 |
+| A 7 törlése | 18 | 34, 43, 61 | Javítandó állapot |
+| Kölcsönzés a jobbról | 18, 34 | 43, 61 | 43 |
+
+<Block id="algel-adatszerkezetek-04-bekezdes-08">
+
+A kölcsönzött gyerek lehet teljes részfa is. A művelet akkor szabályos, ha a donor és a fogadó is kétgyerekes marad. Az érintett csúcsok útjelzőit az új minimumokból számoljuk újra. Akkor is frissíteni kell őket, ha egy részfa minimuma módosul, de a gyerekszám továbbra is szabályos.
+
+</Block>
+
+### 2–3 fa: összevonás és gyökérösszehúzás
+
+<Block id="algel-adatszerkezetek-04-bekezdes-09">
+
+Ha egyik közvetlen testvér sem tud kölcsönadni, az egygyerekes csúcsot egy szomszédos kétgyerekes csúccsal vonjuk össze. Az új csúcsnak három rendezett gyereke lesz. A szülő egy gyereket veszít, így a javítás ott folytatódhat. Ha a gyökér egyetlen gyerekkel marad, azt tesszük az új gyökérré.
+
+</Block>
+
+<ExamExample title="A jobb testvérnek csak két gyereke van">
+
+<Block id="algel-adatszerkezetek-04-bekezdes-10">
+
+A bal részfa levelei 7 és 18, a jobb részfáé 34 és 43. Töröld a 7-et. Add meg a javítás után a gyökér útjelzőit, a leveleket és a magasságot.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az összevonás ellenőrzése">
+
+A jobb testvér nem tud kölcsönadni. A megmaradt 18-ast a 34 és 43 mellé vonjuk össze. A régi gyökér egyetlen gyereke lesz az új gyökér, amelynek útjelzői 34 és 43. A levelek $[18,34,43]$, minden levél egy élre van a gyökértől.
+
+</Reveal>
+
+<Block id="algel-adatszerkezetek-04-bekezdes-11">
+
+Egy szinten állandó számú gyerekkel dolgozunk. A keresés és a felfelé javuló művelet együtt $O(\log(n+1))$. A beszúráskor keletkező új gyökér egy szintet adhat hozzá, a törléskor összehúzott gyökér egy szintet vehet el.
+
+</Block>
+
+## B-fa. Keresés, beszúrás és lapelérések
+
+
+### Az elválasztó kulcs az útirányt jelöli
+
+A kari előadás változatában a rekordok a leveleken találhatók. A belső lap elválasztó kulcsai a gyermekekhez tartozó tartományokat határolják. A levelek azonos mélységben vannak. Egy $m$-edrendű fában legfeljebb $m$ gyermek lehet egy belső csúcs alatt, és a gyökér kivételével legalább $\lceil m/2\rceil$. A többgyermekes lapokkal kevés szintet kell végigolvasni. <SourceLink id="algel-bfa-bme">BME előadás: B-fák</SourceLink>
+
+<Block id="algel-b-tree-bekezdes-01">
+
+A mintában $m=3$, és egy levélben legfeljebb két rekord fér el. Ebben a példában az elválasztó a tőle balra álló gyermekrészfa legnagyobb kulcsa. Egyenlőségnél a bal tartományba lépünk. A rekordot a levélen keressük meg akkor is, ha a kulcsa megegyezik egy belső elválasztóval.
+
+</Block>
+
+<Callout kind="definition" title="Az elválasztó a megfelelő levélhez irányít">
+
+Az <Term name="Elválasztó kulcs" variant="both">elválasztó kulcs</Term> a belső lapon útjelző. Kövesd a laborban, mikor jelenik meg új elválasztó a levél szétvágása után, és mikor kell már a gyökeret is kettéválasztani.
+
+</Callout>
+
+<BTreeInsertionLab client:visible />
+
+### Mintafeladat. Négy beszúrás
+
+<Block id="algel-b-tree-bekezdes-02">
+
+A kezdeti fa egyetlen levéllapja `[2, 6]`. Szúrd be sorrendben a `4, 8, 7, 1` kulcsokat. Ha három rekord kerül egy levélre, a két kisebb marad a bal lapon, a nagyobb a jobb lapra kerül. Ha egy belső lapnak négy gyermeke lesz, két belső lapra osztjuk őket. Mindkét új lap két gyermeket kap.
+
+</Block>
+
+<Reveal title="1. lépés – a 4 beszúrása">
+
+Az első levélben a `[2, 4, 6]` lista már nem fér el. Létrejön két levél, `[2, 4]` és `[6]`. Új gyökér kell. A gyökér elválasztója `4`, a `4` kulcsú rekord maga továbbra is az első levélben van.
+
+</Reveal>
+
+<Reveal title="2. lépés – a 8 beszúrása">
+
+A `8` a `4`-nél nagyobb, ezért a jobb levélbe kerül. A levelek `[2, 4]` és `[6, 8]`. Mindkét lap belefér a kapacitásba, a gyökér elválasztója továbbra is `4`.
+
+</Reveal>
+
+<Reveal title="3. lépés – a 7 beszúrása">
+
+A jobb levél `[6, 7, 8]` lesz a szétvágás előtt. A három levél balról jobbra `[2, 4]`, `[6, 7]`, `[8]`. A gyökérben két elválasztó van, `4` és `7`. A három gyermek még belefér.
+
+</Reveal>
+
+<Reveal title="4. lépés – az 1 beszúrása">
+
+A bal levél `[1, 2, 4]` listája kettéválik `[1, 2]` és `[4]` lapokra. A régi gyökérnek így négy gyermeke lenne. Kettéválasztjuk, és új gyökeret hozunk létre.
+
+| Szint vagy lap | Rekordok, elválasztók vagy gyermekek |
+|---|---|
+| Új gyökér | Elválasztó: 4 |
+| Bal belső lap | Elválasztó: 2. Levelek: [1, 2] és [4]. |
+| Jobb belső lap | Elválasztó: 7. Levelek: [6, 7] és [8]. |
+
+A szétvágás megnövelte a fa szintszámát. Mind a négy levél három lapeléréssel érhető el a gyökértől számítva.
+
+</Reveal>
+
+### Ellenpróba. Keresés és törlés
+
+A [B-fa laborban](#az-elválasztó-kulcs-az-útirányt-jelöli) válaszd a **Törlés** műveletet. A 8 törlésekor kövesd a kölcsönzést. Ezután lépj tovább a 7 és a 6 törléséhez, és figyeld meg, mikor kell lapokat összefésülni, illetve mikor lesz a fának eggyel kevesebb szintje.
+
+<Block id="algel-b-tree-bekezdes-03">
+
+A `4` keresésekor a gyökérből balra, a `2` elválasztónál jobbra lépünk. A `[4]` levélben ott a rekord. Az `5` a gyökérből jobbra, a `7` elválasztónál balra irányít. A `[6, 7]` levélen nincs `5`.
+
+</Block>
+
+<Reveal title="Hogyan javítható meg a 8 törlése után kiürült lap?">
+
+A `[8]` lap kiürülne. A vele közös szülő alatti `[6, 7]` lap átadhatja a `7`-et. A jobb belső lap levelei `[6]` és `[7]`, az elválasztója `6`. Az új gyökér elválasztója továbbra is `4`. Ha egy megfelelő testvérlap sem tud átadni rekordot, az összefésülés után a gyermekmutatók és az elválasztók számát a szülőben is helyre kell állítani.
+
+</Reveal>
+
+### Lapelérések becslése
+
+<Block id="algel-b-tree-bekezdes-04">
+
+Ha $n$ a levelek száma és $k$ a szintek száma, a legalább kétgyermekes gyökérrel és $k\ge 2$ esetén:
+
+</Block>
+
+$$
+n \ge 2\left\lceil\frac{m}{2}\right\rceil^{k-2}.
+$$
+
+<Block id="algel-b-tree-bekezdes-05">
+
+Itt $m=3$ és $n=4$, tehát $4\ge 2\cdot2^{k-2}$, amiből $k\le 3$. A példában a korlát éles. Rögzített $m\ge 3$ mellett a keresés $O(\log n)$ lapelérést igényel. A szétvágás és az alulcsordulás javítása a keresési út mentén terjedhet tovább.
+
+</Block>
+
+## Piros-fekete fa
+
+
+### 3.4. Piros-fekete fa
+
+<Block id="algel-adatszerkezetek-05-bekezdes-01">
+
+Ez egy bináris keresőfa, ezért a bal és jobb részfák kulcstartományai változatlanul érvényesek. A kulcsokat a belső csúcsok tárolják. A hiányzó gyerek helyén fekete, kulcs nélküli NIL-levelet értünk.
+
+</Block>
+
+| Feltétel | Hogyan ellenőrizhető? |
+| --- | --- |
+| A gyökér és a NIL-levelek feketék. | Nézd meg a gyökér és az összes üres gyerek színét. |
+| A piros csúcs két gyereke fekete. | Minden piros csúcs alatt vizsgáld meg a következő szintet. |
+| Egy csúcsból minden alatta fekvő NIL-ig azonos a fekete csúcsok száma. | A vizsgált csúcsot hagyd ki a számlálásból, a NIL-t számítsd bele. |
+
+<Block id="algel-adatszerkezetek-05-bekezdes-02">
+
+Például egy fekete 40-es gyökérnek piros 20-as és fekete 60-as gyereke van. A 20 gyerekei a fekete 10 és 30, mindhárom alsó kulcsnak csak NIL-gyerekei vannak. A 40-től az alsó NIL-levelekig a gyökér nélkül minden úton két fekete csúcs van: a 10, 30 vagy 60 valamelyike és a végső NIL. A bal oldal mélyebb, mégis ugyanannyi fekete szintet használ.
+
+</Block>
+
+### Piros-fekete fa magassága és műveleti korlátai
+
+<Block id="algel-adatszerkezetek-05-bekezdes-03">
+
+A fekete magasság $b(v)$ a $v$ csúcstól egy NIL-ig vezető úton mért fekete csúcsok száma, $v$ nélkül, a NIL-t beleszámítva. NIL esetén $b=0$. Jelölje $r$ a gyökeret. Ha a gyökértől legmesszebbi NIL $h$ élre van, a $h$ meglátogatott leszármazottból legalább a fele fekete, mert piros csúcsok nem következhetnek egymás után. Ezért $h\le2b(r)$.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-05-bekezdes-04">
+
+Másrészt egy $b$ fekete magasságú részfában legalább $2^b-1$ kulcsot tároló csúcs van. A NIL-nél a korlát nulla. A két gyerek fekete magassága legalább $b-1$, ezért indukcióval a két részfa és a saját csúcs együtt legalább $2(2^{b-1}-1)+1$ csúcsot ad. Egy $n$ kulcsú fán így
+
+</Block>
+
+$$
+h\le2b(r)\le2\log_2(n+1).
+$$
+
+<Block id="algel-adatszerkezetek-05-bekezdes-05">
+
+A keresés egyetlen utat jár be. A szokásos beszúrás és törlés a keresés után szintenként állandó munkával állíthatja helyre a színezést, ezért a műveletek legrosszabb ideje $O(\log(n+1))$.
+
+</Block>
+
+<SourceLink id="algel-red-black-height-mit">A fekete magasság és a magassági tétel az MIT előadásán.</SourceLink>
+
+### Beszúrás: színjavítás és forgatás
+
+<Block id="algel-adatszerkezetek-05-bekezdes-06">
+
+Az új rekordot a keresőfa szerinti helyre tesszük, és pirosra színezzük. Ekkor a fekete úthossz megmarad. Ha a szülő fekete, a helyi szabályok is teljesülnek. Piros szülő esetén a nagyszülő másik gyerekét, a nagybácsit vizsgáljuk. A hiányzó nagybácsi fekete NIL.
+
+</Block>
+
+| Helyzet | Javítás |
+| --- | --- |
+| A nagybácsi piros | A szülő és a nagybácsi fekete lesz, a nagyszülő piros. A vizsgálat a nagyszülőnél folytatódik. |
+| Fekete nagybácsi, az új csúcs és a szülő azonos irányban lógnak | A nagyszülő körül forgatunk, majd az új szakaszgyökér és a régi nagyszülő színét rendezzük. |
+| Fekete nagybácsi, eltérő irányok | A szülő körüli első forgatás egyenes helyzetet teremt. Ezt követi a nagyszülő körüli forgatás és a színjavítás. |
+
+<Block id="algel-adatszerkezetek-05-bekezdes-07">
+
+A bal és jobb eset egymás tükörképe. A művelet végén a gyökér fekete. A forgatás a keresőfa szerinti sorrendet megőrzi.
+
+</Block>
+
+<Diagram kind="mermaid" title="Kettős forgatás a 30 beszúrása után" description="Kezdetben a fekete 40 bal gyereke a piros 20, a beszúrt piros 30 a 20 jobb gyereke. Balra forgatás a 20 körül, majd jobbra forgatás a 40 körül. Az eredmény fekete 30 gyökér, piros 20 és 40 gyerekkel." code={"flowchart LR\n  A[\"40 fekete, balra 20 piros, alatta jobbra 30 piros\"]\n  A -->|\"Balra forgatás 20 körül\"| B[\"40 alatt balra 30, alatta balra 20\"]\n  B -->|\"Jobbra forgatás és színjavítás\"| C[\"30 fekete, balra 20 piros, jobbra 40 piros\"]"} />
+
+<SourceLink id="algel-red-black-insert-mit">A beszúrás utáni átszínezés és forgatás az MIT előadásán.</SourceLink>
+
+<ExamExample title="A szülő és a nagybácsi is piros">
+
+<Block id="algel-adatszerkezetek-05-bekezdes-08">
+
+Kezdd a fekete 40-es gyökérrel, amelynek a 20 és a 60 piros gyereke. Szúrd be a 10-et, majd add meg az új színeket és a szükséges forgatások számát.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A piros nagybácsi esetének megoldása">
+
+A 10 a 20 bal oldali piros gyereke lesz. A 20 és a 60 feketére színezhető. A 40 ideiglenesen piros lesz, majd gyökérként visszafeketedik. Forgatás nem kell. A 10 piros marad, és a gyökértől a NIL-levelekig minden út két fekete csúcsot tartalmaz a gyökér nélkül.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Hasítás és láncolás
+
+
+### 3.5. Hasítás és láncolás
+
+<Block id="algel-adatszerkezetek-06-bekezdes-01">
+
+Tároljuk a $8,19,30,3$ kulcsokat egy $m=11$ vödrös táblában. A hasítási cím $h(k)=k\bmod11$. A 8, 19 és 30 mind a 8-as címet kapja. Ütközéskor a rekordok különbözőségét továbbra is a teljes kulcs dönti el.
+
+</Block>
+
+<Diagram kind="mermaid" title="Három kulcs egy vödörben" description="A 3-as vödörben a 3 áll. A 8-as vödörben a 8, 19, 30 alkot láncot. A többi vödör üres." code={"flowchart LR\n  X[\"3. vödör\"] --> A[3]\n  Y[\"8. vödör\"] --> B[8]\n  B --> C[19]\n  C --> D[30]"} />
+
+<Block id="algel-adatszerkezetek-06-bekezdes-02">
+
+A láncot a bemeneti sorrendben építettük fel. A 30 megtalálásához három kulcspróba kell. A hiányzó 41 szintén a 8-as vödörbe mutat, ezért mindhárom rekordot ellenőriznünk kell. Üres vödörnél egyetlen rekordpróba sem történik.
+
+</Block>
+
+<SourceLink id="algel-hash-chaining-mit">Ütközés, láncolás és terheltség az MIT 6.006 előadásán.</SourceLink>
+
+### Nyílt címzés: három próbasor
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Próbasor" variant="highlight">Próbasor</Term>. Kereséskor külön jelöld a ténylegesen üres és törölt helyet. A törölt jelzőn át kell lépni, miközben beszúráskor felhasználható.
+
+</Callout>
+
+<Block id="algel-adatszerkezetek-06-bekezdes-03">
+
+A rekordok ugyanabban a tömbben vannak, ezért ütközéskor másik címet próbálunk. A próbasor első címe $h(k)$. A következő címek képzése a választott módszertől függ.
+
+</Block>
+
+| Módszer | A próbacímek képzése |
+| --- | --- |
+| Lineáris | $h(k),h(k)+1,h(k)+2,\dots$, minden cím $m$ szerint körbefordul. |
+| Váltott előjelű négyzetes | $h(k),h(k)+1^2,h(k)-1^2,h(k)+2^2,h(k)-2^2,\dots$ modulo $m$. |
+| Kettős hasítás | $p_i(k)=(h(k)+i\,h_2(k))\bmod m$, ahol $h_2(k)$ adja a lépésközt. |
+
+<Block id="algel-adatszerkezetek-06-bekezdes-04">
+
+A kettős hasítás akkor járja be az összes helyet, ha $h_2(k)$ és $m$ relatív prím. A példában $m=11$ prím, $h_2(k)=1+(k\bmod10)$ pedig 1 és 10 közé esik. A váltott előjelű négyzetes változatban a $4r+3$ alakú prím táblaméret biztosít teljes próbasort. Más négyzetes képletek vagy más táblaméretek esetén a lefedettséget külön kell igazolni. A lineáris próbák szomszédos blokkokat építhetnek, amelyekhez később több kulcs keresése is hozzácsatlakozik.
+
+</Block>
+
+### Ugyanazok a kulcsok, eltérő táblák
+
+<Block id="algel-adatszerkezetek-06-bekezdes-05">
+
+A 8 az első, saját címén elfér. A 19 és 30 szintén a 8-as címen kezdenek, de a további lépések eltérnek.
+
+</Block>
+
+| Kulcs | Lineáris cím | Váltott előjelű négyzetes cím | Kettős hasítás címe |
+| --- | --- | --- | --- |
+| 8 | 8 | 8 | 8 |
+| 19 | 9 | 9 | 7 |
+| 30 | 10 | 7 | 9 |
+| 3 | 3 | 3 | 3 |
+
+<Block id="algel-adatszerkezetek-06-bekezdes-06">
+
+A 19 kettős lépésköze 10, így az első ütközés után $(8+10)\bmod11=7$. A 30 lépésköze 1, így 9-re kerül. A négyzetes változatban a 30 először a már foglalt 8-as és 9-es címet próbálja, utána a $8-1=7$ helyet foglalja el.
+
+</Block>
+
+<SourceLink id="algel-hash-practice-bme">A három próbasor összehasonlítása a BME hasítási gyakorlatán.</SourceLink>
+
+### Törlési jel: miért kell továbbkeresni?
+
+<Block id="algel-adatszerkezetek-06-bekezdes-07">
+
+A lineáris változatban töröljük a 19-et a 9-es helyről. Üresre állítva ezt a helyet a 30 keresése a 8-as cím után a 9-esnél állna meg, pedig a 30 a 10-esen van. A hely állapotát ezért **TÖRÖLT**-re állítjuk.
+
+</Block>
+
+| Cellaállapot | Mit tesz a keresés? |
+| --- | --- |
+| FOGLALT | A teljes kulcsot ellenőrzi. Egyezéskor megáll. |
+| TÖRÖLT | Folytatja a keresést, mert később még lehet találat. |
+| ÜRES | Megáll. A kulcs beszúrásakor eddig vagy egy korábbi szabad helyig jutott volna. |
+
+### Kipróbálható próbasor törlés után
+
+<Callout kind="definition" title="Miért külön állapot a törölt cella?">
+
+A <Term name="Törlési jel" variant="underline">törlési jel</Term> átengedi a keresést a következő címre. A 30-as kulcs keresésekor hasonlítsd össze a két állapotot. A 41 beszúrásakor figyeld meg, hogy melyik címet jegyzi meg a próbasor, és melyiknél áll meg.
+
+</Callout>
+
+<HashProbeLab client:visible />
+
+### Nyílt címzés: keresés és beszúrás
+
+<Block id="algel-adatszerkezetek-06-bekezdes-08">
+
+A keresés a próbasor szerint halad, és teljes lefedettségű próbasornál legfeljebb $m$ helyet kell ellenőrizni. Beszúráskor megjegyezzük az első törölt helyet, de továbbkeresünk egyezésig vagy üres helyig. Ha ugyanaz a kulcs már megvan, frissítjük a rekordját. Új kulcs a megjegyzett törölt helyre, ennek hiányában az üres helyre kerül. Ha a teljes próbasor elfogy és nincs felhasználható hely, a beszúráshoz bővítés kell.
+
+</Block>
+
+<ExamExample title="Új kulcs egy törlési jel után">
+
+<Block id="algel-adatszerkezetek-06-bekezdes-09">
+
+A lineáris táblában a 9-es helyen törlési jel van, a 30 a 10-es címen áll. Szúrd be a 41-et. Melyik címeket kell megvizsgálni, és hová kerül az új rekord?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A törlési hely újrafelhasználása">
+
+A 41 kezdőcíme 8. A 8 foglalt, a 9 törölt, a 10 foglalt, a 0 üres. A bejárás tehát 8, 9, 10, 0. Mivel nincs 41-es rekord, az új kulcs a korábban megjegyzett 9-es helyre kerül.
+
+</Reveal>
+
+### Hash-költségek és újrahasítás
+
+<Block id="algel-adatszerkezetek-06-bekezdes-10">
+
+A terheltség $\alpha=n/m$, ahol $n$ az élő rekordok száma. Láncolásnál megfelelően egyenletes eloszlás mellett a várható keresési költség $O(1+\alpha)$. A példában az átlagos lánchossz $4/11$, mégis van háromelemű lánc. Ha minden kulcs ugyanoda kerül, a legrosszabb keresés $\Theta(n)$.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-06-bekezdes-11">
+
+Nyílt címzésnél külön számít a törlési jel. Ha a foglalt helyek mellett sok törölt cella van, kevés valóban üres hely állítja meg a hiányzó kulcs keresését. Törlési jel nélkül, egyenletesen véletlen próbasorrend mellett az első $t$ próba legfeljebb $\alpha^t$ valószínűséggel mind foglalt. Az ebből adódó felső korlát a sikertelen keresés várható próbáira
+
+</Block>
+
+$$
+\mathbb E[T]=\sum_{t\ge0}\Pr(T>t)\le\sum_{t\ge0}\alpha^t=\frac{1}{1-\alpha}
+\qquad (0\le\alpha<1).
+$$
+
+<Block id="algel-adatszerkezetek-06-bekezdes-12">
+
+Újrahasításkor az élő rekordokat a választott új táblába új címekkel tesszük be. Ha a kezdeti négy kulcs táblamérete 11-ről 23-ra nő, a 30 kezdőcíme például 8-ról 7-re változik. A törlési jelek kimaradnak az új táblából. Geometrikus bővítésnél a kapacitások összege az utolsó kapacitással arányos. Ha egy tábla feltöltése várhatóan lineáris a méretében, a bővítések várható amortizált többlete beszúrásonként állandó.
+
+</Block>
+
+<SourceLink id="algel-open-addressing-mit">A próbasorrend és a várható próbák modellje az MIT 6.006 nyílt címzésről szóló előadásán.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+
+## Bináris kupac: két külön feltétel
+
+
+### 3.6. Bináris kupac: két külön feltétel
+
+<Block id="algel-adatszerkezetek-07-bekezdes-01">
+
+A fa alakja teljes: minden szint tele van, az utolsó szintet pedig balról töltjük. A maximumkupac másik feltétele, hogy minden szülő kulcsa legalább akkora, mint a gyerekeié. A $[18,13,16,5,8,7]$ tömb mindkét feltételt teljesíti. A $[5,18,7,13,8,16]$ ugyanilyen alakú fát kódol, de gyökerének kulcsa kisebb az egyik gyerekénél.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-07-bekezdes-02">
+
+Az indexelés 0-tól indul. Egy $i$ csúcs két gyereke $2i+1$ és $2i+2$, ha az index kisebb az aktív elemszámnál. Az $i>0$ indexű csúcs szülője $\lfloor(i-1)/2\rfloor$. A két gyerek között nincs sorrendi követelmény. A szülő–gyerek egyenlőtlenségeket láncolva a gyökér minden leszármazottjánál legalább akkora, ezért a maximum a gyökérben van.
+
+</Block>
+
+<Diagram kind="mermaid" title="Egy tömb és a kupacfája" description="A 18-as gyökér két gyereke 13 és 16. A 13 alatt 5 és 8, a 16 bal oldalán 7 áll. A fa utolsó szintje balról kitöltött." code={"flowchart TD\n  A[\"0: 18\"] --> B[\"1: 13\"]\n  A --> C[\"2: 16\"]\n  B --> D[\"3: 5\"]\n  B --> E[\"4: 8\"]\n  C --> F[\"5: 7\"]"} />
+
+### Kupacműveletek lépésről lépésre
+
+<Block id="algel-adatszerkezetek-07-bekezdes-03">
+
+**Beszúrás.** A 21-et a tömb végéhez fűzzük. Ekkor a 16 jobb gyereke lesz. Először a 16-tal, aztán a 18-cal cserél helyet. A kapott kupac $[21,13,18,5,8,7,16]$. A csere csak az ősök felé halad, amíg a szülő legalább akkora nem lesz.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-07-bekezdes-04">
+
+**Maximum kivétele.** A 21 helyére a legutolsó rekord 16-os kulcsa kerül. A teljes fa alakja megmarad, de a 18 nagyobb az új gyökérnél. Cserélünk a nagyobb gyerekkel. A 16 ezután a 2. indexen áll, ahol már elég nagy a 7-hez képest. Így visszakapjuk a $[18,13,16,5,8,7]$ kupacot.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-07-bekezdes-05">
+
+Egy teljes fa magassága logaritmikus, ezért a beszúrás és a kivétel legrosszabb ideje $O(\log(n+1))$. A maximum lekérése a 0. index olvasása, $O(1)$. Tetszőleges másik kulcs keresésére a kupacból általában nincs logaritmikus garancia.
+
+</Block>
+
+<SourceLink id="algel-heap-operations-mit">A tömbindexek, felszínre emelés és a maximum kivétele az MIT 6.006 nyolcadik előadásán.</SourceLink>
+
+### Kupacolás és lineáris kupacépítés
+
+<Block id="algel-adatszerkezetek-07-bekezdes-06">
+
+Építéskor az utolsó belső csúcstól indulunk. A $[5,18,7,13,8,16]$ tömbön a 2. indexű 7 először a 16-tal cserél. Az 1. indexű 18 már megfelelő. Végül a gyökérben lévő 5 előbb a 18-cal, majd a 13-mal cserél. A kupac $[18,13,16,5,8,7]$ lesz. Az összes munka lineáris, mert a legtöbb csúcs alacsony részfa gyökere, így csak kevés szintet süllyedhet.
+
+</Block>
+
+### A kupac két feltétele
+
+<Callout kind="definition" title="Kupac alakja és kulcssorrendje">
+
+A <Term name="Maximumkupac" variant="highlight">maximumkupac</Term> alakja megmondja, melyik tömbindex melyik csúcshoz tartozik. A kulcsok sorrendje dönti el, kell-e cserélni. A laborban figyeld meg, hogyan kerül fel a nagyobb gyerek, amikor megsérül a szülő és a gyerek közötti feltétel.
+
+</Callout>
+
+<SortingLab client:visible initial="heap" initialValues="5, 18, 7, 13, 8, 16" />
+
+<ExamExample title="A nagyobb gyerek kiválasztása">
+
+<Block id="algel-adatszerkezetek-07-bekezdes-07">
+
+Az építés utolsó süllyesztése előtt az 5 gyerekei 18 és 16. Miért a 18-cal kell cserélni?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A süllyesztés ellenőrzése">
+
+Ha a 16 kerülne fel, a 18 továbbra is nagyobb lenne a szülőjénél. A 18 felcserélése után a gyökér mindkét gyereknél legalább akkora. A további hibát már csak az 5 új helyén kell javítani.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Ellenőrző feladatok
+
+
+### Önellenőrző feladatok
+
+<ExamExample title="1. Töröld a kétgyerekes gyökeret">
+
+<Block id="algel-adatszerkezetek-08-bekezdes-01">
+
+Szúrd be sorrendben a $36,14,54,9,22,44,63,47$ kulcsokat egy üres bináris keresőfába. Töröld a 36-ot a jobb részfa minimumával. Ki lesz az új gyökér és az 54 bal gyereke?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A gyökértörlés megoldása">
+
+A jobb részfa minimuma 44. Ennek jobb gyereke 47, így a 44 a régi gyökér helyére kerül, a 47 pedig az 54 bal gyereke lesz. Az inorder sorrend $9,14,22,44,47,54,63$.
+
+</Reveal>
+
+<ExamExample title="2. Szintek és lapelérések">
+
+<Block id="algel-adatszerkezetek-08-bekezdes-02">
+
+Egy 2–3 fában hat rekord van, mind levélben. Milyen magas lehet a fa? Egy másik feladat levélorientált B-fájában a gyökér, egy belső lap és a levél érintésével találunk meg egy rekordot. Hány lapot érintett a keresés, ha a gyökeret is számoljuk?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A szintek ellenőrzése">
+
+Hat levélnél $2^h\le6\le3^h$. Egy él-nyi magasság legfeljebb három levelet enged, három él legalább nyolcat igényel. A magasság ezért pontosan kettő. A B-fa példájában három külön lapot érintettünk.
+
+</Reveal>
+
+<ExamExample title="3. Beszúrás a maximumkupacba">
+
+<Block id="algel-adatszerkezetek-08-bekezdes-03">
+
+A maximumkupac $[20,17,14,8,10,6]$. Szúrd be a 22-t. Melyik ősökkel cserél, és milyen tömb keletkezik?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A felszínre emelés megoldása">
+
+A 22 a 6. indexre kerül, melynek szülője a 2. indexen a 14. Az első csere után a 22 a 20 gyereke, vele is cserél. Az új tömb $[22,17,20,8,10,6,14]$.
+
+</Reveal>
+
+<ExamExample title="4. Új kulcs a törlési jel mögött">
+
+<Block id="algel-adatszerkezetek-08-bekezdes-04">
+
+Lineáris próbához használj hétcellás táblát. A hasítás $h(k)=k\bmod7$. Szúrd be a 17, 24 és 31 kulcsot, majd töröld a 24-et. Mely címeken halad végig a 38 beszúrása, és hová kerül?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A próbasor ellenőrzése">
+
+A három első rekord a 3., 4. és 5. helyre kerül. A 4. cella törölt jelzést kap. A 38 a 3., 4., 5., 6. címet vizsgálja. A 6. az első üres hely, és eddig nem találtunk 38-at. Így felhasználhatjuk a korábbi 4. helyet.
+
+</Reveal>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- A keresőfa egy kulcspróbával egy részfa tartományára szűkít. A magasság meghatározza a leghosszabb keresési utat.
+- A levélorientált fák belső útjelzői a részfa kiválasztására szolgálnak. A tényleges találatot a levélben olvassuk ki.
+- A kupacban a gyökér elérhető közvetlenül. Kivételkor a fa alakját a legutolsó elem gyökérbe mozgatása, a kulcsrendet a süllyesztés őrzi meg.
+- Nyílt címzésnél az üres és törölt hely eltérően viselkedik. A várható költség az eloszlási feltételektől függ.
+
+</Summary>
+
+### Szóbeli felkészülés
+
+<ExamExample title="A maximum kivétele két cserével">
+
+<Block id="algel-adatszerkezetek-09-bekezdes-01">
+
+A maximumkupac $[26,19,21,11,13,16,7]$. Vedd ki a maximumot. Mondd el, hogyan tartod teljesen a fát, és az egyes lépésekben melyik gyerekkel cserélsz.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A mintaválasz megnyitása">
+
+A 26-ot kivesszük, a 7 kerül a gyökérbe. Az alakot a régi utolsó pozíció elhagyása őrzi meg. A 7 először a 21-gyel cserél, mert a gyökér két gyereke közül az nagyobb. Az új helyen a 16 még nagyobb nála, ezért velük is cserélünk. A megmaradt kupac $[21,19,16,11,13,7]$.
+
+</Reveal>
+
+### Fejezetvégi kérdés

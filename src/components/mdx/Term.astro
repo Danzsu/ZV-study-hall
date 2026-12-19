@@ -1,0 +1,5 @@
+---
+import { termId } from '../../lib/term-id.mjs'
+const { name } = Astro.props
+---
+<span class="term" data-term={termId(String(name))}><slot /></span>

@@ -1,0 +1,225 @@
+---
+title: "Folyamatfejlesztés"
+n: "08"
+order: 8
+minutes: 20
+objectives: ["Mérhető fejlesztési célt és kontrollmutatót választani."]
+---
+
+## 7.1 Egy megfigyelésből ellenőrizhető változtatás
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-01">
+
+A folyamatfejlesztés célja a fejlesztési folyamat mérhető javítása egy üzleti célhoz igazítva. Először az aktuális működést és az alapállapotot tárjuk fel. Ezután a valószínű okot elemezzük, beavatkozást választunk és kipróbáljuk, majd az eredményt kontrollmutatókkal értékeljük. A PDCA ciklus négy lépése tervezés, végrehajtás, ellenőrzés és beavatkozás. A bevált gyakorlatot beépítjük a folyamatba és új alapállapothoz mérünk. A nem eredményes kísérlet után módosíthatjuk a hipotézist.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-02">
+
+A mérőszám definíciója legyen ismételhető. Például átfutási idő a review-kérés és az első érdemi emberi visszajelzés között, munkaórában. A medián kevésbé érzékeny egy kiugró megfigyelésre, mint az átlag. A hosszú várakozásokhoz használható egy felső percentilis, megfelelő mintanagysággal. A szállítási idő mellé minőségi vagy stabilitási mutatót is válassz, hogy az egyik cél gyorsítása ne rejtse el a másik romlását.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-03">
+
+A folyamatképesség egy folyamat teljesítését és intézményesülését, az érettség egy szervezet gyakorlatait összevontabban értékelheti. A CMMI egy értékelési és fejlesztési modellcsalád. Vizsgán a megnevezett modell verziójával és terminológiájával dolgozz, mert a skálák környezete eltérhet. Egy rendelkező folyamatleírás megléte gyengébb bizonyíték, mint az ismételt, mérhető végrehajtás.
+
+</Block>
+
+## Érettség, folyamatképesség és minőségi szabványok
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Folyamatképesség" variant="highlight">Folyamatképesség</Term>. Az állítás előtt írd oda a modellt és verziót, majd azt, hogy folyamatot vagy szervezetet értékelünk. A két skála egyforma száma nem jelent azonos követelményt.
+
+</Callout>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-modellek">
+
+Először azonosítsd, mit értékel a modell. A **SW-CMM** korábbi szoftverfolyamat-érettségi modell. Öt szintje az Initial, Repeatable, Defined, Managed és Optimizing. A **CMMI-DEV v1.3** lépcsőzetes szervezeti érettségi skálája Initial, Managed, Defined, Quantitatively Managed és Optimizing. A „Managed” ezért SW-CMM-ben 4-es, CMMI-DEV v1.3-ban 2-es. A CMMI-DEV v1.3 folyamatos értékelésében egy kiválasztott folyamatterület képességét a 0–3 skálán vizsgáljuk. E két CMMI-skála jelentése, tartománya és alkalmazási egysége eltér.
+
+| Keret | Mit határoz meg? | Mit keresnél a példában? |
+| --- | --- | --- |
+| ISO/IEC/IEEE 12207 | Szoftver-életciklusfolyamatok kerete | Milyen célja és eredménye van például a verifikációnak? |
+| SPICE, történetileg ISO/IEC 15504 | Kiválasztott folyamatok értékelése | Melyik folyamat milyen képességi szintet ér el a bizonyítékok alapján? |
+| ISO 9001 | A minőségirányítási rendszer követelményei | Hogyan működteti és ellenőrzi a szervezet a minőségirányítást? |
+| ISO/IEC 25000 család, SQuaRE | A rendszer és a szoftver minőségi követelményeinek és értékelésének kerete | Hogyan írjuk le és mérjük például a válaszidőt és a használhatóságot? |
+
+A történeti SPICE képességi skálája 0–5, a mai ISO-folyamatértékelésben a 330xx családot is megtalálod. Egy szervezet alkalmazhat például iteratív életciklust és ettől függetlenül vizsgálhatja egy folyamat képességét. Egy modell gyakorlataihoz bizonyítékot kell adni. A megvalósításhoz választott konkrét eszköz vagy jelölés, például egy UML use case diagram, ettől még nem lesz a modell univerzális előírása.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-cmmi-parositas">
+
+**Saját párosítási minta.** Egy webes jegykiadó csapat kezeli a jóváhagyott igények változásait, levezeti a szolgáltatás részletes követelményeit, követi a termék- és folyamatmérőszámokat, majd statisztikailag irányít egy kritikus projektfolyamatot. A CMMI-DEV v1.3 lépcsőzetes besorolásában az első a Requirements Management (REQM, 2), a második a Requirements Development (RD, 3), a harmadik a Measurement and Analysis (MA, 2), a negyedik a Quantitative Project Management (QPM, 4).
+
+| Szint | CMMI-DEV v1.3 folyamatterületek példái |
+| --- | --- |
+| 2 | Tervezés és projektkövetés (PP, PMC), igények kezelése (REQM), beszállítói megállapodás (SAM), mérés (MA), minőségbiztosítás (PPQA), konfigurációkezelés (CM) |
+| 3 | Követelmények kidolgozása (RD), műszaki megoldás (TS), termékintegráció (PI), verifikáció és validáció (VER, VAL), szervezeti képzés (OT), kockázatkezelés (RSKM), döntéselemzés (DAR) |
+| 4 | Szervezeti folyamatteljesítmény (OPP), kvantitatív projektmenedzsment (QPM) |
+| 5 | Szervezeti teljesítménymenedzsment (OPM), okfeltárás és intézkedés (CAR) |
+
+A párosításnál a tevékenység célja számít. Egy hibajegy rögzítése és egy ismétlődő hiba okának szisztematikus feltárása külön gyakorlat. A folyamatterület besorolása önmagában kevés a szervezeti érettség igazolásához.
+
+A CMMI-ben a lépcsőzetes érettségi értékeléshez meghatározott folyamatterületek tartoznak. A folyamatos értékelésben a kiválasztott területekből képességprofil készül. A magasabb képességi eredmények indokolhatnak kedvezőbb megítélést, de önmagában a jó eredmények darabszáma alapján nem osztunk ki érettségi szintet.
+
+<SourceLink id="szoftvertechnologia-b6">A záróvizsgához használt helyi Szoftvertechnológia-jegyzet az érettség és folyamatképesség kapcsolatát minőségi összefüggésként tárgyalja.</SourceLink>
+
+**Bizonyíték egy projektnél.** Egy méréseket feldolgozó szolgáltatás csapata az ügyfélnél futó kiadás összeállítását nem tudja visszaállítani, bár kódot szállít és verziókezelőt használ. A kódolás önmagában nem igazolja a TS gyakorlatainak teljesítését vagy a 3-as szintet. A konfigurációmenedzsmenthez például a kiadási baseline, a hozzá tartozó változtatási döntés és az összeállítás ellenőrzése is kell. Egy konkrét verziókezelő kiválasztása önmagában kevés. Az általános célokra külön bizonyítékot keresünk, például a folyamatot támogató vezetői szabályzatra, a kijelölt felelősre és az ellenőrzésre. A hiányos esetleírás alapján azt állítsd biztosan, amit ténylegesen alátámaszt.
+
+Források: <SourceLink id="szoftvertechnologia-bme-folyamatszabvanyok">BME MIT, folyamatmodellek és szabványok</SourceLink>, <SourceLink id="szoftvertechnologia-sei-cmmi-dev">SEI CMMI-DEV v1.3, 3. fejezet</SourceLink>, <SourceLink id="szoftvertechnologia-iso-szabvanyterkep">ISO/IEC JTC 1/SC 7 szabványtérkép</SourceLink>, <SourceLink id="szoftvertechnologia-iso-9001">ISO 9001</SourceLink>.
+
+</Block>
+
+<ExamExample title="Indokolható-e szervezeti érettségi szint egy jó folyamattal?">
+
+Egy csapat minden kiadását azonosítható baseline-ból állítja elő. A vezetőség ebből a CMMI-DEV v1.3 szerinti 3-as szervezeti érettséget állítja. Milyen következtetés igazolható az esettől, és mi hiányzik a szint megállapításához?
+
+<Reveal title="Megoldás">
+
+Az ismételhető baseline a konfigurációmenedzsment egyik bizonyítéka. Szét kell választani a kiválasztott folyamatterület értékelését a szervezeti érettségi szinttől. A konkrét szinthez az adott modellben elvárt többi terület és az intézményesülés bizonyítéka is szükséges. Ha az állítás csupán azt mondja, hogy a jó folyamatképesség kedvező jel az érettséghez, a megfigyelés releváns. A szint számszerű megállapításához viszont kevés.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Két azonos pontszámú képességprofil">
+
+Az A szervezetnél a CMMI-DEV v1.3 második érettségi szintjéhez tartozó hét alkalmazandó folyamatterület mindegyike CL2. A B szervezet hat ilyen területe CL3, a konfigurációmenedzsmentje azonban CL1, miközben a harmadik érettségi szinthez tartozó validációja CL3. Mindkét szervezet hét magasabb képességű területet mutathat fel. Eléri-e mindkettő a második érettségi szintet egyenértékű szakaszolással?
+
+<Reveal title="Megoldás">
+
+A esetében az ML2 küszöbe teljesül a megadott képességprofil alapján. B esetében a második szinthez szükséges konfigurációmenedzsment még nem érte el a CL2-t. Ezt a megelőző hiányt egy fejlettebb, másik területen elért CL3 nem helyettesíti. A harmadik szinthez az első két érintett csoport minden alkalmazandó folyamatterületének CL3-ra kell eljutnia.
+
+<SourceLink id="szoftvertechnologia-sei-cmmi-dev">CMMI-DEV v1.3, 3. fejezet, Equivalent Staging, 3.4. ábra.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: a magas képességű folyamat és a szervezeti érettség összefügg">
+
+A korábbi feladat általános modellismereti állításában a magas folyamatképesség növekedése a szervezeti érettség javulásának jele. Ez a kurzus összefoglaló értelmezése. Amikor viszont konkrét CMMI szintet kell megállapítani, a verzióhoz rendelt célprofil teljesülését ellenőrizd. Az ISO 15504 a SPICE történeti szabványa, míg a 12207 szoftver-életciklusfolyamatokat ír le. Az ISTQB vagy egy ágazat megnevezése önmagában nem igazol CMMI szintet.
+
+</Callout>
+
+### Hét terület és egy küszöb
+
+A küszöböt minden előírt területen külön ellenőrizd. Az ábra a célprofil vizsgálatát szemlélteti, a tényleges szervezeti értékeléshez bizonyítékokra is szükség van.
+
+## Megoldott vizsgafeladat – PDCA
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-04">
+
+Egy csapatnál a review ideje (munkaóra) öt hasonló méretű módosításra 2, 4, 6, 8, 10. Kisebb módosításokat és rotáló review-felelőst próbálnak ki, az öt új megfigyelés 2, 3, 4, 5, 6. Értékeld a kísérletet.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-05">
+
+**Megoldás.** Az alapmedián 6 óra, az új 4 óra. A relatív csökkenés (6 − 4) / 6 ≈ 33,3%. Tervezéskor a cél például legalább 25% mediáncsökkenés az újranyitott hibák arányának növekedése nélkül. Végrehajtás a pilot, ellenőrzés a mérés mindkét mutatóval. A várakozási cél a mintában teljesült, a kontrollmutató adata és nagyobb, összehasonlítható minta kell a tartós bevezetési döntéshez. A két egyidejű változtatás külön hatása ebből a mérésből nem azonosítható.
+
+</Block>
+
+$$
+\frac{6-4}{6}\cdot100\% \approx 33{,}3\%
+$$
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-06">
+
+**Gyakori hiba.** Az emberek által lezárt jegyek száma alapján egyéni teljesítményt rangsorolni, miközben a csapatok eltérő méretű feladatokat vállalnak. Az átlagos és medián érték, valamint két eltérően definiált alapmérés közvetlen összevetése félrevezető lehet.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-07">
+
+**Rövid vizsgaválasz.** Adj meg célt, alapmérést, mérhető hipotézist, próba-beavatkozást, eredmény- és kontrollmutatót, valamint döntést a folytatásról.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-08">
+
+**Önellenőrzés.** A review gyorsult, a kiadás utáni hibák megduplázódtak. Mi legyen a következő lépés? Megoldás. Vizsgáld meg a kiadási méretet és a hibák súlyosságát és okát. A rövidülés egyedül kevés a szabály kiterjesztéséhez. A hipotézist célszerű újramérni a minőségi korláttal együtt.
+
+</Block>
+
+<Callout kind="definition" title="Melyik mutató állíthatja meg a bevezetést?">
+
+A review ideje a fő mutató. Az újranyitott hibák aránya lehet a <Term name="Kontrollmutató" variant="underline">kontrollmutató</Term>. Ha a medián átfutás javul, de nő az újranyitott hibák aránya, teljesült-e mindkét feltétel?
+
+</Callout>
+
+<Reveal title="Ellenőrizd a bevezetési döntést">
+
+A gyorsasági feltétel teljesülhet, de a minőségi feltétel sérült. A csapat előbb vizsgálja meg, miért nőttek az újranyitások, és a következő próbában mérje meg mindkét mutatót.
+
+</Reveal>
+
+## Gyors ismétlés és összetett feladat
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-09">
+
+Folyamatmodell · Hol dől el a következő lépés, mikor kapunk visszajelzést, melyik kockázatra reagál?
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-10">
+
+Követelmény · Ki mit szeretne, milyen körülmények között és hogyan ellenőrizhető? Melyik tervhez és teszthez kapcsolódik?
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-11">
+
+Tervezés és UML · Melyik nézet vagy diagram ad bizonyítékot? Mit jelent a nyíl és a szám? Melyik állapot vagy összefüggés invariáns?
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-12">
+
+Tesztelés · Mi a tesztalap, az orákulum, a tesztszint és a lefedettség nevezője? Melyik új teszt tölti ki a hiányt?
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-13">
+
+Menedzsment · Mi a kritikus függőség, az elfogadási bizonyíték és az összeállítás azonosítója?
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-14">
+
+Folyamatfejlesztés · Mi a kiinduló mérés, a sikerküszöb, a kontrollmutató és a következő döntés?
+
+</Block>
+
+### Összetett önellenőrzés
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-15">
+
+A könyvtár előzetes foglalási várólistát kér. Az elsőként várakozó hallgatót az eszköz felszabadulásakor értesíteni kell, és 15 perc álljon rendelkezésére a foglalás indítására. Adj mérhető követelményt, diagramválasztást és legalább három tesztet.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-16">
+
+**Megoldás.** Szabály: a felszabadulást követően a jogosult várakozók közül az első az előírt csatornán értesítést kap a definiált határidőn belül. A 15 perc kezdőpontjáról, az egyidejű jelentkezésről és a külső csatorna hibájáról külön megállapodás kell. Az állapotdiagram a várakozó, értesített, felhasznált és lejárt állapotokat tartalmazhatja. Az atomiságot szekvenciadiagramon mutatnám be a tárolónál. Tesztek: két várakozó közül az első értesítése, határidő előtti és határidőn túli indítás, két egyidejű foglalási kísérlet egyetlen sikerrel. Változáskontrollkor vizsgáljuk R1/R2 hatását, pilotban az értesítési késleltetést és az elakadt foglalásokat.
+
+</Block>
+
+<Summary>
+
+- A PDCA során megtervezzük a változtatást, kipróbáljuk, ellenőrizzük a hatását, majd döntünk a beépítéséről vagy módosításáról.
+- Az alap- és utóméréshez ugyanazt a mérési szabályt használd. A javulást ellenőrizd egy kapcsolódó minőségi vagy stabilitási mutatóval is.
+- Egy kis mérési minta jelezhet javulást. Több egyszerre bevezetett változtatás egyedi hatását külön vizsgálat nélkül nem lehet megállapítani.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Mekkora relatív csökkenés 6 óráról 4 órára?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  Körülbelül 33,3%. A csökkenést a kiinduló 6 órához viszonyítjuk.
+</Reveal>

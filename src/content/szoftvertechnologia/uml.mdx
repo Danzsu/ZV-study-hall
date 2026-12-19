@@ -1,0 +1,184 @@
+---
+title: "Objektumorientált modellezés és UML"
+n: "05"
+order: 5
+minutes: 35
+objectives: ["Kiválasztani és olvasni a szerkezeti, interakciós és viselkedési UML-nézeteket."]
+---
+
+import { BookingSequenceLab } from '@/components/booking-sequence-lab'
+
+## 4.1 Nézőpont és szerkezet
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-01">
+
+Az objektumnak identitása, állapota és viselkedése van. Az osztály tulajdonságokat és műveleteket határoz meg példányai számára. Az egységbezárás az adatot és az invariánst betartató viselkedést együtt kezeli. Az interfész a kívülről elérhető szerződés. A polimorf hívásnál a megvalósított művelet az objektum tényleges típusától függhet. Specializációhoz viselkedési helyettesíthetőség szükséges, például a speciális szolgáltatásnak is teljesítenie kell az általános interfész utófeltételét.
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-02">
+
+Az asszociáció tartós szerkezeti kapcsolatot jelölhet. A multiplicitás mindig az ellenkező végen álló egyetlen példányhoz olvasandó. Kompozíciónál a kitöltött rombusz az egész oldalán áll, a rész egyidejűleg legfeljebb egy kompozit egészhez tartozhat. Általánosításkor a folytonos, üres háromszög a szülőre mutat, interfészrealizációnál ugyanilyen háromszög szaggatott vonallal kapcsolódik az interfészhez. A függőség szaggatott nyila a felhasznált elemre mutat [S1, 7–11. fejezet].
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-03">
+
+A navigálhatóság nyitott nyílhegye az elérhető asszociációvég felé mutat. Nyíl nélküli vég értelmezéséhez vedd figyelembe az ábra jelölési konvencióját. Példa. Ha egy Foglalás objektumból az Eszköz felé lehet navigálni, és az Eszköz oldali multiplicitás 1, az F82 objektumon keresztül egy E19 érhető el. Az E19-ből visszafelé bejárhatósághoz a másik asszociációvég külön jelölése szükséges. A multiplicitás és a navigálhatóság külön állítás [S1].
+
+</Block>
+
+## 4.2 Használatieset-diagram
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-04">
+
+A szereplő külső szerepet képvisel, az ellipszis célorientált rendszerszolgáltatás, a doboz a vizsgált rendszer határa. A folytonos asszociáció részvételt jelöl. Az «include» nyila a befogadó esettől a beillesztett, újrahasznált viselkedés felé mutat. Az «extend» a kiterjesztő esettől az önmagában értelmes alap felé mutat. A használati eset mellé szövegben add meg a lépések sorrendjét és az eltérő kimeneteket [S1, 18. fejezet].
+
+</Block>
+
+<Figure assetId="szoftvertechnologia-use-case" caption="A Hallgató foglal és lemond. A foglalás mindig tartalmaz szabályellenőrzést." alt="A Hallgató asszociációja a foglaláshoz és lemondáshoz. A foglalás include nyila a szabályellenőrzésre mutat." />
+
+## 4.3 Osztálydiagram
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-05">
+
+Az ábra szándékosan a tartományi modellt mutatja. Egy Foglaláshoz pontosan egy Hallgató és egy Eszköz tartozik, mindkét oldalon több korábbi foglalás lehet. Az aktív foglalásokra vonatkozó korlátot az Eszköz melletti megjegyzés rögzíti. Ha az eszköznek még nincs előzménye, a 0..* ezt is megengedi. Egy példányszintű rajzon a H07 hallgató, E19 eszköz és F82 foglalás közötti linkek a modell megengedett állapotát mutatják [S1, 9. és 11. fejezet].
+
+</Block>
+
+<Figure assetId="szoftvertechnologia-classes" caption="Osztálydiagram a történeti multiplicitásokkal és az aktív állapotra szűkített invariánssal." alt="Egy Foglaláshoz egy Hallgató és egy Eszköz tartozik, mindkettőhöz 0..* foglalás kapcsolódik. Eszközönként egyszerre legfeljebb egy aktív foglalás lehet." />
+
+## 4.4 Szekvencia- és kommunikációs diagram
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-06">
+
+A szekvenciadiagramon az életvonalak résztvevőket jelölnek. Egy életvonalon a függőleges sorrend az események sorrendjét fejezi ki. Szinkron hívásnál a hívó megvárja a választ, a visszatérés külön szaggatott nyíllal ábrázolható. Az alt fragmentum feltételes alternatívákat, az opt egy feltételes részt, a loop ismétlést fog be. Független életvonalak eseményeinek teljes sorrendjét a geometria önmagában nem határozza meg.
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-07">
+
+A kommunikációs diagram ugyanezt az interakciót a résztvevői linkek és a számozott üzenetek oldaláról mutatja. Példánkban az 1.1-es hívás az 1-es üzenet kiszolgálásának része. A két ábra ugyanazt a sikeres útvonalat mutatja, a hibás szabály vagy ütközés alternatíváját az aktivitásdiagram és a szöveges szerződés egészíti ki [S1, 17. fejezet].
+
+</Block>
+
+<Figure assetId="szoftvertechnologia-sequence" caption="A sikeres foglalási útvonal szekvenciadiagramja." alt="Kliens foglalást kér, a szolgáltatás engedélyt kap a szabálytól, majd a tárolónál atomi mentést kér. A foglalásazonosító visszajut a klienshez." />
+
+<Figure assetId="szoftvertechnologia-communication" caption="A sikeres út hívásai kommunikációs diagramon." alt="1: kliens a szolgáltatást hívja. 1.1: szolgáltatás a szabályellenőrzést hívja. 1.2: szolgáltatás a tároló atomi mentését hívja." />
+
+### Próbáld ki az alt ágakat
+
+Szabályhibánál keresd meg, melyik résztvevő marad ki teljesen. Ütközésnél nézd meg, melyik válasz változik a sikeres úthoz képest. <SourceLink id="szoftvertechnologia-s1">UML 2.5.1, interakciók</SourceLink>
+
+<Callout kind="definition" title="Melyik feltétel választja ki az üzenetsorrendet?" headingLevel="4">
+
+Az <Term name="alt fragmentum" variant="highlight">alt fragmentumban</Term> az őrfeltétel dönti el, melyik üzenetág fut le. Először válaszd a szabályhibát és kövesd, eljut-e kérés a tárolóhoz. Utána válaszd a foglalási ütközést, és kövesd a tároló válaszát.
+
+</Callout>
+
+<BookingSequenceLab client:visible headingLevel="4" />
+
+## 4.5 Állapotgép és aktivitásdiagram
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Join csomópont" variant="highlight">Join csomópont</Term>. Döntsd el, hogy alternatív vagy párhuzamos ágakat látsz. Ha a két párhuzamos ág közül az egyik még fut, a standard join nem enged tovább.
+
+</Callout>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-08">
+
+Az állapotgép egy adott objektum eseményekre adott reakcióját írja le. Az átmenet alakja esemény [őr] / hatás. Az őr logikai feltétel az átmenet engedélyezéséhez, az esemény az átmenetet kiváltó inger. Az entry, do és exit az állapothoz kötődő viselkedés. A Foglalás aktívként jön létre. Időeseményre lejár, a tulajdonos eseményére lemondottá válik. A két állapot megmarad lekérdezhető történeti állapotként, ezért a rajz nem viszi őket külön UML végállapotba [S1, 14. fejezet].
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-09">
+
+Az aktivitásdiagram akciók közötti vezérlési és esetenként adatáramlást mutat. A döntés egy alternatív élt választ, a merge az alternatív ágakat egyesíti. A fork párhuzamos ágakat nyit, a join alapértelmezésben a bejövő ágakat szinkronizálja. Egy sikertelen szabályellenőrzés közvetlenül elutasításhoz vezet, míg az atomi mentés eredménye külön döntés a foglalás létrejöttéről [S1, 15. fejezet].
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-10">
+
+Párhuzamossági mintafeladat. A foglalási azonosító előállítása után a szolgáltatás párhuzamosan készíti elő a visszaigazolást (A) és a könyvtári naplóbejegyzést (B), majd mindkettő elkészülte után küld vissza választ (C). A fork egy tokent ad mindkét ágnak. Ha A előbb végez, az A-ág tokenje a joinnál vár B-re. Megengedett sorrend az A, B, C és a B, A, C. Az A, C, B nem megengedett a megadott join mellett. Önellenőrzés. Mi történne merge esetén? Megoldás. A merge nem szinkronizálja a két tokent, ezért a válasz a másik ág készülte előtt elindulhat, és két beérkező token két futást is eredményezhet [S1].
+
+</Block>
+
+<Figure assetId="szoftvertechnologia-state" caption="A Foglalás állapotgépe tulajdonosi lemondással és időzített lejárattal." alt="Kezdetben Aktív. Tulajdonosi lemondásra Lemondott, a lejárati időpontban Lejárt." />
+
+<Figure assetId="szoftvertechnologia-activity" caption="Foglalási folyamat. A szabályhiba és a tárolási ütközés elutasításhoz vezet." alt="Szabályellenőrzés után OK esetén mentés. A mentés sikere azonosítót ad. A két hibaág az elutasítás jelzése előtt egyesül." />
+
+## Összetett állapot és akciósorrend
+
+Az <Term name="Összetett állapot" variant="highlight">összetett állapot</Term> egy vagy több belső régiót tartalmaz. Egy egyrégiós, nem párhuzamos működésben a külső összetett állapot és az aktív belső állapot egyszerre része az állapotkonfigurációnak. Külső átmenetnél az elhagyott állapotok kilépési akciói a belsőtől kifelé futnak, majd az átmenet effektusa következik. A célállapotok belépési akciói kívülről befelé követik egymást. A csak belső állapotok között történő átmenet a közös, aktív befoglaló állapotot nem hagyja el.
+
+<Diagram kind="mermaid" title="Egyrégiós összetett vizsgálati állapot" description="A Vizsgálat állapot kezdeti belső állapota Előkészítés; a futtatás esemény átvisz az Ellenőrzésbe. Lezárás eseménnyel a Vizsgálatból a különálló Befejezett állapotba jutunk. Újranyitáskor visszatérünk a Vizsgálatba és annak kezdeti állapotába." code={"stateDiagram-v2\n  [*] --> Vizsgalat\n  state \"Vizsgálat\" as Vizsgalat {\n    [*] --> Elokeszites\n    state \"Előkészítés\" as Elokeszites\n    state \"Ellenőrzés\" as Ellenorzes\n    Elokeszites --> Ellenorzes : futtatás\n  }\n  state \"Befejezett\" as Befejezett\n  Vizsgalat --> Befejezett : lezárás\n  Befejezett --> Vizsgalat : újranyitás"} />
+
+<ExamExample title="Egy eseménysor, két állapotszint">
+
+Legyen a Vizsgálat belépési akciója NYIT és kilépési akciója ZÁR. Az Előkészítés belépéséhez E1, kilépéséhez E2, az Ellenőrzés belépéséhez K1, kilépéséhez K2 tartozik. A Befejezett belépési akciója B1, kilépése B2. A futtatás átmenet effektusa FUT, a lezárásé NAPLÓ, az újranyitásé ÚJ. A kezdeti átmenetekhez nem tartozik effektus. Kezdetben belépünk a Vizsgálat állapotba. Kövesd a futtatás, lezárás, újranyitás eseményeket. Mi fut le és melyik állapot aktív?
+
+<Reveal title="A belső és külső akciók levezetése">
+
+| Lépés | Akciók sorrendben | Aktív állapot |
+| --- | --- | --- |
+| Kezdet | NYIT, E1 | Vizsgálat / Előkészítés |
+| futtatás | E2, FUT, K1 | Vizsgálat / Ellenőrzés |
+| lezárás | K2, ZÁR, NAPLÓ, B1 | Befejezett |
+| újranyitás | B2, ÚJ, NYIT, E1 | Vizsgálat / Előkészítés |
+
+A futtatás során a Vizsgálat végig aktív, ezért itt nincs ZÁR és NYIT. A lezárás a külső állapotot is elhagyja. Az újranyitásnál nincs históriaállapot a modellen, ezért a belső kezdeti állapotba lépünk vissza. Ha az ábra históriaállapotot jelölne, annak fajtáját és a korábbi aktív állapotot is meg kellene vizsgálni.
+
+</Reveal>
+
+</ExamExample>
+
+<SourceLink id="szoftvertechnologia-s1">OMG UML 2.5.1, 14. fejezet: állapotgépek, belépési és kilépési műveletek.</SourceLink>
+
+## Megoldott vizsgafeladat
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-11">
+
+A követelmény szerint egy hallgató több eszközt foglalhat, egy eszköznek több múltbeli foglalása lehet, de egyszerre csak egy aktív. Az aktív foglalás lejáratkor lezárul. Melyik modellt hogyan bővítenéd?
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-12">
+
+**Megoldás.** A szerkezeti modellben Hallgató és Eszköz végpontja 1 a Foglalás felől olvasva, a Foglalás vége 0..* mindkét kapcsolatban. Az aktívakra szűrt megszorítás külön kerül az Eszköz mellé. A Foglalás állapotgépében az Aktív → Lejárt átmenetet időesemény indítja. A szolgáltatás szekvenciájában a tároló részéről visszaküldött ütközési jelzés alt ágba kerül: a hívó elutasítást kap, aktív példány nem jön létre.
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-13">
+
+**Gyakori hiba.** A 0..1 multiplicitást az összes történeti foglalásra alkalmazni. A döntés és a fork közül az adatot, illetve a párhuzamosságot azonosító jel alapján válassz. Az osztálydiagram kapcsolata és a kommunikációs diagram hívási linkje eltérő nézőpontot képvisel.
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-14">
+
+**Rövid vizsgaválasz.** Kérdezd meg, mit modellez a feladat: külső cél, tartós szerkezet, üzenetsorrend, résztvevői kommunikáció, objektuméletciklus vagy munkafolyamat. Nevezd meg a diagramot és az olvasási szabályát, majd ellenőrizd az adatok konzisztenciáját.
+
+</Block>
+
+<Block id="szoftvertechnologia-uml-jegyzet-bekezdes-15">
+
+**Önellenőrzés.** Az Aktív állapotban két kezelő ugyanarra a lemondási eseményre ad átmenetet. Mit kell tisztázni? Megoldás. A két őr kizárhatja egymást, vagy pontosítani kell a választás szabályát. Az egyik szereplő például tulajdonos, a másik nem, így a modellben szereplő lemondás csak az előbbire engedélyezett.
+
+</Block>
+
+<Summary>
+
+- Az osztálydiagram típusokat, kapcsolatokat és multiplicitásokat mutat. A szekvenciadiagram a résztvevők üzenetváltását időrendben ábrázolja.
+- Az állapotgép egy objektum állapotait és eseményvezérelt átmeneteit írja le. Az aktivitásdiagram a tevékenységek sorrendjét, elágazását és párhuzamosságát mutatja.
+- A diagram kiválasztása előtt mondd ki, milyen kérdésre keresel választ. A különböző nézetek ugyanannak a rendszernek eltérő tulajdonságait mutatják.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Milyen multiplicitás kerül a Foglalás végére az Eszköz–Foglalás történeti kapcsolaton?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  0..*. Az összes történeti foglalás között lehet több. Az aktív foglalásokra külön invariáns vonatkozik.
+</Reveal>

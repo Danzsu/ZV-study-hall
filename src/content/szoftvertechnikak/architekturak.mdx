@@ -1,0 +1,272 @@
+---
+title: "Dokumentum–nézet és csővezeték"
+n: "04"
+order: 4
+minutes: 42
+objectives: ["Különítsd el az adat- és vezérlési irányt, illetve a dokumentum és nézet felelősségét."]
+---
+
+import { PipelineTimingLab } from '@/components/pipeline-timing-lab'
+
+## Dokumentum–nézet. Egy állapot, több megjelenítés
+
+A Document kezeli a közös állapotot és a rajta érvényes műveleteket. A View megjeleníti a dokumentum egy vetületét, és ebben a szerkezetben felhasználói interakciót is kezelhet. Egy dokumentumhoz több, akár eltérő nézet tartozhat. A nézetek a dokumentum változási értesítéseire feliratkoznak. A dokumentum a nézetek közös felületét vagy az eseménykezelőket ismeri, így új nézetfajta hozzáadható a dokumentum üzleti kódjának módosítása nélkül. Egyszerű, ha a nézet értesítéskor lekéri a friss állapotot. Nagyobb állapotnál az esemény jelölheti az érintett részt vagy hordozhatja a változást. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-b11">[B11]</SourceLink>
+
+<Diagram kind="mermaid" title="3. ábra. A dokumentum és a nézetek szerkezete" description="A közös dokumentum fogadja a módosítást. A táblázat és a grafikon ugyanazt a nézetfelületet valósítja meg." code={"classDiagram\n  class Document {\n    Add(meres)\n    ReadSnapshot()\n  }\n  class IView {\n    Update()\n  }\n  class Tablazat\n  class Grafikon\n  Document --> \"0..*\" IView : regisztrál\n  IView <|.. Tablazat\n  IView <|.. Grafikon"} />
+
+<Diagram kind="mermaid" title="4. ábra. Egy változás két nézetben" description="A dokumentum 8-at fűz a [4, 6] listához. Mindkét nézet lekéri a [4, 6, 8] állapotot." code={"sequenceDiagram\n  participant U as Kezelő\n  participant V as Táblázat\n  participant D as Dokumentum\n  participant G as Grafikon\n  U->>V: új mérés, 8\n  V->>D: Add(8)\n  Note over D: [4, 6, 8]\n  D->>V: Update()\n  V->>D: ReadSnapshot()\n  D-->>V: [4, 6, 8]\n  D->>G: Update()\n  G->>D: ReadSnapshot()\n  D-->>G: [4, 6, 8]"} />
+
+<Block id="sztech-architekturak-bekezdes-01">
+
+A táblázat három sort mutat, a grafikon három pontot. Átlagot is megjeleníthet mindkettő, ugyanabból a konzisztens pillanatképből: (4 + 6 + 8) / 3 = 6. Ha a grafikon leiratkozott, az értesítési listában már csak a táblázat szerepel. A dokumentum továbbra is három mérést tartalmaz. A nézet duplikált helyi állapota elavulhat, a túl sok értesítés fölösleges újrarajzolást okozhat. Több szál esetén az állapotot és az értesítés végrehajtási szálát külön kezeld. Az MVC külön controller-szerepet nevesít az inputhoz. Itt a nézet a felhasználói műveletet a dokumentum metódusára fordítja.
+
+</Block>
+
+## Csővezeték. Adatok és vezérlés iránya
+
+A <Term name="Csővezeték">csővezeték</Term> szűrője helyi transzformációt végez. A pipe átadja vagy puffereli az elemeket, és adott esetben szinkronizál. A forrásból a nyelő felé haladnak az adatok. A vezérlési hívás iránya attól függ, hogy ki indítja a következő lépést. A szűrők bemeneti és kimeneti szerződése adja a cserélhetőséget. A hibák kezeléséről, a lezárás továbbításáról és a sorrendről külön meg kell állapodni. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-b11">[B11]</SourceLink> <SourceLink id="sztech-m9">[M9]</SourceLink>
+
+### Forrás által vezérelt push
+
+<Block id="sztech-architekturak-bekezdes-02">
+
+A forrás olvas, és meghívja az első szűrő Write műveletét. A szűrő továbbhív a következőre. Esemény vagy beérkező rekord indíthatja. A példában a forrás elküld egy értéket, a szűrő megduplázza, a nyelő eltárolja.
+
+</Block>
+
+```pseudocode
+for item in source:
+    doubleFilter.write(item)
+doubleFilter.write(item): sink.write(2 * item)
+```
+
+<Diagram kind="mermaid" title="5. ábra. Forrás által vezérelt push" description="A forrás továbbítja a 3-at, a duplázó a nyelőnek továbbítja a 6-ot." code={"sequenceDiagram\n  participant S as Forrás\n  participant F as Duplázó\n  participant T as Nyelő\n  S->>F: write(3)\n  F->>T: write(6)"} />
+
+### Nyelő által vezérelt pull
+
+<Block id="sztech-architekturak-bekezdes-03">
+
+A nyelő kér egy eredményt. A szűrő visszafelé kér bemenetet, majd a nyelőnek adja vissza a feldolgozott értéket. Szűrésnél akár több bemenetet is felhasználhat egyetlen kimenethez. Akkor természetes, ha a felhasználó vagy fogyasztó adagolja az igényt.
+
+</Block>
+
+```pseudocode
+sink.readNext(): return doubleFilter.read()
+doubleFilter.read():
+    item = source.read()
+    return End if item is End else 2 * item
+```
+
+<Diagram kind="mermaid" title="6. ábra. Nyelő által vezérelt pull" description="A nyelő és a duplázó olvasást indít. A forrás 3-at, a duplázó 6-ot ad vissza." code={"sequenceDiagram\n  participant S as Forrás\n  participant F as Duplázó\n  participant T as Nyelő\n  T->>F: read()\n  F->>S: read()\n  S-->>F: 3\n  F-->>T: 6"} />
+
+### Aktív szűrők, valamint aktív cső és passzív szűrő
+
+Az AUT diasora passzív szűrőkkel az adatforrás és az adatnyelő által vezérelt ágat tárgyalja. Az aktív esetet egy vagy több önálló szűrővel mutatja be. Egy aktív szűrő a hívásaival a szomszédos passzív elemeket mozgatja. Több aktív szűrő egymástól független ciklusban fut, az átadás ütemét a köztes cső és annak puffere hangolja össze. <SourceLink id="sztech-b13">[B13]</SourceLink>
+
+<Block id="sztech-architekturak-bekezdes-04">
+
+Az aktív szűrő saját futó ciklusában olvas a bemeneti csőből és ír a kimenetibe. A két cső akár egymástól függetlenül futó szűrőket köt össze. Korlátos csőnél a megtelt puffer lassítja a termelőt. Üres pufferből a fogyasztó adat vagy lezárás után tud továbblépni.
+
+</Block>
+
+```pseudocode
+while input.tryReadOrWait(out item):
+    output.writeOrWait(2 * item)
+output.complete()
+```
+
+<Diagram kind="mermaid" title="7. ábra. Aktív szűrő" description="A duplázó kezdeményez olvasást, majd az eredményt a kimeneti csőbe írja." code={"sequenceDiagram\n  participant I as Bemeneti cső\n  participant F as Duplázó\n  participant O as Kimeneti cső\n  F->>I: tryReadOrWait()\n  I-->>F: 3\n  F->>O: writeOrWait(6)"} />
+
+Csővezeték által vezérelt változatban a cső aktív: az előző, passzív szűrőből húz, majd a következő passzív szűrőbe tol. A passzív szűrő reaktív művelete vagy tárolja a bemenetből képzett kimenetet, vagy a kéréskor adja vissza; nincs önálló továbbító ciklusa. A passzív szerep leírja, hogy melyik fél kezdeményez. Egy push-lánc szűrői is reaktívak lehetnek, miközben az egész forgatókönyv a forrás által vezérelt. <SourceLink id="sztech-t2">[T2]</SourceLink> <SourceLink id="sztech-b11">[B11]</SourceLink>
+
+```pseudocode
+while previous.canRead():
+    next.write(previous.read())
+```
+
+<Diagram kind="mermaid" title="8. ábra. Aktív cső, passzív szűrők" description="Ugyanaz az aktív cső kéri a 6-ot az előző szűrőtől, majd átadja a következőnek." code={"sequenceDiagram\n  participant A as Előző szűrő\n  participant P as Aktív cső\n  participant B as Következő szűrő\n  P->>A: read()\n  A-->>P: 6\n  P->>B: write(6)"} />
+
+## Megoldott példa. Szűrés, transzformáció és áteresztés
+
+<Block id="sztech-architekturak-bekezdes-05">
+
+A forrás [3, 4, 6], az első szűrő csak a páros értékeket engedi át, a második 5-öt ad hozzá. Az első köztes adatfolyam [4, 6], a végeredmény [9, 11]. Pull esetén a nyelő első kérésére a párosszűrő eldobja a 3-at, elfogadja a 4-et. A második kérésre elfogadja a 6-ot, a harmadikra végejelzést kap. A szűrést felcserélve a hozzáadással az új köztes sor [8, 9, 11], a végeredmény [8]. A típuskompatibilitás engedi a felcserélést, a feladat eredménye viszont megváltozik.
+
+</Block>
+
+<Block id="sztech-architekturak-bekezdes-06">
+
+Az egyenletes, egy elem be és egy elem ki esetben legyen a három, külön futó fokozat ideje 2, 5 és 3 ms, a csőköltség pedig zérus. Az első elem ideális késleltetése 2 + 5 + 3 = 10 ms. Telített csővezetékben a leglassabb fokozat miatt 5 ms-onként jöhet ki új elem, tehát a becsült <Term name="Áteresztés">áteresztés</Term> 200 elem/s. Négy elem ideje 10 + 3 × 5 = 25 ms. Ez az egyszerű számítás átfedhető fokozatokat feltételez. Szűrés, korlátos puffer, várható hibák és adatátadási költségek módosítják az eredményt.
+
+</Block>
+
+$$
+T(n)=\sum_{i=1}^{k}t_i+(n-1)\max_{1\le i\le k}t_i,\quad n\ge 1
+$$
+
+<Block id="sztech-architekturak-bekezdes-07">
+
+Az ütemezésben egy fokozat csak akkor indulhat, ha a rekord készen áll, és az előző rekord elhagyta az adott fokozatot. Az eredeti feladat teljes megoldása:
+
+</Block>
+
+| Rekord | Ellenőrzés | Átalakítás | Kiírás | Kimenet |
+| --- | --- | --- | --- | --- |
+| 1. | 0–2 ms | 2–7 ms | 7–10 ms | 10 ms |
+| 2. | 2–4 ms | 7–12 ms | 12–15 ms | 15 ms |
+| 3. | 4–6 ms | 12–17 ms | 17–20 ms | 20 ms |
+| 4. | 6–8 ms | 17–22 ms | 22–25 ms | 25 ms |
+
+<Block id="sztech-architekturak-bekezdes-08">
+
+A második rekord ellenőrzése már 4 ms-nál elkészül, de az átalakító csak 7 ms-nál szabadul fel. Ha az átalakítást 2 ms-ra gyorsítjuk, az első rekord 7 ms-nál elkészül, majd a 3 ms-os kiírás szabja meg a 10, 13 és 16 ms-os további kimeneteket. A négy rekord soros ideje az eredeti változatban 40 ms, a gyorsítottban 28 ms.
+
+</Block>
+
+<Callout kind="theorem" title="Mi szabja meg a telített csővezeték ritmusát?">
+
+Az <Term name="Áteresztés" variant="highlight">áteresztést</Term> a példában a leglassabb fokozat korlátozza. Ha a három párhuzamosan működni képes fokozat ideje $t_1,t_2,t_3$, akkor ideális, telített állapotban a kimenetek közti idő $\max(t_1,t_2,t_3)$. A laborban gyorsítsd az átalakítást, és figyeld meg, melyik másik fokozat lesz a szűk keresztmetszet.
+
+</Callout>
+
+<PipelineTimingLab client:visible />
+
+## Futtatható C#-minta. Ugyanaz a transzformáció pull sorrendben
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+static class Program
+{
+    static IEnumerable<int> Even(IEnumerable<int> input)
+    {
+        foreach (int value in input)
+            if (value % 2 == 0) yield return value;
+    }
+
+    static IEnumerable<int> AddFive(IEnumerable<int> input)
+    {
+        foreach (int value in input) yield return value + 5;
+    }
+
+    static void Main()
+    {
+        var source = new[] { 3, 4, 6 };
+        Console.WriteLine(string.Join(", ", AddFive(Even(source))));
+        Console.WriteLine(string.Join(", ", Even(AddFive(source))));
+    }
+}
+```
+
+<Block id="sztech-architekturak-bekezdes-09">
+
+A string.Join bejárása kéri az értékeket. Az első sor 9, 11. A második sor 8. A yield miatt az adatok előállítása kérésenként folytatódik. Például az első kimenetért az Even két forráselemet vizsgál meg, mert 3 kiesik, 4 átmegy. Az iterátorok itt ugyanazon a szálon futnak.
+
+</Block>
+
+<Block id="sztech-architekturak-bekezdes-10">
+
+**Gyakori hiba.** Push és pull esetében is a forrástól a nyelőig haladnak az adatok. A hívás kezdeményezőjét kövesd. Azonos típusú szűrők sorrendje számíthat.
+
+</Block>
+
+<Summary>
+
+Document–View esetén közös dokumentumállapotból több nézet frissül. A csővezeték egymásra kapcsolható szűrőkre bont egy adatfolyam-feldolgozást. A forgatókönyvet azonosítja, hogy a forrás, a nyelő, a szűrő vagy a cső kezdeményezi a következő műveletet.
+
+</Summary>
+
+## Dokumentum–nézet. A függés iránya és a frissítés helye
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Dokumentum–nézet" variant="highlight">Dokumentum–nézet</Term>. Kövesd külön a módosítás kérését és az állapotváltozás értesítését. Ellenőrizd, hogy több nézetből ugyanazt a dokumentumot látjuk-e.
+
+</Callout>
+
+A Document egy dokumentumpéldány adatait és az adatokra érvényes műveleteket kezeli. A View közös szerződést mutat az Update híváshoz. A konkrét nézet tarthat Document-referenciát, hogy az értesítéskor adatot kérjen. A dokumentum a regisztrált objektumokat a View szerződésen át kezeli. Egy új grafikon bevezetésekor elegendő az új nézetet megvalósítani és regisztrálni. A táblázat, a grafikon és más nézet így egyazon dokumentum külön vetülete lehet. <SourceLink id="sztech-c4">[C4, 11–22. o.]</SourceLink>
+
+<ExamExample title="Két nézet frissítése">
+
+A táblázat és a diagram ugyanazt a mérési naplót figyeli. A táblázat 12-t 15-re módosít. Sorold fel, ki hív kit, és hol olvasható az új érték. Mi történik, ha a diagram előtte leiratkozik?
+
+<Reveal title="Megoldás">
+
+A táblázat a dokumentum módosító metódusát hívja. A dokumentum ellenőrzi és tárolja a 15-öt, utána értesíti az aktuális nézeteket. Mindkét regisztrált nézet lekéri a 15-öt. Leiratkozott diagramnál az állapot ugyanúgy megváltozik 15-re, csak a diagram nem kap frissítési értesítést. Az elengedett nézet eltávolítása a feliratkozói életciklus része.
+
+</Reveal>
+
+</ExamExample>
+
+## Aktív és passzív szűrők felismerése üzenetekből
+
+Push esetben a forrás indít Write hívást. Pull esetben a nyelő indít Read hívást. Egy aktív szűrő saját ciklusa húzza a bemeneti elemet és továbbtolja a kimenetet. Több aktív szűrő saját tempóban dolgozik, a köztes FIFO pedig átveszi az ideiglenes sebességkülönbséget. A négy forgatókönyvet a kezdeményező és az adatok haladási iránya alapján azonosítsd. <SourceLink id="sztech-c4">[C4, 23–38. o.]</SourceLink>
+
+<Diagram kind="mermaid" title="4A. ábra. A kezdeményező hívás és az adat útja egy kétszerező szűrőn. Saját ábra." description="Push esetben a forrás a 3-at, a szűrő a 6-ot küldi tovább Write-tal. Pull esetben a nyelő indít Read hívást, a szűrő visszaolvas a forrástól. A 3 és a 6 a forrástól a nyelő felé halad. Az aktív szűrő maga olvas az első FIFO-ból és ír a másodikba." code={"sequenceDiagram\n  participant F as Forrás\n  participant A as FIFO A\n  participant S as Szűrő\n  participant B as FIFO B\n  participant N as Nyelő\n  alt Push\n    F->>S: Write(3)\n    S->>N: Write(6)\n  else Pull\n    N->>S: Read()\n    S->>F: Read()\n    F-->>S: 3\n    S-->>N: 6\n  else Aktív szűrő\n    F->>A: Bemenet: 3\n    S->>A: Read()\n    A-->>S: 3\n    S->>B: Write(6)\n  end"} />
+
+<ExamExample title="Két aktív szűrő és egyhelyes FIFO">
+
+F1 kettővel szoroz, F2 hozzáad 1-et. A bemenet 2, 4, 6. Mennyi a kimenet? A két aktív szűrő között egyhelyes FIFO van. Mi történik, ha F2 még foglalt, F1 pedig már kiírta a 4-et és elkészítette a 8-at?
+
+<Reveal title="Megoldás">
+
+F1 kimenete 4, 8, 12. F2 kimenete 5, 9, 13. Az egyhelyes csőben a 4 foglalja a helyet. F1 a 8 továbbadásánál vár, amíg F2 kiolvassa a 4-et. Ez a puffer által érvényesített visszanyomás. FIFO és egyenkénti feldolgozás mellett a várakozás a sorrendet nem módosítja.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Hiba és ismétlés a csővezetékben">
+
+Az alsó szűrő a feldolgozás közben hibázik. Melyik három dolgot rögzítenéd, hogy egy újrapróbálkozás működése meghatározott legyen?
+
+<Reveal title="Megoldás">
+
+Rögzítsd, hol nyugtázzuk a feldolgozást, honnan induljon az ismétlés, és hogyan kezeljük az esetleges ismételt kimenetet. Egy rekordazonosító és idempotens nyelő segíthet, hogy ugyanaz a rekord másodszor se hozzon létre új eredményt. Befejezéskor külön jelzés adható, hogy a nyelő megkülönböztesse az átmenetileg üres csövet a teljesen lezárt folyamtól.
+
+</Reveal>
+
+</ExamExample>
+
+**Önellenőrzés.** Melyik forgatókönyvben hajtja egyetlen saját `Run` ciklus a passzív forrás és nyelő közti feldolgozást? Mire utal két ciklus közti puffer?
+
+<Reveal title="Az önellenőrzés megoldása">
+
+Ha a forrás és a nyelő passzív, de a középső szűrő Run ciklusban olvas és ír, az egy aktív szűrős forgatókönyv. Két saját ciklus és a köztük lévő puffer több aktív szűrőre utal.
+
+</Reveal>
+
+## Önellenőrzés megoldással
+
+<Block id="sztech-architekturak-bekezdes-11">
+
+Egy szűrő ciklusában blokkoló Read hívással vesz ki adatot a bemeneti csőből, majd Write hívással a kimeneti csőbe ír. Mi a forgatókönyv? Aktív szűrő által vezérelt. Ha az ötösével bővülő sorból csak páratlan értéket kérnél a megoldott példában, a [8, 9, 11] köztes sorból [9, 11] maradna. Ez egy másik szűrőfeltétel, ezért külön fel kell tüntetni.
+
+</Block>
+
+<ExamExample title="Írásbeli gyakorlókérdés">
+
+Ki kezdeményezi a kimenet előállítását nyelő által vezérelt csővezetékben?
+
+<Reveal title="Megoldás">
+
+A nyelő olvasási kérése halad a forrás felé. Pull esetén a kérés visszafelé indul, az adat továbbra is előrefelé áramlik.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-c4" />
+- <SourceLink id="sztech-b13" />
+- <SourceLink id="sztech-b4" />
+- <SourceLink id="sztech-b11" />
+- <SourceLink id="sztech-b7" />
+- <SourceLink id="sztech-m9" />
+- <SourceLink id="sztech-t2" />
+
+</Sources>

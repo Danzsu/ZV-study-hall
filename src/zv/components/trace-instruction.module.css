@@ -1,0 +1,17 @@
+.instruction {
+  display: block;
+  line-height: 1.45;
+  margin-top: .5rem;
+  border-top: 1px solid var(--control-border);
+  padding-top: .4rem;
+  font-size: .9375rem;
+  overflow-wrap: anywhere;
+}
+.instruction b { color: var(--accent); margin-right: .25rem; white-space: nowrap; }
+.instruction code { white-space: normal; font-size: inherit; }
+@media (max-width: 38rem) {
+  .instruction { font-size: .875rem; line-height: 1.35; }
+}
+@media (max-width: 36rem) and (max-height: 48rem) {
+  .instruction { margin-top: .25rem; padding-top: .25rem; }
+}

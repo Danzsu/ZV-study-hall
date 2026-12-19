@@ -1,0 +1,297 @@
+---
+title: "Ábrás feladatbank"
+n: "09"
+order: 9
+minutes: 60
+objectives: ["Modellezési, tesztelési és ütemezési feladatokat végigvezetni.","A kapott eredményt egy módosított esettel ellenőrizni."]
+---
+
+import { ShortCircuitLab } from '@/components/short-circuit-lab'
+
+Az egyetemi eszközkölcsönző új helyzeteken keresztül kapcsolja össze a hét témakört. Takard le a megoldást, alakítsd ki a saját válaszodat, majd olvasd végig a köztes lépéseket. Az önellenőrző változatok egyetlen feltételt változtatnak meg, így látható, hogyan kell módosítani a modellt.
+
+<Figure assetId="szoftvertechnologia-atlasz-08-eszkozkolcsonzo" caption="8. ábra. A szintetikus eszközkölcsönző környezete. Saját, generált esettanulmány-illusztráció." />
+
+## A. Életciklus, V-modell és RUP
+
+<ExamExample title="Feladat">
+
+Hat hét múlva bemutatót tartanak. A kölcsönzési szabály stabil, az olvasó illesztése kockázatos, a kioszk használhatósága pedig csak hallgatói próbán derül ki. Helyezz el egy korai kísérletet, rendelj tesztet három specifikációs szinthez, és indokold meg a RUP fázisainak sorrendjét. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, PDF 14–29. o.; B2, PDF 2–3. o.; B4, 140. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-09-vmodell" caption="9. ábra. Három fejlesztési munkatermék és a hozzájuk tartozó tesztcél. Saját V-modell-vázlat." />
+
+**Megoldás.** Az olvasóhoz az első héten prototípust és mérhető átvételi feltételt tervezünk. Például 30+30 beolvasást két különböző eszköztípussal, rögzített körülmények között. Ez kockázatcsökkentő kísérlet. Az elfogadásnál a hallgató önállóan fejez be egy kölcsönzést, a rendszerteszt a foglalási és elutasítási szabályokat vizsgálja, a komponensintegrációs próba a kioszk–olvasó interfészt ellenőrzi. Az elfogadási kritériumot akkor írjuk meg, amikor az igényt rögzítjük, a tesztet akkor futtatjuk, amikor van ellenőrizhető rendszer.
+
+<Figure assetId="szoftvertechnologia-atlasz-10-rup" caption="10. ábra. A RUP négy fázisa és példák a fázison belüli iterációkra. Saját tanulási ábra." />
+
+**RUP.** Indításkor az üzleti cél és a hatókör, kidolgozáskor a fő kockázatok és a megvalósítható architektúra, építéskor az inkrementumok, átadáskor az üzembe helyezés és a felhasználói elfogadás áll a középpontban. A fázisok mérföldkövei és az iterációk eltérő szervezési szintek. A követelményelemzés, tervezés és tesztelés több fázisban is folyhat.
+
+<Reveal title="Önellenőrzés">
+
+A csapat háromszor finomítja az olvasó használhatóságát, majd szállítja a lemondást.
+
+**Megoldás.** Az első három lépés ugyanazt a képességet javító iteráció, a lemondás új inkrementum.
+
+</Reveal>
+
+## B. Követelmény, elfogadási teszt és változáshatás
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Változáshatás-elemzés" variant="highlight">Változáshatás-elemzés</Term>. A megoldás felnyitása előtt nevezd meg legalább egy érintett követelmény és egy teszt kapcsolatát. Puszta fájllista nem mutatja meg, mit kell újratesztelni.
+
+</Callout>
+
+<ExamExample title="Feladat">
+
+R08 szerint lejárat előtt 15 perccel emlékeztető jár minden aktív foglalásra. A termékgazda 20 percre módosítaná. Nevezd meg az érintett tervezési elemet és két határesetet, valamint igazold, hogyan kereshető vissza a módosított tesztből az üzleti igény. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, PDF 31–42. o.; B2, PDF 2–3. o.; B5, 10. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-11-nyomkovetes" caption="11. ábra. Az R08 és a T08 közötti kétirányú nyomkövetés saját példája." />
+
+**Megoldás.** Írjuk elő, hogy az ütemező az alkalmazás szerverideje szerint esedékes időpontban adja át az értesítést a küldősornak. Ebben a példában az esedékesség lejárat mínusz 20 perc, a teszt az átadást vizsgálja. 12:00-kor lejáró, aktív foglalásnál 11:39:59-kor még nincs átadás, 11:40:00-kor pontosan egy van. Egy harmadik, újrapróbálkozási teszt ellenőrzi, hogy ugyanahhoz az eseményazonosítóhoz nem jön létre második küldési feladat. A terv (Ütemező), a művelet (dispatchDue), a teszt (T08) és az üzleti szabály azonosítóját a nyomkövetés mindkét irányban összekapcsolja.
+
+**Vizsgacsapda.** A 20 perces küszöb üzleti szabály. A kiadási prioritás és a szabály kötelező ereje külön döntés. Ha a követelmény a tényleges kézbesítést ígéri, a sorba adás ellenőrzése önmagában kevés.
+
+<Reveal title="Önellenőrzés">
+
+Mi a várt kimenet 11:40:00-kor, ha a foglalást 11:39:58-kor lemondták?
+
+**Megoldás.** Az aktív állapotra szűrő szabály alapján nulla átadás.
+
+</Reveal>
+
+## C. Komponenshatár és interfész
+
+<ExamExample title="Feladat">
+
+A kioszk foglalást kér, az értesítési szolgáltatót később cserélnék. A komponensdiagramon jelöld, melyik egység kínálja a FoglalásAPI és az Értesítés interfészt, továbbá melyik használja azokat. Adj tesztelhető interfészszerződést az értesítésre. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, PDF 44–56. o.; B4, 46–50. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-12-komponens" caption="12. ábra. Komponensek és a két nyújtott interfész. A szaggatott nyitott nyíl az interfész használatát, a szaggatott üres háromszög a megvalósítást mutatja. Saját UML-ábra." />
+
+**Megoldás.** A Kioszk a FoglalásAPI-t használja, amelyet a Foglalási szolgáltatás valósít meg. A szolgáltatás az Értesítés interfészt használja, amelyet a Küldő adapter valósít meg. A külső szolgáltató részletei az adapteren belül maradnak. A szerződés például enqueue(eseményAzonosító, címzett, tartalom) műveletet ad. Az elfogadott eredmény tartós sorba vételt jelent. Ugyanazon azonosító újraküldése ugyanazt az elfogadott eredményt adja új sorbejegyzés nélkül. Ez integrációs teszttel vizsgálható. A kézbesítés külön állapot.
+
+<Reveal title="Önellenőrzés">
+
+Mit kell cserélni, ha az adapter kívülről új szolgáltatóhoz csatlakozik, de a szerződés változatlan?
+
+**Megoldás.** Az adapter implementációját és annak külső integrációs tesztjét. A Kioszk és a FoglalásAPI szerződése maradhat.
+
+</Reveal>
+
+## D. Osztálydiagram, példánymodell és következtetés
+
+<ExamExample title="Feladat">
+
+A Foglalásnak egy tulajdonosa és egy konkretizált Eszköze van. Egy eszközhöz több történeti foglalás tartozhat. A Kamera az Eszköz altípusa. Az Eszköz kompozícióban tartja a saját NyilvántartásiCímkéjét, pontosan egyet. Ellenőrizd a következő mondatot két állításra bontva. „Az E19-nek két történeti foglalása lehet, ezért egyszerre két aktív foglalása is lehet.” Az aktívakra érvényes az R2. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, PDF 57. o.; B4, 3–45. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-13-osztaly" caption="13. ábra. Specializáció, kompozíció, történeti multiplicitás és külön aktív korlát. Saját UML-ábra." />
+
+**Megoldás.** Az első állítás igaz, a Foglalás végnél olvasható 0..* ezt engedi. A második állítás hamis, mert R2 külön megszorítja az aktívak számát. A kompozíció másik kapcsolat. A címke az E19 egészhez tartozik, ezért egy időben nem lehet egy másik Eszköz kompozit része. Az üres háromszög az Eszköz felé mutat, ezért a Kamera specializáció. A névvel és típussal azonosított objektumok közötti linkeket külön pillanatkép mutatja.
+
+<Figure assetId="szoftvertechnologia-atlasz-14-peldany" caption="14. ábra. Egy megengedett pillanatkép. Az E19-hez F81 és F82 kapcsolódik, és közülük F82 aktív. Saját UML-objektumdiagram." />
+
+<Reveal title="Önellenőrzés">
+
+Ha F81 állapotát lejártról aktívra cseréled, a történeti multiplicitás változik?
+
+**Megoldás.** Nem, két link marad. Az aktívak száma 2 lesz, így R2 sérül.
+
+</Reveal>
+
+## E. Használati eset és opcionális kiterjesztés
+
+<ExamExample title="Feladat">
+
+A hallgató eszközt foglal. Minden foglalás ellenőrzi a jogosultságát. Sikeres foglalás után a hallgató opcionálisan nyomtathat bizonylatot ugyanabban a folyamatban. Azonosítsd a kapcsolatokat és az irányukat. Adj meg egy elutasítási utófeltételt is. <SourceLink id="szoftvertechnologia-b4">Forrásminta [B4, 51–57. o.; B5, 10. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-15-hasznalati" caption="15. ábra. Kötelezően beillesztett ellenőrzés és a visszaigazolás kiterjesztési pontjához kötött nyomtatás. Saját UML-ábra." />
+
+**Megoldás.** A Foglalás «include» nyila az Ellenőrzésre mutat, mert az minden foglalási futás része. A Bizonylat nyomtatása «extend» nyila az önmagában teljes Foglalásra mutat. A kiterjesztés a visszaigazolás pontján, a hallgató választása esetén fut. Sikertelen jogosultság-ellenőrzés után a rendszer jelez, aktív foglalás nem jön létre, ezért bizonylatnyomtatás sem indul.
+
+<Reveal title="Önellenőrzés">
+
+Ha a felhasználó napokkal később a profiljában nyomtat újra, miként rajzolnád?
+
+**Megoldás.** Önálló célként, a Hallgatóhoz kapcsolt külön használati esetként. A korábbi foglalás az újranyomtatás előfeltétele.
+
+</Reveal>
+
+## F. Állapotgép és azonos időpontra eső események
+
+<ExamExample title="Feladat">
+
+Ha a hallgató várólistára lép, a kérés Várakozik. Szabad eszköznél ajánlatot kap, és a rendszer 15 percig őrzi neki az eszközt. Elfogadás csak a határidő előtt sikerülhet. Nyomkövesd az ajánlatot 10:00-kor és az elfogadást előbb 10:14:59-kor, majd egy külön futásban pontosan 10:15:00-kor. <SourceLink id="szoftvertechnologia-b4">Forrásminta [B4, 58–84. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-16-allapot" caption="16. ábra. Várólistás ajánlat állapotgépe. Az elfogadási őr határozza meg, melyik oldalra esik a határidő. Saját UML-ábra." />
+
+**Megoldás.** 10:00 után Ajánlat él, a határidő 10:15. Az első futás 10:14:59-kor a szigorú őr igaz ágán Foglalva állapotba jut. A második futásban az elfogadás őre már hamis, a határidő eseménye Lejárt állapotba visz. Ha a két kérés feldolgozása egy pillanatra esik, a mentés az események feldolgozási sorrendjétől függetlenül a tárolónál vizsgálja az időfeltételt, egyetlen atomi állapotváltással. Az elutasított kérés a kliensnek határidőhibát jelez.
+
+<Reveal title="Önellenőrzés">
+
+Lejárt állapotban újra megérkezik az elfogadás.
+
+**Megoldás.** A foglalásra vezető átmenet csak Ajánlat él állapotból indul. Az ismételt esemény elutasítandó.
+
+</Reveal>
+
+## G. Szekvencia és kommunikáció, siker és ütközés
+
+<ExamExample title="Feladat">
+
+A kioszk felvételt kér a kölcsönzési szolgáltatástól. A szolgáltatás atomi műveletet hív a táron. A tár vagy azonosítót, vagy ütközést ad. Add meg a két válaszágat külön, majd a kommunikációs diagramon számozd az első két hívást. <SourceLink id="szoftvertechnologia-b4">Forrásminta [B4, 85–124. o.; B5, 35. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-17-szekvencia" caption="17. ábra. A két alternatív visszatérési eset szekvenciadiagramon. Saját UML-ábra." />
+
+**Megoldás.** A Kioszk → Szolgáltatás hívás 1, az ennek kiszolgálásában indított Szolgáltatás → Tár hívás 1.1. A tár eredménye az elágazás előtt válik ismertté. [Mentve] esetben a kioszk azonosítót, [ütközés] esetben elutasítást kap. A két ág egymást kizárja ebben a szerződésben. A kommunikációs ábrán csak a két előrehívást tüntetjük fel, ezért az elágazás részletei a szekvenciaábrán olvashatók.
+
+<Figure assetId="szoftvertechnologia-atlasz-18-kommunikacio" caption="18. ábra. A 17. ábra két előrehívása kommunikációs diagramon. Saját UML-ábra." />
+
+<Reveal title="Önellenőrzés">
+
+Ha a Szolgáltatás az atomi mentés után saját naplózást hív, mi lehet a hívás száma?
+
+**Megoldás.** 1.2, ha a naplózás az 1-es hívás kiszolgálásának következő közvetlen része.
+
+</Reveal>
+
+## H. Aktivitásdiagram, fork és join
+
+<ExamExample title="Feladat">
+
+Kölcsönzés lezárásakor a rendszer párhuzamosan menti a tartozékállapotot és elkészíti az átvételi bizonylatot. Az értesítés mindkettőt megvárja. Ellenőrizd az A, B, C és B, A, C befejezési sorrendeket, majd az A, C, B sorrendet. <SourceLink id="szoftvertechnologia-b4">Forrásminta [B4, 125–132. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-19-aktivitas" caption="19. ábra. Párhuzamos ágak az indító és a szinkronizáló vonallal. A jelölés két külön sávban mutatja a munka elosztását. Saját UML-ábra." />
+
+**Megoldás.** A fork mindkét ágat elindíthatja. A a tartozékállapot mentése, B a bizonylatkészítés, C az értesítés. A join mindkét tokenre vár, tehát A–B–C és B–A–C megengedett. A–C–B tiltott. A sáv a felelőst jelöli, a nyilak vezérlési sorrendet, a vastag vonalak forkot, illetve joint. Egy köztes akció sikertelenségére külön hibautat kell megadni, ha a követelmény ezt szabályozza.
+
+<Reveal title="Önellenőrzés">
+
+Mi történik, ha join helyett merge kerül az ábrára?
+
+**Megoldás.** A merge alternatív vezérlési ágak összefogására való. A két beérkező token egymástól függetlenül elindíthatná C-t.
+
+</Reveal>
+
+## I. Határérték, rövidzár és önálló feltételhatás
+
+<ExamExample title="Feladat">
+
+Szabály egy új művelethez: az adminisztrátori felülbírálás (A) önmagában engedélyez. Egyébként egyszerre kell aktív fiók (B) és érvényes eszközoktatás (C). A döntés D = A ∨ (B ∧ C). Kell még teszt az oktatás érvényességi határára. A lejárat előtt az oktatás érvényes, a lejárat pillanatában már nem. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, PDF 62–70. o.; B2, PDF 3–4. o.; S2, B7].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-20-hatar" caption="20. ábra. Az oktatási jogosultság időhatára, balról érvényes időpontokkal és a jobb tartományba eső határpillanattal. Saját ábra." />
+
+**Megoldás I.** Rögzített lejárat 12:00:00. A = hamis és B = igaz mellett 11:59:59-kor engedélyezett, 12:00:00-kor elutasított, 12:00:01-kor elutasított. A pontosan határon levő minta különbözteti meg a &lt; és ≤ feltételt. A példában az alkalmazás másodpercpontossággal értékel.
+
+<Diagram kind="mermaid" title="21. ábra. Mikor áll meg a kiértékelés?" description="A felülbírálás (A) igaz értéke azonnal engedélyez, így B és C kimarad. Ha A hamis, az aktív fiókot (B) vizsgáljuk. Inaktív fióknál elutasítunk, C kimarad. Aktív fióknál az oktatás érvényessége (C) dönt. Érvényes oktatással engedélyezünk, lejárt oktatással elutasítunk." code={"flowchart TD\n    A[\"`**A** igaz → enged`\"] --> B[\"`**B** hamis → elutasít`\"]\n    B --> C[\"`**C** igaz → enged\n**C** hamis → elutasít`\"]\n    classDef rule font-size:22px\n    class A,B,C rule"} />
+
+**Így olvasd.** Indulj A-tól. Ha a feltétel értéke egyezik a felirattal, olvasd le a döntést a jobbra mutató nyíl után, és állj meg. Egyébként lépj lefelé. Melyik feltétel marad ki, ha nincs felülbírálás és a fiók inaktív?
+
+<ShortCircuitLab client:visible />
+
+**Megoldás II.** U1 = (H,H,I) → H. U2 = (I,H,I) → I. U3 = (H,I,I) → I. U4 = (H,I,H) → H. Az A önálló hatását U1 és U2 igazolja, mert B és C logikai bemenete azonos. B hatását U1 és U3, C hatását U3 és U4 mutatja. Rövidzárral U2-ben A után megállunk, U1-ben B hamis értéke után C kimarad, U3 és U4 mindhárom feltételt kiértékeli. A kihagyott kiértékelést külön jelöljük, mert eltér a hamis kimenettől.
+
+<Reveal title="Önellenőrzés">
+
+U3 és U4 elegendő a döntés két kimenetéhez. Melyik feltétel önálló hatása bizonyítható ezzel a két értéksorral?
+
+**Megoldás.** C-é, A és B ugyanis mindkettőben azonos marad.
+
+</Reveal>
+
+## J. Konfiguráció, kockázat és kritikus út
+
+<ExamExample title="Feladat">
+
+A kioszk K4 kiadásába az olvasó v2 adaptere és egy megváltozott konfiguráció kerül. Döntsd el, mit kell együtt rögzíteni a visszaállításhoz. A függőségi adatok: A követelmény 2 nap. B adapter 3 nap és C konfiguráció 4 nap A után. D integrációs ellenőrzés 2 nap, és B-t, C-t is meg kell várnia. Számold ki a projekt idejét és B tartalékát. <SourceLink id="szoftvertechnologia-b2">Forrásminta [B2, PDF 4. o.; B3, PDF 20–34. o.].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-22-kiadas" caption="22. ábra. Egy kiadás összeállítása. A kód, konfiguráció és tesztbizonyíték azonosítói együtt határozzák meg a visszaállítható állapotot. Saját ábra." />
+
+**Megoldás I.** K4 baseline-jában rögzítsük a commitot, a build bemeneteit és a létrejött csomag lenyomatát, a konfiguráció revízióját, valamint a teszt eredményét és környezetét. Így visszaállítható egy ismert csomag–konfiguráció páros. Ha az adattárolás sémája is változott, az előző csomag visszaváltásához az adatkompatibilitást külön ellenőrizni kell.
+
+<Figure assetId="szoftvertechnologia-atlasz-23-utemezes" caption="23. ábra. Ütemezési háló. Az ábrán az egyes dobozokban az időtartam, az ES/EF és a teljes tartalék látszik. Saját ábra." />
+
+**Megoldás II.** A végpontjai 0 és 2. B 2-től 5-ig, C 2-től 6-ig fut legkorábban. D kezdete max(5,6) = 6, vége 8. B legkésőbbi kezdete 6 − 3 = 3, tehát a tartaléka 3 − 2 = 1 nap. A kritikus út A–C–D. Az ütemezés csak a megadott függőségeket és időtartamokat veszi figyelembe.
+
+**Kockázati kiegészítés.** Ha az olvasócsere 20% valószínűséggel 4 óra kiesést okoz, a várható veszteség 0,8 óra. Egy másik esemény 10% × 12 óra = 1,2 óra. A második nagyobb várható veszteségű. A döntésnél a 12 órás egyedi következmény súlyát is mérlegelni kell.
+
+<Reveal title="Önellenőrzés">
+
+B két nappal tovább tart.
+
+**Megoldás.** B EF = 7, D EF = 9, az A–B–D út lesz kritikus.
+
+</Reveal>
+
+## K. Minőségi profil, folyamatképesség és PDCA
+
+<ExamExample title="Feladat">
+
+Három megfigyelés adott. A p95 válaszidő 340 ms, a review mediánja 8 óra, egyetlen kolléga tudja konfigurálni a kioszkot. Sorold be termék-, folyamat- és erőforrásjellemzőként, majd adj egy mérhető fejlesztési kísérletet. <SourceLink id="szoftvertechnologia-b1">Forrásminta [B1, PDF 4–9. o.; B2, PDF 2., 4–6. o.; B3, PDF 35–50. o.; B6, B8].</SourceLink>
+
+</ExamExample>
+
+<Figure assetId="szoftvertechnologia-atlasz-24-pdca" caption="24. ábra. A termék-, folyamat- és erőforrásjelzésekből kiválasztott review-probléma PDCA-próbája. Saját ábra." />
+
+**Megoldás.** A p95 termékjellemző, a review átfutása folyamatjellemző, a kioszk konfigurálási tudás erőforrásjellemző. Plan: a review mediánja 8-ról legfeljebb 6 órára csökkenjen, a visszanyitott hibák aránya ne nőjön. Do: két héten át rotáljon a napi review-felelős. Check: 8 → 5 óra, azaz 37,5% csökkenés. A visszanyitás aránya 2/20 → 2/20, így ebben a mintában a minőségi korlát is teljesült. Act: a csapat dokumentálja a próbát és nagyobb mintán utánaméri az eredményt.
+
+**Vizsgafogalom.** Egy jól követett review-folyamat képességéről részletes bizonyítékot adhat a működési napló, a szerepek és az eltérések kezelése. A szervezeti érettséghez a választott modell szerinti folyamatok tágabb köre és értékelése kell. A 2022-es segédlet CMM, SPICE és CMMI összevetése történeti tanulási háttér. Értékeléskor a feladatban megadott modell szerinti szinteket használd.
+
+<Reveal title="Önellenőrzés">
+
+A medián továbbra is 5 óra, de a visszanyitás 4/20-ra nőtt.
+
+**Megoldás.** A sebességi cél teljesül, a minőségi korlát sérül, ezért fel kell tárni, mely változás vagy mintakülönbség növelte a hibát.
+
+</Reveal>
+
+<Sources>
+
+## A feladatbank forrásai és az ábrák eredete
+
+**B1** · BME IIT, Balla Katalin · MSc felvételi előkészítő, 2022. december 1., 1. rész, 71 oldalas PDF. Életciklus, követelmények, tervezés, tesztelés. Felhasználótól kapott fájl.
+
+**B2** · BME IIT, Balla Katalin · MSc felvételi segédanyagok, Szoftvertechnológia, 2022 ősz, 6 oldalas PDF és párhuzamos DOCX. Minőségi profil, műszaki és támogató folyamatok, folyamatfejlesztés.
+
+**B3** · BME IIT, Balla Katalin · MSc felvételi előkészítő, 2022. december 1., 2. rész, 53 oldalas PDF és párhuzamos DOCX. Agilitás, kockázat, konfiguráció, modellalapú folyamatfejlesztés.
+
+**B4** · BME IIT · Szoftver technológia UML feladatgyűjtemény és megoldások, 2017, két 149 oldalas PDF és a megoldás DOCX-változata. Feladatformátumok és diagramtípusok.
+
+**B5** · Szofttech összefoglaló · 35 oldalas képalapú PDF és a csatolt szöveges DOCX. Kiegészítő UML- és folyamatnézőpontok.
+
+**B6** · Szoftvertechnológia jegyzet – Záróvizsga · csatolt DOCX. Kiegészítő áttekintés a követelményektől a konfiguráció- és minőségmenedzsmentig.
+
+**B7** · NASA Software Engineering Handbook · többfeltételes követelmények és MC/DC, 7.21.
+
+**B8** · American Society for Quality · a PDCA-ciklus és alkalmazása.
+
+A csatolt oktatói anyagok szerzői jogi jelölést viselnek. A feladatbank saját példákat és ábrákat használ. A RUP, a komponensdiagram és az MC/DC a kari tematikát [K1] kiegészítő gyakorlat.
+
+</Sources>
+
+## Összefoglalás és kvíz
+
+<Summary>
+
+Sorold fel a megoldás lépéseit, vezesd végig a határesetet, és nevezd meg a vizsgált szabályt vagy lefedettségi nevezőt.
+
+</Summary>

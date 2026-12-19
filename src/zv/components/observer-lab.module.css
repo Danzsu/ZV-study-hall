@@ -1,0 +1,34 @@
+.notifications[role='list'] {
+  display: grid;
+  gap: .45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notifications li { display: grid; }
+.notifications li + li {
+  border-block-start: 1px solid var(--control-border);
+  padding-block-start: .45rem;
+}
+.network { margin: 0 0 1rem; }
+.network + dl > div { border: none; padding: 0; border-top: 1px solid var(--border); padding-block-start: .45rem; border-radius: 0; }
+.network figcaption { color: var(--accent); font-weight: bold; }
+.network div { display: grid; grid-template-columns: 32% minmax(0,1fr); align-items: center; margin-inline-start: .55rem; padding-block-start: .9rem; position: relative; }
+.network div::before { content: ''; position: absolute; inset: 0 auto 0 0; border-left: 2px solid var(--control-border); }
+.network div:last-child::before { bottom: calc(50% - .45rem); }
+.network small { grid-column: 2; color: var(--muted); line-height: 1.3; }
+.network .wire { position: relative; grid-row: span 2; margin-inline-end: .8rem; border-top: 2px dashed var(--control-border); }
+.network [data-connected] .wire { border-top: 2px solid var(--accent); }
+.network [data-receives] :is(b, small) { color: var(--raster-warm); font-weight: 750; }
+.network [data-receives] .wire { border-color: var(--raster-warm); }
+[data-receives] .wire::after {
+  content: ''; position: absolute; inset: -.48rem 0 auto; height: .85rem;
+  background: var(--raster-warm); clip-path: polygon(calc(100% - .8rem) 0, 100% 50%, calc(100% - .8rem) 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'], [data-motion='reduced'])) [data-receives] .wire::after {
+    animation: deliver .6s cubic-bezier(.2,.6,.35,1);
+  }
+}
+@keyframes deliver { from { transform: translateX(calc(-100% + .8rem)); } to { transform: translateX(0); } }

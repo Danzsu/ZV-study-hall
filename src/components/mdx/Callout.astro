@@ -1,0 +1,10 @@
+---
+import Icon from '../Icon.astro'
+const LABELS: Record<string, string> = { definition: 'Definíció', theorem: 'Tétel', proof: 'Bizonyítás', tip: 'Tipp', warning: 'Figyelem', exam: 'Vizsga' }
+const ICONS: Record<string, string> = { definition: 'book', theorem: 'book', proof: 'list', tip: 'bulb', warning: 'bulb', exam: 'check' }
+const { kind = 'definition', title } = Astro.props
+---
+<aside class:list={['callout', kind]} aria-label={`${LABELS[kind] ?? ''} – ${title ?? ''}`}>
+  <div class="callout-title"><Icon name={ICONS[kind] ?? 'book'} /><span class="callout-kind">{LABELS[kind]}</span>{title && <span>{title}</span>}</div>
+  <slot />
+</aside>

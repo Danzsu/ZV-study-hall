@@ -1,0 +1,687 @@
+[
+ {
+  "id": "allapot",
+  "term": "Állapot",
+  "definition": "Egy részproblémát azonosító paraméterek együttese.",
+  "topic": "dinamikus-programozas",
+  "n": "07",
+  "topicTitle": "Dinamikus programozás",
+  "anchor": "61-állapotból-algoritmus",
+  "also": []
+ },
+ {
+  "id": "amortizalt-koltseg",
+  "term": "Amortizált költség",
+  "definition": "Egy teljes műveletsor összköltségéből az egy műveletre jutó becslés. Az egyes műveletek tényleges költsége különbözhet.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "várható-költség-és-amortizált-költség",
+  "also": []
+ },
+ {
+  "id": "artikulacios-pont",
+  "term": "Artikulációs pont",
+  "definition": "Olyan csúcs, amelynek az incidens éleivel együtt történő törlése növeli a komponensek számát.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "mikor-esik-szét-egy-gráf",
+  "also": []
+ },
+ {
+  "id": "aszimptotikus-felso-korlat",
+  "term": "Aszimptotikus felső korlát",
+  "definition": "A $T\\in O(g)$ jelölés azt mondja, hogy választható egy pozitív $c$ és egy $n_0$ küszöb, amelyre $T(n)\\le c\\,g(n)$ minden $n\\ge n_0$ esetén. A konstans és a küszöb rögzített, független a vizsgált bemenet méretétől. A küszöb előtti értékek nem befolyásolják ezt az állítást.",
+  "topic": "nagysagrendek",
+  "n": "03",
+  "topicTitle": "Függvények nagyságrendje",
+  "anchor": "próbáld-ki-a-felső-korlátot",
+  "also": []
+ },
+ {
+  "id": "aszimptotikus-szoros-korlat",
+  "term": "Aszimptotikus szoros korlát",
+  "definition": "A Θ-jelölés alsó és felső korlátot ad konstans szorzók erejéig, elég nagy bemenetekre.",
+  "topic": "nagysagrendek",
+  "n": "03",
+  "topicTitle": "Függvények nagyságrendje",
+  "anchor": "bizonyítás-két-irányban",
+  "also": []
+ },
+ {
+  "id": "atmenet",
+  "term": "Átmenet",
+  "definition": "Az állapot értéke a függő kisebb részfeladatok eredményeiből és a helyi feltételből számítható ki vele.",
+  "topic": "dinamikus-programozas",
+  "n": "07",
+  "topicTitle": "Dinamikus programozás",
+  "anchor": "új-állapot-tervezése-fán-prefixen-és-rácson",
+  "also": []
+ },
+ {
+  "id": "belso-csucsfuggetlenseg",
+  "term": "Belső csúcsfüggetlenség",
+  "definition": "Közös végpontú utak tulajdonsága. A végpontokon kívül egyik csúcs sem fordulhat elő egynél több úton.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "élfüggetlen-és-belső-csúcsfüggetlen-utak",
+  "also": [
+   {
+    "topic": "grafalgoritmusok",
+    "n": "06",
+    "topicTitle": "Gráfalgoritmusok",
+    "anchor": "élfüggetlen-és-belső-csúcsfüggetlen-utak"
+   }
+  ]
+ },
+ {
+  "id": "bemenethossz",
+  "term": "Bemenethossz",
+  "definition": "A bemenet kódolásához szükséges jelek száma. Egy pozitív egész $W$ bináris hossza $\\lfloor\\log_2 W\\rfloor+1$ bit.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "mit-jelent-a-bemenet-mérete",
+  "also": []
+ },
+ {
+  "id": "bfs-reteg",
+  "term": "BFS-réteg",
+  "definition": "A gyökértől azonos minimális élszámú úton elérhető csúcsok halmaza.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "olvasd-le-a-rétegeket",
+  "also": []
+ },
+ {
+  "id": "binaris-kereses",
+  "term": "Bináris keresés",
+  "definition": "Rendezett tartomány keresése a középső elemmel való összehasonlítás és felezés ismétlésével.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "22-bináris-keresés",
+  "also": []
+ },
+ {
+  "id": "binomialis-egyutthato",
+  "term": "Binomiális együttható",
+  "definition": "A $\\binom{n}{k}$ érték az $n$ elemű halmaz különböző $k$ elemű részhalmazainak száma.",
+  "topic": "dinamikus-programozas",
+  "n": "07",
+  "topicTitle": "Dinamikus programozás",
+  "anchor": "próbáld-ki-a-pascal-átmenetet",
+  "also": []
+ },
+ {
+  "id": "ciklusinvarians",
+  "term": "Ciklusinvariáns",
+  "definition": "Olyan állítás, amely a ciklus minden iterációjában egy előre meghatározott ponton teljesül.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "mit-tudunk-minden-iteráció-előtt",
+  "also": []
+ },
+ {
+  "id": "csomopont-hasitas",
+  "term": "Csomópont-hasítás",
+  "definition": "Túlcsorduló csomópont szétosztása megengedett méretű csomópontokra, a szülő számára továbbadott elválasztással.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": "23-fa-beszúrás-és-felfelé-terjedő-vágás",
+  "also": []
+ },
+ {
+  "id": "dfs-intervallum",
+  "term": "DFS-intervallum",
+  "definition": "A csúcs felfedezésétől a befejezéséig tartó időbélyeg-intervallum. A beágyazottságból az ősi kapcsolat olvasható ki.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "dfs-intervallumok-és-éltípusok",
+  "also": []
+ },
+ {
+  "id": "dominans-tag",
+  "term": "Domináns tag",
+  "definition": "Egy összeg olyan tagja, amely nemnegatív, véges számú tag esetén legalább olyan gyorsan nő, mint a többi, és így megszabhatja a nagyságrendet.",
+  "topic": "nagysagrendek",
+  "n": "03",
+  "topicTitle": "Függvények nagyságrendje",
+  "anchor": "13-ciklusok-és-összegek",
+  "also": []
+ },
+ {
+  "id": "eltavolsag",
+  "term": "Éltávolság",
+  "definition": "A két csúcs közötti legrövidebb út éleinek száma súlyozatlan gráfban. A szélességi bejárás azonos távolságú csúcsait egy rétegbe rendezi. Ha a cél nem érhető el a kezdőcsúcsból, a távolsága végtelen. A kezdőcsúcs önmagától nulla távolságra van.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "olvasd-le-a-rétegeket",
+  "also": []
+ },
+ {
+  "id": "elvalaszto-kulcs",
+  "term": "Elválasztó kulcs",
+  "definition": "Belső lapon tárolt útjelző a gyermekek kulcstartományai között. Ebben a levélrekordos B-fa változatban a balra álló gyermekrészfa legnagyobb kulcsát, $s$-t tároljuk. Kereséskor a legelső olyan elválasztót vesszük, amelyre $k\\le s$. Ha nincs ilyen, az utolsó gyermekhez lépünk. A rekord a levélben marad, akkor is, ha a kulcsa elválasztóként is megjelenik.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": "az-elválasztó-kulcs-az-útirányt-jelöli",
+  "also": []
+ },
+ {
+  "id": "euler-korseta",
+  "term": "Euler-körséta",
+  "definition": "Zárt séta, amely a gráf minden élét pontosan egyszer használja. A csúcsok ismétlődhetnek, az élek nem.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "minden-élen-pontosan-egyszer",
+  "also": []
+ },
+ {
+  "id": "famagassag",
+  "term": "Famagasság",
+  "definition": "Egy gyökeres fa csúcsai közül a legmélyebb csúcs mélysége. A mélység a gyökértől vezető út éleinek száma.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "ugyanaz-a-fa-három-nézőpontból",
+  "also": []
+ },
+ {
+  "id": "felfedezo-el",
+  "term": "Felfedező él",
+  "definition": "Olyan él, amelyen a bejárás első alkalommal ér el egy csúcsot. A bejárási fában ez a csúcs szülőéle.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "bfs-fából-az-eredeti-gráf-éleire",
+  "also": []
+ },
+ {
+  "id": "feszitofa",
+  "term": "Feszítőfa",
+  "definition": "Olyan összefüggő, körmentes részgráf, amely az eredeti gráf minden csúcsát tartalmazza. Ha a gráfnak $n$ csúcsa van, a feszítőfájának $n-1$ éle van.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "minden-csúcsot-lefedő-fa",
+  "also": []
+ },
+ {
+  "id": "first-fit",
+  "term": "First Fit",
+  "definition": "A soron következő tárgy a legkisebb sorszámú olyan nyitott ládába kerül, amelynek a szabad kapacitása eléri a méretét. Új láda csak akkor nyílik, ha ilyen nincs.",
+  "topic": "bonyolultsagelmelet",
+  "n": "08",
+  "topicTitle": "Bonyolultságelmélet",
+  "anchor": "2-ládapakolás-first-fit-és-csökkenő-sorrend",
+  "also": []
+ },
+ {
+  "id": "fokszam",
+  "term": "Fokszám",
+  "definition": "Egyszerű irányítatlan gráfban a csúcsra illeszkedő élek száma.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "próbáld-ki-a-fokszámösszeget",
+  "also": []
+ },
+ {
+  "id": "hall-feltetel",
+  "term": "Hall-feltétel",
+  "definition": "Páros gráfban a bal oldal akkor és csak akkor fedhető le, ha minden bal oldali $X$ részhalmaz különböző szomszédainak száma legalább $|X|$.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "próbáld-ki-a-javítóutat-és-a-hall-feltételt",
+  "also": []
+ },
+ {
+  "id": "hid",
+  "term": "Híd",
+  "definition": "Olyan él, amelynek törlése növeli az összefüggő komponensek számát. Az eredeti két végpont között az él eltávolítása után nincs út.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "mikor-esik-szét-egy-gráf",
+  "also": []
+ },
+ {
+  "id": "invarians",
+  "term": "Invariáns",
+  "definition": "A műveletek közben megőrzött tulajdonság.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": null,
+  "also": []
+ },
+ {
+  "id": "javitout-parositasban",
+  "term": "Javítóút párosításban",
+  "definition": "Két párosítatlan csúcsot összekötő út. A párosításon kívüli és azon belüli élek váltakoznak. Az első és az utolsó él a párosításon kívüli, ezért a tagság megfordítása eggyel növeli a párosítás méretét.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "egy-korábbi-pár-átrendezése",
+  "also": []
+ },
+ {
+  "id": "kapacitaskorlat",
+  "term": "Kapacitáskorlát",
+  "definition": "A kiválasztott tárgyak összsúlya legfeljebb $c$. A $D[i,c]$ cella ebben a súlykeretben, az első $i$ tárgyból összegyűjthető legnagyobb értéket adja.",
+  "topic": "dinamikus-programozas",
+  "n": "07",
+  "topicTitle": "Dinamikus programozás",
+  "anchor": "próbáld-ki-a-01-hátizsákot",
+  "also": []
+ },
+ {
+  "id": "keplet-alkalmazasi-feltetele",
+  "term": "Képlet alkalmazási feltétele",
+  "definition": "Az a bemenetre, adatszerkezetre vagy költségmodellre vonatkozó feltevés, amely mellett a képlet érvényes.",
+  "topic": "osszehasonlitas-keplettar",
+  "n": "09",
+  "topicTitle": "Összehasonlító táblázatok és képlettár",
+  "anchor": "előismereti-önellenőrző",
+  "also": []
+ },
+ {
+  "id": "keresesi-tartomany",
+  "term": "Keresési tartomány",
+  "definition": "Azoknak az indexeknek a folytonos tartománya, ahol a cél még előfordulhat.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "22-bináris-keresés",
+  "also": []
+ },
+ {
+  "id": "keresofa-invarians",
+  "term": "Keresőfa-invariáns",
+  "definition": "Különböző kulcsok esetén egy $k$ kulcsú csúcs bal részfájában minden kulcs $<k$, a jobb részfájában minden kulcs $>k$. A feltétel az összes leszármazottra vonatkozik.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": "keresőfa-kulcsok-útja",
+  "also": []
+ },
+ {
+  "id": "kezdocsucs",
+  "term": "Kezdőcsúcs",
+  "definition": "Az a csúcs, ahonnan a gráf bejárását indítjuk.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "mi-kerül-a-sorba",
+  "also": []
+ },
+ {
+  "id": "kezdoertek",
+  "term": "Kezdőérték",
+  "definition": "A közvetlenül megoldható részfeladat értéke, amelyből a nagyobb részfeladatok kiszámítása elindul.",
+  "topic": "dinamikus-programozas",
+  "n": "07",
+  "topicTitle": "Dinamikus programozás",
+  "anchor": "esetek-kizárása-a-kezdőérték-és-az-átmenet-előtt",
+  "also": []
+ },
+ {
+  "id": "kongruencia",
+  "term": "Kongruencia",
+  "definition": "Két egész szám kongruens m modulo, ha a különbségük osztható m-mel. Azonos, 0 és m−1 közötti maradékot adnak.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "a-hányados-és-a-maradék-két-külön-információ",
+  "also": []
+ },
+ {
+  "id": "maradekgraf",
+  "term": "Maradékgráf",
+  "definition": "A folyam módosítási lehetőségeit leíró irányított gráf. Egy $c$ kapacitású és $f$ folyamú eredeti élhez $c-f$ egységnyi előre és $f$ egységnyi visszafelé mutató maradékkapacitás tartozik.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "javítóutak-a-maradékgráfban",
+  "also": [
+   {
+    "topic": "grafalgoritmusok",
+    "n": "06",
+    "topicTitle": "Gráfalgoritmusok",
+    "anchor": "javítóutak-a-maradékgráfban"
+   }
+  ]
+ },
+ {
+  "id": "maximumkupac",
+  "term": "Maximumkupac",
+  "definition": "Teljes bináris fa, amelyben a szülő kulcsa legalább akkora, mint bármelyik gyereké. A gyökérben mindig egy legnagyobb kulcs áll. Nullától indexelt tömbben az $i$ csúcs gyerekei a $2i+1$ és $2i+2$ helyeken vannak, amennyiben ezek még az aktív részen belül vannak. Kupacos rendezésnél a végleges utótag a kupacból már kivett elemekből áll.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "26-kupacos-rendezés",
+  "also": [
+   {
+    "topic": "adatszerkezetek",
+    "n": "05",
+    "topicTitle": "Adatszerkezetek",
+    "anchor": "a-kupac-két-feltétele"
+   }
+  ]
+ },
+ {
+  "id": "muveletszamlalas",
+  "term": "Műveletszámlálás",
+  "definition": "Az algoritmus futásakor egy előre rögzített művelettípus végrehajtásainak száma.",
+  "topic": "osszehasonlitas-keplettar",
+  "n": "09",
+  "topicTitle": "Összehasonlító táblázatok és képlettár",
+  "anchor": "futtasd-egymás-mellett-a-rendezéseket",
+  "also": []
+ },
+ {
+  "id": "negativ-foatlo",
+  "term": "Negatív főátló",
+  "definition": "Ha a Floyd–Warshall-mátrix valamely $D_{kk}$ értéke negatív, akkor $k$-ból elindulva és oda visszatérve negatív összsúlyú zárt séta tehető. Az érintett csúcspároknál az induló csúcsnak el kell érnie ezt a sétát, és a sétából el kell érni a célcsúcsot. A séta tetszőlegesen ismételhető, ezért az ilyen párok távolsága $-\\infty$.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "próbáld-ki-módosított-élsúllyal",
+  "also": []
+ },
+ {
+  "id": "negativ-kor",
+  "term": "Negatív kör",
+  "definition": "Olyan irányított kör, amelynek az összsúlya negatív. Ha a forrásból elérhető a kör és a körből elérhető a cél, akkor a kör ismétlésével tetszőlegesen kis súlyú élsorozatot kapunk a célhoz.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "melyik-célpontot-érinti-a-negatív-kör",
+  "also": []
+ },
+ {
+  "id": "np-teljesseg",
+  "term": "NP-teljesség",
+  "definition": "A döntési feladat NP-ben van, és minden NP-beli feladat polinomiálisan redukálható rá.",
+  "topic": "bonyolultsagelmelet",
+  "n": "08",
+  "topicTitle": "Bonyolultságelmélet",
+  "anchor": "np-nehézség-és-np-teljesség",
+  "also": []
+ },
+ {
+  "id": "oszd-meg-es-uralkodj",
+  "term": "Oszd meg és uralkodj",
+  "definition": "Algoritmustervezési módszer, amely kisebb részproblémák megoldásából építi fel az eredeti megoldást. A helyi egyesítési munka és a rekurzív hívások együtt határozzák meg a futásidőt.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "oszd-meg-és-uralkodj",
+  "also": []
+ },
+ {
+  "id": "orokolt-kulcstartomany",
+  "term": "Örökölt kulcstartomány",
+  "definition": "Keresőfa adott csúcsában az ősök összehasonlításaiból származó alsó és felső kulcskorlát.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": "keresés-beszúrás-és-szomszédos-kulcsok",
+  "also": []
+ },
+ {
+  "id": "osszefesules",
+  "term": "Összefésülés",
+  "definition": "Két rendezett sorozat egyetlen rendezett sorozattá alakítása, rendre a két sor elejének összehasonlításával.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "24-összefésülés-az-elemzés",
+  "also": []
+ },
+ {
+  "id": "osszehasonlitasi-also-korlat",
+  "term": "Összehasonlítási alsó korlát",
+  "definition": "A szükséges összehasonlítások számának aszimptotikus minimuma a modellben.",
+  "topic": "osszehasonlitas-keplettar",
+  "n": "09",
+  "topicTitle": "Összehasonlító táblázatok és képlettár",
+  "anchor": null,
+  "also": []
+ },
+ {
+  "id": "osszehasonlitasi-dontesi-fa",
+  "term": "Összehasonlítási döntési fa",
+  "definition": "A belső csúcsok összehasonlítások, az élek azok kimenetei, minden levél az algoritmus egy lehetséges teljes döntési útjának vége.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "miért-kell-minden-sorrendhez-saját-levél",
+  "also": []
+ },
+ {
+  "id": "parositas",
+  "term": "Párosítás",
+  "definition": "Olyan élhalmaz, amelyben semelyik két élnek nincs közös végpontja. Tökéletes, ha minden csúcsot lefed.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "párosítások-számának-megadása",
+  "also": []
+ },
+ {
+  "id": "pivot",
+  "term": "Pivot",
+  "definition": "A felosztás viszonyítási kulcsa, $p$. Ennél a Lomuto-változatnál a végső csere után a bal oldali kulcsok $\\le p$, a jobb oldaliak $>p$.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "25-gyorsrendezés-konkrét-változat",
+  "also": []
+ },
+ {
+  "id": "polinomialis-redukcio",
+  "term": "Polinomiális redukció",
+  "definition": "Az $A\\le_p B$ jelölés azt mondja, hogy $A$ minden bemenetét polinomiális időben át tudjuk alakítani $B$ olyan bemenetévé, amelyre ugyanaz az IGEN vagy NEM válasz. A $B$-hez adott döntőalgoritmus az átalakítás után $A$-ra is választ ad. Ezért NP-nehézség igazolásakor az ismerten nehéz feladatból indulunk.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "merre-mutasson-a-redukció",
+  "also": []
+ },
+ {
+  "id": "probasor",
+  "term": "Próbasor",
+  "definition": "Nyílt címzésnél az adott kulcshoz tartozó cellák vizsgálati sorrendje a kezdőhelytől tovább.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": "nyílt-címzés-három-próbasor",
+  "also": []
+ },
+ {
+  "id": "relaxalas",
+  "term": "Relaxálás",
+  "definition": "A távolságbecslés ellenőrzése és szükség esetén javítása egy él mentén. Ha a jelenlegi $d(v)$ becslésnél rövidebb utat találunk az $u$ csúcson át, azaz $d(u)+w(u,v)<d(v)$, ezt az értéket írjuk be $d(v)$ helyére, és $u$ lesz $v$ elődje.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "a-távolság-és-az-előd",
+  "also": [
+   {
+    "topic": "grafalgoritmusok",
+    "n": "06",
+    "topicTitle": "Gráfalgoritmusok",
+    "anchor": "46-súlyozott-utak-és-relaxálás"
+   }
+  ]
+ },
+ {
+  "id": "relevans-negativ-kor",
+  "term": "Releváns negatív kör",
+  "definition": "Az indulásból elérhető negatív súlyú irányított kör, amelyből a kijelölt cél is elérhető.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "negatív-kör-mely-célokat-érinti",
+  "also": []
+ },
+ {
+  "id": "rendezett-tomb",
+  "term": "Rendezett tömb",
+  "definition": "Olyan tömb, amelynek kulcsai a választott összehasonlítás szerint sorrendben vannak. A felezés azért működik, mert a középső kulcs egyik oldalán minden érték legfeljebb akkora, a másik oldalán legalább akkora, mint a középső. Ismétlődő kulcsok megengedettek. Ha a kulcsok csökkenő sorrendben állnak, a keresés az ellenkező oldalt zárja ki.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "próbáld-ki-a-felezést",
+  "also": []
+ },
+ {
+  "id": "reszsorozat",
+  "term": "Részsorozat",
+  "definition": "Az eredeti tömb pozícióinak növekvő sorrendben kiválasztott elemei. Közben pozíciókat átugorhatunk.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "mikor-számít-a-hely-és-az-ismétlődés",
+  "also": []
+ },
+ {
+  "id": "resztomb",
+  "term": "Résztömb",
+  "definition": "Tömb egymás melletti pozícióiból álló tömb. A pozíciók közötti hézag megengedett részsorozatnál, résztömbnél nem.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "mikor-számít-a-hely-és-az-ismétlődés",
+  "also": []
+ },
+ {
+  "id": "rogzitett-korlat",
+  "term": "Rögzített korlát",
+  "definition": "Olyan paraméter, amelynek értéke nem nő a bemenettel. Rögzített méretű kiválasztások száma polinomiális lehet.",
+  "topic": "bonyolultsagelmelet",
+  "n": "08",
+  "topicTitle": "Bonyolultságelmélet",
+  "anchor": "konstans-elemszám-és-konstans-kihagyás",
+  "also": []
+ },
+ {
+  "id": "stabil-rendezes",
+  "term": "Stabil rendezés",
+  "definition": "Az azonos kulcsú elemek egymáshoz viszonyított eredeti sorrendje megmarad.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "20-alapfogalmak-és-jelölések",
+  "also": []
+ },
+ {
+  "id": "sulycsoport",
+  "term": "Súlycsoport",
+  "definition": "Azonos súlyú élek halmaza. Kruskal a csoport éleit tetszőleges sorrendben vizsgálhatja az olcsóbb élek után.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "hány-különböző-fát-adhat-kruskal",
+  "also": []
+ },
+ {
+  "id": "szamjegymenet",
+  "term": "Számjegymenet",
+  "definition": "Rendezési lépés egy adott helyiérték szerint. A legkisebb helyiértéktől haladó radixrendezésben a menet stabil.",
+  "topic": "kereses",
+  "n": "04",
+  "topicTitle": "Keresés és rendezés",
+  "anchor": "29-radixrendezés",
+  "also": []
+ },
+ {
+  "id": "szelessegi-bejaras",
+  "term": "Szélességi bejárás",
+  "definition": "Sorral végzett gráfbejárás, amely a kezdőponttól egyre nagyobb éltávolságra halad.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "42-szélességi-bejárás--bfs",
+  "also": []
+ },
+ {
+  "id": "szigoru-novekedesi-sorrend",
+  "term": "Szigorú növekedési sorrend",
+  "definition": "Ha $g(n)>0$ minden elég nagy $n$-re, akkor $f\\prec g$ azt jelenti, hogy $f(n)/g(n)$ nullához tart. A konkrét műveletszámok sorrendje kis bemeneteken eltérhet. Az $X(n)=540n$ és $Y(n)=9n\\log_2 n+2n^2$ példában az $X(n)/Y(n)\\le270/n$ becslés igazolja a szigorú növekedési sorrendet.",
+  "topic": "nagysagrendek",
+  "n": "03",
+  "topicTitle": "Függvények nagyságrendje",
+  "anchor": "mikor-vált-a-két-terv-sorrendje",
+  "also": []
+ },
+ {
+  "id": "szomszedhalmaz",
+  "term": "Szomszédhalmaz",
+  "definition": "Egy adott csúcshalmaz csúcsainak szomszédjaiból álló halmaz. Hall feltételénél a másik oldal különböző szomszédait számoljuk.",
+  "topic": "grafok",
+  "n": "02",
+  "topicTitle": "Gráfelmélet (BSZ2)",
+  "anchor": "mikor-fedhető-le-a-bal-oldal",
+  "also": []
+ },
+ {
+  "id": "szomszedsagi-lista",
+  "term": "Szomszédsági lista",
+  "definition": "Minden csúcshoz a szomszédok vagy a kimenő élek listáját rendeli.",
+  "topic": "osszehasonlitas-keplettar",
+  "n": "09",
+  "topicTitle": "Összehasonlító táblázatok és képlettár",
+  "anchor": null,
+  "also": []
+ },
+ {
+  "id": "tanu",
+  "term": "Tanú",
+  "definition": "Olyan adat, amelynek alapján ellenőrizhető, hogy egy döntési feladat adott példányára a válasz IGEN.",
+  "topic": "algel-alapok",
+  "n": "01",
+  "topicTitle": "Matematikai alapok (BSZ2)",
+  "anchor": "igennem-kérdés-és-tanú",
+  "also": [
+   {
+    "topic": "bonyolultsagelmelet",
+    "n": "08",
+    "topicTitle": "Bonyolultságelmélet",
+    "anchor": "np-rövid-tanú-és-gyors-ellenőrző"
+   }
+  ]
+ },
+ {
+  "id": "torlesi-jel",
+  "term": "Törlési jel",
+  "definition": "Korábban foglalt hely jelölése, amelynél a próbasor szerinti keresés folytatódik.",
+  "topic": "adatszerkezetek",
+  "n": "05",
+  "topicTitle": "Adatszerkezetek",
+  "anchor": "kipróbálható-próbasor-törlés-után",
+  "also": []
+ },
+ {
+  "id": "vagasi-tulajdonsag",
+  "term": "Vágási tulajdonság",
+  "definition": "Ha egy vágást az eddigi, valamely minimális feszítőfába illeszkedő élek egyike sem keresztez, akkor a vágást keresztező legkisebb súlyú él biztonságosan hozzáadható.",
+  "topic": "grafalgoritmusok",
+  "n": "06",
+  "topicTitle": "Gráfalgoritmusok",
+  "anchor": "próbáld-ki-kruskal-algoritmusát",
+  "also": []
+ }
+]

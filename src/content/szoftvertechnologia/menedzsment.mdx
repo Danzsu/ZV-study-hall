@@ -1,0 +1,131 @@
+---
+title: "Projekt-, minőség- és konfigurációmenedzsment"
+n: "07"
+order: 7
+minutes: 25
+objectives: ["Kritikus utat számolni és egy kiadás bizonyítékait összerendelni."]
+---
+
+import { CriticalPathLab } from '@/components/critical-path-lab'
+
+## 6.1 Tervezés, ütemezés és kockázat
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-01">
+
+A projektterv az elérendő eredményt, a terjedelmet, a feladatokat, a becslést, a függőségeket, a felelőst és az ellenőrzési mérföldkövet rögzíti. A munkalebontási struktúra kisebb, becsülhető és felelőshöz rendelhető munkacsomagokra bont. A ráfordítás munkaidő, az időtartam naptári hossz. A párhuzamos munkákhoz rendelkezésre álló kapacitást külön kell modellezni.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-02">
+
+A befejezés–kezdés kapcsolatban a követő tevékenység kezdete függ az előd befejezésétől. A minimum várakozást eltérésként kell hozzáadni. Példa. A specifikáció EF-je 2. A B fejlesztés egy nap jóváhagyási várakozással indulhat, ezért ES(B) = 2 + 1 = 3. Négy nap időtartammal EF(B) = 7. A leghamarabbi kezdést ebben a példában az előd befejezése és az előírt várakozás együtt határozza meg.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-03">
+
+A kritikus út az olyan leghosszabb, függőségek menti út, amely meghatározza a projekt legkorábbi befejezését adott időtartamok és korlátlan erőforrás mellett. Előreszámoláskor ES a megelőző EF értékek maximuma, EF = ES + d. Hátraszámoláskor LF a követő LS értékek minimuma, LS = LF − d. Teljes tartalék = LS − ES. A kritikus tevékenység teljes tartaléka 0. Az ES a legkorábbi kezdés, az EF a legkorábbi befejezés, az LS a legkésőbbi kezdés, d az időtartam.
+
+</Block>
+
+$$
+\mathrm{ES}_i = \max_{j\in\mathrm{pred}(i)} \mathrm{EF}_j,\quad
+\mathrm{EF}_i = \mathrm{ES}_i+d_i,\quad
+\text{tartalék}_i = \mathrm{LS}_i-\mathrm{ES}_i
+$$
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-04">
+
+A kockázat egy bizonytalan esemény és hatás együttes leírása. Érdemes kijelölni a felelőst, a megfigyelhető jelzést, a megelőző intézkedést és a tartalék tervet. Egy állítólagos 0,25 valószínűségű, 8 munkanapos többlet várható terhe 0,25 × 8 = 2 munkanap az egyszerű modellben. Azonos várható érték mellett eltérhet a veszteség nagysága és az elfogadható kockázat.
+
+</Block>
+
+## Megoldott vizsgafeladat – kritikus út
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-05">
+
+Az A specifikáció 2 nap. Az utána párhuzamos B üzleti szabály 4 nap és C adapter 3 nap. A D integrációs teszt 2 nap, és B-t, C-t is igényli. Határozd meg a befejezést és a tartalékot!
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-06">
+
+**Megoldás.** A EF-je 2. B EF = 2 + 4 = 6, C EF = 2 + 3 = 5, D EF = max(6,5) + 2 = 8. Hátrafelé D LS = 6, így B és C LF = 6. B LS = 2, C LS = 3. C <Term name="Teljes tartalék">teljes tartaléka</Term> 3 − 2 = 1 nap. A <Term name="Kritikus út">kritikus út</Term> A–B–D, hossza 8 nap. Ha B és C ugyanazon személy kizárólagos munkája, a párhuzamosság feltevése megszűnik, így az így számolt 8 nap nem érhető el.
+
+</Block>
+
+<Callout kind="theorem" title="Mi történik, ha elfogy a tartalék?">
+
+A <Term name="Teljes tartalék" variant="highlight">teljes tartalék</Term> az adott tevékenység legkésőbbi és legkorábbi kezdésének különbsége, $LS-ES$. A példa rögzített függőségei mellett az adapter alapból 3 napos. Állítsd 4 napra, és nézd meg, megváltozik-e a teljes idő, illetve melyik két út lesz kritikus.
+
+</Callout>
+
+<CriticalPathLab client:visible durations={{"specification":2,"rules":4,"adapter":3,"integration":2}} />
+
+## 6.2 Minőségmenedzsment
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-07">
+
+Minőségtervezéskor mérhető célokat és felelőst rendelünk a munkához. Minőségbiztosításkor a folyamatot és a gyakorlatok követését ellenőrizzük, például a review és a tesztstratégia megfelelését. Minőségellenőrzéskor a munkatermékről gyűjtünk bizonyítékot, például futtatjuk a rendszertesztet vagy átvizsgáljuk a specifikációt. A kiadási kapu előfeltevések és ellenőrzések együttese. A jegyzőkönyv megmutatja, melyik verziót, milyen adatokon milyen eredménnyel vizsgáltuk, és ki döntött a feloldásról.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-08">
+
+Példa. R2-hez két valódi egyidejű, ugyanarra az eszközre irányuló kérést futtatunk. A megbízható orákulum egyetlen aktív rekordot, egy sikeres és egy üzleti elutasítással végződő választ vár. R4-hez a megadott terhelési profil szerint mérünk. Az átvizsgálási szabály ellenőrzése és a két teszt végrehajtása külön adatokkal támasztja alá a kiadási döntést.
+
+</Block>
+
+## 6.3 Konfigurációmenedzsment
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Konfigurációs baseline" variant="highlight">Konfigurációs baseline</Term>. Visszaállítási feladatban a commit mellé sorold fel a build, az adatbázisséma és a konfiguráció revízióját. Csak a kódverzió megnevezése nem ad futtatható kiadást.
+
+</Callout>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-09">
+
+Konfigurációs elem lehet forrás, követelmény, teszt, függőség, build-szkript, migráció vagy kiadási csomag. A baseline közösen elfogadott referenciaállapot, amelyet kontrollált változtatási folyamat mozdíthat el. A verziókezelés a változatokat követi. A változáskontroll rögzíti az igényt, hatáselemzést és döntést. A státusznyilvántartás összerendeli a változatokat és a változások állapotát. A konfigurációaudit ellenőrzi, hogy a kiadás tényleges tartalma megegyezik az elfogadott összeállítással.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-10">
+
+A Git commit az állapotot azonosítja, a branch változó mutató, a tag egy adott állapotra mutat, a release pedig telepíthető csomagot és kiadási adatot is tartalmazhat. Reprodukálható kiadáshoz a commit mellett a függőségrögzítés, a build környezet és a csomagazonosító is lényeges. Példa. R2 javításánál a követelményazonosító, a migráció, a teszt, a módosítás és a kiadott csomag nyoma egy visszakereshető láncot alkot.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-11">
+
+**Gyakori hiba.** A kritikus utat a legtöbb tevékenységet tartalmazó útnak tekinteni. A „legfrissebb ág” megnevezése nem azonosít visszaállítható kiadást, mert az ág új commitra kerülhet.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-12">
+
+**Rövid vizsgaválasz.** A projektmenedzsment a munka és kockázatok irányítását szolgálja, a minőségmenedzsment ellenőrizhető minőségi célokat érvényesít, a konfigurációmenedzsment a munkaelemek és kiadások kontrollált változását biztosítja.
+
+</Block>
+
+<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-13">
+
+**Önellenőrzés.** C időtartama 3 helyett 5 nap. Mi változik? Megoldás. C EF-je 7 lesz, D 7-kor indul és 9-kor ér véget. A–C–D válik kritikussá, B egy nap tartalékot kap.
+
+</Block>
+
+<Summary>
+
+- A kritikus út az adott időtartamokkal és függőségekkel a projekt legkorábbi befejezését meghatározó út. A kritikus tevékenység teljes tartaléka nulla.
+- A minőségbiztosítás a folyamatot, a minőségellenőrzés a létrejött terméket vizsgálja.
+- A baseline az elfogadott referenciaállapot. Egy kiadás legyen a forrás, a függőségek, a migrációk és a tesztbizonyíték alapján azonosítható.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Mennyi C tartaléka az eredeti A–B–D kritikus út mellett?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  1 nap. C legkorábbi kezdete 2, legkésőbbi kezdete 3.
+</Reveal>

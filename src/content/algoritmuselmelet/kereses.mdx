@@ -1,0 +1,1125 @@
+---
+title: "Keresés és rendezés"
+n: "04"
+order: 4
+minutes: 35
+objectives: ["Elkülöníteni a rekordot, a rendezési kulcsot és a rekord eredeti helyét.","Megkülönböztetni a stabilitást, a rendezett kimenetet és a helyben működést.","Megnevezni, mely műveleteket számolja egy adott elemzés.","Rendezetlen tömbben megadni az első találat indexét.","Elmagyarázni, mely rekordokat zárja ki a lineáris keresés invariánsa."]
+---
+
+import { BinarySearch } from '@/components/sequence-labs'
+import { SortingLab } from '@/components/sequence-labs'
+import { RadixSortLab } from '@/components/radix-sort-lab'
+
+## Alapfogalmak és jelölések
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Stabil rendezés">
+
+A rekordok sorrendje A(2), B(1), C(2), D(1). Mi a sorrend stabil, növekvő kulcs szerinti rendezés után?
+
+Elakadtál? <LessonLink id="bsz2-algel-halmazok" anchor="kulcs-rendezés-és-intervallum">BSz2 · Kulcs és stabilitás</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Stabil rendezés">
+
+B, D, A, C. Mindkét azonos kulcsú pár megtartja a bemeneti sorrendjét.
+
+</Reveal>
+
+<ExamExample title="2. Keresési határok">
+
+A bináris keresés zárt tartománya $[2,8]$, a középső index 5. A keresett érték kisebb az 5. index értékénél. Mi az új tartomány?
+
+Elakadtál? <LessonLink id="bsz2-algel-halmazok" anchor="kulcs-rendezés-és-intervallum">BSz2 · Zárt indexintervallum</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Keresési határok">
+
+A $[2,4]$ tartomány. Az 5. index és a tőle jobbra lévő elemek kizárhatók.
+
+</Reveal>
+
+### 2.0. Alapfogalmak és jelölések
+
+<Block id="algel-kereses-01-bekezdes-01">
+
+Egy rekordban a rendezéshez használt kulcs mellett további mezők vannak. Ha egy raktári listát prioritás szerint rendezünk, a rekord azonosítója és összes többi adata együtt mozog a prioritással. Így akkor is meg tudjuk különböztetni a rekordokat, ha a kulcsuk azonos.
+
+</Block>
+
+<Block id="algel-kereses-01-bekezdes-02">
+
+Legyen a bemenet $[4_a,1,4_b,3]$. A rendezett kulcssorozat $[1,3,4,4]$. Stabil rendezéskor a két négyes sorrendje marad $4_a,4_b$. Ha a bemeneti sorrend a beérkezési sorrendet jelenti, a stabil változat ezt megőrzi az azonos prioritású rekordok között.
+
+</Block>
+
+| Tulajdonság | Mit kérdezünk? |
+| --- | --- |
+| Rendezett kimenet | A kulcsok nemcsökkenők, és minden bemeneti rekord ugyanannyiszor szerepel. |
+| Stabilitás | Azonos kulcs mellett változik-e a rekordok egymáshoz viszonyított sorrendje? |
+| Segédtár | Hány további rekordhelyet, mutatót és hívási keretet igényel a megvalósítás? |
+| Műveletszám | A kulcspróbákat, cseréket, rekordírásokat vagy ezek meghatározott összegét számoljuk? |
+
+<Block id="algel-kereses-01-bekezdes-03">
+
+Az **inverzió** olyan $i<j$ indexpár, ahol az $i$-edik kulcs nagyobb a $j$-ediknél. A fenti bemenetben három van: $4_a$ az 1 és a 3 előtt áll, $4_b$ pedig a 3 előtt. Az egyenlő négyesek nem alkotnak inverziót. A beszúrásos rendezésnél ez a szám pontosan megadja, hány korábbi, nagyobb rekordot kell jobbra tolni.
+
+</Block>
+
+<SourceLink id="algel-insertion-mit">Az egyenlő kulcsú rekordok sorrendje és a helyben működés külön tulajdonság az MIT gyakorlatán.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+
+## Lineáris keresés
+
+
+### 2.1. Lineáris keresés
+
+<Block id="algel-kereses-02-bekezdes-01">
+
+Egy raktári leolvasó a $[31,7,18,7,24,2]$ kulcsokat az érkezés sorrendjében tárolja. Ha a 7 első előfordulását keressük, a 31 próbája sikertelen, a következő rekord egyezik. A visszaadott tömbindex 1. A második 7-et a keresés már nem vizsgálja.
+
+</Block>
+
+```text
+i = 0…n-1:
+  ha A[i] kulcsa = cél:
+    vissza i
+vissza NINCS
+```
+
+<Block id="algel-kereses-02-bekezdes-02">
+
+**Invariáns.** Az $i$-edik próba előtt egyik korábbi rekord kulcsa sem a cél. Ha a próba egyezik, ez az első előfordulás. Ha a próba sikertelen, az ellenőrzött rekordok közé egy újabb, nem egyező elem kerül. A ciklus végén az invariáns az összes rekordra kiterjed.
+
+</Block>
+
+| Célérték ugyanebben a tömbben | Kulcspróbák száma | Eredmény |
+| --- | --- | --- |
+| 31 | 1 | Találat a 0. indexen. |
+| 7 | 2 | Találat az 1. indexen. |
+| 2 | 6 | Találat az 5. indexen. |
+| 20 | 6 | Nincs találat. |
+
+<Block id="algel-kereses-02-bekezdes-03">
+
+Nemüres tömbnél az első elem adhat találatot egyetlen próbával. Az utolsó elemen kapott első találat és a hiány is $n$ próbát igényel, tehát a legrosszabb idő $\Theta(n)$. Üres tömbnél nulla kulcspróba történik. Az indexen kívül csak néhány változót tárolunk, így a segédtár $\Theta(1)$.
+
+</Block>
+
+<SourceLink id="algel-linear-search-bme">A lineáris keresés a BME Algoritmuselmélet előadásán.</SourceLink>
+
+<ExamExample title="Mi változik, ha minden találatot kérnek?">
+
+<Block id="algel-kereses-02-bekezdes-04">
+
+Add meg a 7-es összes előfordulását a raktári tömbben. Mikor lehet megállni?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az összes találat ellenőrzése">
+
+Az első egyezés az 1., a második a 3. indexen van. Egyezéskor eltesszük az indexet és tovább keresünk. Csak az utolsó rekord vizsgálata után tudjuk, hogy nincs további egyezés. Ez hat kulcspróba és két eredmény.
+
+</Reveal>
+
+## Bináris keresés
+
+
+### 2.2. Bináris keresés
+
+<Block id="algel-kereses-03-bekezdes-01">
+
+Egy rendezett mérési napló azonosítóit tömbben tároljuk. Az azonosító megkeresésekor a középső rekord alapján rögtön kizárható az egyik oldal. Ehhez az azonosítóknak nemcsökkenő sorrendben kell állniuk. Az aktuális tartomány mindkét határát vizsgálható indexként kezeljük.
+
+</Block>
+
+<Block id="algel-kereses-03-bekezdes-02">
+
+Legyen a napló $[4,9,13,21,34,41,57,68,82]$, a cél pedig 68. Az indexelés nullától indul.
+
+</Block>
+
+| Vizsgálat | Kiinduló intervallum | Középső index | Rekord | Döntés |
+| --- | --- | --- | --- | --- |
+| 1. | $[0,8]$ | 4 | 34 | Új tartomány $[5,8]$. |
+| 2. | $[5,8]$ | 6 | 57 | Új tartomány $[7,8]$. |
+| 3. | $[7,8]$ | 7 | 68 | Találat a 7. indexen. |
+
+<Diagram kind="mermaid" title="A keresési tartomány szűkülése" description="A 68 keresésekor a 0–8. tartomány vizsgálata után az 5–8. tartomány marad. A 6. index vizsgálata után a 7–8. tartomány marad, ahol a 7. index találat." code={"flowchart LR\n  A[\"0–8. index: 34 túl kicsi\"] --> B[\"5–8. index: 57 túl kicsi\"]\n  B --> C[\"7–8. index: 68 = 68\"]"} />
+
+#### A keresés képkockánként
+
+<FrameSequence assetIds="algel-binary-search-step-1,algel-binary-search-step-2,algel-binary-search-step-3" title="A 68 keresése három lépésben" />
+
+<Video assetId="algel-binary-search-68" title="Bináris keresés a mérési naplóban" transcript="a-keresés-menete-szövegben" />
+
+#### A keresés menete szövegben
+
+1. A teljes `[0, 8]` tartomány közepe a 4. index. A 34 kisebb 68-nál, ezért a 0–4. indexet kizárjuk.
+2. Az `[5, 8]` tartomány közepe a 6. index. Az 57 kisebb 68-nál, ezért az 5. és 6. index is kiesik.
+3. A `[7, 8]` tartomány közepe a 7. index. Az érték 68, ezért a keresés a 7. indexet adja vissza.
+
+```text
+bal ← 0
+jobb ← n - 1
+amíg bal ≤ jobb:
+  közép ← bal + ⌊(jobb - bal)/2⌋
+  ha A[közép] = cél: vissza közép
+  ha A[közép] < cél:
+    bal ← közép + 1
+  különben:
+    jobb ← közép - 1
+vissza NINCS
+```
+
+<Block id="algel-kereses-03-bekezdes-03">
+
+**Invariáns.** Ha van találat, az aktuális intervallumban van belőle legalább egy. Kezdetben a teljes tömböt vizsgáljuk. Ha a középső érték túl kicsi, tőle balra is minden érték túl kicsi. Ha túl nagy, tőle jobbra is minden érték túl nagy. Így a választott oldal megtartja az invariánst. A középső index is kiesik, ezért találat hiányában az intervallum biztosan elfogy.
+
+</Block>
+
+<Block id="algel-kereses-03-bekezdes-04">
+
+**Költség.** Egy sikertelen vizsgálat után a tartomány hossza legfeljebb az előző hossz lefelé kerekített fele. $n\ge1$ mellett a legrosszabb számú középvizsgálat $\lfloor\log_2 n\rfloor+1$. A fenti kódban egy középvizsgálat két kulcspróbát is végezhet. A legrosszabb idő így $\Theta(\log n)$, az első középen kapott találaté $\Theta(1)$. Az iteratív kód segédtára $\Theta(1)$.
+
+</Block>
+
+<Block id="algel-kereses-03-bekezdes-05">
+
+Ismétlődő azonosítónál bármelyik előfordulás visszaadható. Ha az első előfordulás kell, egyezéskor jegyezd meg az indexet, és folytasd balra. A tömbnél az adott index elérése egységnyi idő. Láncolt listán az index elérésének költségét külön kell számolni.
+
+</Block>
+
+<SourceLink id="algel-binary-search-bme">A bináris keresés menete és legrosszabb eseti korlátja a BME előadásán.</SourceLink>
+
+### Próbáld ki a felezést
+
+<Callout kind="definition" title="Mit tartunk meg egy összehasonlítás után?">
+
+<Block id="algel-kereses-03-bekezdes-06">
+
+A bináris keresés <Term name="Rendezett tömb" variant="highlight">rendezett tömbön</Term> a középső kulcs alapján szűkíti a <Term name="Keresési tartomány" variant="underline">keresési tartományt</Term>. A tartományban marad minden olyan hely, amelyről még nem zártuk ki a találat lehetőségét.
+
+</Block>
+
+</Callout>
+
+<Block id="algel-kereses-03-bekezdes-07">
+
+A keresési tömb mezőbe másold be a következő naplót. Először állítsd be a 68-as célértéket, majd próbáld ki a 64-et.
+
+</Block>
+
+```text
+4, 9, 13, 21, 34, 41, 57, 68, 82
+```
+
+<BinarySearch client:visible values={[2,4,8,12,16,23,38]} target={23} allowTargetChange={true} />
+
+<ExamExample title="Mikor bizonyított a hiány?">
+
+<Block id="algel-kereses-03-bekezdes-08">
+
+A 64 nincs a tömbben. Írd le az utolsó vizsgálatot, a határok frissítését és a megállási feltételt.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A hiányzó rekord ellenőrzése">
+
+Az első két vizsgálat után $[7,8]$ marad. A 7. index értéke 68, vagyis nagyobb 64-nél. A jobb határ 6 lesz, miközben a bal határ 7. Az intervallum üres, ezért az invariáns alapján nincs találat.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Buborékrendezés
+
+
+### Menetenként egy újabb elem kerül a helyére
+
+<Block id="algel-bubble-sort-bekezdes-01">
+
+Balról jobbra hasonlítsd össze a szomszédokat. Akkor cserélj, ha a bal oldali érték szigorúan nagyobb. Az első menet után a legnagyobb érték a jobb szélső helyen van. A következő menet már egy hellyel rövidebb. Ha egy egész menet csere nélkül futott le, a rendezés kész.
+
+</Block>
+
+<SortingLab client:visible initial="bubble" />
+
+### Kidolgozott feladat
+
+<Block id="algel-bubble-sort-bekezdes-02">
+
+Írd be a laborba a `4, 2, 2, 1` tömböt. Kövesd a két azonos értéket is. A jelölésük az eredeti helyüket mutatja.
+
+</Block>
+
+| Menet | Állapot | Kulcs-összehasonlítás | Csere |
+|---|---|---:|---:|
+| Kiindulás | 4, 2, 2, 1 | 0 | 0 |
+| 1. | 2, 2, 1, 4 | 3 | 3 |
+| 2. | 2, 1, 2, 4 | 2 | 1 |
+| 3. | 1, 2, 2, 4 | 1 | 1 |
+
+<Block id="algel-bubble-sort-bekezdes-03">
+
+Hat kulcs-összehasonlítást és öt cserét végeztünk. Egy csere két tömbírás, így a labor végén tíz tömbírás látható. A két egyenlő kulcs sorrendje megmarad, mert egyenlőség esetén nem cserélünk. Ez teszi stabillá a rendezést.
+
+</Block>
+
+<Reveal title="Mi történik eleve rendezett vagy fordított tömbnél?">
+
+  Rendezett tömbön az első menet $n-1$ összehasonlítást és nulla cserét végez. A megállási feltétellel ez $\Theta(n)$. Fordított sorrendű, különböző kulcsoknál az összes menet lefut, az összehasonlítások száma $(n-1)+(n-2)+\dots+1 = n(n-1)/2$. Ez $\Theta(n^2)$. A szokásos algoritmus a tömbön belül cserél, és $O(1)$ segédtárat használ. A tanulási labor külön eltárolja a megjelenített lépéseket.
+
+</Reveal>
+
+<SourceLink id="algel-bubble-infoc">BME InfoC, a break utasítás példája. Háttér a csere nélküli menet utáni leálláshoz. A 4, 2, 2, 1 tömb és a műveletszámlálás saját példa.</SourceLink>
+
+## Beszúrásos rendezés
+
+
+### 2.3. Beszúrásos rendezés
+
+<Block id="algel-kereses-04-bekezdes-01">
+
+Öt munkajegy érkezik a következő prioritásokkal: $[6_a,2,4,6_b,1]$. Az $a$ és $b$ azonos prioritású, külön rekordot jelöl. Az a cél, hogy növekvő kulcs szerint rendezzünk, és egyforma prioritásnál megmaradjon a beérkezési sorrend.
+
+</Block>
+
+<Block id="algel-kereses-04-bekezdes-02">
+
+Az első rekord már egy rendezett előtag. Minden körben félretesszük a következő rekordot. Az előtag végéről indulva jobbra toljuk a nála nagyobb rekordokat, amíg üres helyhez vagy egy legfeljebb akkora kulcshoz érünk. A félretett rekord ide kerül.
+
+</Block>
+
+| Beszúrt rekord | Rendezett előtag a kör végén | Kulcspróbák | Eltolások |
+| --- | --- | --- | --- |
+| 2 | $[2,6_a]$ | 1 | 1 |
+| 4 | $[2,4,6_a]$ | 2 | 1 |
+| $6_b$ | $[2,4,6_a,6_b]$ | 1 | 0 |
+| 1 | $[1,2,4,6_a,6_b]$ | 4 | 4 |
+
+<Block id="algel-kereses-04-bekezdes-03">
+
+Amikor $6_b$ következik, a $6_a$ már a rendezett részben van. Egyenlő kulcsnál megállunk, ezért az új hatos a régi után marad. A módszer így stabil. A 4 beszúrásához két kulcspróba kell. Az első eltolja a hatost, a második a 2-nél megállítja a keresést.
+
+</Block>
+
+```text
+i = 1…n-1:
+  mentett ← A[i]
+  j ← i
+  amíg j > 0 és kulcs(A[j-1]) > kulcs(mentett):
+    A[j] ← A[j-1]
+    j ← j-1
+  A[j] ← mentett
+```
+
+<Block id="algel-kereses-04-bekezdes-04">
+
+**Invariáns.** Az $i$-edik kör előtt az első $i$ elem rendezett, és ugyanazokat a rekordokat tartalmazza, mint a bemenet első $i$ helye. Az eltolás az előtagban megőrzi a rekordok sorrendjét. A beszúrási helytől jobbra nagyobb értékek állnak, balra legfeljebb akkorák. Az eredmény az első $i+1$ eredeti rekord rendezett előtagja. Az utolsó kör után ez az egész tömb.
+
+</Block>
+
+<Block id="algel-kereses-04-bekezdes-05">
+
+**Költség.** Egy eltolás pontosan egy inverziót szüntet meg a beszúrt rekord és egy korábbi nagyobb rekord között. A példában 6 ilyen inverzió van. A négy beszúrás végén egy-egy visszaírás történik, így 10 tömbírást és 8 kulcspróbát kapunk. Rendezett bemeneten $\Theta(n)$ kulcspróba és nulla eltolás adódik. Fordított, különböző kulcsú tömbben $\frac{n(n-1)}{2}$ kulcspróba és ugyanennyi eltolás történik, így a legrosszabb idő $\Theta(n^2)$. Az iteratív változat állandó segédtárat használ.
+
+</Block>
+
+<SourceLink id="algel-insertion-mit">A rendezett előtag és a beszúrás stabilitása az MIT 6.006 harmadik gyakorlatán.</SourceLink>
+
+### Próbáld ki a rendezést
+
+<Block id="algel-kereses-04-bekezdes-06">
+
+A labor a táblázatban szereplő öt kulccsal indul. Nézd meg az egyenlő hatosok eredeti sorszámát a rendezés előtt és után.
+
+</Block>
+
+<Callout kind="definition" title="Az egyenlő kulcsok sorrendje">
+
+<Block id="algel-kereses-04-bekezdes-07">
+
+A <Term name="Stabil rendezés" variant="highlight">stabil rendezés</Term> megőrzi az egyenlő kulcsú elemek eredeti sorrendjét. A beszúrásnál figyeld meg a két azonos kulcsú elem jelölését. Ha csak a szigorúan nagyobb kulcsú elemeket toljuk el, az új elem az egyenlők után kerül.
+
+</Block>
+
+</Callout>
+
+<SortingLab client:visible initial="insertion" initialValues="6, 2, 4, 6, 1" />
+
+<ExamExample title="Mikor veszne el a stabilitás?">
+
+<Block id="algel-kereses-04-bekezdes-08">
+
+Tegyük fel, hogy az eltolás feltétele a szigorú nagyobb helyett nagyobb vagy egyenlő. Mi történik $6_b$ beszúrásakor?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az egyenlő kulcsok próbája">
+
+A módosított feltétel $6_a$-t is jobbra tolja. Az azonos kulcsok így $6_b,6_a$ sorrendbe kerülnek. A tömb kulcs szerint rendezett marad, de a munkajegyek beérkezési sorrendje megváltozik.
+
+</Reveal>
+
+## Összefésüléses rendezés
+
+
+### 2.4. Összefésüléses rendezés
+
+<Block id="algel-kereses-05-bekezdes-01">
+
+Rendezzük ugyanazt az öt munkajegyet: $[6_a,2,4,6_b,1]$. A bal három és a jobb két rekordot külön rendezzük. Ezután a két már rendezett lista legelső megmaradt elemeiből mindig a kisebbet vesszük át. Amikor elfogy az egyik fél, a másikból sorban átírjuk a maradékot.
+
+</Block>
+
+<Diagram kind="mermaid" title="Két rendezett félből közös sorrend" description="A bal fél a 6a, 2, 4 rekordokat tartalmazza és 2, 4, 6a alakra rendeződik. A jobb fél 6b, 1 alakról 1, 6b alakra rendeződik. A két fél összefésülése 1, 2, 4, 6a, 6b sorrendet ad." code={"flowchart TD\n  A[\"6a, 2, 4, 6b, 1\"] --> B[\"Bal fél: 6a, 2, 4\"]\n  A --> C[\"Jobb fél: 6b, 1\"]\n  B --> D[\"Rendezve: 2, 4, 6a\"]\n  C --> E[\"Rendezve: 1, 6b\"]\n  D --> F[\"Összefésülve: 1, 2, 4, 6a, 6b\"]\n  E --> F"} />
+
+| Bal oldali jelölt | Jobb oldali jelölt | Kimenet következő eleme |
+| --- | --- | --- |
+| 2 | 1 | 1 |
+| 2 | $6_b$ | 2 |
+| 4 | $6_b$ | 4 |
+| $6_a$ | $6_b$ | $6_a$, mert egyenlőségnél a bal félből választunk. |
+| Elfogyott | $6_b$ | $6_b$ |
+
+<Block id="algel-kereses-05-bekezdes-02">
+
+A kimenet a már átvett legkisebb rekordokat tartalmazza rendezve. A maradék minimumát a két rendezett fél feje között kell keresni. Az egyik fej átvétele megőrzi ezt az invariánst. Az egyenlő kulcsoknak a két félen belül már helyes a sorrendjük, a két fél között pedig a bal fél tartalmazza a korábban érkező rekordokat. Így a bal oldali választás stabil.
+
+</Block>
+
+<Block id="algel-kereses-05-bekezdes-03">
+
+Az előbbi felső szintű összefésüléshez 4 kulcspróba és 5 kimeneti tömbírás tartozik. A kisebb szakaszokat is beleszámolva 8 kulcspróba és 12 kimeneti tömbírás adódik. A labor tömbírásszámlálója a rendezett tömbbe végzett írásokat mutatja. A segédpuffer másolását külön kell számolni, ha az összes memóriaírás a kérdés.
+
+</Block>
+
+<SourceLink id="algel-merge-mit">Az összefésülés, a rekurzív becslés és a stabil döntetlenkezelés az MIT 6.006 harmadik gyakorlatán.</SourceLink>
+
+### 2.4. Összefésülés: az elemzés
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Összefésülés" variant="highlight">Összefésülés</Term>. Pontos összehasonlításszámnál a maradék átmásolásához adj nulla összehasonlítást, és add össze az összes részprobléma számait.
+
+</Callout>
+
+<Block id="algel-kereses-05-bekezdes-04">
+
+Egyetlen rekord már rendezett. Nagyobb szakasznál a részproblémák méretei $\lceil n/2\rceil$ és $\lfloor n/2\rfloor$. Az összefésüléshez minden rekord a kimenetbe kerül, ezért a helyi munka $\Theta(n)$.
+
+</Block>
+
+$$
+T(n)=T(\lceil n/2\rceil)+T(\lfloor n/2\rfloor)+\Theta(n).
+$$
+
+<Block id="algel-kereses-05-bekezdes-05">
+
+Egy rekurziós szinten a szakaszok diszjunktak, így összes hosszuk legfeljebb $n$. Felezés miatt $O(\log n)$ szint van. A mélység első $\lfloor\log_2 n\rfloor$ szintjén még minden rekord több elemű szakaszban van, ezért ezeken összesen $\Omega(n\log n)$ kimeneti munka történik. Így $T(n)\in\Theta(n\log n)$, rendezett bemeneten is, ha a bemutatott változat minden szinten fésül.
+
+</Block>
+
+<Block id="algel-kereses-05-bekezdes-06">
+
+A tömbös változat használhat egyetlen újrahasznosított, $\Theta(n)$ méretű segédpuffert és $O(\log n)$ mélységű hívási vermet. Az összes segédtár ennél a megvalósításnál $\Theta(n)$.
+
+</Block>
+
+### Oszd meg és uralkodj
+
+<Callout kind="definition" title="Az általános algoritmustervezési módszer">
+
+A <Term name="Oszd meg és uralkodj" variant="highlight">divide and conquer</Term> módszerben egy nagyobb példányt kisebb részproblémákra bontunk. Az egyszerű alapesetek megoldását közvetlenül adjuk meg, a többi részproblémát rekurzívan oldjuk meg, majd a kapott megoldásokat az eredeti feladat megoldásává egyesítjük.
+
+</Callout>
+
+| Algoritmus | Felosztás | Rekurzív munka | Egyesítés és költség |
+| --- | --- | --- | --- |
+| Bináris keresés | Felezzük a rendezett tartományt | Egy megmaradt fél | Egy összehasonlítással választunk, $T(n)=T(\lfloor n/2\rfloor)+\Theta(1)$. |
+| Összefésüléses rendezés | Két közel azonos méretű fél | Mindkét fél | Lineáris összefésülés, $T(n)=2T(n/2)+\Theta(n)$ kettes hatvány méretnél. |
+| Gyorsrendezés | Pivot körüli partíció | A két még rendezendő tartomány | A felosztás a rekurzió előtt lineáris munka, a két rész mérete a pivoton múlik. |
+
+<ExamExample title="Egy új feladat rekurziós fája">
+
+Egy n hosszú tömb minimumát és maximumát egyszerre keressük. Ha egyetlen elem van, az mindkét érték. Egyébként két félre bontunk, mindkét félen rekurzívan meghatározzuk a minimumot és maximumot, majd két összehasonlítással egyesítünk. Legyen n=8. Hány összehasonlítást használ ez a változat, és hogyan nő a számuk?
+
+<Reveal title="A részproblémák költsége">
+
+Nyolc egyelemű levél van, összehasonlítás nélkül. Az egyesítési szinteken rendre 4, 2 és 1 belső csúcs található. Mind a hét belső csúcs két összehasonlítást végez, tehát összesen 14-et. Kettes hatvány n esetén $C(1)=0$, $C(n)=2C(n/2)+2$, így $C(n)=2(n-1)$. A futásidő lineáris, noha a rekurzió mélysége logaritmikus. Kételemű alapeset egy összehasonlítással tovább javíthatná a konstans tényezőt.
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: három tervezési módszer megkülönböztetése">
+
+Az oszd meg és uralkodj tipikus részproblémái egymástól függetlenül kezelhetők. Dinamikus programozásnál az ismétlődő részállapotokat egyszer számoljuk ki és eltároljuk. Az elágazás és korlátozás során a keresés olyan ágait hagyjuk el, amelyek egy igazolt korlát alapján nem javíthatják az eddigi eredményt.
+
+</Callout>
+
+Kapcsolódó leckék: <LessonLink id="algel-dinamikus-programozas-02">Állapotból algoritmus</LessonLink> és <LessonLink id="algel-branch-and-bound">Elágazás és korlátozás</LessonLink>. <SourceLink id="algel-merge-mit">Az oszd meg és uralkodj elv összefésüléses példája.</SourceLink>
+
+### Próbáld ki a rendezést
+
+<Block id="algel-kereses-05-bekezdes-07">
+
+Figyeld a laborban a két hatos döntetlenjét. A két rekord külön félből érkezik, mégis megmarad az eredeti sorrendjük.
+
+</Block>
+
+<Callout kind="proof" title="Miért a bal oldal nyer egyenlőségnél?">
+
+<Block id="algel-kereses-05-bekezdes-08">
+
+A <Term name="Stabil rendezés" variant="underline">stabilitás</Term> a feleken belül már teljesül, ha a rekurzív összefésülések is stabilak. Az eredeti tömb bal felében minden elem előbb állt a jobb fél elemeinél. Egyenlő kulcsnál a bal felet választva az összefésülés ezt a sorrendet is megőrzi. A laborban kövesd a két azonos kulcsú elem jelölését.
+
+</Block>
+
+</Callout>
+
+<SortingLab client:visible initial="merge" initialValues="6, 2, 4, 6, 1" />
+
+<ExamExample title="Mi történik, ha a jobb fél nyeri a döntetlent?">
+
+<Block id="algel-kereses-05-bekezdes-09">
+
+A végső összefésülésnél a két fej egyszerre hatos. Írd fel a két utolsó rekordot mindkét döntetlenkezeléssel.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A két lehetséges befejezés">
+
+Bal oldali elsőbbséggel a befejezés $6_a,6_b$, jobb oldali elsőbbséggel $6_b,6_a$. Az értékek rendezettek mindkét esetben. A munkajegyek sorrendjét az első változat őrzi meg.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+
+## Gyorsrendezés: konkrét változat
+
+
+### 2.5. Gyorsrendezés: konkrét változat
+
+<Block id="algel-kereses-06-bekezdes-01">
+
+Az aktuális szakasz jobb szélén álló rekord a **pivot**. A többi rekordot balról jobbra vizsgáljuk. A $b$ határ az első még üres hely a pivotnál legfeljebb akkora rekordok számára. Ha az aktuális kulcs oda tartozik, az aktuális rekordot a határnál állóval cseréljük fel, majd a határt eggyel jobbra toljuk.
+
+</Block>
+
+<Block id="algel-kereses-06-bekezdes-02">
+
+A bejárás során három tartományt tartunk fenn. Ha $j$ az éppen vizsgálandó index, akkor a $b$ előtti kész részben csak a pivotnál legfeljebb akkora rekordok vannak. $b$ és $j-1$ között minden kulcs nagyobb a pivotnál. $j$-től a pivot előtti helyig a rekordok még vizsgálatra várnak.
+
+</Block>
+
+<Diagram kind="mermaid" title="A Lomuto-felosztás négy tartománya" description="Balról jobbra a legfeljebb akkora kulcsok kész része, a nagyobb kulcsok kész része, a még vizsgálandó rész és a jobb szélen a pivot. A két kész rész határát b jelöli." code={"flowchart LR\n  A[\"Kész: legfeljebb akkora\"] --> B[\"Kész: nagyobb\"]\n  B --> C[\"Még vizsgálandó\"]\n  C --> D[\"Pivot\"]"} />
+
+```text
+Feloszt(A, bal, jobb):
+  pivot ← A[jobb] kulcsa
+  b ← bal
+  j = bal…jobb-1:
+    ha A[j] kulcsa ≤ pivot:
+      cseréld A[b]-t és A[j]-t
+      b ← b+1
+  cseréld A[b]-t és A[jobb]-t
+  vissza b
+```
+
+<Block id="algel-kereses-06-bekezdes-03">
+
+A végső csere után $b$-től balra minden kulcs legfeljebb akkora, jobbra minden kulcs nagyobb. A pivot ezért olyan helyre kerül, ahonnan többé nem kell elmozdítani. A rendezés a $[bal,b-1]$ és a $[b+1,jobb]$ szakaszra hívja önmagát. A nulla- és egyelemű szakasz már rendezett.
+
+</Block>
+
+<Block id="algel-kereses-06-bekezdes-04">
+
+A közös munkajegyes példánk $[6_a,2,4,6_b,1]$. Az első pivot az 1, így nincs nála kisebb vagy vele egyenlő kulcs a bejárásban. A végső csere az 1-est a 0. indexre teszi: $[1,2,4,6_b,6_a]$. A két hatos már itt felcserélődik. A későbbi pivotok nem állítják vissza eredeti sorrendjüket, így ez a gyorsrendezés nem stabil.
+
+</Block>
+
+<SourceLink id="algel-lomuto-bowdoin">A jobbszélső pivot és a Lomuto-felosztás invariánsa Laura Toma jegyzetében.</SourceLink>
+
+### 2.5. Gyorsrendezés: költség és buktatók
+
+<Block id="algel-kereses-06-bekezdes-05">
+
+Egy $m$ elemű szakasz felosztásához $m-1$ kulcspróba kell. Ha minden felosztásban az oldalak nagyjából feleakkorák, a lineáris szintenkénti munka és a logaritmikus mélység $\Theta(n\log n)$ összidőt ad. Ha a pivot újra és újra a legkisebb vagy legnagyobb, a megmaradó feladat mérete körönként csak eggyel csökken. Ekkor
+
+</Block>
+
+$$
+(n-1)+(n-2)+\dots+1 = \frac{n(n-1)}2
+$$
+
+<Block id="algel-kereses-06-bekezdes-06">
+
+kulcspróba kell. A jobbszélső pivot emelkedő tömbön végig a legnagyobb, és a mindenütt egyenlő kulcsok is egy oldalra kerülnek a fenti szabály mellett. Az elemek a tömbön belül cserélődnek. A mindkét oldalra külön rekurziót használó változat hívási verme kiegyensúlyozva $O(\log n)$, elfajuláskor $O(n)$ lehet.
+
+</Block>
+
+<Block id="algel-kereses-06-bekezdes-07">
+
+Különböző kulcsoknál, ha minden hívásban az aktuális szakasz egyenletesen véletlen elemét cseréljük a jobb szélre pivotként, a várható idő $\Theta(n\log n)$. Ez az algoritmus véletlen döntéseire vett átlag. Az egyező kulcsok egyoldalú felosztását a véletlen index sem javítja meg. Háromutas felosztásnál a kisebb, az egyenlő és a nagyobb rész különválik, és az egyenlő részre már nem kell új hívás.
+
+</Block>
+
+### Próbáld ki a rendezést
+
+<Block id="algel-kereses-06-bekezdes-08">
+
+A labor a munkajegyekkel indul. Figyeld meg a két hatos eredeti sorszámát, majd futtasd le a kisebb példát is.
+
+</Block>
+
+<Callout kind="definition" title="A pivot helye a felosztás végén">
+
+Keresd a <Term name="Pivot" variant="highlight">pivotot</Term> az aktív szakasz jobb szélén. Kövesd a $b$ határt, amikor egy legfeljebb akkora kulcsot balra teszünk. Az utolsó csere után $b$ a pivot végleges indexe. Innen külön-külön folytatódik a rendezés a két oldalon.
+
+</Callout>
+
+<SortingLab client:visible initial="quick" initialValues="6, 2, 4, 6, 1" />
+
+<ExamExample title="A felosztás egyetlen menete">
+
+<Block id="algel-kereses-06-bekezdes-09">
+
+Az aktuális szakasz $[9,2,7,5]$. Mutasd meg, melyik csere hozza létre a bal részt, és hol köt ki a pivot a végső csere után.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A felosztás ellenőrzése">
+
+Az 5 a pivot. A 9 túl nagy, a 2 bekerül a bal rész elejére, a 7 marad a nagyobbak között. A bejárás után a tömb $[2,9,7,5]$. A végső csere a 9 helyére teszi az 5-öst, így $[2,5,7,9]$ lesz. A pivot indexe 1, a két oldalt a későbbi hívások rendezik.
+
+</Reveal>
+
+## Kupacos rendezés
+
+
+### 2.6. Kupacos rendezés
+
+<Block id="algel-kereses-07-bekezdes-01">
+
+A maximumkupacban minden szülő kulcsa legalább akkora, mint a gyerekeié. A tömb $i$-edik indexű csúcsának gyerekei a $2i+1$ és $2i+2$ indexeken vannak, amennyiben ezek még az aktív részen belül vannak. A teljes fa alakját az indexelés adja, a legnagyobb kulcs a 0. indexű gyökérben van.
+
+</Block>
+
+<Block id="algel-kereses-07-bekezdes-02">
+
+A kupacot alulról építjük. A levelek önmagukban már kupacok, ezért az utolsó belső csúcstól haladunk a gyökér felé. Visszasüllyesztéskor először a nagyobb gyereket választjuk. Ha nagyobb a szülőnél, cserélünk velük, és az új, alsó helyről folytatjuk. A gyerek részfái eközben változatlanul kupacok.
+
+</Block>
+
+<SourceLink id="algel-heap-formulas-mit">Az alulról építés és a lineáris költség levezetése az MIT 6.006 nyolcadik előadásán.</SourceLink>
+
+### Kupacos rendezés lépésről lépésre
+
+<Block id="algel-kereses-07-bekezdes-03">
+
+A rendezéshez a gyökérben álló maximumot az aktív rész utolsó helyére cseréljük. Ennek az elemnek már megvan a végleges helye, ezért a következő süllyesztés előtt kizárjuk az aktív részből. A példában a kulcsok $[6_a,2,4,6_b,1]$.
+
+</Block>
+
+| Művelet után | Aktív rész a következő kivétel előtt | Végleges utótag |
+| --- | --- | --- |
+| Alulról építés | $[6_a,6_b,4,2,1]$ | Üres |
+| Első kivétel és süllyesztés | $[6_b,2,4,1]$ | $[6_a]$ |
+| Második kivétel és süllyesztés | $[4,2,1]$ | $[6_b,6_a]$ |
+| Harmadik kivétel és süllyesztés | $[2,1]$ | $[4,6_b,6_a]$ |
+| Negyedik kivétel | $[1]$ | $[2,4,6_b,6_a]$ |
+
+<Diagram kind="mermaid" title="Első csere és a kupac helyreállítása" description="A kezdő kupacból a 6a az utolsó helyre kerül. Az 1 gyökér először a 6b-vel, majd a 2-vel cserél. A 6a végig az aktív részen kívül marad." code={"flowchart LR\n  A[\"Kupac: 6a, 6b, 4, 2, 1\"] --> B[\"Csere: 1, 6b, 4, 2 | 6a\"]\n  B --> C[\"Süllyesztés: 6b, 2, 4, 1 | 6a\"]"} />
+
+<Block id="algel-kereses-07-bekezdes-04">
+
+A két egyenlő hatos a végeredményben fordított sorrendben áll. A végleges helyre küldött legnagyobb kulcsok cseréje így ezen a példán mutatja, hogy a módszer nem stabil.
+
+</Block>
+
+### Kupacos rendezés helyessége és költsége
+
+<Block id="algel-kereses-07-bekezdes-05">
+
+Az invariáns két részből áll. A feldolgozatlan előtag maximumkupac, az utótag pedig a már kiválasztott legnagyobb értékeket tartalmazza növekvő sorrendben. A gyökércsere a következő legnagyobb kulcsot az utótag elé helyezi. A többi aktív rekord ugyanebben a részben marad, és a süllyesztés helyreállítja a maximumkupacot. Minden kör eggyel rövidíti az előtagot.
+
+</Block>
+
+```text
+építés: i = ⌊n/2⌋-1…0 csökkenő sorrendben:
+  süllyeszd le az i. elemet az n elemű kupacban
+rendezés: vég = n-1…1 csökkenő sorrendben:
+  cseréld a 0. és a vég index rekordját
+  süllyeszd le a 0. elemet a vég darab aktív elem között
+```
+
+<Block id="algel-kereses-07-bekezdes-06">
+
+A süllyesztés felső határa darabszám. A csere után a `vég` indexre került maximum már kívül esik a $[0,\text{vég}-1]$ intervallumon.
+
+</Block>
+
+<Block id="algel-kereses-07-bekezdes-07">
+
+Egy legalább $h$ magasságú csúcsból $h$ szintre lefelé még elérhető gyerek. Egy $n$ elemű teljes bináris kupacban ezt legfeljebb $\lfloor n/2^h\rfloor$ csúcs teljesíti. Az építés süllyesztéseinek teljes költsége ezért a
+
+</Block>
+
+$$
+\sum_{h\ge1}\left\lfloor\frac{n}{2^h}\right\rfloor < n
+$$
+
+<Block id="algel-kereses-07-bekezdes-08">
+
+összeggel arányosan korlátozható. Ez $O(n)$ művelet. A rendezés közben $n-1$ kivétel történik, egyenként legfeljebb $O(\log n)$ süllyesztéssel. A legrosszabb idő $\Theta(n\log n)$, mert az összehasonlításos rendezés általános alsó korlátja is érvényes. Iteratív süllyesztéssel a rendezés állandó segédtárral megvalósítható.
+
+</Block>
+
+<Block id="algel-kereses-07-bekezdes-09">
+
+Ha minden kulcs egyenlő, a bemutatott süllyesztés az első szülő–gyerek ellenőrzésnél megáll. Ilyen bemeneten a rendezés lineáris marad, miközben a legrosszabb eseti garancia változatlan.
+
+</Block>
+
+### Próbáld ki a rendezést
+
+<Block id="algel-kereses-07-bekezdes-10">
+
+Lépj előre addig, amíg az első hatos véglegessé válik. A labor jelöli a végleges utótagot. Figyeld meg, hogy a következő visszasüllyesztés már csak a maradék részen történik.
+
+</Block>
+
+<Callout kind="definition" title="Melyik részen érvényes még a kupactulajdonság?">
+
+Kövesd a <Term name="Maximumkupac" variant="both">maximumkupac</Term> aktív részét. Minden kivételnél a gyökérben lévő maximum átkerül a végleges utótag elejére. A következő visszasüllyesztés már csak a rövidebb aktív részt járja be.
+
+</Callout>
+
+<SortingLab client:visible initial="heap" initialValues="6, 2, 4, 6, 1" />
+
+<ExamExample title="Melyik gyerekkel kell cserélni?">
+
+<Block id="algel-kereses-07-bekezdes-11">
+
+Az első gyökércsere után az aktív előtag $[1,6_b,4,2]$. Melyik gyerek kerül fel először, és kell-e még egy csere?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A két süllyesztési lépés">
+
+Először a nagyobbik gyerek, $6_b$ kerül a gyökérbe, a 4 az eredeti helyén marad. Az 1 így az 1. indexre kerül, ahol még van egy 2 kulcsú gyereke. Egy újabb csere után $[6_b,2,4,1]$ az aktív kupac, a $6_a$ pedig a végleges utótagban marad.
+
+</Reveal>
+
+## Alsó korlát az összehasonlításokra
+
+
+### 2.7. Alsó korlát az összehasonlításokra
+
+<Block id="algel-kereses-08-bekezdes-01">
+
+Három, A, B és C címkéjű csomagot kell tömeg szerint sorba rendezni. Minden tömeg különbözik. A mérleg egyszerre csak két csomagról mondja meg, melyik a könnyebb. A csomagok tömegét az algoritmus más módon nem ismeri meg.
+
+</Block>
+
+<Block id="algel-kereses-08-bekezdes-02">
+
+Elsőként mérjük össze B-t és C-t. A két különböző sorrendhez két ág tartozik, majd A helyét kell megtalálni. A következő fa mind a hat lehetséges bemenethez megadja, milyen címkesorrendben kell visszaadni a csomagokat.
+
+</Block>
+
+<Diagram kind="mermaid" title="Három csomag rendezési döntései" description="B és C összevetése megadja az első elágazást. Az adott ágon A-t helyezzük a már rendezett pár elé, közé vagy mögé. Hat különböző csomagsorrend jelenik meg a leveleken." code={"flowchart TD\n  R{\"B könnyebb C-nél?\"} -->|igen| L{\"A könnyebb B-nél?\"}\n  R -->|nem| H{\"A könnyebb C-nél?\"}\n  L -->|igen| L1[\"A, B, C\"]\n  L -->|nem| L2{\"A könnyebb C-nél?\"}\n  L2 -->|igen| L21[\"B, A, C\"]\n  L2 -->|nem| L22[\"B, C, A\"]\n  H -->|igen| H1[\"A, C, B\"]\n  H -->|nem| H2{\"A könnyebb B-nél?\"}\n  H2 -->|igen| H21[\"C, A, B\"]\n  H2 -->|nem| H22[\"C, B, A\"]"} />
+
+#### Miért kell minden sorrendhez saját levél?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Összehasonlítási döntési fa" variant="highlight">Összehasonlítási döntési fa</Term>. A levelek alsó korlátjából a fa magasságára következtess. A különböző kulcsok esete már elegendő a legrosszabb eset alsó korlátjához.
+
+</Callout>
+
+<Block id="algel-kereses-08-bekezdes-03">
+
+Rögzítsük, melyik címke melyik bemeneti helyet jelöli. A végrehajtás csak az összehasonlítások eredményétől függ. Egy levélben ezért ugyanazt a bemeneti helyekből álló sorrendet kell visszaadni minden odajutó bemenetre. Ha két eltérő relatív sorrend ugyanahhoz a levélhez jutna, legalább az egyiknél hibás lenne ez a rögzített kimenet.
+
+</Block>
+
+<Block id="algel-kereses-08-bekezdes-04">
+
+Különböző kulcsoknál $n!$ relatív sorrend lehetséges. Egy $h$ magasságú bináris fa legfeljebb $2^h$ levelet tartalmazhat. A $h$ itt az összehasonlítások maximális száma egy futásban. Így
+
+</Block>
+
+$$
+2^h\ge n!
+\qquad\Longrightarrow\qquad
+h\ge\left\lceil\log_2(n!)\right\rceil.
+$$
+
+| Csomagok száma | Lehetséges sorrendek | Legalább ennyi összehasonlítás kell a legrosszabb esetben |
+| --- | --- | --- |
+| 2 | 2 | 1 |
+| 3 | 6 | 3 |
+| 4 | 24 | 5 |
+| 5 | 120 | 7 |
+| 6 | 720 | 10 |
+
+<Block id="algel-kereses-08-bekezdes-05">
+
+A háromcsomagos fában vannak kétdöntéses bemenetek is. A hat különböző eredményhez azonban két döntés biztosan kevés, mert $2^2=4$.
+
+</Block>
+
+#### Miért lesz a becslés n log n?
+
+<Block id="algel-kereses-08-bekezdes-06">
+
+Az $n!$ szorzat első és utolsó tényezői közül legalább $\lceil n/2\rceil$ darab legalább $n/2$. Mindegyik tényező legfeljebb $n$. Ebből
+
+</Block>
+
+$$
+\left(\frac n2\right)^{\lceil n/2\rceil}\le n!\le n^n.
+$$
+
+<Block id="algel-kereses-08-bekezdes-07">
+
+Logaritmust véve a két oldal $\Theta(n\log n)$, tehát $\log_2(n!)\in\Theta(n\log n)$. Ez alsó korlát az összehasonlításos rendezések legrosszabb esetére. Az összefésüléses rendezés $O(n\log n)$ legrosszabb eseti felső korlátja mutatja, hogy ez a rend elérhető.
+
+</Block>
+
+<Block id="algel-kereses-08-bekezdes-08">
+
+A láda- és radixrendezés a kulcsok szerkezetét is használja. Ha a kulcsot például közvetlenül tömbindexként lehet használni, egy ilyen művelet több információt ad a lehetőségekről, mint egy kétágú összehasonlítás. A döntésfás alsó korlát hatóköre ezért az összehasonlításokra korlátozódik.
+
+</Block>
+
+<SourceLink id="algel-comparison-lower-bound-mit">Az összehasonlításos rendezés döntésfás alsó korlátja az MIT 6.006 ötödik előadásán.</SourceLink>
+
+<ExamExample title="Lehetséges hat mérés öt csomagra?">
+
+<Block id="algel-kereses-08-bekezdes-09">
+
+Egy eljárás minden ötcsomagos bemenetet legfeljebb hat összehasonlítással szeretne rendezni. A levélszám alapján dönts a lehetőségről.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A döntésfás ellenőrzés">
+
+Az öt csomaghoz $5!=120$ sorrend tartozik. Hat összehasonlítás legfeljebb $2^6=64$ levelet adhat. Így kell lennie olyan bemenetnek, amelyen legalább hét összehasonlítás szükséges. A számolás alsó korlátot bizonyít.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+
+## Ládarendezés
+
+
+### 2.8. Ládarendezés
+
+<Block id="algel-kereses-09-bekezdes-01">
+
+Hat csomag címkéje $[23_a,12,23_b,9,31,20]$. A címkén az egyesek számjegye jelöli az első feldolgozóállomást. Most az állomások száma szerint csoportosítunk, miközben az ugyanoda érkező csomagok sorrendjét megőrizzük.
+
+</Block>
+
+<Block id="algel-kereses-09-bekezdes-02">
+
+Az egyesek $0$ és $9$ közé esnek. A $k$ számjegyű csomag közvetlenül a $k$ sorszámú ládába kerül. A teljes rekordot vagy hivatkozását fűzzük a sor végére, így a két egyforma 23-as megkülönböztethető marad.
+
+</Block>
+
+| Láda | Rekordok beérkezési sorrendben | Darabszám | A kimeneti szakasz első indexe |
+| --- | --- | --- | --- |
+| 0 | 20 | 1 | 0 |
+| 1 | 31 | 1 | 1 |
+| 2 | 12 | 1 | 2 |
+| 3 | $23_a,23_b$ | 2 | 3 |
+| 4–8 | Üres | 0 | 5 |
+| 9 | 9 | 1 | 5 |
+
+<Diagram kind="mermaid" title="Az egyesek ládáinak kiolvasása" description="A nem üres ládák kiolvasási sorrendje 0, 1, 2, 3, 9. A 3-as ládában a két azonos címke beérkezési sorrendben áll. A kimenet 20, 31, 12, 23a, 23b, 9." code={"flowchart LR\n  A[\"0: 20\"] --> B[\"1: 31\"]\n  B --> C[\"2: 12\"]\n  C --> D[\"3: 23a, 23b\"]\n  D --> E[\"9: 9\"]"} />
+
+<Block id="algel-kereses-09-bekezdes-03">
+
+Az eredmény $[20,31,12,23_a,23_b,9]$. Az egyesek nemcsökkenő sorrendben vannak. A teljes címkék számsorrendjéhez a tízes helyiértéket is fel kell dolgozni.
+
+</Block>
+
+### Helyesség, stabilitás és költség
+
+<Block id="algel-kereses-09-bekezdes-04">
+
+Minden rekord pontosan egy ládába kerül. Növekvő ládasorszám szerint haladunk, így kisebb kulcsú rekord később már nem jöhet. Az egy ládába tartozó rekordokat ugyanabban a sorrendben olvassuk ki, amelyben betettük őket. Ez a stabilitás.
+
+</Block>
+
+<Block id="algel-kereses-09-bekezdes-05">
+
+Általánosan $n$ rekord és $b$ lehetséges kulcs esetén a ládák létrehozása és bejárása $\Theta(b)$, a rekordok elhelyezése és kiolvasása $\Theta(n)$. Az idő $\Theta(n+b)$, ha a láda címe és a sor végére fűzés állandó idejű. A sorokban tárolt rekordhivatkozásokkal a segédtár $\Theta(n+b)$. Ha $b=O(n)$, az idő lineáris. Két távoli, egyébként ritka kulcs miatt az összes közbenső láda fenntartása drága lehet.
+
+</Block>
+
+<Block id="algel-kereses-09-bekezdes-06">
+
+A ládák tartalmát folytonos kimeneti tömbben is elhelyezhetjük. Először megszámoljuk minden kulcs előfordulását. Az összes kisebb kulcs darabszámának összege megadja, honnan induljon az adott kulcs kimeneti szakasza. Ezután bemeneti sorrendben járunk végig, és minden kulcs következő szabad helyére tesszük a teljes rekordot. A táblázat utolsó oszlopa ezeket a kezdőhelyeket adja.
+
+</Block>
+
+<SourceLink id="algel-counting-radix-mit">Közvetlenül címzett sorok és stabil kiolvasás az MIT 6.006 ötödik előadásán.</SourceLink>
+
+<ExamExample title="A 3-as láda elfoglalja a helyét">
+
+<Block id="algel-kereses-09-bekezdes-07">
+
+Hová kerül a két 23-as rekord a kimeneti tömbben? Melyikük kapja a kisebb indexet, ha a következő szabad helyet bemeneti sorrendben töltjük?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A kezdőindex ellenőrzése">
+
+A 0, 1 és 2 kulcshoz összesen három rekord tartozik, ezért a 3-as láda a 3. indexnél kezdődik. A $23_a$ ezt a helyet kapja, a $23_b$ a következő, 4. indexet. Ez megőrzi az eredeti sorrendet.
+
+</Reveal>
+
+## Radixrendezés
+
+
+### 2.9. Radixrendezés
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Számjegymenet" variant="highlight">Számjegymenet</Term>. Kövess két elemet, amelynek az aktuális jegye azonos. Ha a relatív sorrendjük megfordult, a korábban feldolgozott jegyek információja elveszhet.
+
+</Callout>
+
+<Block id="algel-kereses-10-bekezdes-01">
+
+Most már a teljes címke szerint rendezzük a ládarendezés hat csomagját: $[23_a,12,23_b,9,31,20]$. Tízes alapban két számjegy elegendő. A 9-et 09-ként kezeljük, így a tízes számjegye nulla. Az LSD-változat az egyesektől halad a tízesek felé.
+
+</Block>
+
+| Menet | Rendezés szempontja | A teljes rekordok sorrendje |
+| --- | --- | --- |
+| Kezdés | Bemeneti sorrend | $23_a,12,23_b,09,31,20$ |
+| 1. | Egyesek | $20,31,12,23_a,23_b,09$ |
+| 2. | Tízesek | $09,12,20,23_a,23_b,31$ |
+
+<Diagram kind="mermaid" title="Két stabil számjegymenet" description="Az első menet az egyesek szerint hozza előre a húszast. A második menetben a húszas és a két huszonhármas ugyanabba a 2-es ládába kerül, ebben a sorrendben. A kilences vezető nullája miatt a végső sor elejére kerül." code={"flowchart TD\n  A[\"23a, 12, 23b, 09, 31, 20\"] -->|\"Egyesek\"| B[\"20, 31, 12, 23a, 23b, 09\"]\n  B -->|\"Tízesek\"| C[\"09, 12, 20, 23a, 23b, 31\"]"} />
+
+<Block id="algel-kereses-10-bekezdes-02">
+
+A második menetben a 20 és a két 23-as a 2-es ládába kerül. A 20 már az első menetben a 23-asok elé került, a 0 egyes számjegy miatt. A stabil tízesmenet megőrzi ezt a belső sorrendet.
+
+</Block>
+
+<Block id="algel-kereses-10-bekezdes-03">
+
+**Helyesség.** Az első menet után a rekordok az egyesük szerint rendezettek. Tegyük fel, hogy $t$ menet után az alsó $t$ számjegy már sorrendben van. A következő menet az új számjegyet teszi elsődlegessé. Egyenlő új számjegy mellett a stabil részrendezés megtartja az alsó $t$ számjegy sorrendjét, így már $t+1$ számjegy szerint rendezünk. A teljes kulcs akkor kerül sorrendbe, amikor minden helyiértéket feldolgoztunk.
+
+</Block>
+
+<Block id="algel-kereses-10-bekezdes-04">
+
+**Költség.** Ha $b\ge2$ az alap és $d$ a helyiértékek száma, egy menetben $b$ ládára és $n$ elhelyezésre van szükség. Állandó idejű számjegykinyeréssel és ládakezeléssel a futásidő $\Theta(d(n+b))$. A tár $\Theta(n+b)$, mert a ládák a menetek között újrahasználhatók. $K\ge1$ maximális kulcsnál $d=1+\lfloor\log_b K\rfloor$. Csak nullákat tartalmazó bemenethez egy menet is használható. Ha $d$ konstans és $b=O(n)$, a futásidő lineáris. Hosszabb kulcsoknál a menetek és a számjegykinyerés költsége külön számít.
+
+</Block>
+
+<SourceLink id="algel-counting-radix-mit">A legkisebb helyiértékkel kezdődő menet és a stabilitási feltétel az MIT 6.006 ötödik előadásán.</SourceLink>
+
+### Próbáld ki a számjegymeneteket
+
+<Block id="algel-kereses-10-bekezdes-05">
+
+A labor a hat csomag címkéjével indul. Az első lépésben ellenőrizd, hogy a 20 a két 23-as elé kerül. A másodikban figyeld meg a 2-es láda sorrendjét és a 9 vezető nulláját.
+
+</Block>
+
+<Callout kind="proof" title="Miért számít a stabilitás?">
+
+Az új számjegy dönti el, melyik ládába kerül a rekord. A ládán belül a <Term name="Stabil rendezés" variant="underline">stabil rendezés</Term> megőrzi az előző menet sorrendjét. Így a tízesük szerint egyező $20$ és $23$ közül továbbra is a 20 áll előbb.
+
+</Callout>
+
+<RadixSortLab client:visible initialValues="23, 12, 23, 9, 31, 20" />
+
+<ExamExample title="Mikor romlik el a teljes rendezés?">
+
+<Block id="algel-kereses-10-bekezdes-06">
+
+A tízesek menetében fordítsd meg a 2-es láda három rekordját, és a többi ládát olvasd ki változatlanul. Melyik két különböző kulcs sorrendje lesz hibás?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A nem stabil menet ellenpróbája">
+
+A 2-es láda helyes belső sorrendje $20,23_a,23_b$. Fordítva $23_b,23_a,20$ kerül a kimenetbe. Így a 20 a 23-asok mögé csúszik, és az egyenlő rekordok sorrendje is megfordul.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+
+## Ellenőrző feladatok
+
+
+### Ellenőrző feladatok — 1–3.
+
+<ExamExample title="1. Hiányzó kulcs rendezett tömbben">
+
+<Block id="algel-kereses-11-bekezdes-01">
+
+Keresd a 24-et a $[3,8,11,15,19,25,32,41]$ tömbben. Add meg a középindexeket és az üres intervallum két határát.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A keresés megoldása">
+
+A középindexek 3, 5 és 4. A 15 után $[4,7]$, a 25 után $[4,4]$ marad. A 19 túl kicsi, így a bal határ 5, a jobb 4. A tartomány üres.
+
+</Reveal>
+
+<ExamExample title="2. Inverziók és egyenlő kulcsok">
+
+<Block id="algel-kereses-11-bekezdes-02">
+
+Rendezd beszúrással az $[8_a,3,8_b,4]$ sorozatot. Hány eltolás történik, és melyik nyolcas marad előrébb?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az eltolások ellenőrzése">
+
+Az inverziók: $8_a$ a 3 előtt, $8_a$ a 4 előtt, $8_b$ a 4 előtt. A 3 beszúrásakor egy, a 4 beszúrásakor két eltolás történik. A $\gt$ feltétel miatt a két nyolcas sorrendje megmarad: $[3,4,8_a,8_b]$.
+
+</Reveal>
+
+<ExamExample title="3. Pivot és kupac ugyanazon a tömbön">
+
+<Block id="algel-kereses-11-bekezdes-03">
+
+A $[7,2,9,4]$ tömbön add meg az első Lomuto-felosztás eredményét. Külön számold ki a maximumkupacot, majd az első kivétel és süllyesztés utáni állapotot.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A két rendezési lépés ellenőrzése">
+
+A 4 pivot mellé a 2 kerül balra, a végső csere után $[2,4,9,7]$ a tömb. Alulról építve a kupac $[9,4,7,2]$. Az első kivételkor a 9 az utolsó helyre kerül. A 2 a 7-tel cserél visszasüllyesztéskor, így az aktív előtag $[7,4,2]$, a végleges utótag $[9]$.
+
+</Reveal>
+
+### Ellenőrző feladatok — 4–5.
+
+<ExamExample title="4. Stabil számjegymenetek">
+
+<Block id="algel-kereses-11-bekezdes-04">
+
+Alkalmazz két tízes alapú LSD radixmenetet a $[42,15,40,12]$ bemenetre. Írd fel mindkét menet végső sorrendjét.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A két számjegymenet ellenőrzése">
+
+Az egyesek szerint $[40,42,12,15]$ adódik. A második menetben az 1-es láda sorrendje 12, 15, a 4-es ládáé 40, 42. A teljes kimenet $[12,15,40,42]$.
+
+</Reveal>
+
+<ExamExample title="5. Elég tizenkét összehasonlítás?">
+
+<Block id="algel-kereses-11-bekezdes-05">
+
+Hét különböző kulcsot kell összehasonlításokkal rendezni. Elég minden bemeneten legfeljebb tizenkét összehasonlítás?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A levélszám ellenőrzése">
+
+A hét kulcsnak $7!=5040$ sorrendje van. Egy legfeljebb 12 döntés magas bináris fa legfeljebb $2^{12}=4096$ levelet ad. Így legalább egy bemenethez 13 vagy több összehasonlítás kell.
+
+</Reveal>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- A lineáris keresés rendezetlen tömbben is működik. A bináris keresés a rendezés miatt tudja kizárni a fél tartományt.
+- A rendezett kulcssorozat mellett a rekordazonosság is számít. A stabil változat egyező kulcsoknál megőrzi a korábbi sorrendet.
+- A pivot végleges helye mellett két rész marad feldolgozásra. A kupacból a maximum mindig a rendezett utótag elejére kerül.
+- Az összehasonlításos alsó korlát levélszámra épül. A radixrendezés a kulcs számjegyeiből számít ládacímeket.
+
+</Summary>
+
+### Szóbeli felkészülés
+
+<ExamExample title="Stabil menet a számjegyek között">
+
+<Block id="algel-kereses-12-bekezdes-01">
+
+Rendezd a $[52_a,21,52_b,24,50]$ rekordokat tízes alapú LSD radixrendezéssel. Magyarázd meg, miért kerül az 50 a két 52-es elé, és miért marad $52_a$ a másik 52 előtt.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A mintaválasz megnyitása">
+
+Az egyesek menetében $[50,21,52_a,52_b,24]$ adódik. A tízesek szerint a 2-es láda adja a 21 és 24 értéket. Az 5-ös ládában az előző sorrend marad: $50,52_a,52_b$. A végső tömb $[21,24,50,52_a,52_b]$. A stabil menet megtartja az eltérő egyesek sorrendjét is azonos tízes számjegy mellett.
+
+</Reveal>
+
+### Fejezetvégi kérdés

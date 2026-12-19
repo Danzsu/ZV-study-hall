@@ -1,0 +1,60 @@
+---
+import '../styles/site.css'
+import 'katex/dist/katex.min.css'
+import { withBase } from '../lib/site'
+import Icon from '../components/Icon.astro'
+
+interface Props { title: string; description?: string }
+const { title, description = 'BME VIK záróvizsga felkészítő jegyzetek' } = Astro.props
+---
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta name="robots" content="noindex">
+  <title>{title}</title>
+  <script is:inline>
+    document.documentElement.dataset.theme = localStorage.getItem('zv-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light')
+  </script>
+</head>
+<body data-base={withBase()}>
+  <header class="topbar">
+    <slot name="topbar">
+      <a class="brand" href={withBase()}><span class="brand-mark">ZV</span><span class="brand-name">ZV Study Hall</span></a>
+      <div class="topbar-spacer"></div>
+    </slot>
+    <div class="topbar-actions">
+      <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása">
+        <Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" />
+      </button>
+      <button class="btn icon pomo-btn" id="pomo-toggle" type="button" aria-label="Pomodoro és emlékeztetők" aria-expanded="false" aria-controls="pomo-panel">
+        <Icon name="tomato" /><span class="run-dot"></span>
+      </button>
+    </div>
+  </header>
+  <slot />
+
+  <div class="pomo-panel" id="pomo-panel" hidden>
+    <h2>Pomodoro</h2>
+    <p class="sub">A számláló a háttérben fut, nem kell figyelned. Hang és egy kis emlékeztető jelez, ha letelt.</p>
+    <div class="pomo-row"><label for="pomo-focus">Fókusz</label><select id="pomo-focus"><option value="25">25 perc</option><option value="45">45 perc</option><option value="50">50 perc</option></select></div>
+    <div class="pomo-row"><label for="pomo-break">Szünet</label><select id="pomo-break"><option value="5">5 perc</option><option value="10">10 perc</option></select></div>
+    <div class="pomo-row"><label for="pomo-sound">Hang</label><select id="pomo-sound"><option value="chime">Csengő</option><option value="arcade">8-bit</option><option value="soft">Halk koppanás</option><option value="off">Néma</option></select></div>
+    <div class="pomo-row"><label for="pomo-companion">Kompanyon-emlékeztetők</label><input class="switch" type="checkbox" id="pomo-companion" checked></div>
+    <div class="pomo-actions">
+      <button class="btn primary" id="pomo-start" type="button">Indítás</button>
+      <button class="btn" id="pomo-test-sound" type="button">Hang próba</button>
+      <button class="btn" id="pomo-preview" type="button">Emlékeztető</button>
+    </div>
+  </div>
+  <div class="companion-toast" id="companion-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    import '../scripts/theme'
+    import '../scripts/pomodoro'
+  </script>
+</body>
+</html>

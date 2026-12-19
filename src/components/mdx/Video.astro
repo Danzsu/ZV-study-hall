@@ -1,0 +1,14 @@
+---
+import assets from '../../data/assets.json'
+import { withBase } from '../../lib/site'
+const { assetId, title, transcript } = Astro.props
+const asset = (assets as Record<string, { src: string; mime: string; alt: string; width?: number; height?: number }>)[assetId]
+---
+{asset && (
+  <figure class="figure">
+    <video controls preload="metadata" playsinline width={asset.width} height={asset.height} aria-label={asset.alt}>
+      <source src={withBase(asset.src)} type={asset.mime}>
+    </video>
+    <figcaption>{title}{transcript && <> · <a href={`#${transcript}`}>Átirat</a></>}</figcaption>
+  </figure>
+)}

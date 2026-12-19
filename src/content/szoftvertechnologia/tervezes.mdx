@@ -1,0 +1,101 @@
+---
+title: "Architekturális és részletes tervezés"
+n: "04"
+order: 4
+minutes: 20
+objectives: ["Modulhatárt, szerződést és minőségi kompromisszumot indokolni."]
+---
+
+## 3.1 A döntések szintje
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Architekturális döntés" variant="highlight">Architekturális döntés</Term>. Minden alternatíva mellé írj mérhető következményt. Egy rajz bemutatja a szerkezetet, az értékeléshez az érintett minőségi jellemző is kell.
+
+</Callout>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-01">
+
+Az architektúra a rendszer szempontjából meghatározó elemeket, kapcsolataikat, környezetüket és alapvető döntéseiket rögzíti. A részletes tervezés az egyes elemek belső adatstruktúráit, algoritmusait, műveleti szerződéseit és hibajelzéseit határozza meg. Ugyanazt a rendszert több nézetből lehet leírni. Egy logikai nézetben komponensfelelősségek szerepelnek. Egy futási nézetben együttműködő folyamatok, hívások és várakozások látszanak. Egy telepítési nézet a futó elemeket infrastruktúrához rendeli.
+
+</Block>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-02">
+
+Az absztrakció a döntéshez szükséges tulajdonságokat emeli ki. Az információelrejtés a változékony döntést egy stabil interfész mögé teszi. A nagy kohézió összetartozó felelősségeket egyesít. A laza csatolás csökkenti, hány részletet kell a komponenseknek egymásról ismerniük. A függőség iránya látszódjon a terven, és legyen oka. A minőségi tulajdonságot jelenetben érdemes megadni: kiváltó inger és környezet, érintett elem, válasz és mérhető eredmény.
+
+</Block>
+
+## 3.2 Foglalási komponensek és szerződés
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-03">
+
+A felület kezeli a bemenetformátumot és az eredmény megjelenítését. A FoglalásiSzolgáltatás egyetlen műveletként koordinálja az üzleti ellenőrzést és a mentést. A JogosultságSzabály ellenőrzi az R3 feltételeit és az EszközTároló atomi foglalási műveletet biztosít. A mentés a foglalható állapot ellenőrzését és az aktív foglalás létrehozását egy egységben kezeli. Két sikeres párhuzamos kérés ellen adatbázis-kényszer vagy tranzakciós zárolási protokoll védi az R2 invariánst.
+
+</Block>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-04">
+
+Műveleti szerződés. A foglal(hallgató, eszköz, napok) bemenete azonosítható hallgató és eszköz, valamint egész napok. Sikerben a művelet egy tárolt aktív foglalás azonosítóját adja. Szabályhiba vagy ütközés esetén a művelet eredménye típusos elutasítás, és aktív foglalás nem jön létre. A részletes tervnek a hívók számára értelmezhető hibajelzéseket és a mentés részleges hibáinak kezelését is rögzítenie kell.
+
+</Block>
+
+<Callout kind="definition" title="Milyen állapot marad egy elutasítás után?">
+
+A <Term name="Műveleti szerződés">műveleti szerződés</Term> szerint ütközéskor a kérés típusos elutasítást ad. Ha egy eszközt már sikerült lefoglalni, mi maradhat a tárolóban a versengő kérés elutasítása után?
+
+</Callout>
+
+<Reveal title="Ellenőrizd a tárolt állapotot">
+
+A korábban sikeres foglalás marad aktív. Az elutasított kéréshez nem jön létre második aktív foglalás.
+
+</Reveal>
+
+## Megoldott vizsgafeladat
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-05">
+
+Két hallgató egyszerre lát egy eszközt szabadnak. Mindkét kliens külön „szabad?” kérést küld, és mindkettő „igen” választ kap. Mutasd meg, mi történhet, és adj javított tervet.
+
+</Block>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-06">
+
+**Megoldás.** Az A olvas, a B olvas, majd A és B külön-külön ment. Ha a két mentés között nincs közös védelem, egyidejűleg két aktív bejegyzés keletkezhet. A szerveroldali tárolási műveletben csak az egyik tranzakció foglalhatja le az eszközt. Az elutasított kérés üzleti ütközést kap. A plusz szinkronizáció késleltetést okozhat ütközésnél, ezért az R4 terhelési tesztben azonos eszközre irányuló kéréseket is mérünk.
+
+</Block>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-07">
+
+**Gyakori hiba.** A böngésző gombjának letiltását rendszerinvariánsnak tekinteni. A logikai rétegek száma és a telepített gépek száma két külön tervezési döntés.
+
+</Block>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-08">
+
+**Rövid vizsgaválasz.** Add meg a felelősséget, interfészt, függőséget és a választás minőségi hatását. A részletes tervben állíts ellenőrizhető szerződést a kritikus művelethez.
+
+</Block>
+
+<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-09">
+
+**Önellenőrzés.** A jogosultsági szabály heti gyakorisággal változik. Mi legyen a modulhatár? Megoldás. A szabály legyen külön, tesztelhető komponensben. A foglalási szolgáltatás stabil bemenetet és eredményt használhat akkor is, ha a szabály belső feltételei változnak.
+
+</Block>
+
+<Summary>
+
+- Az architektúra felelősségeket, kapcsolatokat és fontos döntéseket rögzít. A részletes terv a modulon belüli műveleteket és szerződéseket írja le.
+- A változékony döntést stabil interfész mögé lehet tenni. A szerződés tartalmazza a sikeres eredményt és a kezelendő hibák jelentését.
+- A párhuzamos foglalások invariánsát a szerver és az atomi tárolás védi. A tervezési döntés hatását a megfelelő terhelés mellett is mérni kell.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Hol kell érvényesülnie az egyetlen aktív foglalás invariánsának?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  Az atomi szerveroldali tárolásnál. Az atomi művelet vagy adatbáziskényszer a párhuzamos kérésekre is vonatkozik.
+</Reveal>

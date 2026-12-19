@@ -1,0 +1,77 @@
+---
+import Subject from '../../layouts/Subject.astro'
+import Pager from '../../components/Pager.astro'
+import GlossaryData from '../../components/GlossaryData.astro'
+import { mdxComponents } from '../../components/mdx'
+import { glossaryOf, noteModule, tocOf } from '../../lib/content'
+import { SUBJECTS, subjectArt, topicHref } from '../../lib/site'
+
+export function getStaticPaths() {
+  return SUBJECTS.map(subject => ({ params: { subject: subject.slug }, props: { subject } }))
+}
+
+const { subject } = Astro.props
+const intro = subject.hasIntro ? noteModule(subject.slug, '_intro') : undefined
+const Intro = intro?.default
+const minutes = subject.topics.reduce((sum, t) => sum + t.minutes, 0)
+const terms = glossaryOf(subject.slug).length
+const toc = [
+  { id: 'mi-ez', text: 'Mi ez az oldal?' },
+  { id: 'temakorok', text: 'Témakörök' },
+  { id: 'abrak', text: 'Hogyan olvasd az ábrákat?' },
+  ...(intro ? tocOf(intro) : []),
+]
+---
+<Subject subject={subject} current="index" title={`${subject.title} – ZV Study Hall`} toc={toc}>
+  <header class="topic-hero art-bg" style={subjectArt(subject)}>
+    <div class="topic-hero-card">
+      <p class="eyebrow">BME VIK záróvizsga · Bevezető</p>
+      <h1 data-pagefind-meta="title">{subject.title}</h1>
+      <p class="meta"><span>{subject.topics.length} témakör</span>{minutes > 0 && <span>Kb. {Math.round(minutes / 60)} óra olvasás</span>}<span>{terms} fogalom a fogalomtárban</span></p>
+    </div>
+  </header>
+
+  <article class="prose">
+    <h2 id="mi-ez"><span class="badge">00</span>Mi ez az oldal?</h2>
+    <p>{subject.blurb}</p>
+    <p>Minden témakör egy oldal: az elejétől a végéig végiggörgethető, közben példák, kidolgozott vizsgafeladatok és interaktív ábrák segítenek. Oldalt mindig az aktuális témakör tartalomjegyzéke látszik, a végén pedig a fogalomtár gyűjti össze a fogalmakat.</p>
+
+    <h2 id="temakorok"><span class="badge">01</span>Témakörök</h2>
+    <div class="topic-map wide">
+      {subject.topics.map(t => (
+        <a href={topicHref(subject.slug, t.slug)}><span class="num">{t.n}</span><b>{t.title}</b>
+          <small>{[t.minutes > 0 && `Kb. ${t.minutes} perc`, t.labs > 0 && `${t.labs} interaktív példa`].filter(Boolean).join(' · ') || ' '}</small></a>
+      ))}
+      <a href={topicHref(subject.slug, 'fogalomtar')}><span class="num">Aa</span><b>Fogalomtár</b><small>{terms} fogalom egy helyen</small></a>
+    </div>
+
+    <h2 id="abrak"><span class="badge">02</span>Hogyan olvasd az ábrákat?</h2>
+    <p>Az oldalon néhány visszatérő elemmel találkozol. Ezek jelentése mindig ugyanaz:</p>
+    <div class="legend wide" data-pagefind-ignore="all">
+      <div>
+        <p class="demo">Egy <span class="term-demo first">kiemelt fogalom</span> és <span class="term-demo">később</span>.</p>
+        <h3>Fogalmak</h3>
+        <p>Az első előfordulás kiemelt, a későbbiek pontozott aláhúzást kapnak. Vidd fölé az egeret a definícióért, kattints a fogalomtárért.</p>
+      </div>
+      <div>
+        <div class="mini-story" aria-hidden="true"><i></i><i></i></div>
+        <h3>Léptethető ábra</h3>
+        <p>Görgetésre az ábra a helyén marad, a lépések mellette futnak. A „Léptetés kézzel” gombbal saját tempóban is végigmehetsz.</p>
+      </div>
+      <div>
+        <div class="callout" style="margin:0 0 .55rem;padding:.45rem .7rem"><div class="callout-title" style="margin:0;font-size:.9rem">Definíció, tétel, tipp</div></div>
+        <h3>Keretes blokkok</h3>
+        <p>A kék keret definíció vagy tétel, a sárga vizsgatipp. Alattuk gyakran lenyitható a megoldás – előbb próbáld meg magad.</p>
+      </div>
+      <div>
+        <div class="exam" style="margin:0 0 .55rem;padding:.5rem .7rem"><span class="tag" style="margin:0">Vizsgakérdés</span></div>
+        <h3>Kidolgozott vizsgafeladat</h3>
+        <p>ZV-típusú feladat megoldással, gyakori hibákkal és rövid vizsgaválasszal. Az interaktív laborokban magad is léptetheted a példát.</p>
+      </div>
+    </div>
+
+    {Intro && <Intro components={mdxComponents} />}
+    <Pager subject={subject} current="index" />
+  </article>
+  <GlossaryData subject={subject.slug} />
+</Subject>

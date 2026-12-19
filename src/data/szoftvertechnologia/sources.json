@@ -1,0 +1,176 @@
+[
+ {
+  "id": "szoftvertechnologia-k1",
+  "title": "Kari felkészülési tematika",
+  "author": "BME VIK",
+  "url": "https://www.vik.bme.hu/kepzes/mesterk%C3%A9pz%C3%A9s/jelentkez%C3%A9s/354.html"
+ },
+ {
+  "id": "szoftvertechnologia-k2",
+  "title": "Mérnökinformatikus BSc képzési program (2026)",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/document/7990/original/BSc_Info_K%C3%83%C2%A9pz%C3%83%C2%A9si_program_HU_2026.pdf#page=26"
+ },
+ {
+  "id": "szoftvertechnologia-k3",
+  "title": "Mérnökinformatikus BSc felmenő mintatanterv 2022-től",
+  "author": "BME VIK",
+  "url": "https://www.vik.bme.hu/page/1267/"
+ },
+ {
+  "id": "szoftvertechnologia-k4",
+  "title": "Záróvizsgák, 2026/27. őszi félév",
+  "author": "BME TMIT",
+  "url": "https://hsnlab.tmit.bme.hu/zarovizsgak"
+ },
+ {
+  "id": "szoftvertechnologia-k5",
+  "title": "A 2026/27. tanév módosított időbeosztása",
+  "author": "BME",
+  "url": "https://etk.bme.hu/document/3238/original/2026_2027_tanev_idobeosztasa_mod2.pdf#page=3"
+ },
+ {
+  "id": "szoftvertechnologia-k6",
+  "title": "BSc záróvizsga és MSc felvételi – 2026. június",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/hir/3642-bsc-bprof-zarovizsga-msc-felveteli-informacio"
+ },
+ {
+  "id": "szoftvertechnologia-k8",
+  "title": "BMEVIMIAB04 tantárgyi adatlap",
+  "author": "BME EduInfó",
+  "url": "https://eduinfo.bme.hu/subjects/BMEVIMIAB04"
+ },
+ {
+  "id": "szoftvertechnologia-k9",
+  "title": "VIMIAB04 tantárgyi oldal",
+  "author": "BME MIT",
+  "url": "https://www.mit.bme.hu/targyak/VIMIAB04"
+ },
+ {
+  "id": "szoftvertechnologia-s1",
+  "title": "Unified Modeling Language, v2.5.1",
+  "author": "OMG",
+  "url": "https://www.omg.org/spec/UML/2.5.1/PDF"
+ },
+ {
+  "id": "szoftvertechnologia-s2",
+  "title": "ISTQB CTFL Syllabus v4.0.1",
+  "author": "ISTQB",
+  "url": "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf"
+ },
+ {
+  "id": "szoftvertechnologia-s3",
+  "title": "The Scrum Guide (2020)",
+  "author": "Ken Schwaber és Jeff Sutherland",
+  "url": "https://scrumguides.org/scrum-guide.html"
+ },
+ {
+  "id": "szoftvertechnologia-s4",
+  "title": "Software Engineering Body of Knowledge – források",
+  "author": "IEEE Computer Society",
+  "url": "https://www.computer.org/education/bodies-of-knowledge/software-engineering/topics"
+ },
+ {
+  "id": "szoftvertechnologia-s5",
+  "title": "RFC 2119 – Normatív követelménykifejezések",
+  "author": "RFC Editor",
+  "url": "https://www.rfc-editor.org/rfc/rfc2119"
+ },
+ {
+  "id": "szoftvertechnologia-s6",
+  "title": "RFC 8174 – A BCP 14 nagybetűs kulcsszavai",
+  "author": "RFC Editor",
+  "url": "https://www.rfc-editor.org/rfc/rfc8174"
+ },
+ {
+  "id": "szoftvertechnologia-k10",
+  "title": "BME VIK · BSc záróvizsga és MSc felvételi, 2026. november 4-i kari prezentáció, PDF 6. o.",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/document/8297/original/MSc%20program%20BME%20VIK%202026%20osz.pdf#page=6"
+ },
+ {
+  "id": "szoftvertechnologia-k11",
+  "title": "BME VIK · A 2026. őszi BSc záróvizsga / MSc felvételi előkészítő tanfolyam ütemezése.",
+  "author": "BME VIK",
+  "url": "https://vik.bme.hu/hir/3724-bsc-zarovizsga-msc-felveteli-elokeszito-tanfolyam"
+ },
+ {
+  "id": "szoftvertechnologia-b1",
+  "title": "BME IIT, Balla Katalin · MSc felvételi előkészítő, 2022. december 1., 1. rész, 71 oldalas PDF. Életciklus, követelmények, tervezés, tesztelés. Felhasználótól kapott fájl.",
+  "author": "BME IIT / Balla Katalin"
+ },
+ {
+  "id": "szoftvertechnologia-b2",
+  "title": "BME IIT, Balla Katalin · MSc felvételi segédanyagok, Szoftvertechnológia, 2022 ősz, 6 oldalas PDF és párhuzamos DOCX. Minőségi profil, műszaki és támogató folyamatok, folyamatfejlesztés.",
+  "author": "BME IIT / Balla Katalin"
+ },
+ {
+  "id": "szoftvertechnologia-b3",
+  "title": "BME IIT, Balla Katalin · MSc felvételi előkészítő, 2022. december 1., 2. rész, 53 oldalas PDF és párhuzamos DOCX. Agilitás, kockázat, konfiguráció, modellalapú folyamatfejlesztés.",
+  "author": "BME IIT / Balla Katalin"
+ },
+ {
+  "id": "szoftvertechnologia-b4",
+  "title": "BME IIT · Szoftver technológia UML feladatgyűjtemény és megoldások, 2017, két 149 oldalas PDF és a megoldás DOCX-változata. Feladatformátumok és diagramtípusok.",
+  "author": "BME IIT"
+ },
+ {
+  "id": "szoftvertechnologia-b5",
+  "title": "Szofttech összefoglaló · 35 oldalas képalapú PDF és a csatolt szöveges DOCX. Kiegészítő UML- és folyamatnézőpontok.",
+  "author": "Felhasználó által átadott összefoglaló"
+ },
+ {
+  "id": "szoftvertechnologia-b6",
+  "title": "Szoftvertechnológia jegyzet – Záróvizsga · csatolt DOCX. Kiegészítő áttekintés a követelményektől a konfiguráció- és minőségmenedzsmentig.",
+  "author": "Felhasználó által átadott jegyzet"
+ },
+ {
+  "id": "szoftvertechnologia-b7",
+  "title": "NASA Software Engineering Handbook · többfeltételes követelmények és MC/DC, 7.21.",
+  "author": "NASA",
+  "url": "https://swehb.nasa.gov/spaces/SWEHBVD/pages/102695692/7.21%2B-%2BMulti-condition%2BSoftware%2BRequirements"
+ },
+ {
+  "id": "szoftvertechnologia-b8",
+  "title": "American Society for Quality · a PDCA-ciklus és alkalmazása.",
+  "author": "American Society for Quality",
+  "url": "https://asq.org/quality-resources/pdca-cycle"
+ },
+ {
+  "id": "szoftvertechnologia-d1",
+  "title": "NASA · Earned Value Management Tutorial. PV, EV, AC és az ütemezési, illetve költségmutatók.",
+  "author": "NASA",
+  "url": "https://www.nasa.gov/ocfo/ppc-corner/evm/tutorial/"
+ },
+ {
+  "id": "szoftvertechnologia-d2",
+  "title": "NIST · Structured Testing: A Software Testing Methodology Using the Cyclomatic Complexity Metric. A független utak és a vezérlési gráf fogalmi forrása.",
+  "author": "NIST",
+  "url": "https://www.nist.gov/publications/structured-testing-software-testing-methodology-using-cyclomatic-complexity-metric"
+ },
+ {
+  "id": "szoftvertechnologia-bme-folyamatszabvanyok",
+  "title": "Rendszertervezés és integráció – folyamatmodellek és szabványok",
+  "author": "BME MIT",
+  "url": "https://regiweb.mit.bme.hu/data/migrate/oktatas/targyak/10019/VIMIMA11_RTI_01_Bevezetes.pdf#page=9"
+ },
+ {
+  "id": "szoftvertechnologia-sei-cmmi-dev",
+  "title": "CMMI for Development v1.3, CMU/SEI-2010-TR-033",
+  "author": "Carnegie Mellon SEI",
+  "url": "https://insights.sei.cmu.edu/documents/853/2010_005_001_15287.pdf"
+ },
+ {
+  "id": "szoftvertechnologia-iso-szabvanyterkep",
+  "title": "ISO/IEC JTC 1/SC 7 szabványtérkép",
+  "author": "ISO/IEC",
+  "url": "https://www.iso.org/files/live/sites/isoorg/files/developing_standards/who_develops_standards/docs/ISO_IEC_JTC%201_SC%207%20Brochure.pdf#page=21"
+ },
+ {
+  "id": "szoftvertechnologia-iso-9001",
+  "title": "ISO 9001 – Quality management systems",
+  "author": "ISO",
+  "url": "https://www.iso.org/iso-9001-quality-management.html"
+ }
+]

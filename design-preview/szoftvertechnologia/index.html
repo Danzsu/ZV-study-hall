@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Szoftvertechnológia – ZV Study Hall</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem('zv-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light');</script>
+  <link rel="preload" href="../assets/fonts/tiny5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="topic" data-topic="index" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Tartalomjegyzék"></aside>
+
+    <main class="main">
+      <div class="main-inner">
+        <header class="topic-hero st-hero">
+          <div class="topic-hero-card">
+            <p class="eyebrow">BME VIK záróvizsga · Szoftvertechnológia</p>
+            <h1>Szoftvertechnológia</h1>
+            <p class="meta"><span>10 témakör</span><span>Kb. 6 óra olvasás</span><span>Fogalomtárral</span></p>
+          </div>
+        </header>
+
+        <article class="prose">
+          <h2 id="mi-ez"><span class="badge">00</span>Mi ez az oldal?</h2>
+          <p>Felkészülési jegyzet a BME VIK írásbeli záróvizsga Szoftvertechnológia-témaköreihez. Minden témakör egy oldal: az elejétől a végéig végiggörgethető, közben példák, kidolgozott vizsgafeladatok és léptethető ábrák segítenek.</p>
+          <p>Nem kell sorban haladnod, de a témakörök egymásra épülnek: a folyamatmodellek után a követelmények, a tervezés és az UML következik, a végén a tesztelés és a menedzsment.</p>
+
+          <h2 id="temakorok"><span class="badge">01</span>Témakörök</h2>
+          <div class="topic-map wide">
+            <a href="#"><span class="num">01</span><b>Vizsgahatár és források</b><small>Kb. 10 perc</small></a>
+            <a href="folyamatmodellek.html"><span class="num">02</span><b>Fejlesztési folyamatok és modellek</b><small>Kb. 20 perc · léptethető ábra</small></a>
+            <a href="#"><span class="num">03</span><b>Követelménykezelés és specifikáció</b><small>Kb. 20 perc</small></a>
+            <a href="#"><span class="num">04</span><b>Architekturális és részletes tervezés</b><small>Kb. 20 perc</small></a>
+            <a href="#"><span class="num">05</span><b>Objektumorientált modellezés és UML</b><small>Kb. 35 perc · ábrák</small></a>
+            <a href="#"><span class="num">06</span><b>Verifikáció, validáció és tesztelés</b><small>Kb. 35 perc · interaktív lab</small></a>
+            <a href="#"><span class="num">07</span><b>Projekt-, minőség- és konfigurációmenedzsment</b><small>Kb. 25 perc · kritikus út</small></a>
+            <a href="#"><span class="num">08</span><b>Folyamatfejlesztés</b><small>Kb. 20 perc</small></a>
+            <a href="#"><span class="num">09</span><b>Ábrás feladatbank</b><small>Kb. 60 perc · 11 feladat</small></a>
+            <a href="#"><span class="num">10</span><b>Mélyítő jegyzet és vizsgaműhely</b><small>Kb. 90 perc</small></a>
+            <a href="fogalomtar.html"><span class="num">Aa</span><b>Fogalomtár</b><small>Minden fogalom egy helyen</small></a>
+          </div>
+
+          <h2 id="abrak"><span class="badge">02</span>Hogyan olvasd az ábrákat?</h2>
+          <p>Az oldalon néhány visszatérő elemmel találkozol. Ezek jelentése mindig ugyanaz:</p>
+          <div class="legend wide">
+            <div>
+              <p class="demo">Egy <span class="term first" data-term="v-modell">kiemelt fogalom</span> és <span class="term" data-term="v-modell">később</span>.</p>
+              <h3>Fogalmak</h3>
+              <p>Az első előfordulás kiemelt, a későbbiek pontozott aláhúzást kapnak. Vidd fölé az egeret a definícióért, kattints a fogalomtárért.</p>
+            </div>
+            <div>
+              <div class="mini-story" aria-hidden="true"><i></i><i></i></div>
+              <h3>Léptethető ábra</h3>
+              <p>Görgetésre az ábra a helyén marad, a lépések mellette futnak. A „Léptetés kézzel” gombbal saját tempóban is végigmehetsz.</p>
+            </div>
+            <div>
+              <div class="callout" style="margin:0 0 .55rem;padding:.45rem .7rem"><div class="callout-title" style="margin:0;font-size:.9rem">Kérdés a szövegben</div></div>
+              <h3>Callout és megoldás</h3>
+              <p>A kék keret gondolkodtató kérdés, a sárga vizsgatipp. Alatta lenyitható a megoldás – előbb próbáld meg magad.</p>
+            </div>
+            <div>
+              <div class="exam" style="margin:0 0 .55rem;padding:.5rem .7rem"><span class="tag" style="margin:0">Vizsgakérdés</span></div>
+              <h3>Kidolgozott vizsgafeladat</h3>
+              <p>Valódi ZV-típusú feladat, megoldással, gyakori hibákkal és rövid vizsgaválasszal.</p>
+            </div>
+          </div>
+
+          <h2 id="segitseg"><span class="badge">03</span>Miben segít, és miben nem?</h2>
+          <p>A jegyzet a kari tételkörre szabott összefoglaló: az előadások és gyakorlatok anyagát, a vizsgán visszatérő feladattípusokat és a hozzájuk tartozó fogalmakat gyűjti össze. Gyakorló kvízek nincsenek benne, azokhoz külön program tartozik.</p>
+
+          <nav class="pager" aria-label="Témakörök közti lapozás">
+            <span></span>
+            <a class="next" href="#"><small>Első témakör →</small>01 Vizsgahatár és források</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+---
+title: "Két- és háromrétegű információs rendszerek"
+n: "05"
+order: 5
+minutes: 26
+objectives: ["Azonosítsd a felület, a tartományi szabály és a tartós állapot felelősét."]
+---
+
+## Felelősség, függés és telepítés
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Felelősségi határ" variant="highlight">Felelősségi határ</Term>. Rajzold fel a logikai függést és utána a fizikai telepítést. Az, hogy két komponens azonos gépen fut, nem indokolja a felelősségeik összevonását.
+
+</Callout>
+
+A megjelenítés a bemenetet fogadja és az eredményt mutatja. Az alkalmazási logika a használati eset lépéseit szervezi, a tartományi logika az üzleti szabályokat érvényesíti. Az adatkezelési oldal megvalósítja a tartós állapot írását és olvasását. A <Term name="Logikai réteg">réteg</Term> (layer) logikai felelősségi határ. A <Term name="Fizikai szint">fizikai szint</Term> (tier) külön telepített vagy folyamatközi határon elérhető egység. Három logikai réteg is futhat kevesebb fizikai egységben. Vizsgán add meg, melyikről állítasz valamit: a rajzon az üzleti felelősség helyét és a kommunikációs határt jelöld. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-m10">[M10]</SourceLink>
+
+A BME AUT diasora két logikai rétegnél a felületet és az adathozzáférési réteget (DAL) választja szét. A DAL olvas és ment, a felület kezeli a bevitelt és a megjelenítést. Az egyszerű példában a szükséges üzleti szabály valamelyik meglévő komponensbe kerül. Három logikai rétegnél külön üzleti logikai réteg (BLL) kerül a felület és a DAL közé. Az üzleti szabályok és folyamatok a BLL-ben érvényesülnek. Külön fizikai telepítésben tipikus két szint a kliens és az adatbázis-kiszolgáló, három szint pedig a kliens, az alkalmazáskiszolgáló és az adatbázis-kiszolgáló. <SourceLink id="sztech-b13">[B13]</SourceLink> <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-t2">[T2]</SourceLink>
+
+<Diagram kind="mermaid" title="9. ábra. Két és három logikai réteg" description="Két rétegnél a felület az adathozzáférési réteget használja. Három rétegnél a két felület közös üzleti rétegen át éri el a DAL-t. Az adattárat az adathozzáférési réteg kezeli." code={"flowchart TB\n  subgraph TWO[\"Két logikai réteg\"]\n    A[\"Felület A / B\"] --> D[\"Adathozzáférési réteg\"]\n  end\n  D --> T[\"Adattár\"]\n  subgraph THREE[\"Három logikai réteg\"]\n    C[\"Felület A\"] --> S[\"Közös üzleti réteg\"]\n    E[\"Felület B\"] --> S\n    S --> L[\"Adathozzáférési réteg\"]\n  end\n  L --> U[\"Adattár\"]"} />
+
+Két fizikai szintnél kevesebb a kommunikációs közbenső pont, így egyszerűbb lehet egyetlen kliensfajtájú rendszert telepíteni. Ha az üzleti szabály a kliensben él, új klienssel duplikálódhat. Ha tárolt eljárás tartalmazza, közösíthető, de erősebb kötést vállalunk az adatbázis technológiájához és sémájához. Külön üzleti rétegben a szabály több felületről is felhasználható. A DAL szerződésének megtartásával a tartós tárolás részletei cserélhetők. A közbeiktatott fizikai szint új hibapont, és távoli telepítésnél hálózati késleltetést, verziózási és üzemeltetési feladatot hoz. <SourceLink id="sztech-m10">[M10]</SourceLink>
+
+## Megoldott példa. Kedvezmény és készletfoglalás
+
+<Block id="sztech-retegek-bekezdes-01">
+
+A szabály szerint legalább 5 darabnál 10% kedvezmény jár. Egységár 1 200 Ft, készlet 8 darab. A kliens 5 darabot kér. A szolgáltatás először érvényesíti, hogy a darabszám pozitív. Ezután foglalható készletet ellenőriz, és az árazás lépéseit rögzíti.
+
+</Block>
+
+$$
+B=5\cdot 1200=6000,\quad K=0{,}10\cdot 6000=600,\quad F=B-K=5400 \text{ Ft}
+$$
+
+Egy sikeres foglalással 3 darab marad. Ha az ellenőrzés és a készletmódosítás között egy másik kérés is foglalhatna, a párhuzamos foglalások logikáját egy atomi műveletben vagy DB-tranzakcióval védd. A konkrét adatbázis-protokoll részlete az Adatbázisok tárgyhoz kapcsolódik. Az első kliens és egy másik felület ugyanazt a szolgáltatást hívhatja. Az adatbázis csak a szolgáltatásnak adja a tartós műveletet. <SourceLink id="sztech-b4">[B4]</SourceLink>
+
+<Callout kind="definition" title="Melyik felelősség marad, ha új kliens érkezik?">
+
+A <Term name="Logikai réteg">logikai réteg</Term> felelősséget jelöl. Gondold végig, melyik egység számolja ki a kedvezményt, ha a böngészős kliens mellett parancssoros kliens is használja ugyanazt a rendelési szolgáltatást.
+
+</Callout>
+
+<Reveal title="Ellenőrizd a kliens és a szolgáltatás szerepét">
+
+A szolgáltatás üzleti logikája ugyanaz marad. A két kliens a saját felületét kezeli, és ugyanattól a szolgáltatástól kapja az árat.
+
+</Reveal>
+
+<Diagram kind="mermaid" title="10. ábra. A rendelés foglalási szekvenciája" description="Öt darab foglalása sikeres, a készlet 8-ról 3-ra csökken, a szolgáltatás 5400 forintos árat ad." code={"sequenceDiagram\n  participant C as Kliens\n  participant S as Rendelési szolgáltatás\n  participant D as Készlettár\n  C->>S: Foglal(5)\n  Note over S: 5400 Ft\n  S->>D: Foglal, ha van legalább 5\n  Note over D: 8 → 3\n  D-->>S: siker\n  S-->>C: siker, 5400 Ft"} />
+
+Adathozzáférési kitekintés: ADO.NET esetén a kapcsolat, parancs és olvasó elkülönült szerepeket visz. A DbProviderFactory családazonos kapcsolatot, parancsot és paramétert adhat. A provider konkrét SQL-dialektusát és paraméterezési szabályait ettől még kezelni kell. Az erőforrásokat using segítségével rendezetten szabadítjuk fel. A felhasználói értékeket paraméterként add át. A minta vizsgakapcsolata az Abstract Factory és a rétegek szerepe. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-b12">[B12]</SourceLink>
+
+## Futtatható C#-minta. Két kliens és egy közös rendelési szolgáltatás
+
+```csharp
+using System;
+
+interface IStock { bool TryReserve(int quantity); }
+
+sealed class MemoryStock : IStock
+{
+    private readonly object gate = new object();
+    private int available = 8;
+
+    public bool TryReserve(int quantity)
+    {
+        lock (gate)
+        {
+            if (quantity <= 0 || available < quantity) return false;
+            available -= quantity;
+            return true;
+        }
+    }
+}
+
+sealed class Reservations
+{
+    private readonly IStock stock;
+
+    public Reservations(IStock stock) { this.stock = stock; }
+
+    public string Reserve(int quantity)
+    {
+        if (quantity <= 0) return "Érvénytelen mennyiség";
+        decimal rate = quantity >= 5 ? 0.90m : 1m;
+        decimal total = 1200m * quantity * rate;
+        if (!stock.TryReserve(quantity)) return "Nincs készlet";
+        return string.Format("{0:F0} Ft", total);
+    }
+}
+
+static class Program
+{
+    static void Main()
+    {
+        var service = new Reservations(new MemoryStock());
+        Console.WriteLine("Web, 5 db: " + service.Reserve(5));
+        Console.WriteLine("Kliens, 4 db: " + service.Reserve(4));
+        Console.WriteLine("Kliens, 2 db: " + service.Reserve(2));
+    }
+}
+```
+
+<Block id="sztech-retegek-bekezdes-02">
+
+Kimeneti sorrend 5400 Ft, Nincs készlet, 2400 Ft. A készlet állapota 8 → 3 → 3 → 1. A memóriaimplementációban a vizsgálat és a foglalás ugyanazon lock alatt történik. Távoli vagy több kiszolgálópéldányos rendszerben az atomi foglalást az egyetlen közös készletforrás biztosítja. A két kliens az egyetlen programban két hívási helyet szemléltet.
+
+</Block>
+
+<Block id="sztech-retegek-bekezdes-03">
+
+**Gyakori hiba.** Attól, hogy három projektbe osztottuk a kódot, még nem állapítható meg a fizikai szintek száma. A kliensben megkettőzött kedvezmény üzleti szabály.
+
+</Block>
+
+<Summary>
+
+Két logikai rétegnél a felület és az adathozzáférés különül el. Három logikai rétegnél közös üzleti réteg kerül közéjük. Az árazást ebben érdemes érvényesíteni, ha több felületnek is ugyanazt a szabályt kell követnie. A fizikai szintek száma attól függ, hol futnak ezek a komponensek.
+
+</Summary>
+
+## Két forrásmodell. Kliens–szerver és logikai rétegek
+
+A csatolt, információs rendszerekről szóló előadás kétrétegű példájában az alkalmazások közvetlenül használják a megosztott adatbázist. A háromrétegű példában az alkalmazás és az adatbázis közé kerül a tartomány. Az alkalmazás a kliensnek szükséges külső nézetet használja, a tartomány a fogalmi modellt és az üzleti szabályokat hordozza, az adattár a belső fizikai sémát kezeli. Az AUT másik, UI–DAL–BLL szóhasználatú példája logikai komponenseket nevez meg. A vizsgaválaszban nevezd meg, melyik bontást rajzolod, és külön add meg, mely egységek futnak más folyamatban vagy más gépen. <SourceLink id="sztech-c5">[C5, 7–16., 20. o.]</SourceLink> <SourceLink id="sztech-b13">[B13]</SourceLink>
+
+A nagyobb példában a DAL elfedi az adattár implementációját. A szolgáltatásinterfész egy használati esethez ad stabil belépési pontot. A munkafolyamat a műveletek sorrendjét vezényli, az üzleti komponensek az egyes szabályokat alkalmazzák, az üzleti entitások a tartomány állapotát hordozzák. Külső fizetési vagy szállítási rendszerhez külön kliens, az előadás szóhasználatával szolgáltatásügynök tartozhat. <SourceLink id="sztech-c5">[C5, 17–19. o.]</SourceLink>
+
+<Diagram kind="mermaid" title="5A. ábra. Egy rendelés külső nézete, fogalmi modellje és belső adatsémája. Saját ábra." description="A külső nézet két tételt és végösszeget mutat. A fogalmi modell rendelést, tételeket és árképzési szabályt tartalmaz. A tárolási séma rendelés- és tételrekordokat használ." code={"flowchart TD\n  A[\"Külső nézet · 2 tétel és végösszeg\"] --> B[\"Fogalmi modell · rendelés, tételek, árképzés\"]\n  B --> C[\"Belső reprezentáció · rendelés- és tételrekordok\"]"} />
+
+<ExamExample title="Rétegek és szintek száma">
+
+Egy asztali alkalmazás egy folyamatban futtatja a felületet, az üzleti logikát és a DAL-t. Az adatbázis külön gépen van. Később az üzleti logika és a DAL külön alkalmazásszerverre kerül. Hány logikai réteg és hány fizikai szint látható a két változatban?
+
+<Reveal title="Megoldás">
+
+Három logikai réteg mindkét változatban. Először két fizikai szint van, a kliens és az adatbázis-kiszolgáló. A második elhelyezés három fizikai szintet ad, a kliens, az alkalmazáskiszolgáló és az adatbázis-kiszolgáló már külön egység.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Eltérő kedvezményhatár két kliensen">
+
+A telefonos és az asztali kliens egyaránt 5 darabtól ad 10% kedvezményt, de az egyik frissítés után 4 darabtól számol. Milyen szerkezeti változás csökkenti a hibát? Mi marad a felületen és a DAL-ban?
+
+<Reveal title="Megoldás">
+
+A kedvezményszabályt egy közös üzleti komponens számítsa ki, a két kliens a szolgáltatást hívja. A felület beolvassa a mennyiséget és megjeleníti az árat, a DAL a készlet és a rendelés tartós adatait kezeli. A kedvezményhatár tesztelhető a szolgáltatás szerződésén át. Például 1 200 Ft-os egységárnál 4 darab 4 800 Ft, 5 darab pedig 5 400 Ft.
+
+</Reveal>
+
+</ExamExample>
+
+**Önellenőrzés.** Mikor rejthet el a DAL egy oszlopátnevezést, és mi változik, ha az azonosító jelentése is megváltozik?
+
+<Reveal title="Az önellenőrzés megoldása">
+
+Ha az adatbázis egy tételtábla oszlopát átnevezi, és a DAL változatlan tartományi szerződést biztosít, a kliens számára az átnevezés elrejthető. Ha megváltozik a felületnek átadott termékazonosító jelentése, a szerződés és több réteg is érintett lehet.
+
+</Reveal>
+
+## Önellenőrzés megoldással
+
+<Block id="sztech-retegek-bekezdes-04">
+
+A fenti sikeres foglalás után a második kliens 4 darabot kér. Hol derül ki az eredmény és milyen állapot marad? A szolgáltatás a tartós foglalási művelet eredményéből látja, hogy 3 darab kevés. A kérés elutasított, a készlet 3 marad. Ha ugyanettől a kezdőállapottól 2 darabot kérne, sikeres lenne 2 400 Ft-ért, és 1 darab maradna.
+
+</Block>
+
+<ExamExample title="Írásbeli gyakorlókérdés">
+
+Sikeres ötdarabos foglalás után marad 3 darab. Mennyit foglalhat a program a négy darabot kérő, teljes egészében végrehajtandó kérésre?
+
+<Reveal title="Megoldás">
+
+Nullát, a készlet 3 marad. A készlettár a kért mennyiséget együtt vizsgálja és módosítja. Részfoglalásra nincs szabály.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-c5" />
+- <SourceLink id="sztech-b13" />
+- <SourceLink id="sztech-b4" />
+- <SourceLink id="sztech-m10" />
+- <SourceLink id="sztech-t2" />
+- <SourceLink id="sztech-b7" />
+- <SourceLink id="sztech-b12" />
+
+</Sources>
