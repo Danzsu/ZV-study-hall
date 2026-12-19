@@ -1,0 +1,141 @@
+---
+title: "Fejlesztési folyamatok és modellek"
+n: "01"
+order: 2
+minutes: 20
+objectives: ["Modellt választani a követelmények stabilitása és a fő kockázat alapján."]
+---
+import BurndownStory from '../../components/BurndownStory.astro'
+
+## 1.1 Tevékenység, eredmény, visszacsatolás
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-01">
+
+A szoftverfolyamat szerepeket, tevékenységeket, munkatermékeket és döntési pontokat kapcsol össze. A specifikáció megadja, milyen szolgáltatást milyen korlátokkal kell nyújtani. A tervezés felosztja a felelősségeket és definiálja az együttműködést. Az implementáció működő kódot és konfigurációt állít elő. A verifikáció és validáció bizonyítékot ad a megfelelésre és alkalmasságra. Üzembe állításkor a termék használatba kerül, evolúciókor hibához, megváltozott igényhez vagy környezethez alkalmazkodik. A munkatermék lehet például szabálylista, komponensmodell, build, tesztbizonyíték vagy kiadási jegyzék.
+
+</Block>
+
+## 1.2 Modellválasztás
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-02">
+
+Vízesés. Az előre elkülönített fázisokat eredmények és átadási pontok kapcsolják össze. A modell könnyíti a formális jóváhagyást és a mérföldköves tervezést. Az integráció és a felhasználói visszajelzés későbbi lehet, ezért a változó igény költséges. A gyakorlatban a hibák visszalépést vagy módosításkezelést igényelhetnek.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-03">
+
+V-modell. A specifikáció és a tervezés szintjeihez előre hozzárendeli az ellenőrzés szintjeit. Üzleti igény ↔ elfogadási teszt, rendszerkövetelmény ↔ rendszerteszt, komponensek közötti terv ↔ integrációs teszt, részletes komponensszerződés ↔ komponensteszt. Az elv a teszttervezés korai indítása és a kétoldali megfeleltetés.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-04">
+
+Spirális modell. Egy körben megállapítjuk a célokat és opciókat, elemezzük és csökkentjük a fő kockázatokat, fejlesztjük és értékeljük az eredményt, majd megtervezzük a következő kört. Bizonytalan olvasóeszköznél először olvasási próba és integrációs prototípus ad adatot. A kör terjedelmét a maradó kockázat alakítja.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-05">
+
+Iteratív fejlesztés. Ugyanazt a megoldást újra megvizsgáljuk és javítjuk, például a már működő keresés rangsorát finomítjuk. Inkrementális fejlesztés. Használható képességek épülnek egymásra, például a keresés után a foglalás, majd a lemondás. Egy projekt lehet mindkettő. A prototípus elsődleges célja egy kérdés tisztázása. Eldobható prototípus esetén az éles implementáció külön készül.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-06">
+
+Agilis megközelítés. Rövid visszacsatolási körök, működő szállítmány és folyamatos alkalmazkodás viszi előre a fejlesztést. A Scrum felelősségeket, eseményeket és munkatermékeket rendel az empirikus működéshez. A Product Owner a termékértékért és a Product Backlog kezeléséért felel, a Developers elkészíti az Inkrementumot, a Scrum Master a Scrum használatát és a csapat eredményességét segíti. A Sprint Review a termék és a továbblépés közös vizsgálata, a Retrospective a működés javítására szolgál. XP például a tesztvezérelt fejlesztést és a folyamatos integrációt hangsúlyozza. Kanbanban a folyamatot láthatóvá tesszük, a folyamatban lévő munka korlátozásával segítjük az áramlást.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-07">
+
+A Daily Scrum a Developers 15 perces eseménye a Sprint minden munkanapján. A Sprint Goal felé haladást vizsgálja és a következő munkát tervezi. A Definition of Done az Inkrementumra vonatkozó közös minőségi feltétel. Egy tétel elfogadási kritériumai ezzel szemben a konkrét tétel elvárt működését mondják meg. Példa. A lemondás elfogadási feltétele a foglalás inaktívvá válása és az előzmény megőrzése. A Definition of Done előírhatja az ehhez tartozó teszt sikerét és az átvizsgált módosítást.
+
+</Block>
+
+<Callout kind="definition" title="Mihez társítunk integrációs tesztet?">
+
+A <Term name="V-modell" variant="highlight">V-modellben</Term> a teszteset tervezését a hozzá tartozó fejlesztési eredménnyel kezdjük. A foglalási szolgáltatás és a tároló közötti interfész szerződését melyik tesztszinten érdemes együtt kipróbálni?
+
+</Callout>
+
+<Reveal title="Ellenőrizd a tesztszintet">
+
+Integrációs teszttel. Két együttműködő komponens közötti üzenetváltást ellenőrzünk. Egy komponens önálló szabálya komponensteszttel ellenőrizhető. Az elfogadási teszt azt vizsgálja, hogy a megoldás teljesíti-e az érintettekkel egyeztetett üzleti elfogadási feltételeket.
+
+</Reveal>
+
+## Burndown és a hátralévő munka
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Burndown diagram" variant="highlight">Burndown diagram</Term>. Ha a vonal emelkedik, külön számold a befejezett munkát, az új tételeket és az újrabecslést. A nettó eltérésből önmagában nem következik az ok.
+
+</Callout>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-burndown">
+
+A vízszintes tengelyen a napok, a függőlegesen a pillanatnyilag hátralévő munka becslése szerepel. A mérés mértékegysége lehet például pont vagy óra. A célvonal egy egyszerű referencia. A tényleges vonal összetett becslésektől, új munkától és elkészült tételektől függ. A Scrum Guide a burndownt a követés egyik használható gyakorlataként említi.
+
+**Példa.** Egy 4 napos sprint 16 ponttal indul. Az első nap 4 pontnyi munka kész, a második nap 2 pont kész, de 5 pontnyi új munka kerül be. A harmadik és negyedik napon 7, illetve 8 pont kész.
+
+| Nap vége | 0 | 1 | 2 | 3 | 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Hátralévő munka egyenletes referenciája | 16 | 12 | 8 | 4 | 0 |
+| Mért hátralévő munka | 16 | 12 | 15 | 8 | 0 |
+
+<BurndownStory />
+
+A második nap nettó változása 3 pont növekedés, mert $12-2+5=15$. A vonal ezért eredményes munka mellett is emelkedhet. Ezen a ponton a következő két nap átlagában 7,5 pontot kellene befejezni változatlan terjedelem mellett. A csapat ezt és az új feladat szükségességét ellenőrzi a Sprint céljához képest. Egyetlen emelkedésből nem következik az emelkedés oka.
+
+<SourceLink id="szoftvertechnologia-s3">Scrum Guide 2020, Sprint</SourceLink>
+
+</Block>
+
+## Megoldott vizsgafeladat
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-08">
+
+Egy határidős demonstrációra el kell készülnie az eszközlistának, a foglalási szabályok hetente változnak, a külső olvasó kompatibilitása kérdéses. Milyen pályát választanál?
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-09">
+
+**Megoldás.** Az olvasót kockázatvezérelt prototípussal mérném fel, konkrét sikerfeltétellel (például húsz mintakártyából mindet kétszer felismerje). Az első inkrementum készletlista, a második foglalás, a harmadik lemondás. A foglalási szabályt rövid iterációkban pontosítanám a könyvtárossal, a demonstrációhoz pedig elfogadási feltételeket rendelnék. Az inkrementumok szállítási sorrendjét az érték, az első prototípus témáját a kockázat indokolja.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-10">
+
+**Gyakori hiba.** Az iteráció ütemének megadását összetéveszteni az inkrementum tartalmával. További hiba a prototípus napi működésre alkalmas minőségének feltételezése.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-11">
+
+**Rövid vizsgaválasz.** Külön definiáld a modelleket, majd nevezd meg, hol érkezik a visszajelzés, mi indítja a következő lépést, és milyen projektkockázatra ad választ.
+
+</Block>
+
+<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-12">
+
+**Önellenőrzés.** A foglalás működik, de egy zajos helyszínen a visszajelzés nehezen észlelhető. A visszajelzés átdolgozása melyik megközelítést példázza? Megoldás. Iteráció, mert meglévő képesség minősége vagy kialakítása változik. Külön új képesség, például lemondás hozzáadása inkrementum lenne.
+
+</Block>
+
+<Summary>
+
+- A fejlesztési folyamat feladatokat, eredményeket és visszacsatolást szervez. A modellválasztásnál vizsgáld a követelmények változását és a legdrágább bizonytalanságot.
+- Iteratív munkában visszatérünk korábbi döntésekhez, inkrementális szállításnál működő részekkel bővítjük a terméket. A kettő egy projektben együtt is használható.
+- A prototípus konkrét bizonytalanságot vizsgál. A próba után dönts a megtartásáról és a további ellenőrzésről.
+
+</Summary>
+
+<ExamExample title="Vizsgakérdés">
+  Melyik lépés szolgálja közvetlenül a külső olvasó technológiai kockázatának feltárását?
+</ExamExample>
+
+<Reveal title="Megoldás">
+  Korai próba szintetikus kártyákkal. A korai célzott prototípus mérhető bizonyítékot ad a kompatibilitásról.
+</Reveal>

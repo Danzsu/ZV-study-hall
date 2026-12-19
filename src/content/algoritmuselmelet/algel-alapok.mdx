@@ -1,0 +1,282 @@
+---
+title: "Matematikai alapok (BSZ2)"
+n: "01"
+order: 1
+minutes: 45
+objectives: ["Megkülönböztetni a halmazt, a tömböt, a részhalmazt és a részsorozatot.","Felismerni, hogy a rendezés a kulcsot hasonlítja, a stabilitás pedig az egyenlő kulcsú rekordokra vonatkozik.","Megkülönböztetni a szükséges és az elégséges feltételt.","Azonosítani a ciklusinvariáns és az indukció szerepét algoritmusokban.","Ciklusok és felezések lépésszámát képlettel megadni."]
+---
+
+import { PascalLab } from '@/components/dynamic-programming-labs'
+
+## Halmazok, tömbök és sorrend
+
+
+### Mikor számít a hely és az ismétlődés?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Résztömb" variant="highlight">Résztömb</Term>. Írj fel példának három azonos értéket külön pozíciókra. Ellenőrizd, hogy a feladat értékeket vagy pozíciókat választ, és számít-e a sorrend.
+
+</Callout>
+
+A $\{4,1,4\}$ halmaz két eleme 1 és 4. A $[4,1,4]$ tömb három pozícióból áll. A két 4-es külön helyen áll, ezért a rendezés és a keresés külön rekordként kezelheti őket. Egy rendezett párban $(i,j)$ az első és a második koordináta szerepe eltér. A dinamikus programozás táblájában például külön kérdés az első szöveg $i$ betűje és a második szöveg $j$ betűje.
+
+Részhalmaz választásakor azt rögzítjük, mely elemek kerülnek be. <Term name="Részsorozat" variant="underline">Részsorozatnál</Term> pozíciókat választunk növekvő sorrendben, és közben átugorhatunk elemeket. Résztömbnél az összes kiválasztott pozíció egymás mellett van. Az $[5,2,7,9]$ tömbben az $[5,7,9]$ részsorozat. Az $[7,5]$ sorrend nem állítható elő pozíciók kihagyásával.
+
+Az unió összegyűjti a két halmaz elemeit, a metszet a közös elemeket tartalmazza. Két halmaz diszjunkt, ha üres a metszetük. Pontos lefedésnél a kiválasztott halmazok uniója a teljes alaphalmaz, és a kiválasztott halmazok páronként diszjunktak. Ha A, B és C a három elem, akkor $\{A,B\}$ és $\{C\}$ pontosan lefedi őket. A $\{A,B\}$ és $\{B,C\}$ választás B-t kétszer fedi.
+
+### Kulcs, rendezés és intervallum
+
+Egy rekordban a név és a pontszám együtt mozoghat, miközben csak a pontszám alapján hasonlítunk. Stabil rendezésnél két azonos pontszámú rekord egymáshoz képest megtartja a bemeneti sorrendet.
+
+A $[l,r]$ zárt indexintervallum mindkét végét tartalmazza. Elemek száma $r-l+1$, ha $l\le r$. A $[l,r)$ jobb oldalon nyílt, elemszáma $r-l$. A bináris keresés képletét mindig a választott intervallumhoz igazítsd. Ha zárt tartományban $m$ túl kicsi, az új bal határ $m+1$.
+
+<ExamExample title="Pozíciók és egyenlő kulcsok">
+
+Az A, B és C rekord kulcsa sorrendben 3, 1, 3. Milyen a stabil rendezett sorrend? Megkapható-e az A, C pár az eredeti tömb részsorozataként?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A rendezett sorrend B, A, C. Az A és C rekord azonos kulcsú, ezért A előbb marad. Az eredeti tömbből az első és harmadik pozíció kiválasztásával megkapjuk A, C-t.
+
+</Reveal>
+
+## Bizonyítás, indukció és invariáns
+
+
+### Egyirányú állítás és ekvivalencia
+
+A $P\Rightarrow Q$ állításban $P$ elegendő $Q$-hoz, $Q$ pedig szükséges $P$-hez. A megfordítás külön állítás. Ha egy gráf fa, akkor összefüggő. Egy háromszög megmutatja, hogy összefüggő gráfban lehet kör. A „pontosan akkor” mindkét irány bizonyítását igényli.
+
+Egy „minden $x$-re” állítás megcáfolásához egyetlen ellenpélda elég. Egy „létezik $x$” állításhoz egy működő példát megadhatunk tanúként. Redukciónál azt kell igazolni, hogy az átalakítás után az IGEN válasz pontosan ugyanazokon a bemeneteken következik be.
+
+### Mit tudunk minden iteráció előtt?
+
+<Callout kind="definition" title="Ciklusinvariáns">
+
+A <Term name="Ciklusinvariáns" variant="both">ciklusinvariáns</Term> olyan állítás, amely egy rögzített ponton minden iterációnál igaz.
+
+</Callout>
+
+<Callout kind="proof" title="Helyesség három lépésben">
+
+1. Az első iteráció előtt teljesül.
+2. Egy iteráció után is teljesül, ha előtte igaz volt.
+3. Az invariáns és a kilépési feltétel együtt kiadja az elvárt eredményt.
+
+</Callout>
+
+A termináláshoz külön mutass olyat, ami minden iterációban csökken és nem mehet egy határ alá, például a bináris keresés jelöltjeinek számát. Az indukció hasonlóan épül fel. Az alaphelyzetet igazoljuk, majd az előző, szükség esetén az összes kisebb esetre vonatkozó feltevésből jutunk az aktuálisra.
+
+### Miért lehet biztonságos egy mohó döntés?
+
+Csereérvnél veszünk egy optimális megoldást. Ha a mohó választás hiányzik belőle, megmutatjuk, hogyan tehető bele úgy, hogy a megoldás megengedett maradjon és a költsége se romoljon. Kruskalnál egy él hozzáadása kört hozhat létre. A kör megfelelő másik élének törlésével ismét fát kapunk.
+
+<ExamExample title="A rendezett rész és a teljes tömb">
+
+Beszúrásos rendezés közben az első $i$ rekord már rendezett. Miért kevés ez az állítás a helyességhez? Mivel egészítenéd ki?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Rögzíteni kell, hogy a rendezett rész az eredeti első $i$ rekordot tartalmazza minden előfordulással együtt. Különben egy hibás program akár el is dobhatna egy rekordot, miközben a megmaradtak rendezettek.
+
+</Reveal>
+
+## Összegek, logaritmus és leszámlálás
+
+
+### Egy ciklusból összeg
+
+Ha a külső ciklus változója $i$ az 1-től $n$-ig fut, a belső ciklus pedig pontosan $i$ lépést végez, az összlépésszám $\sum_{i=1}^{n} i=n(n+1)/2$. Hasznos megkülönböztetni ezt attól az esettől, amikor a belső ciklus mindig $n$-szer fut. Ott a lépésszám $n^2$.
+
+Felezésnél $k$ lépés után a kezdeti méret legfeljebb $n/2^k$, ha lefelé kerekítünk. Ahhoz, hogy legfeljebb 1 maradjon, $2^k\ge n$ elegendő. Ez indokolja a $\log_2 n$ nagyságrendet. A szinteken növekvő $1+2+4+\dots+2^h$ összeg $2^{h+1}-1$, amit az összeg kétszereséből kivonással kapunk.
+
+A $\log_2(n^3)=3\log_2 n$ azonosságban a 3 állandó szorzó. Más rögzített, egynél nagyobb alapra áttérve szintén állandó szorzót kapunk. A növekedési sorrendben a polinomiális kitevőt viszont meg kell tartani, például $n^2$ és $n^3$ különböző nagyságrend.
+
+### Rendezési kimenetek és Pascal
+
+$n$ különböző kulcs sorrendjeinek száma $n!$. Ha egy összehasonlítás két kimenetű, egy $h$ mélységű döntési fa legfeljebb $2^h$ levéllel tudja a lehetséges bemeneti sorrendeket elkülöníteni. Ezért a legrosszabb esetben legalább $\lceil\log_2(n!)\rceil$ összehasonlítás kell.
+
+Ha csak $k$ elemet választunk ki és a választás sorrendje mindegy, a számuk $\binom{n}{k}$. Egy rögzített elem szerint két egymást kizáró eset van. Benne van a választásban, ekkor $k-1$ hely marad, vagy kimarad, ekkor még $k$ helyet töltünk ki. Ez adja a Pascal-átmenetet.
+
+<Callout kind="theorem" title="Pascal-azonosság">
+
+Ha $1\le k<n$, akkor $\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$. A sor két szélén $\binom{n}{0}=\binom{n}{n}=1$.
+
+</Callout>
+
+A táblán figyeld meg, hogy a két előző sorbeli értékből hogyan keletkezik a következő cella. Keresd meg például, hányféleképp választhatsz két elemet négyből.
+
+<PascalLab client:visible />
+
+<ExamExample title="Hat sorrend, két összehasonlítás">
+
+Elég lehet-e minden bemeneten legfeljebb két összehasonlítás három különböző rekord rendezésére?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Nem. A hat bemeneti sorrendhez hat levél kell, két összehasonlítás viszont legfeljebb négy levelet ad. Ezért legalább az egyik bemeneten három összehasonlításra van szükség.
+
+</Reveal>
+
+### Párosítások számának megadása
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Párosítás" variant="highlight">Párosítás</Term>. Előbb jelöld, melyik csúcsnak választasz párt. Ha végül a párokat felsorolod, az él két végpontjának és a párok sorrendjének felcserélése nem ad új megoldást.
+
+</Callout>
+
+<Block id="bsz2-algel-szamlalas-parositasok">
+
+Egy $2n$ megkülönböztetett csúcsú teljes gráf tökéletes párosítását úgy számlálhatjuk, hogy egy rögzített csúcs párját $2n-1$ módon választjuk. A maradék részfeladat ugyanez két csúccsal kevesebbel. A szorzat $(2n-1)(2n-3)\dotsm 1=(2n)!/(2^n n!)$. A sorrendes felsorolásban minden párnak két sorrendje van, és a párok sorrendje is tetszőleges. Négy számozott csúcs esetén ezért három tökéletes párosítás van.
+
+Teljes páros gráfban $k$ élű párosításhoz válassz $k$ csúcsot a két oldalról, majd egy bijekciót közöttük. Öt és négy csúcsú osztály esetén a kétélű párosítások száma $\binom{5}{2}\binom{4}{2}2!=120$. Ha két megkülönböztetett színosztály között kell tökéletes párosítást létrehozni, mindkét oldal teljesen ki van választva, így az azonos méretű osztályoknál $n!$ lehetőség marad.
+
+<SourceLink id="bsz2-mit-diszkret-matematika">BME MIT, diszkrét matematikai tananyag</SourceLink>
+
+</Block>
+
+#### Rögzített rész és sorrend nélküli csoport
+
+<Block id="bsz2-algel-szamlalas-csoportokra-bontas">
+
+**Csoportosítás.** Két külön elem címzettje rögzített, és hat külön elemet szabadon oszthatunk két címzett között. Minden szabad elem két független választást ad, ez $2^6=64$ kiosztás. Ha a két címzettnek pontosan három-három szabad elem kell, elegendő az egyik címzett három elemét kijelölni. Ez $\binom{6}{3}=20$ választás.
+
+**Rendezett blokkok.** Kilenc külön számot három azonos hosszú, megkülönböztetett blokkba rendezünk úgy, hogy minden blokk belül növekvő. Elsőre három értéket választunk kilencből, másodikra hármat hatból, utána a maradék mind a harmadikba kerül. A blokkok belső sorrendjét a kiválasztott halmaz rögzíti, ezért $\binom{9}{3}\binom{6}{3}=1680$ megoldás. Ugyanez $9!/(3!)^3$.
+
+</Block>
+
+### Várható költség és amortizált költség
+
+A várható költséghez meg kell adni, mely esetek milyen valószínűek. Ha fele eséllyel 2, fele eséllyel 8 műveletet végzünk, akkor a várható költség $2/2+8/2=5$. Egyenletes hasításnál a várt lánchosszt a kulcsok számából és a rekeszek számából becsüljük.
+
+Az <Term name="Amortizált költség" variant="highlight">amortizált becslés</Term> egy teljes műveletsor összköltségét osztja szét. Az elemeket egyesével szúrjuk be. Amikor a tömb megtelik, megduplázzuk a kapacitását. A költöztetések száma $1+2+4+\dots$. Az összeg lineárisan nő a beszúrások számával, így a beszúrás amortizált költsége konstans.
+
+## Számábrázolás, számjegyek és maradék
+
+
+### A hányados és a maradék két külön információ
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Kongruencia" variant="highlight">Kongruencia</Term>. A táblában a próba irányát és a körbefordulást külön írd fel. Az azonos maradék csak a kezdőhelyet rögzíti.
+
+</Callout>
+
+Ha $x$ nemnegatív egész és $m>0$, akkor $x=qm+r$, ahol $q=\lfloor x/m\rfloor$ és $0\le r<m$. Például $47=6\cdot7+5$, tehát $47\bmod 7=5$. Egy hasítótábla használhatja az ötös rekeszt. Azonos maradék mellett több kulcs ugyanabba a rekeszbe kerülhet.
+
+A nulladik hely a legkisebb helyiérték. A $b$ alapú számrendszer $k$. számjegye $\lfloor x/b^k\rfloor\bmod b$. A 604 tízes számrendszerbeli tízese 0. A radixrendezésnél ez ugyanúgy számjegy, mint a 4 vagy a 6.
+
+### Mit jelent a bemenet mérete?
+
+A pozitív egész $W$ kettes számrendszerbeli <Term name="Bemenethossz" variant="both">hossza</Term> $\lfloor\log_2 W\rfloor+1$. A 8 például négy bittel írható le, a 16 öttel. Ha egy táblázatban minden kapacitásnak külön oszlop van 0-tól $W$-ig, az oszlopok száma $W+1$. Ezért egy $O(nW)$ hátizsák-algoritmus a kapacitás értékében polinomiális, miközben a kapacitás bitjeinek számában a futásideje exponenciális is lehet. Ezt a különbséget fejezi ki a pszeudopolinomiális jelző.
+
+<SourceLink id="bsz2-bme-bemenethossz">Példák a bemenethosszon alapuló becslésre a BME-jegyzetben</SourceLink>
+
+<ExamExample title="Mi nő a duplájára?">
+
+Hasonlítsd össze a $W=32$ és $W=64$ kapacitást. Mennyivel nő a bináris leírás és a hátizsáktábla szélessége?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A bináris leírás hosszához egy bit adódik. A szélesség 33-ról 65-re nő, vagyis 32 új oszlop keletkezik.
+
+</Reveal>
+
+## Gyökeres fák, rekurzió és állapotok
+
+
+### Ugyanaz a fa három nézőpontból
+
+A gyökér mélysége 0. Egy csúcs mélysége a gyökértől vezető út éleinek száma. A <Term name="Famagasság" variant="highlight">fa magassága</Term> a legnagyobb mélység. Egy csúcs részfája magát a csúcsot és minden leszármazottját tartalmazza. Bináris fánál csúcsonként legfeljebb két gyerek van. Teljesen kitöltött $h$ magasságú bináris fában $2^{h+1}-1$ csúcs van. Láncalakú $n$ csúcsú bináris fa viszont $n-1$ magas.
+
+**Számold az éleket R-től.** A betű mellett a csúcs mélysége áll. B-ig egy élen jutsz el, C-ig az A csúcson át kettőn. Mindkettő levél. A hosszabb út adja a fa magasságát, ezért az eredmény 2.
+
+<Diagram kind="mermaid" layout="compact" title="Fa különböző mélységű levelekkel" description="A gyökér R, mélysége 0. Gyerekei A és B, mindkettő mélysége 1. A egyetlen gyereke C, mélysége 2. A levelek B és C. A leghosszabb gyökérből induló út R, A, C. Két éle van, így a fa magassága 2." code={"graph TD\n  R[\"R · 0\"] --- A[\"A · 1\"]\n  R --- B[\"B · 1\"]\n  A --- C[\"C · 2\"]"} />
+
+Az alak és a rendezési feltétel külön tulajdonság. Keresőfában a bal és jobb részfára vonatkozó kulcsfeltétel segít kiválasztani, merre keresünk. Kupacban a szülő és a gyerek összehasonlítása teszi könnyen elérhetővé a szélsőértéket. A kupac alakfeltétele teszi lehetővé a hézagmentes tömbtárolást.
+
+### Egy probléma több hívással és egy táblázattal
+
+Rekurzióban minden ágon legyen olyan alaphelyzet, amelyhez a kisebb problémák sorozata eljut. Összefésülésnél a két fél munkájához hozzáadjuk az egyesítés lineáris költségét. Ha két ág ugyanahhoz az állapothoz jut, az állapot eredménye egyszer is kiszámítható és elmenthető. Táblázattal olyan sorrendet válassz, amelyben a képlet által használt cellák már rendelkezésre állnak.
+
+<ExamExample title="A jobb felső cella még üres">
+
+A táblázat minden cellája a közvetlenül balra és a közvetlenül fölötte álló cellától függ. A felső sor és a bal szélső oszlop adott. Használható-e a soronkénti, balról jobbra haladó kitöltés?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Igen. A felső szomszéd egy korábban elkészült sorban van, a bal oldali szomszédot ugyanabban a sorban már kiszámoltuk.
+
+</Reveal>
+
+## Tanúk, redukciók és optimalizálási feladatok
+
+
+### IGEN–NEM kérdés és tanú
+
+A döntési feladat egy IGEN–NEM kérdést tesz fel, például van-e a gráfban legalább $k$ csúcsból álló klikk. A keresési változat felsorol egy ilyen csúcshalmazt. Az optimalizálási változat a legnagyobb elemszámú klikk méretét vagy magát a klikket kéri. A <Term name="Tanú" variant="underline">tanú</Term> egy konkrét csúcslista. Ellenőrzéskor vizsgáld meg, hogy a listában legalább $k$ különböző gráfcsúcs szerepel-e ismétlés nélkül, és minden kiválasztott pár között van-e él.
+
+A P osztály feladatai determinisztikusan polinomiális időben eldönthetők. Az NP osztály IGEN eseteihez létezik a bemenet hosszában polinomiális méretű tanú, amely polinomiális időben ellenőrizhető. Az NP-teljességhez az NP-tagságon felül az NP-nehézséget is meg kell mutatni.
+
+### Merre mutasson a redukció?
+
+A <Term name="Polinomiális redukció" variant="highlight">polinomiális redukció</Term> jelölése $A\le_p B$. Ez azt jelenti, hogy egy $A$-beli bemenetet polinomiális időben $B$ megfelelő bemenetévé alakítunk, az IGEN válasz mindkét irányú megtartásával. Ha $B$-hez van gyors döntőalgoritmus, abból így $A$-hoz is kapunk gyors döntőalgoritmust. Ha $A$ már ismerten NP-nehéz, ezzel az iránnyal bizonyítjuk $B$ NP-nehézségét.
+
+**Kövesd a nyilakat lefelé.** Az első nyílnál az $f$ függvény polinomiális időben átalakítja a bemenetet. A másodiknál B döntését olvasod le. Ha B elutasítja az átalakított példányt, A is elutasítja az eredetit.
+
+<Diagram kind="mermaid" layout="compact" title="Döntési feladat megoldása redukcióval" description="Az A feladat x bemenetéből az f függvény polinomiális időben előállítja a B feladat f(x) bemenetét. B döntőalgoritmusa erre válaszol. A válasza pontosan akkor igen, ha B válasza igen. Ha B válasza nem, A példányát is elutasítjuk." code={"graph TD\n  Input[\"A: x\"] -->|\"Átalakítás\"| Decide[\"B: f(x)\"]\n  Decide -->|\"Igen / nem\"| Answer[\"A válasza\"]"} />
+
+<ExamExample title="Független halmazból klikk">
+
+Legyen $G$ egyszerű, irányítatlan gráf. Hogyan alakítanád át a „van legalább $k$ csúcsú független halmaz?” kérdést klikk-kérdéssé?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Képezzük a komplementer gráfot. Két különböző csúcs pontosan akkor lesz szomszédos benne, ha $G$-ben nem szomszédos. Így ugyanaz a csúcshalmaz $G$-ben pontosan akkor független, ha a komplementerben klikk. A $k$ változatlan. Az összes rendezetlen csúcspár átvizsgálásával az átalakítás polinomiális.
+
+</Reveal>
+
+### Korlátok és közelítés
+
+Értékmaximalizáláskor egy ismert megengedett megoldás értéke alsó korlát az optimumra. Elágazás és korlátozás során egy ág felső korlátja megmondja, mennyit érhet az abban az ágban található legjobb megoldás. Ha ez legfeljebb a már megtalált érték, az ág elhagyható az optimumérték keresésekor.
+
+Minimalizáláskor egy kétszeres közelítési garancia jelentése $\text{ALG}\le 2\cdot\text{OPT}$. A metrikus utazóügynök-problémában a háromszög-egyenlőtlenség szerint egy köztes csúcs kihagyása nem növeli a távolságot. Ez indokolja a megduplázott feszítőfából kapott séta rövidítését.
+
+## Előismeretek a gyakorlatban
+
+
+### Egy döntési feladat három lépésben
+
+<Summary>
+
+A feladat pontos megfogalmazásával kezdd. Keresd meg, mi változik egy lépésben, és milyen állítás marad igaz. Végül számold meg az elvégzett lépéseket a bemenet leírásának méretéhez viszonyítva.
+
+</Summary>
+
+<ExamExample title="Két szám összege">
+
+A rendezett $[1,3,4,8,11]$ tömbben keress két különböző pozíciót, amelyek értékeinek összege 12. Indíts egy mutatót a két szélen. Miért mozdítható a bal mutató, ha az összeg túl kicsi? Mi a futásidő?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Az első és utolsó érték összege rögtön 12, így az 1 és az 5. pozíció együtt <Term name="Tanú" variant="underline">tanú</Term>. Általában, ha az összeg túl kicsi, a jelenlegi bal szélső értéket a jobb szélsőnél kisebb vagy azzal egyenlő partner sem tudja megfelelő összegre növelni. Ezért a bal szélt elhagyhatjuk. Túl nagy összegnél hasonló érvvel a jobb szélt hagyjuk el. Minden lépés legalább egy pozíciót kizár, ezért rendezett bemeneten legfeljebb lineáris munkát végzünk.
+
+</Reveal>
+
+### Rövid ellenőrzés

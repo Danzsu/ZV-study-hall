@@ -1,0 +1,222 @@
+[
+ {
+  "id": "abstract-factory",
+  "term": "Abstract Factory",
+  "definition": "Interfész összetartozó termékkategóriák egy konkrét családjának létrehozására úgy, hogy a kliensnek ne kelljen a konkrét osztályokat ismernie.",
+  "topic": "mintak",
+  "n": "06",
+  "topicTitle": "A kilenc vizsgázó tervezési minta",
+  "anchor": "abstract-factory-összetartozó-termékcsalád",
+  "also": []
+ },
+ {
+  "id": "ateresztes",
+  "term": "Áteresztés",
+  "definition": "Adott idő alatt elkészült elemek száma. A telített, ideális csővezetékben a fokozatok közül a leglassabb szabja meg, milyen gyakran készül el új kimenet.",
+  "topic": "architekturak",
+  "n": "04",
+  "topicTitle": "Dokumentum–nézet és csővezeték",
+  "anchor": "megoldott-példa-szűrés-transzformáció-és-áteresztés",
+  "also": []
+ },
+ {
+  "id": "atomisag",
+  "term": "Atomiság",
+  "definition": "Atomi műveletnél más végrehajtó nem figyelhet meg részleges állapotot. Egy külön olvasásból és írásból álló növeléshez a teljes műveletsort kell védeni.",
+  "topic": "tobbszalusag",
+  "n": "03",
+  "topicTitle": "Többszálú alkalmazások .NET-ben",
+  "anchor": "versenyhelyzet-atomiság-és-memória",
+  "also": []
+ },
+ {
+  "id": "autoresetevent",
+  "term": "AutoResetEvent",
+  "definition": "Olyan jelző, amely jelzett állapotából egy várakozó átengedése után automatikusan visszatér nem jelzett állapotba.",
+  "topic": "tobbszalusag",
+  "n": "03",
+  "topicTitle": "Többszálú alkalmazások .NET-ben",
+  "anchor": "jelzés-waithandle-és-a-két-resetmód",
+  "also": []
+ },
+ {
+  "id": "csovezetek",
+  "term": "Csővezeték",
+  "definition": "Feldolgozási fokozatok sorozata. Az első fokozat kimenete a következő bemenete, miközben külön fokozatok más-más elemen is dolgozhatnak.",
+  "topic": "architekturak",
+  "n": "04",
+  "topicTitle": "Dokumentum–nézet és csővezeték",
+  "anchor": "csővezeték-adatok-és-vezérlés-iránya",
+  "also": []
+ },
+ {
+  "id": "delegalt",
+  "term": "Delegált",
+  "definition": "Metódushivatkozás egy előírt aláírással. Egy delegált több kezelő rendezett híváslistáját is tárolhatja.",
+  "topic": "csharp",
+  "n": "02",
+  "topicTitle": "C# tulajdonságok, delegáltak, események és attribútumok",
+  "anchor": "delegált-és-esemény",
+  "also": []
+ },
+ {
+  "id": "dokumentum-nezet",
+  "term": "Dokumentum–nézet",
+  "definition": "Architektúra, amelyben a dokumentum a megosztott modellállapotot hordozza, a nézet pedig megjeleníti vagy kezdeményezi a módosítást.",
+  "topic": "architekturak",
+  "n": "04",
+  "topicTitle": "Dokumentum–nézet és csővezeték",
+  "anchor": "dokumentumnézet-a-függés-iránya-és-a-frissítés-helye",
+  "also": []
+ },
+ {
+  "id": "esemeny",
+  "term": "Esemény",
+  "definition": "C# tag, amely a fel- és leiratkozást engedi a feliratkozóknak. A mezőszerű esemény delegáltját közvetlenül a deklaráló típus kódja válthatja ki.",
+  "topic": "csharp",
+  "n": "02",
+  "topicTitle": "C# tulajdonságok, delegáltak, események és attribútumok",
+  "anchor": "esemény-deklarálása-bekötése-és-kiváltása",
+  "also": []
+ },
+ {
+  "id": "felelossegi-hatar",
+  "term": "Felelősségi határ",
+  "definition": "A komponensek vagy rétegek feladatainak határa, amely megadja, melyik ellenőrzi és hajtja végre az adott szabályt.",
+  "topic": "retegek",
+  "n": "05",
+  "topicTitle": "Két- és háromrétegű információs rendszerek",
+  "anchor": "felelősség-függés-és-telepítés",
+  "also": []
+ },
+ {
+  "id": "felugyelt-kod",
+  "term": "Felügyelt kód",
+  "definition": "A CLR felügyelete alatt futó kód, amelynek futtatását és a hozzá tartozó szolgáltatásokat a .NET futtatókörnyezet vezérli.",
+  "topic": "dotnet",
+  "n": "01",
+  "topicTitle": "Felügyelt futtatókörnyezet és .NET",
+  "anchor": "fordítás-betöltés-és-végrehajtás",
+  "also": []
+ },
+ {
+  "id": "fizikai-szint",
+  "term": "Fizikai szint",
+  "definition": "Önállóan telepített vagy folyamatközi határon elérhető futtatási egység. Egy szinten több logikai réteg is futhat.",
+  "topic": "retegek",
+  "n": "05",
+  "topicTitle": "Két- és háromrétegű információs rendszerek",
+  "anchor": "felelősség-függés-és-telepítés",
+  "also": []
+ },
+ {
+  "id": "gc-gyoker",
+  "term": "GC-gyökér",
+  "definition": "A szemétgyűjtő által ismert kiinduló hivatkozás. A gyökerekből hivatkozásokon át elérhető felügyelt objektumok élőnek számítanak. Két objektum egymásra mutatása önmagában kevés az életben maradáshoz, ha egyikhez sem vezet út egy gyökérből.",
+  "topic": "dotnet",
+  "n": "01",
+  "topicTitle": "Felügyelt futtatókörnyezet és .NET",
+  "anchor": "gyökerek-elérhetőség-és-erőforrások",
+  "also": []
+ },
+ {
+  "id": "holtpont",
+  "term": "Holtpont",
+  "definition": "Az érintett végrehajtók tartósan egymás előrehaladásától függenek. Két zárnál ez úgy jöhet létre, hogy mindkét szál birtokolja azt a zárat, amelyre a másik vár.",
+  "topic": "tobbszalusag",
+  "n": "03",
+  "topicTitle": "Többszálú alkalmazások .NET-ben",
+  "anchor": "holtpont-felismerés-és-elkerülés",
+  "also": []
+ },
+ {
+  "id": "jit",
+  "term": "JIT",
+  "definition": "Futás közbeni fordítás, amely a metódus köztes utasításaiból a célprocesszoron végrehajtható gépi kódot állít elő.",
+  "topic": "dotnet",
+  "n": "01",
+  "topicTitle": "Felügyelt futtatókörnyezet és .NET",
+  "anchor": "fordítás-betöltés-és-végrehajtás",
+  "also": []
+ },
+ {
+  "id": "kritikus-szakasz",
+  "term": "Kritikus szakasz",
+  "definition": "Olyan kódrész, amelyben a közös állapothoz a választott szinkronizációs szabály szerint lehet hozzáférni.",
+  "topic": "tobbszalusag",
+  "n": "03",
+  "topicTitle": "Többszálú alkalmazások .NET-ben",
+  "anchor": "több-egymást-kiegészítő-szinkronizációs-módosítás",
+  "also": []
+ },
+ {
+  "id": "logikai-reteg",
+  "term": "Logikai réteg",
+  "definition": "Egy feladatkört elválasztó szerkezeti határ a kódban. Például a felület, az üzleti szabályok és az adattárolás külön rétegekbe kerülhetnek.",
+  "topic": "retegek",
+  "n": "05",
+  "topicTitle": "Két- és háromrétegű információs rendszerek",
+  "anchor": "felelősség-függés-és-telepítés",
+  "also": []
+ },
+ {
+  "id": "memento",
+  "term": "Memento",
+  "definition": "Korábbi állapot mentése, amelyet az állapotot birtokló objektum állít elő és olvas vissza. A tároló szereplőnek nem kell ismernie a belső mezőket.",
+  "topic": "mintak",
+  "n": "06",
+  "topicTitle": "A kilenc vizsgázó tervezési minta",
+  "anchor": "memento-korábbi-állapot-visszaállítása",
+  "also": []
+ },
+ {
+  "id": "observer",
+  "term": "Observer",
+  "definition": "A kiadó a feliratkozóit közös felületen értesíti egy eseményről. A feliratkozás és a leiratkozás meghatározza, kik kapják meg a következő jelzést.",
+  "topic": "mintak",
+  "n": "06",
+  "topicTitle": "A kilenc vizsgázó tervezési minta",
+  "anchor": "observer-feliratkozás-és-változásjelzés",
+  "also": []
+ },
+ {
+  "id": "prioritasinverzio",
+  "term": "Prioritásinverzió",
+  "definition": "Egy magas prioritású szál egy alacsonyabb prioritású szál erőforrására vár. A közepes prioritású munka késleltetheti az erőforrást tartó szálat, ezért a magas prioritású szál is tovább vár.",
+  "topic": "tobbszalusag",
+  "n": "03",
+  "topicTitle": "Többszálú alkalmazások .NET-ben",
+  "anchor": "szálprioritás-és-prioritásinverzió",
+  "also": []
+ },
+ {
+  "id": "reflexio",
+  "term": "Reflexió",
+  "definition": "A program futás közben vizsgálhatja egy típus, tag vagy assembly metaadatait, például kiolvashatja a deklarált attribútumokat.",
+  "topic": "csharp",
+  "n": "02",
+  "topicTitle": "C# tulajdonságok, delegáltak, események és attribútumok",
+  "anchor": "attribútum-és-reflexió",
+  "also": []
+ },
+ {
+  "id": "strategy",
+  "term": "Strategy",
+  "definition": "Ugyanazt a feladatot több, közös felületű algoritmus oldhatja meg. A kontextus a kiválasztott algoritmusra bízza a műveletet.",
+  "topic": "mintak",
+  "n": "06",
+  "topicTitle": "A kilenc vizsgázó tervezési minta",
+  "anchor": "strategy-a-művelet-algoritmusa-cserélhető",
+  "also": []
+ },
+ {
+  "id": "szerelveny",
+  "term": "Szerelvény",
+  "definition": ".NET telepítési és verziózási egység, amelynek manifestje a szerelvény azonosságát és függőségeit is leírja.",
+  "topic": "dotnet",
+  "n": "01",
+  "topicTitle": "Felügyelt futtatókörnyezet és .NET",
+  "anchor": "szerelvény-verzió-és-dll-hell",
+  "also": []
+ }
+]

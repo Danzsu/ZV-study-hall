@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import { SUBJECTS, subjectArt, withBase } from '../lib/site'
+
+const hub = `--day:url(${withBase('lands/hub-day-desktop.webp')});--night:url(${withBase('lands/hub-night-desktop.webp')})`
+const preview = 3
+---
+<Base title="ZV Study Hall – BME VIK záróvizsga felkészítő" footerArt={hub}>
+  <main>
+    <section class="landing-hero art-bg" style={hub}>
+      <div class="landing-wrap">
+        <div class="landing-title">
+          <p class="eyebrow">Mérnökinformatikus BSc</p>
+          <h1>BME VIK záróvizsga felkészítő</h1>
+          <p>Négy tárgy, témakörönként végiggörgethető jegyzetek, interaktív példák és részletes fogalomtár.</p>
+        </div>
+
+        <div class="subjects">
+          {SUBJECTS.map(subject => (
+            <a class="subject-card" href={withBase(`${subject.slug}/`)}>
+              <div class="art art-bg" style={subjectArt(subject)}><span class="count">{subject.topics.length} témakör</span></div>
+              <div class="body">
+                <h2>{subject.title} <Icon name="arrow" stroke={2.5} /></h2>
+                <p>{subject.blurb}</p>
+                <ol>
+                  {subject.topics.slice(0, preview).map(t => <li><span class="n">{t.n}</span>{t.title}</li>)}
+                  {subject.topics.length > preview && <li class="more">+ {subject.topics.length - preview} további témakör</li>}
+                </ol>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-strip">
+      <div class="how">
+        <div class="intro">
+          <h2>Hogyan használd?</h2>
+          <p>Minden tárgy egy bevezetővel indul, a témakörök egy-egy oldalon végiggörgethetők, a végén a fogalomtár vár.</p>
+        </div>
+        <div>
+          <img src={withBase('companion/read.gif')} alt="" width="72" height="72" loading="lazy">
+          <h3>Görgess végig egy témakört</h3>
+          <p>Oldalt mindig az aktuális témakör tartalomjegyzéke látszik, az alcímekre egy kattintással ugorhatsz.</p>
+        </div>
+        <div>
+          <img src={withBase('companion/idea.gif')} alt="" width="72" height="72" loading="lazy">
+          <h3>Nézd lépésenként az ábrákat</h3>
+          <p>A képsorozatok görgetésre léptetnek, a laborokban pedig magad is kipróbálhatod a példát.</p>
+        </div>
+        <div>
+          <img src={withBase('companion/tea.gif')} alt="" width="72" height="72" loading="lazy">
+          <h3>Pihenj is</h3>
+          <p>A pomodoro a fejléc jobb sarkában fut, JR.Kazeaze pedig szól, ha ideje inni vagy pihenni egy kicsit.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>

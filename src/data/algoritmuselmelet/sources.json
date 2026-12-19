@@ -1,0 +1,637 @@
+[
+ {
+  "id": "bsz2-bme-grafalapok",
+  "title": "Bevezetés a számításelméletbe 2. – Gráfelméleti alapfogalmak",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=14"
+ },
+ {
+  "id": "bsz2-bme-bemenethossz",
+  "title": "Bevezetés a számításelméletbe 2. – Bemeneti méret és műveletszám",
+  "author": "Fleiner Tamás, BME",
+  "url": "https://www.cs.bme.hu/~fleiner/jegyzet/BSz2.1.5.pdf#page=41"
+ },
+ {
+  "id": "bsz2-bme-tetelsor-2026",
+  "title": "Bevezetés a számításelméletbe II. vizsgatételek, 2025/2026. tavasz",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://cs.bme.hu/bsz2/bsz2_tetelsor_2026tavasz.pdf"
+ },
+ {
+  "id": "bsz2-mit-adatszerkezetek",
+  "title": "MIT 6.006 – Szekvencia- és halmazinterfész",
+  "author": "Erik Demaine, Jason Ku és Justin Solomon",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/79a07dc1cb47d76dae2ffedc701e3d2b_MIT6_006S20_lec2.pdf#page=1"
+ },
+ {
+  "id": "bsz2-mit-diszkret-matematika",
+  "title": "Mathematics for Computer Science – Bizonyítások és leszámlálás",
+  "author": "Eric Lehman, F. Thomson Leighton és Albert R. Meyer",
+  "url": "https://www.ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/"
+ },
+ {
+  "id": "bsz2-mit-rekurzio",
+  "title": "MIT 6.006 – Rekurzió és részproblémák",
+  "author": "Erik Demaine, Jason Ku és Justin Solomon",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/6022dc36557c5e5df2ad0a77e9463855_MIT6_006S20_r15.pdf#page=1"
+ },
+ {
+  "id": "bsz2-mit-redukcio",
+  "title": "MIT 6.046J – NP-teljesség és redukciók",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/f2829e57caade7e7f21d765b8e7b9058_MIT6_046JS15_lec16.pdf#page=1"
+ },
+ {
+  "id": "bsz2-mit-bellman-ford",
+  "title": "MIT 6.006 – Bellman–Ford-algoritmus",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec12/"
+ },
+ {
+  "id": "bsz2-mit-folyam",
+  "title": "MIT 6.046J – Maximális folyam és minimális vágás",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/7c2927794e61bd70c14c07728fa54375_MIT6_046JS12_lec13.pdf#page=8"
+ },
+ {
+  "id": "bsz2-mit-folyamfelbontas",
+  "title": "MIT 6.854 – Folyamfelbontás",
+  "author": "MIT CSAIL",
+  "url": "https://courses.csail.mit.edu/6.854/19/Scribe/s6-maxflow/s6-maxflow.html"
+ },
+ {
+  "id": "algel-bsz2-fajellemzes",
+  "title": "A számítástudomány alapjai, 2023. I. félév, 1. gyakorlat – fák jellemzése",
+  "author": "Fleiner Tamás, BME SZIT",
+  "url": "https://www.cs.bme.hu/~fleiner/sza2023/gyak1.pdf#page=1"
+ },
+ {
+  "id": "algel-heap-operations-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 8, Binary Heaps and Heap Operations",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf#page=4"
+ },
+ {
+  "id": "algel-red-black-insert-mit",
+  "title": "6.046J Lecture 10, Insertion into a Red-Black Tree",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/5bf91e541801a5a9f0f50722fbb178a8_lec10.pdf#page=21"
+ },
+ {
+  "id": "algel-hash-chaining-mit",
+  "title": "6.006 Lecture 8, Hashing I, Chaining and Load Factor",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/d3e4d64266d481c74c9e7c15e09999fe_MIT6_006F11_lec08.pdf#page=5"
+ },
+ {
+  "id": "algel-open-addressing-mit",
+  "title": "6.006 Lecture 10, Hashing III, Open Addressing",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/a7f609148928e4a10653d3f3be03a2b5_MIT6_006F11_lec10.pdf#page=4"
+ },
+ {
+  "id": "algel-hash-practice-bme",
+  "title": "Algel 2025, Hasítás, 9. gyakorlat",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/gyak25/9m.pdf#page=1"
+ },
+ {
+  "id": "algel-bst-bme",
+  "title": "Műveletek bináris keresőfákban, AVL-fák",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~csima/algraf19/eloadas_6.pdf#page=1"
+ },
+ {
+  "id": "algel-two-three-leaf-bme",
+  "title": "Algoritmuselmélet, 2–3 fák",
+  "author": "Katona Gyula Y.",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/23fak-2019.pdf#page=1"
+ },
+ {
+  "id": "algel-two-three-practice-bme",
+  "title": "Algel 2025, Piros-fekete fa és 2–3 fa, 8. gyakorlat",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/gyak25/8m.pdf#page=2"
+ },
+ {
+  "id": "algel-linear-search-bme",
+  "title": "Algoritmuselmélet, Keresés, minimumkeresés, rendezés, lineáris keresés",
+  "author": "Katona Gyula Y. és Vizer Máté",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/kereses-2025.pdf#page=4"
+ },
+ {
+  "id": "algel-counting-radix-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 5, Counting Sort and Radix Sort",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/78a3c3444de1ff837f81e52991c24a86_MIT6_006S20_lec5.pdf#page=3"
+ },
+ {
+  "id": "algel-lomuto-bowdoin",
+  "title": "Quicksort, Partition",
+  "author": "Laura Toma, Bowdoin College",
+  "url": "https://tildesites.bowdoin.edu/~ltoma/teaching/cs231/2018spring/Lectures/quicksort.pdf#page=3"
+ },
+ {
+  "id": "algel-insertion-mit",
+  "title": "6.006 Introduction to Algorithms, Recitation 3, Insertion Sort and Stability",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/1869dbf640ded6b31f1bd369d2001ef5_MIT6_006S20_r03.pdf#page=3"
+ },
+ {
+  "id": "algel-merge-mit",
+  "title": "6.006 Introduction to Algorithms, Recitation 3, Merge Sort",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/1869dbf640ded6b31f1bd369d2001ef5_MIT6_006S20_r03.pdf#page=4"
+ },
+ {
+  "id": "algel-binary-search-bme",
+  "title": "Algoritmuselmélet, Keresés, minimumkeresés, rendezés, 5–7. dia",
+  "author": "Katona Gyula Y. és Vizer Máté",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/kereses-2025.pdf#page=6"
+ },
+ {
+  "id": "algel-comparison-lower-bound-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 5, Comparison Sort Lower Bound",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/78a3c3444de1ff837f81e52991c24a86_MIT6_006S20_lec5.pdf#page=2"
+ },
+ {
+  "id": "algel-dp-method-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 17, Dynamic Programming III",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/665523227a175e9e9ce26ea8d3e5b51c_MIT6_006S20_lec17.pdf#page=1"
+ },
+ {
+  "id": "algel-dp-lcs-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 16, Dynamic Programming Subproblems",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/28461a74f81101874a13d9679a40584d_MIT6_006S20_lec16.pdf#page=2"
+ },
+ {
+  "id": "algel-dp-edit-mit",
+  "title": "6.006 Introduction to Algorithms, Recitation 16, Edit Distance",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/487dc976eabd0f9bcd6a3c385203ea27_MIT6_006S20_r16.pdf#page=2"
+ },
+ {
+  "id": "algel-knapsack-mit",
+  "title": "6.006 Introduction to Algorithms, Recitation 18, 0–1 Knapsack",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/e88f4499b351ab82ebf07c4de2859272_MIT6_006S20_r18.pdf#page=4"
+ },
+ {
+  "id": "algel-knapsack-complexity-mit",
+  "title": "6.006 Introduction to Algorithms, Recitation 19, Complexity",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/7232b0ff982f501556118a8552654762_MIT6_006S20_r19.pdf#page=1"
+ },
+ {
+  "id": "algel-pascal-mit",
+  "title": "Mathematics for Computer Science, 14.10. szakasz, Pascal azonossága",
+  "author": "Eric Lehman, F. Thomson Leighton és Albert R. Meyer",
+  "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf#page=598"
+ },
+ {
+  "id": "algel-zve01-program-2026",
+  "title": "Mérnökinformatikus BSc képzési program, 2026, 25. oldal",
+  "author": "BME Villamosmérnöki és Informatikai Kar",
+  "url": "https://vik.bme.hu/document/7979/original/BSc_Info_K%EF%BF%BDpz%EF%BF%BDsi_program_HU_2026.pdf#page=25"
+ },
+ {
+  "id": "algel-zve01-preparation",
+  "title": "Témakörök részletezése és felkészülést segítő források",
+  "author": "BME Villamosmérnöki és Informatikai Kar",
+  "url": "https://www.vik.bme.hu/kepzes/mesterk%C3%A9pz%C3%A9s/jelentkez%C3%A9s/354.html"
+ },
+ {
+  "id": "algel-zve01-course-2026",
+  "title": "BSc záróvizsga és MSc felvételi előkészítő, 2026",
+  "author": "BME Villamosmérnöki és Informatikai Kar",
+  "url": "https://vik.bme.hu/hir/3628-bsc-zarovizsga-msc-"
+ },
+ {
+  "id": "algel-sorting-formulas-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture Notes, Sorting and Trees",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/#lecture-notes"
+ },
+ {
+  "id": "algel-heap-formulas-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 8, Binary Heaps",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/40d4851e550507ca14dc778b9b2266cc_MIT6_006S20_lec8.pdf#page=6"
+ },
+ {
+  "id": "algel-two-three-formulas-bme",
+  "title": "Algel (VISZAB03) 2023, Keresőfák, 12. gyakorlat",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/gyak23/12m.pdf#page=7"
+ },
+ {
+  "id": "algel-red-black-height-mit",
+  "title": "6.046J Introduction to Algorithms, Red-black Trees",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-046j-introduction-to-algorithms-sma-5503-fall-2005/5bf91e541801a5a9f0f50722fbb178a8_lec10.pdf#page=10"
+ },
+ {
+  "id": "algel-growth-mit",
+  "title": "6.006 Introduction to Algorithms, Recitation 1, Asymptotics Exercises",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/c6d8f06c6f11e3342633dec85498f551_MIT6_006S20_r01.pdf#page=6"
+ },
+ {
+  "id": "algel-runtime-model-mit",
+  "title": "6.006 Introduction to Algorithms, Lecture 1, Running Time Analysis",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/477c78e0af2df61fa205bcc6cb613ceb_MIT6_006S20_lec1.pdf#page=2"
+ },
+ {
+  "id": "algel-menger-bme",
+  "title": "Bevezetés a számításelméletbe 2, 10. fejezet",
+  "author": "Szeszlér Dávid",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=143"
+ },
+ {
+  "id": "algel-max-flow-bme",
+  "title": "Bevezetés a számításelméletbe 2, 9. fejezet",
+  "author": "Szeszlér Dávid",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=126"
+ },
+ {
+  "id": "algel-flow-decomposition-mit",
+  "title": "Maximum Flow, Flow Decomposition and Cuts",
+  "author": "MIT 6.854 Advanced Algorithms",
+  "url": "https://courses.csail.mit.edu/6.854/19/Scribe/s6-maxflow/s6-maxflow.html"
+ },
+ {
+  "id": "algel-floyd-illinois",
+  "title": "Floyd-Warshall Algorithm",
+  "author": "University of Illinois Urbana-Champaign, CS/ECE 374",
+  "url": "https://courses.grainger.illinois.edu/cs374/fa2022/a/lec/lec_prerec/18/18_4_3_0.pdf#page=2"
+ },
+ {
+  "id": "algel-bubble-infoc",
+  "title": "InfoC, tl;dr, A break és a continue utasítások",
+  "author": "BME InfoC",
+  "url": "https://infoc.eet.bme.hu/tldr1/"
+ },
+ {
+  "id": "algel-source-001",
+  "title": "BME VIK ZV ALGELM jegyzet",
+  "author": "A jegyzet szerkesztői",
+  "url": "https://docs.google.com/document/d/1XJdzY6ySZJ8T30d1Wy9Cgk85V4XsEB4hecskPdWHAhU/edit"
+ },
+ {
+  "id": "algel-source-002",
+  "title": "A tananyag határait a megadott „algel Msc felvételi tematika” dokumentum rögzíti; ellenőrizve 2026. november 27-én.",
+  "author": "docs.google.com",
+  "url": "https://docs.google.com/document/d/1UKySaS4C0ZPcWu1Qa2WJmqpAjszMnjfBYYssIWgNEBo/edit?tab=t.0"
+ },
+ {
+  "id": "algel-source-003",
+  "title": "Nagyságrendek. Kiegészítő anyag az Algoritmuselmélet tárgyhoz",
+  "author": "Friedl Katalin, BME SZIT",
+  "url": "https://www.cs.bme.hu/~friedl/alg/nagysagrend.pdf"
+ },
+ {
+  "id": "algel-source-004",
+  "title": "Kapcsolódó feltöltött forrás: MSc-előkészítő, nyomtatott 3–5. oldal; a jelölések részletes magyarázata szerkesztői kiegészítés.",
+  "author": "chatgpt.com"
+ },
+ {
+  "id": "algel-source-005",
+  "title": "Keresés, minimumkeresés, rendezés. Keresési algoritmusok, 4–7. dia",
+  "author": "Katona Gyula Y. és Vizer Máté, BME SZIT",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/kereses-2025.pdf#page=4"
+ },
+ {
+  "id": "algel-source-006",
+  "title": "Összefésüléses rendezés",
+  "author": "Csima Judit",
+  "url": "https://www.cs.bme.hu/~csima/algraf19/eloadas_4_rovid.pdf"
+ },
+ {
+  "id": "algel-source-007",
+  "title": "Gyorsrendezés – még egy rekurzív rendezés",
+  "author": "BME InfoC",
+  "url": "https://infoc.eet.bme.hu/qsort/"
+ },
+ {
+  "id": "algel-source-008",
+  "title": "Algoritmuselmélet, 5. előadás",
+  "author": "Katona Gyula Y.",
+  "url": "https://www.cs.bme.hu/algel/5elo-2012.pdf"
+ },
+ {
+  "id": "algel-source-009",
+  "title": "Összehasonlítás-alapú rendezések és ládarendezés",
+  "author": "Csima Judit",
+  "url": "https://www.cs.bme.hu/~csima/algraf19/eloadas_5.pdf"
+ },
+ {
+  "id": "algel-source-010",
+  "title": "Keresés, minimumkeresés, rendezés. Ládarendezés és radixrendezés, 23–28. dia",
+  "author": "Katona Gyula Y. és Vizer Máté, BME SZIT",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/kereses-2025.pdf"
+ },
+ {
+  "id": "algel-source-011",
+  "title": "[S2.5] Rónyai–Ivanyos–Szabó: Algoritmusok, tartalomjegyzék: 2.2.1. Buborék-rendezés, 30. oldal. A fenti korai leállásos kód saját feldolgozás.",
+  "author": "interkonyv.hu",
+  "url": "https://interkonyv.hu/free-shard/vw/169501"
+ },
+ {
+  "id": "algel-source-012",
+  "title": "A kupac adatstruktúra, bináris keresőfák (2025)",
+  "author": "Katona Gyula Y. és Vizer Máté, BME SZIT",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/Kupac-2025.pdf"
+ },
+ {
+  "id": "algel-source-013",
+  "title": "BME: Algoritmuselmélet, 5. előadás, 1–3. dia; a minright útjelzőt a 2025-ös 8. gyakorlat megoldásai is használják.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/pp5elo-pr.pdf"
+ },
+ {
+  "id": "algel-source-014",
+  "title": "BME: 2–3 fák törlése, 5. előadás 5. dia; 2025, 8. gyakorlat, megoldások. A példák sajátok.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/algel/gyak25/8m.pdf"
+ },
+ {
+  "id": "algel-source-015",
+  "title": "Piros-fekete fák",
+  "author": "Friedl Katalin",
+  "url": "https://www.cs.bme.hu/~friedl/alg/pirosfekete.pdf"
+ },
+ {
+  "id": "algel-source-016",
+  "title": "BME: Hashelés (2019), 2–6. dia. A belső táras α-modell és a saját példa magyarázó kiegészítés.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/hash-2019.pdf"
+ },
+ {
+  "id": "algel-source-017",
+  "title": "A próbasorok konvenciójának forrása: BME, 2025. évi 9. gyakorlat, hash-feladatok. A teljes számpélda saját.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/algel/gyak25/9m.pdf"
+ },
+ {
+  "id": "algel-source-018",
+  "title": "Kiegészítő háttér: MIT 6.006, 10. előadás, 4–5. oldal: nyílt címzés és várható költség.",
+  "author": "ocw.mit.edu",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/a7f609148928e4a10653d3f3be03a2b5_MIT6_006F11_lec10.pdf"
+ },
+ {
+  "id": "algel-source-019",
+  "title": "[S3.4] BME Algel, 2–3 fák, 2025; a levélorientált tárolási modell.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/23fa-2025.pdf"
+ },
+ {
+  "id": "algel-source-020",
+  "title": "Forrás: Szeszlér Dávid, BSZ2-jegyzet, nyomtatott 1–17. oldal; PDF-oldal = nyomtatott oldal + 3. A számpéldák saját magyarázó kiegészítések.",
+  "author": "cs.bme.hu",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf"
+ },
+ {
+  "id": "algel-source-021",
+  "title": "Forrás: BME, Minimális feszítőfák (2024), 9–11. dia: UNIÓ–HOLVAN és méret szerinti egyesítés.",
+  "author": "cs.bme.hu",
+  "url": "https://cs.bme.hu/algel/eloadas2024/kruskal-2024.pdf"
+ },
+ {
+  "id": "algel-source-022",
+  "title": "Forrás: BME, UNIÓ–HOLVAN, 2002. 11. előadás, nyomtatott 3–7. dia. Az MST/SPT összehasonlító példa saját.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/pp11elo-pr.pdf"
+ },
+ {
+  "id": "algel-source-023",
+  "title": "Forrás: Katona Gyula Y. – Vizer Máté, DAG és topologikus rendezés, 2025, 13–15. dia. A két állapot összehasonlítása saját magyarázat.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/DAG-2025.pdf"
+ },
+ {
+  "id": "algel-source-024",
+  "title": "Saját feladatok a fejezet ellenőrzött példái alapján. A megoldások a fejezet önellenőrző feladatai után találhatók.",
+  "author": "cs.bme.hu",
+  "url": "https://cs.bme.hu/algel/#eloadas"
+ },
+ {
+  "id": "algel-source-025",
+  "title": "MIT 6.006, 2020, 12. előadás, 2–4. oldal. A negatív kör által érintett célok értelmezése.",
+  "author": "ocw.mit.edu",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/2430d7903a5529451d80c17f89a41fe8_MIT6_006S20_lec12.pdf"
+ },
+ {
+  "id": "algel-source-026",
+  "title": "Forrás: BME, Bonyolultságelmélet, 2025, 5–6. dia. A P₅ példa és a három változat összevetése saját magyarázat.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/bonyolult-2025.pdf"
+ },
+ {
+  "id": "algel-source-027",
+  "title": "Bevezetés a számításelméletbe 2, 1.7. fejezet. Gráfelméleti algoritmusok hatékonysága",
+  "author": "Szeszlér Dávid",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=30"
+ },
+ {
+  "id": "algel-source-028",
+  "title": "Forrás: BME, NP-teljes problémák, 2025, 3–4. dia.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/NPteljes-2025.pdf"
+ },
+ {
+  "id": "algel-source-029",
+  "title": "BME gyakorlati útmutató: a P-beliség és NP-nehézség redukcióiránya, bizonyítási szempontok.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~martinek/gyak09mego.pdf"
+ },
+ {
+  "id": "algel-source-030",
+  "title": "A fejezet előírt összefoglalója: MAXFTL és MAXKLIKK, 6–8. nyomtatott oldal.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~friedl/alg/bonyelm.pdf"
+ },
+ {
+  "id": "algel-source-031",
+  "title": "Bemenethossz: az előírt összefoglaló eleje. Hátizsák-DP: BME, Dinamikus programozás, 17. dia.",
+  "author": "www.cs.bme.hu",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2025/DP-2025.pdf"
+ },
+ {
+  "id": "algel-source-032",
+  "title": "Rónyai Lajos, Ivanyos Gábor, Szabó Réka: Algoritmusok, 9.2. fejezet. A tematika az e fejezetbeli két nevezett feladatot írja elő.",
+  "author": "edu.interkonyv.hu",
+  "url": "https://edu.interkonyv.hu/konyvek/algoritmusok/"
+ },
+ {
+  "id": "algel-bfa-bme",
+  "title": "Algoritmuselmélet, 5. előadás – B-fák",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/pp5elo-pr.pdf#page=8"
+ },
+ {
+  "id": "algel-elagazas-bme",
+  "title": "Algoritmuselmélet. Mit tegyünk, ha nehéz a probléma?",
+  "author": "Katona Gyula Y., BME SZIT",
+  "url": "https://cs.bme.hu/algel/eloadas2024/mittegyunk-2024.pdf#page=2"
+ },
+ {
+  "id": "algel-kozelites-tematika",
+  "title": "Algoritmusok BSc záróvizsga/MSc felvételi tematika",
+  "author": "BME SZIT",
+  "url": "https://cs.bme.hu/~friedl/alg/zvtem.pdf#page=1"
+ },
+ {
+  "id": "algel-kozelites-bme",
+  "title": "Algoritmuselmélet – Mit tegyünk, ha nehéz a probléma? Közelítő algoritmusok",
+  "author": "Katona Gyula Y., BME SZIT",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/eloadas2024/mittegyunk-2024.pdf#page=12"
+ },
+ {
+  "id": "algel-bsz2-dfs",
+  "title": "Bevezetés a számításelméletbe 2. – Mélységi keresés",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=172"
+ },
+ {
+  "id": "algel-mit-bfs",
+  "title": "6.006 Introduction to Algorithms – Breadth-First Search",
+  "author": "MIT OpenCourseWare",
+  "url": "https://live.ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/196a95604877d326c6586e60477b59d4_MIT6_006S20_lec9.pdf#page=4"
+ },
+ {
+  "id": "algel-mit-dfs",
+  "title": "6.006 Introduction to Algorithms – Depth-First Search",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/f3e349e0eb3288592289d2c81e0c4f4d_MIT6_006S20_lec10.pdf#page=1"
+ },
+ {
+  "id": "algel-bsz2-sulyozott-utak",
+  "title": "Bevezetés a számításelméletbe 2. – Legrövidebb utak",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=166"
+ },
+ {
+  "id": "algel-mit-sulyozott-utak",
+  "title": "6.006 Introduction to Algorithms – Weighted Shortest Paths, Bellman–Ford, Dijkstra",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/lecture-notes/#lecture-notes"
+ },
+ {
+  "id": "algel-bsz2-feszitofa",
+  "title": "Bevezetés a számításelméletbe 2. – Minimális összsúlyú feszítőfa",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=49"
+ },
+ {
+  "id": "algel-kruskal-bme",
+  "title": "Algoritmuselmélet – Minimális feszítőfák",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://cs.bme.hu/algel/eloadas2024/kruskal-2024.pdf#page=10"
+ },
+ {
+  "id": "algel-bsz2-javitout",
+  "title": "Bevezetés a számításelméletbe 2. – Párosítások páros gráfban",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=92"
+ },
+ {
+  "id": "algel-bsz2-parositas-tabla",
+  "title": "BSz2 – Az előadások és az elektronikus jegyzet fejezetei",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://cs.bme.hu/bsz2/"
+ },
+ {
+  "id": "algel-bsz2-topologia",
+  "title": "Bevezetés a számításelméletbe 2. – Mélységi keresés, aciklikus irányított gráfok",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=181"
+ },
+ {
+  "id": "algel-bsz2-euler",
+  "title": "Bevezetés a számításelméletbe 2. – Euler-séták és Euler-körséták",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=55"
+ },
+ {
+  "id": "algel-bsz2-grafalapok",
+  "title": "Bevezetés a számításelméletbe 2. – Gráfelméleti alapfogalmak",
+  "author": "Szeszlér Dávid, BME",
+  "url": "https://cs.bme.hu/bsz2/bsz2_jegyzet.pdf#page=14"
+ },
+ {
+  "id": "algel-mit-graftarolas",
+  "title": "6.006 Introduction to Algorithms – Graph Representation",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/6d8aaabf67d391877f978172b293d7be_MIT6_006F11_rec13.pdf#page=1"
+ },
+ {
+  "id": "algel-mit-komplexitas",
+  "title": "6.046J Design and Analysis of Algorithms – Complexity, verification and reductions",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2012/b1e5ac3c8f7d60db9b8d5b66c40bc55e_MIT6_046JS12_Notes.pdf#page=116"
+ },
+ {
+  "id": "algel-np-tanu-bme",
+  "title": "Algoritmuselmélet – P és NP osztályok",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://cs.bme.hu/algel/gyak25/10m.pdf#page=1"
+ },
+ {
+  "id": "algel-np-ellenorzo-mit",
+  "title": "6.045J Automata, Computability, and Complexity – Polynomial-time verifier",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/03ea1d3876ab93448311010fa938f050_MIT6_045JS11_lec15.pdf#page=4"
+ },
+ {
+  "id": "algel-p-vs-np-clay",
+  "title": "P vs NP",
+  "author": "Clay Mathematics Institute",
+  "url": "https://www.claymath.org/millennium/p-vs-np/"
+ },
+ {
+  "id": "algel-np-redukcio-bme",
+  "title": "Algoritmuselmélet – NP-teljesség",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://cs.bme.hu/algel/gyak25/11m.pdf#page=2"
+ },
+ {
+  "id": "algel-bme-np-grafos",
+  "title": "Algoritmuselmélet – Gráfos NP-teljes problémák",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/npcompl-2019.pdf#page=8"
+ },
+ {
+  "id": "algel-mit-klikk",
+  "title": "6.045J Automata, Computability, and Complexity – Clique",
+  "author": "MIT OpenCourseWare",
+  "url": "https://ocw.mit.edu/courses/6-045j-automata-computability-and-complexity-spring-2011/567d75f927ca3c11a819baee9ab260ac_MIT6_045JS11_lec16.pdf#page=15"
+ },
+ {
+  "id": "algel-bme-np-lefedes",
+  "title": "Algoritmuselmélet – Pontos fedés hármasokkal",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://www.cs.bme.hu/~kiskat/algel/npcompl-2019.pdf#page=13"
+ },
+ {
+  "id": "algel-bme-np-gyakorlat-harmas",
+  "title": "Algoritmuselmélet – NP-teljes döntési problémák",
+  "author": "BME Számítástudományi és Információelméleti Tanszék",
+  "url": "https://cs.bme.hu/~kazi/algel/10.pdf#page=1"
+ },
+ {
+  "id": "algel-ilp-papadimitriou",
+  "title": "On the Complexity of Integer Programming",
+  "author": "Christos H. Papadimitriou",
+  "url": "https://dspace.mit.edu/entities/publication/9e3bac47-5459-4374-b9f2-2488412c6f05"
+ },
+ {
+  "id": "algel-purdue-onredukcio",
+  "title": "CS580 Algorithm Design and Analysis – Self-Reducibility",
+  "author": "Purdue University",
+  "url": "https://www.cs.purdue.edu/homes/jblocki/courses/580_Spring18/Lectures/CS580-Lecture18NPCompleteness.pdf#page=2"
+ }
+]

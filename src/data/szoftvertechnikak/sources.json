@@ -1,0 +1,355 @@
+[
+ {
+  "id": "sztech-b1",
+  "title": "BME VIK: 2026. november 4-i tájékoztató, 1. és 6. dia",
+  "author": "BME",
+  "url": "https://vik.bme.hu/document/8297/original/MSc%20program%20BME%20VIK%202026%20osz.pdf#page=6"
+ },
+ {
+  "id": "sztech-b2",
+  "title": "BME VIK: BSc szakdolgozat-, záróvizsga- és oklevélszabályzat (2022-es tanterv), 28. pont",
+  "author": "BME",
+  "url": "https://vik.bme.hu/document/6739/original/BSc-ZV-230620.pdf#page=6"
+ },
+ {
+  "id": "sztech-zv-tmit",
+  "title": "BME TMIT · Záróvizsgák, 2026/27. őszi félév",
+  "author": "BME TMIT",
+  "url": "https://hsnlab.tmit.bme.hu/zarovizsgak"
+ },
+ {
+  "id": "sztech-b3",
+  "title": "BME VIK: Közös BSc záróvizsga – MSc felvételi szabályzat, 6. és 24. pont",
+  "author": "BME",
+  "url": "https://www.vik.bme.hu/document/4523/original/bsc-zv-msc-felv-210323.pdf"
+ },
+ {
+  "id": "sztech-b4",
+  "title": "BME VIK: témakörök és felkészülési irodalom, Szoftvertechnikák 1–6.",
+  "author": "BME",
+  "url": "https://www.vik.bme.hu/kepzes/mesterk%C3%A9pz%C3%A9s/jelentkez%C3%A9s/354.html"
+ },
+ {
+  "id": "sztech-b5",
+  "title": "BME VIK: a 2026/27 első félévében kezdők képzési programja, 1. és 25–26. oldal",
+  "author": "BME",
+  "url": "https://vik.bme.hu/document/7979/original/BSc_Info_K%EF%BF%BDpz%EF%BF%BDsi_program_HU_2026.pdf#page=26"
+ },
+ {
+  "id": "sztech-b6",
+  "title": "BME VIK: Szakmai felvételi, mérnökinformatikus szak",
+  "author": "BME",
+  "url": "https://www.vik.bme.hu/page/361/"
+ },
+ {
+  "id": "sztech-b7",
+  "title": "BME VIK: Szoftvertechnikák, kari mintapéldák 1–10.",
+  "author": "BME",
+  "url": "https://www.vik.bme.hu/document/1720/original/technikak-minta.pdf"
+ },
+ {
+  "id": "sztech-b8",
+  "title": "BME: BMEVIAUAB00 tantárgyi adatlap",
+  "author": "BME",
+  "url": "https://eduinfo.bme.hu/subjects/BMEVIAUAB00?lang=hu"
+ },
+ {
+  "id": "sztech-b9",
+  "title": "BME AUT: VIAUAB00 tárgyoldal és felvételi segédlet hivatkozása",
+  "author": "BME",
+  "url": "https://www.aut.bme.hu/Course/VIAUAB00"
+ },
+ {
+  "id": "sztech-b10",
+  "title": "BME VIK: 2022-től felvettek képzési programja, V3.5",
+  "author": "BME",
+  "url": "https://vik.bme.hu/document/475/original/VIK_BSc_program_R.pdf"
+ },
+ {
+  "id": "sztech-b11",
+  "title": "BME VIK: korábbi írásbeli, 2019. január, Szoftvertechnikák",
+  "author": "BME",
+  "url": "https://vik.bme.hu/document/7640/original/2019-jan-info.pdf#page=12"
+ },
+ {
+  "id": "sztech-b12",
+  "title": "BME AUT: 2024-es adatkezelési labor, technikai háttér",
+  "author": "BME",
+  "url": "https://bmeviauab00.github.io/szoftvertechnikak/2024/labor/7-adatkezeles/"
+ },
+ {
+  "id": "sztech-m1",
+  "title": "Microsoft Learn: Managed execution process",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/managed-execution-process"
+ },
+ {
+  "id": "sztech-m2",
+  "title": "Microsoft Learn: Strong-named assemblies",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/assembly/strong-named"
+ },
+ {
+  "id": "sztech-m3",
+  "title": "Microsoft Learn: Introduction to events",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/events-overview"
+ },
+ {
+  "id": "sztech-m4",
+  "title": "Microsoft Learn: Attributes and reflection",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/advanced-topics/reflection-and-attributes/"
+ },
+ {
+  "id": "sztech-m5",
+  "title": "Microsoft Learn: Overview of synchronization primitives",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/threading/overview-of-synchronization-primitives"
+ },
+ {
+  "id": "sztech-m6",
+  "title": "Microsoft Learn: The lock statement",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock"
+ },
+ {
+  "id": "sztech-m7",
+  "title": "Microsoft Learn: Managed Threading Best Practices",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/threading/managed-threading-best-practices"
+ },
+ {
+  "id": "sztech-m8",
+  "title": "Microsoft Learn: Windows Forms cross-thread operations",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/how-to-make-thread-safe-calls"
+ },
+ {
+  "id": "sztech-m9",
+  "title": "Microsoft Learn: Pipes and Filters",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters"
+ },
+ {
+  "id": "sztech-m10",
+  "title": "Microsoft Learn: N-tier architecture style",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier"
+ },
+ {
+  "id": "sztech-t1",
+  "title": "Gamma, Helm, Johnson és Vlissides: Design Patterns, kiadói tartalomjegyzék",
+  "author": "Gamma, Helm, Johnson és Vlissides",
+  "url": "https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610"
+ },
+ {
+  "id": "sztech-t2",
+  "title": "VIK Wiki: 2017-es hallgatói jegyzet, architektúrák és tervezési minták, 2–5. oldal",
+  "author": "VIK Wiki",
+  "url": "https://vik.wiki/images/1/1e/Sznik%C3%A1k_jegyzet_architekturak%26tervezesimintak_2017tavasz.pdf#page=4"
+ },
+ {
+  "id": "sztech-m11",
+  "title": "Microsoft Learn: Fundamentals of garbage collection",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/fundamentals"
+ },
+ {
+  "id": "sztech-m12",
+  "title": "Microsoft Learn: volatile (C# reference)",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/dotnet/csharp/language-reference/keywords/volatile"
+ },
+ {
+  "id": "sztech-t3",
+  "title": "Refactoring.Guru: Abstract Factory",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/abstract-factory"
+ },
+ {
+  "id": "sztech-t4",
+  "title": "Refactoring.Guru: Factory Method",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/factory-method"
+ },
+ {
+  "id": "sztech-t5",
+  "title": "Refactoring.Guru: Singleton",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/singleton"
+ },
+ {
+  "id": "sztech-t6",
+  "title": "Refactoring.Guru: Adapter",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/adapter"
+ },
+ {
+  "id": "sztech-t7",
+  "title": "Refactoring.Guru: Composite",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/composite"
+ },
+ {
+  "id": "sztech-t8",
+  "title": "Refactoring.Guru: Proxy",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/proxy"
+ },
+ {
+  "id": "sztech-t9",
+  "title": "Refactoring.Guru: Memento",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/memento"
+ },
+ {
+  "id": "sztech-t10",
+  "title": "Refactoring.Guru: Observer",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/observer"
+ },
+ {
+  "id": "sztech-t11",
+  "title": "Refactoring.Guru: Strategy",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/design-patterns/strategy"
+ },
+ {
+  "id": "sztech-t12",
+  "title": "Refactoring.Guru: Content Usage Policy",
+  "author": "Refactoring.Guru",
+  "url": "https://refactoring.guru/content-usage-policy"
+ },
+ {
+  "id": "sztech-t13",
+  "title": "Martin Fowler: Analysis Patterns, a kari listán a többrétegű architektúrákhoz, 239–245. oldal",
+  "author": "Martin Fowler",
+  "url": "https://martinfowler.com/books/ap.html"
+ },
+ {
+  "id": "sztech-b13",
+  "title": "BME AUT: Szoftvertechnikák felvételi segédlet, öt diasor és a csomag tájékoztatója",
+  "author": "BME AUT",
+  "url": "https://www.aut.bme.hu/Upload/Course/VIAUAB00/publikus_anyagok/SZT%20felvi.zip"
+ },
+ {
+  "id": "sztech-b14",
+  "title": "Szoftvertechnikak_Zarovizsga_2025.pdf · .NET és C#, 2–15. o. · többszálúság, 16–28. o. · többrétegű rendszerek, 29–36. o. · tervezési minták, 37–50. o. Korábbi felkészülési háttér.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-m13",
+  "title": "Microsoft Learn: Scheduling threads",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/threading/scheduling-threads"
+ },
+ {
+  "id": "sztech-m14",
+  "title": "Linux kernel: RT-mutex implementation design",
+  "author": "Steven Rostedt",
+  "url": "https://docs.kernel.org/locking/rt-mutex-design.html#unbounded-priority-inversion"
+ },
+ {
+  "id": "sztech-c1",
+  "title": "1. Felügyelt futtatókörnyezetek.pdf · futtatókörnyezet és IL, 3–10. o. · CLR és típusrendszer, 12–23. o. · felügyelt adat és kód, 24–32. o. · assembly, 33–43. o.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-c2",
+  "title": "2. Modern nyelvi eszközök C# nyelven.pdf · property, delegate és event, 3–9. o. · attribútum és típusok, 9–11. o.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-c3",
+  "title": "3. Többszálú alkalmazások fejlesztése .NET környezetben.pdf · folyamat, ütemezés és szálindítás, 4–26. o. · kivételkezelés, 29–30. o. · zárak és várakozás, 32–58. o. · WinForms, szálkészlet és holtpont, 59–67. o.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-c4",
+  "title": "4. Szoftver architektúrák.pdf · Dokumentum–nézet, 11–22. o. · Pipes and Filters, 23–38. o.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-c5",
+  "title": "5. Információs rendszerek többréteg architektúrái.pdf · a rétegezés előnyei és költségei, 2–4. o. · két- és háromrétegű rendszerek, 7–16. o. · a háromrétegű modell szereplői és a fizikai szintek, 17–20. o.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-c6",
+  "title": "1. Felügyelt futtatókörnyezetek.docx · a CLR, az IL, a szemétgyűjtés és a szerelvények szöveges ellenőrző forrása a C1 mellett.",
+  "author": "A forrás szerzője nincs igazolva"
+ },
+ {
+  "id": "sztech-mslearn-13",
+  "title": "Microsoft Learn · CTS, CLS és nyelvi együttműködés",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/language-independence"
+ },
+ {
+  "id": "sztech-mslearn-14",
+  "title": "Microsoft Learn · Large Object Heap",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/large-object-heap"
+ },
+ {
+  "id": "sztech-mslearn-15",
+  "title": "Microsoft Learn · assembly-verzió és kötési átirányítás .NET Frameworkön",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/redirect-assembly-versions"
+ },
+ {
+  "id": "sztech-mslearn-16",
+  "title": "Microsoft Learn · Thread.Interrupt",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.thread.interrupt"
+ },
+ {
+  "id": "sztech-mslearn-17",
+  "title": "Microsoft Learn · Delegate.Remove",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.delegate.remove"
+ },
+ {
+  "id": "sztech-mslearn-18",
+  "title": "Microsoft Learn · BinaryFormatter és korszerű szerializálás",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-security-guide"
+ },
+ {
+  "id": "sztech-mslearn-19",
+  "title": "Microsoft Learn · Boxing és unboxing",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/types/boxing-and-unboxing"
+ },
+ {
+  "id": "sztech-mslearn-20",
+  "title": "Microsoft Learn · Taskok kivételkezelése",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/standard/parallel-programming/exception-handling-task-parallel-library"
+ },
+ {
+  "id": "sztech-mslearn-21",
+  "title": "Microsoft Learn · WaitHandle.WaitAny",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.waithandle.waitany"
+ },
+ {
+  "id": "sztech-mslearn-event",
+  "title": "C# reference – The event keyword",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/event"
+ },
+ {
+  "id": "sztech-mslearn-monitor-enter",
+  "title": "Microsoft Learn: Monitor.Enter – többszöri belépés",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.monitor.enter"
+ },
+ {
+  "id": "sztech-mslearn-named-mutex",
+  "title": "Microsoft Learn: Mutex – nevesített rendszerobjektum és tulajdonjog",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.mutex"
+ }
+]

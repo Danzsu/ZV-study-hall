@@ -1,0 +1,449 @@
+---
+title: "Relációk, sématervezés és normálformák"
+n: "02"
+order: 2
+minutes: 65
+objectives: ["Követni az illesztés, vetítés és osztás köztes relációit.","A szuperkulcsot megkülönböztetni a kulcsjelölttől.","Leképezni az ER-t relációs kulcsokra és kényszerekre.","Ellenpéldával vizsgálni a kapcsolatok felbontását.","Attribútumlezárással meghatározni a kulcsjelölteket."]
+---
+
+import { DatabasePractice } from '@/components/database-practice'
+import { AttributeClosureLab } from '@/components/attribute-closure-lab'
+import { LosslessJoinLab } from '@/components/lossless-join-lab'
+
+## A relációs modell és a relációalgebra
+
+
+### Sémák, előfordulások és kulcsok
+
+<Block id="adatbazisok-relacios-modell-bekezdes-01">
+
+Az R(A₁,…,Aₙ) séma attribútumokat és azok doménjeit nevezi meg. A relációelőfordulás az adott sémán megengedett sorok halmaza, vagyis a domének Descartes-szorzatának részhalmaza. Az n a reláció foka, a sorok száma a számossága. A klasszikus relációban a soroknak nincs sorrendjük, és egyező sor csak egyszer szerepel. Az SQL eredménye alapértelmezésben ismétlődéseket is tartalmazhat, és külön kezeli a NULL-t.
+
+</Block>
+
+<Block id="adatbazisok-relacios-modell-bekezdes-02">
+
+Egy <Term name="Szuperkulcs">szuperkulcs</Term> értékei minden lehetséges megengedett előfordulásban azonosítanak egy sort. A <Term name="Kulcsjelölt">kulcsjelölt</Term> minimális szuperkulcs, amelyből egyetlen attribútum sem hagyható ki az egyediség elvesztése nélkül. Az elsődleges kulcs az egyik kijelölt kulcsjelölt. Az idegen kulcs azonos vagy másik tábla egyediségre kényszerített kulcsára hivatkozhat. Az SQL-ben kötelező kapcsolatot NOT NULL-lal és idegen kulccsal együtt fejezünk ki.
+
+</Block>
+
+### Az algebra műveletei
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Théta-illesztés" variant="highlight">Théta-illesztés</Term>. A feltételben jelöld be a bal és jobb reláció attribútumait. Ha közös nevű oszlop van, tisztázd a nevezést is, mielőtt a szorzatot felírod.
+
+</Callout>
+
+<Block id="adatbazisok-relacios-modell-bekezdes-03">
+
+σₚ(R) a p feltételt teljesítő sorokat tartja meg. πₓ(R) az X attribútumokra vetít, és halmazszemantikában megszünteti a duplikációt. ρ átnevez, például önillesztés előtt vagy a sémák egységesítéséhez. R × S minden sorpárt előállít. Unió és különbség csak kompatibilis sémákon értelmezett. A metszet származtatható, mert $R\cap S=R-(R-S)$. A műveletek eredménye szintén reláció, ezért kifejezésekké építhetők össze.
+
+</Block>
+
+<Block id="adatbazisok-relacios-modell-bekezdes-04">
+
+A théta-illesztés a szorzat után alkalmazott szűrés. Az ekviillesztésben egyenlőséget írunk elő. A természetes illesztés minden azonos nevű oszlop egyenlőségét veszi alapul és csak egy példányban adja vissza a közös oszlopokat. Ha egyetlen közös oszlop sincs, szorzatot ad. A bal külső illesztés a pár nélkül maradt bal oldali sorokat is megőrzi, üres jobb oldali oszlopokkal, SQL-ben NULL-lal. A félillesztés csak a bal oldali sorokat tartja meg, amelyekhez létezik jobb oldali pár. Az antiillesztés éppen a pár nélküli bal oldali sorokat adja.
+
+</Block>
+
+<Block id="adatbazisok-relacios-modell-bekezdes-05">
+
+Az osztás a „minden” feltételt fejezi ki. Ha R(X,Y) és S(Y), akkor R ÷ S azon X-értékek halmaza, amelyek minden S-beli Y-értékkel együtt előfordulnak R-ben. A jelölt X-eket a πₓ(R) adja. Az eredmény $\pi_X(R)-\pi_X\big((\pi_X(R)\times S)-R\big)$. Előbb az összes elvárt pár készül el, majd a hiányzó párok X-értékeit levonjuk. Ha S üres, minden πₓ(R)-beli jelölt átmegy.
+
+</Block>
+
+### Kidolgozott példa
+
+<Callout kind="definition" title="Kötött változó és értéktartomány a kalkulusban">
+
+A szabad változó értékei adják a feltétel megoldásait. A kötött változó egy kvantor hatókörén belül helyi szereplő. Ha például azokat a termeket keressük, amelyekhez létezik foglalás, a terem az eredmény változója, a foglalás a létezési feltételen belüli változó. Az adatbázisos értelmezésben a biztonságos lekérdezés véges, és az eredményét az adatbázisban és a kifejezésben megjelenő értékek határozzák meg.
+
+</Callout>
+
+<ExamExample title="A tagadás előtt honnan jönnek a jelöltek?">
+
+Egy könyvtár a Terem táblában tartja nyilván az összes termét. Melyik teremben nincs jövő heti esemény?
+
+<Reveal title="Megoldás">
+
+A jelölteket a Terem táblából vesszük. Egy termet akkor tartunk meg, ha a jövő heti Esemény táblában nem létezik hozzá kapcsolt sor. A „nincs ilyen esemény” feltétel önmagában még nem ad biztonságos jelölthalmazt. Először a ténylegesen létező termeket kell kijelölni. SQL-ben ehhez egy korrelált `NOT EXISTS` használható, amely a terem azonosítójával tekint az eseményekre.
+
+<SourceLink id="adatbazisok-helyi-jegyzet-2022">Adatbázisok teljes jegyzet, 2022, relációs lekérdező nyelvek. Saját példa.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Block id="adatbazisok-relacios-modell-bekezdes-06">
+
+A minta a 7. fejezet SQL-adatait használja. A teremazonosítók 10 (Duna), 20 (Tisza), 30 (Rába). A foglalási rekordok (foglalás, terem, tag): (101,10,1), (102,10,2), (103,20,1), (104,20,1). A terem és foglalás ekviillesztése 4 sort ad, két Duna és két Tisza értékkel. A névre vetített klasszikus eredmény \{Duna, Tisza\}. A bal külső illesztés öt sort ad, az ötödik a Rába NULL foglalással.
+
+</Block>
+
+<Block id="adatbazisok-relacios-modell-bekezdes-07">
+
+A legalább egyszer minden előírt teremben foglaló tagokhoz legyen R = π_tag_id,terem_id(foglalas), S = \{10,20\}. Az R párjai (1,10), (1,20), (2,10). A teljes jelölt szorzatból csak (2,20) hiányzik. A 2-es tag kiesik, az eredmény \{1\}. Ha a jelöltek között a foglalás nélkülieknek is szerepelniük kell, akkor a kiinduló X-halmaz a tag tábla azonosítóinak vetülete.
+
+</Block>
+
+<Callout kind="definition" title="Mikor marad meg egy tag az osztásban?">
+
+A <Term name="Relációalgebrai osztás">relációalgebrai osztás</Term> minden előírt párt ellenőriz. A fenti $R$ és $S$ mellett gondold végig, mi változna a $R\div S$ eredményében, ha a 20-as termet kivennénk az előírtak közül.
+
+</Callout>
+
+<Reveal title="Ellenőrizd az osztás eredményét">
+
+Az eredményben az 1-es és a 2-es tag is megmarad. Mindketten foglaltak a 10-es teremben. A 20-as teremhez tartozó pár már nem feltétel.
+
+</Reveal>
+
+### Illesztés és halmazművelet számpéldán
+
+<Block id="adatbazisok-relacios-modell-bovites-01">
+
+Legyen M(szerelo, gep) = \{(1,A),(2,A),(2,B)\}, G(gep, hely) = \{(A,Q),(B,Q),(C,I)\}. M × G kilenc sorpárt ad. Az M.gep = G.gep feltétel ezek közül hármat tart meg. A természetes illesztés sorai (1,A,Q), (2,A,Q), (2,B,Q), egy közös gep oszloppal. Ha csak a szerelo és hely oszlopra vetítünk, halmazos relációalgebrában az eredmény \{(1,Q),(2,Q)\}. SQL-ben DISTINCT nélkül három sor jön vissza. A (2,Q) kétszer jelenik meg.
+
+</Block>
+
+<Block id="adatbazisok-relacios-modell-bovites-02">
+
+A G bal külső illesztésével mindhárom gépet megtartjuk. Az A két szerelővel párosul, a B eggyel, a C párosítás nélkül marad. Pontosan négy eredménysor lesz, C sorában a szerelő hiányzik. Ha a G és M közös nevű hely oszlopot is kap, a természetes illesztés már két egyenlőséget ír elő. A gép szerinti illesztéssel csak akkor maradna egyenértékű, ha a második egyenlőség minden párosítható sorra teljesülne.
+
+</Block>
+
+<Block id="adatbazisok-relacios-modell-bovites-03">
+
+**Önellenőrzés.** Az A és a B gépet egyaránt karbantartók kereséséhez képezd a jelöltpárokat. Az elvárt párok (1,A), (1,B), (2,A), (2,B). A hiányzó pár (1,B), ezért a „minden előírt gép” eredménye \{2\}. Ha az előírt gépek halmaza üres, minden választott jelölt átmegy. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 48–56. o.</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+Természetes illesztést választani hasonló nevű, eltérő jelentésű attribútumokra. Nevezd át az oszlopot vagy írd le kifejezetten az illesztési feltételt.
+
+</Callout>
+
+<DatabasePractice client:visible topic="algebra" />
+
+<Summary>
+
+A relációalgebra zárt, az eredménye reláció. A szelekció sorokat szűr, a projekció attribútumokat választ, a join párosít. Az osztás az összes előírt pár meglétét vizsgálja.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+Az adott példában mely termeket adja a terem és foglalás pár nélküli bal oldali sorainak keresése? Mi változik, ha csak aktív foglalást tekintünk párnak?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Minden állapotot figyelembe véve csak a Rába marad. Az SQL-fixture-ben a Tiszán két aktív foglalás van, a Dunán egy aktív és egy törölt. Ezért aktív foglalásra is csak a Rába marad.
+
+</Reveal>
+
+## Relációs sématervezés ER-diagramból
+
+
+### Átalakítási szabályok
+
+<Block id="adatbazisok-er-relacios-atkepezes-bekezdes-01">
+
+Az erős egyedhalmazból készüljön tábla az azonosítóval és az egyszerű attribútumokkal. Összetett attribútumot a felhasználáshoz szükséges részeire bontunk. Többértékű attribútumhoz gyakran külön táblát veszünk fel, amelyben a tulajdonos kulcsa és az érték együtt azonosít. Számítható mezőnél mérlegeld, hogy a számítás költsége miatt indokolt-e a tárolás, és rögzítsd, hogyan marad szinkronban.
+
+</Block>
+
+<Block id="adatbazisok-er-relacios-atkepezes-bekezdes-02">
+
+1:N esetben az 1 oldali kulcs idegen kulcsként az N oldalra kerül. Ha az N oldali egyed részvétele kötelező, az FK oszlop NOT NULL. A kapcsolat attribútumai itt ugyanebbe a táblába kerülhetnek. 1:1-ben jellemzően a kötelező oldalon helyezzük el az FK-t, és UNIQUE-kal érvényesítjük a legfeljebb egy visszafelé mutató kapcsolatot. Egyetlen FK a másik oldal kötelező részvételét önmagában nem fejezi ki. N:M-ben kapcsolótábla készül a résztvevők FK-ival és a kapcsolat saját attribútumaival. Ha egy résztvevőpár többször is előfordulhat, például külön félévekben, az eseményazonosító vagy a félév is része lehet a kulcsnak.
+
+</Block>
+
+<Block id="adatbazisok-er-relacios-atkepezes-bekezdes-03">
+
+A gyenge egyed táblájának összetett kulcsában ott van a tulajdonos kulcsa és a saját részazonosító. Az összetett idegen kulcsot egyetlen kényszerként kell megadni. A közös tulajdonságokat tartalmazó szupertípus külön táblája és az altípusok külön táblái átfedést is kezelnek. Az altípus PK-ja egyben FK a szupertípusra. A teljes lefedés vagy a diszjunktság külön érvényesítést igényelhet. Egyetlen diszkriminátoros tábla jól kezelhet diszjunkt altípusokat, az altípusfüggő mezők megengedett értékeit ekkor feltételes kényszerek szabályozzák.
+
+</Block>
+
+### Kidolgozott példa
+
+<Block id="adatbazisok-er-relacios-atkepezes-bekezdes-04">
+
+Terem, tag, foglalás és szék szerepel a modellben. Egy teremhez a foglaláson felül több szék tartozhat. A terem székhelyei külön sorszámozást használnak. A világos sémához előbb az erős egyedeket, utána a kétféle függő struktúrát rögzítjük.
+
+</Block>
+
+<Callout kind="definition" title="Miből áll a széktábla kulcsa?">
+
+A széktáblában <Term name="Összetett kulcs" variant="highlight">összetett kulcs</Term> azonosítja a sort. A terem azonosítója egyben idegen kulcs. Az ábrán keresd meg a SZÉK két kulcsmezőjét, majd azt a kapcsolatot, amely a terem azonosítóját a TEREM táblához köti.
+
+</Callout>
+
+<Diagram kind="mermaid" title="4. ábra. A foglalási relációs séma" description="A foglalás idegen kulcsai a TEREM és a TAG táblára mutatnak. A SZÉK elsődleges kulcsa a terem azonosítója és a széksorszám együtt." code={"erDiagram\n    TEREM ||--o{ FOGLALAS : fogad\n    TAG ||--o{ FOGLALAS : lead\n    TEREM ||--o{ SZEK : tartalmaz\n    TEREM {\n        int terem_id PK\n        text nev\n    }\n    TAG {\n        int tag_id PK\n        text nev\n    }\n    FOGLALAS {\n        int foglalas_id PK\n        int terem_id FK\n        int tag_id FK\n        date nap\n        text allapot\n        int ertekeles\n    }\n    SZEK {\n        int terem_id PK, FK\n        int sorszam PK\n    }"} />
+
+<Block id="adatbazisok-er-relacios-atkepezes-bekezdes-05">
+
+*4. ábra. A szék kulcsában két attribútum van, a foglalás elsődleges kulcsa a foglalás azonosítója. Saját séma.*
+
+</Block>
+
+<Block id="adatbazisok-er-relacios-atkepezes-bekezdes-06">
+
+A 10-es terem 3-as széke és a 20-as terem 3-as széke két eltérő sor. Ugyanabban a teremben két 3-as szék az összetett PK miatt lehetetlen. A 7. fejezet futtatható SQL-mintája ugyanennek a sémának a foglalásokhoz szükséges három tábláját hozza létre. A (terem_id, nap) szabály a minta törölt foglalásaira is érvényes. Újrafoglalható napi idősávhoz más üzleti kényszer kellene.
+
+</Block>
+
+### A modell átírása táblákra
+
+<ExamExample title="Hogyan lesz egy kötelező kapcsolatból két külön SQL-kényszer?">
+
+Minden laborállomáshoz pontosan egy felelős oktató tartozik, egy oktató több állomásért is felelhet. A felelőst az oktató elsődleges kulcsa azonosítja. Melyik tablában legyen a hivatkozás, és mitől lesz kötelező?
+
+<Reveal title="Megoldás">
+
+A hivatkozó idegen kulcs az Állomás táblában van, mert minden állomáshoz egy oktató tartozik. Az idegen kulcs ellenőrzi, hogy megadott érték létező oktatót jelöl. A `NOT NULL` biztosítja, hogy a felelős ne maradjon megadatlan. A hivatkozásra tett `UNIQUE` megszorítás tévesen legfeljebb egy állomást engedne oktatónként. Ha később szabály lesz, hogy minden oktatónak is felelnie kell legalább egy állomásért, az egy további, a fordított irányt érintő feltétel.
+
+<SourceLink id="adatbazisok-helyi-fogalomjegyzek">Helyi Fogalomjegyzék, idegen kulcs és relációs kényszerek. Saját példa.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Block id="adatbazisok-er-relacios-atkepezes-bovites-01">
+
+Az előző karbantartási modellben a Gep és Szerelo erős egyed. Az Esemeny elsődleges kulcsa (gep_id, sorszam), a gep_id egyben idegen kulcs. A Dolgozik kapcsolótábla mezői szerelo_id, gep_id, sorszam, ora. Elsődleges kulcsa a három azonosító együtt, a (gep_id,sorszam) pár összetett idegen kulcs az Esemeny-re. A szerelo_id a Szerelo-ra mutat. A párosításhoz tartozó ráfordítás itt kerül a táblába, mert ugyanaz a szerelő két eseményen eltérő időt tölthet.
+
+</Block>
+
+<Block id="adatbazisok-er-relacios-atkepezes-bovites-02">
+
+**Ellenpróba.** Ha van (A,1) és (B,2) esemény, de (A,2) nincs, két külön idegen kulcs vagy két külön létezés-ellenőrzés akár mindkét értéket elfogadná. Az egyetlen összetett FK a teljes (A,2) párt ellenőrzi, és elutasítja. Az „egy eseménynek legalább egy szerelője van” feltételt a kapcsolótábla FK-ja önmagában nem fejezi ki. Ilyen alsó korlát a létrehozási folyamat és az adatbázis-módosítás szabályainak összehangolását igényli.
+
+</Block>
+
+<Block id="adatbazisok-er-relacios-atkepezes-bovites-03">
+
+**Feladat.** Egyetlen eseményhez egyetlen elsődleges szerelőt szeretnénk, de egy szerelő több eseményhez is kiemelhető. Válasz: az elsődleges szerelő az Esemeny kötelező FK-ja lehet. Ha az elsődleges szerelőnek egyben a Dolgozik táblában is szerepelnie kell, a teljes (gep_id,sorszam,szerelo_id) szereplést kell ellenőrizni. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 122–124. o.</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+A széksorszámra önálló PK-t vagy UNIQUE-t tenni. Ettől a különböző termek azonos sorszámú székei is kizárnák egymást.
+
+</Callout>
+
+<DatabasePractice client:visible topic="mapping" />
+
+<Summary>
+
+1:N-ben idegen kulcs kerül az N oldalra, 1:1-ben egyediség is kell, N:M-ben saját kapcsolótábla készül. A gyenge egyed kulcsa a tulajdonos kulcsával egészül ki.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+Egy tagnak több telefonszáma lehet, egy telefonszám több tagé is lehet. Milyen kapcsolótáblát használj?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+TAG_TELEFON(tag_id, telefonszam), összetett PK-val. A tag_id FK a TAG-ra. A telefonszam oszlop önmagában maradjon ismételhető. Külön TELEFON tábla akkor indokolt, ha a telefonszámhoz saját nyilvántartott adatok tartoznak.
+
+</Reveal>
+
+## Funkcionális függések és normálformák
+
+
+### Függések és anomáliák
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Funkcionális függés" variant="highlight">Funkcionális függés</Term>. Külön írd fel, egyetlen táblapéldányt vizsgálsz-e vagy minden lehetségeset. A mintában teljesülő függést a séma üzleti szabálya külön igazolja.
+
+</Callout>
+
+<Block id="adatbazisok-normalformak-bekezdes-01">
+
+X → Y akkor teljesül, ha bármely két megengedett sor, amely X minden attribútumában megegyezik, Y minden attribútumában is megegyezik. A függés az üzleti szabályokból indul ki. Egy kis adatminta cáfolhatja, de önmagában nem bizonyítja. A függés triviális, ha Y ⊆ X. Például terem_id → teremnév, valamint (terem_id, nap) → foglalás_id, ha egy terem adott napra csak egyszer foglalható.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bekezdes-02">
+
+Ha minden foglalási sor ismétli a terem nevét, a terem átnevezéséhez több sort kell módosítani. Új terem foglalás nélkül nem írható be ugyanebbe a táblába, a terem utolsó foglalásának törlése pedig a nevét is elveszítheti. Ezek módosítási, beszúrási, illetve törlési anomáliák. Az egyedek külön táblája és a kulcsokon alapuló hivatkozás megszünteti ezt az ismétlést.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bekezdes-03">
+
+Az $X^{+}$ lezárt számításához indulj X-ből. Ha egy megadott függés teljes bal oldala az aktuális halmaz része, add hozzá a jobb oldalt. Ismételd, amíg már nem változik. Ha $X^{+}$ az összes attribútumot lefedi, X szuperkulcs. Ha minden egyattribútumos elhagyás után elveszíti ezt a tulajdonságát, X kulcsjelölt. Az Armstrong-szabályok a reflexivitás, a bővítés és a tranzitivitás. Például A → B és B → C alapján A → C. A lezárás itt a kulcskeresést szolgálja. A kari felkészülési oldal a függéshalmazok ekvivalenciáját és a minimális függéshalmaz számítását külön kivételként jelöli.
+
+</Block>
+
+### Próbáld ki az attribútumlezárást
+
+<Block id="adatbazisok-normalformak-bekezdes-04">
+
+A léptető saját szintetikus példája R(A,B,C,D) és F = \{A → B, B → C\}. A lezárás állapotai \{A\} → \{A,B\} → \{A,B,C\}; a D hiányzik. Ha A mellé D-t is kiválasztod, az állapotok \{A,D\} → \{A,B,D\} → \{A,B,C,D\}. Az AD kulcsjelölt. A eltávolítása után D⁺ = \{D\}, D eltávolítása után A⁺ = \{A,B,C\}. Ellenpróbaként válaszd ki még B-t. Az ABD továbbra is szuperkulcs, a B elhagyható.
+
+</Block>
+
+<AttributeClosureLab client:visible />
+
+### A normálformák feltételei
+
+<Block id="adatbazisok-normalformak-bekezdes-05">
+
+A 0NF megnevezés itt ismétlődő csoportokat vagy listákat tartalmazó, még nem 1NF alakot jelöl. 1NF-ben az oszlop értéke a választott domén egyetlen értéke. Egy szabad szöveges megjegyzés egy érték, egy vesszős taglista azonban külön kezelendő tényeket kódolhat. Több telefonszám például külön sorokba kerül.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bekezdes-06">
+
+2NF-ben 1NF mellett minden nem-prím attribútum teljesen függ minden kulcsjelölttől. A prím attribútum legalább egy kulcsjelöltben szerepel. Összetett kulcsnál keress olyan nem-prím attribútumot, amelyet már a kulcs valamely valódi részhalmaza meghatároz.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bekezdes-07">
+
+3NF-ben minden nem triviális X → A következményre igaz, hogy X szuperkulcs, vagy A prím. Ez pontosabb, mint a „nincs tranzitív függés” rövidítés. A BCNF feltétele erősebb: minden nem triviális X → A következmény bal oldala szuperkulcs. Vizsgán a függéseket a sémára vetítve és a kulcsjelölteket együtt számolva ellenőrizd.
+
+</Block>
+
+### Kidolgozott példa: a foglalási adatok felbontása
+
+<Block id="adatbazisok-normalformak-bekezdes-08">
+
+R(T,N,D,M,A) eltárolja a terem kulcsát (T), nevét (N), napot (D), tagkulcsot (M) és tagnevet (A). F = \{T → N, M → A, TD → M\}. (TD)⁺ kiszámításakor \{T,D\}-ből indulunk. A T → N és TD → M alkalmazása után a halmaz \{T,D,N,M\}, majd az M → A hozzáadja A-t, tehát teljes. T⁺ = \{T,N\} és D⁺ = \{D\}. T és D nem jelenik meg jobb oldalon, ezért minden kulcsnak tartalmaznia kell mindkettőt, egyetlen kulcsjelölt a TD. A T → N részleges függés miatt az 1NF reláció nem 2NF. X = TD közvetve határozza meg A-t az M-en keresztül.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bekezdes-09">
+
+Első bontás TERM(T,N) és R₁(T,D,M,A). A közös T kulcs a TERM-ben, így a bontás veszteségmentes. Második bontás TAG(M,A) és FOGLAL(T,D,M). A közös M kulcs a TAG-ban, így ez a lépés is veszteségmentes. A három eredeti függés egy-egy táblán belül ellenőrizhető, tehát a bontás függőségőrző. A feltételezett függések mellett mindhárom séma BCNF. A tényleges SQL-séma külön foglalás_id kulcsot ad, és a TD egyedisége megmarad.
+
+</Block>
+
+### Két felbontás összehasonlítása
+
+<Callout kind="theorem" title="Mikor veszteségmentes a két részséma?">
+
+Két részséma esetén először ellenőrizd, hogy az uniójuk az eredeti séma. Ezután számítsd ki a metszet attribútumainak lezárását az eredeti függések alatt. A felbontás pontosan akkor <Term name="Veszteségmentes felbontás" variant="highlight">veszteségmentes</Term>, ha ez a lezárás legalább az egyik részséma összes attribútumát tartalmazza. <SourceLink id="adatbazisok-lossless-join" />
+
+</Callout>
+
+<LosslessJoinLab client:visible />
+
+<Block id="adatbazisok-normalformak-bekezdes-10">
+
+Az AB és BCD bontás ellenpéldája az (1, x, y, p) és (2, x, y, q) sorból álló reláció. Mindkét megadott függés teljesül. Az AB vetületben (1, x) és (2, x), a BCD vetületben (x, y, p) és (x, y, q) szerepel. A B szerinti természetes illesztés visszaadja a két eredeti sort és két hamis sort is, az (1, x, y, q) és (2, x, y, p) kombinációt.
+
+</Block>
+
+### Kidolgozott példa: a 3NF és BCNF közti határ
+
+<Block id="adatbazisok-normalformak-bekezdes-11">
+
+R(A,B,C), F = \{AB → C, C → B\}. (AB)⁺ = ABC és (AC)⁺ = ABC. A nélkül semmilyen bal oldali halmazból nem vezethető le A, ezért a kulcsjelöltek AB és AC. Minden attribútum prím. C → B miatt 3NF teljesül, de C⁺ = BC, így C nem szuperkulcs, a séma pedig nem BCNF. Bontsuk R-t CB és AC sémákra. A közös C kulcs a CB-ben, ezért a bontás veszteségmentes. Az eredeti AB → C szabály ellenőrzéséhez azonban illesztés kell. Például CB: \{(c1,b),(c2,b)\} és AC: \{(a,c1),(a,c2)\} helyben megengedett, de az illesztésben egy AB-értékhez két C tartozik.
+
+</Block>
+
+### Kulcskeresés, felbontás és visszaellenőrzés
+
+<Block id="adatbazisok-normalformak-bovites-01">
+
+Feladat. R(A,B,C,D,E) és F = \{A→B, C→D, BD→E\}. Keressük meg a kulcsot, a tárgy szerinti legmagasabb normálformát, majd bontsuk a sémát úgy, hogy az eredeti üzleti szabályok egy-egy részreláción ellenőrizhetők legyenek. A kezdő reláció atomi értékeket tárol.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bovites-02">
+
+1. A és C egyetlen szabály jobb oldalán sincs, így mindkettő kötelező minden kulcsjelöltben. Indulás \{A,C\}. A→B után \{A,B,C\}, C→D után \{A,B,C,D\}, BD→E után minden attribútum ismert. AC kulcsjelölt. A vagy C elhagyása után rendre \{C,D\} és \{A,B\} adódik, így a minimalitás is ellenőrzött.
+2. Az A→B és C→D az AC kulcs valódi részétől nem-prím attribútumot határoz meg. Ez sérti a 2NF-et. A legmagasabb normálforma ezért 1NF. A példában a B-értéket minden azonos A-hoz tartozó sorban külön át kellene írni.
+3. Bontsuk R-t először BDE és ABCD relációra. A metszet BD, ebből E következik, így a közös rész meghatározza BDE-t. Ezután ABCD-ből AB és ACD lesz, ahol a metszet A és A→B. Végül ACD-ből CD és AC lesz, ahol a metszet C és C→D.
+4. Az AB, CD, BDE és AC eredmény veszteségmentesen összekapcsolható. Mindhárom eredeti függés egy táblán belül ellenőrizhető. Az adott függések mellett mind a négy rész BCNF, az AC relációban nincs további nemtriviális függés.
+
+</Block>
+
+<Block id="adatbazisok-normalformak-bovites-03">
+
+**Ellenpróba.** Ha a BDE táblát BE és DE sémákra bontanánk, a közös E önmagában nem határozza meg sem B-t, sem D-t. Ha E=7 mellett (B=1,D=2) és (B=4,D=5) megengedett, a bontás utáni illesztés hamis (1,5,7) sort is előállíthat. A veszteségmentesség igazolása mindig a metszet függéseitől függ. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 125–146. o.</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+A veszteségmentességet azzal azonosítani, hogy minden oszlop szerepel valahol. A közös attribútumoknak a hamis kombinációkat is ki kell zárniuk.
+
+</Callout>
+
+<DatabasePractice client:visible topic="normal" />
+
+<Summary>
+
+A 2NF a nem-prím attribútumok részleges kulcsfüggését zárja ki. A 3NF prím jobb oldallal engedhet nem szuperkulcs meghatározót. A BCNF minden nem triviális függés meghatározójától szuperkulcsot követel.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+R(A,B,C,D), F = \{A → B, B → C, AC → D\}. Számold ki A⁺-t, mondd meg a kulcsjelöltet és a legmagasabb normálformát 1NF adatoknál.
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A → B miatt B, B → C miatt C, AC → D miatt D bekerül. A⁺ = ABCD. A csak a bal oldalon szerepel, ezért az egyetlen minimális kulcs A. A séma 2NF, mert egyelemű kulcs mellett itt nincs részleges nem-prím függés. A B → C megsérti a 3NF-et, mert B⁺ = BC és C nem-prím.
+
+</Reveal>
+
+#### Hány függés teljesül egy konkrét példányon?
+
+<Block id="adatbazisok-normalformak-egysoros-fuggesek">
+
+Egyetlen rekord esetén bármely két kiválasztott sor azonos, így minden $X\to Y$ teljesül ezen a példányon. **Példa.** Három attribútumnál, ha mindkét oldalon nemüres részhalmaz szerepelhet, hét lehetőség van oldalanként. Ez $7\cdot7=49$ írásmód, a triviális függéseket is beleszámítva. Ha az üres halmaz mindkét oldalon megengedett, $8\cdot8=64$ írásmód. Ha csak az egyetlen attribútumot tartalmazó jobb oldalakat számítjuk, az eredmény ismét eltér. Rögzítsük, melyik értelmezést és a triviális eseteket kéri a feladat.
+
+A séma függősége minden megengedett példányra üzleti szabály. Egy pillanatnyilag egysoros mérési táblán az eszköz azonosítója és a mért hőmérséklet kölcsönösen meghatározza egymást a mintában. Ebből nem következik, hogy új mérések után azonos hőmérséklethez csak egy eszköz tartozhat.
+
+</Block>
+
+### Fejezetvégi ismétlés
+
+<ExamExample title="Egy megadott függésből mit lehet ténylegesen kiolvasni?">
+
+Az `Átvétel(jegy, rekesz, kód)` relációban egy rekeszhez éppen egy ismert nyitási kód tartozhat. Két meglévő jegy ugyanazt a rekeszt jelöli, és csak az elsőhöz tudod a kódot. Mit állíthatsz a másodikról, és mit állíthatsz egy új rekesz kódjáról?
+
+<Reveal title="Megoldás">
+
+A `rekesz → kód` szabályból a két meglévő jegy kódjának egyezése következik. A második jegy ismert rekeszéhez ezért a már ismert kód tartozik. Egy új, korábban nem látott rekesznél ugyanez a szabály egyediséget ír elő, a konkrét kódot a tárolt hozzárendelés vagy egy külön üzleti szabály szolgáltatja. Ellenpéldához két azonos rekeszű, különböző kódú sort kell megadni.
+
+<SourceLink id="adatbazisok-helyi-beugro">Helyi beugró fogalomlista, funkcionális függés és determináns, PDF 11–12. oldal. A definíciót a kari jegyzettel ellenőriztem, a példa saját.</SourceLink>
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 9.2.3. fejezet, 127–128. oldal, valamint a BCNF redundanciamentességének következménye, 144. oldal.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: egy másik sor értékének kikövetkeztetése">
+
+Adott A → B, és egy másik sor azonos A értékénél már ismerjük B értékét. Ebben a helyzetben B értéke átmásolható, ezért a feladatban az ismétlődő A-értékeket keresd. Például egy két sorból álló szervizlistában két eltérő hibajegy ugyanahhoz az eszközhöz tartozik, és az első eszközmodellje M7. A megadott eszköz → modell szabályból a másodikhoz is M7 következik. Ha az eszközazonosítók eltérnek, a függésből önmagában nem következik a második típus.
+
+Az A egyedisége esetén a funkcionális függés továbbra is fennállhat. A tantárgyi „kikövetkeztetés” itt a másik rekordból való következtetést, iparági szóhasználatban a redundancia felismerését jelenti.
+
+</Callout>
+
+#### Mikor tölthető ki a hiányzó érték?
+
+A kérdőjel itt letakart adatot jelöl. Az érték már szerepel a táblában, csak az olvasó nem látja.
+
+<Summary>
+
+A relációalgebra sorhalmazokon dolgozik. Az ER-modellből generált relációk kulcsait, kényszereit és funkcionális függéseit együtt vizsgáljuk. A veszteségmentesség és a függőségőrzés két külön tulajdonság.
+
+</Summary>

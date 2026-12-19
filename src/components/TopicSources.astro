@@ -1,0 +1,14 @@
+---
+// Source list for a topic whose note has no <Sources> section of its own: every source it cites, once.
+import { citedSourcesOf, sourceById } from '../lib/content'
+const { subject, topic } = Astro.props
+const sources = citedSourcesOf(subject, topic).map(sourceById).filter(Boolean)
+---
+{sources.length > 0 && (
+  <details class="sources" data-pagefind-ignore="all">
+    <summary>Források</summary>
+    <ul>
+      {sources.map(source => <li>{source!.url ? <a href={source!.url} target="_blank" rel="noreferrer">{source!.title}</a> : source!.title}</li>)}
+    </ul>
+  </details>
+)}

@@ -1,0 +1,60 @@
+.figure { margin: .6rem 0; padding-block: .8rem; }
+.figure figcaption { font-weight: 700; margin-bottom: .6rem; }
+.bars { --gap: clamp(2px, .7vw, 8px); display: flex; height: 9rem; gap: var(--gap); padding: 1.4rem .25rem 0; border-bottom: 1px solid var(--control-border); }
+.bars:has(b) { margin-bottom: 1.65rem; }
+.column { position: absolute; inset: 0; }
+.column b { position: absolute; inset: calc(100% + .18rem) 0 auto; text-align: center; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.track { flex: 1; position: relative; }
+.track i { display: block; position: absolute; width: 100%; background: var(--control-border); min-height: 2px; border-radius: .3rem .3rem 0 0; }
+.track span { position: absolute; inset: -1.35rem 0 auto; text-align: center; font: bold .85rem monospace; }
+.track[data-state] i { background: var(--accent); }
+.track[data-state='pivot'] i { background: repeating-linear-gradient(45deg,var(--accent) 0 4px,var(--surface) 4px 6px); border: 1px solid var(--accent); }
+.track[data-state='írás'] i { background: repeating-linear-gradient(45deg, var(--raster-warm) 0 5px, var(--surface) 5px 7px); outline: 1px solid var(--raster-warm); outline-offset: -1px; }
+.track[data-state='kész'] i { background: var(--success); }
+.figure small { display: block; padding-top: .45rem; color: var(--muted); }
+.tree { container: heap / inline-size; }
+.tree svg { display: block; width: 100%; margin-inline: auto; }
+.tree line { stroke: var(--control-border); stroke-width: 2; }
+.tree circle { stroke: var(--control-border); fill: var(--surface); stroke-width: 2; }
+.tree text { text-anchor: middle; dominant-baseline: central; fill: var(--text); font: bold 16px monospace; }
+.tree [data-state] circle { fill: var(--accent); stroke: var(--text); }
+.tree [data-state] text { fill: var(--on-accent); }
+.family { display: none; text-align: center; font-size: .94rem; overflow-wrap: anywhere; }
+.family > div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem; margin-top: .35rem; }
+.family span { background: var(--wash); padding: .2em; }
+.family span:first-child { grid-column: 1 / -1; justify-self: center; min-width: 50%; }
+.family span[data-state] { outline: 2px solid var(--accent); }
+.family span small { padding: 0; }
+@container heap (width < 14rem) {
+  .tree svg { display: none; }
+  .family { display: block; }
+}
+@container heap (width < 24rem) {
+  .tree[data-levels='3'] svg { display: none; }
+  .tree[data-levels='3'] .family { display: block; }
+}
+@container heap (width < 48rem) {
+  .tree[data-levels='4'] svg { display: none; }
+  .tree[data-levels='4'] .family { display: block; }
+}
+:global(:root[data-theme^='arcade']) .track i { border-radius: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'], [data-motion='reduced'])) .column[data-swap] {
+    animation: swap .4s cubic-bezier(.27,.65,.25,1);
+  }
+}
+@keyframes swap {
+  from { transform: translateX(calc(var(--offset) * (100% + var(--gap)))); }
+  to { transform: translateX(0); }
+}
+.figure { min-inline-size: 0; max-inline-size: 100%; }
+@media (max-width: 36rem), (max-height: 46rem) {
+  .bars { height: min(6.5rem, 24dvh); }
+}
+@media (max-width: 36rem) and (max-height: 48rem) {
+  .figure .bars { height: 5rem; }
+  .figure small { padding-top: .2rem; }
+  /* The final single-node heap still occupies the two family rows. */
+  .family { font-size: .9rem; min-block-size: 8em; }
+  .family > div { gap: .2rem; margin-top: .15rem; }
+}

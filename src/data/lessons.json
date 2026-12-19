@@ -1,0 +1,546 @@
+{
+ "adatbazisok-adatbazis-kezelok": {
+  "subject": "adatbazisok",
+  "topic": "modellek"
+ },
+ "adatbazisok-fizikai-szervezes": {
+  "subject": "adatbazisok",
+  "topic": "modellek"
+ },
+ "adatbazisok-er-modell": {
+  "subject": "adatbazisok",
+  "topic": "modellek"
+ },
+ "adatbazisok-relacios-modell": {
+  "subject": "adatbazisok",
+  "topic": "relaciok"
+ },
+ "adatbazisok-er-relacios-atkepezes": {
+  "subject": "adatbazisok",
+  "topic": "relaciok"
+ },
+ "adatbazisok-normalformak": {
+  "subject": "adatbazisok",
+  "topic": "relaciok"
+ },
+ "adatbazisok-sql": {
+  "subject": "adatbazisok",
+  "topic": "lekerdezesek"
+ },
+ "adatbazisok-optimalizalas": {
+  "subject": "adatbazisok",
+  "topic": "lekerdezesek"
+ },
+ "adatbazisok-tranzakciok": {
+  "subject": "adatbazisok",
+  "topic": "lekerdezesek"
+ },
+ "sztech-dotnet": {
+  "subject": "szoftvertechnikak",
+  "topic": "dotnet"
+ },
+ "sztech-csharp": {
+  "subject": "szoftvertechnikak",
+  "topic": "csharp"
+ },
+ "sztech-tobbszalusag": {
+  "subject": "szoftvertechnikak",
+  "topic": "tobbszalusag"
+ },
+ "sztech-architekturak": {
+  "subject": "szoftvertechnikak",
+  "topic": "architekturak"
+ },
+ "sztech-retegek": {
+  "subject": "szoftvertechnikak",
+  "topic": "retegek"
+ },
+ "sztech-mintak": {
+  "subject": "szoftvertechnikak",
+  "topic": "mintak"
+ },
+ "szoftvertechnologia-vizsgahatar-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "index"
+ },
+ "szoftvertechnologia-folyamatmodellek-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "folyamatmodellek"
+ },
+ "szoftvertechnologia-kovetelmenyek-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "kovetelmenyek"
+ },
+ "szoftvertechnologia-tervezes-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "tervezes"
+ },
+ "szoftvertechnologia-uml-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "uml"
+ },
+ "szoftvertechnologia-teszteles-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "teszteles"
+ },
+ "szoftvertechnologia-menedzsment-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "menedzsment"
+ },
+ "szoftvertechnologia-folyamatfejlesztes-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "folyamatfejlesztes"
+ },
+ "szoftvertechnologia-feladatbank-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "feladatbank"
+ },
+ "szoftvertechnologia-melyito-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "melyito"
+ },
+ "algel-attekintes-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "index"
+ },
+ "algel-attekintes-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "index"
+ },
+ "algel-attekintes-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "index"
+ },
+ "algel-attekintes-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "index"
+ },
+ "bsz2-algel-halmazok": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-algel-bizonyitas": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-algel-szamlalas": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-algel-szamok": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-algel-fak": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-algel-redukcio": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-algel-alapok-gyakorlas": {
+  "subject": "algoritmuselmelet",
+  "topic": "algel-alapok"
+ },
+ "bsz2-grafalapok": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-szelessegi-bejaras": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-dijkstra": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-negativ-elsulyok": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-euler": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-parositas-hall": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-maximalis-folyam": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-menger-tetel": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-osszefuggoseg": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "bsz2-kruskal": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafok"
+ },
+ "algel-nagysagrendek-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-nagysagrendek-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-nagysagrendek-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-nagysagrendek-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-nagysagrendek-kotegek": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-nagysagrendek-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-nagysagrendek-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "nagysagrendek"
+ },
+ "algel-kereses-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-bubble-sort": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-10": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-11": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-kereses-12": {
+  "subject": "algoritmuselmelet",
+  "topic": "kereses"
+ },
+ "algel-adatszerkezetek-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-b-tree": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-adatszerkezetek-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "adatszerkezetek"
+ },
+ "algel-grafalgoritmusok-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-maximalis-folyam": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-menger-tetel": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-floyd-warshall": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-grafalgoritmusok-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "grafalgoritmusok"
+ },
+ "algel-dinamikus-programozas-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "dinamikus-programozas"
+ },
+ "algel-dinamikus-programozas-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "dinamikus-programozas"
+ },
+ "algel-dinamikus-programozas-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "dinamikus-programozas"
+ },
+ "algel-dinamikus-programozas-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "dinamikus-programozas"
+ },
+ "algel-dinamikus-programozas-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "dinamikus-programozas"
+ },
+ "algel-dinamikus-programozas-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "dinamikus-programozas"
+ },
+ "algel-bonyolultsagelmelet-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-branch-and-bound": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-approximation": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-bonyolultsagelmelet-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "bonyolultsagelmelet"
+ },
+ "algel-osszehasonlitas-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-osszehasonlitas-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-10": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-11": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-keplettar-12": {
+  "subject": "algoritmuselmelet",
+  "topic": "osszehasonlitas-keplettar"
+ },
+ "algel-definiciotar-01": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-02": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-03": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-04": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-05": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-06": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-07": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-08": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-09": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ },
+ "algel-definiciotar-10": {
+  "subject": "algoritmuselmelet",
+  "topic": "fogalomtar"
+ }
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZV Study Hall – BME VIK záróvizsga felkészítő</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem('zv-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light');</script>
+  <link rel="preload" href="assets/fonts/tiny5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="landing" data-base="">
+  <main>
+    <section class="landing-hero">
+      <div class="landing-wrap">
+        <div class="landing-title">
+          <p class="eyebrow">BME VIK · Mérnökinformatikus BSc</p>
+          <h1>Záróvizsga felkészítő</h1>
+          <p>Négy tárgy, témakörönként végiggörgethető jegyzetek, interaktív példák és részletes fogalomtár.</p>
+        </div>
+
+        <div class="subjects">
+          <a class="subject-card" href="#" data-art="db">
+            <div class="art"><span class="count">3 témakör</span></div>
+            <div class="body">
+              <h2>Adatbázisok <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
+              <p>Adatmodell, relációk, normálformák, SQL és tranzakciók – a kilenc ZV-téma kidolgozva.</p>
+              <ol>
+                <li><span class="n">01</span>Adatmodell, tárolás és fogalmi tervezés</li>
+                <li><span class="n">02</span>Relációk, sématervezés és normálformák</li>
+                <li><span class="n">03</span>SQL, végrehajtási tervek és tranzakciók</li>
+              </ol>
+            </div>
+          </a>
+
+          <a class="subject-card" href="#" data-art="tech">
+            <div class="art"><span class="count">6 témakör</span></div>
+            <div class="body">
+              <h2>Szoftvertechnikák <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
+              <p>.NET, C#, többszálúság, architektúrák és a vizsgázó tervezési minták.</p>
+              <ol>
+                <li><span class="n">01</span>Felügyelt futtatókörnyezet és .NET</li>
+                <li><span class="n">02</span>C# tulajdonságok, delegáltak, események</li>
+                <li><span class="n">03</span>Többszálú alkalmazások .NET-ben</li>
+                <li class="more">+ 3 további témakör</li>
+              </ol>
+            </div>
+          </a>
+
+          <a class="subject-card" href="szoftvertechnologia/index.html" data-art="st">
+            <div class="art"><span class="count">10 témakör</span></div>
+            <div class="body">
+              <h2>Szoftvertechnológia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
+              <p>Folyamatmodellek, követelmények, UML, tesztelés és menedzsment, megoldott feladatokkal.</p>
+              <ol>
+                <li><span class="n">01</span>Vizsgahatár és források</li>
+                <li><span class="n">02</span>Fejlesztési folyamatok és modellek</li>
+                <li><span class="n">03</span>Követelménykezelés és specifikáció</li>
+                <li class="more">+ 7 további témakör</li>
+              </ol>
+            </div>
+          </a>
+
+          <a class="subject-card" href="#" data-art="alg">
+            <div class="art"><span class="count">9 témakör</span></div>
+            <div class="body">
+              <h2>Algel + BSZ2 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h2>
+              <p>Matematikai alapoktól a gráfalgoritmusokon át a bonyolultságelméletig, léptethető példákkal.</p>
+              <ol>
+                <li><span class="n">01</span>Matematikai alapok (BSZ2)</li>
+                <li><span class="n">02</span>Gráfelmélet (BSZ2)</li>
+                <li><span class="n">03</span>Függvények nagyságrendje</li>
+                <li class="more">+ 6 további témakör</li>
+              </ol>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-strip">
+      <div class="how">
+        <div class="intro">
+          <h2>Hogyan használd?</h2>
+          <p>Minden tárgy egy bevezetővel indul, a témakörök egy-egy oldalon végiggörgethetők, a végén a fogalomtár vár.</p>
+        </div>
+        <div>
+          <img src="assets/companion/inspect.gif" alt="" loading="lazy">
+          <h3>Görgess végig egy témakört</h3>
+          <p>Oldalt mindig az aktuális témakör tartalomjegyzéke látszik, az alcímekre egy kattintással ugorhatsz.</p>
+        </div>
+        <div>
+          <img src="assets/companion/idea.gif" alt="" loading="lazy">
+          <h3>Nézd lépésenként az ábrákat</h3>
+          <p>A demók görgetésre léptetnek, de bármikor átválthatsz kézi léptetésre és kipróbálhatod magad.</p>
+        </div>
+        <div>
+          <img src="assets/companion/heart.gif" alt="" loading="lazy">
+          <h3>Pihenj is</h3>
+          <p>A pomodoro a fejlécben indítható: nem kell figyelned, hanggal és egy kis emlékeztetővel jelez.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="landing-foot">Saját felkészülési jegyzet · BME VIK záróvizsga · design-előnézet</footer>
+  <script src="assets/site.js"></script>
+</body>
+</html>

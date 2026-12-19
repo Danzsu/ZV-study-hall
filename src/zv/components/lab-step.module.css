@@ -1,0 +1,26 @@
+.layout { margin-block: .8rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; align-items: start; }
+.visual, .note { min-width: 0; overflow-wrap: anywhere; }
+.note { border-inline-start: .25rem solid var(--accent); background: var(--wash); padding: .85rem 1rem; }
+.note > strong, .note small { display: block; }
+.note small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.note p { margin: .45rem 0 0; }
+.next { border-top: 1px solid var(--control-border); padding-top: .55rem; }
+.next b { display: block; }
+@media (max-width: 36rem) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .note { padding: .6rem .7rem; font-size: 1rem; line-height: 1.4; }
+  .note small { font-size: .875rem; }
+  .note p { margin-top: .3rem; }
+  .note .next { padding-top: .35rem; }
+  .next b { display: inline; }
+  /* Keep the live explanation together and avoid reordering focusable controls. */
+  .layout:not(:has(.note :is(a, button, input, select, textarea, summary, [tabindex]))) .note { grid-row: 1; }
+}
+/* Full motion overrides the system setting; reduced motion gets a short fade on the shared tokens, without travel. */
+:global(:root:not([data-motion='off'],[data-motion='reduced'])) .note > strong { animation: revealStep 140ms ease-out; }
+:global(:root[data-motion='reduced']) .note > strong { animation: fadeStep var(--motion-enter) ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not([data-motion='full'],[data-motion='off'])) .note > strong { animation: fadeStep var(--motion-enter) ease-out; }
+}
+@keyframes revealStep { from { translate: 0 2px; } to { translate: 0 0; } }
+@keyframes fadeStep { from { opacity: .35; } }

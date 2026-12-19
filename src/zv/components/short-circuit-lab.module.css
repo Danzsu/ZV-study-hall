@@ -1,0 +1,50 @@
+.lab { min-inline-size: 0; line-height: 1.45; }
+.lab > h3 { margin-block-start: 0; }
+.lab button { min-block-size: 44px; }
+.controls { min-inline-size: 0; margin: 0; border: 0; padding: 0; }
+.inputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.inputs button { min-width: 0; padding-inline: .25rem; flex-wrap: wrap; gap: .25rem; }
+.inputs button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.mode, .prediction label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.mode { margin-block: .45rem; cursor: pointer; }
+.lab input { accent-color: var(--accent); flex: none; width: 1.1rem; height: 1.1rem; margin: 0; }
+.prediction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+  min-width: 0;
+  border: 1px solid var(--control-border);
+  border-radius: .4rem;
+  padding: .35rem .75rem;
+}
+.prediction legend { font-weight: 650; max-width: 100%; padding-inline: .25rem; }
+.prediction:enabled label { cursor: pointer; }
+.prediction:disabled label { color: var(--muted); }
+.lab .trace { list-style: none; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.trace li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: .55rem .65rem;
+}
+.trace li[aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.trace li[data-skipped] {
+  color: var(--muted);
+  background: repeating-linear-gradient(130deg, transparent 0 6px, var(--wash) 6px 8px);
+}
+.trace li[data-skipped] strong { text-decoration: line-through; }
+@media (prefers-reduced-motion: no-preference) {
+  :global(:root:not([data-motion='off'], [data-motion='reduced'])) .trace li[aria-current] {
+    animation: readOperand .32s ease-out;
+  }
+}
+@keyframes readOperand { from { transform: translateX(-.42rem); } to { transform: translateX(0); } }
+@media (max-width: 30rem) {
+  .lab { font-size: 1rem; }
+  .lab > p { margin-block: .5rem; }
+  .lab [role='group'] button { padding-inline: .25rem; }
+  .lab [role='group'] button svg { display: none; }
+  .prediction { gap: 0 .85rem; }
+  .trace li { padding-block: .3rem; }
+}

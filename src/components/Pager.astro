@@ -1,0 +1,14 @@
+---
+import { topicHref, withBase, type Subject } from '../lib/site'
+const { subject, current } = Astro.props as { subject: Subject; current: string }
+const order = [{ slug: 'index', n: '00', title: 'Bevezető' }, ...subject.topics, { slug: 'fogalomtar', n: 'Aa', title: 'Fogalomtár' }]
+const i = order.findIndex(t => t.slug === current)
+const href = (slug: string) => (slug === 'index' ? withBase(`${subject.slug}/`) : topicHref(subject.slug, slug))
+const prev = order[i - 1]
+const next = order[i + 1]
+---
+<nav class="pager" aria-label="Témakörök közti lapozás">
+  {prev ? <a href={href(prev.slug)}><small>← Előző</small>{prev.n} {prev.title}</a> : <span />}
+  {next ? <a class="next" href={href(next.slug)}><small>Következő →</small>{next.n} {next.title}</a>
+        : <a class="next" href={withBase()}><small>Vissza →</small>Tárgyak</a>}
+</nav>

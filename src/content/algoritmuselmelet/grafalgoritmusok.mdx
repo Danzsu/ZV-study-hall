@@ -1,0 +1,2027 @@
+---
+title: "Gráfalgoritmusok"
+n: "06"
+order: 6
+minutes: 60
+objectives: ["A feladat bemenete és célja alapján kiválasztani a gráfalgoritmust.","Megnevezni a ZVE01 gráfalgoritmusok tételcsoportjának fő eljárásait.","Ugyanazt a gráfot szomszédlistában és mátrixban ábrázolni.","Élek módosítása után kiszámítani a fokszámokat és a komponenseket.","Különbséget tenni élsorozat, séta, út és kör között a BSZ2 szóhasználata szerint."]
+---
+
+import { GraphDegreeLab } from '@/components/graph-degree-lab'
+import { GraphAlgorithmLab } from '@/components/graph-algorithm-lab'
+import { GraphTraversalLab } from '@/components/graph-algorithm-lab'
+import { BipartiteLab } from '@/components/bipartite-lab'
+import { FloydWarshallLab } from '@/components/dynamic-programming-labs'
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Élsorozat vagy séta?">
+
+Az irányítatlan gráfban egyetlen AB él van. Az A–B–A bejárás élsorozat, séta vagy út?
+
+Elakadtál? <LessonLink id="bsz2-grafalapok" anchor="mit-látunk-az-éleken">BSz2 · Élsorozat, séta és út</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Élsorozat vagy séta?">
+
+Élsorozat. Ugyanazon az AB élen megyünk oda és vissza, így a BSz2 szóhasználata szerint nem séta és nem út.
+
+</Reveal>
+
+<ExamExample title="2. Éltávolság">
+
+Az A–B–C–D láncban A-ból indulunk. Hányadik BFS-rétegben jelenik meg D?
+
+Elakadtál? <LessonLink id="bsz2-szelessegi-bejaras" anchor="olvasd-le-a-rétegeket">BSz2 · A BFS rétegei</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Éltávolság">
+
+A harmadikban, mert A a nulladik réteg, és D-hez három él vezet.
+
+</Reveal>
+
+### Gráfalgoritmusok a ZVE01 tételcsoportban
+
+<Block id="algel-grafalgoritmusok-01-bekezdes-01">
+
+A tétellista a 2026/27-es tanév első félévétől belépő mérnökinformatikus BSc-hallgatók képzési programját követi.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-01-bekezdes-02">
+
+Vizsgafeladatban először rögzítsd, hogy mely csúcsok és élek alkotják a gráfot, mi az élek iránya és súlya, és milyen eredményt kell előállítani. Utána írd le, mi változik egy lépésben, miért helyes ez a lépés és mitől függ a futásidő.
+
+</Block>
+
+| Feladat | Mire figyelj a megoldásban? |
+| --- | --- |
+| Szélességi és mélységi bejárás | BFS-nél a sor és az első felfedezés, DFS-nél az aktív ág és a kilépési sorrend. |
+| Összefüggőség és topologikus sorrend | Irányítatlan gráfban külön bejárás kell minden komponenshez. Irányított körmentes gráfban minden él előre mutat a topologikus sorrendben. |
+| Maximális számosságú párosítás | Mindkét végén szabad javítóút, élek átfordítása és az optimumot bizonyító csúcslefogás. |
+| Kruskal | Két külön komponens egyesítése súly szerint. A teljes fa súlyát minimalizáljuk. |
+| Dijkstra és Bellman–Ford | Egy forrásból indulunk. Dijkstrához nemnegatív élek kellenek. Bellman–Ford elérhető negatív kör hatását is jelzi. |
+| Floyd–Warshall | Minden rendezett csúcspárhoz külön címkét számítunk a megengedett köztes csúcsok bővítésével. |
+
+<Block id="algel-grafalgoritmusok-01-bekezdes-03">
+
+A gráfokkal kapcsolatos jelölésekhez a Gráfok, utak és élsorozatok lecke ad alapot. Az Euler-körséta, a maximális folyam és Menger tétele kapcsolódó feladatokat mutat be. A Floyd–Warshall-lecke része a fejezet kötelező bejárásának.
+
+</Block>
+
+<SourceLink id="algel-zve01-program-2026">BME VIK, mérnökinformatikus BSc képzési program. A ZVE01 gráfalgoritmusok tételcsoportja.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-grafalapok">Irány, elérhetőség, séta, út és kör</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-szelessegi-bejaras">Szélességi bejárás és éltávolság</LessonLink>
+- <LessonLink id="bsz2-kruskal">Minimális feszítőfa és a csere érve</LessonLink>
+- <LessonLink id="bsz2-dijkstra">Relaxálás és Dijkstra feltétele</LessonLink>
+
+## Gráfok, utak és élsorozatok
+
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-01">
+
+A gráfot csúcsok és az őket összekapcsoló élek alkotják. Irányított él esetén megkülönböztetjük az induló és a célcsúcsot. Irányítatlan él esetén a két végpont felcserélhető. Egyszerű irányítatlan gráfban a fokszám a szomszédok száma. Irányított gráfban a beérkező élek száma a befok, a kimenőké a kifok.
+
+</Block>
+
+<Diagram kind="mermaid" title="Háromszög, levél és izolált csúcs" description="A, B és C háromszöget alkot. C és D között még van egy él. E-nek nincs szomszédja. Mind a négy él irányítatlan." code={"flowchart TD\n  A --- B\n  A --- C\n  B --- C\n  C --- D\n  E[\"E · izolált\"]"} />
+
+| Fogalom | Mit szabad ismételni? | Példa |
+| --- | --- | --- |
+| Élsorozat | Egymáshoz csatlakozó éleken haladunk, csúcs és él is ismétlődhet. | A–C–D–C ugyanazt a C–D élt oda-vissza járja. |
+| Séta | Csúcs ismétlődhet, él egyszer szerepelhet. | D–C–A–B–C kétszer érinti C-t, és négy külön élt használ. |
+| Út | Minden előforduló csúcs különböző. Nulla él is elég egy csúcsból önmagába. | B–A–C–D háromélű út. |
+| Kör | Legalább egy élből álló zárt séta, amelyben az első és utolsó csúcs egyezésén kívül nincs ismétlés. | A–B–C–A egyszerű irányítatlan kör. |
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-02">
+
+Irányított élsorozatban követjük a nyilakat. Súlyozott gráfban a bejárt élek súlyait összeadjuk, ismételt használatnál annyiszor, ahányszor az élen áthaladtunk. Az angol *walk* a BSZ2-jegyzetben élsorozatnak, a *trail* sétának, a *path* útnak felel meg.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-03">
+
+Irányítatlan gráfban minden él kettővel növeli a fokszámok összegét. Egy hurokél mindkét incidenciája ugyanahhoz a csúcshoz számítana. A példában hurkok és párhuzamos élek nincsenek. Irányított gráfban az összes befok és az összes kifok összege külön-külön az élek száma.
+
+</Block>
+
+<SourceLink id="algel-bsz2-grafalapok">BME BSZ2-jegyzet, 1. fejezet. Az élsorozat, séta és út jelölései.</SourceLink>
+
+### Elérhetőség, komponensek és fák
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-04">
+
+B-ből D-be a B–C–D úton lehet eljutni, E-t viszont B-ből nem lehet elérni. Az egyik komponens az A, B, C és D csúcsokat tartalmazza, a másik egyedül E-t. Irányított gráfban az elérhetőség irányfüggő. Az A→B→C láncban A eléri C-t, C csak önmagát éri el.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-05">
+
+A fa összefüggő és körmentes irányítatlan gráf. Két csúcsa között egyetlen út van. Egy új él ennek az útnak a két végét köti össze, így pontosan egy kört hoz létre. Egy faél törlése megszakítja az egyetlen kapcsolatot a két oldala között.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-06">
+
+Feszítőfához minden eredeti csúcsot meg kell tartani, az élek közül azokat választjuk ki, amelyek az összes csúcsot körmentesen összekötik. A példában ehhez előbb E-t kell összekötni a többi csúccsal. Az A–B törlése után az A–C, B–C és C–D élek az A–D komponens fáját adják. E önálló komponens marad, így együtt feszítőerdőt kapunk.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-07">
+
+Páros gráfban két osztályra oszthatók a csúcsok úgy, hogy minden él két különböző osztály közé kerüljön. A háromszögön a két szín váltogatása előbb-utóbb ütközik. Az A–B törlése után az egyik osztály A, B és D, a másik C. Izolált E-t bármelyik osztályba tehetjük.
+
+</Block>
+
+<ExamExample title="Mi történik, ha csak a nem szomszédos csúcsokat vizsgáljuk?">
+
+Tekintsük a P–Q–R–S utat és külön egy négycsúcsú teljes gráfot. Mindkét gráfban vizsgáljuk meg, hogy minden nem szomszédos csúcspár között egyetlen egyszerű út van-e. Elegendő-e ez a fához?
+
+<Reveal title="Ellenpélda és javítás">
+
+A lánc fa: például P és S között az egyetlen út P–Q–R–S. A teljes gráfban nincs nem szomszédos pár, így a feltétel üresen teljesül, miközben vannak körök. Ha minden különböző csúcspárra kérünk egyetlen egyszerű utat, abból összefüggőség következik, és kör sem lehet. A kör két csúcsa között ugyanis két külön úton is végig lehet haladni.
+
+<SourceLink id="algel-bsz2-fajellemzes">BME SZIT, Fleiner Tamás, A számítástudomány alapjai, 2023, 1. gyakorlat, a fák ekvivalens jellemzései.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: a fa jellemzése">
+
+A fa felismeréséhez az összefüggőséget és a körmentességet, vagy a minden különböző csúcspárra teljesülő egyedi egyszerű utat keresd. Ha a kérdés csak nem szomszédos csúcspárokat említ, a korábbi vizsga javítása a fa definícióját kívánta felismerni. Pontos matematikai állításban ez a megszorítás önmagában kevés. A Q–P–Q–R–S élsorozatban Q ismétlődik, ezért ez nem egyszerű út.
+
+</Callout>
+
+#### Egyetlen él és az utak száma
+
+A vizsgán keresett fatulajdonságot minden különböző csúcspárra ellenőrizd. A szó szerinti, csak nem szomszédos párokra vonatkozó tesztnél előbb számold meg, hány párt vizsgálsz egyáltalán.
+
+### Gráftárolás és a futásidő alapja
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-08">
+
+A lista minden csúcshoz felsorolja a szomszédokat. A mátrix ugyanazt a kapcsolatot két csúcs találkozásánál jelöli: a sor a kiinduló, az oszlop a célcsúcs. Irányítatlan gráfban egy él mindkét irányban szerepel, ezért a mátrix szimmetrikus. Irányított gráf listája a kimenő szomszédokat tárolja.
+
+</Block>
+
+| Csúcs | Szomszédlista | Fokszám |
+| --- | --- | ---: |
+| A | B, C | 2 |
+| B | A, C | 2 |
+| C | A, B, D | 3 |
+| D | C | 1 |
+| E | Üres | 0 |
+
+| Sor / oszlop | A | B | C | D | E |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 0 | 1 | 1 | 0 | 0 |
+| B | 1 | 0 | 1 | 0 | 0 |
+| C | 1 | 1 | 0 | 1 | 0 |
+| D | 0 | 0 | 1 | 0 | 0 |
+| E | 0 | 0 | 0 | 0 | 0 |
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-09">
+
+A mátrixban 25 cella van, közülük nyolc 1-es. A lista öt csúcsot és nyolc szomszédbejegyzést tárol. A négy eredeti élt egy külön élpárlistában egyszer-egyszer sorolnánk fel. Ez hasznos Kruskal élrendezéséhez, BFS előtt viszont érdemes csúcsonkénti szomszédlistát előállítani.
+
+</Block>
+
+| Művelet számozott csúcsokkal | Rendezetlen szomszédlista | Szomszédsági mátrix |
+| --- | --- | --- |
+| Tárolás | Θ(n+m) | Θ(n²) |
+| Kimenő szomszédok felsorolása | Θ(1+kifok(u)) | Θ(n) |
+| Adott él keresése | O(1+kifok(u)) | Θ(1) |
+| A teljes BFS vagy DFS | Θ(n+m) | Θ(n²) |
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-10">
+
+Súlyozott listában a szomszéd mellé a súly is bekerül. Súlymátrixban hiányzó élt ∞-nel vagy külön jelölővel lehet megkülönböztetni. A 0 érvényes élsúly. A távolságmátrix főátlóján a nulla élű út miatt lehet 0 akkor is, ha a gráfban nincs hurok.
+
+</Block>
+
+<SourceLink id="algel-mit-graftarolas">MIT 6.006, gráftárolás. Szomszédsági mátrix és kapcsolata a listás ábrázolással.</SourceLink>
+
+### Próbáld ki a fokszámösszeget
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-11">
+
+A labor üres gráfból indul. Kattints a két végpontra minden egyes élhez. Építsd meg A–B, A–C, B–C és C–D élekkel a fenti mintát, és vesd össze a <Term name="Fokszám">fokszámokat</Term> a táblázattal.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-02-bekezdes-12">
+
+Ezután töröld A–B-t, majd vedd fel D–E-t. Melyik négy mátrixcella változik? Mekkora a végső fokszámösszeg, és hány komponens marad?
+
+</Block>
+
+<GraphDegreeLab client:visible />
+
+<Reveal title="Megoldás – négy módosított mátrixcella">
+
+Az A sor B oszlopában és a B sor A oszlopában az 1 nullára vált. A D sor E oszlopában és az E sor D oszlopában a 0 egyesre. Törlés után a fokszámösszeg 6, az új éllel ismét 8. Végül az A–C, B–C, C–D és D–E élek mind az öt csúcsot összekötik, és nincs kör. Egyetlen komponens marad, maga a fa.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-grafalapok">Irány, elérhetőség, séta, út és kör</LessonLink>
+
+## Szélességi bejárás – BFS
+
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-01">
+
+A közös példánk egyszerű, irányítatlan gráf. Az élek A–B, A–C, B–D, C–D, C–E, D–F és E–F. G izolált. A szomszédokat mindkét bejárásban betűrendben nézzük. A vastag élek a BFS szülőélei, a pontozott élek a teljes gráf többi éle.
+
+</Block>
+
+<Diagram kind="mermaid" title="Az A-ból induló BFS fája" description="A BFS-fa élei A–B, A–C, B–D, C–E és D–F. B és C távolsága egy, D és E távolsága kettő, F távolsága három. A gráf további élei C–D és E–F. G izolált." code={"flowchart TD\n  A[\"A · 0\"] === B[\"B · 1\"]\n  A === C[\"C · 1\"]\n  B === D[\"D · 2\"]\n  C === E[\"E · 2\"]\n  D === F[\"F · 3\"]\n  C -.- D\n  E -.- F\n  G[\"G · ∞\"]"} />
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-02">
+
+Az A-tól mért éltávolság kezdetben mindenhol végtelen, csak A-nál nulla. A sor végére tesszük A-t. A sor elejéről kivett csúcs szomszédai közül csak azok kapnak címkét és elődöt, amelyek távolsága még végtelen. A jelölés a sorba helyezéskor történik, ezért egy csúcs legfeljebb egyszer kerül be.
+
+</Block>
+
+```text
+BFS(G, s)
+  minden v-re: távolság[v] ← ∞, előd[v] ← NIL
+  távolság[s] ← 0
+  sor ← [s]
+  amíg a sor nem üres:
+    u ← első elem kivétele
+    u minden v szomszédjára:
+      ha távolság[v] = ∞:
+        távolság[v] ← távolság[u] + 1
+        előd[v] ← u
+        v beszúrása a sor végére
+```
+
+### BFS lépésről lépésre: a sor állapota
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-03">
+
+A sor eleje balra van. A jobb szélső oszlop egy teljes szomszédlista feldolgozása után mutatja a sort.
+
+</Block>
+
+| Kivett csúcs | Most felfedezett csúcsok és távolságuk | Sor az összes szomszéd vizsgálata után |
+| --- | --- | --- |
+| Kezdés | A, 0 | A |
+| A | B és C, 1 | B, C |
+| B | D, 2 | C, D |
+| C | E, 2 | D, E |
+| D | F, 3 | E, F |
+| E | Egyik sem | F |
+| F | Egyik sem | Üres |
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-04">
+
+F elődje D, D elődje B, B elődje A. A lánc fordított sorrendje a háromélű A–B–D–F út. G távolsága végtelen marad. A gyökér elődje NIL, A önmagától nulla élre van.
+
+</Block>
+
+### BFS: helyesség és alkalmazások
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-05">
+
+Ha a sor elején k távolságú csúcs áll, a feldolgozás csak k+1 távolságú új csúcsokat adhat hozzá a sor végén. Így egyszerre legfeljebb két egymást követő réteg van a sorban, és az alacsonyabb réteg áll elöl. Az első felfedezéskor az elődlánc valóban megad egy utat a kiosztott címkének megfelelő élszámmal. Ha létezne rövidebb út, annak utolsó előtti csúcsát korábban vettük volna ki a sorból, és már az is felfedezte volna a célcsúcsot.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-06">
+
+Az n csúcs inicializálása lineáris. Listás tárolásnál minden elért csúcs listáját egyszer olvassuk végig, ezért a legrosszabb idő Θ(n+m), ahol m az élek száma. Mátrixnál egy kivételhez n bejegyzést vizsgálunk, így a legrosszabb idő Θ(n²). A sor, a távolságok és az elődök segédtára Θ(n).
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-07">
+
+Irányítatlan gráfban az elért csúcsok egy komponenst alkotnak. Ha minden még jelöletlen csúcsnál újraindítjuk a BFS-t, minden komponenst megtalálunk. Párossághoz minden komponensben a távolság paritása adja a két színt. Azonos színű végpontokat összekötő él cáfolja a kétszínezhetőséget.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-08">
+
+Közös pozitív élsúly esetén az élszám minimalizálása az összsúlyt is minimalizálja. Különböző élsúlyoknál ez elromolhat. Az egyélű S→T út súlya legyen 10, míg S→X→T két éle egyenként 1 súlyú. A kevesebb él az első utat, a kisebb összsúly a másodikat adja.
+
+</Block>
+
+<SourceLink id="algel-mit-bfs">MIT 6.006, 9. előadás. A rétegek, az elődök és a futásidő.</SourceLink>
+
+### BFS-fából az eredeti gráf éleire
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Felfedező él" variant="highlight">Felfedező él</Term>. Azonos rétegen nézd meg, hogy mindkét csúcs már sorban volt-e. Szomszédos rétegek között írd fel, melyik korábbi rétegbeli jelölt lép ki először a sorból.
+
+</Callout>
+
+<Block id="algel-grafalgoritmusok-03-bfs-visszafejtes">
+
+Irányítatlan gráfban az eredeti gráf egy élének két végpontja legfeljebb egy BFS-réteggel térhet el. A megadott fa minden éle kötelező. Azonos rétegben egy plusz él nem fedez fel egy csúcsot a következő réteg helyett, mert ekkor mindkét végpont már bekerült a sorba. Szomszédos rétegek között azt is nézd meg, melyik korábbi rétegbeli csúcsot vesszük ki előbb. A következő réteg csúcsának szülője az első feldolgozott szomszédja. Később feldolgozott egyéb szomszéd megengedett. Rögzített szomszédsági sorrend esetén az azonos szülőhöz tartozó gyerekek felfedezési sorrendjét is ellenőrizd.
+
+**Saját példa.** Egyszerű, irányítatlan gráf, betűrendes szomszédbejárás. R-ből először J-t, majd K-t fedezzük fel, J fedezi fel M-et, K pedig N-et.
+
+<Diagram kind="mermaid" title="Kötelező és megengedett élek a BFS-fában" description="A négy vastag faél R–J, R–K, J–M és K–N. A három szaggatott megengedett él J–K, M–N és K–M." code={"flowchart TD\n  R[\"R · 0\"] === J[\"J · 1\"]\n  R === K[\"K · 1\"]\n  J === M[\"M · 2\"]\n  K === N[\"N · 2\"]\n  J -.- K\n  M -.- N\n  K -.- M"} />
+
+| Él | Státusz | Indok |
+| --- | --- | --- |
+| R–M | Tiltott | M a gyökértől két lépésre van. |
+| J–K és M–N | Választható | A végpontok azonos rétegben vannak. |
+| J–N | Tiltott | J már K előtt felfedezné N-et. |
+| K–M | Választható | Mire K sorra kerül, J már felfedezte M-et. |
+
+Mindhárom választható élt egyszerre is felvehetjük. A sor R után J,K. J hozzáadja M-et, K hozzáadja N-et, M és N már nem fedez fel új csúcsot. Így a négyszeres faélhalmazhoz három új él adható, hét él a felső határ. Ugyanezzel a vizsgálattal nagyobb fán végigpróbálható minden csúcspár.
+
+<SourceLink id="algel-mit-bfs">BME Algoritmuselmélet, a BFS és a súlyozatlan legrövidebb utak</SourceLink>
+
+</Block>
+
+### Mélységi bejárás – DFS
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-09">
+
+Ugyanezen a gráfon A először B-be lép, B D-be, D C-be, C E-be, E pedig F-be. F-nél az aktív hívások sorrendje A, B, D, C, E, F. A visszatérés fordított sorrendben történik. A teljes bejáráshoz a még érintetlen G-ből is indítunk egy hívást, így az erdőben két gyökér lesz.
+
+</Block>
+
+<Diagram kind="mermaid" title="Ugyanannak a gráfnak a DFS-erdője" description="A DFS-fa egy A–B–D–C–E–F lánc, így F faútja ötélű. A gráf további élei A–C és D–F. A második gyökér G." code={"flowchart TD\n  A === B === D\n  D === C === E === F\n  A -.- C\n  D -.- F\n  G[\"G · külön gyökér\"]"} />
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-10">
+
+Az A–F faút itt öt él, a BFS fájában három. DFS-sel az elérhetőség mellett az aktív ág és a kilépési sorrend követhető. A fehér csúcsot még nem láttuk, a szürke csúcs hívása folyamatban van, a fekete csúcsé visszatért.
+
+</Block>
+
+### DFS-kód és kétféle számozás
+
+```text
+DFS(G)
+  minden csúcs: fehér, előd ← NIL
+  óra ← 0
+  a csúcsok betűrendjében:
+    ha v fehér: látogat(v)
+
+látogat(u)
+  u szürke
+  óra ← óra + 1, belépés[u] ← óra
+  u szomszédai betűrendben:
+    ha v fehér:
+      előd[v] ← u
+      látogat(v)
+  u fekete
+  óra ← óra + 1, kilépés[u] ← óra
+```
+
+| Csúcs | A | B | C | D | E | F | G |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Belépés / kilépés | 1/12 | 2/11 | 4/9 | 3/10 | 5/8 | 6/7 | 13/14 |
+| Felfedezési rang | 1 | 2 | 4 | 3 | 5 | 6 | 7 |
+| Befejezési rang | 6 | 5 | 3 | 4 | 2 | 1 | 7 |
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-11">
+
+A közös óra minden eseménynél lép, ezért n csúcs esetén 1-től 2n-ig jut. A BSZ2-jegyzet mélységi és befejezési számai egy-egy külön rangsort adnak: mindkettő 1-től n-ig fut. Például F előbb lép ki, mint A, ezért a befejezési rangja 1. A közös órán F kilépési ideje 7.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-12">
+
+Listás tárolásnál a teljes DFS ideje Θ(n+m), mátrixszal Θ(n²). A segédtár Θ(n), mert az aktív ág felveheti az összes csúcsot. Az iteratív változatban a verem minden kerete tárolja a következő megvizsgálandó szomszéd helyét, így visszatéréskor innen folytatódik a lista.
+
+</Block>
+
+<SourceLink id="algel-bsz2-dfs">BME BSZ2-jegyzet, 12. fejezet. Mélységi és befejezési számok.</SourceLink>
+
+### DFS-intervallumok és éltípusok
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="DFS-intervallum" variant="highlight">DFS-intervallum</Term>. Az élosztályozáshoz írd fel az él irányát és a két intervallum viszonyát. Faél és előreél között a tényleges szülő ismeretében dönts.
+
+</Callout>
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-13">
+
+A közös órán egy valódi leszármazott teljes időintervalluma az ős két időpontja közé esik. Például D intervalluma 3–10, ami teljesen A 1–12 tartományán belül van. A és G tartománya diszjunkt, mert A hívása már befejeződött, amikor G bejárása elkezdődik.
+
+</Block>
+
+| Irányított él típusa | A célcsúcs az él vizsgálatakor |
+| --- | --- |
+| Faél | Fehér. Ezen az élen fedezzük fel, így az él induló csúcsa lesz az elődje. |
+| Visszaél | Szürke. Az aktív ág egy korábbi csúcsához vezet, vagy hurok esetén önmagába. |
+| Előreél | Fekete leszármazott. A forrás belépési ideje korábbi. |
+| Keresztél | Fekete csúcs egy már lezárt másik ágon vagy fában. A cél belépési ideje korábbi. |
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-14">
+
+Irányítatlan gráfban a szülőélt a gyerek listájából is látjuk. Körkereséskor ezt az élt kihagyjuk. Párhuzamos éleknél az eredeti faél azonosítója szükséges, mert a második, ugyanolyan végpontú él külön él.
+
+</Block>
+
+<SourceLink id="algel-mit-dfs">MIT 6.006, 10. előadás. Mélységi bejárás és irányított körök.</SourceLink>
+
+### Próbáld ki a bejárást
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-15">
+
+A laborban a fenti minta A–F része szerepel. Add hozzá a csúcsmezőhöz G-t, és indítsd újra A-ból a bejárást. Az élmezőhöz akkor kellene hozzányúlni, ha G-nek volna éle.
+
+</Block>
+
+<Callout kind="theorem" title="Mit jelent a távolságcímke a táblázatban?">
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-16">
+
+A <Term name="Szélességi bejárás" variant="highlight">szélességi bejárás</Term> egy elérhető csúcs első felfedezésekor a kezdőcsúcsból oda vezető legrövidebb út élszámát írja be. Ha a jelenlegi csúcs címkéje $d$, az innen újonnan felfedezett szomszédoké $d+1$. Kövesd, mikor kerül a sor végére az első ilyen szomszéd.
+
+</Block>
+
+</Callout>
+
+<GraphAlgorithmLab client:visible algorithm="bfs" />
+
+<Reveal title="A BFS ellenőrzése elérhetetlen csúccsal">
+F távolsága továbbra is 3, G távolsága végtelen. A sorban G egyszer sem szerepel. Ha a következő futásban az A–B élt is törlöd, B legrövidebb útja A–C–D–B, vagyis három él.
+</Reveal>
+
+### Próbáld ki a mélységi bejárást
+
+<Block id="algel-grafalgoritmusok-03-bekezdes-17">
+
+Másold a csúcsmezőbe az `A B C D E F G` sort, az élmezőbe pedig az alábbi hét sort. Ugyanazokat a végpontpárokat használjuk, most minden él az első csúcsból a másodikba mutat. Vezesd végig DFS-sel, majd adj a végére egy `F B` sort. A Mód mezőben válaszd a Topologikus rendezést, alkalmazd a módosított éllistát, majd futtasd végig a lépéseket.
+
+</Block>
+
+```text
+A B
+A C
+B D
+C D
+C E
+D F
+E F
+```
+
+<GraphTraversalLab client:visible mode="dfs" />
+
+<Reveal title="A DFS-erdő és az új visszaél ellenőrzése">
+Az irányított változat felfedezési sorrendje A, B, D, F, C, E, G. F belépési és kilépési ideje 4/5, C-é 8/11, G-é 13/14. A C→D és E→F keresztél, mert D és F már visszatért, amikor az élhez érünk. Az F→B felvételekor B még aktív, tehát ez visszaél. A kör B→D→F→B, így a topologikus rendezés megáll.
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-szelessegi-bejaras">Szélességi bejárás és éltávolság</LessonLink>
+- <LessonLink id="bsz2-osszefuggoseg">Összefüggőség, híd és elvágó csúcs</LessonLink>
+
+## Körök és összefüggőség vizsgálata
+
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-01">
+
+Irányítatlan gráfban az egy csúcsból indított BFS vagy DFS pontosan a csúcs komponensét járja be. Ha maradt jelöletlen csúcs, indíts onnan új keresést. Minden új kezdőcsúcs egy új komponenst jelent. Szomszédlistákkal az összes bejárás ideje együtt $O(n+m)$.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-02">
+
+Egyszerű irányítatlan gráf teljes DFS-ében egy faélt a gyerek szomszédlistájából is viszontlátunk. Ezt kihagyjuk. Ha egy további él már felfedezett szomszédhoz vezet, az él és a két végpont közötti faút kört ad. A teljes bejárás a külön komponensben levő kört is megtalálja. Párhuzamos éleknél a szülőél azonosítóját kell megjegyezni, mert a második, azonos végpontú él külön számít.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-03">
+
+Irányított gráfban a teljes DFS az aktív, szürke csúcsba mutató éllel bizonyítja a kört. Ha u→v ilyen visszaél, az aktív DFS-ág v-ből u-ba vezető szakaszát az u→v él zárja be. Fordítva, vegyük egy irányított kör legkorábban felfedezett csúcsát. Az innen a kör többi csúcsához vezető út a DFS visszalépése előtt bejárható, ezért a kör őt megcélzó éle egy még aktív őst talál.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-04">
+
+Irányított gráfban a DFS-gyökerek száma függhet a sorrendtől. Az A→C←B gráfban A, B, C sorrendben két, C, A, B sorrendben három gyökér lesz, miközben a nyilakat elhagyva egyetlen komponens van.
+
+</Block>
+
+### Próbáld ki az összefüggőséget
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-05">
+
+A labor kezdőgráfja két háromszög egyetlen összekötő éllel. A B–C–A kerülőút miatt az A–B él törlése után A és B összeköttetésben marad. A C–D élnek nincs kerülőútja. Egy irányítatlan él pontosan akkor **híd**, ha nincs két végpontja között út az él törlése után. Ha volna kerülő, az a törölt éllel kört alkotna. Ha az él körön fekszik, a kör többi része ilyen kerülőt ad.
+
+</Block>
+
+<Diagram kind="mermaid" title="Két háromszög egy híddal" description="A, B és C az első háromszög csúcsai. D, E és F a második háromszög csúcsai. A két rész között csak C és D kapcsolódik." code={"flowchart LR\n  A --- B --- C --- A\n  C === D\n  D --- E --- F --- D"} />
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-06">
+
+Az **elvágó csúcsot** a rá illeszkedő összes éllel együtt töröljük. Akkor elvágó, ha a megmaradt gráf komponenseinek száma nő. Az alábbi három próba mindig az eredeti gráfból indul. Válaszd ki külön az A–B élt, a C–D élt, majd a C csúcsot, és előre írd fel a megmaradó komponenseket.
+
+</Block>
+
+<GraphAlgorithmLab client:visible algorithm="connectivity" />
+
+<Reveal title="A három próbatörlés eredménye">
+
+| Kijelölt törlés | Megmaradó komponensek |
+| --- | --- |
+| A–B él | Egy komponens: A, B, C, D, E, F |
+| C–D él | Két komponens: A, B, C és D, E, F |
+| C csúcs | Két komponens: A, B és D, E, F |
+
+Ezért C–D híd, C elvágó csúcs. A szimmetria miatt D is elvágó. A két háromszögön belüli élek mind körön fekszenek.
+
+</Reveal>
+
+### Euler-körséta irányítatlan gráfban
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-07">
+
+Az Euler-körséta az összes élen pontosan egyszer megy végig, és ugyanoda érkezik, ahonnan indult. Csúcsot többször is érinthet. Akkor létezik, ha minden fokszám páros, és a pozitív fokszámú csúcsok egy komponensben vannak. Minden áthaladás egy be- és egy kilépő élt fogyaszt, így szükséges a párosság.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-08">
+
+A laborban két háromszög a C csúcson találkozik, így C foka négy, minden más csúcsé kettő. A Hierholzer-eljárás először zárt sétát épít még nem használt éleken. A páros fokszám miatt a séta csak a saját kiindulópontján akadhat el. Ha maradt él, a komponens összefüggősége miatt a jelenlegi séta valamelyik csúcsán indítható új zárt séta. Ezt ott fűzzük be a régibe. Minden él egyszer kerül a bejárásba, így megfelelő szomszédlistával és élenkénti jelöléssel lineáris eljárás valósítható meg.
+
+</Block>
+
+<GraphAlgorithmLab client:visible algorithm="euler" />
+
+<Reveal title="Két körséta egy közös csúcsban">
+A–B–C–A és C–D–E–C összefűzve A–B–C–D–E–C–A. C kétszer fordul elő a közbenső csúcsok között, az élek viszont mind különböznek. Egy izolált csúcs hozzáadása mellett a meglévő éleken változatlanul létezik Euler-körséta.
+</Reveal>
+
+<SourceLink id="algel-bsz2-euler">BME BSZ2-jegyzet, 4. fejezet. Az Euler-körséta feltételei és a körséták összefűzése.</SourceLink>
+
+### DAG és topologikus sorrend
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-09">
+
+A DAG irányított körmentes gráf. Topologikus sorrendjében minden nyíl előre mutat. Irányított kör esetén minden következő csúcsnak később kellene állnia az előzőnél, majd a kör az első csúcsba térne vissza, ami lehetetlen.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-10">
+
+Az alábbi gráf a két labor közös alapmintája az F nyelővel kibővítve. F-ből nem vezet ki él. Mindkét laborban állítsd a csúcsokat `A B C D E F` értékre, az éleket pedig az ábra alatti hat sorra.
+
+</Block>
+
+<Diagram kind="mermaid" title="Közös bemenet két topologikus rendezéshez" description="A és B egyaránt C-be mutat. B-ből D-be is vezet él. C és D E-be mutatnak, E pedig F-be. F nyelő." code={"flowchart LR\n  A --> C\n  B --> C\n  B --> D\n  C --> E\n  D --> E\n  E --> F"} />
+
+```text
+A C
+B C
+B D
+C E
+D E
+E F
+```
+
+### Próbáld ki a topologikus rendezést DFS-sel
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-11">
+
+Visszaél hiányában az u→v él célja előbb fejeződik be u-nál. Faél és előreél esetén v u leszármazottja. Keresztélnél v már befejeződött, amikor a keresés az élt vizsgálja. Ezért a befejezési lista megfordításakor minden él előre mutat. Az algoritmus a listát folyamatosan fel tudja építeni, így nincs szükség külön rendezésre, listás gráfban $O(n+m)$ az idő.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-12">
+
+A közös példához válaszd A-t kezdőcsúcsnak. Futtasd végig, majd vedd fel az `E B` sort, és ismételd meg a próbát. A labor eredeti, ötelemű bemenetének tippje is ugyanezt az élt használja.
+
+</Block>
+
+<GraphTraversalLab client:visible mode="topological" />
+
+<Reveal title="A befejezési lista és a visszaél">
+A kibővített körmentes mintában F, E, C, A, D, B a befejezési sorrend. Megfordítva B, D, A, C, E, F adódik. Az E→B hozzáadása után az A-ból induló bejárás belép C-be, E-be, majd B-be. B→C már aktív őshöz vezet. A jelzett kör C→E→B→C, ezért nem adható topologikus sorrend.
+</Reveal>
+
+<SourceLink id="algel-mit-dfs">MIT 6.006, 10. előadás. A DFS és a fordított befejezési sorrend.</SourceLink>
+
+### Próbáld ki Kahn algoritmusát
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-13">
+
+A befok az adott csúcsba vezető élek száma. Kahn a nulla befokú csúcsokat sorba teszi. A sor elejéről kivett csúcsot kiírja, majd minden kimenő élének céljánál eggyel csökkenti a befokot. A frissen nullára csökkenő csúcsot a sor végére teszi. A még megmaradt részgráfban nulla befokú csúcs elé semmit sem kell helyezni, így ezt a választást minden lépésben megtehetjük. A befokok inicializálása és az összes él egyszeri vizsgálata $O(n+m)$ idő.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-14">
+
+Ha elfogy a sor, de maradnak csúcsok, a megmaradt gráfban mindegyiküknek van bejövő éle. Ezeket visszafelé követve egy véges gráfban visszajutunk valamelyik már látott csúcshoz, ami kört ad. Az el nem távolított csúcsok között a körből elérhető további csúcsok is maradhatnak.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-04-bekezdes-15">
+
+Futtasd végig az F-fel kibővített közös bemenetet, majd vedd fel az `E B` élt. A második futásban próbáld megmondani, milyen szerepet játszik F.
+
+</Block>
+
+<GraphAlgorithmLab client:visible algorithm="topological" />
+
+<Reveal title="A nulla befokú sor elakadása">
+A körmentes változatban a kezdeti sor A, B. Kiírásuk után C és D, majd E és F következik, így A, B, C, D, E, F a sorrend. Az E→B felvétele után csak A kerül ki. A megmaradó csúcsok B, C, D, E és F. Például a B→C→E→B hármas valóban kör. F a bent maradt E-től kap élt, ezért a befoka nem csökken nullára. F mégsem lehet kör része, hiszen nincs kimenő éle.
+</Reveal>
+
+<SourceLink id="algel-bsz2-topologia">BME BSZ2-jegyzet, 12. fejezet. Topologikus sorrend és a források ismételt törlése.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-osszefuggoseg">Összefüggőség, híd és elvágó csúcs</LessonLink>
+- <LessonLink id="bsz2-euler">Euler-körséta és komponensfeltétel</LessonLink>
+- <LessonLink id="bsz2-negativ-elsulyok">Negatív él, negatív kör és DAG</LessonLink>
+
+## Párosítás páros gráfban
+
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-01">
+
+Az irányítatlan gráf két oldala L és R. Minden él egy bal és egy jobb oldali csúcsot köt össze. Egy párosítás élei nem osztozhatnak végponton. A párosításban részt vevő csúcs fedett, a többi szabad.
+
+</Block>
+
+| Kérdés | Mit kell megállapítani? |
+| --- | --- |
+| Hozzáadható még egy él? | Van-e olyan él, amelynek mindkét végpontja szabad? |
+| Maximális számosságú a párosítás? | Hány él fér el a legjobb lehetséges párosításban? |
+| Lefedhető a bal oldal? | Minden bal csúcsnak jut-e külön jobb oldali pár? |
+| Teljes a párosítás? | Mindkét oldal összes csúcsának jutott-e pár? |
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-02">
+
+A záróvizsgatétel ebben a részben a maximális **számosságú** párosítást kéri a magyar módszerrel. A példákban ezért az élek darabszámát növeljük. Egy közvetlenül hozzáadható él hiánya esetén még lehet olyan javítás, amely egy korábbi választást felülír.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-03">
+
+Az alternáló úton a kijelölt és a ki nem jelölt élek váltják egymást. A javítóút szabad bal csúcsnál kezdődik, és szabad jobb csúcsnál végződik. Az első és az utolsó él egyaránt kívül van a párosításon. A teljes út mentén az élek tagságát megfordítjuk.
+
+</Block>
+
+$$
+M'=M\triangle E(P),\qquad |M'|=|M|+1.
+$$
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-04">
+
+Belső csúcson egy kivett él helyére egy felvett kerül. A két végpont szabad volt, most mindkettő kap egy párosításélt. Ezért az átfordítás után is párosítás az eredmény, egy éllel nagyobb.
+
+</Block>
+
+<SourceLink id="algel-bsz2-javitout">BME BSZ2-jegyzet, 7.2.1. A javítóutas algoritmus.</SourceLink>
+
+### Javítóút keresése és átfordítása
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-05">
+
+A nem kijelölt él mentén balról jobbra léphetünk. Jobbról egyetlen módon folytathatjuk, a párosítás élén a bal oldali párhoz. Ezt a segédirányítást a bejárás közben is alkalmazhatjuk a szomszédok és pármutatók alapján.
+
+</Block>
+
+```text
+MAXIMUM_PÁROSÍTÁS(G)
+  M ← üres párosítás
+  ismételd:
+    indulj BFS-sel egyszerre az összes szabad bal csúcsból
+    balról jobbra: csak az M-en kívüli éleket vizsgáld
+    jobbról balra: csak a párhoz vezető élen folytasd
+    új csúcs elérésekor jegyezd fel, honnan érkeztél
+    ha nincs elérhető szabad jobb csúcs: add vissza M-et
+    a szabad jobb csúcsig vezető P út éleit fordítsd át
+```
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-06">
+
+Egy keresés és az út átfordítása listás gráfban $O(n+m)$ idejű. Az induló csúcsokkal, a meglátogatási jelöléssel és a keresőfa elődeivel $O(n)$ segédtár elég. Legfeljebb $\min(|L|,|R|)$ növelés történik, majd legfeljebb egy sikertelen keresés. Ez $O((\min(|L|,|R|)+1)(n+m))$. Ha az izolált csúcsok külön maradnak az egyszeri inicializálás után, a keresések csak legfeljebb $2m$ csúcsot érintenek. Így a teljes felső korlát $O(n+nm)$.
+
+</Block>
+
+### Párosítás: amikor korábbi döntést kell cserélni
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-07">
+
+A labor kezdőgráfjának bal oldala az a, b, c hármas, jobb oldala az 1, 2, 3 hármas. Az élek a–1, a–2, b–2, b–3 és c–1. Az első két bővítés után választható M = \{a–1, b–2\}. A szabad c és 3 között nincs él. Keress utat c-ből úgy, hogy balról jobbra minden páratlan lépés M-en kívüli élen, jobbról balra minden páros lépés kijelölt élen haladjon.
+
+</Block>
+
+<Diagram kind="mermaid" title="Az ötélű javítóút" description="C szabad, innen 1, a, 2, b, majd a szabad 3 következik. A két vastag nyíl az 1–a és 2–b párosításélet jelöli." code={"flowchart TD\n  C[\"c · szabad\"] --> R1[1]\n  R1 ==> A[a]\n  A --> R2[2]\n  R2 ==> B[b]\n  B --> R3[\"3 · szabad\"]"} />
+
+| Távolság c-től a segédgráfban | Új csúcs | Az ide vezető él |
+| --- | --- | --- |
+| 0 | c | Szabad kezdőcsúcs |
+| 1 | 1 | c–1, kívül van M-en |
+| 2 | a | a–1, benne van M-ben |
+| 3 | 2 | a–2, kívül van M-en |
+| 4 | b | b–2, benne van M-ben |
+| 5 | 3 | b–3, kívül van M-en |
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-08">
+
+Kikerül a–1 és b–2, bekerül c–1, a–2 és b–3. Ez három élt ad és mind a hat csúcsot lefedi. A bal oldal mérete már önmagában háromnál korlátozza az összes párosítás méretét.
+
+</Block>
+
+### Mi bizonyítja, hogy a párosítás optimális?
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-09">
+
+Egy **csúcslefogás** minden élből legalább az egyik végpontot tartalmazza. Mivel a párosítás élei végpontfüggetlenek, egy-egy külön csúcs kell a lefogásukhoz. Ha találunk egy párosítást és egy ugyanolyan méretű csúcslefogást, a párosítás eléri a felső korlátot.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-10">
+
+Sikertelen javítóút-keresés után legyen $Z_L$ az elért bal és $Z_R$ az elért jobb csúcsok halmaza. A lefogáshoz válasszuk a bal oldalon az el nem érteket, a jobb oldalon az elérteket: $C=(L\setminus Z_L)\cup Z_R$.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-11">
+
+Az esetleg le nem fogott él bal vége $Z_L$-ben, a jobb vége $Z_R$-en kívül volna. Ha az él nincs M-ben, balról bejárható, így a jobb végpont is elért volna. Ha az él M-ben van, az elért bal csúcsot ezen a párosításélen kellett elérni jobbról. A szabad bal csúcsok eleve kezdőpontok és nincs párosításélük. Így minden él le van fogva.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-12">
+
+Minden párosításél két vége vagy együtt elért, vagy együtt el nem ért. A C halmaz ezért pontosan egyet választ ki minden párosításél két vége közül. Szabad bal csúcsot nem választ, mert mind elért. Szabad jobb csúcsot sem választ, mert akkor lett volna javítóút. Így $|C|=|M|$. Ez az optimum tanúsítványa, és ebből adódik Kőnig tétele, mely szerint páros gráfban a maximális párosítás és a minimális lefogás mérete megegyezik.
+
+</Block>
+
+**Példa mindkét oldalról választott lefogással**
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-13">
+
+Legyenek most az élek a–1, a–2, a–3, b–2, c–2. Az a–1 és b–2 párosítás mellett a szabad c-ből csak 2-t és b-t érjük el. Ezért $Z_L=\{b,c\}$, $Z_R=\{2\}$ és $C=\{a,2\}$. A lefogásból rögtön látszik, miért legfeljebb kettő lehet a párosítás mérete.
+
+</Block>
+
+<Diagram kind="mermaid" title="A kétcsúcsú lefogás tanúsítványa" description="A kiválasztott lefogó csúcsok a és 2. Mind az öt él legalább az egyik kijelölt csúcsra illeszkedik. A vastag a–1 és b–2 él kétélű párosítást alkot." code={"flowchart TD\n  A[\"a · lefogás\"] === R1[1]\n  A --- R2[\"2 · lefogás\"]\n  A --- R3[\"3 · szabad\"]\n  B[b] === R2\n  C[\"c · szabad\"] --- R2"} />
+
+### Próbáld ki a javítóutat és a Hall-feltételt
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-14">
+
+A Hall-feltétel szerint akkor fedhető le a bal oldal, ha minden bal oldali X részhalmazhoz legalább $|X|$ különböző jobb oldali szomszéd tartozik. A szükségesség közvetlen: a lefedésben X tagjai különböző párt kapnak. Az elégségesség is látszik a sikertelen keresésből. Ha maradt szabad bal csúcs, akkor az elért bal csúcsokhoz pontosan az elért jobb csúcsok szomszédosak. Mindegyik elért jobb csúcs párja elért és fedett bal csúcs, és minden elért fedett bal csúcsot a párjától érünk el. Maradt emellett legalább egy szabad bal kezdőcsúcs, ezért $|Z_R|$ kisebb $|Z_L|$-nél. Így $Z_L$ maga a Hall-feltétel ellenpéldája.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-15">
+
+Futtasd végig a kezdőpéldát, majd lépj vissza kétszer, hogy megjelenjen az ötélű javítóút. A **Gráf szerkesztése** alatt kapcsold ki a b–3 élt. Futtasd újra a keresést, és lépj vissza az utolsó keresés elejéig. Jegyezd fel, melyik bal és jobb csúcsot éri el ez a keresés, majd a **Hall-feltétel** mód minden részhalmazt ellenőrző gombjával keresd meg a hiányt.
+
+</Block>
+
+<Callout kind="theorem" title="Hol hibázik el a teljes lefedés?">
+
+<Block id="algel-grafalgoritmusok-05-bekezdes-16">
+
+A <Term name="Hall-feltétel" variant="highlight">Hall-feltétel</Term> a bal oldali $X$ részhalmaz szomszédait számolja. A laborban töröld a b–3 élt, válts Hall-feltétel módba, majd válassz ki egy olyan $X$-et, amelyre $|N(X)|<|X|$. Minden $X$-beli csúcshoz külön jobb oldali pár kellene, de nincs hozzá elég jelölt.
+
+</Block>
+
+</Callout>
+
+<BipartiteLab client:visible />
+
+<Reveal title="Javítóút, csúcslefogás és Hall-ellenpélda">
+Az eredeti gráfon c→1→a→2→b→3 átfordítása c–1, a–2, b–3 választást ad. A b–3 él törlése után a keresés c-ből eléri 1-et és 2-t, valamint a és b csúcsot, de a szabad 3 csúcsot már nem. Így az elért bal oldal X = \{a,b,c\}, az elért jobb oldal N(X) = \{1,2\}. Ez a háromhoz képest csak két szomszéd, tehát a Hall-feltétel sérül. Az \{1,2\} csúcslefogás két csúccsal igazolja, hogy az a–1, b–2 párosítás maximális.
+</Reveal>
+
+<SourceLink id="algel-bsz2-parositas-tabla">BME BSZ2 tananyag. A javítóutas algoritmus, Kőnig tétele és Hall feltétele a 7.2. fejezetben.</SourceLink>
+
+#### Kötelező és tiltott él a párosításban
+
+<Block id="algel-parositas-kotelezo-tiltott-el">
+
+Kötelező él két végpontja foglalt, ezért eltávolítjuk mindkettőt, a tiltott él pedig törölhető. A maradék gráfon teljes párosítást kell keresni. A visszaépítés során a kötelező élt hozzáadjuk. Ha ugyanaz az él kötelező és tiltott, nincs megoldás. Több kötelező él esetén azoknak eleve párosítást kell alkotniuk.
+
+**Példa.** A bal oldali csúcsok P,Q,R, a jobboldaliak 1,2,3. Az élek P–1, P–2, Q–1, Q–3, R–2 és R–3. Ha P–1 kötelező és R–3 tiltott, a visszamaradt Q–3 és R–2 teljes párosítás. A keresés és a visszaépítés polinomiális, így a döntési változat P-beli.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-parositas-hall">Párosítás, javítóút és Hall feltétele</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## Maximális folyam és minimális vágás
+
+
+### Mennyi folyam jut el a nyelőig?
+
+<Block id="algel-maximalis-folyam-bekezdes-01">
+
+Egy irányított él kapacitása felső korlátot ad az élen küldhető folyamra. A forrás és a nyelő kivételével minden csúcsba ugyanannyi folyam érkezik, amennyi onnan távozik. A cél a forrásból nettó kiáramló folyam maximalizálása.
+
+</Block>
+
+### Javítóutak a maradékgráfban
+
+<Callout kind="definition" title="Szabad kapacitás és visszavonás">
+
+<Block id="algel-maximalis-folyam-bekezdes-02">
+
+Ha egy él kapacitása 5, és már 3 egység folyik rajta, előrefelé még 2 egységet küldhetünk. A <Term name="Maradékgráf" variant="highlight">maradékgráfban</Term> visszafelé 3 egységnyi kapacitás jelenik meg. Ezzel korábban elküldött folyamot vonhatunk vissza, hogy másik útvonalat használhassunk.
+
+</Block>
+
+</Callout>
+
+<Block id="algel-maximalis-folyam-bekezdes-03">
+
+Az Edmonds–Karp-algoritmus szélességi kereséssel talál forrástól nyelőig vezető javítóutat. Az út mentén a legkisebb maradékkapacitás mondja meg, mennyivel növelhető a folyam.
+
+</Block>
+
+### Próbáld ki a maximális folyamot
+
+<Block id="algel-maximalis-folyam-bekezdes-04">
+
+Lépj a második javítóútig. Figyeld meg a C → A visszaélt, amely az A → C élen korábban küldött folyamot vonja vissza. Ezután az **Élek és kapacitások** mezőben írd át az `S B 1` sort `S B 0`-ra, alkalmazd a gráfot, és futtasd újra.
+
+</Block>
+
+### Folyamfelbontás utakra és körökre
+
+<Block id="algel-maximalis-folyam-bekezdes-05">
+
+A **Mód** menüben válaszd a **Folyamfelbontás** lehetőséget. Ugyanazon a hálózaton indulunk a kiszámított maximális folyamból. A pozitív folyamú éleken keresünk forrás–nyelő utat, majd minden élén ugyanannyit vonunk le. A levonást az út legkisebb folyamértéke és a még hátralévő nettó folyam korlátozza.
+
+</Block>
+
+<Block id="algel-maximalis-folyam-bekezdes-06">
+
+Ha a nettó folyam elfogyott, az éleken még maradhat körfolyam. Egy irányított kör minden éléről ugyanannyit vonunk le, amíg valamelyik éle kiürül. A mintagráfon a **Körfolyam hozzáadása a szabad kapacitásokból** kapcsolóval az A → C → A kör is kipróbálható. Ekkor a két út lefejtése után a nettó folyam már nulla, miközben a kör két élén még egy-egy egység marad.
+
+</Block>
+
+<SourceLink id="algel-flow-decomposition-mit">MIT 6.854, a folyam felbontása forrás–nyelő utakra és körökre. Az A → C → A körfolyamot a Hub saját mintája szemlélteti.</SourceLink>
+
+<GraphAlgorithmLab client:visible algorithm="max-flow" />
+
+### Miért minimális a kapott vágás?
+
+<Block id="algel-maximalis-folyam-bekezdes-07">
+
+Amikor nincs több javítóút, a forrásoldal a maradékgráfban a forrásból még elérhető csúcsok halmaza. Az innen a nyelőoldalra mutató eredeti élek telítettek. A nyelőoldalról visszamutató eredeti éleken nulla a folyam, különben a hozzájuk tartozó maradékéllel tovább lehetne jutni a forrásoldalról. A vágás kapacitása így megegyezik a folyam értékével.
+
+</Block>
+
+<Block id="algel-maximalis-folyam-bekezdes-08">
+
+Bármely forrás–nyelő vágáson a kifelé menő és a befelé jövő folyam különbsége a teljes folyam értéke, mert a forrásoldal többi csúcsának egyenlege nulla. Ez a különbség legfeljebb a kifelé menő élek összkapacitása. A megtalált folyam és vágás egyenlő értéke ezért egyszerre igazolja mindkettő optimalitását.
+
+</Block>
+
+<SourceLink id="algel-max-flow-bme">Szeszlér Dávid, Bevezetés a számításelméletbe 2, 9.13. és 9.15. tétel. Háttér a szélességi kereséses javítóutas módszerhez és a maximális folyam–minimális vágás tételéhez.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-maximalis-folyam">Maradékgráf, folyam és vágás</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## Menger tétele és minimális elválasztók
+
+
+### Élfüggetlen és belső csúcsfüggetlen utak
+
+<Callout kind="definition" title="Mit oszthat meg két út?">
+
+<Block id="algel-menger-tetel-bekezdes-01">
+
+Két út élfüggetlen, ha egyetlen élük sem közös. <Term name="Belső csúcsfüggetlenség" variant="underline">Belső csúcsfüggetlenségnél</Term> a közös kezdő- és végcsúcs megengedett, minden más csúcs legfeljebb az egyik úton szerepelhet.
+
+</Block>
+
+</Callout>
+
+<Callout kind="theorem" title="Menger él- és csúcsváltozata">
+
+<Block id="algel-menger-tetel-bekezdes-02">
+
+Két különböző csúcs között az élfüggetlen utak maximális száma az őket elválasztó élhalmaz legkisebb mérete. Két különböző, **nem szomszédos** csúcs között a belső csúcsfüggetlen utak maximális száma a végpontokat nem tartalmazó legkisebb csúcselválasztó mérete.
+
+</Block>
+
+</Callout>
+
+### Próbáld ki Menger tételét
+
+<Block id="algel-menger-tetel-bekezdes-03">
+
+A mintában két út halad át C-n eltérő éleken. Válts élfüggetlenségről belső csúcsfüggetlenségre, és hasonlítsd össze az elválasztókat. Ezután adj hozzá egy közvetlen S–T élt. Az élváltozat továbbra is alkalmazható, a csúcsváltozatban pedig látszik, miért nem választhatók el a végpontok belső csúcsok törlésével.
+
+</Block>
+
+<GraphAlgorithmLab client:visible algorithm="menger" />
+
+### Hogyan segít a maximális folyam?
+
+<Block id="algel-menger-tetel-bekezdes-04">
+
+Az élváltozatban minden irányítatlan élt két egységkapacitású irányított él képvisel. Az ugyanazon az élen ellentétes irányba küldött folyamok kiolthatók. A megmaradt egészértékű folyamot utakra bontjuk, a minimális vágás pedig megadja az elválasztó éleket.
+
+</Block>
+
+<Block id="algel-menger-tetel-bekezdes-05">
+
+A csúcsváltozatban minden végponttól különböző csúcsot egy belépő és egy kilépő csúcsra bontunk. A belépőtől a kilépőig egy egységkapacitású élt húzunk, így legfeljebb egy egység haladhat át a csúcson. Az eredeti összeköttetésekből kapott élek kapacitása legyen $n-1$, ahol $n$ az eredeti gráf csúcsszáma. Nem szomszédos végpontoknál az összes belső csúcs elhagyása elválasztja a végpontokat, így létezik legfeljebb $n-2$ kapacitású vágás. A minimális vágás ezért csak egységkapacitású éleket vághat át, és ezek adják az elválasztó csúcsokat.
+
+</Block>
+
+<SourceLink id="algel-menger-bme">Szeszlér Dávid, Bevezetés a számításelméletbe 2, 10. fejezet. Az élváltozat a 10.5., a csúcsváltozat a 10.10. következmény. A C csúcson találkozó utak példája saját.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-menger-tetel">Élfüggetlen és belső csúcsfüggetlen utak</LessonLink>
+- <LessonLink id="bsz2-maximalis-folyam">Maradékgráf, folyam és vágás</LessonLink>
+
+## Minimális költségű feszítőfa
+
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-01">
+
+Összefüggő, irányítatlan gráfban a feszítőfa minden csúcsot tartalmaz, és körmentes. Minden feszítőfának $n-1$ éle van. A minimalizált mennyiség az élek súlyösszege, $w(F)=\sum_{e\in F}w(e)$. Negatív és nulla súlyú él is szerepelhet a fában.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-02">
+
+Vágást kapunk, ha a csúcsokat két nem üres oldalra osztjuk. A vágás élei két különböző oldalon végződnek. A vágás akkor **tartja tiszteletben** a már kiválasztott F erdőt, ha F minden éle egy oldalon belül marad.
+
+</Block>
+
+<Diagram kind="mermaid" title="Az A, B és C által kijelölt vágás" description="A bal oldalon A, B, C szerepel. AB súlya 2, BC súlya 3, AC súlya 4. A jobb oldalon S és D szerepel. A keresztező SA, SB, SC és CD élek súlya 5, 6, 7 és 8. SD súlya 10." code={"flowchart TD\n  subgraph X[\"A, B és C\"]\n    A ===|2| B\n    B ===|3| C\n    A ---|4| C\n  end\n  S ---|5| A\n  S ---|6| B\n  S ---|7| C\n  C ---|8| D\n  S ---|10| D"} />
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-03">
+
+F tartalmazza AB-t és BC-t. A két él az A, B, C oldalon belül fut, így a vágás tiszteletben tartja F-et. A négy vágásél közül SA súlya a legkisebb.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-04">
+
+A **vágási tulajdonság** szerint ha F-et tartalmazza valamelyik minimális feszítőfa, és egy vágás tiszteletben tartja F-et, akkor a vágás egyik legkisebb súlyú élével kibővített F-et is tartalmazza valamelyik minimális feszítőfa. A bizonyításhoz fogjunk egy F-et tartalmazó optimális fát. Ha a kiválasztott e él hiányzik belőle, adjuk hozzá. Az így keletkező kör másik éle is átmegy a vágáson, különben a kör nem tudna visszajutni az induló oldalra. Ez az f él kívül van F-en. Ha e-re cseréljük, újra fát kapunk, és a súly nem nő, mert $w(e)\le w(f)$.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-05">
+
+Ha egyedül e a legkönnyebb él a vágáson, a csere minden e nélküli fát szigorúan javítana. Ekkor e minden optimális fában szerepel. Például az AB=1, BC=2, AC=4 háromszög A-t leválasztó vágásán AB az egyetlen minimum. Ha a fa AC-t és BC-t választja, AB felvétele és AC elhagyása 6-ról 3-ra csökkenti a költséget.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-06">
+
+A kör tulajdonsága is ellenőrizhető élcserével. Egy kör egyedül legnehezebb élét semelyik minimális feszítőfa nem tartalmazza. Ha egy fa mégis tartalmazná, a törlésével kapott két komponenst a kör másik, szigorúan könnyebb éle is összekötné. Holtversenynél a szigorúság elveszik, ezért az elhagyott él szerepelhet egy másik optimális fában.
+
+</Block>
+
+<SourceLink id="algel-bsz2-feszitofa">BME BSZ2-jegyzet, 3. fejezet. Az élcsere és Kruskal algoritmusa.</SourceLink>
+
+### Kruskal: rendezés és körmentes bővítés
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-07">
+
+Induláskor minden csúcs önálló komponens. Az éleket nem csökkenő súly szerint vizsgáljuk. Ha az aktuális végpontok két külön komponensben vannak, az él bekerül F-be, a két komponens pedig egyesül. Ha a végpontokat már összeköti F valamelyik útja, az új él kört zárna.
+
+</Block>
+
+| Él | Döntés vagy megállás | Nem egyelemű komponensek | Összsúly |
+| --- | --- | --- | ---: |
+| AB (2) | Felvesszük | A, B | 2 |
+| BC (3) | Felvesszük | A, B, C | 5 |
+| AC (4) | Kör miatt kihagyjuk | A, B, C | 5 |
+| SA (5) | Felvesszük | S, A, B, C | 10 |
+| SB (6) | Kör miatt kihagyjuk | S, A, B, C | 10 |
+| SC (7) | Kör miatt kihagyjuk | S, A, B, C | 10 |
+| CD (8) | Felvesszük, a fa elkészült | S, A, B, C, D | 18 |
+| SD (10) | Már nincs rá szükség | S, A, B, C, D | 18 |
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-08">
+
+AC vizsgálatakor létezik az A–B–C út, ezért a felvétele háromszöget zárna. A kész fa AB, BC, SA és CD élekből áll. Az összes súly különbözik, ezért a minimális fa egyértelmű.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-09">
+
+Kruskal invariánsa, hogy F erdő, és van olyan optimális fa, amely F-et tartalmazza. Az elfogadott él egyik végpontjának komponense kijelöl egy F-et tiszteletben tartó vágást. Az adott él ezen minimum. Korábban elfogadott él csak egy komponensen belül lehet. Korábban elutasított él végpontjai már a vizsgálatakor egy komponensben voltak, és a komponensek csak egyesülhetnek. Így kisebb súlyú, keresztező él nem maradhatott ki. A vágási tulajdonság fenntartja az invariánst. Amikor F összeköti az összes csúcsot, F maga az optimális fa.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-10">
+
+Ha az élek elfogynak az összes csúcs összekötése előtt, F minden eredeti komponensben minimális feszítőfát ad. Ezt együtt minimális feszítőerdőnek nevezzük, amely egy c komponensű gráfban $n-c$ élből áll.
+
+</Block>
+
+### Próbáld ki Kruskal algoritmusát
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-11">
+
+Írd a csúcsmezőbe az `A B C S D` sort. Az élek mezőjébe a következő sorokat írd. Az input szándékosan nincs súly szerint rendezve, így a labor első lépésében a vizsgálati sorrend is ellenőrizhető. Alkalmazás után léptess az első elutasításig, majd futtasd végig.
+
+</Block>
+
+```text
+S A 5
+A C 4
+A B 2
+S B 6
+S C 7
+B C 3
+C D 8
+S D 10
+```
+
+<Callout kind="theorem" title="Miért biztonságos a legkönnyebb összekötés?">
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-12">
+
+A <Term name="Vágási tulajdonság" variant="underline">vágási tulajdonságot</Term> úgy használjuk, hogy a vágás egyik oldala egy jelenlegi komponens. A korábban elfogadott élek egyike sem keresztezheti ezt a vágást. Összefüggő gráfban a határon legkisebb súlyú él hozzáadható úgy, hogy az eddigi élek még minimális feszítőfába egészíthetők legyenek. Ha a bemeneti gráf nem összefüggő, a teljes eredmény minimális feszítőerdő. A laborban hasonlítsd össze a külön komponenseket összekötő és a körzáró élt.
+
+</Block>
+
+</Callout>
+
+<GraphAlgorithmLab client:visible algorithm="kruskal" />
+
+<Reveal title="Az első elutasítás és a végső súly">
+Az első elfogadott élek AB és BC, majd AC az első elutasított él. Ekkor az erdő súlya marad 5. A teljes fa súlya 18, és négy éle van.
+</Reveal>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-13">
+
+Változtasd SB súlyát 6-ról 5-re. Futtasd kétszer, a második futás előtt cseréld fel a két 5-ös él sorát. Ezután az eredeti súlyokkal töröld a CD és SD sort, de hagyd D-t a csúcslistában. Mindhárom futásnál nézd meg a kiválasztott éleket és az összsúlyt.
+
+</Block>
+
+<Reveal title="A holtverseny és az izolált csúcs megoldása">
+Az 5-ös holtversenyt a labor az élmező sorrendjével dönti el. SA és SB közül az előrébb állót választja, a másik már kört zárna. Két különböző fa adódik, mindkettő súlya 18. Ha CD és SD hiányzik, D izolált marad. Három élt kapunk 10 súllyal, tehát a kimenet kétkomponensű feszítőerdő.
+</Reveal>
+
+### UNIÓ–HOLVAN és a Kruskal-kód
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-14">
+
+A HOLVAN művelet a csúcs komponensének gyökeréhez vezet. Az UNIÓ két külön komponens közül a kisebb gyökerét a nagyobbhoz köti, és növeli a befogadó komponens méretét. Ezzel az élvizsgálat egymástól függetlenül kezelheti az eredeti gráf éleit és a komponenseket nyilvántartó fákat.
+
+</Block>
+
+```text
+KRUSKAL(G)
+  minden v-re: szülő[v] ← v, méret[v] ← 1
+  F ← üres halmaz
+  minden (u,v,w) élre nem csökkenő súly szerint:
+    r ← HOLVAN(u), q ← HOLVAN(v)
+    ha r és q különbözik:
+      vedd fel az (u,v) élt F-be
+      ha méret[r] kisebb méret[q]-nál: cseréld fel r-t és q-t
+      szülő[q] ← r
+      méret[r] ← méret[r] + méret[q]
+      ha F-nek n−1 éle van: add vissza F-et
+  add vissza F-et
+HOLVAN(v)
+  amíg szülő[v] különbözik v-től: v ← szülő[v]
+  add vissza v-t
+```
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-15">
+
+Egy csúcs mélysége akkor nő eggyel, amikor a hozzá tartozó gyökeret egy legalább akkora komponens alá kötjük. Ilyenkor a komponens mérete legalább megkétszereződik. Legfeljebb $\lfloor\log_2 n\rfloor$ ilyen növekedés lehetséges, így egy HOLVAN legrosszabb ideje $O(\log n)$, két már megtalált gyökér összekötése $O(1)$. Az inicializálás $O(n)$, az összehasonlító élrendezés $O(m\log(m+1))$, az élvizsgálatok összesen $O(m\log(n+1))$ időt igényelnek. Egyszerű, összefüggő gráfban ez $O(m\log n)$. Az UNIÓ–HOLVAN segédtára $O(n)$, a rendezés tárigénye a megvalósítástól függ.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-16">
+
+Útösszenyomáskor a HOLVAN által bejárt csúcsokat a gyökérhez kötjük. Méret vagy rang szerinti unióval együtt a műveletsor költsége műveletenként amortizáltan $O(\alpha(n))$, ahol $\alpha$ az igen lassan növekvő inverz Ackermann-függvény. A bemutatott kódhoz a logaritmikus levezetés tartozik.
+
+</Block>
+
+<SourceLink id="algel-kruskal-bme">BME Algoritmuselmélet, Minimális feszítőfák. UNIÓ–HOLVAN és méret szerinti egyesítés.</SourceLink>
+
+### A DSU fája, az MST és a legrövidebbút-fa
+
+| Kiindulás S-ből | A | B | C | D |
+| --- | ---: | ---: | ---: | ---: |
+| Legrövidebb távolság az eredeti gráfban | 5 | 6 | 7 | 10 |
+| Távolság a minimális feszítőfában | 5 | 7 | 10 | 18 |
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-17">
+
+Az S-ből induló legrövidebbút-fa a négy közvetlen élt, SA-t, SB-t, SC-t és SD-t tartalmazza, összesen 28 súllyal. A minimális feszítőfa 18 összsúlyú. Benne S-ből D-be a négyélű S–A–B–C–D úton lehet eljutni, ami drágább az eredeti gráf SD élénél. A feszítőfánál az egész hálózat fenntartási költsége a cél, a legrövidebbút-fánál az egyes S-ből induló útvonalaké.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-06-bekezdes-18">
+
+A nyilvántartó fában A lehet mind a többi csúcs szülője. Az A–D szülőkapcsolat ehhez még akkor is használható, ha az eredeti gráfban nincs AD él. Ezért a kód a ténylegesen választott éleket külön F halmazban gyűjti.
+
+</Block>
+
+### Hány különböző fát adhat Kruskal?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Súlycsoport" variant="highlight">Súlycsoport</Term>. Húzd össze az olcsóbb komponenseket, majd számold a külön élhalmazokat. Egy összehúzott kapcsolat több eredeti élből is választható.
+
+</Callout>
+
+<Block id="algel-grafalgoritmusok-06-kruskal-egyenlo-suly">
+
+Növekvő súly szerint haladunk. Egy azonos súlyú csoport előtt húzd össze az olcsóbb élekkel már egy komponensbe kötött csúcsokat. Az összekötés eredményének komponensei függetlenek az olcsóbb élek holtversenyeinek sorrendjétől. A csoporton belüli hurkok kimaradnak, a párhuzamos éleket külön eredeti élként kell számolni. Az összehúzott súlycsoport minden összefüggő komponenséhez egy feszítőfát választunk. Bármely ilyen fa előáll, ha előbb annak éleit vizsgáljuk. A választások száma komponensenként és súlycsoportonként összeszorozható.
+
+**Saját példa.** Az A–B él súlya 1. Az A–C, B–C, B–D és C–D élek súlya 4. A súly-1 él kötelező. A súly-4 csoport összehúzott gráfja három csúcsból áll. Az AB és C közötti kapcsolatnak két külön éle van. AB és D, illetve C és D között egy-egy él van. Az első kapcsolat használata mellett még kétféleképp köthetjük be D-t, ez $2\cdot2=4$ fa. Az első kapcsolat kihagyásával az AB–D és C–D pár az egyetlen lehetőség. Összesen öt különböző fát kapunk, mindegyik súlya $1+4+4=9$. Több különböző sorrend is ugyanazt az élhalmazt eredményezheti.
+
+**Előírt él.** Ha kötelező egy élhalmaz, először nézd meg, alkot-e kört. Körmentes esetben vedd fel az éleit, vond össze az így kapott komponenseket, majd futtasd Kruskalt a többi élen. A teljes költséghez add hozzá a kötelező élek súlyát. Ha külön új élt kapunk egy meglévő feszítőfához, az új él és a fabeli út egy kört ad. A fa javítható, ha az új él kisebb súlyú a fabeli út valamelyik legnehezebb élénél, és ezt az utóbbit távolítjuk el. Egyenlőségnél a csere alternatív minimumot adhat.
+
+<SourceLink id="algel-kruskal-bme">BME Algoritmuselmélet, Kruskal és UNIÓ–HOLVAN</SourceLink>
+
+</Block>
+
+#### Összefüggő hálózat, amelyben kör is maradhat
+
+<Block id="algel-kruskal-negativ-extra-elek">
+
+**Példa.** Négy telephely között A–B, B–C és A–C rendre $-5,-4,-1$ költségű, C–D költsége $3$, A–D költsége $6$. Ha a választott részgráf összefüggő kell legyen és maradhat benne kör, minden negatív él megéri. Vegyük fel őket, húzzuk össze az általuk összekötött csúcsokat, és a maradék nemnegatív élekből a komponensgráf Kruskal-fáját válasszuk. A példában a negatív háromszög mellé C–D kell, az összköltség $-7$. A minimum feszítőfa a $-1$ súlyú élt kihagyja és $-6$ költségű. Általánosan ugyanazt az összköltséget kapjuk, ha Kruskal feszítőfájához minden kimaradt negatív élt hozzáadunk. A negatív súlycsoportok feldolgozása után Kruskal ugyanazokat a komponenseket kötötte össze, mint az összes negatív él együtt.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-kruskal">Minimális feszítőfa és a csere érve</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## Súlyozott utak és relaxálás
+
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-01">
+
+Egy élsorozat súlya a bejárt élek súlyainak összege. Ha az algoritmus egy élt háromszor jár be, annak súlya háromszor számít. Jelölje $\delta(s,v)$ az $s$-ből $v$-be vezető élsorozatok súlyainak alsó határát. Az eredmény $+\infty$, ha nincs ilyen élsorozat, és $-\infty$, ha a súly tetszőlegesen csökkenthető.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-02">
+
+Konzervatív súlyozásban nincs negatív összsúlyú irányított kör. Egy ismétlődő csúcs két előfordulása közötti zárt rész elhagyása ilyenkor nem növelheti a súlyt. Így egy véges optimumot egyszerű, legfeljebb $n-1$ élű út is megvalósít. Irányítatlan gráfban egy negatív él oda-vissza többször bejárható, ami az ismétlést megengedő feladatban korlátlan csökkenést okozhat.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-03">
+
+Az $u\to v$ él relaxálásakor a jelenlegi $d[v]$ becslés mellé odatesszük a $d[u]+w(u,v)$ jelöltet. Csak véges $d[u]$ értékkel számolunk. Szigorú javuláskor együtt írjuk át $d[v]$-t és az elődmutatót. Például 10-es címkét 4-es elődcímke és 3-as élsúly 7-re javít. A 7 egy tényleges út súlya és felső becslés, amelynek véglegességét a választott algoritmus igazolja.
+
+</Block>
+
+<SourceLink id="algel-bsz2-sulyozott-utak">BSZ2, 11. fejezet. Legrövidebb utak, Bellman–Ford és Dijkstra.</SourceLink>
+
+### DAG-ban a sorrend dönti el a feldolgozást
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-04">
+
+A topologikus sorrendet úgy választjuk, hogy minden él előrébb álló csúcsból későbbibe vezessen. Egy csúcs feldolgozására már minden bejövő éle sorra került. Az utolsó él előtti részút adja a részfeladatot. A legrövidebb úthoz a jelöltek minimumát, a leghosszabbhoz a maximumát vesszük. A forrás induló értéke mindkét esetben nulla. Másutt minimumkereséskor $+\infty$, maximumkereséskor $-\infty$ jelöli az elérhetetlenséget. Elérhetetlen csúcsból kihagyjuk a relaxálást.
+
+</Block>
+
+### DAG-példa két különböző optimális úttal
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-05">
+
+A sorrend lehet S, B, A, Z, C, T. Z nem érhető el S-ből, így hiába vezet belőle 100 súlyú él T-be, a T címkéjét csak A vagy C javíthatja.
+
+</Block>
+
+<Diagram kind="mermaid" title="Súlyozott DAG a minimumhoz és maximumhoz" description="S–B súlya 5, S–A súlya 2, B–A súlya mínusz 4, B–C súlya 1, A–C súlya 2, A–T súlya 8, C–T súlya 3 és Z–T súlya 100. Mindegyik él a felsorolt sorrendben irányított." code={"flowchart TD\n  S -->|5| B\n  S -->|2| A\n  B -->|−4| A\n  B -->|1| C\n  A -->|2| C\n  A -->|8| T\n  C -->|3| T\n  Z -->|100| T"} />
+
+### DAG-példa a címkék összes változásával
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-06">
+
+A cellákban először a minimum, majd a maximum szerepel, az adott csúcs összes kimenő élének vizsgálata után. S végig 0/0, Z végig +∞/−∞.
+
+</Block>
+
+| Feldolgozás után | B | A | C | T |
+| --- | --- | --- | --- | --- |
+| Kezdet | +∞/−∞ | +∞/−∞ | +∞/−∞ | +∞/−∞ |
+| S | 5/5 | 2/2 | +∞/−∞ | +∞/−∞ |
+| B | 5/5 | 1/2 | 6/6 | +∞/−∞ |
+| A | 5/5 | 1/2 | 3/6 | 9/10 |
+| Z | 5/5 | 1/2 | 3/6 | 9/10 |
+| C, majd T | 5/5 | 1/2 | 3/6 | 6/10 |
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-07">
+
+A legrövidebb út S→B→A→C→T, súlya 6. A leghosszabb S→A→T, súlya 10. C-n át a leghosszabb jelölt 6+3=9, így T maximumát A adja.
+
+</Block>
+
+### DAG-kód helyességgel és útvisszaállítással
+
+```text
+DAG_UTAK(G, s, jobb, elérhetetlen)
+  rendezd topologikusan a csúcsokat, vagy jelezd a kört és állj meg
+  minden v-re: d[v] ← elérhetetlen, előd[v] ← NIL
+  d[s] ← 0
+  a topologikus sorrendben minden elért u-ra:
+    minden u → v élre:
+      jelölt ← d[u] + w(u,v)
+      ha jobb(jelölt, d[v]):
+        d[v] ← jelölt
+        előd[v] ← u
+```
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-08">
+
+A `jobb` feltétel minimumkereséskor szigorúan kisebb, maximumkereséskor szigorúan nagyobb értéket kér. A forrás nulla élű útja adja az indukció kezdetét. A feldolgozáskor az összes lehetséges utolsó él kezdetén már helyes az érték. Ezek közül legalább az egyik előállítja a cél optimumát, és a kiválasztott éllel valóban létezik ilyen súlyú út. Később nem jöhet be új jelölt, mert minden él előrefelé mutat a sorrendben.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-09">
+
+Listás ábrázolásnál a rendezés és az összes relaxálás együtt $O(n+m)$ idő, a segédtár $O(n)$. Mátrixszal a költség $O(n^2)$. Az utat a célból az elődök mentén visszafelé bejárva kapjuk, majd megfordítjuk a listát. Előjelváltással a maximum minimumkeresésre vezethető vissza, de a topologikus sorrend használatára továbbra is szükség van.
+
+</Block>
+
+### Kövesd a topologikus sorrendet a súlyozott gráfon
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-10">
+
+Az alábbi labor egyszerűbb kezdőpéldájában B megelőzi A-t a topologikus sorrendben, pedig A előbb kap kis címkét. A gráf szerkesztésekor az `A B 1` sor hozzáadása után alkalmazd a gráfot, és futtasd végig a lépéseket.
+
+</Block>
+
+<GraphAlgorithmLab client:visible algorithm="dag-shortest-path" />
+
+<Reveal title="Mit jelez a DAG-labor a módosítás után?">
+B→A már létezett. Az A→B él bezárja az A→B→A kört, ezért nem állítható elő topologikus sorrend. Ebben a példában a kör súlya is negatív.
+</Reveal>
+
+### Dijkstra: a legkisebb címke véglegesítése
+
+<Diagram kind="mermaid" title="Közös Dijkstra- és Bellman–Ford-példa" description="A kiemelt S–B–A–C–T irányított út súlyai 2, 2, 0 és 3. További élek: S–A súlya 7, S–T súlya 12, B–C súlya 5 és A–T súlya 6. Z izolált." code={"flowchart TD\n  S ==>|2| B\n  B ==>|2| A\n  A ==>|0| C\n  C ==>|3| T\n  S -->|7| A\n  S -->|12| T\n  B -->|5| C\n  A -->|6| T\n  Z[\"Z · izolált\"]"} />
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-11">
+
+Minden élsúly nemnegatív, ezért a legkisebb ideiglenes címkéjű csúcs sorra kerülhet. A most kivett csúcs összes kimenő élét relaxáljuk. S végig 0, Z végig ∞.
+
+</Block>
+
+| Véglegesített csúcs | A | B | C | T |
+| --- | --- | --- | --- | --- |
+| Kezdés | ∞ | ∞ | ∞ | ∞ |
+| S | 7 | 2 | ∞ | 12 |
+| B | 4 | 2 | 7 | 12 |
+| A | 4 | 2 | 4 | 10 |
+| C | 4 | 2 | 4 | 7 |
+| T | 4 | 2 | 4 | 7 |
+
+### Dijkstra-kód, helyesség és megvalósítás
+
+```text
+DIJKSTRA(G, s)
+  d[s] ← 0, minden többi d ← ∞, minden előd ← NIL
+  Q ← minimumkupac a csúcsokból, d szerint
+  amíg Q nem üres:
+    u ← a minimum kivétele Q-ból
+    ha d[u] végtelen: állj meg
+    u minden olyan v szomszédjára, amely még Q-ban van:
+      ha d[u] + w(u,v) kisebb d[v]-nél:
+        d[v] ← d[u] + w(u,v)
+        előd[v] ← u
+        csökkentsd v kulcsát Q-ban
+```
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-12">
+
+Tegyük fel, hogy az eddig kivett csúcsok címkéje pontos. Az éppen kiválasztott u-ba vezető optimális úton keressük meg az első még nem végleges csúcsot, x-et. Az elődje már sorra került, így a relaxálás eljuttatta a helyes részköltséget x-hez. A hátralévő élek nemnegatívak, ezért ez a részköltség legfeljebb az u-ba vezető optimális út súlya. Az u csúcs címkéje a legkisebb a még feldolgozatlan csúcsok között, tehát ennél sem lehet nagyobb. Mivel minden véges címke egy tényleges élsorozat súlya, ennél kisebb sem lehet.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-13">
+
+A cél kivételekor már megállhatunk. Lineáris minimumkereséssel $O(n^2+m)$ idő kell. Szomszédlista és bináris minimumkupac esetén $O((n+m)\log n)$ idő elegendő. Egy bejegyzést tartva csúcsonként a segédtár $O(n)$. A kupacbeli helyet egy pozíciótömb tárolja. Ha kulcscsökkentés helyett duplikált bejegyzéseket szúrunk be, kivételkor ellenőrizni kell a címke aktualitását, és akár $O(m)$ kupacbejegyzés is lehet.
+
+</Block>
+
+### Próbáld ki Dijkstra algoritmusát
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-14">
+
+A közös példához írd a csúcsmezőbe az `S A B C T Z` sort, az élek mezőjébe a következő nyolc sort. Alkalmazás után válaszd S-t indulásnak és T-t célnak. Ugyanezt az éllistát használjuk a Bellman–Ford-laborban is.
+
+</Block>
+
+```text
+S A 7
+S B 2
+S T 12
+B A 2
+B C 5
+A C 0
+A T 6
+C T 3
+```
+
+<Callout kind="definition" title="Mikor frissül a becslés és az előd?">
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-15">
+
+A <Term name="Relaxálás" variant="highlight">relaxálás</Term> során az $u$ csúcson keresztül kapott jelöltet, $d(u)+w(u,v)$ értékét hasonlítjuk össze $d(v)$ becslésével. Csak szigorú javulásnál írjuk felül a becslést és állítjuk $u$-ra az elődöt. A laborban keresd meg azt a lépést, amelyikben mindkettő változik.
+
+</Block>
+
+</Callout>
+
+<GraphAlgorithmLab client:visible algorithm="dijkstra" />
+
+<Reveal title="Dijkstra útja és a nulla súlyú él">
+A cél súlya 7, útja S→B→A→C→T. A és C címkéje egyaránt 4, mert A→C súlya nulla. C elődje A. Z címkéje végtelen marad.
+</Reveal>
+
+#### Kötelező megálló vagy feltételesen használható él
+
+<Block id="algel-sulyozott-utak-kotelezo-megallo">
+
+**Példa.** Nemnegatív menetidőkkel az út S-ből T-be tart. A két jelölt ellenőrzőpont P és Q, legalább az egyiket érinteni kell. A visszatérés és az ismételt csúcs megengedett. Az S–P és P–T távolságok 4 és 7, az S–Q és Q–T távolságok 6 és 3. Minden jelöltnél összegzed a két szakaszt, majd a kisebb összeg nyer. Így Q-n át 9 az optimum. Irányított gráfban az összes pont T-be vezető távolságát T-ből a megfordított gráfon nyerheted ki. Ha a követelmény csúcsismétlés nélküli globális út, az összefűzött két szakaszt külön kell ellenőrizni.
+
+Ha a művelet szabálya helyi, például csak növekvő magasságú szakasz megengedett, építs irányított gráfot a megengedett haladási irányokkal. Szigorúan növekvő magasságnál kör nem lehetséges, így legrövidebb és leghosszabb út is számolható topologikus sorrendben. Ha egy élen csak összesen egyszer használható előny van, az állapot a csúcs és a felhasználás jelzője együtt. Két rétegben így az eredeti költségű él a rétegen belül, a kedvezményes él pedig a még szabadból a már felhasznált rétegbe vezet.
+
+</Block>
+
+### Negatív él: miért hibázhat Dijkstra?
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-16">
+
+Egy külön ellenpéldában S→A súlya 2, S→B súlya 5, B→A súlya −4 és A→T súlya 2. A szabály előbb A-t véglegesítené 2-vel, majd T-t 4-gyel, és csak utána kerülne sor B-re. A valódi T-optimum $5-4+2=3$. A bemenet DAG, így a kudarcot egyetlen negatív él okozta.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-17">
+
+Ha minden élhez hozzáadunk 4-et, az eredeti kételemű S→A→T út 12 súlyú lesz, a háromélű S→B→A→T út pedig 15. Ezzel megfordul a két út sorrendje. Az adott DAG-on a topologikus S, B, A, T sorrenddel a változatlan eredeti súlyokon is kijön a 3-as optimum.
+
+</Block>
+
+### Bellman–Ford: hány él használható?
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-18">
+
+A $D_k(v)$ címke az S-ből v-be vezető, legfeljebb k élű élsorozatok minimuma. A nulladik sorban csak S címkéje véges. A k-adik sor minden jelöltje az előző sorból jön, ezért egy sor pontosan eggyel növeli a megengedett élszámot.
+
+</Block>
+
+$$
+D_k(v)=\min\left(D_{k-1}(v),\ \min_{u\to v}\{D_{k-1}(u)+w(u,v)\}\right).
+$$
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-19">
+
+A közös, nemnegatív példán S címkéje 0, Z címkéje ∞ marad. A 7-es T-optimum az első négyélű sorban jelenik meg.
+
+</Block>
+
+| Legfeljebb k él | A | B | C | T |
+| --- | --- | --- | --- | --- |
+| 0 | ∞ | ∞ | ∞ | ∞ |
+| 1 | 7 | 2 | ∞ | 12 |
+| 2 | 4 | 2 | 7 | 12 |
+| 3 | 4 | 2 | 4 | 10 |
+| 4 és 5 | 4 | 2 | 4 | 7 |
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-20">
+
+Két tömb használatakor az első sor mindig csak az egyélű utakat adja. A helyben frissítő változat ugyanabban a menetben felhasználhatja a friss címkét. Például két darab 1 súlyú élen, S→A és A→T sorrendben, a helyben frissítés már az első körben 2-t ad T-re. A két tömbös változatnak két kör kell. Az alábbi labor a két tömbös, élszám szerinti értékeket mutatja.
+
+</Block>
+
+### Bellman–Ford-kód és a negatívkör-teszt
+
+```text
+BELLMAN_FORD(G, s)
+  d[s] ← 0, másutt d ← ∞
+  ismételd legfeljebb n−1 alkalommal:
+    menj végig az éleken és relaxáld őket
+    ha egy címke sem javul: állj meg
+  B ← az összes olyan él célja, amely még javítható
+       a befagyasztott címkékből, véges indulócímkével
+  jelölj meg minden B-ből előrefelé elérhető csúcsot
+```
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-21">
+
+Az n−1 teljes menet után minden legfeljebb n−1 élű élsorozat költsége figyelembe került. Ha nincs elérhető negatív kör, ennyi él már elég az optimumhoz. A befagyasztott címkékkel egy negatív kör minden élén nem teljesülhet egyszerre a relaxálást lezáró egyenlőtlenség: a körön összeadva ez azt jelentené, hogy az összsúly legalább nulla. Ezért egy elérhető negatív kör legalább egyik éle még javítható. A megjelölt célok leszármazottaihoz tetszőlegesen olcsó élsorozat adható.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-22">
+
+A két tömbös változat, teljes tömbmásolással, $O(n(n+m))$ időt és $O(n)$ segédtárat használ. A helyben frissítés teljes élpásztázásokkal $O(n+nm)$ idejű. Az érintettek terjesztése szomszédlistás többforrású bejárással $O(n+m)$.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-23">
+
+A BSZ2-jegyzet változata S címkéjét 0-n tartja, és kihagyja az S-be vezető éleket. A körtesztje az ebből és az el nem érhető csúcsok elhagyásából kapott gráfra vonatkozik. Ha S→A súlya 1, A→S súlya −2, a minden élt használó algoritmus felismeri az S→A→S kört. A módosított gráfban az A→S él hiányzik, így a két beállítás eredménye itt eltér.
+
+</Block>
+
+### Negatív kör: mely célokat érinti?
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Releváns negatív kör" variant="highlight">Releváns negatív kör</Term>. A negatív kör megtalálása után külön jelöld meg, mely célok érhetők el belőle. Csak az ilyen célokhoz nincs véges optimum az élsorozatok között.
+
+</Callout>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-24">
+
+A negatív kör hatása azokhoz a célokhoz jut el, amelyekhez a forrás eléri a kört, és a körből van továbbvezető út a célba. Például ha S→A súlya 2, A→B súlya 1, B→A súlya −3 és B→T súlya 2, akkor k kör után S-ből T-be 5−2k összsúllyal lehet eljutni. Ha S→X súlya 4 és X csak ezen az élen érhető el, X távolsága 4 marad. Egy különálló U→V→U negatív kör csúcsaihoz az S-től mért távolság ∞.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-25">
+
+Véges célhoz az elődmutatókból állítható vissza az út. Elérhetetlennél nincs út, a −∞-nel jelölt csúcsoknál pedig nincs minimális súlyú élsorozat.
+
+</Block>
+
+### Kövesd a Bellman–Ford meneteit
+
+<Block id="algel-grafalgoritmusok-07-bekezdes-26">
+
+Másold be a Dijkstra-feladat csúcsait és éleit. Cseréld a `B A 2` sort `B A -4`-re, futtasd végig a meneteket, majd adj hozzá egy `A B 1` sort, és ismételd meg a próbát. Válaszd mindkét futásban S-t forrásnak és T-t célnak. A végén ellenőrizd S és Z címkéjét is.
+
+</Block>
+
+<GraphAlgorithmLab client:visible algorithm="bellman-ford" />
+
+<Reveal title="Bellman–Ford eredménye a két változaton">
+Az első futásban S→B→A→C→T súlya 2−4+0+3=1. Az új éllel a B→A→B kör súlya −3. A, B, C és T címkéje −∞ lesz. S-be a körből nincs visszaút, így címkéje 0. Z továbbra is elérhetetlen.
+</Reveal>
+
+<SourceLink id="algel-mit-sulyozott-utak">MIT 6.006, 11–13. előadás. Topologikus sorrend, Bellman–Ford és Dijkstra.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-dijkstra">Relaxálás és Dijkstra feltétele</LessonLink>
+- <LessonLink id="bsz2-negativ-elsulyok">Negatív él, negatív kör és DAG</LessonLink>
+
+## Legrövidebb utak Floyd–Warshall-algoritmussal
+
+
+### Melyik köztes csúcs javítja az utat?
+
+<Block id="algel-floyd-warshall-bekezdes-01">
+
+Adott egy irányított gráf. Az $A \to B$ él súlya $3$, az $A \to C$ élé $10$, a $B \to C$ élé $-2$, a $C \to A$ élé $4$. Határozd meg a távolságot minden rendezett csúcspár között. A sor az induló csúcs, az oszlop a cél. A $\infty$ jel azt mutatja, hogy az eddig megengedett köztes csúcsok használatával nincs út. Kezdetben a főátló nulla az üres utak miatt.
+
+</Block>
+
+| Induló csúcs | A | B | C |
+|---|---:|---:|---:|
+| A | 0 | 3 | 10 |
+| B | $\infty$ | 0 | −2 |
+| C | 4 | $\infty$ | 0 |
+
+<Block id="algel-floyd-warshall-bekezdes-02">
+
+Egy lépésben minden $i,j$ párnál megvizsgáljuk, rövidebb-e az út az újonnan engedélyezett $k$ köztes csúcson át. Az előző mátrix alapján számolunk.
+
+</Block>
+
+$$
+D^{(k)}_{ij} = \min\left(D^{(k-1)}_{ij},\ D^{(k-1)}_{ik} + D^{(k-1)}_{kj}\right).
+$$
+
+<Block id="algel-floyd-warshall-bekezdes-03">
+
+Csak akkor számolunk új kerülőt, ha mindkét szakasz véges. A fázis végén az eddig engedélyezett csúcsok bármelyike szerepelhet köztes csúcsként. A külső ciklus a köztes csúcsokon halad végig. A futásidő $O(n^3)$. A számításhoz elég az előző és az éppen épülő mátrixot tárolni, így a tárigény $O(n^2)$. Ha minden fázist eltárolunk a későbbi visszanézéshez, $O(n^3)$ tár kell.
+
+</Block>
+
+### Ellenőrizd a mátrixot fázisonként
+
+<Block id="algel-floyd-warshall-bekezdes-04">
+
+Minden fázis előtt keresd meg azt az egy mezőt, amely a példában javul. Ezután nyisd meg a megoldást.
+
+</Block>
+
+<Reveal title="1. lépés – köztes csúcs: A">
+
+  A $C \to B$ út eddig hiányzott. Az $A$ csúcson át a távolsága $4 + 3 = 7$.
+
+  | Induló csúcs | A | B | C |
+  |---|---:|---:|---:|
+  | A | 0 | 3 | 10 |
+  | B | $\infty$ | 0 | −2 |
+  | C | 4 | 7 | 0 |
+
+</Reveal>
+
+<Reveal title="2. lépés – köztes csúcs: B">
+
+  Az $A \to C$ út $B$-n át $3 + (-2) = 1$, így a közvetlen él $10$-es súlyánál kisebb távolságot kapunk.
+
+  | Induló csúcs | A | B | C |
+  |---|---:|---:|---:|
+  | A | 0 | 3 | 1 |
+  | B | $\infty$ | 0 | −2 |
+  | C | 4 | 7 | 0 |
+
+</Reveal>
+
+<Reveal title="3. lépés – köztes csúcs: C">
+
+  A $B \to A$ út $C$-n át $-2 + 4 = 2$. Minden csúcs engedélyezett, ezért ez a végső távolságmátrix.
+
+  | Induló csúcs | A | B | C |
+  |---|---:|---:|---:|
+  | A | 0 | 3 | 1 |
+  | B | 2 | 0 | −2 |
+  | C | 4 | 7 | 0 |
+
+</Reveal>
+
+### Negatív kör
+
+<Block id="algel-floyd-warshall-bekezdes-05">
+
+Mi történik, ha a $C \to A$ él súlya $4$ helyett $-2$? Az $A \to B \to C \to A$ kör súlya ekkor $3-2-2=-1$. A futás végén a negatív főátlóbeli bejegyzés azt jelzi, hogy van negatív súlyú zárt élsorozat. Ha az induló csúcs elér egy negatív kört, és a körből elérhető a cél, a kör ismétlésével tetszőlegesen csökkenthető a célba vezető élsorozat súlya. Az érintett csúcspárhoz nincs véges legrövidebb távolság.
+
+</Block>
+
+<SourceLink id="algel-floyd-illinois">University of Illinois, Floyd–Warshall. Háttér a köztes csúcs szerinti rekurzióhoz és a negatív főátló felismeréséhez. Az A–B–C példa és a táblázatok saját számítások.</SourceLink>
+
+### Negatív kör hatása csúcspáronként
+
+<Block id="algel-floyd-warshall-bekezdes-06">
+
+A végső számítási mátrixban keresd a negatív főátlóbeli bejegyzéseket. Ha egy negatív bejegyzés a k csúcshoz tartozik, akkor minden olyan (i,j) párhoz −∞ tartozik, ahol i eléri k-t, és k eléri j-t. Egy negatív főátló megléte önmagában kevés az adott párhoz. Ehhez a két elérhetőségi irányt is ellenőrizni kell.
+
+</Block>
+
+<Block id="algel-floyd-warshall-bekezdes-07">
+
+Az előző, −2 súlyú C→A példát bővítsd egy 6 súlyú B→D éllel és egy izolált E csúccsal. D-ből nincs kimenő él. A papíron kibővített példában határozd meg A→D, D→A, D→D és E→E távolságát.
+
+</Block>
+
+<Reveal title="Mely csúcspárok távolsága mínusz végtelen?">
+
+| Indulás és cél | Távolság | Indok |
+| --- | --- | --- |
+| A → D | −∞ | A-ból körbejárható az A→B→C→A kör, majd B-ből továbbmehetünk D-be. |
+| D → A | +∞ | D-ből nem vezet ki él. |
+| D → D | 0 | A nulla élű út rendelkezésre áll, a kör D-ből elérhetetlen. |
+| E → E | 0 | Az izolált csúcsból önmagába van nulla élű út. |
+
+A→D esetén k teljes kör után A→B→D mentén léphetünk ki. A súly 9−k, ami tetszőlegesen csökkenthető.
+
+</Reveal>
+
+### Próbáld ki módosított élsúllyal
+
+<Block id="algel-floyd-warshall-bekezdes-08">
+
+Léptesd végig a kezdő példát, majd állítsd a C → A él súlyát először −1-re, aztán −2-re. Hasonlítsd össze a főátlót a két futás végén. A −1-es változatnál a kör súlya nulla, így a főátló nulla marad. A −2-es változatnál a futás negatív főátlót jelez. A labor mátrixa a számítás köztes véges értékeit őrzi meg, a végállapot szövege jelzi, hogy itt mind a kilenc rendezett csúcspár távolsága −∞.
+
+</Block>
+
+<Callout kind="theorem" title="Melyik távolságra hat a negatív kör?">
+
+Ha egy $k$ csúcsra $D_{kk}<0$, akkor negatív összsúlyú zárt séta járható be onnan. Az $i$ és $j$ közötti távolság akkor lesz $-\infty$ a séta miatt, ha $i$-ből elérhető $k$, és $k$-ból elérhető $j$. A laborban a <Term name="Negatív főátló" variant="both">negatív főátló</Term> hívja fel a figyelmet erre a vizsgálatra.
+
+</Callout>
+
+<FloydWarshallLab client:visible />
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-negativ-elsulyok">Negatív él, negatív kör és DAG</LessonLink>
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+
+## Ellenőrző feladatok
+
+
+### Önellenőrző feladatok I. – szerkezet
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-01">
+
+Az 1–3. feladathoz irányítatlan gráfon dolgozz. A csúcsok A, B, C, D, E, F, G. Az élek A–B, A–C, B–D, C–D, C–E, D–F és E–F. A szomszédokat betűrendben nézzük, G izolált.
+
+</Block>
+
+#### 1. BFS és szülőfa
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-02">
+
+Indíts BFS-t A-ból. Add meg a távolságokat, az elődöket és a C teljes feldolgozása után a sor állapotát. Melyik legrövidebb út adódik F-ig?
+
+</Block>
+
+<Reveal title="Megoldás – a BFS sora C után">
+
+| Csúcs | A | B | C | D | E | F | G |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Távolság | 0 | 1 | 1 | 2 | 2 | 3 | ∞ |
+| Előd | NIL | A | A | B | C | D | NIL |
+
+A sor elejétől D, E következik. D már B feldolgozásakor bekerült. F elődlánca F, D, B, A, ezért a kapott út A–B–D–F.
+
+</Reveal>
+
+#### 2. DFS és időbélyegek
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-03">
+
+Indíts teljes DFS-t A–G betűrendű gyökérválasztással. Írd fel G közös órájú időbélyegeit és külön felfedezési, illetve befejezési rangjait. C őse-e F-nek? Mennyi az F-hez vezető faút hossza?
+
+</Block>
+
+<Reveal title="Megoldás – a DFS közös órája és a két rang">
+G közös időpárja 13/14, a két rangja 7/7. C intervalluma 4–9, benne van F 6–7 intervalluma. Az A–B–D–C–E–F faút öt élből áll, a BFS az előző feladatban három élt adott.
+</Reveal>
+
+#### 3. Páratlan kör
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-04">
+
+Add hozzá a B–C élt. Adj meg egy páratlan kört, és mondd meg, melyik BFS-rétegben derül ki a színütközés.
+
+</Block>
+
+<Reveal title="Megoldás – a kétszínezés ütközése">
+A–B–C–A három élből áll. Az A-ból induló BFS-ben B és C ugyanabban az első rétegben van, így ugyanazt, A-val ellentétes színt kapnák. B–C ezért színütközés.
+</Reveal>
+
+#### 4. Topologikus sorrend és bent maradó csúcs
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-05">
+
+Az irányított élek legyenek A→B, A→C, B→D, C→D és D→E. Futtasd Kahn algoritmusát FIFO sorral, az azonos pillanatban bekerülőket betűrendben téve a sorba. Adj hozzá egy D→B élt. Melyik nyelő marad bent és miért?
+
+</Block>
+
+<Reveal title="Megoldás – Kahn sorrendje és az elakadás">
+Az első futás sorrendje A, B, C, D, E. Az új éllel A és C még kiírható. B, D és E marad, köztük a B→D→B kör blokkolja a rendezést. E azért marad bent, mert D-ből éle érkezik. Kimenő éle nincs, így körön nem lehet.
+</Reveal>
+
+#### 5. Párosítás és csere
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-06">
+
+A bal oldal a, b, c, a jobb oldal 1, 2, 3. Az élek a–1, a–2, b–2, b–3 és c–1. Az a–1, b–2 kezdeti párosítást növeld javítóúttal.
+
+</Block>
+
+<Reveal title="Megoldás – az ötélű átfordítás">
+A két szabad csúcs c és 3. A c→1→a→2→b→3 út mentén az a–1 és b–2 él kikerül, a c–1, a–2 és b–3 él bekerül. Három él fedi mind a hat csúcsot.
+</Reveal>
+
+#### 6. Lefogás és Hall-ellenpélda
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-07">
+
+Az előző gráfból töröld a b–3 élt. Indítsd újra a keresést az a–1, b–2 párosításból. Add meg az elért két halmazt, a lefogást és egy Hall-ellenpéldát.
+
+</Block>
+
+<Reveal title="Megoldás – két szomszéd három bal csúcshoz">
+A szabad c csúcsból 1 és 2, valamint a és b is elérhető. A bal oldal minden csúcsa elért, a jobb oldalon csak 1 és 2. Így az \{1,2\} lefogás felső korlátja 2, amit az a–1 és b–2 párosítás elér. A teljes bal oldal Hall-ellenpélda, mert hármukhoz két szomszéd tartozik.
+</Reveal>
+
+### Önellenőrző feladatok II. – súlyozott gráfok
+
+#### 7. Kruskal és a kétféle fa
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-08">
+
+Az A–B, B–C, A–C, S–A, S–B, S–C, C–D és S–D irányítatlan él súlya rendre 2, 3, 4, 5, 6, 7, 8 és 10. Add meg az elfogadott és az elutasított éleket a leállásig. Számold ki a feszítőfa súlyát, S és D távolságát a fában és az eredeti gráfban.
+
+</Block>
+
+<Reveal title="Megoldás – Kruskal és az S–D távolság">
+A–B, B–C, S–A és C–D bekerül. A–C, S–B és S–C kört zárna. Az S–D már nem kerül vizsgálatra. Az összsúly 18. A fában S–A–B–C–D az egyetlen út, szintén 18 súllyal. Az eredeti gráfban a közvetlen S–D él ad 10-es távolságot.
+</Reveal>
+
+#### 8. UNIÓ–HOLVAN és egyforma súlyeltolás
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-09">
+
+Indokold a logaritmikus HOLVAN időt méret szerinti egyesítés mellett, útösszenyomás nélkül. Ha minden él súlyát 20-szal csökkentjük, változik-e az optimális feszítőfák halmaza?
+
+</Block>
+
+<Reveal title="Megoldás – kétszereződés és azonos élszám">
+A kisebb fa a nagyobb gyökere alá kerül. Valahányszor egy csúcs mélyebbre kerül, a tartalmazó halmaza legalább kétszeresére nő. Ez legfeljebb log₂ n alkalommal történik. Minden feszítőfában n−1 él van, ezért mindegyik összsúlya ugyanazzal a 20(n−1) értékkel csökken. A sorrendjük változatlan.
+</Reveal>
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-10">
+
+A 9–10. feladat közös gráfjának irányított élei súllyal: S→A 7, S→B 2, S→T 12, B→A 2, B→C 5, A→C 0, A→T 6, C→T 3. Z izolált.
+
+</Block>
+
+#### 9. Dijkstra és az első címke
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-11">
+
+Mennyi T első és végleges címkéje? Add meg a véglegesítés sorrendjét és az utat S-től T-ig. Hogyan ellenőrzöd, hogy Dijkstra használható?
+
+</Block>
+
+<Reveal title="Megoldás – T első becslése és végleges távolsága">
+T első címkéje 12. A véglegesítési sorrend S, B, A, C, T. A végső elődök segítségével S→B→A→C→T adódik, összsúlya 7. Z elérhetetlen. Minden élsúly nemnegatív, az A→C él nulla súlya belefér.
+</Reveal>
+
+#### 10. A Bellman–Ford két tömbje
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-12">
+
+A közös gráfon számítsd ki $D_2(C)$, $D_3(C)$, $D_3(T)$ és $D_4(T)$ értékét. Használhatod-e $D_2(C)$ számításához ugyanannak a sornak a már javított $D_2(A)$ értékét?
+
+</Block>
+
+<Reveal title="Megoldás – a négy kiszámolt címke">
+A négy érték rendre 7, 4, 10 és 7. A 4-es $D_2(A)$ két élen, S→B→A úton adódik. Az A→C él hozzáadása már három élt jelent, ezért a kétélű sorban nem használható. A helyben frissítő algoritmus továbbadhat egy menetben több élen is, így annak köztes sorait nem az élszám szerint olvassuk.
+</Reveal>
+
+#### 11. Negatív kör és egy távoli cél
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-13">
+
+S→A súlya 2, A→B súlya 1, B→A súlya −3, B→T súlya 2, S→X súlya 4. Z izolált. Mely csúcsok távolsága −∞? Mi történik X-szel, ha új T→X él kerül be 100 súllyal?
+
+</Block>
+
+<Reveal title="Megoldás – a negatív kör hatóköre">
+Kezdetben A, B és T távolsága −∞. S távolsága 0, X-é 4, Z-é ∞. A T→X élen át X is elérhető a körből, így X távolsága −∞ lesz. A kör minden ismétlése 2-vel csökkenti a költséget, ezért tetszőleges véges kilépési súlyt ellensúlyozhat.
+</Reveal>
+
+#### 12. Minimum és maximum DAG-ban
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-14">
+
+A súlyozott irányított élek S→B 5, S→A 2, B→A −4, B→C 1, A→C 2, A→T 8, C→T 3 és Z→T 100. Add meg az S→T minimumát és maximumát egy-egy úttal együtt. Miért marad ki a 100 súlyú él?
+
+</Block>
+
+<Reveal title="Megoldás – két optimum ugyanazon a DAG-on">
+Az S→B→A→C→T út költsége 6, ez a minimum. S→A→T költsége 10, ez a maximum. Z nem érhető el S-ből. Maximumkereséskor a −∞ induló jel biztosítja, hogy Z-ből ne induljon olyan jelölt, amelyhez S-ből nincs út.
+</Reveal>
+
+#### 13. Floyd–Warshall köztes csúccsal
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-15">
+
+Egy fázis elején A→B távolsága 3, B→C távolsága −2, A→C távolsága 10, C→A távolsága 4. B→A távolsága ekkor ∞. Először B-t, aztán C-t engedjük meg új köztes csúcsnak. Mennyi lesz A→C az első, és B→A a második fázis után?
+
+</Block>
+
+<Reveal title="Megoldás – két mátrixcella javítása">
+A→C B-n keresztül 3−2=1, így 10-ről 1-re változik. B→A C-n át −2+4=2. A második fázisban minden számításhoz a B-fázis végén álló értékekből indulunk.
+</Reveal>
+
+#### Kiegészítő kérdés – reziduális kapacitás
+
+<Block id="algel-grafalgoritmusok-08-bekezdes-16">
+
+Egy folyam javítóútján a maradékkapacitások 7, 3 és 5. Mennyivel növelhető a folyam ezen az úton?
+
+</Block>
+
+<Reveal title="Megoldás – a legkisebb maradékkapacitás">
+A növelés 3, mert minden élnek ugyanazt a többletet kell átvinnie, és a legkisebb maradékkapacitás 3.
+</Reveal>
+
+<Sources>
+
+### Forrásjegyzék és a fejezet felépítése
+
+<SourceLink id="algel-zve01-program-2026">BME VIK, ZVE01 tételcsoport.</SourceLink>
+
+<SourceLink id="algel-bsz2-topologia">BSZ2, mélységi keresés és topologikus rendezés.</SourceLink>
+
+<SourceLink id="algel-bsz2-javitout">BSZ2, párosítás.</SourceLink>
+
+<SourceLink id="algel-bsz2-feszitofa">BSZ2, minimális összsúlyú feszítőfa.</SourceLink>
+
+<SourceLink id="algel-mit-sulyozott-utak">MIT 6.006, súlyozott utak.</SourceLink>
+
+<SourceLink id="algel-floyd-illinois">University of Illinois, Floyd–Warshall.</SourceLink>
+
+</Sources>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- BFS-nél a sor távolságrétegeket, DFS-nél az aktív verem egymásba ágyazott hívásokat ad.
+- Irányított körhöz a DFS visszaéle tanúsítvány. A kör hiányában a fordított befejezési sorrend topologikus.
+- A javítóút átfordítása eggyel növeli a párosítást. Az azonos méretű lefogás bizonyítja az optimumot.
+- Kruskal csak külön komponenseket köt össze. Dijkstra a legkisebb ideiglenes távolságot véglegesíti nemnegatív súlyok mellett.
+- Bellman–Ford egy forrásból számol, Floyd–Warshall a köztes csúcsokat bővítve minden rendezett csúcspárt vizsgál.
+
+</Summary>
+
+### Gondold végig
+
+<Block id="algel-grafalgoritmusok-09-bekezdes-01">
+
+Az A→B él súlya 2, az A→C súlya 5, a C→B súlya −4. Mennyibe kerül a legrövidebb út A-ból B-be, és mi történne, ha Dijkstra szabályával véglegesítenénk B-t?
+
+</Block>
+
+<Reveal title="Ellenőrizd az érvelésedet">
+Az A→C→B út 1 súlyú. A standard Dijkstra az A feldolgozása után előbb venné ki B-t, mert 2 kisebb 5-nél. A 2-es véglegesített érték hibás, mivel a későbbi C→B relaxálás 1-re csökkentené. A feladat DAG, így topologikus bejárással is megkapható a helyes érték.
+</Reveal>
+
+### Szóbeli felkészülés
+
+<ExamExample title="Válaszolj önállóan">
+
+<Block id="algel-grafalgoritmusok-09-bekezdes-02">
+
+Hogyan különítenéd el a Bellman–Ford és a Floyd–Warshall részfeladatait, és mit ellenőriznél negatív kör gyanújánál?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A mintaválasz megnyitása">
+Bellman–Fordnál egy forrást rögzítünk, és egyre több él használatát engedjük. n−1 menet után egy további szigorú javulás elérhető negatív kört jelez. Floyd–Warshallnál minden csúcspárhoz számolunk, a köztes csúcsok halmazát bővítve. Negatív főátlónál ellenőrizzük, hogy az induló csúcs eléri-e a kört, és a körből elérhető-e a cél.
+</Reveal>
+
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Az A-ból induló BFS-ben a B és C kerül először sorba. B feldolgozása után a sor C, D. C szomszédai között D és E szerepel. Ha E eddig jelöletlen, mi lesz a sor C után?
+
+- **a)** D, E
+- **b)** D, D, E
+- **c)** E, D
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) D, E** D már a sorban áll, ezért csak az új E kerül a végére.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Irányított DFS-ben mit bizonyít, ha az u → v él célja a jelenleg is aktív v csúcs?
+
+- **a)** Az él keresztél, a v hívása már befejeződött.
+- **b)** Az u → v él és az aktív v–u DFS-faút irányított kört alkot.
+- **c)** Az u és v közti út élszáma minimális.
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) Az u → v él és az aktív v–u DFS-faút irányított kört alkot.** A szürke v az aktív ágon u őse, vagy hurokél esetén maga u. Az u → v él bezárja a kört.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Kahn algoritmusa egy B → C → B kör mellett D-t sem tudja kiírni. C → D az egyetlen D-re illeszkedő él. Miért marad D?
+
+- **a)** D-nek mindig nullára kell csökkennie, mert nyelő.
+- **b)** D szükségképpen irányított körön fekszik.
+- **c)** A C → D él megmarad, így D befoka nem lesz nulla.
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) A C → D él megmarad, így D befoka nem lesz nulla.** C a kör miatt nem távolítható el. D egyetlen bejövő éle érvényben marad, de nem tudunk D-ből visszatérni a körbe.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Egy javítóút öt éléből kettő szerepel a jelenlegi párosításban. Mennyivel nő a párosítás az átfordítás után?
+
+- **a)** Eggyel
+- **b)** Kettővel
+- **c)** Hárommal
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) Eggyel** A két kijelölt él kikerül, és a három eddig kívül lévő él bekerül. A méretváltozás három mínusz kettő.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Kruskal eddig A–B és B–C éleket fogadott el. Miért hagyja el a soron következő A–C élt?
+
+- **a)** Egy háromcsúcsú komponens már nem bővíthető.
+- **b)** A–C az A–B–C faúttal kört zárna.
+- **c)** A és C két külön komponens része.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) A–C az A–B–C faúttal kört zárna.** A és C ugyanabban a komponensben van. Egy későbbi, külön komponenshez vezető él még felvehető.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+S → A súlya 2, S → B súlya 5, B → A súlya −4. Miért hibás a standard Dijkstra korai véglegesítése?
+
+- **a)** Az ötös súlyú élt egyáltalán nem szabad megnézni.
+- **b)** A valódi S → A távolság 5.
+- **c)** A 2-es véglegesített címkénél kisebb az S → B → A út 1-es súlya.
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**c) A 2-es véglegesített címkénél kisebb az S → B → A út 1-es súlya.** A negatív B → A él miatt a később kivett B javíthatná a már véglegesített A-t. A gráf körmentessége nem garantálja Dijkstra helyességét.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+A két tömbös Bellman–Fordban melyik sorból számítjuk az A → C éllel kapott jelöltet D₃(C)-hez?
+
+- **a)** D₂(A)-ból
+- **b)** D₃(A)-ból
+- **c)** D₀(C)-ből minden esetben
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**a) D₂(A)-ból** Két élt engedünk A-ig, majd az A → C lehet a harmadik él. A friss harmadik sor visszaolvasása akár négy élt is figyelembe venne.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+S elér egy negatív kört. A körből T elérhető, X viszont csak közvetlenül S-ből érhető el egy 4 súlyú élen. Mi a két cél távolsága?
+
+- **a)** Mindkettő −∞.
+- **b)** T távolsága −∞, X távolsága 4.
+- **c)** T távolsága +∞, X távolsága 4.
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**b) T távolsága −∞, X távolsága 4.** T felé az út a negatív körön tetszőlegesen sokszor átmehet. X felé nincs út a körből.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+Floyd–Warshallban a B-fázis előtt d(A,C)=10, d(A,B)=3 és d(B,C)=−2. Mekkora lesz d(A,C)?
+
+- **a)** 10
+- **b)** 5
+- **c)** 1
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**c) 1** A B-n át vezető út súlya 3−2=1. A régi 10 és az új 1 közül a kisebb kerül a következő mátrixba.
+
+</Reveal>
+
+</ExamExample>
+

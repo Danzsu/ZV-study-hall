@@ -1,0 +1,22 @@
+.solution {
+  display: grid;
+  gap: .55rem;
+  list-style: decimal;
+  padding-inline-start: 1.4rem;
+  margin-block: .6rem;
+}
+
+.solution li::marker { color: var(--accent); font-weight: 700; }
+.branches { margin: 0; display: grid; gap: .85rem; }
+.branches div { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .4rem; }
+.branches dt { grid-column: span 2; font-weight: bold; }
+.branches dd { margin: 0; border: 1px dashed var(--control-border); padding: .4rem; }
+.branches dd[data-covered] { border-style: solid; background: var(--wash); }
+.branches dd[data-current] { border-inline-start: .35rem solid var(--accent); }
+.branches small { display: block; }
+.paths { width: 100%; margin-block-start: 1rem; text-align: start; font-size: .88rem; }
+.paths caption { padding-block: .4rem; text-align: start; font-weight: 700; }
+.paths :is(th, td) { padding: .38rem; overflow-wrap: anywhere; }
+.paths td[data-visited] { background: var(--wash); }
+.paths td[data-current] { box-shadow: inset 3px 0 var(--accent); font-weight: 700; }
+.explanation { border-inline-start: .15rem solid var(--accent); padding-inline: .65rem; }

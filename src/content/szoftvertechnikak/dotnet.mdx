@@ -1,0 +1,204 @@
+---
+title: "Felügyelt futtatókörnyezet és .NET"
+n: "01"
+order: 1
+minutes: 22
+objectives: ["Kövesd a CIL útját a processzorig, majd állapítsd meg, mely objektumokat gyűjtheti be a GC."]
+---
+
+## Fordítás, betöltés és végrehajtás
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Felügyelt kód" variant="highlight">Felügyelt kód</Term>. Írd egymás mellé a forrást, a köztes nyelvet és a natív kódot. A JIT a futásidejű fordítási lépéshez tartozik, a GC az elérhető objektumok vizsgálatához.
+
+</Callout>
+
+A felügyelt futtatókörnyezet közös végrehajtási modellt és szolgáltatásokat biztosít a programnak. .NET-ben a CLR a futtatókörnyezet. A felügyelt kód az általa kezelt végrehajtási modell szerint fut. A felügyelt objektumok élettartamához a futtatókörnyezet nyilvántartja az objektumok közötti hivatkozásokat. Típusbetöltés, kivételkezelés, memóriakezelés és natív kóddal való együttműködés is tartozik ehhez a modellhez. Egy folyamat egyaránt futtathat managed és natív kódot. Egy fájl- vagy operációsrendszer-handle élettartamát a program a felügyelt burkoló mellett is külön kezeli. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-m1">[M1]</SourceLink>
+
+A C# fordító a forrásból CIL utasításokat és metaadatokat állít elő. A metaadat alapján a CLR azonosítja a típusokat, tagokat és más szerelvényekre mutató hivatkozásokat. A szokásos <Term name="JIT">JIT</Term> futásnál a CLR a szükséges metódus CIL-jéből az adott processzoron futtatható gépi kódot készít. A natív utasításokat a processzor futtatja a CLR szolgáltatásai mellett. Előrefordított változatok is léteznek, így JIT-ről a vizsgán a hagyományos végrehajtási útvonal részeként beszélj. <SourceLink id="sztech-m1">[M1]</SourceLink>
+
+<Diagram kind="mermaid" title="1. ábra. A .NET JIT-es végrehajtási útja" description="C# forrásból assembly készül, a CLR betölti, a JIT natív kódot ad a processzornak." code={"flowchart LR\n  A[\"C# forrás\"] --> B[\"C# fordító\"]\n  B --> C[\"Assembly · CIL és metaadat\"]\n  C --> D[\"CLR · betöltés\"]\n  D --> E[\"JIT · natív kód\"]\n  E --> F[\"Processzor\"]"} />
+
+## Gyökerek, elérhetőség és erőforrások
+
+<Block id="sztech-dotnet-bekezdes-02">
+
+A garbage collector (GC) <Term name="GC-gyökér">gyökerekből</Term> indul, például a futtatókörnyezet által élőnek jelölt szálverem-hivatkozásokból, statikus mezőkből és megfelelő GC-handle-ökből. A gyökerekből hivatkozásokon át elérhető objektumok élőnek számítanak. A gyökér nélküli ciklus is felszabadítható. A vizsgaválasznál rajzolj nyilat a megadott gyökerektől, és jelöld be az összes elérhető objektumot.
+
+</Block>
+
+A generációs GC az új objektumok jelentős részét kezdetben a 0. generációban kezeli. A gyűjtést túlélők idővel idősebb generációba kerülhetnek. Mivel sok új objektum rövid életű, a fiatal terület gyakori vizsgálata költséget takaríthat meg. A GC a gyűjtés során helyet szabadíthat fel, és egyes területeken tömörítheti a megmaradt objektumokat. A felszabadítás időpontja a futtatókörnyezet döntése. Ha fájlt vagy natív fogantyút le kell zárni, a megfelelő erőforrás-burkolón hívd meg a Dispose-t, tipikusan using blokkal. A finalizer esetleges későbbi futására végrehajtási sorrendet ne építs. <SourceLink id="sztech-m11">[M11]</SourceLink>
+
+<Callout kind="definition" title="Melyik objektumpár szabadítható fel?">
+
+A <Term name="GC-gyökér" variant="highlight">GC-gyökérből</Term> indulva kövesd a nyilakat. Jelöld meg azokat az objektumokat, amelyek a példában elérhetők. Ezután nézd meg, a gyökérből el nem érhető kör tagjai megtartják-e egymást.
+
+</Callout>
+
+<Diagram kind="mermaid" title="Elérhetőség egy GC-gyökérből" description="A gyökértől A-hoz, majd B-hez vezet nyíl. A C és D egymásra hivatkozik, de a gyökérből egyikükhöz sem vezet út." code={"flowchart LR\n    ROOT[\"GC-gyökér\"] --> A[\"A\"]\n    A --> B[\"B\"]\n    C[\"C\"] --> D[\"D\"]\n    D --> C"} />
+
+<Reveal title="Ellenőrizd az elérhető objektumokat">
+
+A és B elérhető. C és D a gyökérből nem érhető el, ezért az elérhetőségi modell szerint felszabadítható.
+
+</Reveal>
+
+## Szerelvény, verzió és DLL hell
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Szerelvény" variant="highlight">Szerelvény</Term>. A CLR-kötési azonosságot és az API-kompatibilitási ígéretet külön ellenőrizd. Azonos csomagnév önmagában kevés a kompatibilitáshoz.
+
+</Callout>
+
+A szerelvény (assembly) a .NET kód és metaadat egysége. A manifest leírja az identitást és a hivatkozásokat. A fájlnév jó támpont a kereséshez, a teljes identitáshoz a vizsgán a név, verzió, kultúra és erős névnél a nyilvánoskulcs-token is számít. Az erős névhez a kiadó kulcspárja kapcsolódik, és az aláírás létrehozása a kiadás része. Az erős név önmagában nem igazolja, hogy a kód megbízható kiadótól jött. <SourceLink id="sztech-m2">[M2]</SourceLink>
+
+A privát telepítésnél a függőség az alkalmazással együtt érkezik. A klasszikus .NET Framework környezetben az erős nevű szerelvény a közös Global Assembly Cache-be (GAC) is telepíthető, és a rendszer verzió szerint képes azonosítani a szerelvényeket. Az erős név és a telepítés helye külön tulajdonság: erős nevű szerelvény is lehet alkalmazásmappában. Egy másik alkalmazás által használt közös DLL felülírása hibát okozhat, ha a két alkalmazás eltérő API-változatra támaszkodik. Ez a DLL hell egyik tipikus esete. A .NET Framework válasza a verziózott kötés és a verziók egymás melletti kezelése. A modern .NET függőségfeloldásában nincs Framework-féle GAC vagy binding redirect. A csomagverzió, az assembly verziója és a külön betöltési kontextus fogalma külön kérdés. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-m2">[M2]</SourceLink>
+
+## Megoldott vizsgapélda
+
+<Block id="sztech-dotnet-bekezdes-03">
+
+Egy exportáló program a Jelentes függőség 1-es változatában létező Export(int) metódust hívja. Egy másik program telepítője ugyanarra a közös elérési helyre teszi a 2-es változatot, amelyben már csak Export(string) van. A hívó fordításakor rögzült a szignatúra. Ha futáskor mégis a 2-es változat kötődik be, a szükséges tagfeloldás meghiúsulhat. Az alkalmazásonként elkülönített telepítés mindkét program mellé a saját kompatibilis függőségét teszi. Nézd külön a szerelvény feloldását és a tag feloldását: meghiúsulhat már a betöltés, vagy később a hívás.
+
+</Block>
+
+<Block id="sztech-dotnet-bekezdes-04">
+
+**Gyakori hiba.** A GC nem referenciaszámlálással dönt arról, hogy egy gyökér nélküli ciklus gyűjthető-e. A Dispose erőforrást zár le, a memóriáról a GC gondoskodik.
+
+</Block>
+
+<Summary>
+
+A C# fordító CIL-t és metaadatokat állít elő. A CLR betölti a szerelvényt, feloldja a hivatkozásokat és JIT-es futásnál natív kódot készíttet. A GC gyökerekből elérhetőség alapján kezeli a felügyelt objektumokat.
+
+</Summary>
+
+## Futtatókörnyezet, típusrendszer és hordozhatóság
+
+A futtatókörnyezet a program és az operációs rendszer közé közös végrehajtási modellt tesz. A JVM Java bytecode-ot, a CLR CIL-t és .NET-metaadatot dolgoz fel. Mindkét modellnek lehet több processzorra és operációs rendszerre illesztett megvalósítása. A hordozhatóság feltétele a megfelelő futtatókörnyezet, a kompatibilis könyvtár és a platformfüggő hívások kezelése. Egy Windows Forms felület például Windows-specifikus marad.
+
+A CTS a .NET közös típusrendszere. Meghatározza többek között, hogyan kell típusokat leírni, érték- és referenciatípusokat kezelni és metódusokat hívni. A CLS olyan közös szabályokat határoz meg a nyelvek között használható publikus API-hoz, amelyekre a nyelvek együttműködése épül. A BCL osztálykönyvtár, például a gyűjtemények és az alapvető I/O készlete. A CLR tölti be a típusokat, kezeli a kivételeket, a memóriát és a futásidejű szolgáltatásokat. A négy rövidítés közül a CTS írja le a típusmodellt, a CLS szűkíti a nyilvános szerződéshez biztonsággal választott nyelvi elemeket, a BCL ad közös könyvtári kódot, a CLR futtat. <SourceLink id="sztech-c1">[C1, 12–23. o.]</SourceLink> <SourceLink id="sztech-c6">[C6]</SourceLink> <SourceLink id="sztech-mslearn-13">[M13]</SourceLink>
+
+<Diagram kind="mermaid" title="1A. ábra. Köztes kód két fordítási határral. Saját szemléltető ábra." description="Négy forrásnyelvhez négy fordítói front-end készít közös köztes kódot. Ebből három célhoz illesztett back-end állítja elő a natív kódot." code={"flowchart TD\n  A[\"4 forrásnyelv\"] --> B[\"4 fordítói front-end\"]\n  B --> C[\"Közös köztes kód\"]\n  C --> D[\"3 célhoz illesztett back-end\"]\n  D --> E[\"Natív kód\"]"} />
+
+<ExamExample title="Fordítók száma köztes nyelvvel">
+
+Mi változik, ha 4 nyelvet 3 célplatformra akarunk lefordítani, és közben ugyanazt a köztes nyelvet használjuk?
+
+<Reveal title="Megoldás">
+
+Közvetlen fordítópárokkal 4 × 3 = 12 kapcsolat adódik. Köztes kóddal 4 front-end és 3 back-end, összesen 7 kapcsolat kell a leegyszerűsített modellben. Egy új célplatform közvetlenül négy új párost, köztes kóddal egy új back-endet jelent. A számítás feltétele, hogy a nyelvi front-endek és a platformoldal a közös köztes modellt ténylegesen újrahasználják.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Többnyelvű publikus API">
+
+Egy C# könyvtár publikus függvénye uint értéket ad vissza. A .NET ismeri a típust, de a könyvtárat több különböző .NET-nyelvből kell használni. Melyik fogalom alapján vizsgálnád az API-t?
+
+<Reveal title="Megoldás">
+
+A uint a CTS által ismert típus. A publikus együttműködéshez a CLS szerinti megfelelőséget kell megvizsgálni. Ha szükséges, olyan publikus típust és tartományt válassz, amelyet az érintett nyelvek kezelni tudnak. A belső adattípus ettől függetlenül maradhat uint.
+
+</Reveal>
+
+</ExamExample>
+
+## A GC lépései és a hivatkozások élettartama
+
+A kezelthépen egy kis objektum foglalása gyakran gyors, mert a futtatókörnyezet egy megfelelő területen a következő szabad cím jelölőjét léptetheti. A gyűjtés először a gyökerektől követi a referenciákat. A kiürített helyet felhasználhatja, és ahol tömörítés történik, a mozgatott objektumok hivatkozásait frissíti. A nagy objektumok mozgatása költséges, ezért a LOH elkülönített kezelést kap, és alapértelmezésben jellemzően söpréssel tisztul. A finalizer futása időben bizonytalan. <SourceLink id="sztech-c1">[C1, 24–29. o.]</SourceLink> <SourceLink id="sztech-mslearn-14">[M14]</SourceLink>
+
+<ExamExample title="Objektumok elérhetősége">
+
+Gyökérként egy statikus gyorsítótár A-ra, egy élő helyi változó B-re mutat. A → C, C → A, B → D, E → F és F → E. Mi gyűjthető? Mi történik az A-t tartó bejegyzés törlése után?
+
+<Reveal title="Megoldás">
+
+A gyökerekből A, C, B, D érhető el. E és F gyűjthető, bár egymásra mutatnak. Az A-t tartó egyetlen gyökérél törlése után A és C is gyűjthető, ha más útvonal nem éri el őket. A statikus gyorsítótár miatt egy már felesleges objektum is élhet tovább. Ugyanez előfordulhat hosszú életű eseménykiadó és feliratkozó között.
+
+</Reveal>
+
+</ExamExample>
+
+## Szerelvényverzió és kötési próba
+
+A manifest része a szerelvény identitása, függőségeinek leírása és az assemblyhez tartozó egységek listája. Egy névtér több szerelvényben is folytatódhat. A típusazonosításnál a szerelvény kontextusa is számít. Az AssemblyVersion a futásidejű kötéshez lényeges verzió, az AssemblyFileVersion fájlinformáció, a csomagverzió pedig a csomagkezelő verziója. A klasszikus .NET Frameworkben a GAC több erős nevű változatot tárolhat, és konfigurációs átirányítás választhat másik változatot. A kiválasztott DLL ettől még köteles kiszolgálni a hívó által igényelt API-t. Az erős név szerepe az identitás, a kiadó iránti bizalomhoz külön hitelesítési mechanizmus kell. <SourceLink id="sztech-c1">[C1, 33–43. o.]</SourceLink> <SourceLink id="sztech-mslearn-15">[M15]</SourceLink>
+
+<ExamExample title="Assembly feloldása átirányítással">
+
+A program .NET Frameworkön az erős nevű Szamla 1.2.0.0 szerelvény `Export(int)` műveletére készült. A GAC-ban csak az 1.3.0.0 van. Utóbbi kizárólag `Export(string)` műveletet tartalmaz. Mi történhet átirányítás nélkül és átirányítással?
+
+<Reveal title="Megoldás">
+
+Alapértelmezett pontos kötés mellett a kért 1.2.0.0 hiánya betöltési hibát okozhat. Az 1.3.0.0-ra mutató átirányítás feloldhatja a szerelvényt, utána viszont az `Export(int)` hiánya tagfeloldási hibát okozhat. A teljes megoldásnak a helyes assemblyt és a kompatibilis metódusszignatúrát egyaránt biztosítania kell.
+
+</Reveal>
+
+</ExamExample>
+
+**Önellenőrzés.** Mi történhet egy GC-gyökérből elérhetetlen objektumciklussal? Mi a helyzet egy statikus listában maradt objektummal?
+
+<Reveal title="Az önellenőrzés megoldása">
+
+Egy gyökér nélküli objektumciklus felszabadítható. Egy már feleslegessé vált, de statikus listából elérhető objektumot a GC élőnek tekint. A döntés alapja mindkét esetben az elérhetőség.
+
+</Reveal>
+
+## Önellenőrzés megoldással
+
+<Block id="sztech-dotnet-bekezdes-05">
+
+Egy statikus mező A-ra mutat, A B-re, C és D pedig egymásra. A négy objektumhoz további gyökér nincs. Melyik kettő gyűjthető? Mi történik, ha a statikus mező értéke null lesz?
+
+</Block>
+
+<Block id="sztech-dotnet-bekezdes-06">
+
+A C, D ciklus elérhetetlen, ezért gyűjthető. A statikus mező törlése után A és B is gyűjthetővé válik, feltéve, hogy közben más gyökér sem jött létre.
+
+</Block>
+
+<ExamExample title="Írásbeli gyakorlókérdés">
+
+Hogyan jut el a C# program a natív utasításokig, és mit jelentenek az assembly metaadatai?
+
+<Reveal title="Megoldás">
+
+CIL és metaadat keletkezik, a CLR betölti a szerelvényt, a JIT szükség szerint gépi kódot állít elő. A fordítási és futtatási lépés elkülönül, a GC pedig elérhetőséget vizsgál.
+
+</Reveal>
+
+</ExamExample>
+
+A BME AUT felvételi csomagjában öt PDF támogatja az első öt témakört. Az architektúrákról szóló diasorban a Dokumentum–nézet a 27–32., a Csővezeték a 33–48., a rétegezés a 49–71. oldalon szerepel. A kilenc mintát a kari lista 6. pontja rögzíti. A Raktár 2025-ös összefoglalójában a 28. oldal többszálúsága után a 29. oldalon közvetlenül a rétegezés kezdődik, ezért a negyedik vizsgatémát a kari lista és az AUT diasora alapján ellenőriztem. <SourceLink id="sztech-b13">[B13]</SourceLink> <SourceLink id="sztech-b14">[B14]</SourceLink>
+
+<Sources>
+
+## A fejezet forrásai
+
+A csatolt diák, a Word-jegyzet és a 2025-ös összefoglaló a fogalmak és a gyakorlópéldák háttérforrásai. A hat témakör és a kilenc minta vizsgahatókörét a kari tematika rögzíti. A kiegészítő ábrák, programok és feladatok ehhez a jegyzethez készültek. <SourceLink id="sztech-b4">[B4]</SourceLink>
+
+- <SourceLink id="sztech-c1" />
+- <SourceLink id="sztech-c6" />
+- <SourceLink id="sztech-mslearn-13" />
+- <SourceLink id="sztech-mslearn-14" />
+- <SourceLink id="sztech-mslearn-15" />
+- <SourceLink id="sztech-b13" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-b1" />
+- <SourceLink id="sztech-b2" />
+- <SourceLink id="sztech-b3" />
+- <SourceLink id="sztech-b4" />
+- <SourceLink id="sztech-b5" />
+- <SourceLink id="sztech-b6" />
+- <SourceLink id="sztech-b8" />
+- <SourceLink id="sztech-m1" />
+- <SourceLink id="sztech-m11" />
+- <SourceLink id="sztech-m2" />
+- <SourceLink id="sztech-b7" />
+
+</Sources>

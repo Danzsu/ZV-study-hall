@@ -1,0 +1,147 @@
+---
+import '../styles/site.css'
+import 'katex/dist/katex.min.css'
+import { withBase } from '../lib/site'
+import Icon from '../components/Icon.astro'
+
+interface Props { title: string; description?: string; footerArt?: string }
+const hubArt = `--day:url(${withBase('lands/hub-day-desktop.webp')});--night:url(${withBase('lands/hub-night-desktop.webp')})`
+const { title, description = 'BME VIK záróvizsga felkészítő jegyzetek', footerArt = hubArt } = Astro.props
+const phases = [
+  { id: 'focus', label: 'Fókusz', icon: 'focus' },
+  { id: 'short', label: 'Rövid szünet', icon: 'cup' },
+  { id: 'long', label: 'Hosszú szünet', icon: 'bed' },
+]
+const reminderOptions = [
+  { key: 'water', label: 'Ivás 20 percenként' },
+  { key: 'rest', label: 'Pihenő óránként' },
+  { key: 'enabled', label: 'JR.Kazeaze bekapcsolva' },
+]
+const companion = (name: string) => withBase(`companion/${name}`)
+---
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content={description}>
+  <meta name="robots" content="noindex">
+  <title>{title}</title>
+  <script is:inline>
+    document.documentElement.dataset.theme = localStorage.getItem('zv-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light')
+  </script>
+</head>
+<body data-base={withBase()}>
+  <header class="topbar">
+    <div class="topbar-lead">
+      <slot name="lead">
+        <a class="brand" href={withBase()}><span class="brand-mark">ZV</span><span class="brand-name">ZV Study Hall</span></a>
+      </slot>
+    </div>
+    <div class="topbar-center">
+      <slot name="search" />
+      <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása">
+        <Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" />
+      </button>
+    </div>
+    <div class="topbar-end">
+      <button class="pomo-widget" id="pomo-toggle" type="button" aria-label="Pomodoro" aria-expanded="false" aria-controls="pomo-panel">
+        <Icon name="tomato" class="pomo-idle-icon" />
+        <span class="pomo-live" aria-hidden="true">
+          <span class="pomo-live-phase">{phases.map(p => <Icon name={p.icon} class={`ph-${p.id}`} />)}</span>
+          <span class="pomo-live-digits" data-pomo-digits>25:00</span>
+          <span class="pomo-live-stars">{[1, 2, 3, 4].map(n => <i data-star={n}></i>)}</span>
+          <span class="pomo-live-bar"><i></i></span>
+        </span>
+      </button>
+    </div>
+  </header>
+  <slot />
+
+  <footer class="site-foot art-bg" style={footerArt}>
+    <p>Saját felkészülési jegyzet · BME VIK záróvizsga</p>
+    <button class="kaz-restore" id="kaz-restore" type="button" hidden>JR.Kazeaze visszakapcsolása</button>
+  </footer>
+
+  <div class="pomo-panel" id="pomo-panel" role="dialog" aria-label="Pomodoro" hidden>
+    <div class="pomo-row">
+      <div class="pomo-phases">
+        {phases.map(p => <span data-phase={p.id} title={p.label}><Icon name={p.icon} /><span class="visually-hidden">{p.label}</span></span>)}
+      </div>
+      <span class="pomo-stars" id="pomo-stars">{[1, 2, 3, 4].map(n => <Icon name="star" class={`star-${n}`} />)}</span>
+    </div>
+    <div class="pomo-row pomo-main">
+      <span class="pomo-digits" role="timer" data-pomo-digits>25:00</span>
+      <span class="pomo-buttons">
+        <button class="pomo-icon-btn" id="pomo-reset" type="button" aria-label="Újrakezdés" title="Újrakezdés"><Icon name="restart" stroke={2.4} /></button>
+        <button class="pomo-icon-btn pomo-play" id="pomo-play" type="button" aria-label="Indítás" title="Indítás">
+          <Icon name="play" class="when-stopped" /><Icon name="pause" class="when-running" />
+        </button>
+      </span>
+    </div>
+    <div class="pomo-bar" id="pomo-bar"><i></i></div>
+    <details class="pomo-settings">
+      <summary><Icon name="gear" stroke={2.2} />Időtartamok</summary>
+      <div class="pomo-fields">
+        {phases.map(p => (
+          <label>{p.label}<input type="number" min="1" max="180" step="1" inputmode="numeric" data-minutes={p.id}></label>
+        ))}
+      </div>
+      <p>Perc. Minden negyedik fókuszkör után hosszú szünet jön.</p>
+    </details>
+  </div>
+
+  <button class="kaz-edge" id="kaz-edge" type="button" aria-label="JR.Kazeaze előhívása" aria-haspopup="dialog" hidden>
+    <span class="kaz-marker"><img src={companion('ears.webp')} alt="" width="76" height="76" draggable="false"></span>
+    <span class="kaz-window"><img src={companion('side-peek.webp')} alt="" width="78" height="112" draggable="false"></span>
+  </button>
+
+  <dialog class="kaz-panel" id="kaz-panel" aria-label="JR.Kazeaze tanulótárs">
+    <div class="kaz-head">
+      <strong>JR.Kazeaze</strong>
+      <button class="pomo-icon-btn" type="button" data-kaz-close aria-label="Bezárás"><Icon name="close" stroke={2.4} /></button>
+    </div>
+    <div class="kaz-stage">
+      <p class="kaz-bubble" id="kaz-bubble" aria-live="polite">Kérsz egy tanulási tippet?</p>
+      <img id="kaz-stage-img" src={companion('wave.webp')} alt="" width="112" height="112" draggable="false">
+    </div>
+    <div class="kaz-tabs" role="tablist">
+      <button type="button" role="tab" data-kaz-tab="study" aria-selected="true"><Icon name="book" />Tanulás</button>
+      <button type="button" role="tab" data-kaz-tab="settings" aria-selected="false"><Icon name="gear" />Beállítás</button>
+    </div>
+    <div class="kaz-section" data-kaz-section="study">
+      <button type="button" class="kaz-action" id="kaz-tip">Tipp mutatása</button>
+      <button type="button" class="kaz-action" id="kaz-break">5 perc szünet</button>
+    </div>
+    <div class="kaz-section kaz-options" data-kaz-section="settings" hidden>
+      {reminderOptions.map(o => <label><input class="switch" type="checkbox" data-kaz-option={o.key} checked>{o.label}</label>)}
+      <small>Az emlékeztetők a pomodorótól függetlenül jönnek. Kikapcsolás után a lap alján hívhatod vissza JR.Kazeazét.</small>
+    </div>
+  </dialog>
+
+  <div class="kaz-notice" id="kaz-notice" hidden>
+    <button type="button" class="kaz-notice-open"><span></span><img alt="" width="60" height="60" draggable="false"></button>
+    <button type="button" class="kaz-notice-close" aria-label="Elrejtés"><Icon name="close" stroke={2.4} /></button>
+  </div>
+
+  <dialog class="kaz-card" id="kaz-card" aria-label="JR.Kazeaze emlékeztető">
+    <div class="kaz-card-body" role="status">
+      <img alt="" width="128" height="128">
+      <div>
+        <small>✦ JR.Kazeaze</small>
+        <strong></strong>
+        <p></p>
+      </div>
+      <button type="button" class="kaz-card-close" aria-label="Emlékeztető bezárása"><Icon name="close" stroke={2.6} /></button>
+    </div>
+  </dialog>
+
+  <script>
+    import '../scripts/theme'
+    import '../scripts/pomodoro'
+    import '../scripts/companion'
+    import '../scripts/scrollers'
+  </script>
+</body>
+</html>

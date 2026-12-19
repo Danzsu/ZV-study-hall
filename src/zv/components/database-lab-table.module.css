@@ -1,0 +1,59 @@
+.compact { container: db-table / inline-size; }
+@container db-table (max-width: 29rem) {
+  .compact :is(td, th) {
+    padding: .45rem .3rem;
+  }
+
+  .compact .bookingSources :is(td, th) {
+    padding-inline: .22rem;
+  }
+
+  .compact table {
+    font-variant-numeric: tabular-nums;
+    font-size: .875rem;
+  }
+
+  .compact th {
+    font-size: inherit;
+    hyphens: auto;
+  }
+
+  .compact caption {
+    padding: .45rem .3rem;
+    text-wrap: balance;
+  }
+
+  .tracked {
+    display: block;
+  }
+}
+
+.mobileLabel { display: none; }
+
+@container db-table (max-width: 29rem) {
+  .mobileLabel { display: inline; }
+  .wideLabel, .separator { display: none; }
+}
+@container db-table (max-width: 12rem) {
+  /* The column headers stay available to table navigation. The repeated
+     labels are visual only and must not change a cell's accessible name. */
+  .compact thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .compact tbody tr { display: grid; grid-template-columns: minmax(0,1fr); border-block-end: 1px solid var(--control-border); }
+  .compact tbody :is(td,th)[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 .4em;
+    padding: .12em .3em;
+    line-height: 1.4;
+    border: 0;
+  }
+  .compact tbody [data-label]::before {
+    content: attr(data-label) / "";
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .compact tbody [data-label]:first-child { background: var(--wash); font-weight: 700; }
+  .compact tbody tr + tr [data-label]:first-child { margin-block-start: .35em; }
+}

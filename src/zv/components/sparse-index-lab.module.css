@@ -1,0 +1,52 @@
+.map, .source, .derivation {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.source, .derivation { font-size: .94rem; line-height: 1.5; }
+.derivation {
+  margin-block: .6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem;
+  padding: .7rem;
+  background: var(--wash);
+  border-inline-start: .2rem solid var(--accent);
+}
+.map figcaption { margin-block-end: .6rem; font-weight: 700; }
+.math { display: grid; gap: .15rem; align-content: start; }
+.math span { font-size: .85rem; color: var(--muted); }
+.math strong + span { margin-top: .5rem; border-top: 1px solid var(--border); padding-top: .35rem; }
+.levels[aria-label], .path[aria-label] { list-style: none; padding: 0; margin: .6rem 0 0; }
+.levels li { padding-block: .25rem; border-top: 1px solid var(--control-border); }
+.reads { display: grid; gap: .35rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reads span { font-size: .8rem; line-height: 1.4; background: var(--wash); text-align: center; padding: .4rem .1rem; }
+.reads b { display: block; font-size: 1.2rem; }
+.path li {
+  --pin: 1.75rem;
+  display: grid;
+  grid-template-columns: var(--pin) minmax(0, 1fr);
+  align-items: start;
+  gap: .6rem;
+  padding: .45rem;
+  position: relative;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.path li + li { margin-top: .4rem; }
+.path li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(.45rem + var(--pin) / 2);
+  inset-block: calc(.45rem + var(--pin)) -.85rem;
+  border-inline-start: 2px dotted var(--control-border);
+}
+.path li[data-visited]:not([aria-current])::after { border-inline-start: 2px solid var(--accent); }
+.path li > span {
+  display: grid; place-items: center; height: var(--pin);
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--control-border); font-weight: bold; border-radius: .2rem;
+}
+.path li[aria-current] { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--wash); }
+.path li[data-visited] > span { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.path small { display: block; font-size: .82rem; }
+.path [aria-current] small:first-of-type { font-weight: bold; }

@@ -1,0 +1,640 @@
+---
+title: "Függvények nagyságrendje"
+n: "03"
+order: 3
+minutes: 10
+objectives: ["Megadni a bemenet méretét és a számolt alapműveletet.","Elválasztani a pontos műveletszámot az aszimptotikus állítástól.","Konkrét konstansokkal és küszöbbel igazolni egy aszimptotikus korlátot.","Megkülönböztetni a felső, az alsó és a szoros korlátot.","Azonos adatbeolvasási feladatnál külön értelmezni a legjobb és a legrosszabb esetet."]
+---
+
+import { AsymptoticBoundLab } from '@/components/asymptotic-bound-lab'
+import { OperationPlanGrowthLab } from '@/components/operation-plan-growth-lab'
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Belső ciklus">
+
+A belső ciklus az első négy menetben rendre 2, 4, 6 és 8 lépést végez. Hány lépés van összesen, és milyen rendű lenne $n$ menetben?
+
+Elakadtál? <LessonLink id="bsz2-algel-szamlalas" anchor="egy-ciklusból-összeg">BSz2 · Ciklusok és összegek</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Belső ciklus">
+
+A négy menet 20 lépés. Általában $2(1+\dots+n)=n(n+1)$, ezért a lépésszám $\Theta(n^2)$.
+
+</Reveal>
+
+<ExamExample title="2. Felezés">
+
+Hányszor kell felezni a 64 elemű tartományt, hogy egyetlen elem maradjon?
+
+Elakadtál? <LessonLink id="bsz2-algel-szamlalas" anchor="egy-ciklusból-összeg">BSz2 · Felezés és logaritmus</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Felezés">
+
+Hatszor. A 64 a 2 hatodik hatványa, így $64/2^6=1$.
+
+</Reveal>
+
+### Mit mér a futásidő?
+
+<Block id="algel-nagysagrendek-01-bekezdes-01">
+
+Egy program ellenőrzi egy négyzetes képrács minden képpontját. Ha $s$ a rács oldala, pontosan $s^2$ ellenőrzés történik. Ha $N=s^2$ a képpontok száma, ugyanez $N$ ellenőrzés. A két állítás ugyanarra a programra igaz, más bemeneti paraméterrel.
+
+</Block>
+
+<Block id="algel-nagysagrendek-01-bekezdes-02">
+
+Az elemzés elején mondd ki, mit jelöl a változó, mi az alapművelet, és melyik esetről beszélsz. A pontos műveletszámot előbb felírjuk vagy korlátozzuk, majd ehhez választunk összehasonlító függvényt.
+
+</Block>
+
+| A fejezet része | Mit gyakorolsz? |
+| --- | --- |
+| Az O, Ω és Θ jelölés | Válassz konstanst és küszöböt. Indokold, hogy a korlát onnantól minden méretre igaz. |
+| Növekedési sorrend és átalakítások | Hasonlíts össze különböző növekedésű függvényeket. A logaritmus alapját is kezeld. |
+| Ciklusok és összegek | Add össze a tényleges belső olvasásokat. Mondd ki, melyik tulajdonság változik körönként. |
+| Ellenőrző feladatok és fejezetvégi önellenőrzés | A megoldás megnyitása előtt írj fel egy rövid, önálló indoklást. |
+
+<SourceLink id="algel-runtime-model-mit">Az alapművelet és a bemeneti méret szerepe az MIT 6.006 első előadásán.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+
+## Az O, Ω és Θ jelölés
+
+
+<Block id="algel-nagysagrendek-02-bekezdes-01">
+
+Egy adatellenőrző eszköz minden futásban 18 egységnyi előkészítést végez, majd rekordonként négy műveletet számolunk. A pontos költség $T(n)=4n+18$. A nagyságrendhez azt vizsgáljuk, hogy ez a szám elég nagy $n$ mellett hogyan aránylik például $n$-hez.
+
+</Block>
+
+<Block id="algel-nagysagrendek-02-bekezdes-02">
+
+Az alábbi jelölésekben $T(n)$ és $g(n)$ nemnegatív. Az általános, előjeles definíciókban abszolút értéket használunk. Minden konstans pozitív, és a választott $n_0$ küszöbtől az állításnak minden bemeneti méretre teljesülnie kell.
+
+</Block>
+
+| Jelölés | Mit kell megmutatni minden $n\ge n_0$ esetén? |
+| --- | --- |
+| $T\in O(g)$ | Létezik $c$ és $n_0$, hogy $T(n)\le c\,g(n)$. |
+| $T\in\Omega(g)$ | Létezik $c$ és $n_0$, hogy $c\,g(n)\le T(n)$. |
+| $T\in\Theta(g)$ | Létezik $c_1$, $c_2$ és $n_0$, hogy $c_1g(n)\le T(n)\le c_2g(n)$. |
+
+<Block id="algel-nagysagrendek-02-bekezdes-03">
+
+A jelölés függvényosztályt ad meg. Egy futásidőre több különböző felső korlát is igaz lehet, ezért a felső korlát önmagában még nem állítja, hogy a becslés szoros.
+
+</Block>
+
+<SourceLink id="algel-growth-mit">Az aszimptotikus jelölések definíciói az MIT 6.006 első gyakorlatán.</SourceLink>
+
+### Bizonyítás két irányban
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Aszimptotikus szoros korlát" variant="highlight">Aszimptotikus szoros korlát</Term>. Az O-állításból csak felső korlát következik. Szoros korláthoz nevezd meg, mely input vagy egyenlőtlenség adja az alsót.
+
+</Callout>
+
+<Block id="algel-nagysagrendek-02-bekezdes-04">
+
+A példában $n\ge6$ esetén $18\le3n$. Ezért egyetlen egyenlőtlenséglánc mindkét korlátot igazolja:
+
+</Block>
+
+$$
+4n\le4n+18\le4n+3n=7n.
+$$
+
+<Block id="algel-nagysagrendek-02-bekezdes-05">
+
+Választható $c_1=4$, $c_2=7$, $n_0=6$, tehát $T\in\Theta(n)$. Kis $n$-nél még túlléphetjük a választott felső korlátot. Például $n=3$ mellett $T(3)=30>21$, ami nem gond, mert a bizonyítás a 6-os küszöbtől érvényes.
+
+</Block>
+
+| Bemenetméret $n$ | Alsó korlát $4n$ | Pontos költség $4n+18$ | Felső korlát $7n$ |
+| --- | --- | --- | --- |
+| 3 | 12 | 30 | 21 |
+| 6 | 24 | 42 | 42 |
+| 12 | 48 | 66 | 84 |
+| 30 | 120 | 138 | 210 |
+
+<Diagram kind="mermaid" title="Két korlát a pontos költségre" description="Hat vagy több rekordnál a 4n alsó korlát, a pontos 4n plusz 18 középen van, a 7n felső korlát." code={"flowchart LR\n  A[\"Alsó korlát: 4n\"] -->|\"≤\"| B[\"Pontos költség: 4n + 18\"]\n  B -->|\"≤\"| C[\"Felső korlát: 7n\"]"} />
+
+### Próbáld ki a felső korlátot
+
+<Callout kind="definition" title="Mit vállal a konstans és a küszöb?">
+
+Az <Term name="Aszimptotikus felső korlát" variant="both">aszimptotikus felső korlát</Term> a küszöbtől kezdve minden bemeneti méretre vonatkozik. Próbáld ki először a $c=7$, $n_0=6$ lineáris korlátot. Utána tartsd meg a konstanst, és állítsd a küszöböt 5-re. A lépések megmutatják, meddig ér a kiválasztott korlát.
+
+</Callout>
+
+<AsymptoticBoundLab client:visible />
+
+<ExamExample title="Vajon négyzetes is lehet?">
+
+<Block id="algel-nagysagrendek-02-bekezdes-06">
+
+Igaz-e, hogy $T\in O(n^2)$? És az, hogy $T\in\Theta(n^2)$? Az első válaszhoz adj felső korlátot, a másodikhoz vizsgáld meg, létezhet-e pozitív alsó konstans.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A becslés ellenőrzése">
+
+Hat vagy több rekordnál $T(n)\le7n\le7n^2$, tehát a négyzetes felső korlát igaz. Bármely előre rögzített pozitív $c$ mellett választható olyan $n\ge6$, amelyre $n>7/c$. Ekkor $T(n)\le7n<c n^2$. Ez minden javasolt küszöbön túl is megtehető, így $T\notin\Omega(n^2)$, tehát a négyzetes korlát nem szoros.
+
+</Reveal>
+
+<Block id="algel-nagysagrendek-02-bekezdes-07">
+
+Az $O$ és az $\Omega$ egy már megadott függvényt hasonlít össze a becslésével. Előtte döntsd el, melyik függvényt méred. Lineáris keresésnél a legjobb esetben az első rekordnál megállunk, a legrosszabb esetben mind az $n$ rekordot bejárjuk. Így a két eset pontos nagyságrendje külön-külön $\Theta(1)$ és $\Theta(n)$.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Növekedési sorrend és átalakítások
+
+
+<Block id="algel-nagysagrendek-03-bekezdes-01">
+
+Két műhely ugyanazt a csomagjegyzéket ellenőrzi. Az első minden rekordra 540 állandó költségű ellenőrzést számol. A második egy rendezési és egy páronkénti vizsgálati szakasz együttes költségét becsüli. A két műveletszám legyen $X(n)=540n$ és $Y(n)=9n\log_2 n+2n^2$. A táblázatban $n$ kettőhatvány, ezért a logaritmus egész. A képletek modellszámok, így a táblázat a megadott függvényeket hasonlítja össze.
+
+</Block>
+
+<ExamExample title="Válassz tervet a bemenet mérete alapján">
+
+<Block id="algel-nagysagrendek-03-bekezdes-02">
+
+Számold ki mindkét terv műveletszámát 128, majd 256 rekordnál. Ezután mutasd meg, melyik a kisebb elegendően nagy bemenetnél.
+
+</Block>
+
+</ExamExample>
+
+| Rekordok száma | X műveletszáma | Y műveletszáma | Kevesebb művelet |
+| ---: | ---: | ---: | --- |
+| 32 | 17 280 | 3 488 | Y |
+| 128 | 69 120 | 40 832 | Y |
+| 256 | 138 240 | 149 504 | X |
+
+<Block id="algel-nagysagrendek-03-bekezdes-03">
+
+Már a $2n^2$ tag is eléri az $540n$ értéket minden $n\ge270$ esetén. Ezen a tartományon a pozitív rendezési tag miatt $Y(n)>X(n)$. Az $X(n)/Y(n)\le270/n$ becslésből az is látszik, hogy a két műveletszám aránya nullához tart.
+
+</Block>
+
+### Mikor vált a két terv sorrendje?
+
+<Callout kind="definition" title="A mért költségtől a növekedési sorrendig">
+
+A <Term name="Szigorú növekedési sorrend" variant="highlight">szigorú növekedési sorrend</Term> megállapításához a hányados viselkedését vizsgáljuk. A laborban először hasonlítsd össze a két tervet 128 és 256 rekordnál. Utána nézd meg a váltás két oldalát: 234, majd 235 rekorddal.
+
+</Callout>
+
+<OperationPlanGrowthLab client:visible />
+
+### Szigorú növekedési sorrend
+
+A $f\prec g$ jelölést itt akkor használjuk, ha az elegendően nagy $n$-ekre pozitív $g(n)$ mellett $f(n)/g(n)\to0$. Például $9n\log_2 n$ és $2n^2$ között a hányados $\tfrac92(\log_2 n)/n$, amely nullához tart. Ezért a két tag összege $\Theta(n^2)$. Az állandó együtthatók a konkrét értéket befolyásolják, a szigorú növekedési sorrendet a hányados határértéke dönti el. <SourceLink id="algel-growth-mit" />
+
+$$
+1\prec \log_2 n\prec\sqrt n\prec n\prec n\log_2 n\prec n^2\prec 2^n.
+$$
+
+<Block id="algel-nagysagrendek-03-bekezdes-04">
+
+A lánc utolsó összehasonlítását közvetlenül is bizonyíthatod. Ha $q_n=n^2/2^n$, akkor $q_{n+1}/q_n=(1+1/n)^2/2$. Az arány $n\ge4$ esetén legfeljebb $25/32$, így a $q_n$ értékeit nullához tartó mértani sorozat korlátozza felülről.
+
+</Block>
+
+### Átalakítások a sorrend eldöntéséhez
+
+| Összehasonlítás | Számítás | Következtetés |
+| --- | --- | --- |
+| $\log_5 n$ és $\log_2 n$ | $\log_5 n=\log_2 n/\log_2 5$ | Azonos $\Theta$-osztály. |
+| $\log_2(n^3)$ és $(\log_2 n)^3$ | Az első $3\log_2 n$. A hányados $3/(\log_2 n)^2$. | Az első szigorúan lassabban nő. |
+| $2\log_2 n$ és $2^{\log_2 n}$ | A második pontosan $n$. | Az első szigorúan lassabban nő. |
+| $3^n$ és $9^n$ | A második és az első hányadosa $3^n$. | Különböző növekedési rendek. |
+
+<Block id="algel-nagysagrendek-03-bekezdes-05">
+
+Írd át a $2^{(\log_2 n)^2}$ kifejezést úgy, hogy az alap $n$ legyen. A kapott $n^{\log_2 n}$ minden rögzített $p>0$ kitevőjű $n^p$-nél gyorsabban nő. A hányados $n^{\log_2 n-p}$, ami $n\ge2^{p+1}$ esetén legalább $n$.
+
+</Block>
+
+<Block id="algel-nagysagrendek-03-bekezdes-06">
+
+Ha két költség $f(n)$ és $g(n)$ nemnegatív, a maximumuk alulról, annak kétszerese felülről korlátozza az összegüket. Ezért $f(n)+g(n)=\Theta(\max(f(n),g(n)))$, még akkor is, ha a nagyobbik tag bemenetenként változik.
+
+</Block>
+
+<Reveal title="Ellenpróba 512 rekorddal">
+
+Az első terv $540\cdot512=276\,480$ műveletet ad. A másodikban $9\cdot512\cdot9+2\cdot512^2=565\,760$. A második költség több mint kétszerese az elsőnek. A táblázat kisebb bemenetein a második terv előnye látszott, a hányadosbecslés viszont igazolta, hogy ez az előny nem maradhat fenn.
+
+</Reveal>
+
+<Summary>
+
+Konkrét bemenetnél számold ki mindkét költséget. Aszimptotikus sorrendnél egyszerűsítsd a kifejezéseket, és indokold a hányados viselkedését. Külön figyelj a logaritmus alapjára, az argumentumban lévő kitevőre és a teljes logaritmus hatványára.
+
+</Summary>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Ciklusok és összegek
+
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Domináns tag" variant="highlight">Domináns tag</Term>. Válassz számlált műveletet, írd fel a külső ciklus egymást követő értékeihez a belső költséget, és csak utána adj nagyságrendet.
+
+</Callout>
+
+<Block id="algel-nagysagrendek-04-bekezdes-01">
+
+Egy műveletszámlálásban először kijelöljük az alapműveletet. Itt a megjelölt rekordolvasásokat számoljuk, és egy olvasást egységnyi költségűnek tekintünk. A teljes költség a külső ciklus egyes köreihez tartozó olvasásszámok összege.
+
+</Block>
+
+| Belső olvasások az $i$-edik körben | Teljes olvasásszám |
+| --- | --- |
+| Mindig $n$, összesen $n$ körben | $n^2$ |
+| Az adott kör sorszáma, $i$ | $1+2+\dots+n=n(n+1)/2$ |
+| $n$, majd minden körben az előző érték egészre lefelé kerekített fele | Kevesebb mint $2n$, legalább $n$ |
+
+#### A felezés a kör hosszát is megváltoztatja
+
+<Block id="algel-nagysagrendek-04-bekezdes-02">
+
+Adott 13 rekord. Az első kör mind a 13-at olvassa. Utána csak 6, majd 3, majd 1 rekord kerül sorra. A `while` törzse ezért négy alkalommal fut, de az olvasásszám $13+6+3+1=23$.
+
+</Block>
+
+```text
+k ← n
+amíg k ≥ 1:
+  olvasd be az első k rekordot
+  k ← ⌊k/2⌋
+```
+
+<Block id="algel-nagysagrendek-04-bekezdes-03">
+
+Minden $n\ge1$ mellett a körök száma $\lfloor\log_2 n\rfloor+1$. Az olvasások összege az első kör miatt legalább $n$. Elhagyva a lefelé kerekítéseket a mértani sor ad felső korlátot:
+
+</Block>
+
+$$
+n\le \sum_{j=0}^{\lfloor\log_2 n\rfloor}\left\lfloor\frac{n}{2^j}\right\rfloor
+< 2n.
+$$
+
+<Block id="algel-nagysagrendek-04-bekezdes-04">
+
+Az olvasásszám ezért $\Theta(n)$. Ha a belső bejárás minden körben az eredeti $n$ rekordot érintené, az olvasásszám n-szerese lenne a körök számának. A 13 rekordos ellenpróbában ez $4\cdot13=52$.
+
+</Block>
+
+#### Minden i-edik rekord
+
+<Block id="algel-nagysagrendek-04-bekezdes-05">
+
+Az $i$-edik kör az $i,2i,3i,\dots$ indexű rekordokat olvassa be, amíg az index legfeljebb $n$. Így $i=1,\dots,n$ bejárásánál
+
+</Block>
+
+$$
+S(n)=\sum_{i=1}^n\left\lfloor\frac ni\right\rfloor.
+$$
+
+| 12 rekordnál a lépésköz $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7–12 együtt |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Olvasás | 12 | 6 | 4 | 3 | 2 | 2 | 6 |
+
+<Block id="algel-nagysagrendek-04-bekezdes-06">
+
+Ez összesen 35 olvasás. Mivel $n/i\ge1$, igaz, hogy $\frac{n}{2i}\le\lfloor n/i\rfloor\le n/i$. Az összeget így a harmonikus összeg fogja közre. A $\sum_{i=1}^n 1/i=\Theta(\log n)$ becslés adódik az $1/x$ görbe alatti terület és az egységszélességű téglalapok összehasonlításából. Következésképp $S(n)=\Theta(n\log n)$.
+
+</Block>
+
+<SourceLink id="algel-runtime-model-mit">Modellválasztás és egymásba ágyazott ciklusok költsége az MIT 6.006 első előadásán.</SourceLink>
+
+### Legrosszabb, legjobb és várható futásidő
+
+<Block id="algel-nagysagrendek-04-bekezdes-07">
+
+A fenti ciklusok bejárási hossza csak $n$-től függ. Egy találatnál megálló keresés költsége viszont függ az adatok elrendezésétől. A minimum egy, a maximum $n$ összehasonlítás. Ha pontosan egy találat van, és minden pozíció egyformán valószínű, a várható költség
+
+</Block>
+
+$$
+\frac1n\sum_{i=1}^{n}i=\frac{n+1}{2}.
+$$
+
+<Block id="algel-nagysagrendek-04-bekezdes-08">
+
+Más bemeneti eloszlásnál a pozíciók költségeit a saját valószínűségükkel kell súlyozni.
+
+</Block>
+
+<ExamExample title="Hasonlítsd össze a két belső ciklust">
+
+<Block id="algel-nagysagrendek-04-bekezdes-09">
+
+Indulj 18 rekorddal és felezd a kör méretét. Számold meg az olvasásokat, ha a belső ciklus csak az aktuális köteget járja be. Mennyi lenne a szám, ha minden kör az eredeti tömböt olvasná?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A két műveletszám">
+
+A kötegek méretei 18, 9, 4, 2 és 1, így 34 olvasás történik. A második eljárás öt körben mindig 18 elemet olvas, tehát 90 olvasást végez.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Két ciklus, kétféle költség
+
+
+### Két terv ugyanarra a jelentésre
+
+Egy csomagvizsgálat első körében $n$ rekordot nézünk meg. Ezután hármas csoportokból egy-egy jelölő marad a következő körre. A részleges csoport is kap jelölőt, ezért $k$ rekordból $\lceil k/3\rceil$ jelölő lesz. Az utolsó körben az egyetlen megmaradt jelölőt is feldolgozzuk. Egy rekord vagy jelölő vizsgálata állandó költségű. Ezt tekintjük egy alapműveletnek. <SourceLink id="algel-runtime-model-mit" />
+
+- A **kötegenkénti bejárás** az aktuális jelölők tömbjét olvassa végig, és elkészíti a következő köteget.
+- A **teljes bejárás** minden körben az eredeti $n$ rekordon megy át, az aktuális jelölőket egy külön jelzés alapján választja ki. A jelzés vizsgálata minden rekordnál állandó költségű.
+
+<Block id="algel-nagysagrendek-kotegek-bekezdes-01">
+
+Mindkét tervnél ugyanaz a kötegméret-sorozat. A műveletszámot az határozza meg, melyik tömböt olvassuk végig.
+
+</Block>
+
+<Diagram kind="mermaid" title="A 19 rekordos vizsgálat kötegei" description="Négy köteg készül 19, 7, 3 és 1 rekorddal. A kötegenkénti bejárás 19, 7, 3 és 1 elemet olvas, a teljes bejárás minden körben 19-et." code={"flowchart LR\n  A[\"19 rekord\"] --> B[\"7 jelölő\"] --> C[\"3 jelölő\"] --> D[\"1 jelölő\"]"} />
+
+### Kidolgozott vizsgapélda
+
+<ExamExample title="Számítsd ki mindkét terv költségét">
+
+<Block id="algel-nagysagrendek-kotegek-bekezdes-02">
+
+Legyen $n=19$. Írd fel a kötegméreteket és a tényleges bejárások hosszát. Utána igazold a teljes költség pontos nagyságrendjét tetszőleges $n\ge1$ mellett.
+
+</Block>
+
+</ExamExample>
+
+| Kör | Aktuális köteg | Kötegenkénti bejárás | Teljes bejárás |
+| --- | --- | --- | --- |
+| 1. | 19 | 19 | 19 |
+| 2. | 7 | 7 | 19 |
+| 3. | 3 | 3 | 19 |
+| 4. | 1 | 1 | 19 |
+| Összesen | | **30** | **76** |
+
+<Block id="algel-nagysagrendek-kotegek-bekezdes-03">
+
+Az első kör indexe legyen $j=0$. A $j$-edik köteg mérete $\lceil n/3^j\rceil$, mert az ismételt egészre felfelé kerekítés ugyanazt a részköteg-felosztást adja. Az utolsó kör indexe $L=\lceil\log_3 n\rceil$. Így $L+1$ kör van. Ha $n=1$, egyetlen kör fut, mindkét terv költsége egy.
+
+</Block>
+
+<Block id="algel-nagysagrendek-kotegek-bekezdes-04">
+
+A kötegenkénti bejárásnak már az első körben $n$ műveletre van szüksége. Felülről minden felfelé kerekített értéket a kerekítés nélküli érték és egy összege korlátoz:
+
+</Block>
+
+$$
+n\le \sum_{j=0}^{L}\left\lceil\frac{n}{3^j}\right\rceil
+\le \sum_{j=0}^{L}\frac{n}{3^j}+L+1
+\le \frac{3}{2}n+L+1.
+$$
+
+<Block id="algel-nagysagrendek-kotegek-bekezdes-05">
+
+A jobb oldal is lineárisan korlátos, mert $L+1=O(n)$. A kötegenkénti terv költsége ezért $\Theta(n)$. A teljes bejárás minden körben $n$ rekordot olvas, így $n(L+1)$ műveletet végez. Ez $\Theta(n\log n)$, ha $n\ge2$.
+
+</Block>
+
+### Ellenpróba
+
+<Reveal title="Mi történik 27 rekordnál?">
+
+A kötegméretek $27,9,3,1$. A kötegenkénti terv $27+9+3+1=40$, a teljes bejárás $4\cdot27=108$ műveletet végez. Mindkét eset négy kört igényel, akárcsak 19 rekordnál. A műveletszámot a körök száma és az egyes körök tényleges bejárási hossza együtt határozza meg.
+
+</Reveal>
+
+<Summary>
+
+A különböző méretű körök költségeit add össze. A szorzás akkor írja le a tényleges munkát, ha minden kör ugyanannyit dolgozik. Az első kör gyakran rögtön alsó korlátot ad, a csökkenő kötegek összegéhez mértani felső becslés használható.
+
+</Summary>
+
+## Ellenőrző feladatok
+
+
+### Önellenőrző feladatok a nagyságrendekhez
+
+<ExamExample title="1. Adj kétoldali korlátot">
+
+<Block id="algel-nagysagrendek-05-bekezdes-01">
+
+Egy ellenőrző program költsége $T(n)=6n+25$. Adj alsó és felső konstansszorzót, valamint közös küszöböt, amellyel $T\in\Theta(n)$.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Az első feladat megoldása">
+
+$n\ge5$ mellett $25\le5n$, így $6n\le6n+25\le11n$. Választható $c_1=6$, $c_2=11$, $n_0=5$. A két korlát ugyanarra az összehasonlító függvényre és ugyanattól a küszöbtől érvényes.
+
+</Reveal>
+
+<ExamExample title="2. Minden pár pontosan egyszer">
+
+<Block id="algel-nagysagrendek-05-bekezdes-02">
+
+Kilenc rekordnál az $i$-edik rekordot csak a későbbi, $j>i$ indexű rekordokkal hasonlítjuk össze. Hány összehasonlítás történik? Add meg az $n$ rekordra érvényes képletet is.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A második feladat megoldása">
+
+Az első rekordnak nyolc későbbi párja van, az utolsónak nulla. A teljes szám $8+7+\dots+1=36$. Általában $n(n-1)/2$ különböző pár van, mert $n(n-1)$ rendezett párból mindegyik rendezetlen pár kétszer szerepel.
+
+</Reveal>
+
+<ExamExample title="3. Harmadolódó bejárás">
+
+<Block id="algel-nagysagrendek-05-bekezdes-03">
+
+Az első kör 29 rekordot olvas. A következő kör mérete az előző harmadának lefelé kerekített értéke, a nulla méretnél leállunk. Mennyi a műveletszám? Mit kapnánk, ha minden kör az eredeti tömböt olvasná?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A harmadik feladat megoldása">
+
+A körméretek $29,9,3,1$. Ezek összege 42. A teljes eredeti tömböt bejárva négy körben $4\cdot29=116$ olvasás történne. A külső ciklus ugyanannyi lépésből áll mindkét változatban.
+
+</Reveal>
+
+<ExamExample title="4. Súlyozott találati pozíciók">
+
+<Block id="algel-nagysagrendek-05-bekezdes-04">
+
+Egy lineáris keresés 12 rekordban pontosan egy találatot vár. A találat fele-fele eséllyel áll az első vagy az utolsó helyen. Mennyi a legjobb, a legrosszabb és a várható összehasonlításszám?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A negyedik feladat megoldása">
+
+Az első helyen egy, az utolsón tizenkét összehasonlítás kell. A várható darabszám $\frac12\cdot1+\frac12\cdot12=6{,}5$. Ez az ismételt futások átlaga. Egy futás egyik megengedett értéke sem tört szám.
+
+</Reveal>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- Az O felső korlátot, az Ω alsó korlátot, a Θ pedig ugyanahhoz a függvényhez mindkettőt adja meg.
+- Változó ciklushossznál add össze a körök költségét. Ugyanannyi külső kör mellé különböző összmunka tartozhat.
+- Várható futásidőnél add meg a bemenetek vagy a releváns esetek valószínűségét.
+
+</Summary>
+
+### Szóbeli felkészülés
+
+<ExamExample title="Kétféle bejárás ugyanannyi körben">
+
+<Block id="algel-nagysagrendek-06-bekezdes-01">
+
+Indulj 20 rekordból. Minden kör után egészre lefelé kerekítve harmadold az aktuális köteg méretét, és nullánál állj meg. Számold ki a két változat pontos költségét. Az egyik változat a mindenkori köteget, a másik minden körben az eredeti tömböt olvassa. Add meg a két költség nagyságrendjét is.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A mintaválasz megnyitása">
+
+A méretek 20, 6 és 2. A kötegenkénti olvasásszám $20+6+2=28$, a teljes bejárás háromszor 20, azaz 60. Általánosan a kötegek összegét $n$ és a $\frac32n$ mértani felső becslés fogja közre. A kötegenkénti változat ezért $\Theta(n)$. A másik változatban a $\lfloor\log_3 n\rfloor+1$ kör mindegyike $n$ olvasást végez, ami $n\ge2$ mellett $\Theta(n\log n)$.
+
+</Reveal>
+
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Legyen T(n)=3n+16. Melyik felső korlát igaz minden n≥4 mellett?
+
+- **a)** T(n)≤7n
+- **b)** T(n)≤6n
+- **c)** T(n)≤3n
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) T(n)≤7n** Az n≥4 feltételből 16≤4n. Ezért 3n+16≤7n; n=4 mellett a korlát egyenlőséggel teljesül.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+Tíz rekordnál az i. kör az i. rekordtól az utolsóig olvas. Hány olvasás történik összesen?
+
+- **a)** 45
+- **b)** 55
+- **c)** 100
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) 55** Az egyes körök hossza 10, 9, …, 1. Ezek összege 10·11/2=55.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+A kötegméret 22-ről indul, majd lefelé kerekítve feleződik. A nulla méret kimarad. Hány rekordolvasás történik?
+
+- **a)** 110
+- **b)** 40
+- **c)** 41
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) 41** A kötegméretek 22, 11, 5, 2 és 1. Ezek összege 41.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+Tizenöt rekordban pontosan egy találat van, minden pozíció azonos eséllyel. Mennyi a lineáris keresés várható összehasonlításszáma?
+
+- **a)** 8
+- **b)** 7
+- **c)** 15
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) 8** A lehetséges költségek 1 és 15 közötti egész számok, azonos valószínűséggel. Az átlag (1+15)/2=8.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Hogyan viszonyul n·log₃(n) és n·log₂(n) nagyságrendje?
+
+- **a)** Az első lineáris, a második nem.
+- **b)** Azonos a nagyságrendjük, mert a logaritmusok hányadosa állandó.
+- **c)** A második négyzetes.
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) Azonos a nagyságrendjük, mert a logaritmusok hányadosa állandó.** Az alapváltás képlete szerint log₃(n)=log₂(n)/log₂(3). A szorzótényező nem függ n-től.
+
+</Reveal>
+
+</ExamExample>
+

@@ -1,0 +1,14 @@
+---
+// Full-width pixel-art header with a title card that starts on the sheet's edge.
+interface Props { art: string; title: string }
+const { art, title } = Astro.props
+---
+<header class="topic-hero art-bg" style={art}>
+  <div class="hero-inner">
+    <div class="topic-hero-card">
+      <p class="meta"><slot name="meta" /></p>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <slot />
+    </div>
+  </div>
+</header>

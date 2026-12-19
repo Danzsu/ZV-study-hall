@@ -1,0 +1,8 @@
+---
+// Definitions for the term popovers of one subject, embedded once per page.
+import { glossaryOf } from '../lib/content'
+import { topicHref } from '../lib/site'
+const { subject } = Astro.props
+const data = Object.fromEntries(glossaryOf(subject).map(e => [e.id, { term: e.term, definition: e.definition, topicTitle: e.topicTitle, n: e.n }]))
+---
+<script type="application/json" id="glossary-data" data-href={topicHref(subject, 'fogalomtar')} set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />

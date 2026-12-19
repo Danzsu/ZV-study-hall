@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fogalomtár – Szoftvertechnológia</title>
+  <script>document.documentElement.dataset.theme = localStorage.getItem('zv-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light');</script>
+  <link rel="preload" href="../assets/fonts/tiny5-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body data-page="topic" data-topic="fogalomtar" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" aria-label="Tartalomjegyzék"></aside>
+
+    <main class="main">
+      <div class="main-inner">
+        <header class="topic-hero st-hero" style="min-height:180px">
+          <div class="topic-hero-card">
+            <p class="eyebrow">Szoftvertechnológia · utolsó témakör</p>
+            <h1>Fogalomtár</h1>
+            <p class="meta"><span>21 fogalom az előnézetben</span><span>Mind visszalinkel a jegyzetbe</span></p>
+          </div>
+        </header>
+
+        <article class="prose">
+          <div class="g-tools wide">
+            <label class="visually-hidden" for="g-filter">Szűrés a fogalmak között</label>
+            <input id="g-filter" type="search" placeholder="Szűrés: fogalom, definíció vagy példa…">
+          </div>
+          <div class="chips wide" role="group" aria-label="Szűrés témakör szerint" style="margin-bottom:1rem">
+            <button class="chip" data-topic="all" aria-pressed="true">Mind</button>
+            <button class="chip" data-topic="01" aria-pressed="false">01 Vizsgahatár</button>
+            <button class="chip" data-topic="02" aria-pressed="false">02 Folyamatok</button>
+            <button class="chip" data-topic="03" aria-pressed="false">03 Követelmények</button>
+            <button class="chip" data-topic="04" aria-pressed="false">04 Tervezés</button>
+            <button class="chip" data-topic="05" aria-pressed="false">05 UML</button>
+            <button class="chip" data-topic="06" aria-pressed="false">06 Tesztelés</button>
+            <button class="chip" data-topic="07" aria-pressed="false">07 Menedzsment</button>
+            <button class="chip" data-topic="08" aria-pressed="false">08 Folyamatfejlesztés</button>
+          </div>
+          <nav class="letters wide" aria-label="Betűk">
+            <a href="#g-a">A</a><a href="#g-b">B</a><span>C</span><a href="#g-d">D</a><a href="#g-e">E</a><a href="#g-f">F</a><span>G</span><span>H</span><a href="#g-i">I</a><a href="#g-j">J</a><a href="#g-k">K</a><span>L</span><a href="#g-m">M</a><span>N</span><span>O</span><a href="#g-o2">Ö</a><span>P</span><span>R</span><span>S</span><a href="#g-t">T</a><a href="#g-u">Ú</a><a href="#g-v">V</a><span>Z</span>
+          </nav>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-a">A</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="alt-fragmentum" data-topic="05">
+                <div class="g-head"><h3>alt fragmentum</h3><span class="topic">05 · UML</span></div>
+                <p class="g-short">A szekvenciadiagram feltételes alternatívákat ábrázoló kerete. Az egyes ágakhoz őrfeltétel tartozik, az else ág akkor alkalmazható, ha a többi feltétel hamis.</p>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#">opt fragmentum</a>, <a href="#">loop fragmentum</a></span><span>Előfordul: <a href="#">05 › 4.4 Szekvenciadiagram</a></span></div>
+              </article>
+              <article class="g-entry g-todo" id="architekturalis-dontes" data-topic="04">
+                <div class="g-head"><h3>Architekturális döntés</h3><span class="topic">04 · Tervezés</span></div>
+                <p class="g-short">A rendszer fő részeinek kapcsolatát, felelősségét vagy együttműködését meghatározó döntés, amely több részletmegoldásra is kihat.</p>
+                <details class="g-more"><summary>Részletesen</summary><p>Sablonhely: hosszabb magyarázat, mikor számít egy döntés architekturálisnak.</p></details>
+                <div class="g-example"><b>Példa</b>Sablonhely: vizsgafeladatból vett példa.</div>
+                <div class="g-foot"><span>Előfordul: <a href="#">04 › 3.1 A döntések szintje</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-b">B</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="burndown-diagram" data-topic="02">
+                <div class="g-head"><h3>Burndown diagram</h3><span class="topic">02 · Folyamatok</span></div>
+                <p class="g-short">Idősor, amely a hátralévő munka pillanatnyi becslését mutatja ugyanabban a mértékegységben.</p>
+                <details class="g-more" open><summary>Részletesen</summary><p>A vízszintes tengelyen a napok, a függőlegesen a hátralévő munka (pont vagy óra) áll. A célvonal csak egyenletes referencia. A tényleges vonal új munka vagy újrabecslés miatt eredményes munka mellett is emelkedhet, ezért az emelkedésből önmagában nem következik az ok.</p></details>
+                <div class="g-example"><b>Példa</b>16 pontos sprint, 2. nap: 2 pont kész, 5 új → 12 − 2 + 5 = 15.</div>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#definition-of-done">Definition of Done</a>, <a href="#inkrementum">Inkrementum</a></span><span>Előfordul: <a href="folyamatmodellek.html#s-burndown">02 › Burndown és a hátralévő munka</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-d">D</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="definition-of-done" data-topic="02">
+                <div class="g-head"><h3>Definition of Done</h3><span class="topic">02 · Folyamatok</span></div>
+                <p class="g-short">Az Inkrementumra vonatkozó, a csapat által közösen vállalt minőségi feltétel.</p>
+                <details class="g-more"><summary>Részletesen</summary><p>Nem azonos egy tétel elfogadási kritériumaival: az a konkrét tétel elvárt működését írja le, a DoD minden Inkrementumra érvényes minőségi szint (például sikeres tesztek, átvizsgált módosítás).</p></details>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#elfogadasi-kriterium">Elfogadási kritérium</a>, <a href="#inkrementum">Inkrementum</a></span><span>Előfordul: <a href="folyamatmodellek.html#s-agilis">02 › Agilis megközelítés</a></span></div>
+              </article>
+              <article class="g-entry" id="dontesi-lefedettseg" data-topic="06">
+                <div class="g-head"><h3>Döntési lefedettség</h3><span class="topic">06 · Tesztelés</span></div>
+                <p class="g-short">A megfigyelt és az összes vizsgált (döntés, kimenet) pár számának aránya: ha <span class="math">m</span> párt figyeltünk meg az összes <span class="math">n</span> közül, a lefedettség <span class="math">m/n</span>.</p>
+                <div class="g-example"><b>Példa</b>Két logikai döntés, mindkettőnek két kimenete: n = 4. Három megfigyelt pár → 75%.</div>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#utlefedettseg">Útlefedettség</a></span><span>Előfordul: <a href="#">06 › 5.3 Kidolgozott lefedettségi példa</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-e">E</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="ekvivalenciaparticio" data-topic="06">
+                <div class="g-head"><h3>Ekvivalenciapartíció</h3><span class="topic">06 · Tesztelés</span></div>
+                <p class="g-short">Olyan bemenetek csoportja, amelyek a tesztelt viselkedés szempontjából a specifikáció szerint ugyanabba az esetbe esnek.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">06 › 5.2 Specifikációalapú teszttervezés</a></span></div>
+              </article>
+              <article class="g-entry" id="elfogadasi-kriterium" data-topic="03">
+                <div class="g-head"><h3>Elfogadási kritérium</h3><span class="topic">03 · Követelmények</span></div>
+                <p class="g-short">Megfigyelhető feltétel, amely alapján a megoldás megfelelése eldönthető. Mért jellemzőnél a küszöb mellett a mértékegységet és a mérési körülményeket is érdemes megadni.</p>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#definition-of-done">Definition of Done</a></span><span>Előfordul: <a href="#">03 › 2.1 Az igénytől a tesztelhető állításig</a></span></div>
+              </article>
+              <article class="g-entry" id="elofeltetel" data-topic="01">
+                <div class="g-head"><h3>Előfeltétel</h3><span class="topic">01 · Vizsgahatár</span></div>
+                <p class="g-short">A megoldás előtt ellenőrzendő ismeret vagy feltétel, amely nélkül a további levezetés megszakad.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">01 › Hogyan használd a tételkört?</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-f">F</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="folyamatkepesseg" data-topic="08">
+                <div class="g-head"><h3>Folyamatképesség</h3><span class="topic">08 · Folyamatfejl.</span></div>
+                <p class="g-short">Egy kiválasztott folyamat működésének és intézményesülésének, meghatározott modell skáláján igazolt szintje.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">08 › Érettség és folyamatképesség</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-i">I</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="inkrementum" data-topic="02">
+                <div class="g-head"><h3>Inkrementum</h3><span class="topic">02 · Folyamatok</span></div>
+                <p class="g-short">Használható, a korábbiakra épülő termékrész, amely a Definition of Done-nak megfelel.</p>
+                <div class="g-example"><b>Példa</b>Keresés → foglalás → lemondás: mindegyik új inkrementum. A meglévő foglalás visszajelzésének átdolgozása viszont iteráció.</div>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#definition-of-done">Definition of Done</a></span><span>Előfordul: <a href="folyamatmodellek.html#s-1-2">02 › 1.2 Modellválasztás</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-j">J</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="join-csomopont" data-topic="05">
+                <div class="g-head"><h3>Join csomópont</h3><span class="topic">05 · UML</span></div>
+                <p class="g-short">UML-aktivitás csomópontja, amely több bejövő ágat szinkronizál. Alapesetben minden bejövő ágról kell token a továbblépéshez.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">05 › 4.5 Állapotgép és aktivitásdiagram</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-k">K</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="kritikus-ut" data-topic="07">
+                <div class="g-head"><h3>Kritikus út</h3><span class="topic">07 · Menedzsment</span></div>
+                <p class="g-short">Az adott időtartamokkal és függőségekkel a projekt kezdete és vége közti leghosszabb út. Hossza a projekt legkorábbi befejezését adja korlátlan erőforrás mellett.</p>
+                <details class="g-more"><summary>Részletesen</summary><p>Több azonos hosszú kritikus út is lehet. A kritikus úton lévő tevékenységek teljes tartaléka nulla: bármelyik csúszása a projekt befejezését is eltolja.</p></details>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#teljes-tartalek">Teljes tartalék</a></span><span>Előfordul: <a href="#">07 › Megoldott vizsgafeladat – kritikus út</a></span></div>
+              </article>
+              <article class="g-entry" id="konfiguracios-baseline" data-topic="07">
+                <div class="g-head"><h3>Konfigurációs baseline</h3><span class="topic">07 · Menedzsment</span></div>
+                <p class="g-short">Azonosított és elfogadott referenciaállapot, amelyhez ellenőrzött változtatások tartoznak.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">07 › 6.3 Konfigurációmenedzsment</a></span></div>
+              </article>
+              <article class="g-entry" id="kontrollmutato" data-topic="08">
+                <div class="g-head"><h3>Kontrollmutató</h3><span class="topic">08 · Folyamatfejl.</span></div>
+                <p class="g-short">Kiegészítő mérőszám, amely jelzi, ha a javítani kívánt mutató kedvező változása mellett más fontos eredmény romlik.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">08 › 7.1 Egy megfigyelésből ellenőrizhető változtatás</a></span></div>
+              </article>
+              <article class="g-entry" id="kovetelmeny-nyomonkovethetoseg" data-topic="03">
+                <div class="g-head"><h3>Követelmény-nyomonkövethetőség</h3><span class="topic">03 · Követelmények</span></div>
+                <p class="g-short">A követelmény kapcsolata a forrásával, a megvalósító elemekkel és az ellenőrző bizonyítékokkal.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">03 › 2.1 Az igénytől a tesztelhető állításig</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-m">M</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="muveleti-szerzodes" data-topic="04">
+                <div class="g-head"><h3>Műveleti szerződés</h3><span class="topic">04 · Tervezés</span></div>
+                <p class="g-short">Egy művelet megfigyelhető viselkedésének leírása: a bemenet feltételei, a garantált eredmény, és mi történik elutasítás esetén.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">04 › 3.2 Foglalási komponensek és szerződés</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-o2">Ö</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="osszetett-allapot" data-topic="05">
+                <div class="g-head"><h3>Összetett állapot</h3><span class="topic">05 · UML</span></div>
+                <p class="g-short">UML-állapot belső állapotokat tartalmazó régióval. Egyrégiós modellben a befoglaló állapot mellett egy belső állapot is aktív; kilépéskor a ténylegesen elhagyott állapotok akcióit kell követni.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">05 › Összetett állapot és akciósorrend</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-t">T</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="teljes-tartalek" data-topic="07">
+                <div class="g-head"><h3>Teljes tartalék</h3><span class="topic">07 · Menedzsment</span></div>
+                <p class="g-short">Ennyivel csúszhat a tevékenység kezdete a projekt legkorábbi befejezésének eltolása nélkül. A legkésőbbi és legkorábbi kezdés különbsége.</p>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#kritikus-ut">Kritikus út</a></span><span>Előfordul: <a href="#">07 › 6.1 Tervezés, ütemezés és kockázat</a></span></div>
+              </article>
+              <article class="g-entry" id="tetelkor" data-topic="01">
+                <div class="g-head"><h3>Tételkör</h3><span class="topic">01 · Vizsgahatár</span></div>
+                <p class="g-short">A felkészüléshez közzétett témacsoportok határa: jelzi, mely fogalmakat és feladattípusokat érdemes gyakorolni.</p>
+                <div class="g-foot"><span>Előfordul: <a href="#">01 › Hogyan használd a tételkört?</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-u">Ú</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="utlefedettseg" data-topic="06">
+                <div class="g-head"><h3>Útlefedettség</h3><span class="topic">06 · Tesztelés</span></div>
+                <p class="g-short">A ténylegesen lefedett teljes végrehajtási utak aránya a vizsgált, megvalósítható utakhoz képest. Teljes döntési lefedettség mellett is maradhat bejáratlan út.</p>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#dontesi-lefedettseg">Döntési lefedettség</a></span><span>Előfordul: <a href="#">06 › 5.4 Interaktív gyakorlat</a></span></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="g-section wide">
+            <h2 class="g-letter" id="g-v">V</h2>
+            <div class="g-grid">
+              <article class="g-entry" id="v-modell" data-topic="02">
+                <div class="g-head"><h3>V-modell</h3><span class="topic">02 · Folyamatok</span></div>
+                <p class="g-short">Fejlesztési modell, amelynek bal oldali specifikációs és tervezési szintjeihez a jobb oldalon tesztelési szintek tartoznak.</p>
+                <details class="g-more" open><summary>Részletesen</summary><p>Üzleti igény ↔ elfogadási teszt, rendszerkövetelmény ↔ rendszerteszt, komponensek közötti terv ↔ integrációs teszt, részletes komponensszerződés ↔ komponensteszt. Az elv a teszttervezés korai indítása és a kétoldali megfeleltetés.</p></details>
+                <div class="g-example"><b>Példa</b>Foglalási szolgáltatás és tároló közti interfész → integrációs teszt.</div>
+                <div class="g-foot"><span>Kapcsolódó: <a href="#elfogadasi-kriterium">Elfogadási kritérium</a></span><span>Előfordul: <a href="folyamatmodellek.html#s-1-2">02 › 1.2 Modellválasztás</a></span></div>
+              </article>
+            </div>
+          </section>
+
+
+          <nav class="pager" aria-label="Témakörök közti lapozás">
+            <a href="#"><small>← Előző témakör</small>10 Mélyítő jegyzet és vizsgaműhely</a>
+            <a class="next" href="../index.html"><small>Vissza →</small>Tárgyak</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,863 @@
+---
+title: "SQL, végrehajtási tervek és tranzakciók"
+n: "03"
+order: 3
+minutes: 120
+objectives: ["Megírni és értelmezni DDL-, lekérdezési és DML-mintákat.","Követni a külső illesztés és csoportosítás NULL-eseteit.","Algebrai szabályokkal egyszerűsíteni a logikai tervet.","Összehasonlítani két fizikai terv lapköltségét.","Kiszámolni a precedenciagráfot és a soros ekvivalenseket."]
+---
+
+import { BookingJoinLab } from '@/components/booking-join-lab'
+import { DatabasePractice } from '@/components/database-practice'
+import { BlockJoinLab } from '@/components/block-join-lab'
+import { RowLockLab } from '@/components/row-lock-lab'
+
+## SQL a sémától a lekérdezésig
+
+
+### Futtatható minta
+
+<Block id="adatbazisok-sql-bekezdes-01">
+
+A minta PostgreSQL 18 szintaxist használ. A három tábla egy üres gyakorló adatbázisba kerül. Az SQL-azonosítók a parancsokban kisbetűs, ékezet nélküli nevek. Az ertekeles NULL értéke azt jelöli, hogy még nincs értékelés. A foglalási rekordok az 1., 3., 4. és 5. fejezet példáit kapcsolják össze.
+
+</Block>
+
+```sql
+CREATE TABLE terem (
+    terem_id integer PRIMARY KEY,
+    nev text NOT NULL UNIQUE
+);
+CREATE TABLE tag (
+    tag_id integer PRIMARY KEY,
+    nev text NOT NULL
+);
+CREATE TABLE foglalas (
+    foglalas_id integer PRIMARY KEY,
+    terem_id integer NOT NULL REFERENCES terem(terem_id),
+    tag_id integer NOT NULL REFERENCES tag(tag_id),
+    nap date NOT NULL,
+    allapot text NOT NULL DEFAULT 'aktiv',
+    ertekeles integer CHECK (ertekeles BETWEEN 1 AND 5),
+    CONSTRAINT foglalas_egy_terem_nap UNIQUE (terem_id, nap),
+    CONSTRAINT foglalas_allapot
+        CHECK (allapot IN ('aktiv', 'torolt'))
+);
+INSERT INTO terem VALUES (10,'Duna'),(20,'Tisza'),(30,'Rába');
+INSERT INTO tag VALUES (1,'Ada'),(2,'Béla'),(3,'Csilla');
+INSERT INTO foglalas VALUES
+    (101,10,1,'2026-12-01','aktiv',5),
+    (102,10,2,'2026-12-02','torolt',NULL),
+    (103,20,1,'2026-12-01','aktiv',4),
+    (104,20,1,'2026-12-03','aktiv',NULL);
+```
+
+<Block id="adatbazisok-sql-bekezdes-02">
+
+A PRIMARY KEY egyedi és kötelező. Egy táblában egyetlen elsődleges kulcs van, amely több oszlopból állhat. További egyediségeket UNIQUE kényszer ad meg. PostgreSQL-ben egy szokásos UNIQUE alapértelmezésben több NULL értéket is megenged. A CHECK csak a FALSE értéket sérti, ezért a NULL értékelés megengedett. A NOT NULL a hiányt zárja ki. A mintában a hivatkozott terem vagy tag törlése meghiúsul, amíg rá foglalás mutat. Más szabályhoz kifejezetten választható ON DELETE CASCADE vagy SET NULL, az oszlop korlátaihoz igazítva.
+
+</Block>
+
+### Szűrés, illesztés, aggregálás és NULL
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Háromértékű logika" variant="highlight">Háromértékű logika</Term>. Próbáld ki gondolatban a feltételt a bal külső illesztés pár nélküli során. Ha igaz helyett ismeretlen lesz, a WHERE eldobja.
+
+</Callout>
+
+<Block id="adatbazisok-sql-bekezdes-03">
+
+A SELECT logikai feldolgozásakor a FROM és JOIN készíti elő a sorokat, a WHERE szűr, a GROUP BY csoportot alkot, a HAVING csoportot szűr, a SELECT számol és vetít, a DISTINCT megszünteti az ismétlődést, az ORDER BY pedig rendezi a kimenetet. A végrehajtó ettől eltérő fizikai sorrendet választhat azonos eredménnyel. A WHERE csak TRUE eredményt tart meg. NULL-lal való közönséges összehasonlítás UNKNOWN értéket adhat, ezért hiányra IS NULL-t használunk.
+
+</Block>
+
+```sql
+SELECT t.nev,
+       COUNT(f.foglalas_id) AS aktiv_db,
+       COUNT(f.ertekeles) AS ertekelt_db
+FROM terem AS t
+LEFT JOIN foglalas AS f
+    ON f.terem_id = t.terem_id AND f.allapot = 'aktiv'
+GROUP BY t.terem_id, t.nev
+ORDER BY t.terem_id;
+```
+
+<Block id="adatbazisok-sql-bekezdes-04">
+
+Lépések. A Dunának egy aktív és értékelt sora van. A Tisza két aktív sorából egy értékelt. A Rába illesztetlen sora megmarad, de f.foglalas_id NULL. Az eredmény (Duna,1,1), (Tisza,2,1), (Rába,0,0). COUNT(*) a Rábánál 1-et adna, mert a NULL-lal kiegészített sor is létezik. SUM és AVG a NULL értékeket kihagyja, üres értékkészletnél NULL-t ad. A HAVING COUNT(f.foglalas_id) ≥ 2 feltétel SQL-ben a \>= jellel írva csak a Tiszát tartaná meg.
+
+</Block>
+
+<Block id="adatbazisok-sql-bekezdes-05">
+
+A jobb oldali aktív feltételt a LEFT JOIN ON részébe tettük. Ha a WHERE-be kerül, a Rába NULL kiegészített sora kiesik. INNER JOIN esetén az egyező feltétel e két helye gyakran ekvivalens. A bal külső illesztésnél a különbség az, hogy a WHERE már a kiegészített sorokra is alkalmazódik.
+
+</Block>
+
+<Callout kind="definition" title="Melyik bal oldali sor marad meg?">
+
+A <Term name="Bal külső illesztés" variant="highlight">bal külső illesztés</Term> után a Rába illesztetlen sora megvan. Ha a jobb oldali aktív feltételt az ON rész helyett a WHERE részben alkalmazod, az ezen a soron NULL miatt ismeretlen, ezért a szűrő eldobja a sort. A laborban hasonlítsd össze mindkét elhelyezést.
+
+</Callout>
+
+<BookingJoinLab client:visible />
+
+```sql
+SELECT t.tag_id
+FROM tag AS t
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM terem AS r
+    WHERE r.terem_id IN (10, 20)
+      AND NOT EXISTS (
+          SELECT 1
+          FROM foglalas AS f
+          WHERE f.tag_id = t.tag_id AND f.terem_id = r.terem_id
+      )
+)
+ORDER BY t.tag_id;
+```
+
+<Block id="adatbazisok-sql-bekezdes-06">
+
+A külső feltétel szerint nincs olyan előírt terem, amelyből az adott tagnak hiányzik a foglalása. Az eredmény az 1-es tag. A 2-esnek nincs Tisza-foglalása, a 3-asnak egyik sincs. Ha az előírt termek halmaza üres, minden tag megfelel. A pár nélküli sorok kereséséhez a NOT EXISTS akkor is működik, ha a belső adatokban van NULL. A NOT IN egészen más eredményt adhat: a 3 NOT IN (1, NULL) feltétel UNKNOWN.
+
+</Block>
+
+<Block id="adatbazisok-sql-bekezdes-07">
+
+UNION két kompatibilis eredményt egyesít duplikáció nélkül. UNION ALL megőrzi az összes előfordulást. INTERSECT a közöset, EXCEPT az elsőből a másodikban hiányzókat adja. Az oszlopok száma és az egymással szemben álló típusok kompatibilitása számít. Az egyértelmű sorrendért adj teljes ORDER BY-t, szükség esetén egyedi döntetlenbontó kulccsal.
+
+</Block>
+
+### Nézet, jogosultság és módosítás
+
+```sql
+CREATE VIEW nyilvanos_terem AS
+SELECT terem_id, nev
+FROM terem;
+
+-- Külön, létező riport_olvaso szerepkörrel, tulajdonosként:
+GRANT SELECT ON nyilvanos_terem TO riport_olvaso;
+REVOKE SELECT ON nyilvanos_terem FROM riport_olvaso;
+```
+
+<Block id="adatbazisok-sql-bekezdes-08">
+
+A nézet lekérdezést tárol, amelyből olvasáskor képződik az eredmény. A materializált nézet eredményhalmazt tárol és frissítést igényel. Egyszerű PostgreSQL-nézet módosítható is lehet. Szűrt módosítható nézetnél a WITH CHECK OPTION ellenőrzi, hogy módosítás után is látszódjon a sor a nézetben. A példában a GRANT csak a megnevezett nézet olvasását adja. A szerepkörnek sémaszintű USAGE is kellhet. A tényleges hozzáférést az örökölt és egyéb közvetlen jogosultságokkal együtt kell értékelni.
+
+</Block>
+
+<Block id="adatbazisok-sql-bekezdes-09">
+
+Az alábbi ALTER TABLE parancsot külön kérésként, nyitott tranzakció nélkül futtasd, és várd meg, amíg véglegesül. Ezután külön kérésben futtasd a BEGIN és ROLLBACK közti DML-mintát.
+
+</Block>
+
+```sql
+ALTER TABLE foglalas ADD COLUMN megjegyzes text;
+```
+
+```sql
+BEGIN;
+UPDATE foglalas
+SET allapot = 'torolt'
+WHERE foglalas_id = 104;
+INSERT INTO foglalas (foglalas_id, terem_id, tag_id, nap)
+VALUES (105, 30, 3, '2026-12-04');
+DELETE FROM foglalas WHERE foglalas_id = 102;
+ROLLBACK;
+```
+
+<Block id="adatbazisok-sql-bekezdes-10">
+
+A külön véglegesített ALTER TABLE után az oszlop megmarad. A tranzakcióban az UPDATE, INSERT és DELETE sorokat módosít. A ROLLBACK csak ezeket vonja vissza, ezért utána újra négy foglalás van, a 104-es aktív, az 105-ös nincs jelen, a 102-es megmarad. COMMIT esetén a módosított állapot rögzülne. Ha a két blokkot egyetlen többparancsos lekérdezésként küldöd el, a PostgreSQL a ROLLBACK hatálya alá vonhatja az előtte álló ALTER TABLE-t is. Az UPDATE és DELETE előtt vizsgáld meg a WHERE érintett sorait. Éles adatfeldolgozásnál a bemeneti értékek paraméterként kerüljenek a lekérdezésbe.
+
+</Block>
+
+### Lekérdezésnyomkövetés és szűrt nézet
+
+<Block id="adatbazisok-sql-bovites-01">
+
+Vizsgafeladat. A meglévő foglalási minta alapján listázd azokat a termeket, ahol 2026 decemberében volt olyan aktív foglalás, amelyhez még nincs értékelés. Jelenjen meg az aktív és az értékelt foglalások száma. A dátumintervallum balról zárt és jobbról nyílt, így időpont típusra átírva is működik.
+
+</Block>
+
+```sql
+SELECT t.terem_id, t.nev,
+       COUNT(f.foglalas_id) AS aktiv_db,
+       COUNT(f.ertekeles) AS ertekelt_db
+FROM terem AS t
+LEFT JOIN foglalas AS f
+  ON f.terem_id = t.terem_id AND f.allapot = 'aktiv'
+ AND f.nap >= DATE '2026-12-01' AND f.nap < DATE '2027-01-01'
+GROUP BY t.terem_id, t.nev
+HAVING COUNT(f.ertekeles) < COUNT(f.foglalas_id)
+ORDER BY t.terem_id;
+```
+
+<Block id="adatbazisok-sql-bovites-02">
+
+A Duna csoportja [101], az aktív és az értékelt értékek száma (1,1). A Tisza csoportja [103,104], az eredmény (2,1), mert 104 értékelése NULL. A Rába csoportja egy NULL-lal kiegészített sor, az eredmény (0,0). A HAVING feltételnek csak Tisza felel meg. COUNT(*) mellett a Rába NULL-sora is egynek számítana, ezért a feladat szempontjából tévesen kiválasztanánk.
+
+</Block>
+
+<Block id="adatbazisok-sql-bovites-03">
+
+Adatkezelési példa PostgreSQL-ben. Készíts módosítható nézetet, amelyben a sor a módosítás után is aktív kell legyen.
+
+</Block>
+
+```sql
+CREATE VIEW aktiv_foglalasok AS
+SELECT foglalas_id, terem_id, tag_id, nap, allapot
+FROM foglalas
+WHERE allapot = 'aktiv'
+WITH LOCAL CHECK OPTION;
+```
+
+<Block id="adatbazisok-sql-bovites-04">
+
+A lekérdezés három sort ad, a 101, 103 és 104 kulcsokat. Ha a nézeten keresztül a 101-es állapotát 'torolt' értékre váltanánk, a WITH CHECK OPTION elutasítaná a műveletet, mert az új sor kiesne a nézetből. A nézet definíciója és a szerepkörnek kiosztott UPDATE/SELECT jog két külön döntés. Az alkalmazás csak a szükséges művelethez kapjon megfelelő hozzáférést. <SourceLink id="adatbazisok-views">PostgreSQL 18, CREATE VIEW</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+COUNT(*), COUNT(oszlop) és COUNT(DISTINCT oszlop) felcserélése. Az első a sorokat, a második a nem NULL értékeket, a harmadik a különböző nem NULL értékeket számolja.
+
+</Callout>
+
+<DatabasePractice client:visible topic="sql" />
+
+<Summary>
+
+A DDL sémát hoz létre vagy alakít át, a lekérdezés eredményt képez, a DML adatot módosít, a GRANT és REVOKE hozzáférést kezel. Kényszerekkel a táblákban fejezem ki az üzleti invariánsokat.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+Mi az eredmény, ha egy belső illesztés után az aktív foglalásokat tagonként csoportosítod, és csak legalább két foglalással rendelkező tagot kérsz?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Az egyetlen eredmény (1, 3). Ada aktív foglalásai a 101-es, 103-as és 104-es. A 102-es törölt, Csillának nincs foglalása.
+
+</Reveal>
+
+## Lekérdezési tervek és költségbecslés
+
+
+### Logikai átalakítások
+
+<Block id="adatbazisok-optimalizalas-bekezdes-01">
+
+Az SQL megadja a keresett eredményt. Egy logikai terv azt írja le, milyen műveletek (szűrés, vetítés, illesztés) és függőségek vezetnek oda. A fizikai terv ehhez konkrét bejárást és algoritmust rendel. A heurisztikus optimalizálás ekvivalens formára ír. A költségalapú optimalizáló statisztikák, indexek, rendezési tulajdonságok és memóriakeret alapján becsül, majd a vizsgált alternatívákból választ.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bekezdes-02">
+
+Szelekció kaszkádja: $\sigma_{p\land q}(R)=\sigma_p(\sigma_q(R))$. Belső illesztésnél az R oszlopaira vonatkozó p feltételt az R ágra süllyeszthetjük, ezért kevesebb sor érkezik a joinhoz. Vetítésnél tartsd meg a kimeneti, szűrési és join oszlopokat addig, amíg szükség van rájuk. SQL-ben a duplikációt megszüntető DISTINCT külön művelet. Belső illesztések sorrendje a feltételek és az attribútumnevek megfelelő követésével átrendezhető. Külső illesztésnél a NULL-kiegészítés miatt általános átrendezést csak igazolás után szabad alkalmazni.
+
+</Block>
+
+<Diagram kind="mermaid" title="5. ábra. Szelekció a join előtt" description="A foglalás táblán az aktív státusz szűrése és a teremkulcs kiválasztása megelőzi a terem táblával való illesztést. A teremnév projekciója a gyökér." code={"flowchart BT\n    R[\"foglalas\"] --> S[\"σ állapot = aktív\"]\n    S --> K[\"π terem_id\"]\n    K --> J[\"⋈ terem_id\"]\n    T[\"terem\"] --> J\n    J --> P[\"π terem.nev\"]"} />
+
+<Block id="adatbazisok-optimalizalas-bekezdes-03">
+
+*5. ábra. A szűrés és az előzetes oszlopválasztás a foglalási ágon van. Halmazalgebrai terv, saját ábra.*
+
+</Block>
+
+### Becslések és fizikai operátorok
+
+<Block id="adatbazisok-optimalizalas-bekezdes-04">
+
+$T(\sigma_{A=a}(R))\approx\frac{T(R)}{V(R,A)}$, ha a keresett érték előfordul, az értékek nagyjából egyforma gyakoriak, az A értékei nem NULL-ok, és V \> 0. $T(R\bowtie S)\approx\frac{T(R)T(S)}{\max\{V(R,A),V(S,A)\}}$ egyenlőségi joinra, többek között egyenletes eloszlás és az értékkészletek egymásba ágyazódásának feltételezése mellett. Miért? A nagyobb értékkészletből várhatóan a kisebb értékkészletnyi kulcs talál párt. Ismert, kötelező FK és egyedi hivatkozott kulcs esetén a két teljes tábla illesztése pontosan annyi sort ad, ahány hivatkozó sor van. Torz eloszlás, korreláció és NULL-ok miatt az egyszerű képletek jelentősen tévedhetnek.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bekezdes-05">
+
+A szekvenciális bejárás B(R) lapot olvas. Indexet főleg kevés találati sor esetén érdemes használni, különösen ha az index lefedi a vetítést vagy az adatsorok tárolási helye közel van. Sok elszórt találati sor költsége miatt a teljes bejárás olcsóbb lehet. A pipeline sorokat továbbít a következő operátornak, a materializálás köztes eredményt tárol. Egy teljes rendezéshez általában minden bemenetet fel kell dolgozni, mielőtt az első rendezett eredménysort kiadhatja.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bekezdes-06">
+
+Blokkos egymásba ágyazott ciklusnál M teljes memórialapból M − 2 a külső reláció egy adagjáé, egy a belső beolvasásé, egy a kimeneté. A költség C(R,S) = $B(R)+\left\lceil\frac{B(R)}{M-2}\right\rceil B(S)$. R a külső, M legalább 3, az eredmény kiírása itt kimarad. Az indexelt ciklus minden külső sorhoz a belső indexen keres párt. Rendezéses-összefésüléses join rendezett bemeneteken egyidejű bejárást használ. Ismétlődő kulcsoknál a teljes egyező csoportok párosítása szükséges. A hash join egyenlőségi kulcsra épít hasítótáblát a kisebb oldalon, majd a másik oldalról keres benne. Ha a kisebb oldal a memóriába fér, egyszeri beolvasás elég mindkét oldalról. Egyszeri, háttértárra írt partícionálásnál a tipikus egyszerű becslés 3 × (B(R) + B(S)), ha az elkészült build partíciók egyenként elférnek a memóriában.
+
+</Block>
+
+### Kidolgozott példa
+
+<Block id="adatbazisok-optimalizalas-bekezdes-07">
+
+R 1 200, S 400 lap, M = 102. R külsőként 12 adag, így C(R,S) = 1 200 + 12 × 400 = 6 000. S külsőként 4 adag, így C(S,R) = 400 + 4 × 1 200 = 5 200. Egyszeri partícionálással egy hash join elméleti becslése 3 × 1 600 = 4 800 I/O. A partícióknak a hasítótábla többlethelyével együtt kell méretben megfelelniük, ezért önmagában a 400 \< 1 200 összehasonlítás kevés a 4 800-as becslés alkalmazásához.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bekezdes-08">
+
+Ha R 60 000 sort tartalmaz és V(R, állapot) = 4, a becsült egyenlőségi találat 15 000 sor. Ha az aktív érték valójában 90%-ban fordul elő, a találat 54 000 sor. A rossz becslés túl olcsónak mutathat egy indexelt tervet. Egy EXPLAIN megmutatja a választott operátorokat és a becsült sorokat. PostgreSQL-ben az EXPLAIN ANALYZE futtatja a parancsot, ezért módosító utasításon csak gyakorló környezetben vagy szándékosan visszagörgetett tranzakcióban használd.
+
+</Block>
+
+#### Eredménysor, különböző kulcs és lapolvasás
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Eredménykardinalitás" variant="highlight">Eredménykardinalitás</Term>. A levezetésben az eredményhez sor, a tároláshoz lap, a futtatáshoz lapolvasás egységet írj. Ugyanahhoz az eredményhez több végrehajtási terv tartozhat.
+
+</Callout>
+
+<Block id="adatbazisok-optimalizalas-kardinalitas-es-io">
+
+Egy 2 400 soros kézbesítési táblában 80 különböző járatazonosító szerepel. Egyenletes eloszlásnál egy létező járatra az egyenlőségi kiválasztás várható eredményszáma $2400/80=30$ sor. A képletben 80 a különböző kulcsok száma, 30 a becsült eredménysor, a szelekció aránya pedig $1/80$. Gajdos jelölésében $V(A,r)$ az eltérő értékek száma, azaz az NDV. Az $SC(A,r)$ az egyenlőségi feltételt teljesítő sorok várható száma, feltéve, hogy a kért érték előfordul. Egyedi kulcsnál $SC(A,r)=1$ ezzel a feltétellel. Nem létező kulcsra a tényleges találatszám nulla. A példában a $30$ egyenletes eloszlású becslés egy létező értékre, nem lapolvasásszám.
+
+Ha a tábla 120 lapon van, egy teljes bejárás 120 lapolvasás. Ha egy adott járat 30 találata három adatlapon fekszik, és az indexen két további lapot olvasunk, a hideg indexelt terv 5 lapolvasást igényel. Más elrendezésnél ugyanaz a 30 sor eltérő számú lapot érinthet.
+
+Ha mind a 2 400 kézbesítés kötelező idegen kulccsal mutat egy érvényes, egyedi rekordra a Járat táblában, a teljes belső illesztés 2 400 sort ad. A járatonkénti átlagból ellenőrizhető az összes kézbesítés becslése. Soronként pontosan egy találat lesz, ezért az átlagos járatonkénti darabszámmal ismét szorozni kettős számolás. Opcionális vagy sérült hivatkozásnál a belső join a pár nélküli sort kihagyja.
+
+<SourceLink id="adatbazisok-gajdos-2019">BME, Gajdos Sándor: Adatbázisok</SourceLink>
+
+</Block>
+
+### Négy joinstratégia ugyanazokon az adatokon
+
+<Block id="adatbazisok-optimalizalas-bovites-01">
+
+A kézzel írt Blokkműveletek jegyzet jelöléseiben bᵣ és bₛ az input relációk blokkszáma, nᵣ a külső reláció rekordszáma. A tankönyv ezt a modellt a végrehajtó rendelkezésére álló memóriával együtt értelmezi. A számolásban az eredmény kiírása most minden alternatívánál kimarad. Azonos egységben hasonlítunk össze hideg pufferes lapolvasást, illetve a rendezés és partícionálás olvasásait és írásait. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 91–96. o.</SourceLink>
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bovites-02">
+
+Sor alapú nested loop. Minden külső rekordhoz újra bejárjuk a belső állományt. Ha a belső nem marad a memóriában, a költség bᵣ + nᵣ×bₛ. Ha a teljes belső reláció a számára ténylegesen fenntartható pufferbe fér, egyszer elegendő beolvasni, így bᵣ+bₛ. A képlet első tagja a külső bejárás.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bovites-03">
+
+Blokkos nested loop. M memórialapból M−2 lapot tartunk a külső adagnak, egyet a belső aktuális lapjának és egyet a kimenetnek. A költség bᵣ + ⌈bᵣ/(M−2)⌉×bₛ. Egylapos adag mellett ez bᵣ+bᵣ×bₛ. Ha a külső egyetlen adagba belefér, bᵣ+bₛ. A kézzel írt lap két szélső esete ebből a modellből következik. A képlet M−2 felosztású, más pufferkonvenció esetén a megfelelő adagnagysággal kell számolni.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bovites-04">
+
+Indexelt nested loop. A külső oldal minden rekordjára a belső join-kulcs indexét járjuk be. Célzott becslés bᵣ+nᵣ×c, ahol c egy keresés átlagos költsége: az index útjának pufferhiányai és a találati rekordok adatlapjai együtt. Ha sok sor jut ugyanarra a kulcsra, c megnőhet. Stabil, erősen eltérő kulcsoknál és hideg, szétszórt adatlapoknál a legrosszabb keresés többe kerülhet, mint amit a meleg gyökeres példa sugall.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bovites-05">
+
+Összefésüléses join. Ha mindkét bemenet rendezett a join-kulcsra, és az ismétlődő kulcsok csoportjai újraolvasás nélkül kezelhetők, beolvasásuk bᵣ+bₛ. A kézzel írt jegyzet e tagja a szükséges további rendezési munka költségét jelölheti: először ellenőrizd, elvárja-e a feladat a rendezés fizikai I/O-jának beszámítását. Duplikátumoknál egy m elemű és egy n elemű, azonos kulcsú csoport m×n eredménysort ad. Ha a csoport nem fér a pufferbe, külön kezelendő az ismételt beolvasás vagy ideiglenes kiírás.
+
+</Block>
+
+#### Kidolgozott összehasonlítás
+
+<Block id="adatbazisok-optimalizalas-bovites-06">
+
+Legyen R 120 lap és 2 400 rekord, S 80 lap, M=12. A belső S indexkeresése átlagosan 3 blokkművelet. A teljes belső állomány egyik sor alapú menetben sem fér a pufferbe. A blokkos join külső adagjába 10 lap fér.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bovites-07">
+
+- **Sor alapú, R kívül.** 120 + 2 400 × 80 = 192 120 I/O.
+- **Blokkos, R kívül.** 120 + 12 × 80 = 1 080 I/O.
+- **Blokkos, S kívül.** 80 + 8 × 120 = 1 040 I/O.
+- **Indexelt, R kívül.** 120 + 2 400 × 3 = 7 320 I/O.
+- **Merge join rendezett bemenettel.** 120 + 80 = 200 olvasás, ha az azonos kulcsú csoportok kezelhetők újraolvasás nélkül.
+- **Merge join rendezetlen bemenettel.** 12 lapból induló futamok száma R-nél 10, S-nél 7. A 11 utas összefésülés mindkét oldalon egy menet. Külön materializált rendezésnél két menet × olvasás és írás, azaz 4×(120+80)=800, majd 200 olvasás a joinhoz. Összesen 1 000 I/O. Ha a rendezés utolsó összefésülésének kimenetét közvetlenül a join fogyasztja el, ez a külön materializálási költség csökkenhet.
+- **Kiegészítő hash join.** Egyetlen külső partícionálási körrel 3×(120+80)=600 I/O becsülhető, ha a kisebb oldal partíciói a hasítótábla többlethelyével együtt elférnek a pufferben. A ferde eloszlás ezt a feltételt felboríthatja.
+
+</Block>
+
+<Figure assetId="adatbazisok-blokkos-join-pufferek" caption="11. ábra. Tizenkét pufferlapból tíz a külső adag, egy a belső lap és egy a kimenet. A következő adag ugyanazt a belső állományt olvassa végig. Saját ábra." />
+
+<Block id="adatbazisok-optimalizalas-bovites-08">
+
+**Ellenpróba.** Szűrés után a külső R-ből 20 sor marad, a szűrt eredmény 1 lap. Ekkor az indexelt join 1+20×3=61, a blokkos join 1+80=81 I/O. Ez a szűrt bemenet felhasználásának többletköltsége. A szűrés és a részeredmény létrehozásának költsége külön számolandó. Egyetlen „mindig legjobb” join-algoritmust a felsorolt adatokból nem lehet kijelölni.
+
+</Block>
+
+<Block id="adatbazisok-optimalizalas-bovites-09">
+
+A csatolt egyoldalas Blokkműveletek segédlet egymás mellett adja meg a négy alapstratégia közelítő képleteit. Ha az összefésüléshez rendezés szükséges, jelölje $e$ annak blokkműveleteit. A teljes becslés $b_R+b_S+e$.
+
+</Block>
+
+<ExamExample title="Rendezett join, sok azonos kulcs és szűk memória">
+
+Az R és S relációban egyaránt hat rekord tartozik a K=17 kulcshoz, és mindkét hatos csoport három adatlapot foglal el, laponként két rekorddal. A bemenetek ezen az egy kulcson már rendezettek. Az eredmény kiírása külön költség. Az adott megvalósítás egy R lapot tartva mindhárom S lapot bejárja, a következő R laphoz ismét beolvassa az S csoportot. Mennyi a két csoport illesztésének bemeneti I/O-ja és hány rekordpár keletkezik?
+
+<Reveal title="A lap és az eredmény két külön mennyiség">
+
+R három lapját egyszer olvassuk, S három lapját R mindhárom lapjához egyszer. A megadott megvalósítás ezért 3+3×3=12 lapolvasást végez. Minden R rekord az összes S rekorddal egyezik, tehát 6×6=36 külön rekordpár keletkezik. A két rendezett bemeneti csoport egyszeri beolvasása 3+3=6 lap lenne. Ha az egyik egyenlő kulcsú csoport elférne a memóriában, további bejárás nélkül felhasználhatnánk. Egy másik külső algoritmus ideiglenes fájlba is írhatja a csoportot, amihez külön írási és olvasási költség tartozik. A rendezett összefésülés egyszeri végigolvasási becslése ezért a kezelhető csoportméret feltételéhez kötött.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, lekérdezési tervek és fizikai illesztés.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: katalógus és végrehajtási terv">
+
+A katalógus statisztikái (rekordszám, adatlapok száma, egyenlőségi kiválasztási kardinalitás és szükség szerint hisztogram) az optimalizáló becslési bemenetei. A kiválasztott tervben az operátorok, a megvalósítási algoritmusok, a sorrend és a részeredmények átadásának módja szerepel. A két fogalom külön akkor is, ha a terv megjelenítője a becsült sorszámot is feltünteti.
+
+</Callout>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+Az illesztés sorrendjét automatikusan a táblák rekordszáma alapján választani. A szélesebb rekordok miatt kevés sor is több adatlapot foglalhat.
+
+</Callout>
+
+<DatabasePractice client:visible topic="plans" />
+
+<Summary>
+
+Az algebrai átalakítás az eredmény egyenértékűségét őrzi meg. A költségbecslés a lehetséges fizikai tervek erőforrásigényét közelíti. Előbb rögzítem az operátort, a cache-feltételt, a puffereket és a költségegységet.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+A = 50 lap, B = 240 lap, M = 12. Mennyi a blokkos ciklus költsége mindkét oldalsorrendben?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+M − 2 = 10. C(A,B) = 50 + 5 × 240 = 1 250. C(B,A) = 240 + 24 × 50 = 1 440. Az A külső relációval kapott terv 190 lappal olcsóbb.
+
+</Reveal>
+
+### Próbáld ki más memóriakerettel is
+
+<Block id="adatbazisok-optimalizalas-bekezdes-09">
+
+Válts 51, majd 242 lapra. Figyeld meg, hány adagra kerekítünk, és hogyan változik a belső olvasások száma mindkét sorrendben.
+
+</Block>
+
+<Callout kind="definition" title="Mikor olvassuk újra a belső relációt?">
+
+Minden <Term name="Külső adag" variant="underline">külső adaghoz</Term> egyszer végigolvassuk a teljes belső relációt. Változtasd a keretet, és figyeld meg, mikor csökken az adagok száma. Ha csak az utolsó adag telítettsége változik, a belső reláció beolvasásainak száma ugyanannyi marad.
+
+</Callout>
+
+<BlockJoinLab client:visible />
+
+## Tranzakciók, párhuzamosság és helyreállítás
+
+
+### ACID, ütemezések és anomáliák
+
+<Block id="adatbazisok-tranzakciok-bekezdes-01">
+
+A tranzakció egy logikai műveletegység. Az atomitás szerint az összes hatása megmarad vagy mind visszavonandó. A konzisztencia szerint egy helyes tranzakció megengedett állapotból megengedett állapotba visz. Ezt a DBMS kényszerei és az alkalmazás üzleti szabályai közösen biztosítják. Az izoláció a párhuzamos hatások láthatóságát szabályozza. A sorosítható végrehajtás hatása egy lehetséges soros sorrenddel egyezik meg. A tartósság szerint a visszaigazolt commit hatása a garantált hibamodell mellett visszaállítható.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-02">
+
+Az ütemezés több tranzakció műveleteinek összefésülése, tranzakciónként megtartva a belső sorrendet. r₁(X) az 1-es tranzakció olvasása X-en, w₁(X) az írása, c₁ a commit és a₁ az abort. Soros ütemezésben egy tranzakció végiglefut, mielőtt a következő elkezdődik. Konkurens ütemezésben a műveletek összefonódhatnak. Az olvasás forrását és a végső írókat külön érdemes követni.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-03">
+
+Elveszett módosításnál mindkét tranzakció a régi értékből számol. X = 10, r₁(X), r₂(X), w₁(X=11), w₂(X=11), c₁, c₂ után X = 11, holott két egymás utáni növelés X = 12-t ad. Piszkos olvasásnál egy tranzakció még nem commitolt írást olvas. Nem ismételhető olvasáskor ugyanaz a sor két olvasásnál eltérhet. Fantomnál ugyanaz a predikátum eltérő sorhalmazt adhat, például más beszúrt egy új, megfelelő foglalást.
+
+</Block>
+
+### Kidolgozott példa: konfliktusgráf
+
+<Block id="adatbazisok-tranzakciok-bekezdes-04">
+
+Két művelet akkor <Term name="Konfliktusos műveletek">konfliktusos</Term>, ha eltérő tranzakcióhoz tartozik, ugyanazt az adategységet éri el, és legalább az egyik írás. A precedenciagráf csúcsai a tranzakciók. Ha egy konfliktusos művelet Tᵢ-ből megelőzi a másikat Tⱼ-ből, Tᵢ → Tⱼ élt veszünk fel. A <Term name="Konfliktus-sorosíthatóság">konfliktus-sorosíthatóság</Term> feltétele a ciklusmentesség. Minden topologikus sorrend egy konfliktusekvivalens soros sorrend.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-05">
+
+Legyen S₁ = r₁(X) w₁(X) r₂(X) r₃(Y) w₂(Y) c₁ c₃ c₂. X-en w₁(X) a r₂(X) előtt áll, így T₁ → T₂. Y-on r₃(Y) a w₂(Y) előtt áll, így T₃ → T₂. T₁ és T₃ között nincs él. Két lehetséges sorrend van: T₁, T₃, T₂ és T₃, T₁, T₂.
+
+</Block>
+
+<Diagram kind="mermaid" title="6. ábra. Az S₁ precedenciagráfja" description="X írása és olvasása miatt T1 → T2, Y olvasása és írása miatt T3 → T2. T1 és T3 sorrendje felcserélhető, T2 mindkét sorrendben utolsó." code={"flowchart LR\n    T1[\"T₁\"] -->|\"X: írás majd olvasás\"| T2[\"T₂\"]\n    T3[\"T₃\"] -->|\"Y: olvasás majd írás\"| T2"} />
+
+<Block id="adatbazisok-tranzakciok-bekezdes-06">
+
+*6. ábra. S₁ precedenciagráfja. A két bejövő él miatt T₂ mindkét soros ekvivalensben utolsó. Saját ábra.*
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-07">
+
+Legyen S₂ = r₁(X) r₂(Y) w₁(Y) w₂(X) c₁ c₂. X-en T₁ → T₂, Y-on T₂ → T₁. Ciklus keletkezik, ezért nincs konfliktusekvivalens soros sorrend. A nézet szerinti ekvivalencia külön fogalom. Megőrzi, ki olvassa a kezdeti értéket, melyik írásból olvas egy tranzakció, és ki a végső író. Vak írások mellett előfordulhat nézet szerint sorosítható ütemezés ciklikus konfliktusgráffal. A gráfteszt a konfliktus-sorosíthatóságot dönti el.
+
+</Block>
+
+### Zárolás, 2PL és hierarchikus adategységek
+
+<Block id="adatbazisok-tranzakciok-bekezdes-08">
+
+Az S olvasási zár más S zárral kompatibilis. Az X írási zár másik tranzakció S vagy X zárával ütközik. A kétfázisú zárolás növekvő szakaszában zárakat szerezhetünk és erősíthetünk, a csökkenő szakaszban feloldhatunk és gyengíthetünk. Az első feloldás vagy zárgyengítés után új zárfelvétel vagy erősítés nincs. Szabályos kompatibilitás mellett ez konfliktus-sorosíthatóságot ad, és a zárpontok (az utolsó zár megszerzése) sorrendje egy soros megfelelő. A sima 2PL engedhet korai X-feloldást és holtpontot.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-09">
+
+A szigorú 2PL az X zárakat a tranzakció végéig megtartja. Az erősen szigorú változat (rigorous 2PL) minden S és X zárat a commitig vagy abortig tart. A konzervatív 2PL előre, együtt szerzi meg a szükséges zárakat. Ez a zárfelvételi holtpontot kizárja, viszont előre ismerni kell az igényeket. Holtpontnál a várakozási gráfban a váró tranzakciótól mutat él az őt blokkoló zártartó felé. Példa: T₁ tartja X(A)-t és B-re vár, T₂ tartja X(B)-t és A-ra vár. Egyikük visszagörgetése feloldja a ciklust. Egységes A majd B zárolási sorrend ezt a kétobjektumos ciklust megelőzheti. Éhezés akkor is kialakulhat, ha nincs holtpont, például ugyanazt a tranzakciót újra és újra visszavonják.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-10">
+
+A Gajdos-jegyzetben szereplő szigorú kétfázisú protokoll késleltetett írást használ. A tranzakció a készpontjáig külön tartja az új értékeket, majd átvezeti őket az adatbázisba, és ezután engedi el a zárakat. A feladatban megadott modellt kövesd. Ebben a változatban a sikertelen tranzakció helyi módosításai eldobhatók az adatbázis lapjainak visszaírása nélkül. Gajdos, 2019, 185. oldal és 2026, 188. oldal.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-11">
+
+Az adategységek hierarchiája lehet adatbázis → tábla → lap → rekord. Az IS leszármazotton tervezett S, az IX leszármazotton tervezett X, a SIX az adott csúcson tartott S és a leszármazottakra jelzett IX. Gyökértől lefelé szerezzük meg a zárakat, a feloldás a leszármazottaktól halad. Ha T₁ az r1 rekordot írja, a táblán IX, a rekordon X kell. T₂ ugyanott a másik rekordra tervezett X zárral a táblán szintén IX-et kaphat, ha a rekordzárak elkülönülnek. T₃ teljes táblát fedő S kérése bármelyik IX miatt várakozik. Az IS és S kompatibilis, az IX és IX kompatibilis, az S és IX nem kompatibilis, az X minden más tranzakció ilyen zármódjával ütközik. A SIX csak az IS-sel kompatibilis.
+
+</Block>
+
+#### Faprotokoll és figyelmeztető protokoll
+
+<Block id="adatbazisok-tranzakciok-bekezdes-12">
+
+A tankönyvi faprotokoll csomópontot zárol: a zár hatása nem terjed ki a gyerekekre. Az első LOCK bárhová kerülhet. A továbbihoz a tranzakciónak éppen zárva kell tartania a közvetlen szülőt, és feloldott csúcsot nem zárolhat újra. A csúcsok korábban is feloldhatók, ezért a legális futás lehet sorosítható akkor is, ha nem 2PL.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-13">
+
+Példa. Az F gyökér két gyereke P és Q, P gyereke p. T₁ műveletsora LOCK(F), LOCK(P), UNLOCK(F), LOCK(p). A LOCK(p) pillanatában P továbbra is T₁ zárja alatt áll, így a lépés legális. Ekkor T₂ megkezdheti a Q ágon a munkát LOCK(Q)-val. Ellenpróba: ha T₁ P-t is elengedné a LOCK(p) előtt, a zárkérés szabálytalan lenne.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-14">
+
+A figyelmeztető protokoll LOCK zárja az egész részfát lefedi. A WARN jelzi, hogy lejjebb zár lehet. Két WARN együtt megengedett, a WARN és másik tranzakció LOCK-ja ütközik. A tranzakció a gyökéren kezdi LOCK-kal vagy WARN-nal. Lejjebb a közvetlen szülőn saját WARN kell a LOCK-hoz vagy WARN-hoz. A feloldás alulról felfelé történik, az első feloldás után pedig új LOCK vagy WARN már nem kérhető.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-15">
+
+Ugyanezen a fán T₁ WARN(F), WARN(P), LOCK(p) műveleteket végez. T₂ WARN(F)-et kaphat, de a teljes P részfát zároló kérése T₁ WARN(P) jelzése miatt vár. T₂ közben LOCK(Q)-t kaphat, mert Q külön ág. T₁ sorrendben p-t, P-t és F-et oldja fel. Ha T₂ még nem kezdte meg a feloldást, most már kérhet LOCK(P)-t. A WARN(P) éppen azt akadályozza meg, hogy P zárolása miatt p-re két egyidejű, részben implicit zár jusson. Gajdos, 2019, 178–182. oldal és 2026, 181–185. oldal.
+
+</Block>
+
+#### Kidolgozott zárnyomkövetés
+
+<Block id="adatbazisok-tranzakciok-bekezdes-16">
+
+Kezdetben A és B szabad. T₁ kéri és megkapja X(A)-t, A-t írja. T₂ kéri S(A)-t, várakozik, így a várakozási él T₂ → T₁. T₁ kéri és megkapja X(B)-t, B-t írja. T₁ commitol, mindkét X zárát feloldja. T₂ most megkapja S(A)-t, commitolt A-t olvas. Ha T₂ közben már X(B)-t tartott volna, T₁ B-kérése a fordított élt is felvenné. A két él ciklusa holtpont. Sima 2PL ellenpróba: T₁ X(A) feloldása után X(B) beszerzése már a fázisszabályt is megsértené.
+
+</Block>
+
+#### PostgreSQL-sorzár Read Committed izolációban
+
+A fenti tankönyvi zármodell után itt egy konkrét PostgreSQL-példa. T₂ zároló olvasása ugyanarra a sorra várakozik, amelyet T₁ már módosított. Ha T₁ commitol, T₂ a módosított sort kapja. Ha T₁ visszagörget, T₂ a korábbi értéket kapja. Próbáld ki mindkét befejezést. <SourceLink id="adatbazisok-isolation">PostgreSQL tranzakcióizoláció</SourceLink>
+
+<Callout kind="definition" title="Mikor kap értéket a várakozó olvasás?" headingLevel="4">
+
+A második tranzakció <Term name="Zároló olvasás">zároló olvasása</Term> addig vár, amíg az első lezárja a sort érintő módosítást. Ebben a példában jóváhagyás után az új, visszagörgetés után a korábbi érték érhető el. Ellenőrizd a várakozó lépést, majd játsszd végig mindkét befejezést.
+
+</Callout>
+
+<RowLockLab client:visible headingLevel="4" />
+
+### Helyreállíthatóság és WAL
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="WAL" variant="highlight">WAL</Term>. Rajzolj külön időpontot a napló és az adatlap tartós kiírására. Az UNDO kérdéshez keresd meg, mehetett-e még nem véglegesített módosítás a lemezre.
+
+</Callout>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-17">
+
+Egy ütemezés helyreállítható, ha amikor T₂ T₁-től olvas, T₂ commitja csak T₁ commitja után történhet. Kaszkádmentes, ha csak commitolt írást olvasunk. Szigorú, ha egy másik tranzakció a commit vagy abort előtt az írt adategységet sem olvasni, sem írni nem jogosult. A szigorúság kaszkádmentességet, az pedig helyreállíthatóságot ad. S₁ konfliktus szerint sorosítható és helyreállítható, mert c₁ megelőzi c₂-t. T₂ viszont c₁ előtt olvassa X-et, így az ütemezés piszkos olvasást tartalmaz. Ha T₁ abortálna, T₂-t is vissza kellene görgetni. A 2PL tulajdonsága és a naplózási tulajdonság külön ellenőrizendő.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-18">
+
+A WAL az adatlap kiírása elé teszi a vonatkozó naplórekordok tartós kiírását. Tartós commitot csak a szükséges napló és a commitrekord tartós rögzítése után igazolunk vissza. Steal módban nem commitolt módosítást tartalmazó lap is kikerülhet a háttértárra, ezért gyakran UNDO kell. No-force módban commitkor az adatlapok még maradhatnak memóriában, ezért REDO kellhet. Az ellenőrzési pont a helyreállításhoz szükséges információt rögzíti és korlátozhatja a keresést. Egy futás közbeni checkpoint nem garantálja minden lap kiírását, és az akkor aktív tranzakciók korábbi naplórekordjai is szükségesek lehetnek.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-19">
+
+Számoljunk egyszerű, előtte–utána értékeket naplózó, steal/no-force példát. Kezdetben A = 10, B = 20. A tartós naplóban sorrendben BEGIN T₁, T₁:A 10→15, COMMIT T₁, BEGIN T₂, T₂:B 20→12 áll, utána rendszerhiba. A lemezen maradt A = 10, B = 12. T₁ commitolt, ezért A-t vissza kell játszani 15-re. T₂ nem commitolt, ezért B-t vissza kell vonni 20-ra. Ellenőrzés: A az egyetlen véglegesített változást tükrözi, B az induló állapotra tér vissza. ARIES-típusú helyreállításnál az elemzés után a REDO a szükséges történetet is megismételheti, majd az UNDO vonja vissza a veszteseket. Ezért a „REDO csak nyertes tranzakciót játszhat vissza” általánosan túl erős állítás.
+
+</Block>
+
+#### Kidolgozott redo-példa késleltetett írással
+
+<ExamExample title="Commit, zárelengedés és helyreállítás">
+
+Egy tranzakció átírja az egyik műszer állapotát. A következő tranzakció ugyanerről a műszerről olvasna. A tantárgyi, késleltetett írású protokollban a készpont elérésekor az új érték még a munkaterületen van. Elengedhető-e most az írási zár? Változna-e az UNDO kérdése, ha módosított, de nem véglegesített lapot is le lehetne írni?
+
+<Reveal title="Megoldás a két modellben">
+
+A Gajdos-féle késleltetett írás modelljében előbb elérjük a készpontot, utána átvezetjük a változást az adatbázisba, majd feloldjuk a zárat. Ha az első tranzakció a készpont előtt megszakad, a helyi példánya eldobható. REDO naplózásnál egy tartósan véglegesített, de az adatlapra még ki nem került művelet újrajátszható. Ha nem commitolt lap is kerülhet a háttértárra, az UNDO szükségességét a kiírási és helyreállítási protokoll dönti el. Egy időnként rossz sorrendben kért zár holtpontot is okozhat, amelynek feloldása külön feladat.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 10.7.1. és 10.8.2.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A tranzakció abortja és a rendszerhiba">
+
+Egy műhely adatain a tantárgyi, késleltetett írással kombinált szigorú 2PL-t használják. A készpont előtt az A tranzakció egy műszer állapotát csak a munkaterületen módosította. Az egyik esetben a felhasználó megszakítja A-t, a másikban az ütemező egy patt feloldására abortálja. Egy harmadik esetben viszont A már elérte a készpontját, amikor az operatív tár meghibásodik és megakad az adatbázisba írás. Mit kell helyreállítani?
+
+<Reveal title="Megoldás">
+
+Az első két esetben A még nem írta át az adatbázist, ezért a helyi változtatása eldobható. Ettől még a megszakítás vagy patt bekövetkezhetett. A szigorú zárolás sorosítható és lavinamentes legális ütemezéseket biztosít. A harmadik esetben a készpont utáni írás közben rendszerhiba történt. A készpontig véglegesített változtatásokat tartós naplóból kell helyreállítani, mert a zárolás önmagában ehhez nem tartalmaz tartós adatot.
+
+<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 10.7.1. és 10.8.2. fejezet, a tranzakcióhibák kezelése és a rendszerhibák miatti helyreállítás.</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: mire terjed ki a szigorú 2PL védelme?">
+
+Ha a kérdés arra vonatkozik, mely hiba következményeit kezeli a tárgy késleltetett írású protokollja, a készpont előtti abort esetén elég a munkaterület eldobása. Az operatív tár meghibásodása rendszerhiba, amihez önálló naplózási és helyreállítási protokoll kell. Ha a kérdés ehelyett a hibák előfordulását kérdezi, a szigorú 2PL nem zárja ki sem a pattot, sem a felhasználói megszakítást.
+
+</Callout>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-20">
+
+A késleltetett írással kombinált tankönyvi redo-protokollban véglegesítés előtt az adatlapokra nem kerül a tranzakció által létrehozott új érték. A naplóban elég az új érték a visszajátszáshoz. A tartós naplóban legyen START T₁, T₁:A←15, COMMIT T₁, START T₂, T₂:B←12. A rendszerhibakor a lemezen A=10 és B=20 maradt. A helyreállítás T₁ A-írását visszajátssza, T₂-éhez nem nyúl. Az eredmény A=15 és B=20. Ha B=12 már a lemezen lenne commit nélkül, az állapot sértené e protokoll feltételét. A steal/no-force példában ezért kellett UNDO is. Gajdos, 2019, 188–190. oldal és 2026, 191–193. oldal.
+
+</Block>
+
+#### A tartós napló határa
+
+A készpont előtti felhasználói megszakításkor a munkaterület eldobható. Rendszerhiba után a tartós naplóból kell eldönteni, melyik módosítást szabad visszajátszani.
+
+### Időbélyegek és többverziós működés
+
+<Block id="adatbazisok-tranzakciok-bekezdes-21">
+
+Az alap időbélyeges protokoll soros sorrendet ad a tranzakcióknak növekvő TS(T) szerint. R_TS(X) az X-et sikeresen olvasó tranzakciók legnagyobb időbélyege, W_TS(X) az utolsó elfogadott írás időbélyege. Olvasáskor ha $\mathrm{TS}(T)<W_{\mathrm{TS}}(X)$, egy későbbi tranzakció írását látná a korábbi, ezért abortál. Sikeres olvasáskor R_TS(X) frissül. Íráskor az alapváltozatban ha $\mathrm{TS}(T)<R_{\mathrm{TS}}(X)$ vagy $\mathrm{TS}(T)<W_{\mathrm{TS}}(X)$, abort következik. A Thomas-féle változat az elavult írást a második esetben eldobhatja, amennyiben az olvasási feltétel nem sérül. Az alap protokoll sikertelen műveletet visszautasít, ezért zárvárakozási ciklus nélkül is lehetnek újrapróbálkozások.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-22">
+
+Példa: X = 10 és kezdetben R_TS = W_TS = 0. T₁ időbélyege 5, T₂-é 9. T₂ olvassa X-et, így R_TS = 9 és W_TS = 0. T₁ X-et írna. 5 \< 9, ezért T₁ abortál. A célzott soros sorrendben T₁-nek előbb kellett volna írnia, T₂ pedig emiatt már az új értéket olvasta volna. Ellenpróba: ha T₂ olvasása előtt ír T₁, akkor az írás megengedett és W_TS = 5, T₂ olvasása pedig 9 ≥ 5 miatt elfogadható.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-23">
+
+Többverziós modellben X régi és új állapota egyszerre tárolható. Egy snapshot a láthatósági szabályának megfelelő commitolt verziót olvassa. X = 10 verzió már commitolt, T₁ snapshotja elindul, T₂ X-et 15-re írja és commitol. Stabil snapshot esetén T₁ következő olvasása továbbra is 10, az új snapshoté 15. Egyedi soron ez elkerülheti az olvasó és író közötti várakozást, de az írási konfliktusok továbbra is kezelendők.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-24">
+
+Snapshot isolation mellett előfordulhat írási elcsúszás. Kezdetben A és B is ügyeletes, legalább egynek ügyeletesnek kell maradnia. Két tranzakció ugyanabból a snapshotból olvassa mindkettőt, egyik csak A-t, a másik csak B-t kapcsolja ki. A különböző sorok írása miatt egyszerű snapshot isolation mindkettőt engedheti, és nulla ügyeletes marad. Sorosítható izoláción vagy a közös invariánst védő megfelelő szinkronizáción az egyik lépés ellenőrzése már nem engedné ezt a végeredményt. PostgreSQL-ben Read Committed alatt külön parancsok új snapshotot láthatnak, Repeatable Read stabil snapshotot ad, Serializable pedig sorosíthatósági hiba esetén teljes tranzakció újrapróbálását igényelheti.
+
+</Block>
+
+### Verzióválasztás és kétféle gráf
+
+<Block id="adatbazisok-tranzakciok-bovites-01">
+
+Az ütemezés vizsgálatakor először írd le, hogy a teljes, végrehajtott műveletsort elemzed-e, vagy a pillanatnyi zárvárakozást. A precedenciagráfban a már megtörtént ütköző műveletek sorrendje adja az élt. A várakozási gráfban a jelenleg váró tranzakcióból indul az él ahhoz, aki blokkolja. Feloldás után egy várakozási él eltűnhet. Egy megtörtént konfliktus az ütemezés elemzésében ettől még létezik.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bovites-02">
+
+Feladat. T1 már megszerezte X(A)-t, T2 már megszerezte X(B)-t. T1 X(B)-t kér, így T1 → T2 a várakozási gráfban. T2 X(A)-t kér, az új él T2 → T1. A kérések még várnak, az érintett írások nem történtek meg. A ciklus megszüntethető például T2 visszavonásával. Ekkor B zára felszabadul, T1 megkaphatja B-t és befejezheti a tranzakciót. Az ellenpróba azonos A→B zárolási sorrend: T2 már az első zárnál várna, miközben B még szabad.
+
+</Block>
+
+#### Időbélyeg és verzió együtt
+
+<Block id="adatbazisok-tranzakciok-bovites-03">
+
+Saját példa. X két már véglegesített verziója X₂=8 és X₉=11. Az indexek itt az írási időbélyegek, a két érintett olvasó ettől eltérő időbélyegű. Az 5-ös tranzakció a legfrissebb számára megfelelő verziót, X₂-t olvassa, és a verzió olvasási időbélyegét 5-re emeli, ha az előző érték 4 volt. A 11-es tranzakció X₉-et olvassa. Így a régebbi és újabb tranzakció egyszerre kaphat eltérő, saját időrendjéhez tartozó értéket.
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bovites-04">
+
+Tegyük fel, hogy ezután a 4-es tranzakció szeretne X-re írni. Ha elfogadnánk egy X₄ verziót, az 5-ös tranzakciónak az időrend szerint már X₄-et kellett volna olvasnia. Valójában X₂-t olvasta. X₂ olvasási időbélyege 5 > 4, ezért az egyszerű verziózott időbélyeges modell elutasítja ezt az írást. Az előző alfejezet egyetlen tárolt értékre adott szabályát itt a kiválasztott verzióhoz kell alkalmazni. PostgreSQL-ben a tényleges láthatóságot a motor tranzakció- és snapshot-szabályai adják. Ne vezesd le belőlük automatikusan ugyanazt a tankönyvi algoritmust.
+
+</Block>
+
+<Figure assetId="adatbazisok-idobelyeg-verziok" caption="12. ábra. Balról jobbra az írási és olvasási időbélyegek. Az 5-ös olvasó a 2-es verziót, a 11-es a 9-es verziót választja. Egy később beérkező 4-es írás az 5-ös már megtörtént olvasását sértené. Saját ábra." />
+
+<Block id="adatbazisok-tranzakciok-bovites-05">
+
+**Ellenőrzés.** Ha a 4-es tranzakció még az 5-ös olvasás előtt sikeresen commitolt volna egy megengedett új verziót, az 5-ös a 4-es értéket választhatta volna. A különbség megmagyarázza, milyen konfliktust jelöl az olvasási időbélyeg. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 191–198. o.</SourceLink>
+
+</Block>
+
+<Callout kind="warning" title="Gyakori hiba">
+
+A precedenciagráf és a várakozási gráf összekeverése. Az első műveletek sorrendjét, a második pillanatnyi blokkolást ábrázol.
+
+</Callout>
+
+<DatabasePractice client:visible topic="transactions" />
+
+<Summary>
+
+Konfliktusgráffal ellenőrzöm az ütemezést, 2PL-lel előállítható konfliktus-sorosítható ütemezés. Szigorú zárkezelésnél a piszkos hozzáférés elmarad, WAL esetén a megfelelő napló tartósan megelőzi a módosított adatlapot.
+
+</Summary>
+
+<ExamExample title="Önellenőrzés">
+
+S = w₁(X) r₂(X) c₂ a₁. Sorosítható konfliktus szerint? Helyreállítható? Mit nyerne az X zár megtartása a₁-ig?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Egyetlen T₁ → T₂ él van, ezért a konfliktusgráf ciklusmentes. T₂ még T₁ sikeres commitja előtt commitol egy tőle olvasott értékre, ezért az ütemezés nem helyreállítható. Az X zár alatt r₂(X) várna, abort után pedig a visszaállított értéket olvasná.
+
+</Reveal>
+
+<ExamExample title="Önellenőrzés">
+
+Ha T₁ a táblára SIX zárat tart, melyik másik tranzakciós táblazárat lehet egyidejűleg engedni: IS, IX vagy S?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Az IS megengedett. A tényleges rekordzárakon még vizsgálni kell az ütközést. A szándék szerint a SIX a táblára S-t és a leszármazottakra IX-et foglal magában.
+
+</Reveal>
+
+<ExamExample title="Önellenőrzés">
+
+Miért lehet az F–P–p példában az UNLOCK(F) után LOCK(p) a faprotokoll szerint, és miért ütközik ugyanilyen felszabadítás után egy új WARN a figyelmeztető protokollal?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Faprotokollban a közvetlen szülő, P saját zárja elég, és a protokoll enged korai feloldást. A figyelmeztető protokoll kétfázisú, így az első UNLOCK a zárszerzési szakasz végét jelenti.
+
+</Reveal>
+
+### Rövid próbasor megoldással
+
+<Block id="adatbazisok-tranzakciok-bekezdes-25">
+
+**1. Lapköltség**
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-26">
+
+Hasznos lapméret 4 000 B, rekordméret 80 B. Mindegyik rekord egy lapra kerül. Hány lap 120 050 rekordhoz? Mennyi legfeljebb a bináris lapkeresés lapolvasása, ha az adat rendezett, a középső lap kulcstartományából mindig eldönthető az irány, és csak egy találatot keresünk?
+
+</Block>
+
+<Reveal title="Megoldás">
+
+50 rekord/lap, 2 401 lap. 2¹¹ = 2 048, 2¹² = 4 096, így legfeljebb 12 adatlapot olvasunk. Emlékeztető: a pontos felső korlát itt ⌊log₂(2401)⌋ + 1. Ha egy művelet 0,5 ms, akkor a modell szerint legfeljebb 6 ms.
+
+</Reveal>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-27">
+
+**2. Függések**
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-28">
+
+R(A,B,C,D,E), F = \{AB → C, C → D, D → E\}. Melyik egyetlen kulcsjelölt? Teljesül B → E?
+
+</Block>
+
+<Reveal title="Megoldás">
+
+A és B jobb oldalon nem szerepel, ezért mindkettő kell. \{A,B\} → \{A,B,C\} → \{A,B,C,D\} → \{A,B,C,D,E\}, így AB a kulcs. B⁺ = \{B\}, tehát B → E nem következik.
+
+</Reveal>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-29">
+
+**3. Műveletsorrend**
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-30">
+
+A hipotetikus ütemezés w₁(X) r₂(X) c₁ c₂. Sorosítható és kaszkádmentes?
+
+</Block>
+
+<Reveal title="Megoldás">
+
+A gráf egyetlen éle T₁ → T₂. Konfliktus szerint sorosítható. T₂ commit előtt olvas T₁-től, ezért nem kaszkádmentes. T₂ commitja későbbi, ezért helyreállítható.
+
+</Reveal>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-31">
+
+**4. Lefedő csoport**
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-32">
+
+Mi a csoportosított aktív foglalási lekérdezés eredménye, ha az ON-ból a WHERE-be kerül az állapotszűrő?
+
+</Block>
+
+<Reveal title="Megoldás">
+
+Duna (1,1), Tisza (2,1). A Rába kiegészített sorában az állapot NULL, ezért a WHERE kiszűri.
+
+</Reveal>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-33">
+
+**5. Költség**
+
+</Block>
+
+<Block id="adatbazisok-tranzakciok-bekezdes-34">
+
+R 300 lap, S 180 lap, 32 lap puffer. Melyik blokkos join olcsóbb?
+
+</Block>
+
+<Reveal title="Megoldás">
+
+R kívül 300 + 10 × 180 = 2 100. S kívül 180 + 6 × 300 = 1 980. Azonos tényező, B(R) × B(S) ÷ (M − 2) kerül az olvasási tagba, így ebben a példában az eltérést csak a külső beolvasás adja.
+
+</Reveal>
+
+### Fejezetvégi ismétlés
+
+<Summary>
+
+A lekérdezés helyes eredménye, az operátorok lapköltsége és az ütemezés helyreállíthatósága külön ellenőrzendő. A tranzakciók tartós hatását a napló és a választott protokoll védi.
+
+</Summary>

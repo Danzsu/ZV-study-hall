@@ -1,0 +1,342 @@
+[
+ {
+  "id": "altalanositas",
+  "term": "Általánosítás",
+  "definition": "Közös tulajdonságokat hordozó egyedtípusok egy szupertípusba emelése. Az így kapott altípusok öröklik a közös azonosítót és attribútumokat.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "gyenge-egyed-és-specializáció",
+  "also": []
+ },
+ {
+  "id": "b-fa-tantargyi-jeloles",
+  "term": "B*-fa (tantárgyi jelölés)",
+  "definition": "Kiegyensúlyozott többszintű index. Az indexlap elválasztó kulcsai a gyermekmutatókhoz tartoznak, a fa után még adatlap vagy további sűrű indexlap olvasása következhet.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "melyik-szinten-van-a-mutató",
+  "also": []
+ },
+ {
+  "id": "bal-kulso-illesztes",
+  "term": "Bal külső illesztés",
+  "definition": "A bal tábla minden sorát megtartja. Az illesztési feltételt teljesítő jobb oldali sorokkal párokat készít, egyezés hiányában a jobb oldal oszlopait NULL-lal tölti ki.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "szűrés-illesztés-aggregálás-és-null",
+  "also": []
+ },
+ {
+  "id": "biztonsagos-kalkuluskifejezes",
+  "term": "Biztonságos kalkuluskifejezés",
+  "definition": "A kifejezés véges eredményt ad, és eredménye az adatbázisban vagy a kifejezésben megjelenő értékekből számítható.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "kidolgozott-példa",
+  "also": []
+ },
+ {
+  "id": "determinans",
+  "term": "Determináns",
+  "definition": "Egy funkcionális függés bal oldali meghatározó attribútumhalmaza. A minimális determinánsból egyetlen attribútum sem hagyható el a vizsgált jobb oldal meghatározásához.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "függések-és-anomáliák",
+  "also": []
+ },
+ {
+  "id": "elagazasi-tenyezo",
+  "term": "Elágazási tényező",
+  "definition": "Egy indexcsomópontból elérhető gyermekmutatók száma. Kapacitásszámításban a legnagyobb értéket, becslésnél a megadott átlagot kell használni.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "átlagos-találati-lap-és-kitöltöttség",
+  "also": []
+ },
+ {
+  "id": "elvalaszto-kulcs",
+  "term": "Elválasztó kulcs",
+  "definition": "B+ fa belső lapjának kulcsa, amely megadja, melyik gyermek részfájában kell folytatni a keresést. A mintában a jobb részfa alsó határa.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "mikor-terjed-fel-a-hasítás-a-gyökérig",
+  "also": []
+ },
+ {
+  "id": "eredmenykardinalitas",
+  "term": "Eredménykardinalitás",
+  "definition": "Az adott logikai kifejezés eredményének sorainak száma. A végrehajtási terv költségbecsléséhez külön használható bemeneti adat.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "eredménysor-különböző-kulcs-és-lapolvasás",
+  "also": []
+ },
+ {
+  "id": "fizikai-adatfuggetlenseg",
+  "term": "Fizikai adatfüggetlenség",
+  "definition": "A belső tárolási szerkezet változhat anélkül, hogy az alkalmazásnak a fogalmi sémát vagy lekérdezéseit emiatt át kellene írnia. Egy index cseréje például módosíthatja a végrehajtási tervet és a futásidőt.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "a-három-sémaszint",
+  "also": []
+ },
+ {
+  "id": "funkcionalis-fugges",
+  "term": "Funkcionális függés",
+  "definition": "Az X bal és Y jobb oldal között akkor áll fenn, ha bármely két, X-en egyező sor Y-on is egyezik az adott példányban vagy a séma minden megengedett példányában.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "függések-és-anomáliák",
+  "also": []
+ },
+ {
+  "id": "haromerteku-logika",
+  "term": "Háromértékű logika",
+  "definition": "SQL feltételének eredménye igaz, hamis vagy ismeretlen lehet. A WHERE csak az igaz sorokat tartja meg.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "szűrés-illesztés-aggregálás-és-null",
+  "also": []
+ },
+ {
+  "id": "idegen-kulcs",
+  "term": "Idegen kulcs",
+  "definition": "Olyan oszlop vagy oszlopcsoport, amelynek adott értékére meg kell lennie a hivatkozott egyedi kulcsú sornak. A kötelező megadást külön feltétel szabályozza.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "a-modell-átírása-táblákra",
+  "also": []
+ },
+ {
+  "id": "integritasi-kenyszer",
+  "term": "Integritási kényszer",
+  "definition": "Az adatbázis minden megengedett állapotára vonatkozó szabály, például a kulcsérték egyedisége és a hivatkozott sor létezése.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "integritás-szinkronizálás-és-adatbiztonság",
+  "also": []
+ },
+ {
+  "id": "keszpont",
+  "term": "Készpont",
+  "definition": "A tranzakció sikeres véglegesítési döntésének pontja. A tantárgyi késleltetett írás modelljében innen következik az adatbázisbeli átvezetés és azután a zárelengedés.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "kidolgozott-redo-példa-késleltetett-írással",
+  "also": []
+ },
+ {
+  "id": "konfliktus-sorosithatosag",
+  "term": "Konfliktus-sorosíthatóság",
+  "definition": "Az ütemezés konfliktusekvivalens valamely soros sorrenddel. A precedenciagráf ciklusmentessége esetén egy topologikus sorrend ilyen soros megfelelő.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "kidolgozott-példa-konfliktusgráf",
+  "also": []
+ },
+ {
+  "id": "konfliktusos-muveletek",
+  "term": "Konfliktusos műveletek",
+  "definition": "Külön tranzakciók ugyanarra az adategységre irányuló műveletei, amelyek közül legalább az egyik írás. A műveletek sorrendje befolyásolhatja a megfigyelhető eredményt.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "kidolgozott-példa-konfliktusgráf",
+  "also": []
+ },
+ {
+  "id": "kulcsjelolt",
+  "term": "Kulcsjelölt",
+  "definition": "Minimális szuperkulcs. Ha bármelyik attribútumát elhagyjuk, az egyediség többé nem garantált. Egy sémának több kulcsjelöltje lehet.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "sémák-előfordulások-és-kulcsok",
+  "also": []
+ },
+ {
+  "id": "kulso-adag",
+  "term": "Külső adag",
+  "definition": "A blokkos ciklus egy menetéhez egyszerre beolvasott külső lapok csoportja. $M$ teljes memórialapnál a mintában $M-2$ lapot foglalhat el, mert a belső olvasás és a kimenet egy-egy lapot kap.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "próbáld-ki-más-memóriakerettel-is",
+  "also": []
+ },
+ {
+  "id": "kulso-sema",
+  "term": "Külső séma",
+  "definition": "Az adatbázis logikai adatszerkezetének egy felhasználói vagy alkalmazási nézete.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "a-három-sémaszint",
+  "also": []
+ },
+ {
+  "id": "logikai-terv",
+  "term": "Logikai terv",
+  "definition": "A lekérdezés relációs műveleteinek terve, amely az eredményt adja meg. Ezt több különböző fizikai operátorsorozat is megvalósíthatja.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "logikai-átalakítások",
+  "also": []
+ },
+ {
+  "id": "osszetett-kulcs",
+  "term": "Összetett kulcs",
+  "definition": "Olyan kulcs, amelyhez több attribútum értéke együtt szükséges. A széktáblában a terem azonosítója és a széksorszám alkotja az elsődleges kulcsot.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "kidolgozott-példa",
+  "also": []
+ },
+ {
+  "id": "parcialis-kulcs",
+  "term": "Parciális kulcs",
+  "definition": "A gyenge egyedeket azonos tulajdonoson belül megkülönböztető attribútum vagy attribútumhalmaz. A teljes azonosítóhoz a tulajdonos kulcsa is kell.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "gyenge-egyed-és-specializáció",
+  "also": []
+ },
+ {
+  "id": "relacioalgebrai-osztas",
+  "term": "Relációalgebrai osztás",
+  "definition": "A relációalgebrai osztás azokat az $x$ értékeket adja, amelyekhez a feladat minden $y$ értéke mellett szerepel az $(x,y)$ pár az első relációban.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "kidolgozott-példa",
+  "also": []
+ },
+ {
+  "id": "ritka-index",
+  "term": "Ritka index",
+  "definition": "Rendezett állomány lapjaihoz a példában laponként egy bejegyzést tárol. A kulcs az adott lap első kulcsa, a mutató a lapra visz. A keresés az index után az adatlap rekordjai között fejeződik be.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "mikor-kell-egy-új-indexszint",
+  "also": []
+ },
+ {
+  "id": "slotkonyvtar",
+  "term": "Slotkönyvtár",
+  "definition": "A lapon tárolt bejegyzések táblája. Egy élő bejegyzés a rekord helyét és hosszát adja meg. Lapon belüli mozgatáskor a bejegyzés helyadata változhat, miközben a slot sorszáma megmarad.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "változó-hosszúságú-rekordok-egy-lapon",
+  "also": []
+ },
+ {
+  "id": "suru-index",
+  "term": "Sűrű index",
+  "definition": "Olyan index, amelynek az itt tárgyalt formájában minden adatrekordhoz tartozik indexbejegyzés és visszamutató rekordazonosító.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "ritka-sűrű-és-invertált-index",
+  "also": []
+ },
+ {
+  "id": "szuperkulcs",
+  "term": "Szuperkulcs",
+  "definition": "Attribútumok olyan halmaza, amelynek értékei minden megengedett reláció-előfordulásban egyértelműen azonosítják a sort. Felesleges attribútumokat is tartalmazhat.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "sémák-előfordulások-és-kulcsok",
+  "also": []
+ },
+ {
+  "id": "ternaris-kapcsolat",
+  "term": "Ternáris kapcsolat",
+  "definition": "Három kapcsolatbeli szerepet összekapcsoló kapcsolat. Az egyediségi nyíl adott jelölésben azt fejezi ki, hogy a másik két szerep együtt legfeljebb egy célpéldányt határoz meg.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "mit-korlátoz-a-ternáris-kapcsolat-nyila",
+  "also": []
+ },
+ {
+  "id": "theta-illesztes",
+  "term": "Théta-illesztés",
+  "definition": "Relációk Descartes-szorzatának kiválasztása egy illesztési feltétel alapján.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "az-algebra-műveletei",
+  "also": []
+ },
+ {
+  "id": "varakozasi-graf",
+  "term": "Várakozási gráf",
+  "definition": "Csúcsai a tranzakciók. Egy él az erőforrásra váró tranzakcióból a folytatását blokkoló tranzakcióba mutat.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "zárolás-2pl-és-hierarchikus-adategységek",
+  "also": []
+ },
+ {
+  "id": "vesztesegmentes-felbontas",
+  "term": "Veszteségmentes felbontás",
+  "definition": "Olyan felbontás, amelynél a résztáblák vetületeinek természetes illesztése minden megengedett adathalmaz esetén pontosan visszaadja az eredeti relációt. Két részsémánál az ellenőrzéshez a közös attribútumok lezárását számoljuk ki az eredeti függések alatt.",
+  "topic": "relaciok",
+  "n": "02",
+  "topicTitle": "Relációk, sématervezés és normálformák",
+  "anchor": "két-felbontás-összehasonlítása",
+  "also": []
+ },
+ {
+  "id": "vodorlanc",
+  "term": "Vödörlánc",
+  "definition": "Az azonos hashértékű rekordok tárolási lapjainak lánca. A keresés során a vödörkatalógus a lánc kezdőlapjára irányít.",
+  "topic": "modellek",
+  "n": "01",
+  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
+  "anchor": "vödrös-hash-találathiány-teljes-vödör-és-fordított-becslés",
+  "also": []
+ },
+ {
+  "id": "wal",
+  "term": "WAL",
+  "definition": "Naplózási szabály, amely szerint az adatlap kiírása előtt tartósan rögzíteni kell a rá vonatkozó szükséges naplóbejegyzéseket.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "helyreállíthatóság-és-wal",
+  "also": []
+ },
+ {
+  "id": "zarolo-olvasas",
+  "term": "Zároló olvasás",
+  "definition": "Olyan olvasás, amely a kiválasztott sorokhoz zárat is kér. A mintában a SELECT FOR UPDATE ütköző, nyitott módosítás esetén megvárja annak lezárását.",
+  "topic": "lekerdezesek",
+  "n": "03",
+  "topicTitle": "SQL, végrehajtási tervek és tranzakciók",
+  "anchor": "postgresql-sorzár-read-committed-izolációban",
+  "also": []
+ }
+]

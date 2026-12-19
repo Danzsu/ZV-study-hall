@@ -1,0 +1,71 @@
+---
+import Base from './Base.astro'
+import Icon from '../components/Icon.astro'
+import { subjectArt, topicHref, withBase, type Subject } from '../lib/site'
+
+export type TocItem = { id: string; text: string }
+interface Props { subject: Subject; current: string; title: string; toc: TocItem[] }
+const { subject, current, title, toc } = Astro.props
+
+const entries = [
+  { n: '00', slug: 'index', title: 'Bevezető', href: withBase(`${subject.slug}/`) },
+  ...subject.topics.map(t => ({ n: t.n, slug: t.slug, title: t.title, href: topicHref(subject.slug, t.slug) })),
+]
+const glossary = { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topicHref(subject.slug, 'fogalomtar') }
+---
+<Base title={title} footerArt={subjectArt(subject)}>
+  <Fragment slot="lead">
+    <a class="brand" href={withBase()} aria-label="Vissza a tárgyakhoz"><span class="brand-mark">ZV</span></a>
+    <span class="crumb-sep">/</span>
+    <a class="subject-name" href={withBase(`${subject.slug}/`)}>{subject.title}</a>
+  </Fragment>
+  <div class="search" role="search" slot="search" data-subject={subject.slug}>
+    <Icon name="search" stroke={2.4} />
+    <label class="visually-hidden" for="search-input">Keresés ebben a tárgyban</label>
+    <input id="search-input" type="search" placeholder={`Keresés: ${subject.title}`} autocomplete="off" aria-controls="search-results">
+    <kbd>/</kbd>
+    <div class="search-results" id="search-results"></div>
+  </div>
+
+  <div class="layout" data-subject={subject.slug} data-topic={current}>
+    <aside class="sidebar" aria-label="Tartalomjegyzék">
+      <p class="sidebar-label">Témakörök</p>
+      {[entries, [glossary]].map((group, groupIndex) => (
+        <ul class:list={['toc', { 'toc-glossary': groupIndex === 1 }]}>
+          {group.map(t => (
+            <li class:list={[{ 'toc-current': t.slug === current }]}>
+              <a class="toc-topic" href={t.href} data-topic={t.slug} aria-current={t.slug === current ? 'page' : undefined}>
+                <span class="num">{t.n}</span><span>{t.title}</span>
+                {t.slug === current ? <Icon name="check" class="done" stroke={3} /> : <Icon name="chev" class="chev" stroke={2.5} />}
+              </a>
+              {t.slug === current && toc.length > 0 && (
+                <ul class="toc-sections">{toc.map(item => <li><a href={`#${item.id}`}>{item.text}</a></li>)}</ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      ))}
+    </aside>
+
+    <main class="main" data-pagefind-body data-pagefind-filter={`subject:${subject.slug}`}>
+      <details class="mobile-toc" data-pagefind-ignore="all">
+        <summary>Tartalom</summary>
+        {toc.length > 0 && <ul class="mobile-toc-sections">{toc.map(item => <li><a href={`#${item.id}`}>{item.text}</a></li>)}</ul>}
+        <ul class="mobile-toc-topics">
+          {[...entries, glossary].map(t => (
+            <li><a href={t.href} aria-current={t.slug === current ? 'page' : undefined}><span>{t.n}</span> {t.title}</a></li>
+          ))}
+        </ul>
+      </details>
+      <div class="main-inner">
+        <slot />
+      </div>
+    </main>
+  </div>
+
+  <script>
+    import '../scripts/toc'
+    import '../scripts/terms'
+    import '../scripts/search'
+  </script>
+</Base>

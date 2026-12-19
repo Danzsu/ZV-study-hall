@@ -1,0 +1,16 @@
+---
+import assets from '../../data/assets.json'
+import { withBase } from '../../lib/site'
+const { assetId, caption, alt } = Astro.props
+const asset = (assets as Record<string, { src: string; alt: string; width?: number; height?: number }>)[assetId]
+const text = alt ?? asset?.alt ?? ''
+---
+{asset && (
+  <figure class="figure">
+    <a href={withBase(asset.src)} target="_blank" rel="noreferrer" title="Megnyitás teljes méretben">
+      <img src={withBase(asset.src)} alt={text} width={asset.width} height={asset.height} loading="lazy" decoding="async">
+    </a>
+    {caption && <figcaption>{caption}</figcaption>}
+    {text && text !== caption && <p class="figure-desc">{text}</p>}
+  </figure>
+)}

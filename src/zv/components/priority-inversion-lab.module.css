@@ -1,0 +1,7 @@
+.chart { line-height: 1.4; }
+.chart p { margin: .25rem 0 .65rem; font-size: .9375rem; }
+.order { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 40rem) {
+  .work.work { min-width: 0; width: 100%; }
+  .work.work :is(td, th) { padding: .4rem .25rem; white-space: normal; overflow-wrap: anywhere; }
+}

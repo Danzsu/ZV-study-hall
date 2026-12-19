@@ -1,0 +1,5 @@
+﻿Teszt,Pontszám,Késett,Eléri az 50 pontot,Döntési kimenetek száma (0–4),Teljes utak száma (0–4)
+M1,49,igaz,,,
+M2,50,igaz,,,
+M3,50,hamis,,,
+M4,49,hamis,,,

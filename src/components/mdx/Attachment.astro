@@ -1,0 +1,7 @@
+---
+import assets from '../../data/assets.json'
+import { withBase } from '../../lib/site'
+const { assetId, title } = Astro.props
+const asset = (assets as Record<string, { src: string }>)[assetId]
+---
+{asset && <p><a class="btn" href={withBase(asset.src)} download>{title} · Letöltés</a></p>}

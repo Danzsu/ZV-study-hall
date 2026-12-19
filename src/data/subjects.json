@@ -1,0 +1,231 @@
+[
+ {
+  "slug": "adatbazisok",
+  "title": "Adatbázisok",
+  "art": "db",
+  "blurb": "Adatmodell, relációk, normálformák, SQL és tranzakciók – a ZV-témák kidolgozva.",
+  "hasIntro": false,
+  "hasGlossaryAppendix": false,
+  "topics": [
+   {
+    "n": "01",
+    "slug": "modellek",
+    "title": "Adatmodell, tárolás és fogalmi tervezés",
+    "minutes": 65,
+    "labs": 4
+   },
+   {
+    "n": "02",
+    "slug": "relaciok",
+    "title": "Relációk, sématervezés és normálformák",
+    "minutes": 65,
+    "labs": 3
+   },
+   {
+    "n": "03",
+    "slug": "lekerdezesek",
+    "title": "SQL, végrehajtási tervek és tranzakciók",
+    "minutes": 120,
+    "labs": 4
+   }
+  ]
+ },
+ {
+  "slug": "szoftvertechnikak",
+  "title": "Szoftvertechnikák",
+  "art": "tech",
+  "blurb": ".NET, C#, többszálúság, architektúrák és a vizsgázó tervezési minták.",
+  "hasIntro": true,
+  "hasGlossaryAppendix": false,
+  "topics": [
+   {
+    "n": "01",
+    "slug": "dotnet",
+    "title": "Felügyelt futtatókörnyezet és .NET",
+    "minutes": 22,
+    "labs": 0
+   },
+   {
+    "n": "02",
+    "slug": "csharp",
+    "title": "C# tulajdonságok, delegáltak, események és attribútumok",
+    "minutes": 24,
+    "labs": 0
+   },
+   {
+    "n": "03",
+    "slug": "tobbszalusag",
+    "title": "Többszálú alkalmazások .NET-ben",
+    "minutes": 55,
+    "labs": 2
+   },
+   {
+    "n": "04",
+    "slug": "architekturak",
+    "title": "Dokumentum–nézet és csővezeték",
+    "minutes": 42,
+    "labs": 1
+   },
+   {
+    "n": "05",
+    "slug": "retegek",
+    "title": "Két- és háromrétegű információs rendszerek",
+    "minutes": 26,
+    "labs": 0
+   },
+   {
+    "n": "06",
+    "slug": "mintak",
+    "title": "A kilenc vizsgázó tervezési minta",
+    "minutes": 48,
+    "labs": 1
+   }
+  ]
+ },
+ {
+  "slug": "szoftvertechnologia",
+  "title": "Szoftvertechnológia",
+  "art": "st",
+  "blurb": "Folyamatmodellek, követelmények, UML, tesztelés és menedzsment, megoldott feladatokkal.",
+  "hasIntro": true,
+  "hasGlossaryAppendix": false,
+  "topics": [
+   {
+    "n": "01",
+    "slug": "folyamatmodellek",
+    "title": "Fejlesztési folyamatok és modellek",
+    "minutes": 20,
+    "labs": 0
+   },
+   {
+    "n": "02",
+    "slug": "kovetelmenyek",
+    "title": "Követelménykezelés és specifikáció",
+    "minutes": 20,
+    "labs": 0
+   },
+   {
+    "n": "03",
+    "slug": "tervezes",
+    "title": "Architekturális és részletes tervezés",
+    "minutes": 20,
+    "labs": 0
+   },
+   {
+    "n": "04",
+    "slug": "uml",
+    "title": "Objektumorientált modellezés és UML",
+    "minutes": 35,
+    "labs": 1
+   },
+   {
+    "n": "05",
+    "slug": "teszteles",
+    "title": "Verifikáció, validáció és tesztelés",
+    "minutes": 35,
+    "labs": 1
+   },
+   {
+    "n": "06",
+    "slug": "menedzsment",
+    "title": "Projekt-, minőség- és konfigurációmenedzsment",
+    "minutes": 25,
+    "labs": 1
+   },
+   {
+    "n": "07",
+    "slug": "folyamatfejlesztes",
+    "title": "Folyamatfejlesztés",
+    "minutes": 20,
+    "labs": 0
+   },
+   {
+    "n": "08",
+    "slug": "feladatbank",
+    "title": "Ábrás feladatbank",
+    "minutes": 60,
+    "labs": 1
+   },
+   {
+    "n": "09",
+    "slug": "melyito",
+    "title": "Mélyítő jegyzet és vizsgaműhely",
+    "minutes": 90,
+    "labs": 1
+   }
+  ]
+ },
+ {
+  "slug": "algoritmuselmelet",
+  "title": "Algel + BSZ2",
+  "art": "alg",
+  "blurb": "Matematikai alapoktól a gráfalgoritmusokon át a bonyolultságelméletig, léptethető példákkal.",
+  "hasIntro": true,
+  "hasGlossaryAppendix": true,
+  "topics": [
+   {
+    "n": "01",
+    "slug": "algel-alapok",
+    "title": "Matematikai alapok (BSZ2)",
+    "minutes": 45,
+    "labs": 1
+   },
+   {
+    "n": "02",
+    "slug": "grafok",
+    "title": "Gráfelmélet (BSZ2)",
+    "minutes": 45,
+    "labs": 2
+   },
+   {
+    "n": "03",
+    "slug": "nagysagrendek",
+    "title": "Függvények nagyságrendje",
+    "minutes": 10,
+    "labs": 2
+   },
+   {
+    "n": "04",
+    "slug": "kereses",
+    "title": "Keresés és rendezés",
+    "minutes": 35,
+    "labs": 3
+   },
+   {
+    "n": "05",
+    "slug": "adatszerkezetek",
+    "title": "Adatszerkezetek",
+    "minutes": 45,
+    "labs": 3
+   },
+   {
+    "n": "06",
+    "slug": "grafalgoritmusok",
+    "title": "Gráfalgoritmusok",
+    "minutes": 60,
+    "labs": 5
+   },
+   {
+    "n": "07",
+    "slug": "dinamikus-programozas",
+    "title": "Dinamikus programozás",
+    "minutes": 20,
+    "labs": 6
+   },
+   {
+    "n": "08",
+    "slug": "bonyolultsagelmelet",
+    "title": "Bonyolultságelmélet",
+    "minutes": 50,
+    "labs": 2
+   },
+   {
+    "n": "09",
+    "slug": "osszehasonlitas-keplettar",
+    "title": "Összehasonlító táblázatok és képlettár",
+    "minutes": 20,
+    "labs": 3
+   }
+  ]
+ }
+]

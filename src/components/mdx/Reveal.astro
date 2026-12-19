@@ -1,0 +1,7 @@
+---
+const { title = 'Megoldás' } = Astro.props
+---
+<details class="reveal" data-pagefind-ignore="all">
+  <summary>{title}</summary>
+  <div class="reveal-body"><slot /></div>
+</details>

@@ -1,0 +1,71 @@
+---
+import Subject from '../../layouts/Subject.astro'
+import Pager from '../../components/Pager.astro'
+import Hero from '../../components/Hero.astro'
+import Icon from '../../components/Icon.astro'
+import GlossaryData from '../../components/GlossaryData.astro'
+import { mdxComponents } from '../../components/mdx'
+import { glossaryOf, noteModule } from '../../lib/content'
+import { inlineMath } from '../../lib/inline-math'
+import { SUBJECTS, subjectArt, topicHref, withBase } from '../../lib/site'
+
+export function getStaticPaths() {
+  return SUBJECTS.map(subject => ({ params: { subject: subject.slug }, props: { subject } }))
+}
+
+const { subject } = Astro.props
+const entries = glossaryOf(subject.slug)
+const appendix = subject.hasGlossaryAppendix ? noteModule(subject.slug, '_glossary-appendix') : undefined
+const Appendix = appendix?.default
+
+const collator = new Intl.Collator('hu', { sensitivity: 'base' })
+const sorted = [...entries].sort((a, b) => collator.compare(a.term, b.term))
+const toc = Appendix ? [{ id: 'kidolgozott-definiciok', text: 'Kidolgozott definíciók' }] : []
+const occurrence = (o: { topic: string; n: string; topicTitle: string; anchor: string | null }) =>
+  ({ href: `${topicHref(subject.slug, o.topic)}${o.anchor ? `#${o.anchor}` : ''}`, label: `${o.n} › ${o.topicTitle}` })
+---
+<Subject subject={subject} current="fogalomtar" title={`Fogalomtár – ${subject.title}`} toc={toc}>
+  <Hero art={subjectArt(subject)} title="Fogalomtár">
+    <Fragment slot="meta">
+      <span><Icon name="book" />{entries.length} fogalom</span>
+      <span><Icon name="arrow" />Mind visszalinkel a jegyzetbe</span>
+    </Fragment>
+  </Hero>
+
+  <article class="prose glossary">
+    <div class="g-tools wide" data-pagefind-ignore="all">
+      <label class="visually-hidden" for="g-filter">Szűrés a fogalmak között</label>
+      <input id="g-filter" type="search" placeholder="Szűrés: fogalom vagy definíció…">
+    </div>
+    <div class="chips wide" role="group" aria-label="Szűrés témakör szerint" data-pagefind-ignore="all">
+      <button class="chip" type="button" data-topic="all" aria-pressed="true">Mind</button>
+      {subject.topics.filter(t => entries.some(e => e.topic === t.slug)).map(t => (
+        <button class="chip" type="button" data-topic={t.slug} aria-pressed="false">{t.n} {t.title}</button>
+      ))}
+    </div>
+    <dl class="g-list wide">
+      {sorted.map(entry => {
+        const places = [entry, ...entry.also].map(occurrence)
+        return (
+          <div class="g-entry" id={entry.id} data-topic={entry.topic}>
+            <dt>{entry.term}</dt>
+            <dd>
+              <span set:html={inlineMath(entry.definition)} />
+              <span class="g-where">{places.map((place, i) => <>{i > 0 && ', '}<a href={place.href}>{place.label}</a></>)}</span>
+            </dd>
+          </div>
+        )
+      })}
+    </dl>
+
+    {Appendix && (
+      <section class="glossary-appendix">
+        <h2 id="kidolgozott-definiciok"><span class="badge">Aa</span>Kidolgozott definíciók</h2>
+        <Appendix components={mdxComponents} />
+      </section>
+    )}
+    <Pager subject={subject} current="fogalomtar" />
+  </article>
+  <GlossaryData subject={subject.slug} />
+  <script>import '../../scripts/glossary'</script>
+</Subject>

@@ -1,0 +1,1408 @@
+---
+title: "Bonyolultságelmélet"
+n: "08"
+order: 8
+minutes: 50
+objectives: ["Felismerni, hogy a vizsgakérdés döntést, tanút, optimális értéket vagy nehézségi bizonyítást kér.","Elhelyezni a P, NP és a polinomiális visszavezetés fogalmát a 2026-os ZVE01 tételsorban.","Ugyanahhoz a gráfhoz felírni a döntési, keresési és optimalizálási kérdést.","Binárisan kódolt értéknél megkülönböztetni a szám nagyságát a bemenethossztól.","Ellenőrizni, hogy egy futásidő polinomiális-e a teljes példányméretben."]
+---
+
+import { QueensLab } from '@/components/queens-lab'
+import { BinPackingLab } from '@/components/bin-packing-lab'
+
+## Bevezetés
+
+
+### Előismereti önellenőrző
+
+Próbáld meg önállóan. Ha elakadsz, ugorj a kapcsolódó BSz2-magyarázathoz.
+
+<ExamExample title="1. Mi a tanú?">
+
+Adott gráfban legalább három csúcsú klikket keresünk. Milyen adatot kérnél tanúként, és mit ellenőriznél?
+
+Elakadtál? <LessonLink id="bsz2-algel-redukcio" anchor="igennem-kérdés-és-tanú">BSz2 · Döntési feladat és tanú</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · Mi a tanú?">
+
+Három különböző csúcs listáját. Ellenőrizni kell, hogy mindhárom csúcspár között van él.
+
+</Reveal>
+
+<ExamExample title="2. A redukció iránya">
+
+A feladat már ismerten NP-nehéz, B nehézségét akarod bizonyítani. Melyik feladat példányait alakítod át?
+
+Elakadtál? <LessonLink id="bsz2-algel-redukcio" anchor="merre-mutasson-a-redukció">BSz2 · A redukció helyes iránya</LessonLink>
+
+</ExamExample>
+
+<Reveal title="Megoldás · A redukció iránya">
+
+A példányait alakítjuk B példányaivá. Így B gyors megoldója A-ra is gyors megoldót adna.
+
+</Reveal>
+
+### A bonyolultságelmélet a ZVE01 tételcsoportban
+
+<Block id="algel-bonyolultsagelmelet-01-bekezdes-01">
+
+A 2026/27-es tanév első félévétől belépők BSc-programjában a P és NP osztály, az NP-teljesség, a visszavezetések és a nevezetes NP-teljes problémák tartoznak ehhez a tételcsoporthoz. A felkészüléshez minden feladatnál rögzítsd, mit kapsz bemenetként, és mit kell kiírnod.
+
+</Block>
+
+| Kérdés a vizsgán | Mit kell megadni? |
+| --- | --- |
+| Melyik változat döntési probléma? | Pontos IGEN/NEM kérdés a bemenettel és szükség esetén a küszöbbel. |
+| Miért tartozik P-be? | Egy minden megengedett bemeneten helyes, polinomiális idejű döntő. |
+| Miért tartozik NP-be? | Rövid tanú és ellenőrző, amely az összes NEM-példány minden jelöltjét elutasítja. |
+| Miért NP-teljes? | NP-tagság és egy ismert NP-teljes feladattól induló, mindkét irányban igazolt ekvivalencia. |
+| Mit ad a döntő a kereséshez vagy optimalizáláshoz? | A döntési kérdések sora és a válaszokból visszanyert eredmény. |
+
+<Block id="algel-bonyolultsagelmelet-01-bekezdes-02">
+
+A gráfok explicit módon adottak, az egész számokat binárisan kódoljuk, ha a feladat mást nem mond. A bonyolultságot a bemenet leírási hosszában mérjük. A fejezet végén az egzakt elágazás és korlátozás, valamint az egyszerű közelítők külön alkalmazásokban használják ezeket a fogalmakat.
+
+</Block>
+
+<SourceLink id="algel-zve01-program-2026">BME VIK, mérnökinformatikus BSc-program. A komplex írásbeli záróvizsga tételcsoportjai.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+
+## Döntés, keresés és optimalizálás
+
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-01">
+
+A probléma egy bemenetcsaládra definiált kérdés. A példány ennek egy konkrét bemenete. Egy döntési problémát az IGEN-példányok kódolásának halmazával is leírhatunk. Ha ez a halmaz L, akkor $x\in L$ azt jelenti, hogy az x példányra IGEN a válasz.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-02">
+
+A következő gráf ugyanaz marad, csak azt változtatjuk meg, milyen választ kérünk. Független halmazban nincs két szomszédos kiválasztott csúcs.
+
+</Block>
+
+<Diagram kind="mermaid" title="Ötcsúcsú út a háromféle kérdéshez" description="A gráf élei sorrendben a–b, b–c, c–d és d–e." code={"flowchart LR\n  A[a] --- B[b] --- C[c] --- D[d] --- E[e]"} />
+
+| Kérdés | Adatok | Elvárt kimenet |
+| --- | --- | --- |
+| Van legalább k elemű független halmaz? | Gráf és k küszöb | IGEN vagy NEM |
+| Adj legalább k elemű független halmazt. | Gráf és k küszöb | Egy ilyen halmaz, vagy annak jelzése, hogy nincs |
+| Mekkora a legnagyobb független halmaz? | Gráf | Az optimális érték, és külön kérésre egy azt elérő halmaz |
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-03">
+
+A P és NP osztályok döntési problémákról szólnak. Egy optimalizálási feladat nehézségét a hozzá kapcsolt döntési kérdéssel lehet igazolni. A feladat neve önmagában kevés a típus meghatározásához. Mindig írd ki, szerepel-e a küszöb a bemenetben, és milyen alakú a válasz.
+
+</Block>
+
+<Reveal title="Az ötcsúcsú út küszöbei és optimuma">
+Az a, c, e csúcsok függetlenek, ezért a 3-as küszöbre IGEN a válasz. Az a–b és c–d párokból legfeljebb egy-egy csúcs választható, e pedig még hozzáadható. Ez felső korlátként 3-at ad, így a 4-es küszöbre NEM, az optimum 3.
+</Reveal>
+
+### Bemenethossz: a szám értéke és leírása
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-04">
+
+$N$ az összes bemeneti adat kódolásának hossza, az elválasztáshoz szükséges adatokkal együtt. Egy pozitív $U$ egész bináris hossza vezető nullák nélkül $\lfloor\log_2 U\rfloor+1$ bit. A gráf explicit kódolásában a csúcsok és az élek adatai is szerepelnek. Ha az élekhez nagy egész súlyok tartoznak, azok bitjei és az aritmetika költsége is számít.
+
+</Block>
+
+| U értéke | Bináris alak | Bithossz | Ha a ciklus U-szor fut |
+| --- | --- | ---: | ---: |
+| 8 | 1000 | 4 | 8 |
+| 32 | 100000 | 6 | 32 |
+| 1024 | 1 és 10 nulla | 11 | 1024 |
+| 2ᵇ | 1 és b nulla | b+1 | 2ᵇ |
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-05">
+
+A 0/1 hátizsák értéktáblája n tárgy és B kapacitás mellett $O(n(B+1))$ állapotot kezelhet. Ez az értékekben polinomiális költség, ezért pszeudopolinomiálisnak nevezzük, ha B bináris. B unáris kódolásánál a leírás maga legalább B hosszú lenne, így ezen a ponton a költség más következtetést engedne.
+
+</Block>
+
+<ExamExample title="Rögzített cél vagy binárisan megadott küszöb?">
+
+Pozitív egész számokból pontosan 18 összegű részhalmazt keresünk. A 18 minden példányra rögzített. Miben különbözik ez a szabadon megadott célösszegű általános részhalmazösszegtől?
+
+<Reveal title="A 19 állapot és a költség">
+
+A $T[s]$ logikai állapot azt jelöli, hogy az eddig feldolgozott elemekből elérhető-e az s összeg. Kezdetben csak $T[0]$ igaz. Minden 18-nál nem nagyobb a elemre 18-ról a-ig csökkenő sorrendben végrehajtjuk a $T[s]=T[s]\lor T[s-a]$ frissítést. A csökkenő sorrend miatt egy tárgyat csak egyszer használunk. A 7, 11, 13 példán előbb 7, majd 11 és 18 válik elérhetővé. A 19 állapot miatt az idő az elemek számában lineáris az értékek beolvasása és összehasonlítása mellett. Ha C a binárisan megadott változó cél, ugyanez $O(n(C+1))$ állapotfrissítést igényelhet. Ez általában csak pszeudopolinomiális.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A kimenet hossza önmagában is korlát">
+
+Egy n bites egész k alapján ki kell írni a $4^k$ értékét teljes bináris alakban. Lehet-e a teljes kiírás legrosszabb esetben polinomiális n-ben?
+
+<Reveal title="A kiírandó bitek száma">
+
+A $4^k=2^{2k}$ alak egy egyesből és 2k nullából áll. Például k=5 esetén 11 bitet kell kiírni. A legnagyobb n bites k értéke $2^n-1$, így a kimenet $2^{n+1}-1$ bitet tartalmaz. Ekkora szöveg vagy bitfolyam leírása önmagában exponenciális időt igényel. A tömör, hatványként tárolt eredmény más kimeneti specifikáció lenne.
+
+</Reveal>
+
+</ExamExample>
+
+<Callout kind="exam" title="Vizsgán: a konstans és a bemenet része">
+
+Először nézd meg, mi változhat példányonként, és milyen alakban kell kiadni az eredményt. Egy rögzített számérték miatt a táblázat egyik dimenziója konstans lehet. A teljes kimenet hossza alsó időkorlátot ad.
+
+</Callout>
+
+<SourceLink id="algel-source-026">BME SZIT, Bonyolultságelmélet, 2025, a bináris bemenethossz és a hátizsák DP költsége.</SourceLink>
+
+<Reveal title="Egy bittel hosszabb kapacitás">
+Ha a bináris 100000 értékének jobb oldalára egy nullát írsz, a kapacitás 32-ről 64-re nő. A leírás egy bittel hosszabb, a kapacitás szerinti állapotok száma majdnem megduplázódik. A példa megmutatja, miért kevés az $O(nB)$ a polinomiális bitidő igazolásához.
+</Reveal>
+
+### Mitől polinomiális egy algoritmus?
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-06">
+
+A legrosszabb eseti futásidőhöz minden elég hosszú x példányra ugyanazokat a bemenettől független $c$ és $k$ állandókat kell tudni megadni.
+
+</Block>
+
+$$
+T(x)\le c\lvert x\rvert^k.
+$$
+
+| Költség | Következtetés a megadott függvényről |
+| --- | --- |
+| $N\log N$ vagy $N^4+100N$ | Van állandó fokú polinomiális felső korlát. |
+| $N^{100}$ | Polinomiális, gyakorlati mérete ettől még nagy. |
+| $2^N$ vagy $N^{\log N}$ | Mindkettő nagyobb bármely rögzített fokú polinomnál elég nagy N-re. |
+| $N^k$, ahol k a bemenet része | Ebből önmagában nem következik egyetlen rögzített fokú polinomiális korlát. |
+
+<Block id="algel-bonyolultsagelmelet-02-bekezdes-07">
+
+Egy lassú megoldás létezése csak felső korlátot ad a probléma megoldhatóságára. Gyorsabb algoritmus lehetőségét nem zárja ki. Polinomiális idejű eljárások egymás utáni futtatásánál a köztes adatok hossza is számít. Állandó kitevőjű algoritmus polinomiális idejű kimenete polinomiális hosszú, ezért erre biztonsággal futtathatunk egy másik polinomiális eljárást.
+
+</Block>
+
+<SourceLink id="algel-mit-komplexitas">MIT 6.046J, bonyolultság, döntési feladatok és visszavezetés.</SourceLink>
+
+<SourceLink id="algel-source-027">BSZ2, 1.7. fejezet. Az explicit gráftárolás és az algoritmusok költsége.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+
+## A P problémaosztály
+
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-01">
+
+P-be azok a döntési problémák tartoznak, amelyekhez létezik minden példányon megálló, determinisztikus és polinomiális idejű döntő. A tanúsításhoz az algoritmust, a helyességét és a teljes bemenethosszban vett költséget kell megmutatni.
+
+</Block>
+
+| Döntési feladat | Hogyan kapható meg a válasz? |
+| --- | --- |
+| Elérhető-e t az s csúcsból? | Lefuttatjuk a BFS-t az explicit gráfon, és ellenőrizzük t jelölését. |
+| Páros-e egy irányítatlan gráf? | Kétszínezést próbálunk minden komponensben. |
+| Van-e topologikus sorrend? | Ellenőrizzük, hogy az irányított gráf körmentes-e. |
+| Van-e legalább k élű párosítás a páros gráfban? | A maximális párosítás méretét összevetjük k-val. |
+| Van-e legfeljebb K súlyú feszítőfa? | Ellenőrizzük az összefüggőséget, majd Kruskallal számolunk és összehasonlítjuk az élsúlyösszeget K-val. |
+| Prím-e a binárisan adott m, ahol m legalább 2? | Ismert polinomiális algoritmus létezik. Az összes jelölt próbaosztó végignézése nem igazolja ezt a bitköltséget. |
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-02">
+
+A P zárt a komplementerképzésre. Ha a döntő minden bemeneten megáll és helyes, végső válaszának felcserélése ugyanilyen költségű döntőt ad a komplementerhez.
+
+</Block>
+
+### NP: rövid tanú és gyors ellenőrző
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-03">
+
+Egy NP-beli problémához egyetlen determinisztikus V ellenőrző és egy p polinom használható minden példányon. Az IGEN-példányhoz létezik elfogadott rövid <Term name="Tanú">tanú</Term>. A NEM-példányhoz minden megengedett hosszú jelöltet elutasít az ellenőrző.
+
+</Block>
+
+$$
+x\in L\quad\Longleftrightarrow\quad\exists y:\ \lvert y\rvert\le p(\lvert x\rvert),\ V(x,y)=1.
+$$
+
+<Diagram kind="mermaid" title="Két bemenet az ellenőrzőhöz" description="A konkrét x példány és a hozzá kiválasztott y jelölt ugyanabba a V ellenőrzőbe jut. A kimenet elfogadás vagy elutasítás erre az egy jelöltre." code={"flowchart TD\n  X[\"x · példány\"] --> V[\"V · ellenőrző\"]\n  Y[\"y · jelölt\"] --> V\n  V --> E[\"Jelölt elfogadva\"]\n  V --> R[\"Jelölt elutasítva\"]"} />
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-04">
+
+A tanú függhet a példánytól. Az ellenőrző és a hosszkorlát az egész problémacsaládhoz tartozik. Egy elutasított y után az x példány továbbra is lehet IGEN. NEM-hez az kell, hogy egyetlen rövid jelölt se működjön.
+
+</Block>
+
+<SourceLink id="algel-np-ellenorzo-mit">MIT 6.045J, a polinomiális ellenőrző és a tanúhossz.</SourceLink>
+
+### Hogyan igazolunk NP-beliséget?
+
+| Feladat | Tanú az IGEN válaszhoz | Ellenőrzés |
+| --- | --- | --- |
+| Összetett szám | Egy nemtriviális pozitív osztó | A bináris osztás maradéka nulla, az osztó 1-nél nagyobb és m-nél kisebb. |
+| Legalább k csúcsú klikk | k különböző csúcs listája | Minden párhoz van él. |
+| Legalább k csúcsú független halmaz | k különböző csúcs listája | Egyik párhoz sincs él. |
+| Háromszínezhetőség | Csúcsonként egy érvényes szín | Minden él két végén különböznek a színek. |
+| Hamilton-kör | Az összes csúcs egy sorrendben | Minden csúcs egyszer szerepel és minden egymást követő párt, a záró élt is beleértve, összeköt él. |
+| Részhalmazösszeg | Egy kiválasztási bit minden számhoz | Az 1-essel jelölt értékek bináris összege a céllal egyezik. |
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-05">
+
+A gráfos tanú csúcsazonosítókat használ, ezért n darab azonosítóhoz $O(n\log(n+1))$ bit elég. Egy k hosszú tanúnál előbb ellenőrizd a k küszöb érvényességét, a tanú hosszát és a csúcsok különbözőségét. Aztán ellenőrizd az éleket. Részhalmazösszegnél egy n bites vektor a tanú. Az n darab, egyenként legfeljebb b bites szám összeadásához az összeg legfeljebb $b+\lceil\log_2(n+1)\rceil$ bitet igényel. A kiválasztott összeg és a cél összevetése ezért nem rejt el exponenciális bitműveletet.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-06">
+
+A 2, 4, 7 listán és 9-es célnál ellenőrizd rendre a 011, a 101 és a 110 jelöltet. Melyiket fogadja el V, és milyen választ ad maga a döntési feladat?
+
+</Block>
+
+<Reveal title="A három részhalmazjelölt ellenőrzése">
+011 esetén 4+7=11, 101 esetén 2+7=9, 110 esetén 2+4=6. Csak 101 elfogadott. A döntési feladat eredménye IGEN, mert már egyetlen megfelelő rövid tanú elég.
+</Reveal>
+
+<SourceLink id="algel-np-tanu-bme">BME Algoritmuselmélet, P és NP osztályok. Tanú és ellenőrző megadása konkrét feladatokhoz.</SourceLink>
+
+### Miért P⊆NP, és mit jelent a nondeterminizmus?
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-07">
+
+Ha L P-beli, V egyszerűen lefuttathatja L döntőjét, az üres tanúval is. Így minden P-beli nyelv NP-beli. Az NP elnevezés a *nemdeterminisztikus polinomiális időt* jelöli. A nemdeterminisztikus gép polinomiális sok bitet választhat tanúnak. Legalább egy elfogadó ág elég az IGEN válaszhoz, a NEM válaszhoz minden ág elutasít.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-08">
+
+Legfeljebb kétbites tanú esetén hét jelölt van az üres szóval együtt. Általánosan p(N) hosszkorlátnál ez legfeljebb $2^{p(N)+1}-1$ jelölt. A teljes felsorolás tehát véges döntési eljárás, polinomiális futásidő ebből önmagában nem következik.
+
+</Block>
+
+### A coNP és az IGEN–NEM különbsége
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-09">
+
+L akkor coNP-beli, ha a komplementere NP-beli. Ekkor L eredeti NEM-válaszaihoz adható rövid tanú. A P zárt a komplementerképzésre, tehát $\mathrm{P}\subseteq\mathrm{NP}\cap\mathrm{coNP}$.
+
+</Block>
+
+| Kérdés | IGEN-tanú | NEM-tanú vagy feltétel |
+| --- | --- | --- |
+| Páros-e a gráf? | Kétszínezés | Páratlan kör |
+| Összefüggő-e a gráf? | Feszítőfa | Nem üres, valódi csúcshalmaz, amelyből egyetlen él sem vezet ki |
+| Háromszínezhető-e a gráf? | Egy helyes színezés | Egy sikertelen színezés csak a jelöltet cáfolja. |
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-10">
+
+A prím és összetett számok kérdése a legalább 2 egész számok univerzumában egymás komplementere. Az 1 egyik osztályba sem tartozik. A döntési probléma komplementerekor ugyanaz marad a bemenet, és a válasz fordul meg. A komplementer gráf képzése ezzel szemben új gráfot hoz létre a hiányzó élekből. Az a–b–c út és a csak a–c élből álló komplementere egyaránt páros, így a kétféle művelet eredménye eltérhet.
+
+</Block>
+
+### P és NP: mi bizonyított, mi nyitott?
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-11">
+
+A P és NP közötti egyenlőség nyitott. Az NP és coNP egyenlősége is nyitott. Ha P=NP lenne, a P komplementerre való zártságából mindhárom osztály egyenlősége következne. A visszavezetésekkel megmutatható, hogy akár egyetlen NP-teljes probléma polinomiális döntője is P=NP-t eredményezne.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-03-bekezdes-12">
+
+Az NP-teljesség nem ismert exponenciális alsó korlát. A besorolás a teljes feladatcsaládra vonatkozik. Kis bemenetek, különleges részcsaládok és közelítő megoldások gyakorlati kezelése ettől még lehetséges.
+
+</Block>
+
+<SourceLink id="algel-p-vs-np-clay">Clay Mathematics Institute. A nyitott P kontra NP probléma.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## Polinomiális Karp-visszavezetés
+
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-01">
+
+$A\le_p B$ azt jelenti, hogy A tetszőleges x bemenetéből polinomiális időben egyetlen B-bemenet készíthető. Az f leképezésnek a két feladat válaszát egyezővé kell tennie.
+
+</Block>
+
+$$
+x\in A\quad\Longleftrightarrow\quad f(x)\in B.
+$$
+
+<Diagram kind="mermaid" title="A visszavezetés és a döntő iránya" description="Az f átalakítás A bemenetéből B egyetlen f(x) példányát számítja ki. B döntője erre ad választ, amely az ekvivalencia alapján A eredeti válasza is." code={"flowchart LR\n  A[\"A · x\"] -->|f átalakítás| B[\"B · f(x)\"]\n  B --> C[\"B döntője\"]\n  C --> D[\"IGEN vagy NEM A-ra\"]"} />
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-02">
+
+Két dolgot bizonyítunk: a válasz egyezését mindkét irányban, és az átalakítás polinomiális költségét. Az f-nek nem kell minden B-bemenetet előállítania vagy visszafordíthatónak lennie. A már ismert nehéz kérdés eldöntése nem lehet az átalakítás előfeltétele.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-03">
+
+A pozitív egész m párosságát visszavezethetjük a néggyel való oszthatóságra a 2m bemenettel. Binárisan elég egy nullát a számsor végére írni. A 6-ból 12 lesz és mindkét válasz IGEN. Az 5-ből 10 lesz és mindkét válasz NEM. Az általános ok ugyanaz: 4 akkor osztja 2m-et, ha 2 osztja m-et.
+
+</Block>
+
+### A redukció következményei és összetétele
+
+| Adott $A\le_p B$ mellett | Következmény | Miért? |
+| --- | --- | --- |
+| B P-beli | A P-beli | Előbb f-et számítjuk, majd B döntőjét futtatjuk. |
+| B NP-beli | A NP-beli | A rövid tanú B f(x) példányához tartozik, az ellenőrző előbb elkészítheti f(x)-et. |
+| B coNP-beli | A coNP-beli | Az ekvivalencia mindkét oldalát tagadva a komplementerek között is ugyanaz az f működik. |
+| A nem P-beli | B sem lehet P-beli | Egy B-döntő az első sor szerint A-t is eldöntené. |
+| A NP-nehéz | B NP-nehéz | Bármely NP-problémát A-n át B-re vezethetünk. |
+| A P-beli | B P-tagságát ebből nem dönthetjük el | A leképezés B példányainak csak egy részét használhatja. |
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-04">
+
+A célpéldány hossza a költségben is megjelenik. Ha f számítása $O(N^2)$ idő és a kimenet legfeljebb $cN^2$ hosszú, akkor az ezen futó köbös B-döntő ideje $O(N^6)$. Az első szakasz hozzáadása után is polinomiális a költség. Hasonlóan, B tanúhosszának a célpéldány méretében vett polinomiális korlátja A eredeti méretében is polinomiális marad.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-05">
+
+Ha f A-t B-re, g B-t C-re vezeti vissza, akkor g(f(x)) A-t C-re vezet. A két ekvivalencia egymásba illeszkedik, a két átalakítás polinomiális méretű köztes példánya pedig polinomiális időt biztosít.
+
+</Block>
+
+<SourceLink id="algel-mit-komplexitas">MIT 6.046J. Karp-redukció és a döntők összetétele.</SourceLink>
+
+### NP-nehézség és NP-teljesség
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="NP-teljesség" variant="highlight">NP-teljesség</Term>. A nehézséget ismert nehéz feladatból vezesd az újra. Az NP-beliséghez külön adj tanút és polinomiális ellenőrzési módszert.
+
+</Callout>
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-06">
+
+B NP-nehéz, ha az NP minden döntési problémája visszavezethető B-re. NP-teljes akkor, ha ezen felül B maga is NP-beli. Az NP-nehézség definíciója nem tartalmaz hatékony tanút vagy eldönthetőségi feltételt.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-07">
+
+A bizonyításhoz elég olyan már ismert NP-teljes A problémát választani, amelyre $A\le_p B$. Minden NP-beli probléma visszavezethető A-ra, így tranzitivitással B-re is. B NP-tagságát az új feladathoz tartozó tanú és ellenőrző igazolja. Ha B-hez polinomiális döntőt találnánk, az NP összes feladata P-be kerülne, ami P=NP-t eredményezne.
+
+</Block>
+
+### Egy NP-teljességi bizonyítás felépítése
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-08">
+
+Tegyük fel ismert eredményként, hogy a háromszínezhetőség NP-teljes. Vezessük vissza a négyszínezhetőségre. Egy G gráfhoz adjunk egy új z csúcsot, amelyet G minden eredeti csúcsával összekötünk. Az ábrán egy háromszög és a hozzá kapcsolt levél az eredeti G, z élei vastagok.
+
+</Block>
+
+<Diagram kind="mermaid" title="Egy új csúcs foglal el egy színt" description="Az eredeti gráfban a–b, b–c, c–a és c–d él szerepel. Az új z csúcsnak a, b, c és d egyaránt szomszédja." code={"flowchart TD\n  A[a] --- B[b] --- C[c] --- A\n  C --- D[d]\n  Z[z] === A\n  Z === B\n  Z === C\n  Z === D"} />
+
+<Reveal title="Első irány – az eredeti színezés kiegészítése">
+Ha G három színnel kiszínezhető, az eredeti színek változatlanok maradhatnak. Z minden eredeti csúccsal szomszédos, ezért kapjon egy negyedik színt. A példában a és d kaphat ugyanazt a színt, b és c egy-egy különbözőt, z pedig a negyediket.
+</Reveal>
+
+<Reveal title="Második irány – az új csúcs színének elhagyása">
+A célgráf tetszőleges helyes négyszínezésében z színe az összes többi csúcsról ki van zárva. A szín neve közömbös. Z törlésével az eredeti G-n legfeljebb három szín marad, és minden eredeti él továbbra is helyesen színezett.
+</Reveal>
+
+<Reveal title="Méret, ellenőrző és a bizonyítás vége">
+A konstrukció egy csúcsot és n élt ad hozzá. Az új gráf explicit kódolása polinomiális hosszú, előállítása polinomiális idejű. A négyszínezhetőség tanúja egy érvényes szín minden csúcshoz. Ezt ellenőrizve minden él két végén eltérő címkét kell látni. Így a négyszínezhetőség NP-beli és az ismert NP-teljes háromszínezhetőségről kapott redukció miatt NP-nehéz.
+</Reveal>
+
+<Reveal title="NEM-példa ugyanazzal a konstrukcióval">
+Ha az eredeti gráf négycsúcsú teljes gráf, mind a négy csúcs külön színt igényel. Z hozzáadásával ötcsúcsú teljes gráf keletkezik, amelyhez öt kell. Az eredeti háromszínezhetőség és a cél négyszínezhetőség válasza egyaránt NEM.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-04-bekezdes-09">
+
+Egy vizsgabizonyításban írd le, melyik a forrás, melyik a cél. Ha a két irányt tanúkkal igazolod, egy tetszőleges céloldali tanúból kell tudnod érvényes eredeti tanút nyerni. A konstrukció után számold meg az új objektumokat. Az NP-tagság érve külön szerepeljen az átalakítás helyességétől.
+
+</Block>
+
+<SourceLink id="algel-np-redukcio-bme">BME Algoritmuselmélet, NP-teljességi gyakorlat. A redukcióirány és a két feltétel.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## Független halmaz és klikk
+
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-01">
+
+Egy független csúcshalmazban egyik csúcspár között sincs él. Egy klikkben minden különböző csúcspár szomszédos. Mindkét döntési kérdés bemenete egy gráf és egy $k$ küszöb. Azt kérdezzük, létezik-e legalább $k$ elemű megfelelő csúcshalmaz. A tanúként elég $k$ különböző csúcsot felsorolni, mert egy megfelelő nagyobb halmazból kiválasztható $k$ csúcs. Ha $k$ nagyobb a gráf csúcsszámánál, a válasz NEM.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-02">
+
+A tanú ellenőrzéséhez minden kiválasztott párt megvizsgálunk. A legnagyobb méretet nem állapítja meg önmagában egy $k$ méretű tanú, csak azt, hogy az optimum legalább $k$.
+
+</Block>
+
+<QueensLab client:visible />
+
+### Színezés két és három színnel
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-03">
+
+Helyes színezésben minden él két végén különbözik a szín. Két színnel ez a párosság eldöntése, amely BFS-sel is megoldható. A háromszínezhetőség ismerten NP-teljes. Három rögzített szín mellett $n$ csúcsnak akár $3^n$ címkézése van. A mohó színezés eredménye függhet a sorrendtől, így egy sikertelen, három színre korlátozott futás nem igazolja az összes többi választás kudarcát. A változó $k$-val megadott színezhetőség is NP-teljes. NP-tanúként csúcsonként egy érvényes szín elég, a nehézséghez pedig a $k=3$ részcsalád is elegendő.
+
+</Block>
+
+### Háromszínezésből független halmaz
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-04">
+
+Minden eredeti v csúcshoz három új jelöltet készítünk, egyet-egyet minden színre. Összekötjük v mindhárom jelöltpárját. Az eredeti u–v élhez még három színütközési élt adunk, minden színre egyet az azonos színű u- és v-jelölt között.
+
+</Block>
+
+<Diagram kind="mermaid" title="Egy él által tiltott színpárok" description="X és Y külön háromszöget kap. Az eredeti X–Y él miatt X1–Y1, X2–Y2 és X3–Y3 között is van új él. X1 és Y2 között nincs él." code={"flowchart TD\n  subgraph X[\"X színei\"]\n    X1 --- X2 --- X3 --- X1\n  end\n  subgraph Y[\"Y színei\"]\n    Y1 --- Y2 --- Y3 --- Y1\n  end\n  X1 -.- Y1\n  X2 -.- Y2\n  X3 -.- Y3"} />
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-05">
+
+$n$ eredeti csúcsból $3n$ csúcs, $m$ eredeti élből $3m$ színütközési él készül. A háromszögek ezen felül $3n$ élt adnak. A célpéldányban $k=n$, ennyi jelölt kell az összes eredeti csúcs kiszínezéséhez. A csúcsazonosítókkal együtt a létrehozás és a kiírt példány is polinomiális.
+
+</Block>
+
+### A színezési redukció bizonyítása
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-06">
+
+A háromszínű eredeti színezésből minden csúcshoz az ő színét jelölő új csúcsot választjuk. Egy csoportból csak egyet választunk, szomszédos eredeti csúcsok pedig külön színt kapnak, így a kiválasztottak között nincs él. Fordítva minden csoportból legfeljebb egy jelölt fér be egy független halmazba. Legalább $n$ választásnál ezért minden csoportból pontosan egyet kaptunk. A megadott színek helyesek, mert egy szomszédos, azonos színű párhoz tartozó két jelöltet összekötöttünk.
+
+</Block>
+
+<Reveal title="Jelöltek az eredeti háromszögön">
+Legyenek az eredeti csúcsok a, b és c. A kilenc új csúcsból a1, b2 és c3 választható. A megoldást visszaolvasva a színe 1, b színe 2, c színe 3. Az a1, b1, c2 hármas elbukik, mert az eredeti a–b él színütközést ad az a1 és b1 között.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-07">
+
+A helyesség és a méret bizonyítja, hogy a háromszínezhetőség Karp-redukálható a függetlenhalmaz-problémára. A függetlenhalmaz-kérdésnek van rövid tanúja, és az ismert NP-teljes háromszínezhetőségről kapott redukció NP-nehézséget ad.
+
+</Block>
+
+### Független halmazból klikk
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-08">
+
+A komplementer gráf csúcshalmaza az eredeti, és két különböző csúcs között pontosan akkor van éle, ha az eredetiben nincs. A redukció csak a gráfot cseréli a komplementerére, a $k$ küszöb változatlan. Minden kiválasztott párra ugyanaz a feltétel válik igazzá az új gráfban, mert az eredeti hiányzó él az új gráfban meglévő él. A kiválasztott halmaz emiatt független az eredeti gráfban pontosan akkor, ha klikk a komplementerben.
+
+</Block>
+
+<Reveal title="A három levél ugyanaz a tanú">
+Az x középpontú csillagban az x–p, x–q, x–r élek vannak. A p, q, r levelek függetlenek. A komplementerben p–q, p–r és q–r alkot háromszöget, x izolált. A három csúcs ugyanaz maradt, csak az élek változtak.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-09">
+
+Az átalakítás minden párt legfeljebb egyszer vizsgál meg, ezért $O(n^2)$ párvizsgálat elég. Mivel a forrás NP-teljes, a klikk NP-nehéz, a tanúellenőrzéssel pedig NP-teljes.
+
+</Block>
+
+<SourceLink id="algel-bme-np-grafos">BME Algoritmuselmélet. Színezési jelöltek és komplementergráfos redukció.</SourceLink>
+
+<SourceLink id="algel-mit-klikk">MIT 6.045J. A klikk mint küszöbös döntési probléma.</SourceLink>
+
+### Hamilton-problémák és részgráfok
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-10">
+
+A Hamilton-út pontosan egyszer érinti az összes csúcsot. A Hamilton-kör e sorrend végéről visszalép a kiinduló csúcsba. A tanú a teljes csúcssorrend. Ellenőrizzük a különbözőséget, a szükséges éleket, körnél a záró élt, előírt végpontoknál az első és utolsó csúcsot. A Hamilton-kör és a Hamilton-út NP-teljességét ismert tételként használjuk.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-11">
+
+Az előírt végpontú változat bemenetében a gráf mellett s és t is szerepel. A kérdés olyan Hamilton-út létezése, amely s-nél indul és t-nél ér véget. Ez a döntési változat is NP-teljes.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-12">
+
+Részgráfizomorfizmusnál adott egy G gazdagráf és egy H minta. A tanú injektív csúcsleképezés H-ból G-be. A minta minden élének képe gráfél kell legyen. A gazdagráf további éleit nem használjuk a mintában, de nem kell őket kizárni. Ha a feladat feszített részgráfot kér, a nem-élek képeit is vizsgáljuk. Két teljes gráf izomorfiájánál bijektív leképezés és a szomszédság megőrzése mindkét irányban szükséges.
+
+</Block>
+
+### Miért NP-teljes a részgráfizomorfizmus?
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-13">
+
+A gazdagráf marad az eredeti Hamilton-példány, a mintának pedig annyi csúcsú egyszerű kört írunk ki, ahány csúcs G-ben van. Ha G-ben van Hamilton-kör, ez helyet ad az egész mintának. Ha a minta beágyazható, az injektív képe G összes csúcsát felhasználja, és az élek Hamilton-kört alkotnak. Háromnál kevesebb csúcsú bemenetre rögzített NEM-példányként egy háromszög nélküli utat és háromszögmintát használhatunk.
+
+</Block>
+
+<Reveal title="A négypontos kör elfér a teljes gráfban">
+A négypontos teljes gráfban bármely négy különböző csúcs körsorrendjének négy egymást követő párja, a záró párral együtt, él. A két átlót nem használja a körminta. Ugyanez a minta négypontos útba nem ágyazható be, mert az út körmentes.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-05-bekezdes-14">
+
+A minta lineáris számú gráfelemből áll. A célprobléma tanújának hossza a bemeneti leírás polinomja, és az injektivitás, illetve az élek képe gyorsan ellenőrizhető. Így a Hamilton-körről vett redukció és az ellenőrző együtt adja az NP-teljességet.
+
+</Block>
+
+<SourceLink id="algel-bme-np-grafos">BME Algoritmuselmélet. További nevezetes gráfos NP-teljes döntési problémák.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+- <LessonLink id="bsz2-grafalapok">Irány, elérhetőség, séta, út és kör</LessonLink>
+
+## Hármasokból teljes lefedés
+
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-01">
+
+A 3DH bemenetében három diszjunkt, azonos méretű csoport és egy lista megengedett hármas szerepel. Egy hármas mindegyik csoportból egy elemet használ. A kérdés az, választhatunk-e hármasokat úgy, hogy mindhárom csoport minden eleme pontosan egyszer szerepeljen. Az X3C ugyanezt az egyszeres fedést kéri egyetlen alaphalmazon, amelynek tetszőleges megadott háromelemű részhalmazai választhatók.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-02">
+
+3DH-ban a diszjunkt csoportokat egyetlen U halmazba vonjuk össze, a hármasok sorrendjét pedig elhagyjuk. A tagsági csoport alapján minden elem régi pozíciója visszaállítható. U pontos fedése ezért a 3DH-példány pontos lefedése is. Az egyesítés lineáris számú bejegyzést ír ki. Mindkét feladat tanúja a választott hármasok listája. Az ellenőrző megvizsgálja, hogy minden kiválasztott hármas megengedett, és minden elem pontosan egyszer szerepel. X3C-ben hárommal nem osztható alaphalmazméret azonnal NEM-et ad.
+
+</Block>
+
+| Hármas neve | A-csoport | B-csoport | C-csoport |
+| --- | --- | --- | --- |
+| T1 | a₁ | b₁ | c₁ |
+| T2 | a₁ | b₂ | c₂ |
+| T3 | a₂ | b₂ | c₂ |
+| T4 | a₂ | b₁ | c₂ |
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-03">
+
+A három csoportban két-két elem van. Válassz két diszjunkt hármast, majd vizsgáld meg ugyanazt a példát T3 nélkül.
+
+</Block>
+
+<Reveal title="Az IGEN és a NEM fedés ellenőrzése">
+T1 és T3 diszjunkt, együtt mind a hat elemet lefedi. T3 törlése után c₁-et csak T1 fedi. T1 és T2 az a₁-en, T1 és T4 a b₁-en ütközik. Minden elem megmaradt legalább egy hármasban, de két diszjunkt hármas már nem választható.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-04">
+
+A 3DH NP-teljességét ismert tételként használjuk. Az átalakításból X3C NP-nehézsége, az ellenőrzőből NP-tagsága következik. Két csoportból választott párok esetén páros gráf teljes párosítása adódik, és az egyetlen alaphalmazon párokkal végzett pontos fedés is általános gráf teljes párosításává alakítható. Ezek a párváltozatok P-beliek.
+
+</Block>
+
+<SourceLink id="algel-bme-np-lefedes">BME Algoritmuselmélet. Pontos fedés hármasokkal és az NP-tagság ellenőrzése.</SourceLink>
+
+### Részhalmazösszeg, partíció és hátizsák
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-05">
+
+Részhalmazösszegnél pozitív egészek indexelt listájából kérünk pontosan T összegű választást. Azonos értékű elemek külön előfordulások. Partíciónál minden előfordulást használunk, és két azonos összegű részbe osztjuk a listát. Páratlan összeg esetén a partíció válasza rögtön NEM. A 0/1 hátizsáknál minden tárgyhoz tartozik súly és érték. A kiválasztott tárgyak összsúlya nem haladhatja meg a kapacitást, az összértéknek pedig legalább az előírt küszöbnek kell lennie. Egy tárgy egyszer vehető be.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-06">
+
+Mindegyiknél n kiválasztási bit elegendő a tanúhoz. A bitvektorból bináris összeadás után ellenőrizhető a pontos célösszeg vagy a két korlát. A részhalmazösszeg és a partíció NP-teljessége ismert.
+
+</Block>
+
+<Reveal title="Részhalmazösszegből 0/1 hátizsák">
+Minden aᵢ számból készítsünk egy tárgyat, amelynek súlya és értéke egyaránt aᵢ. A kapacitás és a megkövetelt érték is T. Ugyanannak az összegnek egyszerre kell legfeljebb T-nek és legalább T-nek lennie. Így a két példány válasza egyezik, és az átalakítás csak megkettőzi a bemeneti számokat. A 2, 4, 7 listán és T=9-nél a 2 és a 7 együtt éppen megfelel.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-07">
+
+A redukció és a hátizsák-ellenőrző együtt adja a döntési változat NP-teljességét. A törtrészekre bontható vagy ismételten választható tárgyak más megengedett megoldásokat adnának.
+
+</Block>
+
+### Ládapakolás mint döntési probléma
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-08">
+
+Adott $0<s_i\le1$ méretű, nem darabolható tárgyak listája és k láda. Minden láda kapacitása 1. Az a kérdés, minden tárgy elhelyezhető-e legfeljebb k ládában. A tanú egy ládaazonosító tárgyanként. Ellenőrizni kell a felhasznált ládák számát és a racionális méretek ládánkénti összegét. A törtek pontos, bináris aritmetikájához is polinomiális bitköltség elég.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-09">
+
+A PARTÍCIÓ pozitív egész listájának legyen S az összege. Az üres listához biztos IGEN-példányként egy egységnyi tárgyat adunk két ládával. Ha valamelyik elem S felénél nagyobb, két ládához három 1 méretű tárgyat adunk, ami biztos NEM-példány. Egyébként minden aᵢ méretét $2a_i/S$ értékre skálázzuk, és két ládát használunk. Az összméret 2, ezért a két ládába féréshez mindkettőnek pontosan tele kell lennie. Ez ugyanazt a választást kéri, mint az egyenlő összegű partíció. A racionális számokat polinomiális hosszban írjuk le, ezért a döntési ládapakolás már két láda esetén NP-teljes.
+
+</Block>
+
+<Reveal title="A 2-es összméret még kevés">
+A 2/3, 2/3, 2/3 tárgyak összmérete 2, de két tárgy bármelyik ládát túltölti. A kétláda-válasz NEM. A 3/5, 2/5, 1/2, 1/2 tárgyméretekhez két pontosan teli láda készíthető a felsorolás egymást követő párjaiból.
+</Reveal>
+
+### Egész értékű programozás
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-10">
+
+Itt nemnegatív egész változókkal kell teljesíteni lineáris korlátokat és egy K alsó célértéket.
+
+</Block>
+
+$$
+Mx\le b,\qquad c^\mathsf{T}x\ge K,\qquad x\in\mathbb{Z}_{\ge0}^n.
+$$
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-11">
+
+Független halmazt úgy kódolunk, hogy csúcsonként egy egész változó áll rendelkezésre 0 és 1 között. Minden u–v élre $x_u+x_v\le1$, a cél pedig az összes változó összegére legalább k. Az 1-ek kiválasztott csúcsai éppen a legalább k elemű független halmazt adják.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-12">
+
+A konkrét vektort behelyettesítéssel ellenőrizhetjük. A teljes egészértékű probléma NP-tagságához ezen felül azt is tudni kell, hogy megoldható példányhoz van polinomiális bithosszú tanú. Ez ismert tétel, és a függetlenhalmaz-kódolással együtt NP-teljességet ad.
+
+</Block>
+
+<Reveal title="Az egész és a tört megoldás eltérése">
+A háromszög függetlenhalmaz-kódolásában az 1/2, 1/2, 1/2 vektor teljesíti az élkorlátokat és 3/2 az összege. Egészértékű változóknál legfeljebb egy koordináta lehet 1. A lineáris relaxáció ezért felső korlát, amely eltérhet az egész optimumtól.
+</Reveal>
+
+<SourceLink id="algel-ilp-papadimitriou">Papadimitriou. Az egészértékű programozás és a rövid tanú.</SourceLink>
+
+### Pszeudopolinomiális idő és NP-teljesség
+
+<Block id="algel-bonyolultsagelmelet-06-bekezdes-13">
+
+A kapacitás szerint indexelt hátizsáktábla $O(n(B+1))$ állapotot használ. $B=2^b$ kapacitás binárisan $b+1$ bites, mégis $2^b+1$ oszlop adódik. Az állapotszám a kapacitás értékében polinomiális, a bitjeinek számában viszont ez már lehet exponenciális. Egy algoritmus ilyen felső korlátja a teljes feladatra nem jelent alsó korlátot. A döntési változat NP-teljességéhez külön redukció kellett.
+
+</Block>
+
+<SourceLink id="algel-bme-np-gyakorlat-harmas">BME Algoritmuselmélet. Megnevezett NP-teljes döntési feladatok és modelljeik.</SourceLink>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
+- <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+
+## Döntőalgoritmusból optimumérték
+
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-01">
+
+Ha ismert az optimális érték, közvetlenül összevethető a döntési küszöbbel. Független halmaz esetében az optimum legfeljebb n. Rögzített G mellett minden kisebb küszöb is IGEN, ha egy nagyobb küszöbre már IGEN a válasz. A döntőt ezért felhasználhatjuk a legnagyobb IGEN küszöb bináris kereséséhez.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-02">
+
+Legyen az alapgráf az a–b–c–d–e ötpontos út. A 0 jó alsó korlát, a 6 biztosan NEM. Mindig egész középpontot próbálunk, lefelé kerekítve. Az alsó korlát igazolása IGEN, a felsőé NEM, és a keresés akkor kész, amikor szomszédosak.
+
+</Block>
+
+| Lekérdezett k | Válasz | Új IGEN alsó korlát | Új NEM felső korlát |
+| --- | --- | ---: | ---: |
+| 3 | IGEN | 3 | 6 |
+| 4 | NEM | 3 | 4 |
+
+<Reveal title="Két döntőhívás és az optimum">
+Mivel a 3-as küszöb még IGEN és a következő egész küszöb már NEM, a maximum 3. Az érték kiszámításához nem kellett tudni, melyik három csúcs alkotja a halmazt.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-03">
+
+$n+1$ esetből $O(\log(n+1))$ döntőhívás elég. Általános egész célértéknél ismert véges korlátokra és monoton küszöbkérdésre van szükség. Ha a két határ bináris hossza a bemenet polinomja, a köztük lévő tartomány logaritmusában vett hívásszám is polinomiális.
+
+</Block>
+
+### Döntőalgoritmusból konkrét független halmaz
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-04">
+
+A következő eljárás IGEN kezdőpéldányt igényel. $H$ a megmaradt gráf, $S$ a már kiválasztott csúcsok halmaza, $k$ a még szükséges elemszám. $N[v]$ tartalmazza v-t és az összes aktuális szomszédját.
+
+</Block>
+
+```text
+TANÚ(G, k, D)
+  H ← G, S ← üres halmaz
+  amíg k pozitív:
+    válassz egy v csúcsot H-ból
+    ha D(H v nélkül, k) = IGEN:
+      töröld v-t H-ból
+    különben:
+      add v-t S-hez
+      töröld az N[v] csúcsait H-ból
+      k ← k−1
+  add vissza S-t
+```
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-05">
+
+A keresés során a maradék H-ban létezik a még keresett méretű független halmaz, és H egyik csúcsa sem szomszédja S elemének. Ha v nélkül is IGEN marad, elég v-t törölni. Ha NEM, akkor minden megfelelő választásnak tartalmaznia kell v-t. Ilyenkor v-t felvesszük, a szomszédai pedig kiesnek. A még szükséges elemszám eggyel csökken, és az invariáns fennmarad.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-06">
+
+Most ismét az ötpontos útból indulunk és három csúcsot keresünk. Válaszd első jelöltnek b-t, hogy legyen példa puszta törlésre is.
+
+</Block>
+
+<Reveal title="Első hívás – b törölhető">
+A b nélküli gráfban megmarad a, c, d, e. Az a, c, e halmaz adott, így a 3-as küszöb továbbra is IGEN. B-t töröljük, S üres marad.
+</Reveal>
+
+<Reveal title="Második hívás – a felveendő">
+A jelenlegi gráfból a-t törölve a háromcsúcsú c–d–e út marad, amelyben a legnagyobb független halmaz mérete 2. Ez NEM a 3-as küszöbre. A-t felvesszük. Jelenleg nincs szomszédja, ezért csak a tűnik el, és már két csúcsot keresünk.
+</Reveal>
+
+<Reveal title="A két utolsó csúcs kiválasztása">
+C nélkül d és e között megmarad az él, tehát a kettes küszöb NEM. C-t felvesszük, C-t és d-t töröljük. Az egyedül maradt e nélkül az egyes küszöb is NEM. E-t felvesszük, így az optimális a, c, e halmazt kapjuk.
+</Reveal>
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-07">
+
+Minden hívás után legalább egy csúcs kiesik, ezért legfeljebb n hívás kell az érték megtalálása után. A következő kérdés a korábbi válasz függvénye. Ez adaptív döntőhasználat, míg a Karp-redukció egyetlen célpéldányt számít ki.
+
+</Block>
+
+<SourceLink id="algel-purdue-onredukcio">Purdue CS580, a keresési feladat visszavezetése a döntési változatra.</SourceLink>
+
+### Rögzített paraméter és speciális gráfok
+
+| Bemeneti kérdés | Eredmény |
+| --- | --- |
+| Van-e ötcsúcsú klikk? | Legfeljebb $n^5$ jelölt, a kitevő rögzített, így P-beli. |
+| Van-e k-csúcsú klikk, k a bemenet része? | NP-teljes, az $n^k$ felsorolás nem ad rögzített fokú polinomiális korlátot. |
+| Van-e ötpontos egyszerű kör? | Öt csúcs sorrendjeit próbáljuk, $O(n^5)$ jelölt. |
+| Van-e Hamilton-kör? | A szükséges hossz az összes csúcs számától függ. A döntési probléma NP-teljes. |
+| Színezhető-e három színnel? | A színek száma rögzített, azonban minden csúcsra választunk egyet. A döntési probléma NP-teljes. |
+
+<Block id="algel-bonyolultsagelmelet-07-bekezdes-08">
+
+Síkgráfban nem fér el ötpontos klikk, mert az ötpontos teljes gráf nem síkbarajzolható. Ha a bemenetről garantált, hogy síkgráf, négy fölötti küszöbre rögtön NEM a válasz. A kisebb küszöbökre legfeljebb négycsúcsú halmazokat vizsgálunk polinomiális időben. Ez az eredmény a korlátozott bemeneti családra vonatkozik.
+
+</Block>
+
+<SourceLink id="algel-mit-komplexitas">MIT 6.046J. Döntési és keresési problémák, polinomiális orákulumhasználat.</SourceLink>
+
+#### Konstans elemszám és konstans kihagyás
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Rögzített korlát" variant="highlight">Rögzített korlát</Term>. Írd le, mi rögzített. Ha kevés elemet keresel, felsorolhatsz. Ha csak kevés elem maradhat ki, a megoldás szerkezetét még meg kell találni.
+
+</Callout>
+
+<Block id="algel-optimumertek-konstans-korlatai">
+
+Ha egy műszercsomagban legfeljebb három elemet választhatunk, a súly- és értékkorlátot $\sum_{j=0}^3\binom{n}{j}=O(n^3)$ választásra ellenőrizzük. A binárisan tárolt számok összeadása és összehasonlítása polinomiális a leírt hosszukban, így a feladat P-beli, tehát NP-beli is. Ha egy rögzített méretű független halmazt keresünk és kevés élt törölhetünk, ugyanígy a rögzített méretű csúcshalmazokat járjuk be. Egy jelölt pontosan akkor jó, ha legfeljebb a megengedett számú belső éle van.
+
+Másik eset, hogy egy körnek legfeljebb két csúcsot szabad kihagynia. Ez a korlát nem teszi röviddé a keresett kört. A Hamilton-körből redukálunk. Egy $n$ csúcsú bemenethez adjunk két izolált csúcsot. A közel teljes körnek legalább $n$ csúcsot kell érintenie, az izoláltak kimaradnak, tehát pontosan egy eredeti Hamilton-kört kell megtalálnia. A tanú egy egyszerű kör, amely polinomiális időben ellenőrizhető. Így ez az állandó kihagyási korlát mellett is NP-teljes.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+- <LessonLink id="bsz2-algel-szamlalas">Összegek, felezés, logaritmus és leszámlálás</LessonLink>
+
+## Elágazás és korlátozás. Maximális független ponthalmaz
+
+
+### Mit tárol egy keresési állapot?
+
+<Block id="algel-branch-and-bound-bekezdes-01">
+
+Egy független ponthalmazban nincs két szomszédos csúcs. A **maximum méretű** halmaz a lehető legtöbb csúcsot tartalmazza. A **tovább nem bővíthető** halmazhoz egyetlen csúcsot sem tudunk hozzáadni, de egy másik halmaz lehet nála nagyobb.
+
+</Block>
+
+<Block id="algel-branch-and-bound-bekezdes-02">
+
+Legyen $S$ az eddig kiválasztott csúcsok halmaza, $P$ pedig a még szabad jelölteké. $P$ egyetlen csúcsa sem szomszédos $S$-beli csúccsal. Egy $v\in P$ kiválasztásakor két eset fedi le az összes folytatást.
+
+</Block>
+
+| Döntés | Kiválasztott csúcsok | Megmaradó jelöltek |
+|---|---|---|
+| Befoglaljuk $v$-t | $S\cup\{v\}$ | $P\setminus(\{v\}\cup N(v))$ |
+| Kizárjuk $v$-t | $S$ | $P\setminus\{v\}$ |
+
+Az előadás a nagy fokú csúcs választását és a legfeljebb másodfokú részgráf gyors lezárását is bemutatja. A következő példában a már megtalált megoldást felső korláttal vetjük össze. <SourceLink id="algel-elagazas-bme">BME előadás az elágazásról és korlátozásról</SourceLink>
+
+### Hogyan számolunk felső korlátot?
+
+<Block id="algel-branch-and-bound-bekezdes-03">
+
+A $P$-n belüli bármely $q$ darab páronként csúcsdiszjunkt él mindegyike legalább egy kihagyott csúcsot kényszerít. A kihagyott csúcsok különböznek, ezért a részfából elérhető méret felső korlátja
+
+</Block>
+
+$$
+U(S,P)=|S|+|P|-q.
+$$
+
+<Block id="algel-branch-and-bound-bekezdes-04">
+
+A már ismert független halmaz mérete $L$. Ha $U\le L$, a részfa nem adhat jobb eredményt. Egy optimális halmaz megtalálásához az egyenlőség is elegendő a levágáshoz. Ha az összes holtversenyes megoldásra szükségünk van, az $U=L$ ágon is tovább kell keresni.
+
+</Block>
+
+### Mintafeladat. Hét csúcs és négy él
+
+<Block id="algel-branch-and-bound-bekezdes-05">
+
+A csúcsok $a,b,c,d,e,f,g$. Az élek $ab,ac,ad,ef$. Az $a$ csúcsnak három levele van, $e$ és $f$ külön élt alkot, $g$ izolált. Induljunk a tovább nem bővíthető $\{a,e,g\}$ halmazból, így $L=3$. Elsőként $a$-ról döntsünk.
+
+</Block>
+
+<Diagram kind="mermaid" title="Keresési fa felső korlátokkal" description="A gyökérben az ismert megoldás 3. Az a-t tartalmazó ág felső korlátja 3, ezért lezárható. Az a-t kizáró ág felső korlátja 5. Ebben az e-t tartalmazó ág eléri az 5-öt, utána az e-t kizáró ág is lezárható 5-ös korláttal." code={"flowchart TD\n  Start[\"Eddigi legjobb: 3\"] --> YesA[\"a bent · U = 3\"]\n  Start --> NoA[\"a kint · U = 5\"]\n  YesA --> CutA[\"Lezárva\"]\n  NoA --> YesE[\"e bent · talált méret: 5\"]\n  NoA --> NoE[\"e kint · U = 5\"]\n  NoE --> CutE[\"Lezárva az új legjobb mellett\"]"} />
+
+<Reveal title="1. lépés – befoglaljuk a csúcsot">
+
+$S=\{a\}$, $P=\{e,f,g\}$. Az $ef$ él miatt $q=1$, ezért $U=1+3-1=3$. Ez az ág legfeljebb eléri az ismert méretet, így levágható. A $b,c,d$ csúcs az $a$-val való szomszédsága miatt már a jelöltek közül kiesett.
+
+</Reveal>
+
+<Reveal title="2. lépés – kizárjuk a csúcsot">
+
+$S=\varnothing$, $P=\{b,c,d,e,f,g\}$. Továbbra is csak az $ef$ él ad levonást. Így $U=0+6-1=5>3$. Érdemes folytatni. Ágaztassunk el $e$ szerint.
+
+</Reveal>
+
+<Reveal title="3. lépés – új legjobb megoldást találunk">
+
+Ha befoglaljuk $e$-t, $f$ kiesik, és a $P=\{b,c,d,g\}$ jelöltek között nem marad él. Az összes jelöltet hozzávéve $\{b,c,d,e,g\}$ adódik, így $L=5$. Ez eléri az $a$ kizárása után számolt felső korlátot.
+
+Ha kizárjuk $e$-t, az öt megmaradt jelölt korlátja $U=5$. Ezt az ágat is lezárhatjuk, mert már van ötelemű megoldásunk. A $\{b,c,d,f,g\}$ halmaz ugyanakkora, ezért az összes optimum felsorolásakor ezt az ágat is vizsgálnánk.
+
+</Reveal>
+
+### Mitől helyes, és mennyi ideig futhat?
+
+<Block id="algel-branch-and-bound-bekezdes-06">
+
+A két döntés lefedi az összes lehetőséget. A levágott részfák mindegyikében a független halmazok valódi mérete legfeljebb a kiszámított $U$. Az aktuális $L$ mindig megvalósítható és csak nő, ezért a korábbi levágások akkor is érvényesek, ha később javítunk az eredményen. A példában a kezdeti 3-ról 5-re javult a megoldás, és egyik lezárt ág sem adhat 5-nél nagyobbat.
+
+</Block>
+
+<Block id="algel-branch-and-bound-bekezdes-07">
+
+Nagy fokú, $d$ szomszédú csúcsnál a kizárás egy jelöltet vesz el, a befoglalás legalább $d+1$ jelöltet. Ha a vizsgált ágakon $d\ge3$, a részállapotok számát a $T(n)\le T(n-1)+T(n-4)+1$ összefüggés korlátozza az elágazó lépésekben. A módszer a teljes felsorolásnál sokkal kevesebb ágat vizsgálhat, de általános esetben a futásidő továbbra is lehet exponenciális.
+
+</Block>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+- <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
+
+## Közelítő algoritmusok. Független élek, ládapakolás és utazóügynök
+
+
+### Melyik irányban ad garanciát a közelítés?
+
+A közelítő algoritmus megengedett megoldást ad. Minimalizálásnál a kétszeres garancia $\mathrm{OPT}\le A\le 2\mathrm{OPT}$, ahol $A$ az algoritmus eredménye. Maximalizálásnál a félgarancia $\mathrm{OPT}/2\le A\le\mathrm{OPT}$. A garancia minden megfelelő bemenetre érvényes. Egy konkrét bemeneten az eredmény lehet jobb a garanciánál. <SourceLink id="algel-kozelites-tematika">BME záróvizsga-tematika</SourceLink>
+
+### 1. Független élek. Mohó párosítás
+
+<Block id="algel-approximation-bekezdes-01">
+
+A feladat egy irányítatlan gráfban minél több olyan él kiválasztása, amelyeknek páronként nincs közös végpontja. A mohó algoritmus végigmegy az éleken, és felveszi az élt, ha mindkét végpontja szabad. Az eredmény tovább nem bővíthető párosítás. A futásidő élbeolvasással és egy foglaltsági tömbbel $O(|V|+|E|)$.
+
+</Block>
+
+<Block id="algel-approximation-bekezdes-02">
+
+**Bizonyítás.** Egy optimális párosítás minden éle hozzáér legalább az egyik kiválasztott élhez, különben az él szabadon hozzáadható lett volna. Egy kiválasztott él két végpontján összesen legfeljebb két optimális él lehet. Az optimális éleket rendeljük egy hozzájuk érő kiválasztott élhez. Ekkor $|M^\ast|\le 2|M|$.
+
+</Block>
+
+<Reveal title="Számold ki a négycsúcsú út mohó párosítását">
+
+Az út élei $ab,bc,cd$. Ha a bejárási sorrend $bc,ab,cd$, az algoritmus $bc$-t választja. Ezután $ab$ és $cd$ foglalt végponthoz ér, így az eredmény egy él. Az optimum $\{ab,cd\}$, és négy csúcsból legfeljebb két független él választható. Az eredmény aránya $1/2$, tehát a garancia éles. Az $ab,bc,cd$ sorrend ugyanezen a bemeneten két élt ad.
+
+<Diagram kind="mermaid" title="A négycsúcsú út mohó párosítása" description="Az a, b, c és d csúcsok ebben a sorrendben alkotnak utat. A mohó algoritmus a középső, bc élt választja. Ezzel mindkét szélső élt kizárja." code={"flowchart LR\n    A((a)) --- B((b))\n    B ---|mohó választás| C((c))\n    C --- D((d))"} />
+
+</Reveal>
+
+### 2. Ládapakolás. First Fit és csökkenő sorrend
+
+<Callout kind="definition" title="Melyik ládát vizsgáljuk először?">
+
+A kapacitás egységnyi, a tárgyak mérete $0<s_i\le1$. A cél a ládák számának minimalizálása. A <Term name="First Fit" variant="highlight">First Fit</Term> mindig a legkisebb sorszámú olyan ládába teszi a következő tárgyat, amelybe még befér. Akkor nyit új ládát, ha az összes korábbi túl tele van. A **First Fit Decreasing** előbb nem növekvő sorrendbe rendezi a tárgyakat, majd ugyanezt az elhelyezést végzi. <SourceLink id="algel-kozelites-bme">BME előadás a közelítő algoritmusokról</SourceLink>
+
+</Callout>
+
+#### Próbáld ki ugyanazt a bemenetet két sorrendben
+
+<Block id="algel-approximation-bekezdes-03">
+
+A gyakorlóban tízzel skáláztuk a méreteket. Így a láda kapacitása 10, a tárgyak mérete 4, 4, 6 és 6. A sorrend cseréje előtt tippeld meg, hogy a két 6-os tárgy mellé marad-e hely a 4-eseknek.
+
+</Block>
+
+<BinPackingLab client:visible />
+
+<Reveal title="Kövesd a négy tárgy pakolását">
+
+A méretek sorrendje $0{,}4;\ 0{,}4;\ 0{,}6;\ 0{,}6$. Az első két tárgy együtt $0{,}8$-ra tölti az első ládát. A két $0{,}6$ méretű tárgy külön ládába kerül, így a First Fit három ládát használ. Rendezve mindkét $0{,}6$ méretű tárgy mellé kerül egy $0{,}4$ méretű. Két láda elegendő, és a $2$ összméret miatt kettőnél kevesebb lehetetlen. A két eredmény aránya az optimumhoz $3/2$, illetve $1$.
+
+</Reveal>
+
+<Block id="algel-approximation-bekezdes-04">
+
+**Bizonyítás.** A végső pakolásban bármely két különböző láda össztöltöttsége nagyobb mint $1$. Ha az összeg legfeljebb $1$ volna, a későbbi láda első tárgya annak idején elfért volna a korábbiban. Legyen $B$ a felhasznált ládák száma, $W=\sum_i s_i$ pedig az össztöltöttség. A ládákat párosítva $W>\lfloor B/2\rfloor$ adódik nem üres bemenetre. Ebből $B\le\lceil2W\rceil$. Mivel $\mathrm{OPT}\ge\lceil W\rceil$:
+
+</Block>
+
+$$
+B\le \lceil 2W\rceil\le2\lceil W\rceil\le2\,\mathrm{OPT}.
+$$
+
+<Block id="algel-approximation-bekezdes-05">
+
+A bizonyítás bármely bemeneti sorrendre, így a rendezett változatra is érvényes. Az előadás külön, erősebb becsléseket is megad mindkét algoritmusra. A ládák egyszerű lineáris keresésével az elhelyezés futásideje $O(n^2)$.
+
+</Block>
+
+<Block id="algel-approximation-bekezdes-06">
+
+Üres bemenetre egyik eljárás sem nyit ládát. Ekkor az algoritmus és az optimum egyaránt 0 ládát használ, így a kétszeres egyenlőtlenség közvetlenül teljesül.
+
+</Block>
+
+### 3. Metrikus utazóügynök. A feszítőfa megduplázása
+
+<Block id="algel-approximation-bekezdes-07">
+
+A teljes, irányítatlan gráf távolságaira teljesül a háromszög-egyenlőtlenség. A cél a legrövidebb Hamilton-kör. Az euklideszi távolság ennek egy esete. Keressünk minimális feszítőfát, duplázzuk meg az éleit, majd járjuk be Euler-körsétával. A csúcsokat az első előfordulásuk sorrendjében tartjuk meg, végül visszatérünk a kezdőcsúcsba.
+
+</Block>
+
+<Reveal title="Rövidítsd le az Euler-körsétát a téglalapon">
+
+Legyen $A=(0,0)$, $B=(4,0)$, $C=(4,3)$, $D=(0,3)$. A függőleges oldalak hossza $3$, a vízszinteseké $4$, az átlóké $5$. Egy minimális feszítőfa élei $AD,AB,BC$, összsúlya $10$. A megduplázott fán az $A,D,A,B,C,B,A$ körséta hossza $20$.
+
+Az első előfordulásokat megtartva $A,D,B,C,A$ marad. A súly $3+5+3+5=16$. Az $A,B,C,D,A$ kerület $14$ hosszú és optimális. Négy élből a két legolcsóbb $3$-as és a két következő $4$-es súly összege $14$, így ennél rövidebb kör nem lehet. A kapott arány $16/14=8/7$.
+
+</Reveal>
+
+<Reveal title="Ugyanaz a megduplázott fa más bejárással">
+Az A–B–C–B–A–D–A Euler-körséta ugyanezt a megduplázott fát járja be. Az első előfordulások alapján A–B–C–D–A adódik, most $4+3+4+3=14$ költséggel. A két bejárásnak azonos az Euler-körséta súlya, a rövidítés után azonban különbözhet a Hamilton-kör költsége.
+</Reveal>
+
+<Block id="algel-approximation-bekezdes-08">
+
+**Bizonyítás.** Egy optimális körből bármelyik élt elhagyva feszítőutat kapunk. A minimális feszítőfa súlya ezért legfeljebb $\mathrm{OPT}$. Az Euler-körséta a fa súlyának kétszerese, az átlépések pedig a háromszög-egyenlőtlenség miatt nem növelik az út hosszát. Így a végső kör legfeljebb $2\mathrm{OPT}$.
+
+</Block>
+
+<Reveal title="Miért számít a háromszög-egyenlőtlenség?">
+
+Az általános, nem metrikus utazóügynök-problémán az átlépés megdrágíthatja az utat. Sőt, egy rögzített $\rho$ szorzójú polinomiális közelítés eldöntené a Hamilton-kör létezését. Egy $n$ csúcsú gráf eredeti élei kapjanak $1$-es súlyt, a teljes gráf többi éle $M>\rho n$ súlyt. Ha van Hamilton-kör az eredeti gráfban, a közelítő eredmény legfeljebb $\rho n$. Ha nincs, minden kör tartalmaz $M$ súlyú élt. Ezért a két eset az eredmény súlyából elkülöníthető. Rögzített $\rho$ esetén általános konstansszorzós garancia csak akkor lehetséges, ha $\mathrm{P}=\mathrm{NP}$.
+
+</Reveal>
+
+### BSz2-előismeretek
+
+- <LessonLink id="bsz2-kruskal">Minimális feszítőfa és a csere érve</LessonLink>
+- <LessonLink id="bsz2-parositas-hall">Párosítás, javítóút és Hall feltétele</LessonLink>
+- <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
+
+## Ellenőrző feladatok
+
+
+### Önellenőrző feladatok I. Fogalmak
+
+#### Tanú és bemenethossz
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-01">
+
+Adj rövid IGEN-tanút egy összetett számhoz, egy Hamilton-körhöz és egy megadott kapacitású és értékküszöbű 0/1 hátizsákhoz. Mihez viszonyítod a tanú és az ellenőrzés költségét?
+
+</Block>
+
+<Reveal title="Megoldás – három külön tanú">
+Összetett számhoz egy 1-nél nagyobb, a számnál kisebb osztót adunk. Hamilton-körhöz az összes csúcs körsorrendjét, hátizsákhoz tárgyanként egy kiválasztási bitet. Az ellenőrzés a teljes bináris bemenet hosszában polinomiális. Egy jelöltet vizsgálunk, annak elutasítása még nem igazolja a NEM választ.
+</Reveal>
+
+#### A redukció iránya
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-02">
+
+A már ismert A feladat NP-teljes. Mit ad hozzá az A-ból B-be vezető Karp-redukció B besorolásához? Mit tudnál, ha csak B-ből A-ba lenne redukciód?
+
+</Block>
+
+<Reveal title="Megoldás – a nyíl kiindulópontja">
+A-ból B-be vezetve B NP-nehéz, a teljességhez B NP-tagságát is meg kell adni. A B-ből A-ba vezető redukció B NP-tagságát igazolhatja A NP-tagsága alapján. A nehézség iránya az ismert nehéz feladatból indul.
+</Reveal>
+
+#### Komplementer és coNP
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-03">
+
+Ha f visszavezeti A-t B-re, adj visszavezetést a két komplementer között. Mit jelent ez, ha B coNP-beli?
+
+</Block>
+
+<Reveal title="Megoldás – ugyanaz a függvény fordított válasszal">
+Az x akkor nincs A-ban, ha f(x) nincs B-ben. Ezért a két komplementer között ugyanez az f működik. Ha B coNP-beli, komplementere NP-beli. Az ellenőrzőt visszahúzhatjuk A komplementerére, tehát A coNP-beli.
+</Reveal>
+
+#### Színezési redukció
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-04">
+
+A háromszín-jelöltes konstrukció eredeti gráfja háromszög. Hány csúcsot és élt írunk ki? Mi a célküszöb?
+
+</Block>
+
+<Reveal title="Megoldás – kilenc jelölt és tizennyolc él">
+A három eredeti csúcs mindegyikéhez egy jelöltháromszög tartozik, ez 9 csúcs és 9 csoporton belüli él. A három eredeti élhez további 9 színütközési él kerül. A küszöb 3. Minden csoportból legfeljebb egy jelölt fér be, ezért a 3 elemes tanú mindhárom eredeti csúcsnak színt ad.
+</Reveal>
+
+#### Döntés és optimum
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-05">
+
+Küszöbös döntővel vizsgálsz egy gráfot. Az igazolt IGEN alsó korlát 4, a biztos NEM felső korlát 9. Lefelé kerekített egész középpontot használva először IGEN, utána NEM válasz érkezik. Mi az optimum?
+
+</Block>
+
+<Reveal title="Megoldás – szomszédos küszöbök">
+Először a 6-os küszöböt kérdezzük és az új alsó korlát 6. Utána a 7-es küszöb NEM, ezért az új felső korlát 7. A két szomszédos korlát között az optimum 6.
+</Reveal>
+
+#### Mi következne a 3SZÍN coNP-tagságából?
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-06">
+
+Tegyük fel, hogy a háromszínezhetőség coNP-beli. Mely osztályok egyenlősége következne?
+
+</Block>
+
+<Reveal title="Megoldás – az NP és a coNP összeérne">
+A háromszínezhetőség NP-teljes, így az NP minden problémája visszavezethető rá. A coNP-tagság visszahúzása megadja, hogy NP részhalmaza coNP-nek. A komplementerekre ugyanez az állítás a fordított tartalmazást adja. Így NP=coNP következne. Ebből önmagában P=NP nem következik az ismert eredmények szerint.
+</Reveal>
+
+### Önellenőrző feladatok II. Konstrukciók
+
+#### Részgráf és feszített részgráf
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-07">
+
+Van-e négycsúcsú kör a négypontos teljes gráfban? Mi változik, ha feszített kör kell? Hogyan használható a körminta Hamilton-kör visszavezetéséhez?
+
+</Block>
+
+<Reveal title="Megoldás – a két átló sorsa">
+A négy csúcs sorba rendezve, a záró élt is használva kört ad. A két átlót egy tetszőleges részgráfból elhagyhatjuk, feszített részgráfként viszont mindkét átlót meg kell tartani. A Hamilton-példány lesz a gazdagráf, a minta pedig annyi csúcsú kör, ahány csúcs az eredeti gráfban van.
+</Reveal>
+
+#### Pontos lefedés
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-08">
+
+Az adott hármasok T1=(a₁,b₁,c₁), T2=(a₁,b₂,c₂), T3=(a₂,b₂,c₂) és T4=(a₂,b₁,c₂). Válassz két diszjunkt hármast, majd vizsgáld meg T3 törlését.
+
+</Block>
+
+<Reveal title="Megoldás – kényszerített első hármas">
+T1 és T3 együtt lefed minden elemet. T3 nélkül c₁ miatt T1-et mindenképpen választani kell. T2 az a₁-en, T4 a b₁-en osztozik T1-gyel, ezért nincs teljes fedés. Az eredmény változatlan, ha a diszjunkt csoportok miatt a hármasok sorrendjét elhagyjuk.
+</Reveal>
+
+#### Kör és színezés
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-09">
+
+Vezesd vissza a Hamilton-kört a legalább k élű egyszerű kör kérdésére. Utána adj háromszínezhetőségből négyszínezhetőségre vezető konstrukciót.
+
+</Block>
+
+<Reveal title="Megoldás – körküszöb és egy új csúcs">
+Az n csúcsú gráfhoz k=n küszöböt adunk. Egy egyszerű kör legfeljebb n élű, így az elfogadott kör minden csúcsot használ. A második redukcióban egy új csúcsot kötünk minden régihez. Az eredeti három szín mellé neki jut a negyedik. Fordítva az új csúcs színe egyik régi csúcson sem használható, ezért a régieken három szín elég.
+</Reveal>
+
+#### Egy szín pontosan egy csúcson
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-10">
+
+Adj polinomiális algoritmust a kérdésre, létezik-e legfeljebb három színnel olyan helyes színezés, amelyben az egyik színt pontosan egy csúcs kapja.
+
+</Block>
+
+<Reveal title="Megoldás – csúcstörlés és kétszínezés">
+Próbáljunk ki minden v csúcsot az egyedüliként használt színhez. Ha a v törlése után maradó gráf kétszínezhető, v kaphat egy külön színt. Minden érvényes színezésben az egyedülálló szín csúcsának elhagyása kétszínezhető gráfot hagy. A költség listás gráfon $O(n(n+m))$. Üres gráfnál nincs jelölt v.
+</Reveal>
+
+#### Egész programozás háromszögön
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-11">
+
+Adj 0/1 változós modellt a háromszög legnagyobb független halmazára. Mi az egész optimum és milyen értéket ad a három 1/2-es koordináta?
+
+</Block>
+
+<Reveal title="Megoldás – az egész és valós érték">
+Minden csúcshoz egy 0/1 változó, az él két végén az összeg legfeljebb 1. Cél a három változó összegének maximalizálása. Minden pár él, így egészértékűen a maximum 1. A három 1/2-es érték mindhárom élkorlátot teljesíti és 3/2 az összege.
+</Reveal>
+
+#### Két láda partícióból
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-12">
+
+A partíció bemenete 2, 3, 5. Készíts két egységkapacitású ládához tartozó célpéldányt, és adj meg egy pakolást.
+
+</Block>
+
+<Reveal title="Megoldás – két pontosan teli láda">
+Az összeg 10, ezért a méretek 2·2/10, 2·3/10 és 2·5/10. Az első kettő együtt 1, az utolsó önmagában 1, így mindkét láda tele. A célméretek számlálójának és nevezőjének bithossza az eredeti kódolás hosszában polinomiális.
+</Reveal>
+
+### Önellenőrző feladatok III. Pontos és közelítő keresés
+
+#### Elágazás és korlátozás
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-13">
+
+Maximumot keresel, és van egy 5 értékű megengedett megoldás. Az egyik ág igazolt felső korlátja 5, a másiké 6. Melyik ágat lehet elvágni, ha csak egy optimális megoldás kell? Mi változik, ha az összes optimumot kéred?
+
+</Block>
+
+<Reveal title="Megoldás – az egyenlő korlát szerepe">
+Az 5-tel korlátos ág nem adhat jobbat az ismert megoldásnál, így elvágható. A 6-os korlátú ágat ebből még nem zárhatjuk le. Ha minden optimális megoldás kell, az 5-ös ág egy másik ugyanolyan jó megoldást is rejthet, ezért az egyenlőségnél nem vágható el automatikusan.
+</Reveal>
+
+#### Három közelítési próba
+
+<Block id="algel-bonyolultsagelmelet-08-bekezdes-14">
+
+Az a–b–c–d útban először a b–c élt vizsgáljuk mohó párosításkor. Az egységkapacitású ládákba 0,4; 0,4; 0,6; 0,6 méretű tárgyakat pakolunk eredeti és csökkenő sorrendben. Metrikus körútnál a minimális feszítőfa súlya 10, az optimális köré 14. Add meg a példabeli párosítás és pakolás arányát, illetve a duplázott fából kapott kör felső korlátját.
+
+</Block>
+
+<Reveal title="Megoldás – fél arány, másfélszeres pakolás és a húszas korlát">
+A párosítás egy élt választ a kétélű optimumhoz képest, így az arány 1/2. A First Fit eredeti sorrendben 3, méret szerint csökkenő sorrendben 2 ládát használ. Az optimum 2, tehát az arányok 3/2 és 1. A megduplázott fa Euler-körsétája 20 súlyú. A rövidítés metrikus súlyozásnál ezt csak javíthatja, így a példában 20 a felső korlát.
+</Reveal>
+
+<Sources>
+
+### Források és a fejezet tanulása
+
+<SourceLink id="algel-zve01-program-2026">BME VIK, a ZVE01 tételcsoport témái.</SourceLink>
+
+<SourceLink id="algel-np-tanu-bme">BME, P és NP osztály.</SourceLink>
+
+<SourceLink id="algel-np-redukcio-bme">BME, NP-teljességi gyakorlat.</SourceLink>
+
+<SourceLink id="algel-bme-np-grafos">BME, nevezetes gráfos visszavezetések.</SourceLink>
+
+<SourceLink id="algel-elagazas-bme">BME, elágazás és korlátozás.</SourceLink>
+
+<SourceLink id="algel-kozelites-bme">BME, közelítő algoritmusok.</SourceLink>
+
+</Sources>
+
+## Fejezetvégi önellenőrzés
+
+
+### Összefoglalás
+
+<Summary>
+
+- A bemenet bitjeit számoljuk. Egy binárisan megadott kapacitás értékében lineáris ciklus a bitszámban exponenciális lehet.
+- NP-ben az IGEN válaszhoz létezik rövid és gyorsan ellenőrizhető tanú.
+- Az NP-nehézségi bizonyítás nyila már ismert nehéz feladatból indul. Az ekvivalencia mindkét irányát igazolni kell.
+- A döntő küszöbválaszai segíthetnek az optimum értékének megkeresésében. Az optimális objektumhoz további kérdésekre lehet szükség.
+- Elágazás és korlátozás csak igazolt korláttal vág le ágat. Közelítésnél az adott bemeneti feltételek mellett a célérték és az optimum aránya a garancia.
+
+</Summary>
+
+### Gondold végig
+
+<Block id="algel-bonyolultsagelmelet-09-bekezdes-01">
+
+Egy minimumkeresésben a legjobb ismert megengedett megoldás értéke 20. Az egyik nyitott ág alsó korlátja 23, a másiké 19. Mit zárhatsz le?
+
+</Block>
+
+<Reveal title="Ellenőrizd az érvelésedet">
+A 23-as ág minden megoldása legalább 23 értékű, így biztosan nem javíthatja a 20-at. A 19-es ágban az igazolt korlát még megengedi a javítást. A 19-es értékből még nem tudjuk, hogy létezik-e azt elérő megoldás.
+</Reveal>
+
+### Szóbeli felkészülés
+
+<ExamExample title="Válaszolj önállóan">
+
+<Block id="algel-bonyolultsagelmelet-09-bekezdes-02">
+
+Miért ad a megduplázott minimális feszítőfa legfeljebb kétszeres költségű kört a metrikus utazóügynök-problémánál?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="A mintaválasz megnyitása">
+Bármely optimális kör egy élét elhagyva feszítőutat kapunk. A minimális feszítőfa súlya ennél legfeljebb ugyanakkora, a megduplázott fa Euler-körsétájának hossza pedig a fa súlyának kétszerese. A már meglátogatott csúcsok átugrása a háromszög-egyenlőtlenség miatt nem növeli a súlyt.
+</Reveal>
+
+### Fejezetvégi kérdések
+
+Próbáld meg fejből, csak utána nyisd le a megoldást.
+
+<ExamExample title="1. kérdés">
+
+Egy NP-feladatnál az ellenőrző elutasít egy megadott rövid tanút. Mi következik az egyetlen elutasításból?
+
+- **a)** Ez a jelölt nem igazolja az IGEN választ.
+- **b)** A példány biztosan NEM.
+- **c)** A probléma biztosan kívül esik NP-n.
+
+<Reveal title="Megoldás · 1. kérdés">
+
+**a) Ez a jelölt nem igazolja az IGEN választ.** Egy IGEN-példányhoz elég egy elfogadott jelölt. Egy rossz jelölt mellett létezhet másik, amelyik elfogadható.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="2. kérdés">
+
+A ismert NP-teljes. A Karp-visszavezetés A-ból B-be vezet. B-ről mit kell még igazolni a teljességhez?
+
+- **a)** B P-beliségét.
+- **b)** B NP-tagságát.
+- **c)** A redukció függvényének megfordíthatóságát.
+
+<Reveal title="Megoldás · 2. kérdés">
+
+**b) B NP-tagságát.** Az A-ból induló redukció már igazolja B NP-nehézségét. B-hez külön rövid tanút és polinomiális ellenőrzőt adunk.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="3. kérdés">
+
+Két diszjunkt hármasnak hat különböző elemet kell lefednie. Ha mindkét választott hármas ugyanazt a b₁ elemet használja, miért bukik meg a tanú?
+
+- **a)** Mert két hármasból sosem lehet hat elemet lefedni.
+- **b)** Mert a hármasokat előbb súly szerint rendezni kell.
+- **c)** B₁ kétszer szerepel, így legfeljebb öt különböző elem fedett.
+
+<Reveal title="Megoldás · 3. kérdés">
+
+**c) B₁ kétszer szerepel, így legfeljebb öt különböző elem fedett.** A pontos fedés minden alapelemhez egyetlen előfordulást enged. A közös elem egy fedetlen elemet eredményez.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="4. kérdés">
+
+A bináris kapacitás 32-ről 64-re nő. Hogyan változik a leírás hossza és B értéke?
+
+- **a)** A leírás egy bittel nő, B kétszeresére nő.
+- **b)** A leírás kétszeresére nő, B csak eggyel nő.
+- **c)** Sem a leírás, sem az érték nem változik.
+
+<Reveal title="Megoldás · 4. kérdés">
+
+**a) A leírás egy bittel nő, B kétszeresére nő.** A 32 alakja 100000, a 64-é 1000000. A jobb oldalra tett nulla megkétszerezi az értéket.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="5. kérdés">
+
+Egy legalább k értéket vizsgáló döntő 6-ra IGEN-t, 7-re NEM-et válaszol. Mennyi a keresett egész optimum?
+
+- **a)** 5
+- **b)** 6
+- **c)** 7
+
+<Reveal title="Megoldás · 5. kérdés">
+
+**b) 6** Az érték legalább 6, de kisebb 7-nél. A két határ szomszédos egész.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="6. kérdés">
+
+Maximalizálásnál már van 5 értékű megoldásunk. Egy ág felső korlátja 5. Mit tehetünk, ha egyetlen optimumot keresünk?
+
+- **a)** Végig kell járni az ágat, mert a korlát nem szigorú.
+- **b)** Az ág biztosan tartalmaz egy 5 értékű megoldást.
+- **c)** Az ág levágható, mert nem adhat 5-nél jobbat.
+
+<Reveal title="Megoldás · 6. kérdés">
+
+**c) Az ág levágható, mert nem adhat 5-nél jobbat.** Az egyenlő felső korlát elég, mert az 5 értékű megoldás már rendelkezésre áll. Minden optimum felsorolásakor az ágban lehet másik tanú.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="7. kérdés">
+
+Az a–b–c–d úton a mohó párosítás először a b–c élt választja. Mennyi a kiválasztott méret aránya az optimumhoz?
+
+- **a)** 1/2
+- **b)** 1
+- **c)** 2
+
+<Reveal title="Megoldás · 7. kérdés">
+
+**a) 1/2** A középső él mindkét szélsőt blokkolja. A két szélső él együtt viszont megengedett és optimális.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="8. kérdés">
+
+First Fit kapacitása 10. Mennyi láda kell a 4, 4, 6, 6 sorrendben, illetve csökkenő sorrendben?
+
+- **a)** Eredetiben 2, csökkenőben 3.
+- **b)** Eredetiben 3, csökkenőben 2.
+- **c)** Mindkét sorrendben 3.
+
+<Reveal title="Megoldás · 8. kérdés">
+
+**b) Eredetiben 3, csökkenőben 2.** Eredeti sorrendben a két 4-es együtt kerül, ezért a 6-osok külön ládát kapnak. Csökkenő sorrendben mindegyik 6-os mellé kerül egy 4-es.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="9. kérdés">
+
+A metrikus utazóügynök-algoritmus az Euler-körséta ismételt csúcsait átugorja. Mi igazolja, hogy ez nem növeli a kör költségét?
+
+- **a)** Az élsúlyok mind egyformák.
+- **b)** Minden csúcs fokszáma eredetileg kettő volt.
+- **c)** A háromszög-egyenlőtlenség.
+
+<Reveal title="Megoldás · 9. kérdés">
+
+**c) A háromszög-egyenlőtlenség.** A közvetlen él metrikus súlya legfeljebb az átugrott út élsúlyainak összege.
+
+</Reveal>
+
+</ExamExample>
+

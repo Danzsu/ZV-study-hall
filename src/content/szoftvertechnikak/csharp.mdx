@@ -1,0 +1,256 @@
+---
+title: "C# tulajdonságok, delegáltak, események és attribútumok"
+n: "02"
+order: 2
+minutes: 24
+objectives: ["Kövesd a setter, a delegáltlista és a reflexió szerepét egy futtatható C#-mintában."]
+---
+
+## Mező és tulajdonság
+
+<Block id="sztech-csharp-bekezdes-01">
+
+A mező értéket tárol. A tulajdonság (property) névvel elérhető olvasási, illetve írási felület: hozzáférői get és set. Támaszkodhat saját mezőre, számított értékre vagy automatikus tárolóra. Setterben ellenőrizhető az invariáns, és a hibás érték visszautasítható a mező módosítása előtt. A value a beállítani kívánt érték. A getter jellemzően gyors és mellékhatásszegény. Az automatikus getter és privát setter kívülről olvasható, belülről módosítható tulajdonságot ad.
+
+</Block>
+
+## Delegált és esemény
+
+A <Term name="Delegált">delegate</Term> típus rögzíti a hívható művelet aláírását. Egy delegált példány statikus metódusra, vagy egy példánymetódusra és annak célobjektumára hivatkozhat. Metóduscsoport vagy megfelelő típusú lambda is hozzárendelhető. Az Action&lt;T> nem ad vissza értéket, a Func&lt;T, TResult> értéket ad vissza. Multicast delegáltnál az összeállított híváslista sorrendjében futnak a kezelők. A listából kivétellel kilépő kezelő a szokásos közvetlen hívásnál megakadályozza a hátralévő hívásokat. Több visszatérő értéket váró elosztóhoz tételes bejárás kell, mert a normál multicast hívás az utolsó sikeres kezelő eredményét adja vissza. <SourceLink id="sztech-m3">[M3]</SourceLink>
+
+A mezőszerű event a delegált tárolását és meghívását a deklaráló típushoz köti. Külső kliens feliratkozhat += művelettel, és leiratkozhat -= művelettel. Szokásos aláírás az EventHandler vagy EventHandler&lt;TEventArgs>. A sender a küldő, az e eseményadat. A C# eseményhívás alapból szinkron, az eseményt kiváltó szálon fut. Tartsd meg a kezelőreferenciát, ha később le akarsz iratkozni. Egy hosszú életű kiadó példánymetódus-delegáltja életben tarthat egy rövid életű feliratkozót. <SourceLink id="sztech-m3">[M3]</SourceLink>
+
+<Callout kind="definition" title="Mi történik, ha az első kezelő kivételt dob?">
+
+Egy <Term name="Delegált" variant="underline">delegált</Term> híváslistájában előbb a naplózás, majd a nézetfrissítés szerepel. Ha a naplózás kivételt dob, és a lista elemeit a hívó egyetlen szokásos multicast hívással indítja el, lefut-e a nézetfrissítés?
+
+</Callout>
+
+<Reveal title="Ellenőrizd a multicast hívást">
+
+A kivétel megszakítja ezt a hívást, a második kezelő nem fut le. Ha a hívó külön-külön kezeli a hibákat, és hiba után is folytatni akarja a listát, a kezelőket egyenként kell meghívnia.
+
+</Reveal>
+
+### Esemény deklarálása, bekötése és kiváltása
+
+<Callout kind="tip" title="Mire figyelj a feladatban?">
+
+<Term name="Esemény" variant="highlight">Esemény</Term>. Oszd három részre a kódválasztást. Ki a feliratkozó, milyen a kezelő aláírása, és melyik típusból váltható ki az esemény?
+
+</Callout>
+
+<Block id="sztech-csharp-esemeny-kodvalasztas">
+
+**Példa.** Egy futásfigyelő az elkészült futás azonosítóját üzenetben továbbítja. Válasszuk ki külön a típus, a deklaráció, a külső bekötés és a kiváltás sorát.
+
+```csharp
+public sealed class RunFinishedArgs : EventArgs
+{
+    public RunFinishedArgs(int runId) => RunId = runId;
+    public int RunId { get; }
+}
+
+public sealed class RunMonitor
+{
+    public event EventHandler<RunFinishedArgs>? Finished;
+
+    public void Complete(int runId)
+    {
+        Finished?.Invoke(this, new RunFinishedArgs(runId));
+    }
+}
+
+// Feliratkozó metódusban
+// monitor.Finished += OnFinished;
+// monitor.Finished -= OnFinished;
+// void OnFinished(object? sender, RunFinishedArgs args) { ... }
+```
+
+A kezelő két paramétere a küldő és a típusos adat. Kívülről a mezőszerű eseményre fel- és leiratkozhatunk. Kiváltani a deklaráló típus kódja tudja. Leszármazottból kiváltható eseménynél az alaposztály például védett kiváltó metódust biztosíthat. A `?.Invoke` egyszer értékeli ki a delegáltat, így egy közben eltűnő utolsó feliratkozó nem okoz nullhivatkozást. A már kiolvasott pillanatképben szereplő kezelő még lefuthat egy ezzel versenyző leiratkozás után. A szinkron kezelők a kiváltó szálon futnak, saját állapotuk szinkronizálása külön kérdés.
+
+<SourceLink id="sztech-mslearn-event">Megvalósítási referencia, C# event</SourceLink>
+
+</Block>
+
+## Attribútum és reflexió
+
+Az attribútum deklaratív metaadat. A forrásban szögletes zárójelben szerepel. Saját attribútumosztály a System.Attribute leszármazottja. Az AttributeUsage szabályozza a lehetséges célokat, az ismételhetőséget és az öröklési szabályt. A fordító a metaadatot az assemblybe írja. A fordító, egy keretrendszer vagy a program <Term name="Reflexió">reflexióval</Term> olvashatja és értelmezheti. Az attribútumhoz kapcsolt szabály a fogyasztóban válik tényleges viselkedéssé. A példa Label attribútuma önmagában nem módosítja a propertyt. <SourceLink id="sztech-m4">[M4]</SourceLink>
+
+## Futtatható példa. Kosár és eseménysorrend
+
+```csharp
+using System;
+
+[AttributeUsage(AttributeTargets.Property)]
+sealed class LabelAttribute : Attribute
+{
+    public readonly string Text;
+    public LabelAttribute(string text) { Text = text; }
+}
+
+sealed class Basket
+{
+    private int count;
+    public event Action<int> CountChanged;
+
+    [Label("Darabszám")]
+    public int Count
+    {
+        get { return count; }
+        set
+        {
+            if (value < 0)
+                throw new ArgumentOutOfRangeException("value");
+            if (value == count) return;
+            count = value;
+            Action<int> handlers = CountChanged;
+            if (handlers != null) handlers(count);
+        }
+    }
+}
+
+static class Program
+{
+    static void Main()
+    {
+        Basket basket = new Basket();
+        Action<int> screen = n => Console.WriteLine("A " + n);
+        Action<int> audit = n => Console.WriteLine("B " + n);
+        basket.CountChanged += screen;
+        basket.CountChanged += audit;
+        basket.Count = 2;
+        basket.Count = 2;
+        basket.CountChanged -= screen;
+        basket.Count = 3;
+        var property = typeof(Basket).GetProperty("Count");
+        var label = (LabelAttribute)Attribute.GetCustomAttribute(
+            property, typeof(LabelAttribute));
+        Console.WriteLine(label.Text);
+    }
+}
+```
+
+<Block id="sztech-csharp-bekezdes-02">
+
+A kimenet négy sora: A 2, B 2, B 3, Darabszám. Az első módosítás után a kezelők már 2-t kapnak. Az ismételt értéknél nincs értesítés. A leiratkozás után a 3-at csak B kapja meg. A végén a program a tulajdonság metaadatából olvassa ki a felirat értékét. A példa egyetlen szálon fut. Többszálú módosításhoz a mező és az értesítési sorrend külön szinkronizációt kíván.
+
+</Block>
+
+<Block id="sztech-csharp-bekezdes-03">
+
+**Gyakori hiba.** Eseményt kiváltani és feliratkozni két külön művelet. A második értékadás elmaradó értesítése ebben a példában az értékegyezést vizsgáló feltétel következménye.
+
+</Block>
+
+<Summary>
+
+A property hozzáférést szabályoz egy logikai értékhez. A delegate típusos hivatkozás egy vagy több hívható műveletre. Az event korlátozza az értesítési felületet a feliratkozásra és leiratkozásra. Az attribútum metaadat, amelyet egy fogyasztó értelmez.
+
+</Summary>
+
+## Típusos visszahívás, eseménylista és attribútum
+
+A property a hozzáférő műveleteken keresztül ad szerződést. Egy csak olvasható propertyhez hívó kódból értéket rendelni fordítási hiba. Egy írható property setterében üzleti érvényességi vizsgálat futhat, és a hibás érték futásidejű kivételt okozhat. Ugyanaz a rendező algoritmus különböző összehasonlító delegáltakat kaphat, például egységár vagy mennyiség szerint rendezhet. Az összehasonlító művelethez a típusos `Comparison<T>` szerződés rögzíti a két argumentum típusát és a negatív, nulla vagy pozitív eredmény jelentését. <SourceLink id="sztech-c2">[C2, 3–8. o.]</SourceLink>
+
+<ExamExample title="Leiratkozás és a híváslista">
+
+Egy kiadó eseményére sorrendben A, B, A kezelőt regisztrálunk. Ezután ugyanazzal az A delegálttal egyszer leiratkozunk, és a kiadó kiváltja az eseményt. Mi a sorrend? Mi történik, ha az első kezelő kivétellel kilép?
+
+<Reveal title="Megoldás">
+
+Az egyszeri eltávolítás az utolsó egyező előfordulást veszi ki, ezért a lista [A, B]. Normál esetben A fut, utána B. Ha A kivétellel kilép, a szokásos közvetlen multicast hívás megszakad. A függetlenül működő kezelők külön hibakezeléséhez tételes bejárás és explicit döntés kell a hibák kezeléséről. <SourceLink id="sztech-mslearn-17">[M17]</SourceLink>
+
+</Reveal>
+
+</ExamExample>
+
+Az attribútum a program eleméhez rendelt metaadat. A feldolgozó határozza meg, mit kezd vele. Az Obsolete attribútumnál a fordító a hívás helyén jelez. Egy saját, például egységet leíró attribútumot a reflexió olvashat be. A régi diasor BinaryFormatter és PrincipalPermission példája történeti környezetben magyarázza a metaadat fogyasztását. Új programban a BinaryFormatter helyett célhoz illő adatformátumot és szerializálót válasszunk, a hozzáférés-ellenőrzést pedig az alkalmazás erre kijelölt rétegében végezzük. <SourceLink id="sztech-c2">[C2, 9–10. o.]</SourceLink> <SourceLink id="sztech-mslearn-18">[M18]</SourceLink>
+
+## Futtatható példa. Értékmásolat, közös objektum és boxing
+
+Értéktípusú változó hozzárendelése értéket másol. Referenciatípusú változó hozzárendelése objektumreferenciát másol. A két referencia ettől ugyanarra az objektumra mutathat. Boxing esetén az értéktípus pillanatnyi értékéből dobozolt objektum készül. Az unboxing az eredeti értéktípusra történik. <SourceLink id="sztech-c2">[C2, 10–11. o.]</SourceLink> <SourceLink id="sztech-mslearn-19">[M19]</SourceLink>
+
+Kövesd az `a`, `b`, `first`, `second` és `saved` állapotát. Melyik három sort írja ki a program?
+
+```csharp
+using System;
+
+struct Reading
+{
+    public int Value;
+}
+
+sealed class Box
+{
+    public int Value;
+}
+
+static class Sample
+{
+    static void Main()
+    {
+        var a = new Reading { Value = 6 };
+        var b = a;
+        b.Value = 9;
+
+        var first = new Box { Value = 6 };
+        var second = first;
+        second.Value = 9;
+
+        object saved = a.Value;
+        a.Value = 11;
+
+        Console.WriteLine("{0} {1}", a.Value, b.Value);
+        Console.WriteLine("{0} {1}", first.Value, second.Value);
+        Console.WriteLine((int)saved);
+    }
+}
+```
+
+<Reveal title="Kimenet és magyarázat">
+
+A kimenet sorrendben 11 9, 9 9 és 6. A b egy önálló értékmásolat, a first és second ugyanazt az objektumot nevezik meg. A saved mezőnyi értéket dobozolta, ezért a későbbi 11 nem írja át a dobozban lévő 6-ot.
+
+</Reveal>
+
+**Önellenőrzés.** Ha a `saved` dobozolt `int`, milyen lépésekben kaphatsz belőle `long` értéket?
+
+<Reveal title="Az önellenőrzés megoldása">
+
+Ha a saved dobozolt int, a `(long)saved` közvetlen unboxing hibás. Előbb `(int)saved` formában kell kibontani, utána lehet longgá konvertálni.
+
+</Reveal>
+
+## Önellenőrzés megoldással
+
+<Block id="sztech-csharp-bekezdes-04">
+
+Mi történik, ha az első A kezelő az első meghívásakor kivételt dob, és a Main nem kapja el? Az első értékadás sikeresen módosítja a belső mezőt 2-re, majd A kivétele miatt B nem fut le, és a program nem jut el a további sorokhoz. A változtatás és az értesítések teljes lefutása külön állítás.
+
+</Block>
+
+<ExamExample title="Írásbeli gyakorlókérdés">
+
+A kosárpéldában milyen kimenet tartozik a Count = 2 ismételt hívásához?
+
+<Reveal title="Megoldás">
+
+Nincs új értesítés, mert az érték már 2. A setter értékegyezéskor még az eseményhívás előtt visszatér.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-c2" />
+- <SourceLink id="sztech-mslearn-17" />
+- <SourceLink id="sztech-mslearn-18" />
+- <SourceLink id="sztech-mslearn-19" />
+- <SourceLink id="sztech-m3" />
+- <SourceLink id="sztech-m4" />
+
+</Sources>

@@ -1,0 +1,371 @@
+{
+ "adatbazisok-rekordlap-tomorites": {
+  "src": "media/adatbazisok-rekordlap-tomorites.png",
+  "alt": "Négy állapot azonos 128 bájtos skálán. B törlése után 28 és 24 bájt szabad. Tömörítéssel 52 bájt egybefügg, D beszúrása után 12 bájt marad.",
+  "mime": "image/png",
+  "width": 1400,
+  "height": 680
+ },
+ "adatbazisok-hash-kosarlanc": {
+  "src": "media/adatbazisok-hash-kosarlanc.png",
+  "alt": "Az 1-es hash-kosár első lapján 9 és 13, a túlcsordulási lapon 17 és 21 található. A 21 és a 25 keresése két lapolvasás.",
+  "mime": "image/png",
+  "width": 1400,
+  "height": 560
+ },
+ "adatbazisok-ritka-index-hasitas": {
+  "src": "media/adatbazisok-ritka-index-hasitas.png",
+  "alt": "Kezdetben a 30 és 55 elválasztós gyökér három adatlapra mutat. A 42 beszúrása után a gyökér 42, alatta a 30 és 55 két külön indexlapon.",
+  "mime": "image/png",
+  "width": 1400,
+  "height": 810
+ },
+ "adatbazisok-suru-index-mutatoi": {
+  "src": "media/adatbazisok-suru-index-mutatoi.png",
+  "alt": "A 41-es értékhez két találat tartozik, az egyik a P0 lap nulladik, a másik a P1 lap második slotjában.",
+  "mime": "image/png",
+  "width": 1400,
+  "height": 542
+ },
+ "adatbazisok-blokkos-join-pufferek": {
+  "src": "media/adatbazisok-blokkos-join-pufferek.png",
+  "alt": "A tizenkét pufferlapból az első tíz az R külső adagjáé, a tizenegyedik a beolvasott S-lapé, a tizenkettedik a kimeneté.",
+  "mime": "image/png",
+  "width": 1400,
+  "height": 520
+ },
+ "adatbazisok-idobelyeg-verziok": {
+  "src": "media/adatbazisok-idobelyeg-verziok.png",
+  "alt": "Az ötös időbélyegű olvasó a kettes verzióból 8-at, a tizenegyes a kilencesből 11-et olvas. A későn érkező négyes írás elutasítva.",
+  "mime": "image/png",
+  "width": 1400,
+  "height": 635
+ },
+ "sztech-prioritas-kep-0": {
+  "src": "media/sztech-prioritas-kep-0.webp",
+  "alt": "Kezdőállapot. A birtokolja a zárat, B vár, C futásra kész. Örökléssel A prioritása 3-ra nő.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "sztech-prioritas-kep-1": {
+  "src": "media/sztech-prioritas-kep-1.webp",
+  "alt": "Az első időegységben öröklés nélkül C fut, örökléssel A fut. B mindkét esetben még vár.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "sztech-prioritas-kep-2": {
+  "src": "media/sztech-prioritas-kep-2.webp",
+  "alt": "A második időegységben öröklés nélkül C fut és B vár. Örökléssel A feloldja a zárat, B futásra kész.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "sztech-prioritas-kep-3": {
+  "src": "media/sztech-prioritas-kep-3.webp",
+  "alt": "A harmadik időegységben öröklés nélkül C befejezi a munkát. Örökléssel B már lefutott.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "sztech-prioritas-kep-4": {
+  "src": "media/sztech-prioritas-kep-4.webp",
+  "alt": "A negyedik időegységben öröklés nélkül A fut és B vár. Örökléssel C fut.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "sztech-prioritas-kep-5": {
+  "src": "media/sztech-prioritas-kep-5.webp",
+  "alt": "Az ötödik időegységben öröklés nélkül A feloldja a zárat. Örökléssel C fut.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "sztech-prioritas-kep-6": {
+  "src": "media/sztech-prioritas-kep-6.webp",
+  "alt": "Végeredmény. B öröklés nélkül 5 időegységet várt, örökléssel 2 időegységet.",
+  "mime": "image/webp",
+  "width": 1334,
+  "height": 546
+ },
+ "szoftvertechnologia-use-case": {
+  "src": "media/szoftvertechnologia-use-case.png",
+  "alt": "A Hallgató asszociációja a foglaláshoz és lemondáshoz. A foglalás include nyila a szabályellenőrzésre mutat.",
+  "mime": "image/png",
+  "width": 850,
+  "height": 285
+ },
+ "szoftvertechnologia-classes": {
+  "src": "media/szoftvertechnologia-classes.png",
+  "alt": "Egy Foglaláshoz egy Hallgató és egy Eszköz tartozik, mindkettőhöz 0..* foglalás kapcsolódik. Eszközönként egyszerre legfeljebb egy aktív foglalás lehet.",
+  "mime": "image/png",
+  "width": 850,
+  "height": 235
+ },
+ "szoftvertechnologia-sequence": {
+  "src": "media/szoftvertechnologia-sequence.png",
+  "alt": "Kliens foglalást kér, a szolgáltatás engedélyt kap a szabálytól, majd a tárolónál atomi mentést kér. A foglalásazonosító visszajut a klienshez.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 410
+ },
+ "szoftvertechnologia-communication": {
+  "src": "media/szoftvertechnologia-communication.png",
+  "alt": "1: kliens a szolgáltatást hívja. 1.1: szolgáltatás a szabályellenőrzést hívja. 1.2: szolgáltatás a tároló atomi mentését hívja.",
+  "mime": "image/png",
+  "width": 970,
+  "height": 275
+ },
+ "szoftvertechnologia-state": {
+  "src": "media/szoftvertechnologia-state.png",
+  "alt": "Kezdetben Aktív. Tulajdonosi lemondásra Lemondott, a lejárati időpontban Lejárt.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 260
+ },
+ "szoftvertechnologia-activity": {
+  "src": "media/szoftvertechnologia-activity.png",
+  "alt": "Szabályellenőrzés után OK esetén mentés. A mentés sikere azonosítót ad. A két hibaág az elutasítás jelzése előtt egyesül.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 560
+ },
+ "szoftvertechnologia-coverage": {
+  "src": "media/szoftvertechnologia-coverage.png",
+  "alt": "Belépés, S1, D1. D1 igazból S2, hamisból D2. D2 igazból S3, hamisból D3. D3 igazból S4 és S5, hamisból közvetlenül S5. S2, S3 és S5 a kilépéshez ér.",
+  "mime": "image/png",
+  "width": 840,
+  "height": 530
+ },
+ "szoftvertechnologia-lefedettsegi-munkalap": {
+  "src": "media/lefedettsegi-munkalap.csv",
+  "alt": "Négy teszt bemenete, valamint üres oszlopok a kimenetek és a lefedettség számításához.",
+  "mime": "text/csv"
+ },
+ "szoftvertechnologia-atlasz-08-eszkozkolcsonzo": {
+  "src": "media/szoftvertechnologia-atlasz-08-eszkozkolcsonzo.png",
+  "alt": "A szintetikus eszközkölcsönző környezete.",
+  "mime": "image/png",
+  "width": 2172,
+  "height": 724
+ },
+ "szoftvertechnologia-atlasz-09-vmodell": {
+  "src": "media/szoftvertechnologia-atlasz-09-vmodell.png",
+  "alt": "Három fejlesztési munkatermék és a hozzájuk tartozó tesztcél.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 290
+ },
+ "szoftvertechnologia-atlasz-10-rup": {
+  "src": "media/szoftvertechnologia-atlasz-10-rup.png",
+  "alt": "A RUP négy fázisa és példák a fázison belüli iterációkra.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 205
+ },
+ "szoftvertechnologia-atlasz-11-nyomkovetes": {
+  "src": "media/szoftvertechnologia-atlasz-11-nyomkovetes.png",
+  "alt": "Az R08 és a T08 közötti kétirányú nyomkövetés saját példája.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 183
+ },
+ "szoftvertechnologia-atlasz-12-komponens": {
+  "src": "media/szoftvertechnologia-atlasz-12-komponens.png",
+  "alt": "Komponensek és a két nyújtott interfész. A szaggatott nyitott nyíl az interfész használatát, a szaggatott üres háromszög a megvalósítást mutatja.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 261
+ },
+ "szoftvertechnologia-atlasz-13-osztaly": {
+  "src": "media/szoftvertechnologia-atlasz-13-osztaly.png",
+  "alt": "Specializáció, kompozíció, történeti multiplicitás és külön aktív korlát.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 265
+ },
+ "szoftvertechnologia-atlasz-14-peldany": {
+  "src": "media/szoftvertechnologia-atlasz-14-peldany.png",
+  "alt": "Egy megengedett pillanatkép. Az E19-hez F81 és F82 kapcsolódik, és közülük F82 aktív.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 214
+ },
+ "szoftvertechnologia-atlasz-15-hasznalati": {
+  "src": "media/szoftvertechnologia-atlasz-15-hasznalati.png",
+  "alt": "Kötelezően beillesztett ellenőrzés és a visszaigazolás kiterjesztési pontjához kötött nyomtatás.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 275
+ },
+ "szoftvertechnologia-atlasz-16-allapot": {
+  "src": "media/szoftvertechnologia-atlasz-16-allapot.png",
+  "alt": "Várólistás ajánlat állapotgépe. Az elfogadási őr határozza meg, melyik oldalra esik a határidő.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 263
+ },
+ "szoftvertechnologia-atlasz-17-szekvencia": {
+  "src": "media/szoftvertechnologia-atlasz-17-szekvencia.png",
+  "alt": "A két alternatív visszatérési eset szekvenciadiagramon.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 338
+ },
+ "szoftvertechnologia-atlasz-18-kommunikacio": {
+  "src": "media/szoftvertechnologia-atlasz-18-kommunikacio.png",
+  "alt": "A 17. ábra két előrehívása kommunikációs diagramon.",
+  "mime": "image/png",
+  "width": 930,
+  "height": 165
+ },
+ "szoftvertechnologia-atlasz-19-aktivitas": {
+  "src": "media/szoftvertechnologia-atlasz-19-aktivitas.png",
+  "alt": "Párhuzamos ágak az indító és a szinkronizáló vonallal. A jelölés két külön sávban mutatja a munka elosztását.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 370
+ },
+ "szoftvertechnologia-atlasz-20-hatar": {
+  "src": "media/szoftvertechnologia-atlasz-20-hatar.png",
+  "alt": "Az oktatási jogosultság időhatára, balról érvényes időpontokkal és a jobb tartományba eső határpillanattal.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 190
+ },
+ "szoftvertechnologia-atlasz-22-kiadas": {
+  "src": "media/szoftvertechnologia-atlasz-22-kiadas.png",
+  "alt": "Egy kiadás összeállítása. A kód, konfiguráció és tesztbizonyíték azonosítói együtt határozzák meg a visszaállítható állapotot.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 194
+ },
+ "szoftvertechnologia-atlasz-23-utemezes": {
+  "src": "media/szoftvertechnologia-atlasz-23-utemezes.png",
+  "alt": "Ütemezési háló. Az ábrán az egyes dobozokban az időtartam, az ES/EF és a teljes tartalék látszik.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 271
+ },
+ "szoftvertechnologia-atlasz-24-pdca": {
+  "src": "media/szoftvertechnologia-atlasz-24-pdca.png",
+  "alt": "A termék-, folyamat- és erőforrásjelzésekből kiválasztott review-probléma PDCA-próbája.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 270
+ },
+ "szoftvertechnologia-melyito-25-modellvalasztas": {
+  "src": "media/szoftvertechnologia-melyito-25-modellvalasztas.png",
+  "alt": "Stabil feltételekhez korai tesztterv, ismeretlen olvasóhoz kompatibilitási próba, változó igényhez rövid iteráció.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 338
+ },
+ "szoftvertechnologia-melyito-26-kockazati-kor": {
+  "src": "media/szoftvertechnologia-melyito-26-kockazati-kor.png",
+  "alt": "Cél és alternatívák, az olvasó kockázata, próba és értékelés, majd döntés a következő körről. A két mérés 18 és 20 siker 20 próbából.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 330
+ },
+ "szoftvertechnologia-melyito-27-minosegforgatokonyv": {
+  "src": "media/szoftvertechnologia-melyito-27-minosegforgatokonyv.png",
+  "alt": "Foglalási kérések 100 virtuális klienssel 10 percig. Válasz foglalás vagy típusos hiba. A p95 legfeljebb 300 ms.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 330
+ },
+ "szoftvertechnologia-melyito-28-architektura": {
+  "src": "media/szoftvertechnologia-melyito-28-architektura.png",
+  "alt": "Felület, foglalási szabály és tárolás egy alkalmazásban, vagy külön kliens- és szerverfolyamatban.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 390
+ },
+ "szoftvertechnologia-melyito-29-uml-nezetek": {
+  "src": "media/szoftvertechnologia-melyito-29-uml-nezetek.png",
+  "alt": "A lemondás szerkezeti, interakciós, példány- és életciklusnézete. Az aktív foglalásból lemondott állapot lesz.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 365
+ },
+ "szoftvertechnologia-melyito-30-teszttervezes": {
+  "src": "media/szoftvertechnologia-melyito-30-teszttervezes.png",
+  "alt": "Az R2 tesztalaphoz két párhuzamos kérés tartozik, az elvárt eredmény egy siker és egy aktív rekord. A bizonyíték az eredmény és a tárolt állapot.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 352
+ },
+ "szoftvertechnologia-melyito-31-dontesi-tabla": {
+  "src": "media/szoftvertechnologia-melyito-31-dontesi-tabla.png",
+  "alt": "Érvénytelen azonosítás esetén azonosítási hiba, érvényes azonosítás és inaktív foglalás esetén foglalási hiba, különben átvétel.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 300
+ },
+ "szoftvertechnologia-melyito-32-vezerlesi-graf": {
+  "src": "media/szoftvertechnologia-melyito-32-vezerlesi-graf.png",
+  "alt": "E → D1. D1 → H → X vagy D2. D2 → R → D3 vagy közvetlenül D3. D3 → T → D3 vagy X. Nyolc csúcs, tíz él, komplexitás 4.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 330
+ },
+ "szoftvertechnologia-melyito-33-evm": {
+  "src": "media/szoftvertechnologia-melyito-33-evm.png",
+  "alt": "PV 100, EV 80, AC 120. Ütemezési eltérés −20, költségeltérés −40.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 323
+ },
+ "szoftvertechnologia-melyito-34-folyamatmeres": {
+  "src": "media/szoftvertechnologia-melyito-34-folyamatmeres.png",
+  "alt": "A review-idők előtte 7, 9, 8, 10, 6 óra, utána 6, 5, 4, 7, 5 óra. A medián 8-ról 5-re csökken, a visszanyitás mindkét mintában 2/20.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 365
+ },
+ "szoftvertechnologia-melyito-35-pareto": {
+  "src": "media/szoftvertechnologia-melyito-35-pareto.png",
+  "alt": "Követelmény 16, tesztadat 10, időzítés 8, környezet 4, dokumentáció 2. Összeadott arányok 40%, 65%, 85%, 95% és 100%.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 365
+ },
+ "szoftvertechnologia-melyito-36-parhuzamos-foglalas": {
+  "src": "media/szoftvertechnologia-melyito-36-parhuzamos-foglalas.png",
+  "alt": "Az atomi mentés után A sikeres és új azonosítót kap, B ütközést. E21-nek egy foglalása marad az idősávban.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 329
+ },
+ "algel-binary-search-step-1": {
+  "src": "media/algel-binary-search-step-1.webp",
+  "alt": "A 0–8. tartomány közepe a 4. index. A 34 kisebb 68-nál, így az 5–8. index marad.",
+  "mime": "image/webp",
+  "width": 1200,
+  "height": 568
+ },
+ "algel-binary-search-step-2": {
+  "src": "media/algel-binary-search-step-2.webp",
+  "alt": "Az 5–8. tartomány közepe a 6. index. Az 57 kisebb 68-nál, így a 7–8. index marad.",
+  "mime": "image/webp",
+  "width": 1200,
+  "height": 568
+ },
+ "algel-binary-search-step-3": {
+  "src": "media/algel-binary-search-step-3.webp",
+  "alt": "A 7–8. tartomány közepe a 7. index. Az itt álló 68 a keresett érték.",
+  "mime": "image/webp",
+  "width": 1200,
+  "height": 568
+ },
+ "algel-binary-search-68": {
+  "src": "media/algel-binary-search-68.webm",
+  "alt": "Hang nélküli bemutató. A 4., 6., majd 7. index vizsgálata megtalálja a 68-at.",
+  "mime": "video/webm",
+  "width": 1200,
+  "height": 568
+ }
+}

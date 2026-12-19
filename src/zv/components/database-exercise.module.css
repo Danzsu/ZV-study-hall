@@ -1,0 +1,19 @@
+.lab { min-inline-size: 0; overflow-wrap: anywhere; }
+.lab select { max-inline-size: 100%; min-height: 44px; padding: .3rem .6rem; color: var(--text); background: var(--surface); border: 1px solid var(--control-border); font: inherit; }
+.state { display: grid; margin: 0; gap: .5rem; }
+.state div { padding: .55rem .75rem; background: var(--surface); border: 1px solid var(--control-border); border-inline-start: .25rem solid var(--accent); }
+.state dt { font-weight: 650; color: var(--muted); font-size: .85rem; }
+.state dd { margin: .25rem 0 0; font-variant-numeric: tabular-nums; }
+.log { margin: .25rem 0 .7rem; }
+.log div { display: flex; flex-wrap: wrap; gap: .4rem; }
+.log dt { font-weight: 650; }
+.log dd { margin: 0; }
+
+.diagram { display: block; width: 100%; background: var(--wash); color: var(--text); margin-bottom: .6rem; border: 1px solid var(--control-border); }
+.diagram line { stroke: currentColor; stroke-width: 2; }
+.diagram rect { fill: var(--surface); stroke: var(--control-border); stroke-width: 2; }
+.diagram text { font: bold 15px monospace; fill: var(--text); text-anchor: middle; dominant-baseline: central; }
+.diagram [data-active] rect { stroke: var(--text); stroke-dasharray: 4 2; fill: var(--accent); }
+.diagram [data-active] text { fill: var(--on-accent); }
+.io { padding: .6rem; background: var(--wash); margin-bottom: .6rem; }
+.io progress { display: block; width: 100%; accent-color: var(--accent); }

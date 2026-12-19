@@ -1,0 +1,11 @@
+.board { display: grid; width: min(100%, 22rem, max(280px, 56dvh)); margin-inline: auto; border: 2px solid var(--control-border); color: var(--text); }
+.board span { position: relative; display: grid; place-items: center; aspect-ratio: 1; background: var(--surface); font-size: clamp(1.1rem, 3vw, 2rem); }
+.board small { position: absolute; top: 0; left: 2px; font: .65rem monospace; }
+.board [data-shade] { background: var(--wash); }
+.board [data-active] { outline: 3px dashed var(--accent); outline-offset: -3px; }
+.board [data-attacker] { background: var(--accent); color: var(--on-accent); }
+@media (max-width: 36rem) and (max-height: 48rem) {
+  .board { width: min(100%, 11rem); }
+  .board span { align-items: end; line-height: 1.08; }
+  .board small { line-height: 1; }
+}
