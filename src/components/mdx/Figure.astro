@@ -11,6 +11,6 @@ const text = alt ?? asset?.alt ?? ''
       <img src={withBase(asset.src)} alt={text} width={asset.width} height={asset.height} loading="lazy" decoding="async">
     </a>
     {caption && <figcaption>{caption}</figcaption>}
-    {text && text !== caption && <details class="figure-alt"><summary>Szöveges ábraleírás</summary><p>{text}</p></details>}
+    {text && text !== caption && <p class="figure-desc">{text}</p>}
   </figure>
 )}

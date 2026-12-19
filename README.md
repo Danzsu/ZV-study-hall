@@ -19,14 +19,15 @@ A `pnpm-workspace.yaml` 7 napos minimális kiadási kort ír elő minden függő
 
 | Hely | Tartalom |
 | --- | --- |
-| `src/content/<tárgy>/<témakör>.mdx` | A témakörök jegyzetei. `_intro.mdx` és `_glossary-appendix.mdx` opcionális kiegészítők. |
+| `src/content/<tárgy>/<témakör>.mdx` | A témakörök jegyzetei. `_intro.mdx` a tárgy bevezetője (vizsgahatár, tanulási tanácsok – ezek mindig ide kerülnek), `_glossary-appendix.mdx` opcionális kiegészítő. |
 | `src/data/` | `subjects.json` (tárgyak, témakörök sorrendje), `<tárgy>/glossary.json` (fogalomtár), `<tárgy>/sources.json`, `assets.json`, `lessons.json` |
 | `src/pages/` | Kezdőlap, tárgy-bevezető, témakör-oldal, fogalomtár |
 | `src/components/mdx/` | A jegyzetekben import nélkül használható elemek (`Callout`, `Reveal`, `Figure`, `Diagram`, `FrameSequence`…) |
 | `src/zv/` | Az interaktív laborok (React-szigetek, `client:visible`) |
 | `src/lib/rehype-terms.mjs` | A fogalomtár kifejezéseinek automatikus jelölése a jegyzetekben (első előfordulás kiemelve, hover-definíció) |
-| `src/scripts/` | Kliensoldali viselkedés: téma, pomodoro, tartalomjegyzék, kereső, scroll story, Mermaid |
-| `public/` | Pixel-art hátterek (`lands/`), companion gifek, a jegyzetek képei (`media/`) |
+| `src/lib/rehype-note-layout.mjs` | A szövegközi forrásjelölések eltávolítása (a források a témakör végén, összecsukva jelennek meg), illetve a kódblokkok párosítása a magyarázatukkal |
+| `src/scripts/` | Kliensoldali viselkedés: téma, pomodoro (fejléc jobb sarka), JR.Kazeaze kabala és emlékeztetők (`companion.ts`), egyedi vízszintes görgetősávok (`scrollers.ts`), tartalomjegyzék, kereső, scroll story, Mermaid |
+| `public/` | Pixel-art hátterek a ZV Hub-ból (`lands/`, a témakörök fejlécei sorban váltják egymást), a kabala sprite-jai (`companion/`), a jegyzetek képei (`media/`) |
 | `design-preview/` | Az elfogadott statikus design-előnézet, referenciának |
 
 A tartalmat egyszer másoltuk át a ZV Hub-ból (`scripts/import-from-zv-hub.mjs`). A szerkesztés már itt történik, ezért **ne futtasd újra az importot**: felülírná a `src/content`, `src/data` és `src/zv` mappákat.

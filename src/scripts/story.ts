@@ -15,6 +15,8 @@ for (const story of document.querySelectorAll<HTMLElement>('.story')) {
     steps.forEach((step, i) => step.classList.toggle('active', i === index))
     dots.forEach((dot, i) => dot.classList.toggle('on', i <= index))
     frames.forEach((frame, i) => frame.classList.toggle('on', i === index))
+    const count = story.querySelector('.story-count')
+    if (count) count.textContent = `${index + 1} / ${steps.length}`
     story.dispatchEvent(new CustomEvent('story:step', { detail: index }))
   }
 

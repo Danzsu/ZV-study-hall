@@ -1,8 +1,10 @@
 ---
+// Inline citations are removed from the text by rehype-note-layout; what reaches this component is a
+// self-closing entry of a source list, rendered as the source's title.
+import { sourceById } from '../../lib/content'
 const { id } = Astro.props
-const sources = Object.values(import.meta.glob('../../data/*/sources.json', { eager: true, import: 'default' })).flat() as { id: string; title: string; url?: string }[]
-const source = sources.find(s => s.id === id)
+const source = sourceById(id)
 ---
-{source?.url
-  ? <a class="source-link" href={source.url} target="_blank" rel="noreferrer" title={source.title}><slot /></a>
-  : <span class="source-link"><slot /></span>}
+{source && (source.url
+  ? <a class="source-link" href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+  : <span class="source-link">{source.title}</span>)}

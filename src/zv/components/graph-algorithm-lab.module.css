@@ -166,10 +166,8 @@
 .editor {
   display: grid;
   gap: .65rem;
-  padding: .8rem;
-  border: 1px solid var(--control-border);
-  border-radius: .55rem;
-  background: var(--wash);
+  padding: 0 0 .9rem;
+  border-bottom: 2px dashed var(--border);
 }
 .editor label { display: block; margin-bottom: .25rem; font-weight: 650; }
 .editor input, .editor textarea {

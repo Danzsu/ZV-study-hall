@@ -14,10 +14,10 @@
     <div class="story-figure-head">
       <span class="pixel">Burndown · 4 napos sprint</span>
       <div class="story-controls">
-        <div class="story-dots" aria-hidden="true">{[0,1,2,3,4].map(() => <i />)}</div>
-        <button class="btn icon story-prev" type="button" aria-label="Előző lépés" hidden>‹</button>
-        <button class="btn icon story-next" type="button" aria-label="Következő lépés" hidden>›</button>
-        <button class="btn story-mode" type="button">Léptetés kézzel</button>
+        <span class="story-count"></span><div class="story-dots" aria-hidden="true">{[0,1,2,3,4].map(() => <i />)}</div>
+        <button class="story-nav story-prev" type="button" aria-label="Előző lépés" hidden>‹</button>
+        <button class="story-nav story-next" type="button" aria-label="Következő lépés" hidden>›</button>
+        <button class="story-mode" type="button">Léptetés kézzel</button>
       </div>
     </div>
     <svg class="chart" viewBox="0 0 600 380" role="img" aria-label="Burndown diagram: 16, 12, 15, 8, 0 pont hátralévő munka a 0–4. napon">

@@ -1,13 +1,11 @@
 ---
-// Mermaid source rendered in the browser (lazy, theme-aware); the description stays readable without JS.
+// Mermaid source rendered in the browser (lazy, theme-aware); the description below it is always shown.
 const { title, description, code, layout } = Astro.props
 ---
 <figure class:list={['figure', 'diagram', { compact: layout === 'compact' }]}>
   {title && <figcaption>{title}</figcaption>}
-  <div class="diagram-canvas" role="img" aria-label={description ?? title}>
-    <p class="diagram-fallback">{description}</p>
-  </div>
+  <div class="diagram-canvas" role="img" aria-label={description ?? title}></div>
   <pre class="diagram-source" hidden>{code}</pre>
-  {description && <details class="figure-alt"><summary>Szöveges ábraleírás</summary><p>{description}</p></details>}
+  {description && <p class="figure-desc">{description}</p>}
 </figure>
 <script>import '../../scripts/diagrams'</script>

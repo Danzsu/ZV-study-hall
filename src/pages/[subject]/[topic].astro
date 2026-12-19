@@ -1,8 +1,10 @@
 ---
 import Subject from '../../layouts/Subject.astro'
 import Icon from '../../components/Icon.astro'
+import Hero from '../../components/Hero.astro'
 import Pager from '../../components/Pager.astro'
 import GlossaryData from '../../components/GlossaryData.astro'
+import TopicSources from '../../components/TopicSources.astro'
 import { mdxComponents } from '../../components/mdx'
 import { noteModule, tocOf } from '../../lib/content'
 import { SUBJECTS, topicArt, withBase } from '../../lib/site'
@@ -20,17 +22,14 @@ const toc = tocOf(note)
 const objectives = note.frontmatter.objectives ?? []
 ---
 <Subject subject={subject} current={topic.slug} title={`${topic.n} ${topic.title} – ${subject.title}`} toc={toc}>
-  <header class="topic-hero art-bg" style={topicArt(index)}>
-    <div class="topic-hero-card">
-      <p class="eyebrow">{subject.title} · {topic.n}. témakör</p>
-      <h1 data-pagefind-meta="title">{topic.title}</h1>
-      <p class="meta">
-        {topic.minutes > 0 && <span><Icon name="clock" />Kb. {topic.minutes} perc</span>}
-        <span><Icon name="list" />{toc.length} alfejezet</span>
-        {topic.labs > 0 && <span><Icon name="lab" />{topic.labs} interaktív példa</span>}
-      </p>
-    </div>
-  </header>
+  <Hero art={topicArt(index)} title={topic.title}>
+    <Fragment slot="meta">
+      <span><Icon name="flag" />{topic.n}. témakör / {subject.topics.length}</span>
+      <span><Icon name="list" />{toc.length} alfejezet</span>
+      {topic.minutes > 0 && <span><Icon name="clock" />Kb. {topic.minutes} perc</span>}
+      {topic.labs > 0 && <span><Icon name="lab" />{topic.labs} interaktív példa</span>}
+    </Fragment>
+  </Hero>
 
   <article class="prose">
     {objectives.length > 0 && (
@@ -41,6 +40,7 @@ const objectives = note.frontmatter.objectives ?? []
       </div>
     )}
     <Content components={mdxComponents} />
+    <TopicSources subject={subject.slug} topic={topic.slug} />
     <Pager subject={subject} current={topic.slug} />
   </article>
   <GlossaryData subject={subject.slug} />

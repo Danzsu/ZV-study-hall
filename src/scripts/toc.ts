@@ -51,6 +51,11 @@ if (end && subject && topic) {
   }).observe(end)
 }
 
-document.querySelector('.topic-strip [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' })
 
 export {}
+
+// The mobile contents list sits over the page, so close it once a link is chosen.
+const mobileToc = document.querySelector<HTMLDetailsElement>('.mobile-toc')
+mobileToc?.addEventListener('click', event => {
+  if ((event.target as HTMLElement).closest('a')) mobileToc.open = false
+})

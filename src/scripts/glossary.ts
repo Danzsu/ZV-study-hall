@@ -11,9 +11,6 @@ function apply() {
     const textMatch = !query || normalize(entry.textContent ?? '').includes(query)
     entry.hidden = !(textMatch && (topic === 'all' || entry.dataset.topic === topic))
   }
-  for (const section of document.querySelectorAll<HTMLElement>('.g-section')) {
-    section.hidden = !section.querySelector('.g-entry:not([hidden])')
-  }
 }
 input?.addEventListener('input', apply)
 for (const chip of chips) {

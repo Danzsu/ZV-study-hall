@@ -1,137 +1,156 @@
-// Pomodoro without a visible countdown: a sound and a companion reminder mark the end of a phase.
-// The deadline lives in localStorage so it survives moving between topic pages.
+// Pomodoro in the header: the clock replaces the tomato icon while a round runs.
+// Deadlines are absolute and live in localStorage, so the timer survives page loads and syncs across tabs.
+import { showCard } from './companion'
 
-type Phase = 'focus' | 'break'
-type Running = { phase: Phase; endsAt: number }
+type Phase = 'focus' | 'short' | 'long'
+type Timer = { phase: Phase; round: number; duration: number; end: number; left: number }
+type Minutes = Record<Phase, number>
 
-const REMINDERS = [
-  { img: 'window.gif', title: 'Nyissunk ablakot!', text: 'Tarts pár perc szünetet. Állj fel és szellőztess egy kicsit.' },
-  { img: 'drink.gif', title: 'Igyál pár kortyot!', text: 'Egy pohár víz most többet ér, mint még egy bekezdés.' },
-  { img: 'stretch.gif', title: 'Nyújtózz egyet!', text: 'Mozgasd át a vállad és a nyakad, aztán jöhet a következő szakasz.' },
-  { img: 'tea.gif', title: 'Teaszünet', text: 'Főzz egy teát, és nézz ki az ablakon pár percig.' },
-]
-const BACK_TO_WORK = { img: 'read.gif', title: 'Vissza a jegyzethez!', text: 'Letelt a szünet. Folytasd ott, ahol abbahagytad.' }
+const STORAGE = { timer: 'zv-pomo-timer', minutes: 'zv-pomo-minutes' }
+const DEFAULT_MINUTES: Minutes = { focus: 25, short: 5, long: 10 }
+const PHASE_NAME: Record<Phase, string> = { focus: 'Fókusz', short: 'Rövid szünet', long: 'Hosszú szünet' }
+const MINUTE = 60_000
 
-const STORAGE = { running: 'zv-pomo-running', sound: 'zv-pomo-sound', focus: 'zv-pomo-focus', pause: 'zv-pomo-break', companion: 'zv-pomo-companion', reminder: 'zv-pomo-reminder' }
-
-const base = document.body.dataset.base ?? '/'
-const button = document.getElementById('pomo-toggle') as HTMLButtonElement
+const widget = document.getElementById('pomo-toggle') as HTMLButtonElement
 const panel = document.getElementById('pomo-panel') as HTMLElement
-const toast = document.getElementById('companion-toast') as HTMLElement
-const focusSelect = document.getElementById('pomo-focus') as HTMLSelectElement
-const breakSelect = document.getElementById('pomo-break') as HTMLSelectElement
-const soundSelect = document.getElementById('pomo-sound') as HTMLSelectElement
-const companionSwitch = document.getElementById('pomo-companion') as HTMLInputElement
-const startButton = document.getElementById('pomo-start') as HTMLButtonElement
+const playButton = document.getElementById('pomo-play') as HTMLButtonElement
+const resetButton = document.getElementById('pomo-reset') as HTMLButtonElement
+const minuteInputs = [...panel.querySelectorAll<HTMLInputElement>('[data-minutes]')]
 
-function bindSetting(control: HTMLSelectElement | HTMLInputElement, key: string) {
-  const stored = localStorage.getItem(key)
-  if (control instanceof HTMLInputElement) {
-    if (stored !== null) control.checked = stored === '1'
-    control.addEventListener('change', () => localStorage.setItem(key, control.checked ? '1' : '0'))
-  } else {
-    if (stored !== null) control.value = stored
-    control.addEventListener('change', () => localStorage.setItem(key, control.value))
+function readJson<T>(key: string, fallback: T): T {
+  try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback } catch { return fallback }
+}
+const readMinutes = (): Minutes => ({ ...DEFAULT_MINUTES, ...readJson<Partial<Minutes>>(STORAGE.minutes, {}) })
+const readTimer = () => readJson<Timer | null>(STORAGE.timer, null)
+function saveTimer(timer: Timer | null) {
+  if (timer) localStorage.setItem(STORAGE.timer, JSON.stringify(timer))
+  else localStorage.removeItem(STORAGE.timer)
+}
+
+/** Moves a running timer past every deadline it missed; a suspended tab skips whole cycles at once. */
+function advance(timer: Timer, now: number): Timer {
+  if (!timer.end || now < timer.end) return timer
+  const minutes = readMinutes()
+  const cycle = (4 * minutes.focus + 3 * minutes.short + minutes.long) * MINUTE
+  let { phase, round, duration, end } = timer
+  end += Math.floor((now - end) / cycle) * cycle
+  while (end <= now) {
+    if (phase === 'focus') phase = round === 4 ? 'long' : 'short'
+    else { round = round % 4 + 1; phase = 'focus' }
+    duration = minutes[phase] * MINUTE
+    end += duration
+  }
+  return { phase, round, duration, end, left: duration }
+}
+
+let audio: AudioContext | undefined
+function playArcade() {
+  audio ??= new AudioContext()
+  const start = audio.currentTime
+  for (const [frequency, at, length] of [[523, 0, 0.09], [659, 0.1, 0.09], [784, 0.2, 0.09], [1047, 0.3, 0.22]]) {
+    const oscillator = audio.createOscillator()
+    const gain = audio.createGain()
+    oscillator.type = 'square'
+    oscillator.frequency.value = frequency
+    gain.gain.setValueAtTime(0.0001, start + at)
+    gain.gain.exponentialRampToValueAtTime(0.05, start + at + 0.02)
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + at + length)
+    oscillator.connect(gain).connect(audio.destination)
+    oscillator.start(start + at)
+    oscillator.stop(start + at + length + 0.05)
   }
 }
-bindSetting(focusSelect, STORAGE.focus)
-bindSetting(breakSelect, STORAGE.pause)
-bindSetting(soundSelect, STORAGE.sound)
-bindSetting(companionSwitch, STORAGE.companion)
 
-const setPanel = (open: boolean) => { panel.hidden = !open; button.setAttribute('aria-expanded', String(open)) }
-button.addEventListener('click', () => setPanel(Boolean(panel.hidden)))
+function announce(timer: Timer) {
+  playArcade()
+  if (timer.phase === 'focus') {
+    showCard({ scene: 'read', kind: 'timer', title: 'Vége a szünetnek!', text: `Indul a ${timer.round}. fókuszkör.` })
+  } else {
+    const title = timer.round === 4 ? 'Négy kör kész!' : `Szép munka, kész a ${timer.round}. kör!`
+    showCard({ scene: timer.phase === 'long' ? 'festival' : 'sparkle', kind: 'timer', title, text: `${PHASE_NAME[timer.phase]} következik · ${timer.duration / MINUTE} perc` })
+  }
+}
+
+const pad = (n: number) => String(n).padStart(2, '0')
+function render() {
+  const timer = readTimer()
+  const focus = readMinutes().focus * MINUTE
+  const shown = timer ?? { phase: 'focus' as Phase, round: 1, duration: focus, end: 0, left: focus }
+  const remaining = shown.end ? Math.max(0, shown.end - Date.now()) : shown.left
+  const seconds = Math.ceil(remaining / 1000)
+  const digits = `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`
+  const progress = 1 - remaining / shown.duration
+  const state = !timer ? 'idle' : timer.end ? 'running' : 'paused'
+
+  for (const element of document.querySelectorAll('[data-pomo-digits]')) element.textContent = digits
+  for (const element of [widget, panel]) {
+    element.dataset.state = state
+    element.dataset.phase = shown.phase
+    element.style.setProperty('--pomo-progress', String(progress))
+  }
+  widget.setAttribute('aria-label', timer ? `Pomodoro: ${PHASE_NAME[shown.phase]}, ${shown.round}. kör, ${digits}` : 'Pomodoro')
+  for (const phase of panel.querySelectorAll<HTMLElement>('[data-phase]')) {
+    phase.toggleAttribute('aria-current', phase.dataset.phase === shown.phase)
+  }
+  for (let n = 1; n <= 4; n++) {
+    panel.querySelector(`.star-${n}`)?.classList.toggle('on', n <= shown.round)
+    widget.querySelector(`[data-star="${n}"]`)?.classList.toggle('on', n <= shown.round)
+  }
+  panel.querySelector('#pomo-stars')!.setAttribute('aria-label', `${shown.round}. kör a négyből`)
+  const action = timer?.end ? 'Szüneteltetés' : timer ? 'Folytatás' : 'Indítás'
+  playButton.setAttribute('aria-label', action)
+  playButton.title = action
+  resetButton.disabled = !timer
+}
+
+function tick() {
+  const timer = readTimer()
+  if (timer?.end && Date.now() >= timer.end) {
+    const next = advance(timer, Date.now())
+    saveTimer(next)
+    // A deadline missed by more than a minute (closed laptop) moves on silently.
+    if (Date.now() - timer.end < MINUTE) announce(next)
+  }
+  render()
+}
+
+function toggle() {
+  const timer = readTimer()
+  const now = Date.now()
+  if (!timer) {
+    const duration = readMinutes().focus * MINUTE
+    saveTimer({ phase: 'focus', round: 1, duration, end: now + duration, left: duration })
+  } else if (timer.end) {
+    saveTimer({ ...timer, end: 0, left: Math.max(1000, timer.end - now) })
+  } else {
+    saveTimer({ ...timer, end: now + timer.left })
+  }
+  render()
+}
+
+const setPanel = (open: boolean) => { panel.hidden = !open; widget.setAttribute('aria-expanded', String(open)) }
+widget.addEventListener('click', () => setPanel(Boolean(panel.hidden)))
 document.addEventListener('click', event => {
   if (!(event.target as Element).closest('#pomo-panel, #pomo-toggle')) setPanel(false)
 })
 document.addEventListener('keydown', event => { if (event.key === 'Escape') setPanel(false) })
+playButton.addEventListener('click', toggle)
+resetButton.addEventListener('click', () => { saveTimer(null); render() })
 
-let audio: AudioContext | undefined
-function playSound(kind: string) {
-  if (kind === 'off') return
-  audio ??= new AudioContext()
-  const patterns: Record<string, [number, number, number, OscillatorType][]> = {
-    chime: [[880, 0, 0.5, 'sine'], [1320, 0.18, 0.6, 'sine']],
-    arcade: [[523, 0, 0.09, 'square'], [659, 0.1, 0.09, 'square'], [784, 0.2, 0.09, 'square'], [1047, 0.3, 0.2, 'square']],
-    soft: [[440, 0, 0.25, 'triangle']],
-  }
-  const now = audio.currentTime
-  for (const [frequency, at, length, type] of patterns[kind] ?? patterns.chime) {
-    const oscillator = audio.createOscillator()
-    const gain = audio.createGain()
-    oscillator.type = type
-    oscillator.frequency.value = frequency
-    gain.gain.setValueAtTime(0.0001, now + at)
-    gain.gain.exponentialRampToValueAtTime(type === 'square' ? 0.05 : 0.18, now + at + 0.02)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + at + length)
-    oscillator.connect(gain).connect(audio.destination)
-    oscillator.start(now + at)
-    oscillator.stop(now + at + length + 0.05)
-  }
+const minutes = readMinutes()
+for (const input of minuteInputs) {
+  const phase = input.dataset.minutes as Phase
+  input.value = String(minutes[phase])
+  input.addEventListener('change', () => {
+    const value = input.valueAsNumber
+    if (!Number.isInteger(value) || value < 1 || value > 180) { input.value = String(readMinutes()[phase]); return }
+    localStorage.setItem(STORAGE.minutes, JSON.stringify({ ...readMinutes(), [phase]: value }))
+    render()
+  })
 }
 
-let hideTimer: number | undefined
-function showToast(reminder: { img: string; title: string; text: string }) {
-  if (!companionSwitch.checked) return
-  toast.innerHTML = `<img src="${base}companion/${reminder.img}" alt="" width="112" height="112">
-    <div><span class="who">✦ JR.Kazeaze</span><h3></h3><p></p></div>
-    <button class="btn icon close" type="button" aria-label="Bezárás">✕</button>`
-  toast.querySelector('h3')!.textContent = reminder.title
-  toast.querySelector('p')!.textContent = reminder.text
-  toast.querySelector('.close')!.addEventListener('click', () => toast.classList.remove('show'))
-  toast.classList.add('show')
-  clearTimeout(hideTimer)
-  hideTimer = window.setTimeout(() => toast.classList.remove('show'), 15000)
-}
-function nextBreakReminder() {
-  const index = Number(localStorage.getItem(STORAGE.reminder) ?? 0)
-  localStorage.setItem(STORAGE.reminder, String(index + 1))
-  return REMINDERS[index % REMINDERS.length]
-}
-
-const readRunning = (): Running | null => JSON.parse(localStorage.getItem(STORAGE.running) ?? 'null')
-let phaseTimer: number | undefined
-
-function render() {
-  const running = readRunning()
-  button.classList.toggle('running', Boolean(running))
-  startButton.textContent = running ? 'Leállítás' : 'Indítás'
-}
-
-function schedule() {
-  clearTimeout(phaseTimer)
-  const running = readRunning()
-  render()
-  if (!running) return
-  phaseTimer = window.setTimeout(finishPhase, Math.max(0, running.endsAt - Date.now()))
-}
-
-function start(phase: Phase) {
-  const minutes = Number(phase === 'focus' ? focusSelect.value : breakSelect.value)
-  localStorage.setItem(STORAGE.running, JSON.stringify({ phase, endsAt: Date.now() + minutes * 60_000 }))
-  schedule()
-}
-
-function finishPhase() {
-  const running = readRunning()
-  if (!running || running.endsAt > Date.now() + 500) return schedule()
-  // The site was closed when the phase ended long ago: stop quietly instead of greeting with an old reminder.
-  if (Date.now() - running.endsAt > 10 * 60_000) { localStorage.removeItem(STORAGE.running); return schedule() }
-  playSound(soundSelect.value)
-  if (running.phase === 'focus') { showToast(nextBreakReminder()); start('break') }
-  else { showToast(BACK_TO_WORK); start('focus') }
-}
-
-startButton.addEventListener('click', () => {
-  if (readRunning()) { localStorage.removeItem(STORAGE.running); schedule() } else start('focus')
-})
-document.getElementById('pomo-test-sound')!.addEventListener('click', () => playSound(soundSelect.value))
-document.getElementById('pomo-preview')!.addEventListener('click', () => {
-  setPanel(false)
-  playSound(soundSelect.value)
-  showToast(nextBreakReminder())
-})
-addEventListener('storage', event => { if (event.key === STORAGE.running) schedule() })
-schedule()
-
-export {}
+// The companion's "5 perc szünet" also pauses a running focus round.
+addEventListener('zv-break', () => { if (readTimer()?.end) toggle() })
+addEventListener('storage', event => { if (event.key === STORAGE.timer || event.key === STORAGE.minutes) render() })
+setInterval(tick, 1000)
+tick()

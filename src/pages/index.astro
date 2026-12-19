@@ -6,7 +6,7 @@ import { SUBJECTS, subjectArt, withBase } from '../lib/site'
 const hub = `--day:url(${withBase('lands/hub-day-desktop.webp')});--night:url(${withBase('lands/hub-night-desktop.webp')})`
 const preview = 3
 ---
-<Base title="ZV Study Hall – BME VIK záróvizsga felkészítő">
+<Base title="ZV Study Hall – BME VIK záróvizsga felkészítő" footerArt={hub}>
   <main>
     <section class="landing-hero art-bg" style={hub}>
       <div class="landing-wrap">
@@ -53,10 +53,9 @@ const preview = 3
         <div>
           <img src={withBase('companion/tea.gif')} alt="" width="72" height="72" loading="lazy">
           <h3>Pihenj is</h3>
-          <p>A pomodoro a fejlécben indítható: nem kell figyelned, hanggal és egy kis emlékeztetővel jelez.</p>
+          <p>A pomodoro a fejléc jobb sarkában fut, JR.Kazeaze pedig szól, ha ideje inni vagy pihenni egy kicsit.</p>
         </div>
       </div>
     </section>
   </main>
-  <footer class="landing-foot">Saját felkészülési jegyzet · BME VIK záróvizsga</footer>
 </Base>

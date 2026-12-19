@@ -17,7 +17,7 @@ export function subjectBySlug(slug: string): Subject {
 }
 
 const SUBJECT_ART: Record<string, string> = { db: 'databases', tech: 'techniques', st: 'technology', alg: 'algorithms' }
-const TOPIC_ART = ['workshop', 'archive', 'beacon', 'terraces', 'viaduct', 'labyrinth', 'treehouse']
+const TOPIC_ART = ['workshop', 'prism', 'archive', 'bridges', 'beacon', 'harbor', 'terraces', 'viaduct', 'labyrinth', 'treehouse']
 
 /** Inline CSS variables for an `.art-bg` element. */
 export function subjectArt(subject: Subject): string {
@@ -30,4 +30,5 @@ export function topicArt(index: number): string {
   return `--day:url(${withBase(`lands/topic-${name}-day.webp`)});--night:url(${withBase(`lands/topic-${name}-night.webp`)})`
 }
 
-export const topicHref = (subject: string, topic: string) => withBase(`${subject}/${topic}/`)
+/** Topic page URL; the intro ("index") is the subject's root page. */
+export const topicHref = (subject: string, topic: string) => withBase(topic === 'index' ? `${subject}/` : `${subject}/${topic}/`)

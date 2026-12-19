@@ -17,10 +17,10 @@ const frames = String(assetIds).split(',').map(id => registry[id.trim()]).filter
       <div class="story-figure-head">
         <span class="pixel">{title}</span>
         <div class="story-controls">
-          <div class="story-dots" aria-hidden="true">{frames.map(() => <i />)}</div>
-          <button class="btn icon story-prev" type="button" aria-label="Előző lépés" hidden>‹</button>
-          <button class="btn icon story-next" type="button" aria-label="Következő lépés" hidden>›</button>
-          <button class="btn story-mode" type="button">Léptetés kézzel</button>
+          <span class="story-count"></span><div class="story-dots" aria-hidden="true">{frames.map(() => <i />)}</div>
+          <button class="story-nav story-prev" type="button" aria-label="Előző lépés" hidden>‹</button>
+          <button class="story-nav story-next" type="button" aria-label="Következő lépés" hidden>›</button>
+          <button class="story-mode" type="button">Léptetés kézzel</button>
         </div>
       </div>
       <div class="story-frames">
