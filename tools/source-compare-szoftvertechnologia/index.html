@@ -2,7 +2,7 @@
 <html lang="hu" data-theme="arcade-light">
 <head>
 <meta charset="utf-8">
-<title>Szoftvertechnológia és Adatbázisok · ábrajavítások 2. kör</title>
+<title>Szoftvertechnológia és Adatbázisok · ábrajavítások</title>
 <style>
   :root[data-theme='arcade-light'] { --surface:#fff; --surface-2:#f4f8ff; --text:#151a3b; --muted:#465078; --border:#6874a4; --page:#eef2fb; --note:#fff6e0; }
   :root[data-theme='arcade-dark'] { --surface:#171a3a; --surface-2:#1d2147; --text:#f5f6ff; --muted:#b7c0e8; --border:#747db1; --page:#0f1230; --note:#2c2a1d; }
@@ -41,7 +41,7 @@
 </head>
 <body>
 <header>
-  <h1>Ábrajavítások, 2. kör · régi ↔ új ↔ forrás</h1>
+  <h1 id="title">Ábrajavítások</h1>
   <label>Szűrés <select id="filter">
     <option value="">mind</option><option value="changed">változott</option><option value="todo">még nincs döntés</option>
     <option value="ok">rendben</option><option value="fix">javítandó</option>
@@ -52,11 +52,20 @@
 </header>
 <main id="list"></main>
 <dialog id="zoom"></dialog>
-<!-- figures.js defines window.FIGURES (generated), so the page also works from file://. -->
-<script src="figures.js"></script>
+<script>
+// Each review round has its own generated data file defining window.FIGURES; ?kor=3 opens round 3.
+// A plain <script> (not fetch) keeps the page working from file:// too.
+const ROUNDS = {
+  2: { data: 'figures.js', old: 'Régi (feat/subject-content)', note: 'A megjegyzésed:', store: 'source-compare-szoftvertechnologia-verdicts' },
+  3: { data: 'figures-3.js', old: 'Előző (2. kör)', note: 'Miért került ide:', store: 'source-compare-szoftvertechnologia-verdicts-3' },
+}
+const round = new URLSearchParams(location.search).get('kor') === '3' ? 3 : 2
+document.write(`<script src="${ROUNDS[round].data}"><\/script>`)
+</script>
 <script>
 const ROOT = '../../'
-const STORE = 'source-compare-szoftvertechnologia-verdicts'
+const STORE = ROUNDS[round].store
+document.getElementById('title').textContent = `Ábrajavítások, ${round}. kör · ${round === 3 ? 'előző' : 'régi'} ↔ új ↔ forrás`
 const verdicts = JSON.parse(localStorage.getItem(STORE) ?? '{}')
 const figures = window.FIGURES
 const escape = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -74,7 +83,7 @@ figures.forEach((figure, index) => {
   }
   const old = figure.old
     ? `<img src="${escape(figure.old)}" alt="">`
-    : '<div class="missing">Új ábra, nem volt régi változata.</div>'
+    : `<div class="missing">${escape(figure.oldNote || 'Új ábra, nem volt régi változata.')}</div>`
   const fresh = figure.new.map(n => `
       <img src="${ROOT}${escape(n.src)}" alt="">
       <p class="img-caption">${n.changed ? '<span class="tag fix">új rajz</span>' : '<span class="tag">változatlan</span>'}${escape(n.caption || n.assetId)}${n.page ? ' · ' + escape(n.page) : ''}${n.notes ? '<br>' + escape(n.fidelity) + ' · ' + escape(n.notes) : ''}</p>`).join('')
@@ -87,11 +96,11 @@ figures.forEach((figure, index) => {
   article.innerHTML = `
     <h3>${index + 1}. ${escape(figure.key)}</h3>
     <div class="review">
-      <p><span class="tag ${escape(figure.verdict)}">${escape(verdictName[figure.verdict] ?? figure.verdict)}</span><b>A megjegyzésed:</b> ${escape(figure.note || '–')}</p>
+      <p><span class="tag ${escape(figure.verdict)}">${escape(verdictName[figure.verdict] ?? figure.verdict)}</span><b>${ROUNDS[round].note}</b> ${escape(figure.note || '–')}</p>
       ${figure.decision ? `<p><b>Döntés:</b> ${escape(figure.decision)}</p>` : ''}
     </div>
     <div class="cols">
-      <div class="ours"><h4>Régi (feat/subject-content)</h4>${old}</div>
+      <div class="ours"><h4>${ROUNDS[round].old}</h4>${old}</div>
       <div class="ours"><h4>Új</h4>${fresh}</div>
       <div><h4>Forrás</h4>${sources}</div>
     </div>
