@@ -1,204 +1,408 @@
 ---
-title: "Felügyelt futtatókörnyezet és .NET"
-n: "01"
-order: 1
-minutes: 22
-objectives: ["Kövesd a CIL útját a processzorig, majd állapítsd meg, mely objektumokat gyűjtheti be a GC."]
+title: "Felügyelt futtatókörnyezetek és .NET alapok"
+n: "02"
+order: 2
+minutes: 32
+objectives: ["Kövesd a C# kód útját a köztes kódtól a natív utasításokig, és indokold, mit ad ehhez a CLR, a szemétgyűjtő és a szerelvény."]
 ---
 
-## Fordítás, betöltés és végrehajtás
+## Miért kell futtatókörnyezet?
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+A futtatókörnyezet (runtime) egy virtuális gép: absztrakt számítógép-architektúra, amely az alkalmazás és az operációs rendszer között helyezkedik el. Az alkalmazás nem közvetlenül a processzornak és az operációs rendszernek készül, hanem a futtatókörnyezetnek, amely a saját szolgáltatásain keresztül az operációs rendszer API-ja fölötti burkolóként is felfogható. Két jól ismert példája a Java virtuális gépe (JVM) és a .NET Common Language Runtime-ja (CLR). Az előbbi Java bytecode-ot, az utóbbi köztes nyelvi kódot (CIL) és .NET-metaadatot futtat.
 
-<Term name="Felügyelt kód" variant="highlight">Felügyelt kód</Term>. Írd egymás mellé a forrást, a köztes nyelvet és a natív kódot. A JIT a futásidejű fordítási lépéshez tartozik, a GC az elérhető objektumok vizsgálatához.
+Ha a futtatókörnyezet a kódot és az adatot is felügyeli, felügyelt futtatókörnyezetről beszélünk. Az utóbbi évtizedekben ez a megközelítés vált uralkodóvá, mert egyszerre több problémára ad választ:
 
-</Callout>
+- **Hordozhatóság.** A fordító nem gépi kódot, hanem köztes nyelvet (intermediate language, IL) állít elő. Ugyanaz az alkalmazás különböző operációs rendszereken és processzorokon futhat, ha ott van megfelelő futtatókörnyezet. n nyelv és m platform esetén n × m helyett elég n + m fordító: n nyelvi fordító a köztes nyelvre, és m fordító a köztes nyelvről az egyes platformokra.
+- **Kompaktság.** A köztes kód tömörebb is lehet, mint az eredeti forrás.
+- **Hatékonyság.** A köztes kódból natív kód a lehető legkésőbb, már a végleges környezetben készül. A fordító kihasználhatja a konkrét processzor sajátosságait, és a futásról gyűjtött statisztika alapján optimalizálhat. A fejlesztő egy környezetben dolgozik, mégsem kell minden célplatform részleteit ismernie.
+- **Biztonság.** Adatellenőrzés: a szemétgyűjtő miatt nincs elfelejtett felszabadítás és lógó mutató. Kódellenőrzés: a futás közbeni hibák azonnal, beszédes kivétellel derülnek ki, nem maradnak rejtve, ahogy egy C++ program memóriafelülírása.
+- **Együttműködés.** A közös köztes nyelv és típusrendszer miatt a különböző nyelveken írt komponensek használhatják egymást, akár egymásból örökölhetnek is.
+- **Rugalmasság.** A metaadatok miatt működik a reflexió, a dinamikus kódgenerálás, a szerializálás és a típusok futás közbeni bejárása.
 
-A felügyelt futtatókörnyezet közös végrehajtási modellt és szolgáltatásokat biztosít a programnak. .NET-ben a CLR a futtatókörnyezet. A felügyelt kód az általa kezelt végrehajtási modell szerint fut. A felügyelt objektumok élettartamához a futtatókörnyezet nyilvántartja az objektumok közötti hivatkozásokat. Típusbetöltés, kivételkezelés, memóriakezelés és natív kóddal való együttműködés is tartozik ehhez a modellhez. Egy folyamat egyaránt futtathat managed és natív kódot. Egy fájl- vagy operációsrendszer-handle élettartamát a program a felügyelt burkoló mellett is külön kezeli. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-m1">[M1]</SourceLink>
+<Diagram kind="mermaid" title="Köztes kód két fordítási határral" description="Négy forrásnyelvhez négy fordítói front-end készít közös köztes kódot. Ebből három célhoz illesztett back-end állítja elő a natív kódot, így 12 helyett 7 fordító kell." code={"flowchart TD\n  A[\"4 forrásnyelv\"] --> B[\"4 fordítói front-end\"]\n  B --> C[\"Közös köztes kód\"]\n  C --> D[\"3 célhoz illesztett back-end\"]\n  D --> E[\"Natív kód\"]"} />
 
-A C# fordító a forrásból CIL utasításokat és metaadatokat állít elő. A metaadat alapján a CLR azonosítja a típusokat, tagokat és más szerelvényekre mutató hivatkozásokat. A szokásos <Term name="JIT">JIT</Term> futásnál a CLR a szükséges metódus CIL-jéből az adott processzoron futtatható gépi kódot készít. A natív utasításokat a processzor futtatja a CLR szolgáltatásai mellett. Előrefordított változatok is léteznek, így JIT-ről a vizsgán a hagyományos végrehajtási útvonal részeként beszélj. <SourceLink id="sztech-m1">[M1]</SourceLink>
-
-<Diagram kind="mermaid" title="1. ábra. A .NET JIT-es végrehajtási útja" description="C# forrásból assembly készül, a CLR betölti, a JIT natív kódot ad a processzornak." code={"flowchart LR\n  A[\"C# forrás\"] --> B[\"C# fordító\"]\n  B --> C[\"Assembly · CIL és metaadat\"]\n  C --> D[\"CLR · betöltés\"]\n  D --> E[\"JIT · natív kód\"]\n  E --> F[\"Processzor\"]"} />
-
-## Gyökerek, elérhetőség és erőforrások
-
-<Block id="sztech-dotnet-bekezdes-02">
-
-A garbage collector (GC) <Term name="GC-gyökér">gyökerekből</Term> indul, például a futtatókörnyezet által élőnek jelölt szálverem-hivatkozásokból, statikus mezőkből és megfelelő GC-handle-ökből. A gyökerekből hivatkozásokon át elérhető objektumok élőnek számítanak. A gyökér nélküli ciklus is felszabadítható. A vizsgaválasznál rajzolj nyilat a megadott gyökerektől, és jelöld be az összes elérhető objektumot.
-
-</Block>
-
-A generációs GC az új objektumok jelentős részét kezdetben a 0. generációban kezeli. A gyűjtést túlélők idővel idősebb generációba kerülhetnek. Mivel sok új objektum rövid életű, a fiatal terület gyakori vizsgálata költséget takaríthat meg. A GC a gyűjtés során helyet szabadíthat fel, és egyes területeken tömörítheti a megmaradt objektumokat. A felszabadítás időpontja a futtatókörnyezet döntése. Ha fájlt vagy natív fogantyút le kell zárni, a megfelelő erőforrás-burkolón hívd meg a Dispose-t, tipikusan using blokkal. A finalizer esetleges későbbi futására végrehajtási sorrendet ne építs. <SourceLink id="sztech-m11">[M11]</SourceLink>
-
-<Callout kind="definition" title="Melyik objektumpár szabadítható fel?">
-
-A <Term name="GC-gyökér" variant="highlight">GC-gyökérből</Term> indulva kövesd a nyilakat. Jelöld meg azokat az objektumokat, amelyek a példában elérhetők. Ezután nézd meg, a gyökérből el nem érhető kör tagjai megtartják-e egymást.
-
-</Callout>
-
-<Diagram kind="mermaid" title="Elérhetőség egy GC-gyökérből" description="A gyökértől A-hoz, majd B-hez vezet nyíl. A C és D egymásra hivatkozik, de a gyökérből egyikükhöz sem vezet út." code={"flowchart LR\n    ROOT[\"GC-gyökér\"] --> A[\"A\"]\n    A --> B[\"B\"]\n    C[\"C\"] --> D[\"D\"]\n    D --> C"} />
-
-<Reveal title="Ellenőrizd az elérhető objektumokat">
-
-A és B elérhető. C és D a gyökérből nem érhető el, ezért az elérhetőségi modell szerint felszabadítható.
-
-</Reveal>
-
-## Szerelvény, verzió és DLL hell
-
-<Callout kind="tip" title="Mire figyelj a feladatban?">
-
-<Term name="Szerelvény" variant="highlight">Szerelvény</Term>. A CLR-kötési azonosságot és az API-kompatibilitási ígéretet külön ellenőrizd. Azonos csomagnév önmagában kevés a kompatibilitáshoz.
-
-</Callout>
-
-A szerelvény (assembly) a .NET kód és metaadat egysége. A manifest leírja az identitást és a hivatkozásokat. A fájlnév jó támpont a kereséshez, a teljes identitáshoz a vizsgán a név, verzió, kultúra és erős névnél a nyilvánoskulcs-token is számít. Az erős névhez a kiadó kulcspárja kapcsolódik, és az aláírás létrehozása a kiadás része. Az erős név önmagában nem igazolja, hogy a kód megbízható kiadótól jött. <SourceLink id="sztech-m2">[M2]</SourceLink>
-
-A privát telepítésnél a függőség az alkalmazással együtt érkezik. A klasszikus .NET Framework környezetben az erős nevű szerelvény a közös Global Assembly Cache-be (GAC) is telepíthető, és a rendszer verzió szerint képes azonosítani a szerelvényeket. Az erős név és a telepítés helye külön tulajdonság: erős nevű szerelvény is lehet alkalmazásmappában. Egy másik alkalmazás által használt közös DLL felülírása hibát okozhat, ha a két alkalmazás eltérő API-változatra támaszkodik. Ez a DLL hell egyik tipikus esete. A .NET Framework válasza a verziózott kötés és a verziók egymás melletti kezelése. A modern .NET függőségfeloldásában nincs Framework-féle GAC vagy binding redirect. A csomagverzió, az assembly verziója és a külön betöltési kontextus fogalma külön kérdés. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-m2">[M2]</SourceLink>
-
-## Megoldott vizsgapélda
-
-<Block id="sztech-dotnet-bekezdes-03">
-
-Egy exportáló program a Jelentes függőség 1-es változatában létező Export(int) metódust hívja. Egy másik program telepítője ugyanarra a közös elérési helyre teszi a 2-es változatot, amelyben már csak Export(string) van. A hívó fordításakor rögzült a szignatúra. Ha futáskor mégis a 2-es változat kötődik be, a szükséges tagfeloldás meghiúsulhat. Az alkalmazásonként elkülönített telepítés mindkét program mellé a saját kompatibilis függőségét teszi. Nézd külön a szerelvény feloldását és a tag feloldását: meghiúsulhat már a betöltés, vagy később a hívás.
-
-</Block>
-
-<Block id="sztech-dotnet-bekezdes-04">
-
-**Gyakori hiba.** A GC nem referenciaszámlálással dönt arról, hogy egy gyökér nélküli ciklus gyűjthető-e. A Dispose erőforrást zár le, a memóriáról a GC gondoskodik.
-
-</Block>
-
-<Summary>
-
-A C# fordító CIL-t és metaadatokat állít elő. A CLR betölti a szerelvényt, feloldja a hivatkozásokat és JIT-es futásnál natív kódot készíttet. A GC gyökerekből elérhetőség alapján kezeli a felügyelt objektumokat.
-
-</Summary>
-
-## Futtatókörnyezet, típusrendszer és hordozhatóság
-
-A futtatókörnyezet a program és az operációs rendszer közé közös végrehajtási modellt tesz. A JVM Java bytecode-ot, a CLR CIL-t és .NET-metaadatot dolgoz fel. Mindkét modellnek lehet több processzorra és operációs rendszerre illesztett megvalósítása. A hordozhatóság feltétele a megfelelő futtatókörnyezet, a kompatibilis könyvtár és a platformfüggő hívások kezelése. Egy Windows Forms felület például Windows-specifikus marad.
-
-A CTS a .NET közös típusrendszere. Meghatározza többek között, hogyan kell típusokat leírni, érték- és referenciatípusokat kezelni és metódusokat hívni. A CLS olyan közös szabályokat határoz meg a nyelvek között használható publikus API-hoz, amelyekre a nyelvek együttműködése épül. A BCL osztálykönyvtár, például a gyűjtemények és az alapvető I/O készlete. A CLR tölti be a típusokat, kezeli a kivételeket, a memóriát és a futásidejű szolgáltatásokat. A négy rövidítés közül a CTS írja le a típusmodellt, a CLS szűkíti a nyilvános szerződéshez biztonsággal választott nyelvi elemeket, a BCL ad közös könyvtári kódot, a CLR futtat. <SourceLink id="sztech-c1">[C1, 12–23. o.]</SourceLink> <SourceLink id="sztech-c6">[C6]</SourceLink> <SourceLink id="sztech-mslearn-13">[M13]</SourceLink>
-
-<Diagram kind="mermaid" title="1A. ábra. Köztes kód két fordítási határral. Saját szemléltető ábra." description="Négy forrásnyelvhez négy fordítói front-end készít közös köztes kódot. Ebből három célhoz illesztett back-end állítja elő a natív kódot." code={"flowchart TD\n  A[\"4 forrásnyelv\"] --> B[\"4 fordítói front-end\"]\n  B --> C[\"Közös köztes kód\"]\n  C --> D[\"3 célhoz illesztett back-end\"]\n  D --> E[\"Natív kód\"]"} />
+A Java ugyanerre az elvre épül: a Java-fordító bytecode-ot készít, a JVM működését szabvány rögzíti, és több megvalósítása létezik. A Java nyelvben nincs mutató, a memóriát a szemétgyűjtő kezeli, a szálkezelés és a szinkronizáció a nyelv része. A .NET ugyanezeket a célokat követi, de kezdettől több nyelvet szolgál ki ugyanazon a futtatókörnyezeten.
 
 <ExamExample title="Fordítók száma köztes nyelvvel">
 
-Mi változik, ha 4 nyelvet 3 célplatformra akarunk lefordítani, és közben ugyanazt a köztes nyelvet használjuk?
+Egy cég 4 programozási nyelvet szeretne 3 célplatformon futtatni. Hány fordítóra van szükség köztes nyelv nélkül, és hányra közös köztes nyelvvel? Mennyi munkát jelent egy új célplatform?
 
 <Reveal title="Megoldás">
 
-Közvetlen fordítópárokkal 4 × 3 = 12 kapcsolat adódik. Köztes kóddal 4 front-end és 3 back-end, összesen 7 kapcsolat kell a leegyszerűsített modellben. Egy új célplatform közvetlenül négy új párost, köztes kóddal egy új back-endet jelent. A számítás feltétele, hogy a nyelvi front-endek és a platformoldal a közös köztes modellt ténylegesen újrahasználják.
+Közvetlen fordítással minden nyelv–platform párhoz kell egy fordító: 4 × 3 = 12. Közös köztes nyelvvel 4 nyelvi fordító (front-end) és 3 köztes kódról natív kódra fordító (back-end) elég, összesen 4 + 3 = 7. Egy új platform közvetlen fordítással négy új fordítót, köztes nyelvvel csak egy új back-endet igényel. Általánosan n × m helyett n + m fordító kell.
 
 </Reveal>
 
 </ExamExample>
+
+## A .NET felépítése
+
+A .NET több rétegből áll. Legalul az operációs rendszer van, fölötte a CLR, a közös nyelvi futtatókörnyezet, amely a JIT-fordítót, a szemétgyűjtőt és a többi futásidejű szolgáltatást adja. Erre épül a Base Class Library (BCL), az alap osztálykönyvtár: sztringek, fájlkezelés, gyűjtemények, szálak és hasonlók. A BCL fölött magasabb szintű komponensek (webes, asztali, adatkezelő keretrendszerek) és végül az alkalmazás állnak. A beépítetten kívüli könyvtárak NuGet-csomagként tölthetők le.
+
+<Callout kind="figure" title="Ábra helye: a .NET rétegei">
+
+Az operációs rendszer fölött a CLR, a BCL, a magasabb szintű .NET-komponensek és az alkalmazás egymásra épülő rétegei.
+
+</Callout>
+
+A .NET-nek több megvalósítása létezett. A **.NET Framework** sokáig az egyetlen volt, csak Windowson fut, utolsó változata a 4.8.1, érdemben már nem fejlesztik. A **.NET Core** keresztplatformos (Windows, Linux, macOS) újraírás, amely a 3.1-es változatig jutott. Ennek továbbfejlesztése a mai **.NET** (5-ös verziótól), ez a jövő iránya, és hosszú támogatású (LTS) változatai is vannak. A **Mono** szintén keresztplatformos, például Xamarin és Unity alatt futott, de mellékszál maradt. A **.NET Standard** nem megvalósítás, hanem szabvány: azt az API-készletet rögzíti, amelyre építve egy könyvtár több megvalósításon is forrásszinten hordozható.
+
+### A CLR feladatai
+
+A CLR a .NET „futtatómotorja”. Tervezésekor öt cél vezette: egyszerűbb alkalmazásfejlesztés, több programnyelv támogatása és integrációja, a típusok kompatibilitása, robusztus és biztonságos felügyelt futtatás (köztes kód, szemétgyűjtés, JIT), valamint egyszerűbb telepítés és üzemeltetés.
+
+A CLR több komponensből áll. Az **osztálybetöltő** betölti a szerelvényekből a típusokat, a **típusellenőrző** ellenőrzi a köztes kód típushelyességét, a **JIT-fordítók** a köztes kódot natív kóddá alakítják, a **kódkezelő** a végrehajtást felügyeli. A **szemétgyűjtő** a felügyelt objektumok élettartamát kezeli, a **kivételkezelő** egységes hibakezelést ad. Ezek mellett van **biztonsági motor**, **hibakereső motor**, **szálkezelő**, **COM marshaler** a régebbi komponenstechnológiákkal való együttműködéshez, és az **osztálykönyvtár-kiszolgálás**, amely a BCL-t elérhetővé teszi.
+
+<Callout kind="figure" title="Ábra helye: a CLR komponensei">
+
+Az osztálybetöltőre épülő JIT-fordítók, kódkezelő és szemétgyűjtő, fölöttük a típusellenőrző, kivételkezelő, biztonsági és hibakereső motor, a szálkezelő, a COM marshaler és az osztálykönyvtár-kiszolgálás.
+
+</Callout>
+
+A CLR objektumorientált típusrendszert ad: egyszeres öröklés, tetszőleges számú implementált interfész, névterekbe szervezett osztályok. Nincsenek globális változók és függvények, minden egy típus tagja. A komponensalapú fejlesztést az is segíti, hogy a tulajdonság, az esemény és az attribútum nyelvi szinten jelenik meg. A régebbi technológiák sem vesznek el: a Win32 API platformhívással (P/Invoke), a COM-komponensek interop réteggel érhetők el.
+
+### Nyelvfüggetlenség: CTS, CLS és BCL
+
+A .NET nyelvfüggetlen. A keretrendszer minden szolgáltatása minden .NET-nyelvből elérhető, nincs kiemelt nyelv, és a különböző nyelveken írt osztályok egymásból örökölhetnek. Egy nyelv bevezethet saját szintaktikai elemeket, de mindent a CLR által ismert köztes kódra kell tudnia fordítani. Ezt három fogalom biztosítja:
+
+- A **Common Type System (CTS)** a közös típusrendszer. Leírja, hogyan kell típusokat definiálni és használni, mi az érték- és mi a referenciatípus, hogyan működik az öröklés és a metódushívás. Minden .NET-nyelv típusai erre képeződnek le.
+- A **Common Language Specification (CLS)** a CTS-nek az a részhalmaza és szabálykészlete, amelyet minden .NET-nyelvnek támogatnia kell. Ha egy könyvtár publikus felülete CLS-kompatibilis, bármelyik .NET-nyelvből használható. Az előjel nélküli egészek (például a `uint`) a CTS részei, de nem CLS-kompatibilisek.
+- A **Base Class Library (BCL)** a közös osztálykönyvtár, amelyet minden nyelv ugyanúgy használ.
+
+A legtöbb .NET-kód C#-ban készül, de van F#, Visual Basic .NET és felügyelt C++ (C++/CLI) is. Utóbbi az egyetlen nyelv, amelyben natív és felügyelt kód, illetve adat ugyanabban a programban keveredhet, ezért meglévő C++ kódot vékony felügyelt réteggel lehet C#-ból használhatóvá tenni.
 
 <ExamExample title="Többnyelvű publikus API">
 
-Egy C# könyvtár publikus függvénye uint értéket ad vissza. A .NET ismeri a típust, de a könyvtárat több különböző .NET-nyelvből kell használni. Melyik fogalom alapján vizsgálnád az API-t?
+Egy C# könyvtár publikus metódusa `uint` értéket ad vissza. A könyvtárat több különböző .NET-nyelvből szeretnék használni. Mi a gond, és mi a megoldás?
 
 <Reveal title="Megoldás">
 
-A uint a CTS által ismert típus. A publikus együttműködéshez a CLS szerinti megfelelőséget kell megvizsgálni. Ha szükséges, olyan publikus típust és tartományt válassz, amelyet az érintett nyelvek kezelni tudnak. A belső adattípus ettől függetlenül maradhat uint.
+A `uint` a CTS-ben ismert típus, de nem része a CLS-nek, ezért nem garantált, hogy minden .NET-nyelv kezeli. A többnyelvű használathoz a publikus felületnek CLS-kompatibilisnek kell lennie: a metódus például `long` vagy `int` értéket adjon vissza. A belső megvalósítás továbbra is használhat `uint`-et, a megkötés csak a publikus szerződésre vonatkozik.
 
 </Reveal>
 
 </ExamExample>
 
-## A GC lépései és a hivatkozások élettartama
+## Felügyelt kód és felügyelt adat
 
-A kezelthépen egy kis objektum foglalása gyakran gyors, mert a futtatókörnyezet egy megfelelő területen a következő szabad cím jelölőjét léptetheti. A gyűjtés először a gyökerektől követi a referenciákat. A kiürített helyet felhasználhatja, és ahol tömörítés történik, a mozgatott objektumok hivatkozásait frissíti. A nagy objektumok mozgatása költséges, ezért a LOH elkülönített kezelést kap, és alapértelmezésben jellemzően söpréssel tisztul. A finalizer futása időben bizonytalan. <SourceLink id="sztech-c1">[C1, 24–29. o.]</SourceLink> <SourceLink id="sztech-mslearn-14">[M14]</SourceLink>
+A .NET-ben futó program a felügyelt kód és a felügyelt adat együttese. A **felügyelt kód** a CLR felügyelete alatt fut, és ellenőrizhető: kötelezően tartalmazza a típusait leíró metaadatokat, ezért szigorú típusellenőrzésnek vethető alá. Ezzel megszűnnek a leggyakoribb hibaforrások:
 
-<ExamExample title="Objektumok elérhetősége">
+- a veszélyes típuskonverzió nem rontja el csendben a memóriát: ha egy `Shape` referenciát `Rectangle`-re kényszerítünk, de valójában `Triangle`-re mutat, beszédes kivételt kapunk;
+- nincs inicializálatlan változó;
+- a tömbből kilógó index kivételt dob, nem ír felül idegen memóriát;
+- nincs mutatóaritmetikából eredő hiba.
 
-Gyökérként egy statikus gyorsítótár A-ra, egy élő helyi változó B-re mutat. A → C, C → A, B → D, E → F és F → E. Mi gyűjthető? Mi történik az A-t tartó bejegyzés törlése után?
+A kivételkezelés is egységes: nyelvi szinten és a CLR-ben is definiált, és a Windows strukturált kivételkezelésébe (SEH) is beépül. Egy C#-ban dobott kivételt egy másik .NET-nyelven írt hívó is elkaphat.
+
+A **felügyelt adat** azt jelenti, hogy a .NET-objektumok élettartamát automatikusan a szemétgyűjtő (garbage collector, GC) felügyeli. Nincs `delete` utasítás, így nem lehet elfelejteni a felszabadítást, és nem lehet túl korán felszabadítani egy még használt objektumot. A klasszikus C++ példában a `delete` el sem érhető, ha közben kivétel keletkezik:
+
+```cpp
+void Process()
+{
+    MyClass* p = new MyClass;
+    p->DoSomething(); // ha kivételt dob, a delete nem fut le
+    delete p;
+}
+```
+
+<Reveal title="Mi a gond, és mi a felügyelt megfelelője?">
+
+Ha a `DoSomething` kivételt dob, a vezérlés elhagyja a függvényt, és a `p` által mutatott memória elszivárog. A hiba nehezen észrevehető, mert csak kivételes ágon jelentkezik. C#-ban a `new MyClass()` objektumát a szemétgyűjtő akkor is felszabadítja, ha a metódus kivétellel lép ki: amint az objektum elérhetetlenné válik, egy későbbi gyűjtés begyűjtheti.
+
+</Reveal>
+
+## A szemétgyűjtő működése
+
+A felügyelt halmon (managed heap) a foglalás nagyon gyors. A futtatókörnyezet egy mutatót (NextObjPtr) tart a következő szabad címre, a `new` az objektumot ide teszi, és a mutatót az objektum méretével továbblépteti. Nincs szabadlista-keresés, mint egy hagyományos C-s `malloc` esetén.
+
+A felszabadítás akkor indul, amikor szükséges, például kevés a szabad memória. A .NET szemétgyűjtője nem referenciaszámláló, hanem időnként lefut, és a hivatkozások bejárásával dönt. Ezért a körkörös hivatkozásokat is kezeli. A gyűjtés kétfázisú (mark & compact), és öt lépésből áll:
+
+1. **Gyökerek azonosítása.** A gyökerek (GC-gyökér) a futás pillanatában biztosan élő hivatkozások: a szálak vermén lévő lokális változók és paraméterek, a statikus mezők, a processzorregiszterekben tartott referenciák.
+2. **Elérhetőségi gráf felépítése.** A GC a gyökerekből kiindulva bejárja a hivatkozásokat, és megjelöli az elérhető objektumokat.
+3. **Takarítás.** A meg nem jelölt, vagyis a gyökerekből el nem érhető objektumok szemétnek számítanak, helyük felszabadul.
+4. **Tömörítés.** A megmaradt objektumokat egymás mellé mozgatja, hogy a szabad memória folytonos legyen, és a foglalás továbbra is egyszerű mutatóléptetés maradhasson.
+5. **Mutatók frissítése.** Mivel az objektumok elmozdultak, a rájuk mutató hivatkozásokat a GC az új címekre állítja.
+
+<Callout kind="figure" title="Ábra helye: foglalás és mark & compact a felügyelt halmon">
+
+Balra az egymás után foglalt objektumok a NextObjPtr mutatóval, jobbra a gyökerekből kiinduló hivatkozások és a tömörítés utáni állapot.
+
+</Callout>
+
+A gyűjtés **generációs**. A tapasztalat szerint a fiatal objektumok hamar „meghalnak”, ezért a GC az új objektumokat a 0. generációban tartja, és ezt a területet vizsgálja a leggyakrabban. Aki túlél egy gyűjtést, az 1., majd a 2. generációba lép, amelyet ritkábban gyűjt. Így egy gyűjtésnek általában nem kell a teljes halmot bejárnia.
+
+A GC-nek ára is van. Van némi többletköltsége (overhead), és a nagy objektumok mozgatása lassú lenne, ezért ezek a Large Object Heapre (LOH) kerülnek, amelyet a GC alapértelmezésben nem tömörít. Kívülről nézve a GC nem determinisztikus: nem tudjuk, mikor fut le egy objektum finalizere (C#-ban a `~Osztaly()` szintaxisú „destruktor”), és azt sem, hogy több objektumé milyen sorrendben. A `GC.Collect()` kézzel elindítja a gyűjtést, de csak akkor érdemes hívni, ha biztosan segít.
+
+<Diagram kind="mermaid" title="Elérhetőség egy GC-gyökérből" description="A gyökértől A-hoz, majd B-hez vezet nyíl. A C és D egymásra hivatkozik, de a gyökérből egyikükhöz sem vezet út, ezért mindkettő begyűjthető." code={"flowchart LR\n    ROOT[\"GC-gyökér\"] --> A[\"A\"]\n    A --> B[\"B\"]\n    C[\"C\"] --> D[\"D\"]\n    D --> C"} />
+
+### Nem felügyelt erőforrások: finalizer és Dispose
+
+A GC csak a felügyelt memóriát kezeli. Egy megnyitott fájl, adatbázis-kapcsolat vagy közvetlenül a Win32 API-val lefoglalt operációsrendszer-handle nem felügyelt erőforrás. Ezt a finalizer ugyan felszabadíthatja, de csak egy későbbi, előre nem tudható időpontban. A mielőbbi, determinisztikus felszabadításra az `IDisposable` interfész `Dispose` művelete való, amelyet a `using` utasítás akkor is meghív, ha a blokk kivétellel lép ki.
+
+A szokásos megoldás (dispose minta) a kettőt kombinálja: a `Dispose` azonnal elengedi az erőforrást, és a `GC.SuppressFinalize(this)` hívással jelzi, hogy a finalizerre már nincs szükség. A finalizer csak biztonsági háló arra az esetre, ha a hívó elfelejtette a `Dispose`-t.
+
+```csharp
+using System.Runtime.InteropServices;
+
+// Használat: using (var file = new NativeFile()) { ... }
+// A using a blokk végén kivétel esetén is meghívja a Dispose-t.
+sealed class NativeFile : IDisposable
+{
+    private IntPtr handle;           // Win32 API-val nyitott fájl
+    private bool disposed;
+
+    public void Dispose()
+    {
+        if (disposed) return;
+        CloseHandle(handle);         // azonnali felszabadítás
+        disposed = true;
+        GC.SuppressFinalize(this);   // a finalizer már felesleges
+    }
+
+    ~NativeFile() => CloseHandle(handle); // biztonsági háló
+
+    [DllImport("kernel32.dll")]
+    private static extern bool CloseHandle(IntPtr h);
+}
+```
+
+<ExamExample title="Melyik objektum gyűjthető be?">
+
+Gyökérként egy statikus gyorsítótár A-ra, egy élő lokális változó B-re mutat. A további hivatkozások: A → C, C → A, B → D, E → F és F → E. Mely objektumokat gyűjtheti be a GC? Mi változik, ha a gyorsítótárból töröljük az A-ra mutató bejegyzést?
 
 <Reveal title="Megoldás">
 
-A gyökerekből A, C, B, D érhető el. E és F gyűjthető, bár egymásra mutatnak. Az A-t tartó egyetlen gyökérél törlése után A és C is gyűjthető, ha más útvonal nem éri el őket. A statikus gyorsítótár miatt egy már felesleges objektum is élhet tovább. Ugyanez előfordulhat hosszú életű eseménykiadó és feliratkozó között.
+A gyökerekből A, C (A-n át), B és D érhető el, ezek élnek. E és F egymásra mutat, de egyikükhöz sem vezet út gyökérből, ezért begyűjthetők: a .NET GC nem referenciaszámláló, a körkörös hivatkozás nem tartja életben őket. A gyorsítótár-bejegyzés törlése után A és C is elérhetetlenné válik, ha más út nem vezet hozzájuk, így ők is begyűjthetők. Fordítva is igaz: egy logikailag már felesleges objektum is életben marad, amíg egy statikus gyűjteményből vagy egy hosszú életű objektum eseményéről elérhető.
 
 </Reveal>
 
 </ExamExample>
 
-## Szerelvényverzió és kötési próba
+## Fordítás és futtatás
 
-A manifest része a szerelvény identitása, függőségeinek leírása és az assemblyhez tartozó egységek listája. Egy névtér több szerelvényben is folytatódhat. A típusazonosításnál a szerelvény kontextusa is számít. Az AssemblyVersion a futásidejű kötéshez lényeges verzió, az AssemblyFileVersion fájlinformáció, a csomagverzió pedig a csomagkezelő verziója. A klasszikus .NET Frameworkben a GAC több erős nevű változatot tárolhat, és konfigurációs átirányítás választhat másik változatot. A kiválasztott DLL ettől még köteles kiszolgálni a hívó által igényelt API-t. Az erős név szerepe az identitás, a kiadó iránti bizalomhoz külön hitelesítési mechanizmus kell. <SourceLink id="sztech-c1">[C1, 33–43. o.]</SourceLink> <SourceLink id="sztech-mslearn-15">[M15]</SourceLink>
+A .NET kétlépcsős fordítást használ. **Fordításkor** a nyelvi fordító (például a C#-fordító) a forrásfájlokból (`.cs`, `.vb`) köztes kódot és metaadatokat állít elő, és ezeket egy szerelvénybe (`.dll` vagy `.exe`) írja. Ez még nem natív kód: a szerelvény processzorfüggetlen. Minden nyelvnek saját fordítója van, de a kimenet azonos formátumú, ezért a különböző nyelveken írt szerelvények ugyanazokat a szolgáltatásokat kapják: nyelvek közötti öröklést, egységes kivételkezelést, kódellenőrzést és hibakereső szimbólumokat.
 
-<ExamExample title="Assembly feloldása átirányítással">
+**Futtatáskor** a CLR betölti a szerelvényt, az osztálybetöltő a metaadatok alapján betölti a szükséges típusokat, és a kód ellenőrzése után a JIT-fordító (just-in-time) natív kódot készít. A JIT egy metódust az első meghívásakor fordít le, az eredményt megjegyzi, így a későbbi hívások már a kész natív kódot futtatják. A natív kód készítése tehát nem a fejlesztő gépén, hanem a célgépen történik, és kihasználhatja annak sajátosságait. Létezik előrefordítás is (telepítéskor vagy publikáláskor készülő natív kód), ez az indulási időn javít, de a modellen nem változtat.
 
-A program .NET Frameworkön az erős nevű Szamla 1.2.0.0 szerelvény `Export(int)` műveletére készült. A GAC-ban csak az 1.3.0.0 van. Utóbbi kizárólag `Export(string)` műveletet tartalmaz. Mi történhet átirányítás nélkül és átirányítással?
+<Diagram kind="mermaid" title="A C# kód útja a processzorig" description="Fordításkor a nyelvi fordító köztes kódot és metaadatot ír a szerelvénybe. Futáskor a CLR betölti a szerelvényt, a JIT-fordító a metódus első hívásakor natív kódot készít, amelyet a processzor végrehajt." code={"flowchart LR\n  A[\"C# forrás (.cs)\"] --> B[\"C# fordító\"]\n  B --> C[\"Szerelvény: CIL + metaadat (.dll, .exe)\"]\n  C --> D[\"CLR: betöltés, ellenőrzés\"]\n  D --> E[\"JIT: natív kód első hívásnál\"]\n  E --> F[\"Processzor\"]"} />
+
+A köztes nyelv neve IL (intermediate language), más néven MSIL vagy CIL. Jellemzői:
+
+- processzor- és architektúrafüggetlen;
+- kiértékelő verem alapú utasításkészlet;
+- ellenőrizhető: a referenciák, a típusok és a hívási verem helyessége vizsgálható;
+- továbbfordításra tervezték, nem interpretálják;
+- nyelvfüggetlen, és objektumorientált fogalmakat (osztály, metódus, öröklés) ismer;
+- a mellé tett metaadat leírja a típusokat, tagváltozókat és metódusokat;
+- viszonylag könnyű visszafejteni (például ILSpy-jal), ezért ha a forrás védelme számít, obfuszkátorral (például Dotfuscatorral) összezavarják.
+
+<ExamExample title="Igaz vagy hamis: fordítás és JIT">
+
+Döntsd el az állításokról, igazak-e .NET környezetben!
+
+1. A C# kódot a JIT-fordító fordítja köztes (IL) kódra.
+2. Az IL kódot a JIT-fordító fordítja gépi kódra.
+3. A .NET IL kód nagyon hatékony, mert a processzorok közvetlenül futtatják.
+4. A C# kód a Visual Studióban végzett fordításkor natív gépi kódra fordul.
+5. A szerelvényben lévő IL kód telepítéskor vagy az első metódushíváskor fordul gépi kódra.
+6. Az objektumok azonnal felszabadulnak, amint az utolsó hivatkozás is megszűnik rájuk.
 
 <Reveal title="Megoldás">
 
-Alapértelmezett pontos kötés mellett a kért 1.2.0.0 hiánya betöltési hibát okozhat. Az 1.3.0.0-ra mutató átirányítás feloldhatja a szerelvényt, utána viszont az `Export(int)` hiánya tagfeloldási hibát okozhat. A teljes megoldásnak a helyes assemblyt és a kompatibilis metódusszignatúrát egyaránt biztosítania kell.
+1. Hamis: a C# kódot a C#-fordító fordítja IL-re, a JIT az IL-t fordítja natív kódra.
+2. Igaz.
+3. Hamis: a processzor nem érti az IL-t, futás előtt natív kódra kell fordítani.
+4. Hamis: a fordítás eredménye IL és metaadat egy szerelvényben.
+5. Igaz: általában az első hívásnál a JIT fordít, de előrefordítás telepítéskor is történhet.
+6. Hamis: a GC nem referenciaszámláló, az elérhetetlen objektumot egy későbbi gyűjtés szabadítja fel.
 
 </Reveal>
 
 </ExamExample>
 
-**Önellenőrzés.** Mi történhet egy GC-gyökérből elérhetetlen objektumciklussal? Mi a helyzet egy statikus listában maradt objektummal?
+## Szerelvények
 
-<Reveal title="Az önellenőrzés megoldása">
+A szerelvény (assembly) a .NET telepítési és verziózási egysége. Általában egyetlen `.dll` vagy `.exe` fájl (ritkán több), amely négy dolgot tartalmaz: az IL kódot, a szerelvényről szóló metaadatokat (manifest), a benne lévő típusok metaadatait és az erőforrásokat (képek, szövegfájlok, XML). Ebben különbözik a Javától, ahol forrásfájlonként külön `.class` fájl keletkezik. Minden .NET-alkalmazás szerelvényekből épül fel. Egy névtér több szerelvényben is folytatódhat, és egy szerelvényben több névtér is lehet.
 
-Egy gyökér nélküli objektumciklus felszabadítható. Egy már feleslegessé vált, de statikus listából elérhető objektumot a GC élőnek tekint. A döntés alapja mindkét esetben az elérhetőség.
+A **manifest** a szerelvényszintű metaadat. Legfontosabb elemei:
 
-</Reveal>
+- a **név**, általában a fájlnév kiterjesztés nélkül;
+- a **verzió**, négy számmal: major.minor.build.revision, például 8.11.2.0;
+- a **hivatkozott szerelvények** listája névvel, verzióval és azonosított szerelvénynél a nyilvános kulcs egy részletével;
+- továbbá a kultúra, a támogatott processzor és operációs rendszer, a kiadó és leírás, azonosított szerelvénynél a nyilvános kulcs és a hash-algoritmus, valamint a szerelvényhez tartozó modulok listája lenyomattal.
 
-## Önellenőrzés megoldással
+### Hivatkozások és többkomponensű alkalmazás
 
-<Block id="sztech-dotnet-bekezdes-05">
+A szerelvények függhetnek egymástól. Ha egy A.exe a B.dll típusait használja, A-ban referenciát kell felvenni B-re. A referencia csak egyirányú lehet: ha A.dll használja B.dll-t, akkor B.dll nem használhatja A.dll-t. Így nem alakulhatnak ki függőségi körök, csak függőségi fa, ami sokkal átláthatóbb.
 
-Egy statikus mező A-ra mutat, A B-re, C és D pedig egymásra. A négy objektumhoz további gyökér nincs. Melyik kettő gyűjthető? Mi történik, ha a statikus mező értéke null lesz?
+Ebből többkomponensű alkalmazás épül. Egy HelloApp.sln solution három projektből állhat: a HelloApp projektből HelloApp.exe, a Math és a Crypto osztálykönyvtár-projektből Math.dll és Crypto.dll készül. A HelloApp.exe mindkét könyvtár típusait használja. Projektenként eltérő nyelv is lehet, például a Math készülhet Visual Basicben.
 
-</Block>
+<Callout kind="figure" title="Ábra helye: többkomponensű alkalmazás függőségi fája">
 
-<Block id="sztech-dotnet-bekezdes-06">
+A HelloApp.exe referenciája a Math.dll-re és a Crypto.dll-re, visszafelé nincs nyíl.
 
-A C, D ciklus elérhetetlen, ezért gyűjthető. A statikus mező törlése után A és B is gyűjthetővé válik, feltéve, hogy közben más gyökér sem jött létre.
+</Callout>
 
-</Block>
+A hivatkozás háromféleképpen vehető fel. **Projektreferenciánál** A projektje B projektjére hivatkozik, ez akkor praktikus, ha mindkettő egy solutionben van. **Szerelvényreferenciánál** A közvetlenül a lefordított B.dll-re hivatkozik, ha B forráskódja nincs meg. **NuGet-referenciánál** A egy NuGet-csomag adott verziójára hivatkozik. A NuGet a .NET csomagkezelője, a központi tár a NuGet Gallery, és egy csomagban több DLL is lehet.
 
-<ExamExample title="Írásbeli gyakorlókérdés">
+### Verziózás
 
-Hogyan jut el a C# program a natív utasításokig, és mit jelentenek az assembly metaadatai?
+A négyjegyű verziószámnak a szemantikus verziózás (Semantic Versioning) ad jelentést, amelyet érdemes következetesen alkalmazni. A verziót a projektfájlban (`.csproj`) vagy az `AssemblyVersion` attribútummal adjuk meg.
+
+| Elem | Jelentés | Példa |
+| --- | --- | --- |
+| Major | Általában inkompatibilis, lényegében új változat | 2.1 → 3.0 |
+| Minor | Kompatibilis bővítés, új funkciók | 2.1 → 2.2 |
+| Build | Kisebb módosítás, szervizcsomag, hibajavítás, többnyire kompatibilis | 2.0.1 → 2.0.2 |
+| Revision | Kompatibilis gyorsjavítás (hotfix, QFE) | 2.0.1.0 → 2.0.1.1 |
+
+## Telepítés, azonosított szerelvények és a DLL hell
+
+Egy többkomponensű alkalmazás két módon telepíthető. **Privát telepítésnél** az exe és minden DLL-je egy közös mappába, az exe mellé kerül. Ez natív és .NET-világban is működik, egyszerű és könnyű telepíteni: a szerelvényeket elég felmásolni. Hátránya, hogy ha sok alkalmazás használja ugyanazt a DLL-t, az mindegyiknél megismétlődik a háttértáron, ez azonban ma már ritkán számít. Az újgenerációs .NET-ben (.NET Core, .NET 5-től) alapvetően csak ez támogatott.
+
+**Megosztott telepítésnél** a közös DLL-ek egy központi mappába kerülnek. Ez helytakarékos, és a natív Windows-világból ered (Windows, System, System32 mappák). Veszélye a DLL hell.
+
+<Callout kind="figure" title="Ábra helye: a klasszikus DLL hell">
+
+Az AppA.exe a központi mappába telepített CryptoLib.dll v1-et használja. Az AppB telepítése felülírja azt a v2-vel, amelyet ezután az AppA is betölt.
+
+</Callout>
+
+A **DLL hell** klasszikus esete: az AppA.exe a CryptoLib.dll 1-es változatát telepíti egy központi mappába. Később az AppB.exe is a CryptoLib.dll-t használja, de a 2-es változatot telepíti ugyanoda, felülírva az elsőt. Ha a v2 nem teljesen kompatibilis a v1-gyel, az AppA induláskor vagy futás közben összeomlik, holott hozzá sem nyúltunk. A hiba forrása tehát egy közös DLL kompatibilitást sértő felülírása, nem egy hiányzó DLL.
+
+A .NET kétféle választ adott. Az egyik a privát telepítés: minden alkalmazás a saját mappájában a saját, kompatibilis függőségét hozza. A másik a klasszikus .NET Frameworkben az **azonosított (erős nevű, strong name) szerelvény** és a Global Assembly Cache (GAC). Az azonosított szerelvényt a név, a verzió, az opcionális kultúra és a kiadó nyilvános kulcsa együtt azonosítja egyedileg. A kiadó a privát kulcsával digitálisan aláírja a szerelvényt (titkosítani nem titkosítja), így két kiadó azonos fájlnévvel és azonos verzióval is kiadhat szerelvényt, és ugyanannak a szerelvénynek több verziója is megfér egymás mellett (side-by-side) a GAC-ban. A hivatkozó szerelvény manifestje a pontos verziót és a nyilvános kulcs részletét rögzíti, így a CLR a ténylegesen igényelt változatot tölti be. A GAC azonban bonyolult volt és nem vált be, ezért az újgenerációs .NET-ben nincs GAC, helyette privát telepítést használunk.
+
+<ExamExample title="Melyik a DLL hell?">
+
+Melyik forgatókönyv definiálja legjobban a klasszikus DLL hell problémát?
+
+1. Egy alkalmazás telepítésekor hiányzik egy szükséges DLL a célkörnyezetből, mert a felhasználó nem telepítette.
+2. Egy alkalmazás a közös mappába telepíti a DLL-jeit. Később egy másik alkalmazás telepítése felülírja az egyik DLL-t egy másik verzióval, amellyel az első alkalmazás már nem működik megfelelően.
+3. Egy közös DLL-t használó alkalmazás eltávolításakor a DLL is törlődik, és a többi alkalmazás működésképtelenné válik.
+4. Egy alkalmazás telepítéskor felülírja az operációs rendszer DLL-jeit, és a rendszer instabillá válik.
 
 <Reveal title="Megoldás">
 
-CIL és metaadat keletkezik, a CLR betölti a szerelvényt, a JIT szükség szerint gépi kódot állít elő. A fordítási és futtatási lépés elkülönül, a GC pedig elérhetőséget vizsgál.
+A 2. A DLL hell lényege, hogy egy közös helyen tárolt DLL-t egy másik telepítés nem kompatibilis verzióval felülír, és emiatt egy korábban jól működő alkalmazás elromlik. A hiányzó DLL (1.) egyszerű telepítési hiba. A .NET megoldása a privát telepítés, illetve .NET Frameworkben az azonosított szerelvények egymás melletti verziói a GAC-ban.
 
 </Reveal>
 
 </ExamExample>
 
-A BME AUT felvételi csomagjában öt PDF támogatja az első öt témakört. Az architektúrákról szóló diasorban a Dokumentum–nézet a 27–32., a Csővezeték a 33–48., a rétegezés a 49–71. oldalon szerepel. A kilenc mintát a kari lista 6. pontja rögzíti. A Raktár 2025-ös összefoglalójában a 28. oldal többszálúsága után a 29. oldalon közvetlenül a rétegezés kezdődik, ezért a negyedik vizsgatémát a kari lista és az AUT diasora alapján ellenőriztem. <SourceLink id="sztech-b13">[B13]</SourceLink> <SourceLink id="sztech-b14">[B14]</SourceLink>
+<ExamExample title="Mi teszi egyedivé az azonosított szerelvényt?">
+
+Az alábbiak közül mely adatok teszik egyedivé az erős névvel ellátott (azonosított) .NET-szerelvényt?
+
+1. Név, verzió, opcionális kultúra.
+2. Név, a kiadó nyilvános kulcsa, verzió, opcionális kultúra.
+3. Név, a kiadó nyilvános kulcsa, verzió, digitális aláírás, opcionális kultúra.
+4. Név, a kiadó privát kulcsa, verzió, opcionális kultúra.
+
+<Reveal title="Megoldás">
+
+A 2. Az identitás része a név, a verzió, a kultúra és a kiadó nyilvános kulcsa. Az aláírás a szerelvény sértetlenségét igazolja, de nem része az identitásnak. A privát kulcs a kiadónál marad, ezzel készül az aláírás, a szerelvénybe nem kerül bele. Ezért tud két kiadó azonos nevű és verziójú szerelvényt kiadni: a nyilvános kulcsuk eltér.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Verzióváltás és hiányzó metódus">
+
+Egy .NET Framework-program az erős nevű Szamla 1.2.0.0 szerelvény `Export(int)` metódusára épül. A GAC-ban csak az 1.3.0.0 változat van, amelyben már csak `Export(string)` létezik. Mi történik átirányítás nélkül, és mi akkor, ha a konfiguráció az 1.2.0.0 kérését az 1.3.0.0-ra irányítja át?
+
+<Reveal title="Megoldás">
+
+Átirányítás nélkül a CLR pontosan az 1.2.0.0 verziót keresi, és mivel nincs meg, a szerelvény betöltése meghiúsul. Átirányítással a szerelvény betöltődik, de az `Export(int)` hívásakor a metódus nem található, és futásidejű hiba keletkezik. A verzióváltás tehát két szinten hibázhat: a szerelvény feloldásakor és a tag feloldásakor. Teljes megoldás az, ha az alkalmazás olyan verziót kap, amely a hívott szignatúrát ténylegesen tartalmazza, például a privát mappájában a saját 1.2.0.0 példányát.
+
+</Reveal>
+
+</ExamExample>
+
+<Summary>
+
+- A felügyelt futtatókörnyezet virtuális gép az alkalmazás és az operációs rendszer között. Köztes nyelvvel hordozhatóságot, késői optimalizálást, típus- és memóriabiztonságot, többnyelvűséget és reflexiót ad.
+- A .NET-ben a CLR futtat: betölti a típusokat, ellenőriz, JIT-tel fordít, kezeli a kivételeket és a memóriát. A CTS a közös típusrendszer, a CLS a nyelvek közti együttműködés szabálykészlete, a BCL a közös osztálykönyvtár.
+- A felügyelt kód ellenőrizhető és metaadatokkal leírt, a felügyelt adat élettartamát a szemétgyűjtő kezeli: gyökerekből bejár, takarít, tömörít, generációkkal dolgozik. Nem felügyelt erőforráshoz `Dispose` és `using` kell.
+- A forrásból IL és metaadat kerül a szerelvénybe, amelyet a CLR betölt, és a JIT a metódus első hívásakor natív kódra fordít.
+- A szerelvény a telepítés és verziózás egysége, manifesttel. A DLL hellre a privát telepítés, illetve .NET Frameworkben az azonosított szerelvények és a GAC adnak választ.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="A fordítás és futtatás lépései">
+
+Ismertesd lépésenként, hogyan jut el egy C# program a processzoron futó natív utasításokig, és mit tartalmaz közben a szerelvény!
+
+<Reveal title="Megoldás">
+
+A C#-fordító a forrásfájlokból IL kódot és metaadatokat készít, és ezeket a manifesttel együtt egy `.dll` vagy `.exe` szerelvénybe írja. Indításkor a CLR betölti a szerelvényt, az osztálybetöltő a metaadatok alapján betölti a típusokat, a típusellenőrző ellenőrzi a kódot. A JIT-fordító egy metódust az első hívásakor natív kódra fordít, és ezt a processzor futtatja, a későbbi hívások a kész natív kódot használják. Futás közben a CLR szolgáltatásai, például a szemétgyűjtés és a kivételkezelés, végig működnek.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Statikus mező és körkörös hivatkozás">
+
+Egy statikus mező A-ra mutat, A B-re, C és D pedig egymásra. A négy objektumra nincs más hivatkozás. Melyek gyűjthetők be? Mi történik, ha a statikus mező értéke `null` lesz?
+
+<Reveal title="Megoldás">
+
+A C–D kör a gyökerekből elérhetetlen, ezért begyűjthető, a kölcsönös hivatkozás nem tartja életben. A és B a statikus mezőn keresztül elérhető, ezért élnek. Ha a statikus mező `null` lesz, A és B is elérhetetlenné válik, és egy későbbi gyűjtés felszabadíthatja őket. Hogy ez pontosan mikor történik, azt a GC dönti el.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Nem felügyelt erőforrás felszabadítása">
+
+Egy osztály a .NET megkerülésével, közvetlenül a Win32 API-val nyit meg egy fájlt. Milyen műveletet írsz az osztályba, és hogyan biztosítja a hívó, hogy a fájl a használat után mielőbb bezáruljon?
+
+<Reveal title="Megoldás">
+
+Az osztály valósítsa meg az `IDisposable` interfészt, és a `Dispose` zárja be a handle-t. A hívó `using` blokkban használja az objektumot, így a `Dispose` a blokk végén, kivétel esetén is lefut. Biztonsági hálóként finalizer is írható, amely akkor zár, ha a `Dispose` elmaradt. A `Dispose` ilyenkor a `GC.SuppressFinalize(this)` hívással kikapcsolja a finalizert. A finalizerre önmagában nem lehet építeni, mert nem tudni, mikor fut le.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis: szerelvények">
+
+Döntsd el az állításokról, igazak-e a .NET Framework esetében!
+
+1. Egy alkalmazás több szerelvényből is állhat.
+2. A .NET IL kód processzor- és architektúrafüggetlen.
+3. A privát szerelvényeket egyszerűbb telepíteni, mint az azonosított szerelvényeket.
+4. Az azonosított szerelvények titkosítottak a kiadó privát kulcsával.
+5. A közös DLL-ek központi mappába telepítésével minden esetben elkerülhető a DLL hell.
+6. A .NET-szerelvények natív gépi kódú utasításokat tartalmaznak.
+
+<Reveal title="Megoldás">
+
+1. Igaz.
+2. Igaz.
+3. Igaz: elég az alkalmazás mappájába másolni őket, nem kell erős név és GAC.
+4. Hamis: digitálisan alá vannak írva, nem titkosítottak.
+5. Hamis: épp a központi mappa a DLL hell forrása.
+6. Hamis: IL kódot és metaadatot tartalmaznak, a natív kódot a JIT készíti.
+
+</Reveal>
+
+</ExamExample>
 
 <Sources>
 
 ## A fejezet forrásai
 
-A csatolt diák, a Word-jegyzet és a 2025-ös összefoglaló a fogalmak és a gyakorlópéldák háttérforrásai. A hat témakör és a kilenc minta vizsgahatókörét a kari tematika rögzíti. A kiegészítő ábrák, programok és feladatok ehhez a jegyzethez készültek. <SourceLink id="sztech-b4">[B4]</SourceLink>
-
-- <SourceLink id="sztech-c1" />
-- <SourceLink id="sztech-c6" />
-- <SourceLink id="sztech-mslearn-13" />
-- <SourceLink id="sztech-mslearn-14" />
-- <SourceLink id="sztech-mslearn-15" />
-- <SourceLink id="sztech-b13" />
+- <SourceLink id="sztech-ea1" />
 - <SourceLink id="sztech-b14" />
-- <SourceLink id="sztech-b1" />
-- <SourceLink id="sztech-b2" />
-- <SourceLink id="sztech-b3" />
-- <SourceLink id="sztech-b4" />
-- <SourceLink id="sztech-b5" />
-- <SourceLink id="sztech-b6" />
-- <SourceLink id="sztech-b8" />
+- <SourceLink id="sztech-x1" />
+- <SourceLink id="sztech-x2" />
 - <SourceLink id="sztech-m1" />
 - <SourceLink id="sztech-m11" />
 - <SourceLink id="sztech-m2" />
-- <SourceLink id="sztech-b7" />
+- <SourceLink id="sztech-mslearn-13" />
+- <SourceLink id="sztech-mslearn-14" />
+- <SourceLink id="sztech-mslearn-15" />
 
 </Sources>

@@ -542,5 +542,9 @@
  "algel-definiciotar-10": {
   "subject": "algoritmuselmelet",
   "topic": "fogalomtar"
+ },
+ "szofttech-uml-abratar": {
+  "subject": "szoftvertechnologia",
+  "topic": "uml-abratar"
  }
 }

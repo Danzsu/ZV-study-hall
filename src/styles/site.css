@@ -543,6 +543,7 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 .callout.proof { border-left-color: var(--muted); }
 .callout.warning { border-left-color: var(--alert); }
 .callout.exam { border-left-color: var(--action); }
+.callout.figure { border-left-color: var(--muted); background: transparent; }
 .exam > :is(p, ul, ol):last-child { margin-bottom: 0; }
 .summary ul { margin: 0; }
 

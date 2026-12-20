@@ -40,44 +40,72 @@
   "topics": [
    {
     "n": "01",
-    "slug": "dotnet",
-    "title": "Felügyelt futtatókörnyezet és .NET",
-    "minutes": 22,
+    "slug": "diagramok",
+    "title": "Diagramok olvasása: osztály- és szekvenciadiagram",
+    "minutes": 40,
     "labs": 0
    },
    {
     "n": "02",
-    "slug": "csharp",
-    "title": "C# tulajdonságok, delegáltak, események és attribútumok",
-    "minutes": 24,
+    "slug": "dotnet",
+    "title": "Felügyelt futtatókörnyezetek és .NET alapok",
+    "minutes": 32,
     "labs": 0
    },
    {
     "n": "03",
-    "slug": "tobbszalusag",
-    "title": "Többszálú alkalmazások .NET-ben",
-    "minutes": 55,
-    "labs": 2
-   },
-   {
-    "n": "04",
-    "slug": "architekturak",
-    "title": "Dokumentum–nézet és csővezeték",
-    "minutes": 42,
-    "labs": 1
-   },
-   {
-    "n": "05",
-    "slug": "retegek",
-    "title": "Két- és háromrétegű információs rendszerek",
-    "minutes": 26,
+    "slug": "csharp",
+    "title": "Modern nyelvi eszközök C# nyelven",
+    "minutes": 38,
     "labs": 0
    },
    {
+    "n": "04",
+    "slug": "tobbszalusag",
+    "title": "Többszálú alkalmazások .NET-ben",
+    "minutes": 65,
+    "labs": 2
+   },
+   {
+    "n": "05",
+    "slug": "architekturak",
+    "title": "Szoftverarchitektúrák: dokumentum–nézet és csővezeték",
+    "minutes": 45,
+    "labs": 1
+   },
+   {
     "n": "06",
+    "slug": "retegek",
+    "title": "Információs rendszerek többrétegű architektúrái",
+    "minutes": 32,
+    "labs": 0
+   },
+   {
+    "n": "07",
     "slug": "mintak",
-    "title": "A kilenc vizsgázó tervezési minta",
-    "minutes": 48,
+    "title": "Tervezési minták alapjai",
+    "minutes": 25,
+    "labs": 0
+   },
+   {
+    "n": "08",
+    "slug": "letrehozasi-mintak",
+    "title": "Létrehozási minták",
+    "minutes": 35,
+    "labs": 0
+   },
+   {
+    "n": "09",
+    "slug": "szerkezeti-mintak",
+    "title": "Szerkezeti minták: Illesztő, Összetett, Helyettes",
+    "minutes": 35,
+    "labs": 0
+   },
+   {
+    "n": "10",
+    "slug": "viselkedesi-mintak",
+    "title": "Viselkedési minták: Emlékeztető, Megfigyelő, Stratégia",
+    "minutes": 40,
     "labs": 1
    }
   ]
