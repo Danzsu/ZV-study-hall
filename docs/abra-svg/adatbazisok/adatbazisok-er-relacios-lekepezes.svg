@@ -1,86 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="990" height="640" viewBox="0 0 990 640">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
-<rect width="990" height="640" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="704" viewBox="0 0 996 704">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="996" height="704" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<text x="24" y="34" font-size="17" font-weight="700">Egyedhalmaz → relációs séma</text>
-<rect x="110" y="78" width="120" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="170" y="105.6" font-size="16" text-anchor="middle">E</text>
-<ellipse cx="90" cy="168" rx="25.8" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="90" y="173.6" font-size="16" text-anchor="middle">A1</text>
-<line x1="144.1" y1="122" x2="105.8" y2="154.6" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="165" cy="222" rx="25.8" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="165" y="227.6" font-size="16" text-anchor="middle">A2</text>
-<line x1="169.1" y1="122" x2="165.7" y2="205" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="265" cy="168" rx="25.3" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="265" y="173.6" font-size="16" text-anchor="middle">Ak</text>
-<line x1="200.7" y1="122" x2="247.7" y2="155.6" stroke="#1F3146" stroke-width="2"/>
-<text x="215" y="176" font-size="18" text-anchor="middle">…</text>
-<line x1="310" y1="100" x2="372" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<text x="386" y="106" font-size="16">E(A1, A2, …, Ak)</text>
-<line x1="525.8" y1="100" x2="597.8" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
-<text x="641.8" y="62" font-size="16">E</text>
-<text x="617.8" y="106" font-size="16" text-anchor="end"></text>
-<text x="654.8" y="106" font-size="16" text-anchor="middle">A1</text>
-<line x1="671.8" y1="88" x2="671.8" y2="192" stroke="#1F3146" stroke-width="2"/>
-<text x="688.8" y="106" font-size="16" text-anchor="middle">A2</text>
-<line x1="705.8" y1="88" x2="705.8" y2="192" stroke="#1F3146" stroke-width="2"/>
-<text x="722.8" y="106" font-size="16" text-anchor="middle">…</text>
-<line x1="739.8" y1="88" x2="739.8" y2="192" stroke="#1F3146" stroke-width="2"/>
-<text x="756.8" y="106" font-size="16" text-anchor="middle">Ak</text>
-<line x1="631.8" y1="115" x2="779.8" y2="115" stroke="#1F3146" stroke-width="2"/>
-<line x1="24" y1="250" x2="966" y2="250" stroke="#C9D3DE" stroke-width="2"/>
-<text x="24" y="286" font-size="17" font-weight="700">Kapcsolat → relációs séma</text>
-<rect x="60" y="340" width="100" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="110" y="365.6" font-size="16" text-anchor="middle">E1</text>
-<path d="M240,360 L300,318 L360,360 L300,402 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="300" y="365.6" font-size="16" text-anchor="middle">R</text>
-<rect x="130" y="450" width="100" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="180" y="475.6" font-size="16" text-anchor="middle">E2</text>
-<rect x="350" y="450" width="100" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="400" y="475.6" font-size="16" text-anchor="middle">E3</text>
-<line x1="160" y1="360" x2="240" y2="360" stroke="#1F3146" stroke-width="2"/>
-<line x1="274" y1="383.8" x2="201.8" y2="450" stroke="#1F3146" stroke-width="2"/>
-<line x1="323.3" y1="385.7" x2="381.8" y2="450" stroke="#1F3146" stroke-width="2"/>
-<line x1="378" y1="360" x2="440" y2="360" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<text x="460" y="366" font-size="16">R(</text>
-<text x="476.9" y="366" font-size="16">A1,A2,…,Ak</text>
-<text x="564" y="366" font-size="16">,</text>
-<text x="568.5" y="366" font-size="16">B1,B2,…Bn</text>
-<text x="652.1" y="366" font-size="16">,</text>
-<text x="656.5" y="366" font-size="16">C1,C2,…,Cm</text>
-<text x="751.6" y="366" font-size="16">)</text>
-<path d="M476.9,378 L520.5,400 L564,378" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="520.5" y="422" font-size="15" text-anchor="middle">E1 kulcsa</text>
-<path d="M568.5,378 L610.3,400 L652.1,378" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="610.3" y="422" font-size="15" text-anchor="middle">E2 kulcsa</text>
-<path d="M656.5,378 L704.1,400 L751.6,378" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="704.1" y="422" font-size="15" text-anchor="middle">E3 kulcsa</text>
-<line x1="777" y1="372" x2="777" y2="470" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
-<text x="500" y="512" font-size="16" text-anchor="end">R</text>
-<text x="510" y="512" font-size="16" text-anchor="end"></text>
-<text x="547" y="512" font-size="16" text-anchor="middle">A1</text>
-<line x1="564" y1="494" x2="564" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="581" y="512" font-size="16" text-anchor="middle">A2</text>
-<line x1="598" y1="494" x2="598" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="615" y="512" font-size="16" text-anchor="middle">…</text>
-<line x1="632" y1="494" x2="632" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="649" y="512" font-size="16" text-anchor="middle">Ak</text>
-<line x1="666" y1="494" x2="666" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="683" y="512" font-size="16" text-anchor="middle">B1</text>
-<line x1="700" y1="494" x2="700" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="717" y="512" font-size="16" text-anchor="middle">B2</text>
-<line x1="734" y1="494" x2="734" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="751" y="512" font-size="16" text-anchor="middle">…</text>
-<line x1="768" y1="494" x2="768" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="785" y="512" font-size="16" text-anchor="middle">Bn</text>
-<line x1="802" y1="494" x2="802" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="819.2" y="512" font-size="16" text-anchor="middle">C1</text>
-<line x1="836.5" y1="494" x2="836.5" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="853.7" y="512" font-size="16" text-anchor="middle">C2</text>
-<line x1="870.9" y1="494" x2="870.9" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="887.9" y="512" font-size="16" text-anchor="middle">…</text>
-<line x1="904.9" y1="494" x2="904.9" y2="608" stroke="#1F3146" stroke-width="2"/>
-<text x="924.3" y="512" font-size="16" text-anchor="middle">Cm</text>
-<line x1="524" y1="521" x2="949.8" y2="521" stroke="#1F3146" stroke-width="2"/>
+<path d="M142.6,78.1L279.6,78.1L279.6,123.8L142.6,123.8Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M119.8,158C100.9,158 85.5,165.7 85.5,175.1C85.5,184.6 100.9,192.2 119.8,192.2C138.7,192.2 154,184.6 154,175.1C154,165.7 138.7,158 119.8,158" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M199.7,203.6C180.8,203.6 165.4,211.3 165.4,220.7C165.4,230.2 180.8,237.9 199.7,237.9C218.6,237.9 233.9,230.2 233.9,220.7C233.9,211.3 218.6,203.6 199.7,203.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M325.2,158C306.3,158 291,165.7 291,175.1C291,184.6 306.3,192.2 325.2,192.2C344.1,192.2 359.5,184.6 359.5,175.1C359.5,165.7 344.1,158 325.2,158" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M311.7,99.7L384.6,99.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M364.5,106.4L384.6,99.7L364.5,93" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M596.2,99.7L671.5,99.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M616.3,93L596.2,99.7L616.3,106.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M651.4,106.4L671.5,99.7L651.4,93" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M183,123.8L137.7,160.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M208.9,123.8L201.3,203.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M246.2,123.8L304.3,161.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M724.8,78.2L724.9,207.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M770.5,78.2L770.7,207.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M873.2,78.2L873.3,207.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M692.7,112.4L920.5,112.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="211.3" y="108.3" font-size="21.2" text-anchor="middle" xml:space="preserve">E</text>
+<text x="119.9" y="183" font-size="21.2" text-anchor="middle" xml:space="preserve">A1</text>
+<text x="199.9" y="228.9" font-size="21.1" text-anchor="middle" xml:space="preserve">A2</text>
+<text x="325.8" y="183" font-size="21.2" text-anchor="middle" xml:space="preserve">Ak</text>
+<text x="255.4" y="184.7" font-size="31.7" text-anchor="middle" xml:space="preserve">. . .</text>
+<text x="491.4" y="106.5" font-size="19.8" text-anchor="middle" xml:space="preserve">E(A1, A2, ..., Ak)</text>
+<text x="709.9" y="102.7" font-size="19.9" text-anchor="middle" xml:space="preserve">A1</text>
+<text x="749" y="102.7" font-size="19.9" text-anchor="middle" xml:space="preserve">A2</text>
+<text x="818.5" y="102.1" font-size="19.8" text-anchor="middle" xml:space="preserve">.</text>
+<text x="829.8" y="102.1" font-size="19.8" text-anchor="middle" xml:space="preserve">.</text>
+<text x="841.2" y="102.1" font-size="19.8" text-anchor="middle" xml:space="preserve">.</text>
+<text x="898.2" y="102.9" font-size="19.8" text-anchor="middle" xml:space="preserve">Ak</text>
+<text x="703.2" y="56.1" font-size="19.8" text-anchor="middle" xml:space="preserve">E</text>
+<text x="498" y="273.1" font-size="19" text-anchor="middle">9.1. ábra. Entitáshalmaz transzformációja relációs sémába</text>
+<path d="M40.9,338.7L123.6,338.7L123.6,374.2L40.9,374.2Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M87,440.5L169.7,440.5L169.7,476L87,476Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M264.2,440.5L346.9,440.5L346.9,476L264.2,476Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M583.2,492.9L583.3,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M618.7,492.9L618.8,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M654.1,492.9L654.2,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M689.3,634.6L689.6,492.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M725,492.9L725.1,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M760.4,492.9L760.5,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M807.7,492.9L807.8,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M843.1,492.9L843.2,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M878.6,492.9L878.7,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M914,492.9L914.1,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M301.7,358.6L347.6,358.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M328.5,364.9L347.6,358.6L328.5,352.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M793.1,386.4L793.1,482.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M799.4,405.5L793.1,386.4L786.7,405.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M786.7,463.8L793.1,482.9L799.4,463.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M408.2,375.8L469.6,411.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M530.9,375.8L469.6,411.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M536.5,375.8L597.9,411.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M659.2,375.8L597.9,411.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M664.8,375.8L726.1,411.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M787.5,375.8L726.1,411.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M169.2,356.4L230.3,398.3L291.4,356.4L230.3,314.6Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M123.6,356.4L169.2,356.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M146.1,440.5L205.5,381.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M250.9,384.2L292.5,440.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M500.6,526.1L959.9,526.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M536.6,492.9L536.7,634.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="82.4" y="363.8" font-size="21.8" text-anchor="middle" xml:space="preserve">E1</text>
+<text x="128.5" y="466.1" font-size="21.8" text-anchor="middle" xml:space="preserve">E2</text>
+<text x="306" y="466.1" font-size="21.8" text-anchor="middle" xml:space="preserve">E3</text>
+<text x="592.1" y="364.9" font-size="21.8" text-anchor="middle" xml:space="preserve">R(A1,A2,...,Ak,B1,B2,...Bn,C1,C2,...,Cm)</text>
+<text x="470.7" y="433.4" font-size="21.8" text-anchor="middle" xml:space="preserve">E1 kulcsa</text>
+<text x="519.3" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">A1</text>
+<text x="561.3" y="519.4" font-size="21.8" text-anchor="middle" xml:space="preserve">A2</text>
+<text x="604.3" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">...</text>
+<text x="637.2" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">Ak</text>
+<text x="672.8" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">B1</text>
+<text x="708.9" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">B2</text>
+<text x="743.6" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">...</text>
+<text x="786" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">Bn</text>
+<text x="826.7" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">C1</text>
+<text x="862.4" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">C2</text>
+<text x="897.1" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">...</text>
+<text x="938.4" y="519.9" font-size="21.8" text-anchor="middle" xml:space="preserve">Cm</text>
+<text x="468.4" y="517" font-size="21.8" text-anchor="middle" xml:space="preserve">R</text>
+<text x="600.5" y="433.4" font-size="21.8" text-anchor="middle" xml:space="preserve">E2 kulcsa</text>
+<text x="728.9" y="433.4" font-size="21.8" text-anchor="middle" xml:space="preserve">E3 kulcsa</text>
+<text x="230.6" y="363.8" font-size="21.8" text-anchor="middle" xml:space="preserve">R</text>
+<text x="498" y="672.8" font-size="19" text-anchor="middle">9.2. ábra. Kapcsolat transzformációja relációs sémába</text>
 </g>
 </svg>

@@ -1,129 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="950" viewBox="0 0 1160 950">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
-<rect width="1160" height="950" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="1450" viewBox="0 0 984 1450">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="984" height="1450" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<text x="40" y="36" font-size="17" font-weight="700">Az ER-diagram elemei</text>
-<text x="40" y="82" font-size="16">egyedhalmaz</text>
-<text x="40" y="102" font-size="16">(entitáshalmaz)</text>
-<rect x="270" y="66" width="120" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="330" y="93.6" font-size="16" text-anchor="middle">EMBER</text>
-<text x="40" y="156" font-size="16">attribútum (tulajdonság)</text>
-<ellipse cx="330" cy="150" rx="28.9" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="330" y="155.6" font-size="16" text-anchor="middle">név</text>
-<text x="40" y="212" font-size="16">kulcs (aláhúzott attribútum)</text>
-<ellipse cx="330" cy="206" rx="58.7" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="330" y="211.6" font-size="16" text-anchor="middle">szem_szám</text>
-<line x1="287.3" y1="216.6" x2="372.7" y2="216.6" stroke="#1F3146" stroke-width="1.5"/>
-<text x="40" y="278" font-size="16">kapcsolattípus</text>
-<path d="M280,272 L330,244 L380,272 L330,300 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="330" y="277.6" font-size="16" text-anchor="middle">TAN</text>
-<rect x="685" y="75" width="230" height="50" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="800" y="105.6" font-size="16" text-anchor="middle">EMBER</text>
-<ellipse cx="600" cy="165" rx="28.9" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="600" y="170.6" font-size="16" text-anchor="middle">név</text>
-<line x1="723.1" y1="125" x2="625.3" y2="156.8" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="680" cy="235" rx="56.9" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="680" y="240.6" font-size="16" text-anchor="middle">anyja_neve</text>
-<line x1="777.8" y1="125" x2="694.6" y2="218.6" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="835" cy="270" rx="56.9" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="835" y="275.6" font-size="16" text-anchor="middle">szül_dátum</text>
-<line x1="805.1" y1="125" x2="831.5" y2="253" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="1005" cy="212" rx="58.7" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="1005" y="217.6" font-size="16" text-anchor="middle">szem_szám</text>
-<line x1="962.3" y1="222.6" x2="1047.7" y2="222.6" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="845.8" y1="125" x2="977.5" y2="197" stroke="#1F3146" stroke-width="2"/>
-<line x1="24" y1="312" x2="1136" y2="312" stroke="#C9D3DE" stroke-width="2"/>
-<text x="40" y="348" font-size="17" font-weight="700">Kapcsolatok funkcionalitása</text>
-<text x="40" y="416" font-size="16" font-weight="700">1:1</text>
-<rect x="100" y="388" width="130" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="165" y="415.6" font-size="16" text-anchor="middle">OSZTÁLY</text>
-<path d="M295,410 L370,382 L445,410 L370,438 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="370" y="415.6" font-size="16" text-anchor="middle">FŐNÖK</text>
-<rect x="510" y="388" width="130" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="575" y="415.6" font-size="16" text-anchor="middle">EMBER</text>
-<line x1="295" y1="410" x2="230" y2="410" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<line x1="445" y1="410" x2="510" y2="410" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<text x="262" y="401" font-size="15" text-anchor="middle">(1)</text>
-<text x="478" y="401" font-size="15" text-anchor="middle">(1)</text>
-<text x="40" y="516" font-size="16" font-weight="700">N:1</text>
-<rect x="100" y="488" width="130" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="165" y="515.6" font-size="16" text-anchor="middle">EMBER</text>
-<path d="M295,510 L370,482 L445,510 L370,538 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="370" y="515.6" font-size="16" text-anchor="middle">DOLGOZIK</text>
-<rect x="510" y="488" width="130" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="575" y="515.6" font-size="16" text-anchor="middle">OSZTÁLY</text>
-<line x1="295" y1="510" x2="230" y2="510" stroke="#1F3146" stroke-width="2"/>
-<line x1="445" y1="510" x2="510" y2="510" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<text x="262" y="501" font-size="15" text-anchor="middle">(N)</text>
-<text x="478" y="501" font-size="15" text-anchor="middle">(1)</text>
-<text x="40" y="616" font-size="16" font-weight="700">N:M</text>
-<rect x="100" y="588" width="130" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="165" y="615.6" font-size="16" text-anchor="middle">TANÁR</text>
-<path d="M295,610 L370,582 L445,610 L370,638 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="370" y="615.6" font-size="16" text-anchor="middle">TAN</text>
-<rect x="510" y="588" width="130" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="575" y="615.6" font-size="16" text-anchor="middle">DIÁK</text>
-<line x1="295" y1="610" x2="230" y2="610" stroke="#1F3146" stroke-width="2"/>
-<line x1="445" y1="610" x2="510" y2="610" stroke="#1F3146" stroke-width="2"/>
-<text x="262" y="601" font-size="15" text-anchor="middle">(N)</text>
-<text x="478" y="601" font-size="15" text-anchor="middle">(M)</text>
-<text x="700" y="348" font-size="17" font-weight="700">Specializáció (isa kapcsolat)</text>
-<rect x="840" y="435" width="180" height="46" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="930" y="463.6" font-size="16" text-anchor="middle">SZEMÉLYZET</text>
-<ellipse cx="776.2" cy="394" rx="48" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="776.2" y="399.6" font-size="16" text-anchor="middle">kódszám</text>
-<line x1="744.2" y1="404.6" x2="808.2" y2="404.6" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="807.3" y1="406.9" x2="874.7" y2="435" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="880.2" cy="394" rx="48" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="880.2" y="399.6" font-size="16" text-anchor="middle">beosztás</text>
-<line x1="893" y1="410.4" x2="912.1" y2="435" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="975.3" cy="394" rx="39.1" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="975.3" y="399.6" font-size="16" text-anchor="middle">fizetés</text>
-<line x1="963.8" y1="410.2" x2="946.3" y2="435" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="1077.2" cy="394" rx="54.7" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="1077.2" y="399.6" font-size="16" text-anchor="middle">végzettség</text>
-<line x1="1045.4" y1="407.8" x2="982.9" y2="435" stroke="#1F3146" stroke-width="2"/>
-<path d="M930,522 L974,582 L886,582 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="930" y="570" font-size="16" text-anchor="middle">ISA</text>
-<line x1="930" y1="522" x2="930" y2="483" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<rect x="855" y="609" width="150" height="46" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="930" y="637.6" font-size="16" text-anchor="middle">PILÓTA</text>
-<line x1="930" y1="582" x2="930" y2="609" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="930" cy="702" rx="73.4" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="930" y="707.6" font-size="16" text-anchor="middle">rep_eng_száma</text>
-<line x1="930" y1="655" x2="930" y2="685" stroke="#1F3146" stroke-width="2"/>
-<line x1="24" y1="742" x2="1136" y2="742" stroke="#C9D3DE" stroke-width="2"/>
-<text x="40" y="778" font-size="17" font-weight="700">Gyenge egyedhalmaz és determináló kapcsolat</text>
-<rect x="280" y="833" width="160" height="46" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="360" y="861.6" font-size="16" text-anchor="middle">TÁRGY</text>
-<ellipse cx="300" cy="806" rx="46.7" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="300" y="811.6" font-size="16" text-anchor="middle">tárgykód</text>
-<line x1="269.3" y1="816.6" x2="330.7" y2="816.6" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="332.4" y1="833" x2="318.7" y2="821.6" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="412" cy="806" rx="28.9" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="412" y="811.6" font-size="16" text-anchor="middle">név</text>
-<line x1="383.9" y1="833" x2="396.9" y2="820.5" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="360" cy="910" rx="35.6" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="360" y="915.6" font-size="16" text-anchor="middle">kredit</text>
-<line x1="360" y1="879" x2="360" y2="893" stroke="#1F3146" stroke-width="2"/>
-<path d="M525,856 L600,826 L675,856 L600,886 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<path d="M543,856 L600,833.2 L657,856 L600,878.8 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="600" y="861.6" font-size="16" text-anchor="middle">INDUL</text>
-<rect x="755" y="833" width="170" height="46" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<rect x="760" y="838" width="160" height="36" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="840" y="861.6" font-size="16" text-anchor="middle">KURZUS</text>
-<ellipse cx="790" cy="806" rx="32.9" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="790" y="811.6" font-size="16" text-anchor="middle">félév</text>
-<line x1="773.1" y1="816.6" x2="806.9" y2="816.6" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="817" y1="833" x2="805.1" y2="821.1" stroke="#1F3146" stroke-width="2"/>
-<ellipse cx="900" cy="806" rx="40" ry="17" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="900" y="811.6" font-size="16" text-anchor="middle">előadó</text>
-<line x1="876" y1="816.6" x2="924" y2="816.6" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="867.6" y1="833" x2="881.8" y2="821.1" stroke="#1F3146" stroke-width="2"/>
-<line x1="525" y1="856" x2="442" y2="856" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
-<line x1="675" y1="856" x2="755" y2="856" stroke="#1F3146" stroke-width="2"/>
-<text x="266" y="861" font-size="15" text-anchor="end" fill="#1D6365">tulajdonos egyedhalmaz</text>
-<text x="600" y="912" font-size="15" text-anchor="middle" fill="#1D6365">determináló kapcsolat</text>
-<text x="840" y="900" font-size="15" text-anchor="middle" fill="#1D6365">gyenge egyedhalmaz</text>
+<path d="M271.7,46.2L397.3,46.2L397.3,102L271.7,102Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M334.5,132.1C299.8,132.1 271.7,141.5 271.7,153C271.7,164.6 299.8,174 334.5,174C369.2,174 397.3,164.6 397.3,153C397.3,141.5 369.2,132.1 334.5,132.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M636.3,78L917.1,78L917.1,142.6L636.3,142.6Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M552.9,141.3C518.2,141.3 490.1,150.7 490.1,162.3C490.1,173.8 518.2,183.2 552.9,183.2C587.6,183.2 615.7,173.8 615.7,162.3C615.7,150.7 587.6,141.3 552.9,141.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M599.2,196.2C550.7,196.2 511.3,205.1 511.3,216.1C511.3,227.2 550.7,236.1 599.2,236.1C647.8,236.1 687.2,227.2 687.2,216.1C687.2,205.1 647.8,196.2 599.2,196.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M731,240.1C680.4,240.1 639.4,249.5 639.4,261.1C639.4,272.6 680.4,282 731,282C781.6,282 822.6,272.6 822.6,261.1C822.6,249.5 781.6,240.1 731,240.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M851.9,189.2C803.3,189.2 763.9,198.9 763.9,210.9C763.9,222.9 803.3,232.6 851.9,232.6C900.4,232.6 939.8,222.9 939.8,210.9C939.8,198.9 900.4,189.2 851.9,189.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M334.5,193.1L278.7,235" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M334.5,193.1L390.3,235" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M334.5,276.9L390.3,235" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M278.7,235L334.5,276.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M710,142.6L627.7,197.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M766.9,142.6L737.3,240.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M637.7,142.6L604.5,150.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M800.8,142.6L835.9,189.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<line x1="794.4" y1="225" x2="911.8" y2="225" stroke="#1F3146" stroke-width="1.6"/>
+<text x="335.1" y="82.9" font-size="22.5" text-anchor="middle" xml:space="preserve">EMBER</text>
+<text x="335" y="162.3" font-size="22.5" text-anchor="middle" xml:space="preserve">név</text>
+<text x="120.9" y="66.9" font-size="22.4" text-anchor="middle" xml:space="preserve">egyedhalmaz</text>
+<text x="137" y="100.6" font-size="22.4" text-anchor="middle" xml:space="preserve">(entitáshalmaz)</text>
+<text x="105.9" y="163.7" font-size="22.4" text-anchor="middle" xml:space="preserve">attribútum</text>
+<text x="130.8" y="243.1" font-size="22.4" text-anchor="middle" xml:space="preserve">kapcsolattípus</text>
+<text x="778.1" y="119.3" font-size="22.4" text-anchor="middle" xml:space="preserve">EMBER</text>
+<text x="553.8" y="171.6" font-size="22.5" text-anchor="middle" xml:space="preserve">név</text>
+<text x="600.4" y="225.7" font-size="22.5" text-anchor="middle" xml:space="preserve">anyja_neve</text>
+<text x="732.4" y="270.9" font-size="22.4" text-anchor="middle" xml:space="preserve">szül_dátum</text>
+<text x="853.1" y="220.5" font-size="22.5" text-anchor="middle" xml:space="preserve">szem_szám</text>
+<text x="335.1" y="244.7" font-size="22.5" text-anchor="middle" xml:space="preserve">TAN</text>
+<text x="492" y="321.1" font-size="19" text-anchor="middle">4.1. ábra. Az ER-diagram elemei</text>
+<path d="M304.3,366.5L425.5,366.5L425.5,421.7L304.3,421.7Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.7" stroke-linejoin="miter"/>
+<path d="M303.6,487.1L424.8,487.1L424.8,542.3L303.6,542.3Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.7" stroke-linejoin="miter"/>
+<path d="M303.6,612L424.8,612L424.8,667.1L303.6,667.1Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.7" stroke-linejoin="miter"/>
+<path d="M722.4,485.1L843.7,485.1L843.7,540.3L722.4,540.3Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.7" stroke-linejoin="miter"/>
+<path d="M722.4,367.9L843.7,367.9L843.7,423.1L722.4,423.1Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.7" stroke-linejoin="miter"/>
+<path d="M722.4,609.9L843.7,609.9L843.7,665L722.4,665Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.7" stroke-linejoin="miter"/>
+<path d="M496.7,393.5L572.2,362.3L647.6,393.5L572.2,424.7L496.7,393.5" fill="#F3F5FA"/>
+<path d="M496.7,393.5L572.2,424.7L647.6,393.5L572.2,362.3Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M485,513.2L572.2,482L659.3,513.2L572.2,544.4L485,513.2" fill="#F3F5FA"/>
+<path d="M485,513.2L572.2,544.4L659.3,513.2L572.2,482Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M509.7,640.7L572.2,609.5L634.6,640.7L572.2,671.9L509.7,640.7" fill="#F3F5FA"/>
+<path d="M509.7,640.7L572.2,671.9L634.6,640.7L572.2,609.5Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M647.6,393.5L722.4,393.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M704.6,399.5L722.4,393.5L704.6,387.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M659.3,513.2L722.4,513.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M704.6,519.2L722.4,513.2L704.6,507.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M485,513.2L424.8,513.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M424.8,640.7L509.7,640.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M634.6,640.7L722.4,640.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M496.7,393.5L425.5,393.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M443.4,387.6L425.5,393.5L443.4,399.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="364.9" y="401" font-size="17.7" text-anchor="middle" xml:space="preserve">OSZTÁLY</text>
+<text x="364.4" y="522" font-size="17.7" text-anchor="middle" xml:space="preserve">EMBER</text>
+<text x="364.6" y="647.3" font-size="17.7" text-anchor="middle" xml:space="preserve">TANÁR</text>
+<text x="784.1" y="520" font-size="17.7" text-anchor="middle" xml:space="preserve">OSZTÁLY</text>
+<text x="784.2" y="402.4" font-size="17.7" text-anchor="middle" xml:space="preserve">EMBER</text>
+<text x="784.1" y="645.2" font-size="17.7" text-anchor="middle" xml:space="preserve">DIÁK</text>
+<text x="466" y="387.6" font-size="17.7" text-anchor="middle" xml:space="preserve">(1)</text>
+<text x="690.2" y="387.1" font-size="17.7" text-anchor="middle" xml:space="preserve">(1)</text>
+<text x="690.2" y="507.3" font-size="17.7" text-anchor="middle" xml:space="preserve">(1)</text>
+<text x="466" y="507.3" font-size="17.7" text-anchor="middle" xml:space="preserve">(N)</text>
+<text x="466" y="635.2" font-size="17.7" text-anchor="middle" xml:space="preserve">(N)</text>
+<text x="690.2" y="635.2" font-size="17.7" text-anchor="middle" xml:space="preserve">(M)</text>
+<text x="573" y="400.4" font-size="17.7" text-anchor="middle" xml:space="preserve">FŐNÖK</text>
+<text x="572.6" y="520.5" font-size="17.7" text-anchor="middle" xml:space="preserve">DOLGOZIK</text>
+<text x="572.9" y="648.5" font-size="17.7" text-anchor="middle" xml:space="preserve">TAN</text>
+<text x="492" y="711.8" font-size="19" text-anchor="middle">4.2. ábra. Kapcsolatok funkcionalitásának egy ábrázolása az ER-diagramoknál</text>
+<path d="M496.4,768.1C496.4,756.1 467.3,746.4 431.4,746.4C395.5,746.4 366.3,756.1 366.3,768.1C366.3,780.1 395.5,789.8 431.4,789.8C467.3,789.8 496.4,780.1 496.4,768.1" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M384.9,810.7L598.5,810.7L598.5,872.6L384.9,872.6Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M360.2,768.1C360.2,756.1 324.8,746.4 281.2,746.4C237.6,746.4 202.3,756.1 202.3,768.1C202.3,780.1 237.6,789.8 281.2,789.8C324.8,789.8 360.2,780.1 360.2,768.1" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M493.3,907.4L493.3,872.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M500.4,893.8L493.3,872.6L486.2,893.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M493.3,957L493.3,1012.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M536.3,981.9L493.3,907.4L450.3,981.9L536.3,981.9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M388,1012.7L601.6,1012.7L601.6,1074.6L388,1074.6Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M614.6,768.1C614.6,756.1 590.9,746.4 561.7,746.4C532.4,746.4 508.7,756.1 508.7,768.1C508.7,780.1 532.4,789.8 561.7,789.8C590.9,789.8 614.6,780.1 614.6,768.1" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M778.1,768.1C778.1,756.1 743.9,746.4 701.7,746.4C659.5,746.4 625.3,756.1 625.3,768.1C625.3,780.1 659.5,789.8 701.7,789.8C743.9,789.8 778.1,780.1 778.1,768.1" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M330,785.1L403.1,810.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M448.5,789L466.3,810.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M542.4,788.3L521.2,810.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M653.6,784.9L580.1,810.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M600.9,1117.9C600.9,1106 552.7,1096.2 493.3,1096.2C433.8,1096.2 385.6,1106 385.6,1117.9C385.6,1129.9 433.8,1139.6 493.3,1139.6C552.7,1139.6 600.9,1129.9 600.9,1117.9" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M494.5,1074.6L494.5,1096.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<line x1="239.2" y1="780.6" x2="323.3" y2="780.6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="431.8" y="776.1" font-size="21.1" text-anchor="middle" xml:space="preserve">beosztás</text>
+<text x="492.6" y="849.9" font-size="21.1" text-anchor="middle" xml:space="preserve">SZEMÉLYZET</text>
+<text x="281.3" y="776.1" font-size="21.1" text-anchor="middle" xml:space="preserve">kódszám</text>
+<text x="494" y="965.8" font-size="21.1" text-anchor="middle" xml:space="preserve">ISA</text>
+<text x="496" y="1052.7" font-size="21.1" text-anchor="middle" xml:space="preserve">PILÓTA</text>
+<text x="562.6" y="776.1" font-size="21.1" text-anchor="middle" xml:space="preserve">fizetés</text>
+<text x="703.3" y="776.1" font-size="21.1" text-anchor="middle" xml:space="preserve">végzettség</text>
+<text x="493.8" y="1127.4" font-size="21.1" text-anchor="middle" xml:space="preserve">rep_eng_száma</text>
+<text x="492" y="1174.5" font-size="19" text-anchor="middle">4.4. ábra. Specializáció ábrázolása ER-diagramon</text>
+<path d="M242.7,1269.3L435.9,1269.3L435.9,1324.6L242.7,1324.6Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M361.4,1229C361.4,1219.1 331.7,1211.1 295.1,1211.1C258.5,1211.1 228.8,1219.1 228.8,1229C228.8,1238.9 258.5,1247 295.1,1247C331.7,1247 361.4,1238.9 361.4,1229" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M380.7,1367C380.7,1357.1 361.5,1349.1 337.9,1349.1C314.3,1349.1 295.1,1357.1 295.1,1367C295.1,1377 314.3,1385 337.9,1385C361.5,1385 380.7,1377 380.7,1367" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M440,1229C440,1219.1 424.6,1211.1 405.5,1211.1C386.5,1211.1 371,1219.1 371,1229C371,1238.9 386.5,1247 405.5,1247C424.6,1247 440,1238.9 440,1229" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M306.6,1246.7L321.3,1269.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M389.9,1245L366.2,1269.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M338.3,1349.1L338.7,1324.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M665,1297.4L685.7,1297.4L685.7,1297.4L723,1297.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M794.1,1227.9C794.1,1218 775.9,1210 753.4,1210C730.9,1210 712.7,1218 712.7,1227.9C712.7,1237.8 730.9,1245.9 753.4,1245.9C775.9,1245.9 794.1,1237.8 794.1,1227.9" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M921.1,1227.9C921.1,1218 897.9,1210 869.4,1210C840.8,1210 817.6,1218 817.6,1227.9C817.6,1237.8 840.8,1245.9 869.4,1245.9C897.9,1245.9 921.1,1237.8 921.1,1227.9" fill="#fff" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M769.6,1244.4L792.5,1267.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M840,1267.7L856.5,1245.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M512.3,1297.4L435.9,1297.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M454.8,1291.1L435.9,1297.4L454.8,1303.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M512.3,1297.4L588.7,1256L665,1297.4L588.7,1338.8L512.3,1297.4" fill="#F3F5FA"/>
+<path d="M512.3,1297.4L588.7,1338.8L665,1297.4L588.7,1256Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M521.8,1297.5L588.6,1261.3L655.5,1297.5L588.6,1333.8L521.8,1297.5" fill="#F3F5FA"/>
+<path d="M521.8,1297.5L588.6,1333.8L655.5,1297.5L588.6,1261.3Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M723,1267.7L916.3,1267.7L916.3,1322.9L723,1322.9Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M728.5,1272.4L910.8,1272.4L910.8,1318.4L728.5,1318.4Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<line x1="258.7" y1="1240.8" x2="331.5" y2="1240.8" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="734.2" y1="1239.7" x2="774.4" y2="1239.7" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="842.6" y1="1239.7" x2="899.6" y2="1239.7" stroke="#1F3146" stroke-width="1.6"/>
+<text x="339.4" y="1304.8" font-size="18.9" text-anchor="middle" xml:space="preserve">TÁRGY</text>
+<text x="295.1" y="1236.3" font-size="18.9" text-anchor="middle" xml:space="preserve">tárgykód</text>
+<text x="337.9" y="1375.4" font-size="18.9" text-anchor="middle" xml:space="preserve">kredit</text>
+<text x="405.9" y="1236.3" font-size="18.9" text-anchor="middle" xml:space="preserve">név</text>
+<text x="754.3" y="1235.2" font-size="18.9" text-anchor="middle" xml:space="preserve">félév</text>
+<text x="871.1" y="1235.2" font-size="18.9" text-anchor="middle" xml:space="preserve">előadó</text>
+<text x="589.3" y="1305.4" font-size="18.9" text-anchor="middle" xml:space="preserve">INDUL</text>
+<text x="821" y="1303.2" font-size="18.9" text-anchor="middle" xml:space="preserve">KURZUS</text>
+<text x="492" y="1418.2" font-size="19" text-anchor="middle">4.5. ábra. Gyenge egyedhalmaz és a determináló kapcsolat ábrázolása ER-diagramon</text>
 </g>
 </svg>

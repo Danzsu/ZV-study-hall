@@ -1,131 +1,253 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="880" viewBox="0 0 1180 880">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
-<rect width="1180" height="880" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="997" height="1918" viewBox="0 0 997 1918">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="997" height="1918" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<text x="30" y="34" font-size="16" font-weight="700">Egyszerű modell</text>
-<text x="100" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<text x="230" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="34" y1="76" x2="296" y2="76" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="165" y1="48" x2="165" y2="256" stroke="#1F3146" stroke-width="1.5"/>
-<text x="100" y="100" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="100" font-size="16" text-anchor="middle">⋮</text>
-<text x="100" y="125" font-size="16" text-anchor="middle">LOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="150" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="150" font-size="16" text-anchor="middle">⋮</text>
-<text x="100" y="175" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="200" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="200" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="225" font-size="16" text-anchor="middle">LOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="250" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="250" font-size="16" text-anchor="middle">⋮</text>
-<path d="M314,182 Q320,182 320,188.5 V188.5 Q320,195 326,195 Q320,195 320,201.5 V201.5 Q320,208 314,208" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="334" y="201" font-size="16">Itt más tranzakció nem nyúl <tspan font-style="italic">A</tspan>-hoz</text>
-<text x="459" y="231" font-size="22" text-anchor="middle">⇕</text>
-<circle cx="404" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="404" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<circle cx="514" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="514" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="422" y1="261" x2="496" y2="261" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="610" y="34" font-size="16" font-weight="700">R/W modell: RLOCK … WLOCK</text>
-<text x="680" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<text x="810" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="614" y1="76" x2="876" y2="76" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="745" y1="48" x2="745" y2="256" stroke="#1F3146" stroke-width="1.5"/>
-<text x="680" y="100" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="100" font-size="16" text-anchor="middle">⋮</text>
-<text x="680" y="125" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
-<text x="680" y="150" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="150" font-size="16" text-anchor="middle">⋮</text>
-<text x="680" y="175" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
-<text x="680" y="200" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="200" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="225" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
-<text x="680" y="250" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="250" font-size="16" text-anchor="middle">⋮</text>
-<path d="M894,182 Q900,182 900,188.5 V188.5 Q900,195 906,195 Q900,195 900,201.5 V201.5 Q900,208 894,208" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="914" y="201" font-size="16">Itt más tranzakció nem írja <tspan font-style="italic">A</tspan>-t</text>
-<text x="1039" y="231" font-size="22" text-anchor="middle">⇕</text>
-<circle cx="984" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="984" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<circle cx="1094" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="1094" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="1002" y1="261" x2="1076" y2="261" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="30" y="324" font-size="16" font-weight="700">R/W modell: WLOCK … WLOCK</text>
-<text x="100" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<text x="230" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="34" y1="366" x2="296" y2="366" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="165" y1="338" x2="165" y2="546" stroke="#1F3146" stroke-width="1.5"/>
-<text x="100" y="390" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="390" font-size="16" text-anchor="middle">⋮</text>
-<text x="100" y="415" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="440" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="440" font-size="16" text-anchor="middle">⋮</text>
-<text x="100" y="465" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="490" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="490" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="515" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="540" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="540" font-size="16" text-anchor="middle">⋮</text>
-<path d="M314,472 Q320,472 320,478.5 V478.5 Q320,485 326,485 Q320,485 320,491.5 V491.5 Q320,498 314,498" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="334" y="491" font-size="16">Itt más tranzakció nem nyúl <tspan font-style="italic">A</tspan>-hoz</text>
-<text x="459" y="521" font-size="22" text-anchor="middle">⇕</text>
-<circle cx="404" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="404" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<circle cx="514" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="514" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="422" y1="551" x2="496" y2="551" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="610" y="324" font-size="16" font-weight="700">R/W modell: WLOCK … RLOCK</text>
-<text x="680" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<text x="810" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="614" y1="366" x2="876" y2="366" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="745" y1="338" x2="745" y2="546" stroke="#1F3146" stroke-width="1.5"/>
-<text x="680" y="390" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="390" font-size="16" text-anchor="middle">⋮</text>
-<text x="680" y="415" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
-<text x="680" y="440" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="440" font-size="16" text-anchor="middle">⋮</text>
-<text x="680" y="465" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
-<text x="680" y="490" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="490" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="515" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
-<text x="680" y="540" font-size="16" text-anchor="middle">⋮</text>
-<text x="810" y="540" font-size="16" text-anchor="middle">⋮</text>
-<path d="M894,472 Q900,472 900,478.5 V478.5 Q900,485 906,485 Q900,485 900,491.5 V491.5 Q900,498 894,498" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="914" y="491" font-size="16">Itt más tranzakció nem írja <tspan font-style="italic">A</tspan>-t</text>
-<text x="1039" y="521" font-size="22" text-anchor="middle">⇕</text>
-<circle cx="984" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="984" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<circle cx="1094" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="1094" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="1002" y1="551" x2="1076" y2="551" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="30" y="614" font-size="16" font-weight="700">R/W modell: RLOCK … RLOCK (nincs él)</text>
-<text x="100" y="646" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<text x="230" y="646" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="34" y1="656" x2="296" y2="656" stroke="#1F3146" stroke-width="1.5"/>
-<line x1="165" y1="628" x2="165" y2="836" stroke="#1F3146" stroke-width="1.5"/>
-<text x="100" y="680" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="680" font-size="16" text-anchor="middle">⋮</text>
-<text x="100" y="705" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="730" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="730" font-size="16" text-anchor="middle">⋮</text>
-<text x="100" y="755" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="780" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="780" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="805" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
-<text x="100" y="830" font-size="16" text-anchor="middle">⋮</text>
-<text x="230" y="830" font-size="16" text-anchor="middle">⋮</text>
-<path d="M314,762 Q320,762 320,768.5 V768.5 Q320,775 326,775 Q320,775 320,781.5 V781.5 Q320,788 314,788" fill="none" stroke="#1F3146" stroke-width="1.8"/>
-<text x="334" y="781" font-size="16">Itt más tranzakció nem nyúl <tspan font-style="italic">A</tspan>-hoz</text>
-<text x="459" y="811" font-size="22" text-anchor="middle">⇕</text>
-<circle cx="404" cy="841" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="404" y="846.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
-<circle cx="514" cy="841" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="514" y="846.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
-<line x1="24" y1="290" x2="1156" y2="290" stroke="#C9D3DE" stroke-width="2"/>
-<line x1="24" y1="580" x2="1156" y2="580" stroke="#C9D3DE" stroke-width="2"/>
-<line x1="590" y1="20" x2="590" y2="860" stroke="#C9D3DE" stroke-width="2"/>
-<text x="630" y="720" font-size="16">Két olvasás között nem rajzolunk élt;</text>
-<text x="630" y="744" font-size="16">Tᵢ és Tⱼ között az ütemezés más</text>
-<text x="630" y="768" font-size="16">műveletpárja miatt még keletkezhet él.</text>
+<path d="M226.3,65.3L226.3,35.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M39.3,65.8L413.3,65.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,110.8L226.3,65.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,138.2L226.3,110.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,183.7L226.3,138.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,211.1L226.3,183.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,267.7L226.3,211.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,301.7L226.3,267.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M226.3,358.7L226.3,301.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M608.6,326.5C608.6,314.6 598.9,304.9 587,304.9C575,304.9 565.4,314.6 565.4,326.5C565.4,338.5 575,348.1 587,348.1C598.9,348.1 608.6,338.5 608.6,326.5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M758.7,326.5C758.7,313.1 747.8,302.2 734.4,302.2C721,302.2 710.1,313.1 710.1,326.5C710.1,339.9 721,350.8 734.4,350.8C747.8,350.8 758.7,339.9 758.7,326.5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M609.1,326.5L704.4,326.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M706.5,326.5C703.9,326 701.3,325 698.2,323.1C701.3,325.5 701.3,327.6 698.2,329.9C701.3,328.1 703.9,327 706.5,326.5" fill="#1F3146" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="131.9" y="55.1" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="318.8" y="55.1" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<circle cx="132.6" cy="79.5" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="89.4" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="99.3" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="79.5" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="89.4" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="99.3" r="1.4" fill="#1F3146"/>
+<text x="54.8" y="130.8" font-size="28.4" xml:space="preserve">LOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="132.6" cy="152.4" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="162.3" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="172.2" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="152.4" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="162.3" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="172.2" r="1.4" fill="#1F3146"/>
+<text x="54.8" y="203.7" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="132.6" cy="225.4" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="235.2" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="245.1" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="225.4" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="235.2" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="245.1" r="1.4" fill="#1F3146"/>
+<path d="M431,214.6 Q438.1,214.6 438.1,222.6 V232.6 Q438.1,240.6 445.3,240.6 Q438.1,240.6 438.1,248.6 V258.6 Q438.1,266.6 431,266.6" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="447.8" y="249.2" font-size="28.4" xml:space="preserve">Itt más tranzakció nem nyúl<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan>-hoz</text>
+<text x="242.4" y="291.8" font-size="28.4" xml:space="preserve">LOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<path d="M658.6,278.3 V296.1 M665.4,278.3 V296.1" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M652,281.3 L662,270.3 L672,281.3" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M652,293.1 L662,304.1 L672,293.1" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="132.6" cy="327.4" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="337.3" r="1.4" fill="#1F3146"/>
+<circle cx="132.6" cy="347.2" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="327.4" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="337.3" r="1.4" fill="#1F3146"/>
+<circle cx="320.1" cy="347.2" r="1.4" fill="#1F3146"/>
+<text x="586.3" y="333.4" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="733.1" y="331.1" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<text x="498.5" y="397" font-size="22" text-anchor="middle">10.2. ábra. Precedenciagráf rajzolása egyszerű tranzakció modellben</text>
+<path d="M300,463.1L300,433.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M113,463.6L487,463.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,508.6L300,463.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,536L300,508.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,581.5L300,536" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,608.9L300,581.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,665.5L300,608.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,699.5L300,665.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,756.5L300,699.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.3,724.3C682.3,712.4 672.6,702.7 660.7,702.7C648.7,702.7 639.1,712.4 639.1,724.3C639.1,736.3 648.7,746 660.7,746C672.6,746 682.3,736.3 682.3,724.3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M832.4,724.3C832.4,710.9 821.5,700.1 808.1,700.1C794.7,700.1 783.8,710.9 783.8,724.3C783.8,737.7 794.7,748.6 808.1,748.6C821.5,748.6 832.4,737.7 832.4,724.3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.8,724.3L778.1,724.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M780.2,724.3C777.6,723.8 775,722.8 771.9,721C775,723.3 775,725.4 771.9,727.7C775,725.9 777.6,724.8 780.2,724.3" fill="#1F3146" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,800.9L300,771.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M113,801.4L487,801.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,846.4L300,800.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,873.8L300,846.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,919.3L300,873.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,946.7L300,919.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1003.3L300,946.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1037.3L300,1003.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1094.3L300,1037.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.3,1062.1C682.3,1050.2 672.6,1040.5 660.7,1040.5C648.7,1040.5 639.1,1050.2 639.1,1062.1C639.1,1074 648.7,1083.7 660.7,1083.7C672.6,1083.7 682.3,1074 682.3,1062.1" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M832.4,1062.1C832.4,1048.7 821.5,1037.8 808.1,1037.8C794.7,1037.8 783.8,1048.7 783.8,1062.1C783.8,1075.5 794.7,1086.4 808.1,1086.4C821.5,1086.4 832.4,1075.5 832.4,1062.1" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.8,1062.1L778.1,1062.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M780.2,1062.1C777.6,1061.6 775,1060.5 771.9,1058.7C775,1061.1 775,1063.1 771.9,1065.5C775,1063.7 777.6,1062.6 780.2,1062.1" fill="#1F3146" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1138.6L300,1109.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M113,1139.2L487,1139.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1184.2L300,1138.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1211.6L300,1184.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1257.1L300,1211.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1284.5L300,1257.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1341L300,1284.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1375.1L300,1341" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1432.1L300,1375.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.3,1399.9C682.3,1387.9 672.6,1378.3 660.7,1378.3C648.7,1378.3 639.1,1387.9 639.1,1399.9C639.1,1411.8 648.7,1421.5 660.7,1421.5C672.6,1421.5 682.3,1411.8 682.3,1399.9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M832.4,1399.9C832.4,1386.5 821.5,1375.6 808.1,1375.6C794.7,1375.6 783.8,1386.5 783.8,1399.9C783.8,1413.3 794.7,1424.2 808.1,1424.2C821.5,1424.2 832.4,1413.3 832.4,1399.9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.8,1399.9L778.1,1399.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M780.2,1399.9C777.6,1399.4 775,1398.3 771.9,1396.5C775,1398.8 775,1400.9 771.9,1403.2C775,1401.4 777.6,1400.4 780.2,1399.9" fill="#1F3146" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="205.6" y="452.9" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="392.5" y="452.9" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<circle cx="206.3" cy="477.3" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="487.2" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="497.1" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="477.3" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="487.2" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="497.1" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="528.6" font-size="28.4" xml:space="preserve">RLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="550.3" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="560.1" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="570" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="550.3" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="560.1" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="570" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="601.5" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="623.2" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="633.1" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="642.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="623.2" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="633.1" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="642.9" r="1.4" fill="#1F3146"/>
+<path d="M504.7,612.5 Q511.8,612.5 511.8,620.5 V630.5 Q511.8,638.5 519,638.5 Q511.8,638.5 511.8,646.5 V656.5 Q511.8,664.5 504.7,664.5" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="521.5" y="647.1" font-size="28.4" xml:space="preserve">Itt más tranzakció nem írja<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan>-t</text>
+<text x="316.1" y="689.6" font-size="28.4" xml:space="preserve">WLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<path d="M732.3,676.1 V693.9 M739.1,676.1 V693.9" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,679.1 L735.7,668.1 L745.7,679.1" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,690.9 L735.7,701.9 L745.7,690.9" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="206.3" cy="725.2" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="735.1" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="745" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="725.2" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="735.1" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="745" r="1.4" fill="#1F3146"/>
+<text x="660" y="731.2" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="806.8" y="728.9" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<text x="205.6" y="790.7" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="392.5" y="790.7" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<circle cx="206.3" cy="815.1" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="825" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="834.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="815.1" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="825" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="834.9" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="866.4" font-size="28.4" xml:space="preserve">WLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="888" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="897.9" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="907.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="888" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="897.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="907.8" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="939.3" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="960.9" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="970.8" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="980.7" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="960.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="970.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="980.7" r="1.4" fill="#1F3146"/>
+<path d="M504.7,950.2 Q511.8,950.2 511.8,958.2 V968.2 Q511.8,976.2 519,976.2 Q511.8,976.2 511.8,984.2 V994.2 Q511.8,1002.2 504.7,1002.2" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="521.5" y="984.8" font-size="28.4" xml:space="preserve">Itt más tranzakció nem nyúl<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan>-hoz</text>
+<text x="316.1" y="1027.4" font-size="28.4" xml:space="preserve">WLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<path d="M732.3,1013.9 V1031.7 M739.1,1013.9 V1031.7" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,1016.9 L735.7,1005.9 L745.7,1016.9" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,1028.7 L735.7,1039.7 L745.7,1028.7" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="206.3" cy="1063" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1072.9" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1082.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1063" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1072.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1082.8" r="1.4" fill="#1F3146"/>
+<text x="660" y="1069" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="806.8" y="1066.7" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<text x="205.6" y="1128.5" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="392.5" y="1128.5" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<circle cx="206.3" cy="1152.9" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1162.8" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1172.6" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1152.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1162.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1172.6" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="1204.2" font-size="28.4" xml:space="preserve">WLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="1225.8" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1235.7" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1245.6" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1225.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1235.7" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1245.6" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="1277.1" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="1298.7" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1308.6" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1318.5" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1298.7" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1308.6" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1318.5" r="1.4" fill="#1F3146"/>
+<path d="M504.7,1288 Q511.8,1288 511.8,1296 V1306 Q511.8,1314 519,1314 Q511.8,1314 511.8,1322 V1332 Q511.8,1340 504.7,1340" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="521.5" y="1322.6" font-size="28.4" xml:space="preserve">Itt más tranzakció nem írja<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan>-t</text>
+<text x="316.1" y="1365.2" font-size="28.4" xml:space="preserve">RLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<path d="M732.3,1351.6 V1369.4 M739.1,1351.6 V1369.4" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,1354.6 L735.7,1343.6 L745.7,1354.6" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,1366.4 L735.7,1377.4 L745.7,1366.4" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="206.3" cy="1400.8" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1410.7" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1420.5" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1400.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1410.7" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1420.5" r="1.4" fill="#1F3146"/>
+<text x="660" y="1406.8" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="806.8" y="1404.5" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<text x="498.5" y="1466.2" font-size="22" text-anchor="middle">10.3. ábra. Precedenciagráf rajzolása az R/W tranzakciómodellben</text>
+<path d="M300,1529.9L300,1500.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M113,1530.4L487,1530.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1575.4L300,1529.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1602.8L300,1575.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1648.3L300,1602.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1675.7L300,1648.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1732.3L300,1675.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1766.3L300,1732.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M300,1823.3L300,1766.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M682.3,1791.1C682.3,1779.2 672.6,1769.5 660.7,1769.5C648.7,1769.5 639.1,1779.2 639.1,1791.1C639.1,1803.1 648.7,1812.7 660.7,1812.7C672.6,1812.7 682.3,1803.1 682.3,1791.1" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M832.4,1791.1C832.4,1777.7 821.5,1766.8 808.1,1766.8C794.7,1766.8 783.8,1777.7 783.8,1791.1C783.8,1804.5 794.7,1815.4 808.1,1815.4C821.5,1815.4 832.4,1804.5 832.4,1791.1" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="205.6" y="1519.7" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="392.5" y="1519.7" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<circle cx="206.3" cy="1544.1" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1554" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1563.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1544.1" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1554" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1563.9" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="1595.4" font-size="28.4" xml:space="preserve">RLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="1617" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1626.9" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1636.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1617" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1626.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1636.8" r="1.4" fill="#1F3146"/>
+<text x="128.6" y="1668.3" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<circle cx="206.3" cy="1690" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1699.8" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1709.7" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1690" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1699.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1709.7" r="1.4" fill="#1F3146"/>
+<path d="M504.7,1679.2 Q511.8,1679.2 511.8,1687.2 V1697.2 Q511.8,1705.2 519,1705.2 Q511.8,1705.2 511.8,1713.2 V1723.2 Q511.8,1731.2 504.7,1731.2" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="521.5" y="1713.9" font-size="28.4" xml:space="preserve">Itt más tranzakció nem nyúl<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan>-hoz</text>
+<text x="316.1" y="1756.4" font-size="28.4" xml:space="preserve">RLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<path d="M732.3,1742.9 V1760.7 M739.1,1742.9 V1760.7" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,1745.9 L735.7,1734.9 L745.7,1745.9" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M725.7,1757.7 L735.7,1768.7 L745.7,1757.7" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="206.3" cy="1792" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1801.9" r="1.4" fill="#1F3146"/>
+<circle cx="206.3" cy="1811.8" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1792" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1801.9" r="1.4" fill="#1F3146"/>
+<circle cx="393.8" cy="1811.8" r="1.4" fill="#1F3146"/>
+<text x="660" y="1798" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">i</tspan></text>
+<text x="806.8" y="1795.7" font-size="28.4" text-anchor="middle" xml:space="preserve"><tspan font-style="italic">T</tspan><tspan dy="5.6" font-size="23.3" font-style="italic">j</tspan></text>
+<text x="498.5" y="1856.8" font-size="22" text-anchor="middle">10.4. ábra. Precedenciagráf <tspan font-style="italic">READ</tspan> . . . <tspan font-style="italic">READ</tspan> szekvencia esetén az R/W tranzakciómodellben –</text>
+<text x="498.5" y="1885.4" font-size="22" text-anchor="middle">természetesen az ütemezés másik szekvenciája miatt keletkezhet él <tspan font-style="italic">T</tspan><tspan dy="4" font-size="14">i</tspan><tspan dy="-4"> </tspan>és <tspan font-style="italic">T</tspan><tspan dy="4" font-size="14">j</tspan><tspan dy="-4"> </tspan>között</text>
 </g>
 </svg>

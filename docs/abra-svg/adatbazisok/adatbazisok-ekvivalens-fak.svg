@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="935" height="365" viewBox="0 0 935 365">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="935" height="365" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="185.2" y="54.9" font-size="24" text-anchor="middle"><tspan font-style="italic">π</tspan><tspan dy="6" font-size="17">ügyfél_név</tspan></text>
+<line x1="185.2" y1="68.6" x2="185.2" y2="90.3" stroke="#1F3146" stroke-width="2"/>
+<text x="186.4" y="124.9" font-size="24" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="6" font-size="17">fiók_település</tspan><tspan dy="-6"> = „Bázel”</tspan></text>
+<line x1="185.2" y1="141.8" x2="185.2" y2="163.5" stroke="#1F3146" stroke-width="2"/>
+<path d="M170.2,166.1 V198.1 L200.2,166.1 V198.1 Z" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+<line x1="163.5" y1="206.9" x2="134.4" y2="236" stroke="#1F3146" stroke-width="2"/>
+<line x1="208.1" y1="206.9" x2="236.7" y2="236" stroke="#1F3146" stroke-width="2"/>
+<text x="115.1" y="266.3" font-size="24" text-anchor="middle">fiók</text>
+<path d="M240.3,234.3 V266.3 L270.3,234.3 V266.3 Z" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+<line x1="239.8" y1="277" x2="217.4" y2="306.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="272" y1="277" x2="293.7" y2="306.1" stroke="#1F3146" stroke-width="2"/>
+<text x="203.8" y="335.7" font-size="24" text-anchor="middle">számla</text>
+<text x="309.2" y="335.7" font-size="24" text-anchor="middle">betétes</text>
+<line x1="375.8" y1="196.6" x2="393.8" y2="196.6" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="375.8" y1="202.6" x2="393.8" y2="202.6" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="375.8" y1="208.6" x2="393.8" y2="208.6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="693.6" y="87.7" font-size="24" text-anchor="middle"><tspan font-style="italic">π</tspan><tspan dy="6" font-size="17">ügyfél_név</tspan></text>
+<line x1="693.6" y1="100.3" x2="693.6" y2="126.9" stroke="#1F3146" stroke-width="2"/>
+<path d="M678.6,128.9 V160.9 L708.6,128.9 V160.9 Z" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+<line x1="661.4" y1="171.6" x2="624.2" y2="196.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="725.8" y1="171.6" x2="766.8" y2="200.7" stroke="#1F3146" stroke-width="2"/>
+<text x="587" y="230.3" font-size="24" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="6" font-size="17">fiók_település</tspan><tspan dy="-6"> = „Bázel”</tspan></text>
+<path d="M784,197.1 V229.1 L814,197.1 V229.1 Z" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+<line x1="587" y1="246" x2="587" y2="272" stroke="#1F3146" stroke-width="2"/>
+<text x="585.1" y="301.6" font-size="24" text-anchor="middle">fiók</text>
+<line x1="781.6" y1="241" x2="760.6" y2="270.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="815.7" y1="241" x2="837.4" y2="270.8" stroke="#1F3146" stroke-width="2"/>
+<text x="744.4" y="301.6" font-size="24" text-anchor="middle">számla</text>
+<text x="851.7" y="301.6" font-size="24" text-anchor="middle">betétes</text>
+</g>
+</svg>

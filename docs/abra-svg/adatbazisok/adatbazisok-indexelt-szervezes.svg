@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="909" height="545" viewBox="0 0 909 545">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="909" height="545" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="102.1" y="65.7" width="117.3" height="391.7" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="102.1" y1="92" x2="219.4" y2="92" stroke="#1F3146" stroke-width="2"/>
+<line x1="102.1" y1="118.1" x2="219.4" y2="118.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="102.1" y1="144.1" x2="219.4" y2="144.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="102.1" y1="170.3" x2="219.4" y2="170.3" stroke="#1F3146" stroke-width="2"/>
+<line x1="102.1" y1="405.2" x2="219.4" y2="405.2" stroke="#1F3146" stroke-width="2"/>
+<line x1="102.1" y1="431.4" x2="219.4" y2="431.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="174.5" y1="65.7" x2="174.5" y2="170.3" stroke="#1F3146" stroke-width="2"/>
+<line x1="174.5" y1="405.2" x2="174.5" y2="457.4" stroke="#1F3146" stroke-width="2"/>
+<circle cx="197" cy="78.9" r="3.2" fill="#1F3146"/>
+<circle cx="197" cy="105.1" r="3.2" fill="#1F3146"/>
+<circle cx="197" cy="131.1" r="3.2" fill="#1F3146"/>
+<circle cx="197" cy="157.3" r="3.2" fill="#1F3146"/>
+<circle cx="197" cy="418.2" r="3.2" fill="#1F3146"/>
+<circle cx="197" cy="444.4" r="3.2" fill="#1F3146"/>
+<rect x="428" y="65.7" width="456.7" height="391.7" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="92" x2="884.7" y2="92" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="118.1" x2="884.7" y2="118.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="144.1" x2="884.7" y2="144.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="170.3" x2="884.7" y2="170.3" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="196.5" x2="884.7" y2="196.5" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="379.2" x2="884.7" y2="379.2" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="405.4" x2="884.7" y2="405.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="431.4" x2="884.7" y2="431.4" stroke="#1F3146" stroke-width="2"/>
+<circle cx="163.2" cy="234.6" r="3.2" fill="#1F3146"/>
+<circle cx="651.8" cy="234.6" r="3.2" fill="#1F3146"/>
+<circle cx="163.2" cy="281.3" r="3.2" fill="#1F3146"/>
+<circle cx="651.8" cy="281.3" r="3.2" fill="#1F3146"/>
+<circle cx="163.2" cy="325.6" r="3.2" fill="#1F3146"/>
+<circle cx="651.8" cy="325.6" r="3.2" fill="#1F3146"/>
+<line x1="204.6" y1="80.3" x2="428" y2="184.4" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="202.6" y1="105.5" x2="428" y2="418.5" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="205.7" y1="158.4" x2="428.6" y2="131.8" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="205.7" y1="419.6" x2="427.2" y2="156.2" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="97.4" y1="489.1" x2="152.8" y2="467.8" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="261.2" y1="489.1" x2="205.7" y2="467.8" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<text x="96.8" y="511.3" font-size="22" text-anchor="middle">kulcsértékek</text>
+<text x="284.1" y="511.3" font-size="22" text-anchor="middle">mutatók</text>
+<text x="161.5" y="49.3" font-size="22" text-anchor="middle">index állomány</text>
+<text x="657.8" y="52.7" font-size="22" text-anchor="middle">adat (fő) állomány</text>
+</g>
+</svg>

@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="340" height="300" viewBox="0 0 340 300">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
-<rect width="340" height="300" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="333" height="377" viewBox="0 0 333 377">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="333" height="377" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<line x1="193.7" y1="207.2" x2="226.3" y2="247.8" stroke="#1F3146" stroke-width="2"/>
-<line x1="166.3" y1="207.2" x2="133.7" y2="247.8" stroke="#1F3146" stroke-width="2"/>
-<line x1="133.7" y1="132.2" x2="166.3" y2="172.8" stroke="#1F3146" stroke-width="2"/>
-<line x1="106.3" y1="132.2" x2="73.7" y2="172.8" stroke="#1F3146" stroke-width="2"/>
-<line x1="205" y1="56.1" x2="245" y2="98.9" stroke="#1F3146" stroke-width="2"/>
-<line x1="175" y1="56.1" x2="135" y2="98.9" stroke="#1F3146" stroke-width="2"/>
-<circle cx="190" cy="40" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="190" y="46.3" font-size="18" text-anchor="middle">A</text>
-<circle cx="120" cy="115" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="120" y="121.3" font-size="18" text-anchor="middle">B</text>
-<circle cx="260" cy="115" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="260" y="121.3" font-size="18" text-anchor="middle">C</text>
-<circle cx="60" cy="190" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="60" y="196.3" font-size="18" text-anchor="middle">D</text>
-<circle cx="180" cy="190" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="180" y="196.3" font-size="18" text-anchor="middle">E</text>
-<circle cx="120" cy="265" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="120" y="271.3" font-size="18" text-anchor="middle">F</text>
-<circle cx="240" cy="265" r="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="240" y="271.3" font-size="18" text-anchor="middle">G</text>
+<path d="M231.5,63.1C231.5,45.3 217,30.9 199.2,30.9C181.4,30.9 167,45.3 167,63.1C167,80.9 181.4,95.4 199.2,95.4C217,95.4 231.5,80.9 231.5,63.1" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M166.9,148.2C166.9,130.8 152.8,116.7 135.4,116.7C118,116.7 104,130.8 104,148.2C104,165.5 118,179.6 135.4,179.6C152.8,179.6 166.9,165.5 166.9,148.2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M179.4,89.5L154.7,122.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M103.7,233.2C103.7,215.5 89.3,201.2 71.6,201.2C53.9,201.2 39.6,215.5 39.6,233.2C39.6,250.9 53.9,265.3 71.6,265.3C89.3,265.3 103.7,250.9 103.7,233.2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M116.2,173.8L91.2,207.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M230.2,233.2C230.2,216.1 216.3,202.2 199.2,202.2C182.1,202.2 168.2,216.1 168.2,233.2C168.2,250.3 182.1,264.2 199.2,264.2C216.3,264.2 230.2,250.3 230.2,233.2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M154.8,173.9L180.2,207.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M166.1,318.3C166.1,301.3 152.4,287.6 135.4,287.6C118.5,287.6 104.8,301.3 104.8,318.3C104.8,335.2 118.5,348.9 135.4,348.9C152.4,348.9 166.1,335.2 166.1,318.3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M180.1,258.6L154.2,293.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M295.9,318.3C295.9,300.1 281.1,285.4 263,285.4C244.8,285.4 230.1,300.1 230.1,318.3C230.1,336.4 244.8,351.1 263,351.1C281.1,351.1 295.9,336.4 295.9,318.3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M218.3,258.6L242.9,291.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M295.1,148.2C295.1,130.5 280.7,116.1 263,116.1C245.3,116.1 230.9,130.5 230.9,148.2C230.9,165.9 245.3,180.2 263,180.2C280.7,180.2 295.1,165.9 295.1,148.2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M218.9,89.4L243.4,122" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="199.2" y="74.8" font-size="32.7" text-anchor="middle" xml:space="preserve">A</text>
+<text x="135.4" y="159.3" font-size="32.7" text-anchor="middle" xml:space="preserve">B</text>
+<text x="71.6" y="244.4" font-size="32.7" text-anchor="middle" xml:space="preserve">D</text>
+<text x="199.2" y="244.3" font-size="32.7" text-anchor="middle" xml:space="preserve">E</text>
+<text x="135.4" y="329.4" font-size="32.7" text-anchor="middle" xml:space="preserve">F</text>
+<text x="263" y="329.4" font-size="32.7" text-anchor="middle" xml:space="preserve">G</text>
+<text x="263" y="159.3" font-size="32.7" text-anchor="middle" xml:space="preserve">C</text>
 </g>
 </svg>

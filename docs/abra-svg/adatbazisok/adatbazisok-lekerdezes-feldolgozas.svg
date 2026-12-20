@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1046" height="674" viewBox="0 0 1046 674">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="1046" height="674" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="38.4" y="49.6" width="197.6" height="84.8" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="137.2" y="85.6" font-size="20" text-anchor="middle">lekérdezés</text>
+<text x="137.2" y="111.6" font-size="20" text-anchor="middle">(query)</text>
+<path d="M316,94.4 L436.8,34.4 L557.6,94.4 L436.8,154.4 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="436.8" y="88" font-size="20" text-anchor="middle">értelmező és</text>
+<text x="436.8" y="114" font-size="20" text-anchor="middle">fordító</text>
+<rect x="637.6" y="49.6" width="198.4" height="84.8" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="736.8" y="85.6" font-size="20" text-anchor="middle">relációs algebrai</text>
+<text x="736.8" y="111.6" font-size="20" text-anchor="middle">kifejezés</text>
+<path d="M616,242.4 L737.2,186.4 L858.4,242.4 L737.2,298.4 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="737.2" y="249" font-size="20" text-anchor="middle">optimalizáló</text>
+<rect x="637.6" y="350.4" width="198.4" height="85.6" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="736.8" y="386.8" font-size="20" text-anchor="middle">végrehajtási</text>
+<text x="736.8" y="412.8" font-size="20" text-anchor="middle">terv</text>
+<path d="M316,393.2 L436.8,336 L557.6,393.2 L436.8,450.4 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="436.8" y="386.8" font-size="20" text-anchor="middle">kiértékelő</text>
+<text x="436.8" y="412.8" font-size="20" text-anchor="middle">motor</text>
+<rect x="38.4" y="350.4" width="197.6" height="85.6" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="137.2" y="386.8" font-size="20" text-anchor="middle">lekérdezés</text>
+<text x="137.2" y="412.8" font-size="20" text-anchor="middle">kimenet</text>
+<path d="M236,94.4 L316,94.4" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M557.6,94.4 L637.6,94.4" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M736.8,134.4 L736.8,186.4" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M736.8,298.4 L736.8,350.4" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M637.6,393.6 L557.6,393.6" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M316,393.6 L236,393.6" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M302.4,534.4 V624 A49.6,11 0 0 0 401.6,624 V534.4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="352" cy="534.4" rx="49.6" ry="11" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M487.2,534.4 V624 A49.6,11 0 0 0 586.4,624 V534.4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="536.8" cy="534.4" rx="49.6" ry="11" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M908.8,534.4 V624 A49.6,11 0 0 0 1008,624 V534.4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="958.4" cy="534.4" rx="49.6" ry="11" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M436.8,450.4 L436.8,504" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M352,534.4 L352,504 L536.8,504 L536.8,534.4" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M958.4,534.4 L958.4,241.6 L858.4,241.6" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="444" y="636.2" font-size="20" text-anchor="middle">adatok</text>
+<text x="832" y="600.2" font-size="20" text-anchor="middle">statisztika</text>
+<text x="832" y="626.6" font-size="20" text-anchor="middle">az adatokról</text>
+</g>
+</svg>
