@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="330" viewBox="0 0 1050 330">
+  <defs>
+    <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+    <!-- left caption -->
+    <g font-size="15" text-anchor="middle" fill="#38536A">
+      <text x="95" y="80">AppA.exe</text>
+      <text x="95" y="99">használja a</text>
+      <text x="95" y="118">CryptoLib.dll-t,</text>
+      <text x="95" y="137">telepíti is azt</text>
+      <text x="95" y="156">egy központi</text>
+      <text x="95" y="175">mappába</text>
+    </g>
+
+    <!-- before -->
+    <rect x="190" y="60" width="170" height="50" rx="8" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="275" y="92" text-anchor="middle" font-size="18" font-weight="700">AppA.exe</text>
+    <rect x="180" y="175" width="190" height="66" rx="8" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+    <text x="275" y="203" text-anchor="middle" font-size="18" font-weight="700">CryptoLib.dll</text>
+    <text x="275" y="226" text-anchor="middle" font-size="16">(v1 változat)</text>
+    <line x1="275" y1="111" x2="275" y2="173" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#open)"/>
+
+    <!-- install AppB -->
+    <path d="M392,128 H432 V106 L474,146 L432,186 V164 H392 Z" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+    <g font-size="16" font-weight="700" text-anchor="middle" fill="#1D6365">
+      <text x="433" y="218">AppB</text>
+      <text x="433" y="238">alkalmazás</text>
+      <text x="433" y="258">telepítése</text>
+    </g>
+
+    <!-- after -->
+    <rect x="510" y="60" width="170" height="50" rx="8" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="595" y="92" text-anchor="middle" font-size="18" font-weight="700">AppA.exe</text>
+    <rect x="710" y="60" width="170" height="50" rx="8" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="795" y="92" text-anchor="middle" font-size="18" font-weight="700">AppB.exe</text>
+    <rect x="645" y="175" width="190" height="66" rx="8" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+    <text x="740" y="203" text-anchor="middle" font-size="18" font-weight="700">CryptoLib.dll</text>
+    <text x="740" y="226" text-anchor="middle" font-size="16">(v2 változat)</text>
+    <g stroke="#1F3146" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#open)">
+      <line x1="610" y1="111" x2="715" y2="173"/>
+      <line x1="795" y1="111" x2="795" y2="173"/>
+    </g>
+
+    <!-- right caption -->
+    <g font-size="15" text-anchor="middle" fill="#38536A">
+      <text x="965" y="40">AppB.exe is</text>
+      <text x="965" y="59">használja a</text>
+      <text x="965" y="78">CryptoLib.dll-t, de</text>
+      <text x="965" y="97">annak egy másik</text>
+      <text x="965" y="116">változatát telepíti</text>
+      <text x="965" y="135">a központi</text>
+      <text x="965" y="154">mappába,</text>
+      <text x="965" y="173">felülcsapva a már</text>
+      <text x="965" y="192">telepített korábbi</text>
+      <text x="965" y="211">verziót</text>
+    </g>
+
+    <text x="525" y="300" text-anchor="middle" font-size="16" fill="#B4473C">Ha a v2 nem teljesen kompatibilis a v1-gyel, az AppA induláskor vagy futás közben összeomlik.</text>
+  </g>
+</svg>

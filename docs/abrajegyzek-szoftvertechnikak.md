@@ -1,6 +1,6 @@
 # Ábrajegyzék – Szoftvertechnikák
 
-A Szoftvertechnikák témaköreinek ábrái: a megtartott Mermaid-diagramok és az `Ábra helye: …` helyfoglalók, amelyeket a következő körben kell elkészíteni. Összesen 69 ábra.
+A Szoftvertechnikák témaköreinek ábrái, eredetileg a Mermaid-diagramok és az `Ábra helye: …` helyfoglalók listája (69 tétel). Mind elkészült PNG-ként; mellettük 11 új ábra és négy interaktív labor került a jegyzetbe (80 ábra). Az SVG-források a [`abra-svg/szoftvertechnikak/`](abra-svg/szoftvertechnikak/) mappában vannak, `szoftvertechnikak-<témakör>-<nn>-<név>.svg` néven, a forrással való összevetés a `tools/source-compare-szoftvertechnikak/` oldalon.
 
 Javaslattípusok:
 - **Saját Mermaid / Saját SVG**: magunk rajzoljuk meg, egységes stílusban.

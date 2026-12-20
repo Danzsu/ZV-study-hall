@@ -30,23 +30,11 @@ A valós életből jó analógia a memóriakártya-olvasó. A laptopon USB-port 
 
 A mintának két változata van. Az osztályadapter (class adapter) többszörös örökléssel illeszt: az Adapter a Targetből és az Adaptee-ből is származik, és a `Request` megvalósításában az örökölt `SpecificRequest` műveletet hívja. Az objektumadapter (object adapter) kompozícióval és delegálással illeszt: az Adapter csak a Targetből származik, és hivatkozást tart egy Adaptee objektumra. A szerkesztő példája objektumadapter, hiszen a `TextShape` egy `text` nevű hivatkozáson át éri el a `TextView`-t.
 
-<Callout kind="figure" title="Ábra helye: A grafikus szerkesztő Adapter-példájának osztálydiagramja">
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-01-adapter-pelda" caption="A grafikus szerkesztő Adapter-példája" alt="Osztálydiagram: a DrawingEditor 0..* Shape-et kezel, az absztrakt Shape-ből a LineShape és a TextShape származik, a TextShape +text asszociációval a TextView-ra hivatkozik. A megjegyzések szerint a BoundingBox a text->GetExtent() eredményét adja, a CreateManipulator egy új TextManipulatort." />
 
-A `DrawingEditor` `Shape`-eket kezel, a `LineShape` és a `TextShape` a `Shape`-ből származik, a `TextShape` pedig `text` hivatkozással a `TextView`-ra delegál.
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-02-osztalyadapter" caption="Az osztályadapter szerkezete" alt="A Client az absztrakt Targetet használja. Az Adapter a Targetből és implementációs örökléssel az Adaptee-ből is származik, a megjegyzés szerint a Request() az örökölt SpecificRequest() műveletet hívja." />
 
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: Az osztályadapter szerkezete">
-
-A Client a Targetet használja. Az Adapter a Targetből és (implementációs öröklésként) az Adaptee-ből is származik, a `Request` az örökölt `SpecificRequest` műveletet hívja.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: Az objektumadapter szerkezete">
-
-A Client a Targetet használja. Az Adapter a Targetből származik, `adaptee` asszociációval hivatkozik az Adaptee-re, és a `Request` az `adaptee.SpecificRequest()` hívásra delegál.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-03-objektumadapter" caption="Az objektumadapter szerkezete" alt="A Client az absztrakt Targetet használja. Az Adapter csak a Targetből származik, +adaptee asszociációval hivatkozik az Adaptee-re, és a megjegyzés szerint a Request() az adaptee->SpecificRequest() hívásra delegál." />
 
 A résztvevők a két változatban azonosak:
 
@@ -194,17 +182,9 @@ Hétköznapi analógia egy könyv terjedelme. A könyv részekből, a részek fe
 
 ### Szerkezet és résztvevők
 
-<Callout kind="figure" title="Ábra helye: A grafikus alkalmazás Composite-példájának osztálydiagramja">
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-04-composite-pelda" caption="A grafikus alkalmazás Composite-példája" alt="Osztálydiagram: a Client -graphics asszociációval az absztrakt Graphic elemeket (Draw, Add, Remove, GetChild) használja. A Graphic-ből a LineG, a RectG, a TextG és a Picture származik, a Picture -items aggregációval tetszőleges számú Graphicot tartalmaz, a Draw megjegyzése minden elemre meghívja a g.Draw() műveletet." />
 
-Az absztrakt `Graphic` ősből a `LineG`, a `RectG`, a `TextG` és a `Picture` származik. A `Picture` aggregációval tetszőleges számú `Graphic` elemet tartalmaz (`items`), a `Draw` megjegyzése: minden gyerekre meghívja a `Draw`-t.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: A Composite minta általános szerkezete">
-
-A Client a Componentet használja. A Componentből a Leaf és a Composite származik, a Composite `children` szerepnevű, 0..* multiplicitású aggregációval Component elemeket tartalmaz, az `Operation()` minden gyereken meghívja az `Operation()` műveletet.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-05-composite-szerkezet" caption="A Composite minta szerkezete" alt="A Client az absztrakt Componentet használja (Operation, Add, Remove, GetChild). A Componentből a Leaf és a Composite származik, a Composite +children, 0..* multiplicitású aggregációval Component elemeket tartalmaz, és az Operation() minden gyereken meghívja az Operation() műveletet." />
 
 - **Component** (`Graphic`): a fa minden elemének közös absztrakt őse vagy interfésze. Deklarálja a közös műveletet (`Operation`), és a diák változatában a gyerekek kezelését is (`Add`, `Remove`, `GetChild`).
 - **Leaf** (`LineG`, `RectG`, `TextG`): elemi objektum, nincs gyereke, a műveletet maga végzi el.
@@ -215,11 +195,7 @@ Fontos részlet, hogy a gyerekek közös, heterogén gyűjteménye a Composite o
 
 Az együttműködésben a kliens a Component felületén hívja a műveletet. Ha a címzett levél, közvetlenül válaszol. Ha Composite, a kérést továbbadja minden gyerekének, közben a továbbítás előtt vagy után saját munkát is végezhet (például keretet rajzol, vagy összead). A hívás így rekurzívan bejárja az egész részfát, és a válasz alulról felfelé áll össze.
 
-<Callout kind="figure" title="Ábra helye: Egy Operation hívás végigfutása a fán">
-
-Szekvenciadiagram: a Client a gyökér Composite `Operation()` műveletét hívja, az egy ciklusban meghívja a levél gyerekét és a belső Compositeot, a belső Composite pedig a saját két levelét. A válaszok visszafelé, összesítve érkeznek.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-06-composite-szekvencia" caption="Egy Operation hívás végigfutása a fán" alt="Szekvenciadiagram: a Client a root Composite Operation() műveletét hívja, az egy ciklusban meghívja a leaf1 levelet és az inner Compositeot, az inner pedig ciklusban a leaf2 és leaf3 levelet. A válaszok visszafelé összegződnek: r2 + r3, majd r1 + r2 + r3." />
 
 ### Példa C#-ban
 
@@ -282,7 +258,7 @@ A belső csoport részösszege 2400 + 2400 = `4800`, a teljes ajánlaté 1200 + 
 
 </Reveal>
 
-<Diagram kind="mermaid" title="Az árajánlat objektumfája és a részösszegek" description="A gyökércsoport két gyereke egy 1200-as tétel és egy 4800-as részösszegű csoport, amely két 2400-as tételből áll. A gyökér összege 6000." code={"flowchart TB\n  A[\"Árajánlat (Group) · 6000\"] --> B[\"Tétel (Item) · 1200\"]\n  A --> C[\"Fürdőszoba (Group) · 4800\"]\n  C --> D[\"Tétel (Item) · 2400\"]\n  C --> E[\"Tétel (Item) · 2400\"]"} />
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-07-arajanlat-fa" caption="Az árajánlat objektumfája és a részösszegek" alt="Az árajánlat objektumfája: a gyökér Árajánlat csoport (1200 + 4800 = 6000) gyereke egy 1200-as tétel és a Fürdőszoba csoport (2400 + 2400 = 4800), amely két 2400-as tételből áll." />
 
 ### Alkalmazhatóság és következmények
 
@@ -426,17 +402,9 @@ Hétköznapi analógia egy cégvezető titkársága. Aki a vezetővel akar besz�
 
 ### Szerkezet és résztvevők
 
-<Callout kind="figure" title="Ábra helye: A szövegszerkesztő ImageProxy-példájának osztálydiagramja">
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-08-proxy-pelda" caption="A szövegszerkesztő ImageProxy-példája" alt="Osztálydiagram: a DocumentEditor 0..* absztrakt Graphic elemet kezel. A Graphic-ből az Image és az ImageProxy származik, az ImageProxy fileName és extent mezőt tárol, +image asszociációval hivatkozik az Image-re, és Create függőséggel létrehozza. A megjegyzések a Draw és a GetExtent késleltetett betöltéses törzsét mutatják." />
 
-A `DocumentEditor` absztrakt `Graphic` elemeket kezel (`Draw`, `GetExtent`, `Store`, `Load`). Az `Image` és az `ImageProxy` is a `Graphic`-ből származik, az `ImageProxy` `fileName` és `extent` mezőt tárol, `image` asszociációval hivatkozik az `Image`-re, és létrehozza azt (Create függőség). A megjegyzések a `Draw` és `GetExtent` késleltetett betöltését mutatják.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: A Proxy minta általános szerkezete">
-
-A Client az absztrakt Subjectet használja. A RealSubject és a Proxy is a Subjectből származik, a Proxy `realSubject` asszociációval hivatkozik a RealSubjectre, a `Request()` megjegyzése: előtte és utána saját feladat, közben `realSubject.Request()`.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-09-proxy-szerkezet" caption="A Proxy minta szerkezete" alt="A Client az absztrakt Subjectet használja. A RealSubject és a Proxy is a Subjectből származik, a Proxy +realSubject asszociációval hivatkozik a RealSubjectre, a Request() megjegyzése szerint a realSubject->Request() hívás előtt és után saját munkát végez." />
 
 - **Subject** (`Graphic`): közös felületet biztosít a RealSubject és a Proxy számára. Ezen múlik a minta működése: mivel a kliens csak a Subjectet ismeri, a Proxy bárhol a valódi objektum helyére tehető.
 - **RealSubject** (`Image`): a valódi objektum, amelyet a proxy elrejt.
@@ -445,11 +413,7 @@ A Client az absztrakt Subjectet használja. A RealSubject és a Proxy is a Subje
 
 Az együttműködés lényege, hogy a kliens kérése először a proxyhoz érkezik. A proxy a fajtájától függően dönt: létrehozza a valódi objektumot, ellenőrzi a jogosultságot, gyorsítótárból válaszol vagy hálózaton továbbít, és amikor szükséges, a kérést a RealSubjectnek delegálja. A delegálás előtt és után saját munkát is végezhet.
 
-<Callout kind="figure" title="Ábra helye: A virtuális proxy két egymás utáni Draw hívása">
-
-Szekvenciadiagram: az első `Draw()` hatására az `ImageProxy` létrehozza és betölti az `Image` objektumot, majd továbbítja neki a `Draw()` hívást. A második `Draw()` már közvetlenül a meglévő `Image` objektumhoz jut. A `GetExtent()` hívást betöltés előtt a proxy maga válaszolja meg.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-10-virtualis-proxy-szekvencia" caption="A virtuális proxy két egymás utáni Draw hívása" alt="Szekvenciadiagram: a GetExtent() hívásra a proxy betöltés nélkül a tárolt extenttel válaszol. Az első Draw() hatására létrehozza az Image objektumot (LoadImage(fileName)), majd neki továbbítja a hívást, a második Draw() már közvetlenül a meglévő Image-hez jut." />
 
 ### Példa C#-ban
 

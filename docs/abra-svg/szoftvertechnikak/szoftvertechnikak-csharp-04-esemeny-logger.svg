@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="470" viewBox="0 0 980 470">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+    <marker id="arrT" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+    <marker id="openN" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+    <!-- publisher -->
+    <rect x="20" y="30" width="380" height="300" rx="8" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="36" y="56" font-size="16" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-decoration="underline">log : Logger</text>
+    <text x="170" y="56" font-size="14" fill="#38536A">kiadó</text>
+
+    <rect x="40" y="72" width="340" height="146" rx="6" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+    <text x="54" y="96" font-size="15" font-weight="700" font-family="Consolas, 'Courier New', monospace">event LogHandler Log</text>
+    <text x="54" y="118" font-size="13" fill="#38536A">híváslista (a feliratkozás sorrendjében):</text>
+    <g fill="#EDF6F6" stroke="#1D6365" stroke-width="1.2">
+      <rect x="54" y="130" width="312" height="34"/>
+      <rect x="54" y="170" width="312" height="34"/>
+    </g>
+    <g font-size="14" font-family="Consolas, 'Courier New', monospace">
+      <text x="64" y="152">[0] app.WriteConsole</text>
+      <text x="64" y="192">[1] fileListener.WriteToFile</text>
+    </g>
+
+    <rect x="40" y="242" width="340" height="74" rx="6" fill="#fff" stroke="#1F3146" stroke-width="1.5"/>
+    <text x="54" y="265" font-size="15" font-weight="700" font-family="Consolas, 'Courier New', monospace">WriteLine(string msg)</text>
+    <text x="244" y="265" font-size="13" fill="#38536A">← app.Process()</text>
+    <text x="54" y="289" font-size="14" font-family="Consolas, 'Courier New', monospace" fill="#1D6365" font-weight="700">if (Log != null) Log(msg);</text>
+    <text x="54" y="307" font-size="13" fill="#38536A">elsütés: csak a Logger belsejéből</text>
+    <line x1="364" y1="296" x2="364" y2="221" stroke="#1D6365" stroke-width="2.4" marker-end="url(#arrT)"/>
+
+    <!-- subscribers -->
+    <rect x="600" y="30" width="360" height="110" rx="8" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="616" y="56" font-size="16" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-decoration="underline">app : App</text>
+    <text x="716" y="56" font-size="14" fill="#38536A">előfizető</text>
+    <rect x="616" y="70" width="328" height="38" rx="6" fill="#EDF6F6" stroke="#1D6365" stroke-width="1.5"/>
+    <text x="628" y="94" font-size="14" font-weight="700" font-family="Consolas, 'Courier New', monospace">WriteConsole(string msg)</text>
+
+    <rect x="600" y="220" width="360" height="96" rx="8" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="616" y="246" font-size="16" font-weight="700" font-family="Consolas, 'Courier New', monospace" text-decoration="underline">fileListener : FileLogListener</text>
+    <rect x="616" y="260" width="328" height="38" rx="6" fill="#EDF6F6" stroke="#1D6365" stroke-width="1.5"/>
+    <text x="628" y="284" font-size="14" font-weight="700" font-family="Consolas, 'Courier New', monospace">WriteToFile(string msg)</text>
+
+    <!-- handlers called in order -->
+    <g stroke="#1D6365" stroke-width="2.2" marker-end="url(#arrT)">
+      <line x1="366" y1="147" x2="614" y2="90"/>
+      <line x1="366" y1="187" x2="614" y2="279"/>
+    </g>
+    <g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+      <circle cx="420" cy="122" r="11" fill="#1D6365"/><text x="420" y="127">1</text>
+      <circle cx="420" cy="207" r="11" fill="#1D6365"/><text x="420" y="212">2</text>
+    </g>
+    <!-- subscription from outside -->
+    <line x1="598" y1="122" x2="383" y2="176" stroke="#38536A" stroke-width="1.7" stroke-dasharray="7 5" marker-end="url(#openN)"/>
+    <text x="530" y="164" text-anchor="middle" font-size="14" font-weight="700" font-family="Consolas, 'Courier New', monospace" fill="#38536A">+= / -=</text>
+
+    <!-- outside access rules -->
+    <rect x="20" y="350" width="940" height="106" rx="8" fill="none" stroke="#C5D5E4" stroke-width="1.5"/>
+    <text x="36" y="376" font-size="15" font-weight="700">Kívülről (például az App-ból) az eseményen csak <tspan font-family="Consolas, 'Courier New', monospace">+=</tspan> és <tspan font-family="Consolas, 'Courier New', monospace">-=</tspan> használható:</text>
+    <g font-size="14" font-family="Consolas, 'Courier New', monospace">
+      <text x="64" y="406">log.Log += WriteConsole;</text>
+      <text x="64" y="436">log.Log -= WriteConsole;</text>
+      <text x="530" y="406" fill="#B4473C">log.Log = null;</text>
+      <text x="530" y="436" fill="#B4473C">log.Log("hamis");</text>
+    </g>
+    <g font-size="13" fill="#38536A">
+      <text x="290" y="406">feliratkozás</text>
+      <text x="290" y="436">leiratkozás</text>
+    </g>
+    <g font-size="13" fill="#B4473C">
+      <text x="690" y="406">fordítási hiba: nem írható felül</text>
+      <text x="690" y="436">fordítási hiba: nem sütheti el</text>
+    </g>
+    <g stroke="#2F7F72" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M38,401 l5,5 l9,-11"/><path d="M38,431 l5,5 l9,-11"/>
+    </g>
+    <g stroke="#B4473C" stroke-width="2.6" stroke-linecap="round">
+      <line x1="504" y1="396" x2="516" y2="408"/><line x1="516" y1="396" x2="504" y2="408"/>
+      <line x1="504" y1="426" x2="516" y2="438"/><line x1="516" y1="426" x2="504" y2="438"/>
+    </g>
+  </g>
+</svg>

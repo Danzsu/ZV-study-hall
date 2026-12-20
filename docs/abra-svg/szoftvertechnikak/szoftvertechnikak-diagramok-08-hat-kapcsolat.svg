@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="582" viewBox="0 0 1000 582">
+<defs>
+<marker id="tri" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="open" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="fill" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diaf" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1F3146"/></marker>
+<marker id="triT" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="fillT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1D6365" stroke="#1D6365" stroke-width="1"/></marker>
+<marker id="diaT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="diafT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1D6365" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="smallT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1D6365"/></marker>
+<marker id="triS" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="fillS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#38536A" stroke="#38536A" stroke-width="1"/></marker>
+<marker id="diaS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="diafS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#38536A" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="smallS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#38536A"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="30" y="40" font-size="15" font-weight="700" fill="#38536A">Kapcsolat</text>
+<text x="390" y="40" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Rajzjel</text>
+<text x="600" y="40" font-size="15" font-weight="700" fill="#38536A">Mondatminta és C#</text>
+<path d="M30,56 H970" stroke="#38536A" stroke-width="1.5"/>
+<text x="30" y="98" font-size="18" font-weight="700">Általánosítás</text>
+<text x="30" y="122" font-size="14" fill="#1D6365">jel: a szülőnél (Y)</text>
+<rect x="230" y="78" width="80" height="50" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="270.0" y="109" font-size="18" text-anchor="middle" font-weight="700">X</text>
+<rect x="470" y="78" width="80" height="50" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="2.2"/>
+<text x="510.0" y="109" font-size="18" text-anchor="middle" font-weight="700">Y</text>
+<path d="M310,103.0 L470,103.0" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#triT)"/>
+<text x="600" y="98" font-size="17">„X egy Y”</text>
+<text x="600" y="122" font-size="15" fill="#38536A" font-family="Consolas, 'Courier New', monospace">class X : Y</text>
+<path d="M30,142 H970" stroke="#C5D5E4" stroke-width="1.2"/>
+<text x="30" y="176" font-size="18" font-weight="700">Megvalósítás</text>
+<text x="30" y="200" font-size="14" fill="#1D6365">jel: az interfésznél (Y)</text>
+<rect x="230" y="156" width="80" height="50" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="270.0" y="187" font-size="18" text-anchor="middle" font-weight="700">X</text>
+<rect x="470" y="156" width="80" height="50" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="2.2"/>
+<text x="510.0" y="175" font-size="12" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="510.0" y="195" font-size="17" text-anchor="middle" font-weight="700">IY</text>
+<path d="M310,181.0 L470,181.0" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#triT)"/>
+<text x="600" y="176" font-size="17">„X megvalósítja Y-t”</text>
+<text x="600" y="200" font-size="15" fill="#38536A" font-family="Consolas, 'Courier New', monospace">class X : IY</text>
+<path d="M30,220 H970" stroke="#C5D5E4" stroke-width="1.2"/>
+<text x="30" y="254" font-size="18" font-weight="700">Asszociáció</text>
+<text x="30" y="278" font-size="14" fill="#1D6365">jel: a hivatkozottnál (Y)</text>
+<rect x="230" y="234" width="80" height="50" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="270.0" y="265" font-size="18" text-anchor="middle" font-weight="700">X</text>
+<rect x="470" y="234" width="80" height="50" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="2.2"/>
+<text x="510.0" y="265" font-size="18" text-anchor="middle" font-weight="700">Y</text>
+<path d="M310,259.0 L470,259.0" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#openT)"/>
+<text x="450" y="247.0" font-size="15" text-anchor="end" font-family="Consolas, 'Courier New', monospace">-y</text>
+<text x="600" y="254" font-size="17">„X ismeri Y-t a szerepnéven”</text>
+<text x="600" y="278" font-size="15" fill="#38536A" font-family="Consolas, 'Courier New', monospace">private Y y;</text>
+<path d="M30,298 H970" stroke="#C5D5E4" stroke-width="1.2"/>
+<text x="30" y="332" font-size="18" font-weight="700">Aggregáció</text>
+<text x="30" y="356" font-size="14" fill="#1D6365">jel: az egésznél (X)</text>
+<rect x="230" y="312" width="80" height="50" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="2.2"/>
+<text x="270.0" y="343" font-size="18" text-anchor="middle" font-weight="700">X</text>
+<rect x="470" y="312" width="80" height="50" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="510.0" y="343" font-size="18" text-anchor="middle" font-weight="700">Y</text>
+<path d="M310,337.0 L470,337.0" fill="none" stroke="#1F3146" stroke-width="1.8" marker-start="url(#diaT)"/>
+<text x="600" y="332" font-size="17">„X tartalmaz Y-okat, amelyek nélküle is élnek”</text>
+<text x="600" y="356" font-size="15" fill="#38536A">kívülről kapott mező vagy lista</text>
+<path d="M30,376 H970" stroke="#C5D5E4" stroke-width="1.2"/>
+<text x="30" y="410" font-size="18" font-weight="700">Kompozíció</text>
+<text x="30" y="434" font-size="14" fill="#1D6365">jel: az egésznél (X)</text>
+<rect x="230" y="390" width="80" height="50" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="2.2"/>
+<text x="270.0" y="421" font-size="18" text-anchor="middle" font-weight="700">X</text>
+<rect x="470" y="390" width="80" height="50" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="510.0" y="421" font-size="18" text-anchor="middle" font-weight="700">Y</text>
+<path d="M310,415.0 L470,415.0" fill="none" stroke="#1F3146" stroke-width="1.8" marker-start="url(#diafT)"/>
+<text x="600" y="410" font-size="17">„X Y-okból áll, ezek vele élnek és halnak”</text>
+<text x="600" y="434" font-size="15" fill="#38536A">belül létrehozott, ki nem adott mező</text>
+<path d="M30,454 H970" stroke="#C5D5E4" stroke-width="1.2"/>
+<text x="30" y="488" font-size="18" font-weight="700">Függőség</text>
+<text x="30" y="512" font-size="14" fill="#1D6365">jel: a használtnál (Y)</text>
+<rect x="230" y="468" width="80" height="50" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="270.0" y="499" font-size="18" text-anchor="middle" font-weight="700">X</text>
+<rect x="470" y="468" width="80" height="50" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="2.2"/>
+<text x="510.0" y="499" font-size="18" text-anchor="middle" font-weight="700">Y</text>
+<path d="M310,493.0 L470,493.0" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#openT)"/>
+<text x="390.0" y="484.0" font-size="14" text-anchor="middle">«use» / «create»</text>
+<text x="600" y="488" font-size="17">„X használja vagy létrehozza Y-t”</text>
+<text x="600" y="512" font-size="15" fill="#38536A">paraméter, helyi változó, new Y()</text>
+<path d="M30,532 H970" stroke="#C5D5E4" stroke-width="1.2"/>
+<rect x="420" y="547" width="18" height="18" rx="4" fill="#D1EEE8" stroke="#1D6365" stroke-width="2"/>
+<text x="448" y="562" font-size="15" fill="#38536A">kiemelve: a jelet hordozó vég</text>
+<text x="30" y="562" font-size="15" fill="#38536A">X: akinek a kódjában Y neve szerepel</text>
+</g>
+</svg>

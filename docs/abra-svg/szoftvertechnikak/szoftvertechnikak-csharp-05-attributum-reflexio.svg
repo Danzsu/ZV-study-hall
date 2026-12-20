@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+    <!-- headers -->
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <text x="155" y="36">Forráskód</text>
+      <text x="500" y="36">A szerelvény metaadatai</text>
+      <text x="845" y="36">Futás: reflexió</text>
+    </g>
+
+    <!-- source -->
+    <rect x="20" y="52" width="270" height="200" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.6"/>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="13.5" xml:space="preserve">
+      <text x="34" y="80" font-weight="700">class Product</text>
+      <text x="34" y="110" fill="#1D6365" font-weight="700">[Label("Megnevezés")]</text>
+      <text x="34" y="129">  string Name</text>
+      <text x="34" y="159" fill="#1D6365" font-weight="700">[Label("Egységár (Ft)")]</text>
+      <text x="34" y="178">  int Price</text>
+      <text x="34" y="208">int InternalCode</text>
+      <text x="34" y="227" font-family="Arial, 'Segoe UI', sans-serif" font-size="13" fill="#38536A">nincs címkéje</text>
+    </g>
+
+    <line x1="292" y1="152" x2="363" y2="152" stroke="#1D6365" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text x="327" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1D6365">fordító</text>
+
+    <!-- metadata -->
+    <g fill="#EDF6F6" stroke="#1D6365" stroke-width="1.5">
+      <rect x="365" y="52" width="270" height="60" rx="6"/>
+      <rect x="365" y="122" width="270" height="60" rx="6"/>
+      <rect x="365" y="192" width="270" height="60" rx="6" fill="#fff" stroke="#38536A"/>
+    </g>
+    <g font-family="Consolas, 'Courier New', monospace">
+      <text x="379" y="76" font-size="14" font-weight="700">Product.Name</text>
+      <text x="379" y="99" font-size="13">LabelAttribute("Megnevezés")</text>
+      <text x="379" y="146" font-size="14" font-weight="700">Product.Price</text>
+      <text x="379" y="169" font-size="13">LabelAttribute("Egységár (Ft)")</text>
+      <text x="379" y="216" font-size="14" font-weight="700">Product.InternalCode</text>
+    </g>
+    <text x="379" y="239" font-size="13" fill="#38536A">nincs attribútum</text>
+
+    <line x1="637" y1="152" x2="708" y2="152" stroke="#1D6365" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text x="672" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#1D6365">kiolvas</text>
+
+    <!-- reflection -->
+    <rect x="710" y="52" width="270" height="200" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.6"/>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="13" xml:space="preserve">
+      <text x="722" y="76" font-weight="700">PrintWithLabels(product)</text>
+      <text x="722" y="98">GetType().GetProperties()</text>
+      <text x="722" y="117">  GetCustomAttribute</text>
+      <text x="722" y="136">    &lt;LabelAttribute&gt;()</text>
+    </g>
+    <rect x="722" y="150" width="246" height="64" rx="5" fill="#E2E8EC" stroke="#38536A" stroke-width="1.2"/>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="700">
+      <text x="734" y="175">Megnevezés: Toll</text>
+      <text x="734" y="200">Egységár (Ft): 250</text>
+    </g>
+    <text x="722" y="238" font-size="13" fill="#38536A">InternalCode: null → kimarad</text>
+
+    <text x="500" y="300" text-anchor="middle" font-size="15" fill="#38536A">Az attribútum önmagában csak adat a metaadatokban: hatása a kiolvasó kódé, itt a <tspan font-family="Consolas, 'Courier New', monospace">PrintWithLabels</tspan> metódusé.</text>
+  </g>
+</svg>

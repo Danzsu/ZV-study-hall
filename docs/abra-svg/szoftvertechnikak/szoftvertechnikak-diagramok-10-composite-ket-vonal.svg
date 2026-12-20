@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="560" viewBox="0 0 1010 560">
+<defs>
+<marker id="tri" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="open" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="fill" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diaf" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1F3146"/></marker>
+<marker id="triT" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="fillT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1D6365" stroke="#1D6365" stroke-width="1"/></marker>
+<marker id="diaT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="diafT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1D6365" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="smallT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1D6365"/></marker>
+<marker id="triS" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="fillS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#38536A" stroke="#38536A" stroke-width="1"/></marker>
+<marker id="diaS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="diafS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#38536A" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="smallS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#38536A"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30" y="156" width="120" height="60" rx="7" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M30,196 H150 M30,206 H150" stroke="#1F3146" stroke-width="1.5"/>
+<text x="90.0" y="182" font-size="17" text-anchor="middle" font-weight="700">Client</text>
+<rect x="290" y="70" width="350" height="172" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M290,124 H640 M290,134 H640" stroke="#1F3146" stroke-width="1.5"/>
+<text x="465.0" y="91" font-size="14" text-anchor="middle" fill="#38536A">&lt;&lt;abstract&gt;&gt;</text>
+<text x="465.0" y="113" font-size="17" text-anchor="middle" font-weight="700">Component</text>
+<text x="302" y="157" font-size="15" font-family="Consolas, 'Courier New', monospace">&lt;&lt;abstract&gt;&gt; + Operation()</text>
+<text x="302" y="181" font-size="15" font-family="Consolas, 'Courier New', monospace">&lt;&lt;abstract&gt;&gt; + Add(Component)</text>
+<text x="302" y="205" font-size="15" font-family="Consolas, 'Courier New', monospace">&lt;&lt;abstract&gt;&gt; + Remove(Component)</text>
+<text x="302" y="229" font-size="15" font-family="Consolas, 'Courier New', monospace">&lt;&lt;abstract&gt;&gt; + GetChild(int)</text>
+<rect x="220" y="380" width="170" height="86" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M220,420 H390 M220,430 H390" stroke="#1F3146" stroke-width="1.5"/>
+<text x="305.0" y="406" font-size="17" text-anchor="middle" font-weight="700">Leaf</text>
+<text x="232" y="453" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Operation()</text>
+<rect x="450" y="380" width="250" height="158" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M450,420 H700 M450,430 H700" stroke="#1F3146" stroke-width="1.5"/>
+<text x="575.0" y="406" font-size="17" text-anchor="middle" font-weight="700">Composite</text>
+<text x="462" y="453" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Operation()</text>
+<text x="462" y="477" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Add(Component)</text>
+<text x="462" y="501" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Remove(Component)</text>
+<text x="462" y="525" font-size="15" font-family="Consolas, 'Courier New', monospace">+ GetChild(int)</text>
+<path d="M150,176 L290,176" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#open)"/>
+<path d="M305,380 L305,242" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#tri)"/>
+<path d="M560,380 L560,242" fill="none" stroke="#1D6365" stroke-width="2.6" marker-end="url(#triT)"/>
+<text x="548" y="336" font-size="16" text-anchor="end" font-weight="700" fill="#1D6365">a Composite</text>
+<text x="548" y="356" font-size="16" text-anchor="end" font-weight="700" fill="#1D6365">egy Component</text>
+<path d="M700,402 L780,402 L780,150 L640,150" fill="none" stroke="#1D6365" stroke-width="2.6" marker-start="url(#diaT)" marker-end="url(#openT)"/>
+<text x="650" y="140" font-size="16" font-family="Consolas, 'Courier New', monospace">+children</text>
+<text x="656" y="174" font-size="16" font-family="Consolas, 'Courier New', monospace">0..*</text>
+<text x="796" y="266" font-size="16" font-weight="700" fill="#1D6365">a Composite</text>
+<text x="796" y="286" font-size="16" font-weight="700" fill="#1D6365">Componenteket tartalmaz</text>
+<path d="M770,430 H976 L990,444 V534 H770 Z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M976,430 V444 H990" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="782" y="454" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Operation() {</text>
+<text x="782" y="476" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">  for each g in children</text>
+<text x="782" y="498" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    g.Operation();</text>
+<text x="782" y="520" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">}</text>
+<path d="M700,480 L770,480" stroke="#1F3146" stroke-width="1.4" stroke-dasharray="6 4"/>
+</g>
+</svg>

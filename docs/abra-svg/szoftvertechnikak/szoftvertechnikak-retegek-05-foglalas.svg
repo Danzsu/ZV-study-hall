@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400">
+<defs>
+<marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="open" viewBox="-1 -1 13 12" refX="11" refY="5" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="tri" viewBox="-1 -1 18 18" refX="16" refY="8" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="60.0" y="24" width="140" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="130" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">Kliens</text>
+<rect x="335.0" y="24" width="230" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="450" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">Rendelési szolgáltatás</text>
+<rect x="695.0" y="24" width="150" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="770" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">Készlettár</text>
+<line x1="130" y1="66" x2="130" y2="380" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="450" y1="66" x2="450" y2="380" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="770" y1="66" x2="770" y2="380" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="130" y1="110" x2="450" y2="110" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="290.0" y="102" font-size="16" text-anchor="middle">Foglal(5)</text>
+<path d="M390,128 H496 L510,142 V168 H390 Z" fill="#F4F6FB" stroke="#38536A" stroke-width="1.5"/>
+<path d="M496,128 V142 H510" fill="none" stroke="#38536A" stroke-width="1.5"/>
+<text x="414" y="150.6" font-size="16" text-anchor="start" fill="#1F3146">5400 Ft</text>
+<line x1="450" y1="200" x2="770" y2="200" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="610.0" y="192" font-size="16" text-anchor="middle">Foglal, ha van legalább 5</text>
+<path d="M710,218 H816 L830,232 V258 H710 Z" fill="#F4F6FB" stroke="#38536A" stroke-width="1.5"/>
+<path d="M816,218 V232 H830" fill="none" stroke="#38536A" stroke-width="1.5"/>
+<text x="742" y="240.6" font-size="16" text-anchor="start" fill="#1F3146">8 → 3</text>
+<line x1="770" y1="290" x2="450" y2="290" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="610.0" y="282" font-size="16" text-anchor="middle">siker</text>
+<line x1="450" y1="340" x2="130" y2="340" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="290.0" y="332" font-size="16" text-anchor="middle">siker, 5400 Ft</text>
+</g>
+</svg>

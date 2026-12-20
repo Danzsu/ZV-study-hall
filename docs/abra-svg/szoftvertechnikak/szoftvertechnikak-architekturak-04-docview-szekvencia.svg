@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="545" viewBox="0 0 920 545">
+<defs>
+<marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="open" viewBox="-1 -1 13 12" refX="11" refY="5" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="tri" viewBox="-1 -1 18 18" refX="16" refY="8" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="115.0" y="24" width="230" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="230" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">doc1 : ExcelDocument</text>
+<rect x="425.0" y="24" width="190" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="520" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">view1 : TableView</text>
+<rect x="670.0" y="24" width="220" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="780" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">view2 : PieChartView</text>
+<line x1="230" y1="66" x2="230" y2="525" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="520" y1="66" x2="520" y2="525" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="780" y1="66" x2="780" y2="525" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="223.0" y="120" width="14" height="375" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="230.0" y="215" width="14" height="230" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="520" y1="122" x2="237.0" y2="122" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="378.5" y="114" font-size="16" text-anchor="middle">SetData</text>
+<polyline points="223.0,165 140,165 140,215 230.0,215" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#call)"/>
+<text x="130" y="196" font-size="16" text-anchor="end">UpdateAllViews</text>
+<line x1="244.0" y1="265" x2="520" y2="265" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="382.0" y="257" font-size="16" text-anchor="middle">Update()</text>
+<line x1="520" y1="315" x2="244.0" y2="315" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="382.0" y="307" font-size="16" text-anchor="middle">GetData</text>
+<line x1="244.0" y1="365" x2="780" y2="365" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="650" y="357" font-size="16" text-anchor="middle">Update</text>
+<line x1="780" y1="415" x2="244.0" y2="415" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="650" y="407" font-size="16" text-anchor="middle">GetData</text>
+</g>
+</svg>

@@ -19,7 +19,7 @@ Ha a futtatókörnyezet a kódot és az adatot is felügyeli, felügyelt futtat�
 - **Együttműködés.** A közös köztes nyelv és típusrendszer miatt a különböző nyelveken írt komponensek használhatják egymást, akár egymásból örökölhetnek is.
 - **Rugalmasság.** A metaadatok miatt működik a reflexió, a dinamikus kódgenerálás, a szerializálás és a típusok futás közbeni bejárása.
 
-<Diagram kind="mermaid" title="Köztes kód két fordítási határral" description="Négy forrásnyelvhez négy fordítói front-end készít közös köztes kódot. Ebből három célhoz illesztett back-end állítja elő a natív kódot, így 12 helyett 7 fordító kell." code={"flowchart TD\n  A[\"4 forrásnyelv\"] --> B[\"4 fordítói front-end\"]\n  B --> C[\"Közös köztes kód\"]\n  C --> D[\"3 célhoz illesztett back-end\"]\n  D --> E[\"Natív kód\"]"} />
+<Figure assetId="szoftvertechnikak-dotnet-01-koztes-kod" caption="Köztes kód két fordítási határral" alt="Balra négy nyelv (C#, F#, Visual Basic, C++/CLI) mindegyike közvetlenül fordít mindhárom platformra (Windows, Linux, macOS), ez 12 fordító. Jobbra a négy nyelv front-endje a közös köztes kódra fordít, abból három back-end készít natív kódot, összesen 7 fordító." />
 
 A Java ugyanerre az elvre épül: a Java-fordító bytecode-ot készít, a JVM működését szabvány rögzíti, és több megvalósítása létezik. A Java nyelvben nincs mutató, a memóriát a szemétgyűjtő kezeli, a szálkezelés és a szinkronizáció a nyelv része. A .NET ugyanezeket a célokat követi, de kezdettől több nyelvet szolgál ki ugyanazon a futtatókörnyezeten.
 
@@ -39,11 +39,7 @@ Közvetlen fordítással minden nyelv–platform párhoz kell egy fordító: 4 �
 
 A .NET több rétegből áll. Legalul az operációs rendszer van, fölötte a CLR, a közös nyelvi futtatókörnyezet, amely a JIT-fordítót, a szemétgyűjtőt és a többi futásidejű szolgáltatást adja. Erre épül a Base Class Library (BCL), az alap osztálykönyvtár: sztringek, fájlkezelés, gyűjtemények, szálak és hasonlók. A BCL fölött magasabb szintű komponensek (webes, asztali, adatkezelő keretrendszerek) és végül az alkalmazás állnak. A beépítetten kívüli könyvtárak NuGet-csomagként tölthetők le.
 
-<Callout kind="figure" title="Ábra helye: a .NET rétegei">
-
-Az operációs rendszer fölött a CLR, a BCL, a magasabb szintű .NET-komponensek és az alkalmazás egymásra épülő rétegei.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-dotnet-02-retegek" caption="A .NET rétegei" alt="Alulról felfelé: operációs rendszer, Common Language Runtime (CLR), Base Class Library (BCL), magasabb szintű .NET-komponensek, legfelül az alkalmazás. A középső három réteg együtt a .NET." />
 
 A .NET-nek több megvalósítása létezett. A **.NET Framework** sokáig az egyetlen volt, csak Windowson fut, utolsó változata a 4.8.1, érdemben már nem fejlesztik. A **.NET Core** keresztplatformos (Windows, Linux, macOS) újraírás, amely a 3.1-es változatig jutott. Ennek továbbfejlesztése a mai **.NET** (5-ös verziótól), ez a jövő iránya, és hosszú támogatású (LTS) változatai is vannak. A **Mono** szintén keresztplatformos, például Xamarin és Unity alatt futott, de mellékszál maradt. A **.NET Standard** nem megvalósítás, hanem szabvány: azt az API-készletet rögzíti, amelyre építve egy könyvtár több megvalósításon is forrásszinten hordozható.
 
@@ -53,11 +49,7 @@ A CLR a .NET „futtatómotorja”. Tervezésekor öt cél vezette: egyszerűbb 
 
 A CLR több komponensből áll. Az **osztálybetöltő** betölti a szerelvényekből a típusokat, a **típusellenőrző** ellenőrzi a köztes kód típushelyességét, a **JIT-fordítók** a köztes kódot natív kóddá alakítják, a **kódkezelő** a végrehajtást felügyeli. A **szemétgyűjtő** a felügyelt objektumok élettartamát kezeli, a **kivételkezelő** egységes hibakezelést ad. Ezek mellett van **biztonsági motor**, **hibakereső motor**, **szálkezelő**, **COM marshaler** a régebbi komponenstechnológiákkal való együttműködéshez, és az **osztálykönyvtár-kiszolgálás**, amely a BCL-t elérhetővé teszi.
 
-<Callout kind="figure" title="Ábra helye: a CLR komponensei">
-
-Az osztálybetöltőre épülő JIT-fordítók, kódkezelő és szemétgyűjtő, fölöttük a típusellenőrző, kivételkezelő, biztonsági és hibakereső motor, a szálkezelő, a COM marshaler és az osztálykönyvtár-kiszolgálás.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-dotnet-03-clr-komponensek" caption="A CLR komponensei" alt="A CLR dobozán belül alul az osztálybetöltő, rá épül az IL-ről natív kódra fordító JIT, a kódkezelő és a szemétgyűjtő. Fölöttük a biztonsági és a hibakereső motor, a típusellenőrző és a kivételkezelő, a szálkezelő és a COM marshaler, legfelül az osztálykönyvtár-kiszolgálás." />
 
 A CLR objektumorientált típusrendszert ad: egyszeres öröklés, tetszőleges számú implementált interfész, névterekbe szervezett osztályok. Nincsenek globális változók és függvények, minden egy típus tagja. A komponensalapú fejlesztést az is segíti, hogy a tulajdonság, az esemény és az attribútum nyelvi szinten jelenik meg. A régebbi technológiák sem vesznek el: a Win32 API platformhívással (P/Invoke), a COM-komponensek interop réteggel érhetők el.
 
@@ -123,17 +115,13 @@ A felszabadítás akkor indul, amikor szükséges, például kevés a szabad mem
 4. **Tömörítés.** A megmaradt objektumokat egymás mellé mozgatja, hogy a szabad memória folytonos legyen, és a foglalás továbbra is egyszerű mutatóléptetés maradhasson.
 5. **Mutatók frissítése.** Mivel az objektumok elmozdultak, a rájuk mutató hivatkozásokat a GC az új címekre állítja.
 
-<Callout kind="figure" title="Ábra helye: foglalás és mark & compact a felügyelt halmon">
-
-Balra az egymás után foglalt objektumok a NextObjPtr mutatóval, jobbra a gyökerekből kiinduló hivatkozások és a tömörítés utáni állapot.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-dotnet-04-mark-compact" caption="Foglalás és mark & compact a felügyelt halmon" alt="Balra a halom aljára foglalt Obj1 fölött áll a NextObjPtr, a new ezt lépteti tovább. Jobbra Obj1–Obj4 egymás fölött, a gyökerekből Obj4-re, Obj3-ra és Obj1-re, Obj1-ből Obj2-re és Obj3-ra mutat hivatkozás. Mellette a gyűjtés öt lépése: gyökerek, elérhetőségi gráf, takarítás, tömörítés, mutatók frissítése." />
 
 A gyűjtés **generációs**. A tapasztalat szerint a fiatal objektumok hamar „meghalnak”, ezért a GC az új objektumokat a 0. generációban tartja, és ezt a területet vizsgálja a leggyakrabban. Aki túlél egy gyűjtést, az 1., majd a 2. generációba lép, amelyet ritkábban gyűjt. Így egy gyűjtésnek általában nem kell a teljes halmot bejárnia.
 
 A GC-nek ára is van. Van némi többletköltsége (overhead), és a nagy objektumok mozgatása lassú lenne, ezért ezek a Large Object Heapre (LOH) kerülnek, amelyet a GC alapértelmezésben nem tömörít. Kívülről nézve a GC nem determinisztikus: nem tudjuk, mikor fut le egy objektum finalizere (C#-ban a `~Osztaly()` szintaxisú „destruktor”), és azt sem, hogy több objektumé milyen sorrendben. A `GC.Collect()` kézzel elindítja a gyűjtést, de csak akkor érdemes hívni, ha biztosan segít.
 
-<Diagram kind="mermaid" title="Elérhetőség egy GC-gyökérből" description="A gyökértől A-hoz, majd B-hez vezet nyíl. A C és D egymásra hivatkozik, de a gyökérből egyikükhöz sem vezet út, ezért mindkettő begyűjthető." code={"flowchart LR\n    ROOT[\"GC-gyökér\"] --> A[\"A\"]\n    A --> B[\"B\"]\n    C[\"C\"] --> D[\"D\"]\n    D --> C"} />
+<Figure assetId="szoftvertechnikak-dotnet-05-elerhetoseg" caption="Elérhetőség egy GC-gyökérből" alt="A GC-gyökértől A-hoz, onnan B-hez vezet hivatkozás, ezek elérhetők és életben maradnak. C és D egymásra hivatkozik, de a gyökérből egyikükhöz sem vezet út, ezért mindkettő begyűjthető." />
 
 ### Nem felügyelt erőforrások: finalizer és Dispose
 
@@ -184,7 +172,7 @@ A .NET kétlépcsős fordítást használ. **Fordításkor** a nyelvi fordító 
 
 **Futtatáskor** a CLR betölti a szerelvényt, az osztálybetöltő a metaadatok alapján betölti a szükséges típusokat, és a kód ellenőrzése után a JIT-fordító (just-in-time) natív kódot készít. A JIT egy metódust az első meghívásakor fordít le, az eredményt megjegyzi, így a későbbi hívások már a kész natív kódot futtatják. A natív kód készítése tehát nem a fejlesztő gépén, hanem a célgépen történik, és kihasználhatja annak sajátosságait. Létezik előrefordítás is (telepítéskor vagy publikáláskor készülő natív kód), ez az indulási időn javít, de a modellen nem változtat.
 
-<Diagram kind="mermaid" title="A C# kód útja a processzorig" description="Fordításkor a nyelvi fordító köztes kódot és metaadatot ír a szerelvénybe. Futáskor a CLR betölti a szerelvényt, a JIT-fordító a metódus első hívásakor natív kódot készít, amelyet a processzor végrehajt." code={"flowchart LR\n  A[\"C# forrás (.cs)\"] --> B[\"C# fordító\"]\n  B --> C[\"Szerelvény: CIL + metaadat (.dll, .exe)\"]\n  C --> D[\"CLR: betöltés, ellenőrzés\"]\n  D --> E[\"JIT: natív kód első hívásnál\"]\n  E --> F[\"Processzor\"]"} />
+<Figure assetId="szoftvertechnikak-dotnet-06-forditas-futtatas" caption="Fordítás és végrehajtás: a C# kód útja a processzorig" alt="Fordításkor a forráskódból (.cs, .vb) a nyelvi fordító köztes kódot és metaadatokat tartalmazó szerelvényt (.dll, .exe) készít. Végrehajtáskor a CLR betölti és ellenőrzi a szerelvényt, a JIT-fordító a metódus első meghívásakor natív kódot készít, ezt futtatja a processzor." />
 
 A köztes nyelv neve IL (intermediate language), más néven MSIL vagy CIL. Jellemzői:
 
@@ -237,11 +225,7 @@ A szerelvények függhetnek egymástól. Ha egy A.exe a B.dll típusait használ
 
 Ebből többkomponensű alkalmazás épül. Egy HelloApp.sln solution három projektből állhat: a HelloApp projektből HelloApp.exe, a Math és a Crypto osztálykönyvtár-projektből Math.dll és Crypto.dll készül. A HelloApp.exe mindkét könyvtár típusait használja. Projektenként eltérő nyelv is lehet, például a Math készülhet Visual Basicben.
 
-<Callout kind="figure" title="Ábra helye: többkomponensű alkalmazás függőségi fája">
-
-A HelloApp.exe referenciája a Math.dll-re és a Crypto.dll-re, visszafelé nincs nyíl.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-dotnet-07-fuggosegi-fa" caption="Többkomponensű alkalmazás függőségi fája" alt="A HelloApp.sln solution három projektjéből HelloApp.exe, Math.dll és Crypto.dll készül. A HelloApp.exe referenciával hivatkozik a Math.dll-re és a Crypto.dll-re, visszafelé nem hivatkozhatnak, mert függőségi kör keletkezne." />
 
 A hivatkozás háromféleképpen vehető fel. **Projektreferenciánál** A projektje B projektjére hivatkozik, ez akkor praktikus, ha mindkettő egy solutionben van. **Szerelvényreferenciánál** A közvetlenül a lefordított B.dll-re hivatkozik, ha B forráskódja nincs meg. **NuGet-referenciánál** A egy NuGet-csomag adott verziójára hivatkozik. A NuGet a .NET csomagkezelője, a központi tár a NuGet Gallery, és egy csomagban több DLL is lehet.
 
@@ -262,11 +246,7 @@ Egy többkomponensű alkalmazás két módon telepíthető. **Privát telepíté
 
 **Megosztott telepítésnél** a közös DLL-ek egy központi mappába kerülnek. Ez helytakarékos, és a natív Windows-világból ered (Windows, System, System32 mappák). Veszélye a DLL hell.
 
-<Callout kind="figure" title="Ábra helye: a klasszikus DLL hell">
-
-Az AppA.exe a központi mappába telepített CryptoLib.dll v1-et használja. Az AppB telepítése felülírja azt a v2-vel, amelyet ezután az AppA is betölt.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-dotnet-08-dll-hell" caption="A klasszikus DLL hell" alt="Balra az AppA.exe a központi mappába telepített CryptoLib.dll v1 változatát használja. Az AppB telepítése után a központi mappában a v2 változat van, ezt az AppB és az AppA is betölti." />
 
 A **DLL hell** klasszikus esete: az AppA.exe a CryptoLib.dll 1-es változatát telepíti egy központi mappába. Később az AppB.exe is a CryptoLib.dll-t használja, de a 2-es változatot telepíti ugyanoda, felülírva az elsőt. Ha a v2 nem teljesen kompatibilis a v1-gyel, az AppA induláskor vagy futás közben összeomlik, holott hozzá sem nyúltunk. A hiba forrása tehát egy közös DLL kompatibilitást sértő felülírása, nem egy hiányzó DLL.
 

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<defs>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="openT" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="filled" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5 z" fill="#1F3146"/></marker>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L19,10 L1,19 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L12,1 L23,7 L12,13 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#DCEAFD"/><path d="M0,0 L8,8 M8,0 L0,8" stroke="#6F8FB8" stroke-width="1"/></pattern><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#EDF6F6"/><path d="M0,0 L10,0 M0,0 L0,10" stroke="#C5D5E4" stroke-width="1"/></pattern></defs>
+<text x="450" y="28" font-size="17" text-anchor="middle" font-weight="700">Megfigyelők (Observers)</text>
+<rect x="40" y="45" width="230" height="165" rx="6" fill="#fff" stroke="#1F3146" stroke-width="2" />
+<path d="M40,73 L40,51 Q40,45 46,45 L264,45 Q270,45 270,51 L270,73 z" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="52" y="65" font-size="15" font-weight="700">Táblázat</text>
+<rect x="335" y="45" width="230" height="165" rx="6" fill="#fff" stroke="#1F3146" stroke-width="2" />
+<path d="M335,73 L335,51 Q335,45 341,45 L559,45 Q565,45 565,51 L565,73 z" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="347" y="65" font-size="15" font-weight="700">Oszlopdiagram</text>
+<rect x="630" y="45" width="230" height="165" rx="6" fill="#fff" stroke="#1F3146" stroke-width="2" />
+<path d="M630,73 L630,51 Q630,45 636,45 L854,45 Q860,45 860,51 L860,73 z" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="642" y="65" font-size="15" font-weight="700">Kördiagram</text>
+<rect x="73" y="92" width="26" height="23" rx="0" fill="#E2E8EC" stroke="#38536A" stroke-width="1" />
+<text x="86.0" y="108" font-size="13" text-anchor="middle">a</text>
+<rect x="99" y="92" width="46" height="23" rx="0" fill="#E2E8EC" stroke="#38536A" stroke-width="1" />
+<text x="122.0" y="108" font-size="13" text-anchor="middle">x</text>
+<rect x="145" y="92" width="46" height="23" rx="0" fill="#E2E8EC" stroke="#38536A" stroke-width="1" />
+<text x="168.0" y="108" font-size="13" text-anchor="middle">y</text>
+<rect x="191" y="92" width="46" height="23" rx="0" fill="#E2E8EC" stroke="#38536A" stroke-width="1" />
+<text x="214.0" y="108" font-size="13" text-anchor="middle">z</text>
+<rect x="73" y="115" width="26" height="23" rx="0" fill="#E2E8EC" stroke="#38536A" stroke-width="1" />
+<text x="86.0" y="131" font-size="13" text-anchor="middle">p</text>
+<rect x="99" y="115" width="46" height="23" rx="0" fill="#fff" stroke="#38536A" stroke-width="1" />
+<text x="122.0" y="131" font-size="13" text-anchor="middle">11</text>
+<rect x="145" y="115" width="46" height="23" rx="0" fill="#fff" stroke="#38536A" stroke-width="1" />
+<text x="168.0" y="131" font-size="13" text-anchor="middle">33</text>
+<rect x="191" y="115" width="46" height="23" rx="0" fill="#fff" stroke="#38536A" stroke-width="1" />
+<text x="214.0" y="131" font-size="13" text-anchor="middle">44</text>
+<rect x="73" y="138" width="26" height="23" rx="0" fill="#D1EEE8" stroke="#38536A" stroke-width="1" />
+<text x="86.0" y="154" font-size="13" text-anchor="middle" font-weight="700">q</text>
+<rect x="99" y="138" width="46" height="23" rx="0" fill="#D1EEE8" stroke="#38536A" stroke-width="1" />
+<text x="122.0" y="154" font-size="13" text-anchor="middle" font-weight="700">3</text>
+<rect x="145" y="138" width="46" height="23" rx="0" fill="#D1EEE8" stroke="#38536A" stroke-width="1" />
+<text x="168.0" y="154" font-size="13" text-anchor="middle" font-weight="700">4</text>
+<rect x="191" y="138" width="46" height="23" rx="0" fill="#D1EEE8" stroke="#38536A" stroke-width="1" />
+<text x="214.0" y="154" font-size="13" text-anchor="middle" font-weight="700">5</text>
+<rect x="73" y="161" width="26" height="23" rx="0" fill="#E2E8EC" stroke="#38536A" stroke-width="1" />
+<text x="86.0" y="177" font-size="13" text-anchor="middle">r</text>
+<rect x="99" y="161" width="46" height="23" rx="0" fill="#fff" stroke="#38536A" stroke-width="1" />
+<text x="122.0" y="177" font-size="13" text-anchor="middle">10</text>
+<rect x="145" y="161" width="46" height="23" rx="0" fill="#fff" stroke="#38536A" stroke-width="1" />
+<text x="168.0" y="177" font-size="13" text-anchor="middle">20</text>
+<rect x="191" y="161" width="46" height="23" rx="0" fill="#fff" stroke="#38536A" stroke-width="1" />
+<text x="214.0" y="177" font-size="13" text-anchor="middle">30</text>
+<rect x="355" y="166" width="52" height="42" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.4" />
+<text x="381" y="192.0" font-size="14" text-anchor="middle">3</text>
+<rect x="423" y="146" width="52" height="62" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.4" />
+<text x="449" y="182.0" font-size="14" text-anchor="middle">4</text>
+<rect x="491" y="126" width="52" height="82" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.4" />
+<text x="517" y="172.0" font-size="14" text-anchor="middle">5</text>
+<path d="M745,141 L745.0,81.0 A60,60 0 0 1 805.0,141.0 z" fill="url(#hatch)" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M745,141 L805.0,141.0 A60,60 0 0 1 693.0,171.0 z" fill="#FFDDD9" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M745,141 L693.0,171.0 A60,60 0 0 1 745.0,81.0 z" fill="url(#grid)" stroke="#1F3146" stroke-width="1.4"/>
+<text x="60" y="236" font-size="17">TableView</text>
+<text x="482" y="236" font-size="17">ColumnChartView</text>
+<text x="840" y="236" font-size="17" text-anchor="end">PieChartView</text>
+<rect x="360" y="380" width="180" height="110" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" />
+<text x="450" y="416" font-size="18" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">x = 3</text>
+<text x="450" y="442" font-size="18" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">y = 4</text>
+<text x="450" y="468" font-size="18" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">z = 5</text>
+<text x="450" y="518" font-size="17" text-anchor="middle" font-weight="700">Modell (Subject)</text>
+<path d="M378,380 L178,212" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="271.6" y="308.7" font-size="15" text-anchor="middle" transform="rotate(40.0 271.6 308.7)">Update</text>
+<path d="M222,212 L408,380" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="308.3" y="308.4" font-size="15" text-anchor="middle" transform="rotate(42.1 308.3 308.4)">Change</text>
+<path d="M430,212 L430,380" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="420.0" y="301.0" font-size="15" text-anchor="middle" transform="rotate(90.0 420.0 301.0)">Change</text>
+<path d="M470,380 L470,212" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="480.0" y="301.0" font-size="15" text-anchor="middle" transform="rotate(-90.0 480.0 301.0)">Update</text>
+<path d="M680,212 L492,380" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="592.7" y="308.5" font-size="15" text-anchor="middle" transform="rotate(-41.8 592.7 308.5)">Change</text>
+<path d="M522,380 L722,212" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="628.4" y="308.7" font-size="15" text-anchor="middle" transform="rotate(-40.0 628.4 308.7)">Update</text>
+</g>
+</svg>

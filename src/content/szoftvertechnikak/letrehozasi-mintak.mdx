@@ -20,11 +20,7 @@ Az Abstract Factory interfészt ad egymással összefüggő vagy egymásra épü
 
 A klasszikus példa egy ablakos felhasználói felület, amely több megjelenést (look-and-feel) támogat, régebben Motifot és Presentation Managert, ma mondjuk Windows- és macOS-stílust. Minden vezérlőelemből (ablak, görgetősáv, nyomógomb) minden megjelenéshez külön változat készül. Ha az alkalmazás kódjában szétszórva `new MotifWindow()` és `new MotifScrollBar()` hívások állnak, a megjelenés cseréjekor mindet át kell írni, és könnyen előfordulhat, hogy egy Motif-görgetősáv kerül egy Presentation Manager-ablakba. A megoldás az, hogy se a vezérlők létrehozását, se a használatukat ne drótozzuk bele az alkalmazásba. A létrehozást zárjuk egy gyárobjektumba, a vezérlőkre pedig csak absztrakt interfészen át hivatkozzunk.
 
-<Callout kind="figure" title="Ábra helye: A WidgetFactory példa osztálydiagramja">
-
-Az absztrakt `WidgetFactory` (`CreateScrollBar()`, `CreateWindow()`) leszármazottja a `MotifWidgetFactory` és a `PMWidgetFactory`. Mindkettő a saját `Window`- és `ScrollBar`-változatát hozza létre, a `Client` csak az absztrakt gyárat és az absztrakt termékeket ismeri.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-letrehozasi-mintak-01-widgetfactory" caption="A WidgetFactory példa osztálydiagramja" alt="Az absztrakt WidgetFactory (CreateScrollBar(), CreateWindow()) leszármazottja a PMWidgetFactory és a MotifWidgetFactory. Mindkettőből szaggatott «create» függőség mutat a saját Window- és ScrollBar-változatára (MotifWindow, MotifScrollBar, illetve PMWindow, PMScrollBar), a Client asszociációval csak a WidgetFactoryra, a Windowra és a ScrollBarra hivatkozik." />
 
 A diák gyakorlati példája egy adatbázis-kezelőtől független adatelérési réteg. Az `IConnection` és az `ICommand` interfésznek van SQL Serveres, Oracle-ös és OleDb-s megvalósítása, és egy kapcsolathoz mindig ugyanannak a szolgáltatónak a parancsa kell. Egy `IDbFactory` interfész `CreateConnection()` és `CreateCommand()` művelettel, szolgáltatónként egy konkrét gyárral, pontosan ezt biztosítja. A .NET ezt beépítve is támogatja.
 
@@ -32,11 +28,7 @@ Hétköznapi analógia egy tematikus estét tartó étterem konyhája. A pincér
 
 ### Szerkezet és együttműködés
 
-<Callout kind="figure" title="Ábra helye: Az Abstract Factory általános szerkezete">
-
-Az `AbstractFactory` `CreateProductA()` és `CreateProductB()` műveletét a `ConcreteFactory1` és a `ConcreteFactory2` valósítja meg. Az `AbstractProductA` és az `AbstractProductB` leszármazottai a `ProductA1`, `ProductA2`, `ProductB1` és `ProductB2`. A konkrét gyárakból „Create” függőség mutat a saját családjuk termékeire, a `Client` az absztrakt gyárra és az absztrakt termékekre hivatkozik.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-letrehozasi-mintak-02-abstract-factory-szerkezet" caption="Az Abstract Factory általános szerkezete" alt="Az absztrakt AbstractFactory CreateProductA() és CreateProductB() műveletét a ConcreteFactory1 és a ConcreteFactory2 valósítja meg. Az AbstractProductA leszármazottai a ProductA1 és a ProductA2, az AbstractProductB leszármazottai a ProductB1 és a ProductB2. A ConcreteFactory1-ből a ProductA1-re és a ProductB1-re, a ConcreteFactory2-ből a ProductA2-re és a ProductB2-re mutat «create» függőség, a Client az absztrakt gyárra és a két absztrakt termékre hivatkozik." />
 
 A minta résztvevői:
 
@@ -165,21 +157,13 @@ A Factory Method interfészt definiál egy objektum létrehozására, de a lesz�
 
 A tipikus környezet egy keretrendszer. Képzeljünk el egy olyat, amely egyszerre több dokumentum kezelését támogatja, mint a Visual Studio. Két kulcsosztálya az `Application` és a `Document`, mindkettő absztrakt, az alkalmazás fejlesztője származtat belőlük saját osztályt (`MyApplication`, `MyDocument`). Amikor a felhasználó az „Új” menüpontot választja, a keretrendszer az `Application.NewDocument()` metódust hívja. Ennek a törzsébe a keretrendszer írói nem írhatták be, hogy `new MyDocument()`, hiszen a keretrendszer megírásakor ez az osztály még nem létezett. A keretrendszer csak azt tudja, hogy mikor kell új dokumentumot létrehozni, azt nem, hogy milyet. A megoldás az, hogy a `NewDocument()` egy absztrakt `CreateDocument()` metódust hív, amelyet az alkalmazás fejlesztője úgy definiál felül, hogy `MyDocument` objektumot adjon vissza.
 
-<Callout kind="figure" title="Ábra helye: A dokumentumkezelő keretrendszer és az alkalmazás osztályai">
-
-A „Keretrendszer” sávban az absztrakt `Document` (`Open()`, `Close()`, `Save()`) és az absztrakt `Application` (absztrakt `CreateDocument()`, `NewDocument()`, `OpenDocument()`) áll, köztük 0..* `docs` aggregációval. Az „Alkalmazás” sávban a `MyDocument` és a `MyApplication` származik belőlük, a `MyApplication` „Create” függőséggel hozza létre a `MyDocument`-et. Megjegyzések mutatják a `NewDocument()` és a `CreateDocument()` törzsét.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-letrehozasi-mintak-03-dokumentumkezelo" caption="A dokumentumkezelő keretrendszer és az alkalmazás osztályai" alt="A Keretrendszer sávban az absztrakt Document (Open(), Close(), Save()) és az absztrakt Application (absztrakt CreateDocument(), NewDocument(), OpenDocument()) áll, köztük 0..* multiplicitású docs aggregációval. Az Alkalmazás sávban a MyDocument és a MyApplication származik belőlük, a MyApplication «create» függőséggel hozza létre a MyDocumentet. Két megjegyzés mutatja a NewDocument() és a CreateDocument() törzsét." />
 
 Hétköznapi analógia egy rendezvényszervező cég forgatókönyve. A központ rögzíti a menetet: vendégfogadás, köszöntő, vacsora, zene. Azt, hogy a vacsorát melyik catering cég főzi, a forgatókönyv csak egy „itt rendeljük meg a vacsorát” lépésként jelöli, és mindig az adott rendezvény helyi szervezője tölti ki. A forgatókönyv (az ősosztály) változatlan, a konkrét szolgáltatót (a terméket) a helyi szervező (a leszármazott) választja.
 
 ### Szerkezet és együttműködés
 
-<Callout kind="figure" title="Ábra helye: A Factory Method általános szerkezete">
-
-Az absztrakt `Creator` absztrakt `FactoryMethod()` és konkrét `AnOperation()` művelettel, belőle származik a `ConcreteCreator` felüldefiniált `FactoryMethod()`-dal. Az absztrakt `Product` leszármazottja a `ConcreteProduct`, a `ConcreteCreator`-ból „Create” függőség mutat rá. Megjegyzésekben: `AnOperation()` törzsében `product = FactoryMethod()`, a `FactoryMethod()` törzsében `return new ConcreteProduct()`.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-letrehozasi-mintak-04-factory-method-szerkezet" caption="A Factory Method általános szerkezete" alt="Az absztrakt Creator absztrakt FactoryMethod() és konkrét AnOperation() művelettel, belőle származik a ConcreteCreator felüldefiniált FactoryMethod()-dal. Az absztrakt Product leszármazottja a ConcreteProduct, a ConcreteCreatorból «create» függőség mutat rá. A megjegyzések szerint az AnOperation() törzse product = FactoryMethod(), a FactoryMethod() törzse return new ConcreteProduct()." />
 
 A minta résztvevői:
 
@@ -353,11 +337,7 @@ Hétköznapi analógia egy könyvtár kölcsönzési nyilvántartása. Hiába va
 
 ### Szerkezet és együttműködés
 
-<Callout kind="figure" title="Ábra helye: A Singleton osztálydiagramja">
-
-Egyetlen `Singleton` osztály: statikus, privát `uniqueInstance` és privát `singletonData` mezővel, statikus, publikus `Instance()` művelettel, valamint `SingletonOperation()` és `GetSingletonData()` példányművelettel. A megjegyzés szerint az `Instance()` törzse `return uniqueInstance`.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-letrehozasi-mintak-05-singleton" caption="A Singleton osztálydiagramja" alt="Egyetlen Singleton osztály statikus, privát uniqueInstance és privát singletonData mezővel, statikus, publikus Instance() művelettel, valamint SingletonOperation() és GetSingletonData() példányművelettel. A statikus tagok aláhúzottak, a megjegyzés szerint az Instance() törzse return uniqueInstance." />
 
 A minta egyetlen résztvevője maga a **Singleton** osztály. Megvalósításának kellékei:
 
@@ -395,6 +375,8 @@ public class Singleton
 <Reveal title="Miért nem szálbiztos?">
 
 Két szál egyszerre hívja az `Instance`-et. Az első kiértékeli az `instance == null` feltételt (igaz), de mielőtt az értékadás lefutna, az ütemező átvált a második szálra, amely szintén `null`-t lát. Mindkét szál lefuttatja a `new Singleton()`-t, így két példány jön létre, és a két szál más-más objektummal dolgozik. A hiba ritkán és nem determinisztikusan jelentkezik, ezért nehéz tesztelni.
+
+<Figure assetId="szoftvertechnikak-letrehozasi-mintak-06-singleton-versenyhelyzet" caption="Versenyhelyzet a lusta létrehozásnál" alt="Két szál idővonala. Az 1. szál igaznak látja az instance == null feltételt, az ütemező átvált a 2. szálra, amely szintén igaznak látja, létrehozza az A példányt és visszatér vele. Visszaváltás után az 1. szál is lefuttatja a new Singleton()-t, létrejön a B példány, így a két szál két különböző objektummal dolgozik." />
 
 </Reveal>
 

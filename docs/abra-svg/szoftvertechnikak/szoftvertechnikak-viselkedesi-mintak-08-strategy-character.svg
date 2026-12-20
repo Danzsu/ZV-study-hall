@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640">
+<defs>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="openT" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="filled" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5 z" fill="#1F3146"/></marker>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L19,10 L1,19 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L12,1 L23,7 L12,13 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="110" y="40" width="240" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M110,74 L110,46 Q110,40 116,40 L344,40 Q350,40 350,46 L350,74 z" fill="#DCEAFD"/>
+<text x="230.0" y="63" font-size="17" text-anchor="middle" font-weight="700" font-style="italic">Character</text>
+<line x1="110" y1="74" x2="350" y2="74" stroke="#1F3146" stroke-width="1.6"/>
+<text x="122" y="98.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Display()</text>
+<rect x="110" y="40" width="240" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="20" y="200" width="130" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M20,234 L20,206 Q20,200 26,200 L144,200 Q150,200 150,206 L150,234 z" fill="#DCEAFD"/>
+<text x="85.0" y="223" font-size="17" text-anchor="middle" font-weight="700">Knight</text>
+<line x1="20" y1="234" x2="150" y2="234" stroke="#1F3146" stroke-width="1.6"/>
+<text x="32" y="258.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Display()</text>
+<rect x="20" y="200" width="130" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="165" y="200" width="130" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M165,234 L165,206 Q165,200 171,200 L289,200 Q295,200 295,206 L295,234 z" fill="#DCEAFD"/>
+<text x="230.0" y="223" font-size="17" text-anchor="middle" font-weight="700">Troll</text>
+<line x1="165" y1="234" x2="295" y2="234" stroke="#1F3146" stroke-width="1.6"/>
+<text x="177" y="258.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Display()</text>
+<rect x="165" y="200" width="130" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="310" y="200" width="130" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M310,234 L310,206 Q310,200 316,200 L434,200 Q440,200 440,206 L440,234 z" fill="#DCEAFD"/>
+<text x="375.0" y="223" font-size="17" text-anchor="middle" font-weight="700">Worker</text>
+<line x1="310" y1="234" x2="440" y2="234" stroke="#1F3146" stroke-width="1.6"/>
+<text x="322" y="258.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Display()</text>
+<rect x="310" y="200" width="130" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<path d="M85.0,200 L85.0,160" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M230.0,200 L230.0,160" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M375.0,200 L375.0,160" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M85.0,160 L375.0,160" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M230.0,160 L230.0,112" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<rect x="560" y="40" width="230" height="92" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M560,94 L560,46 Q560,40 566,40 L784,40 Q790,40 790,46 L790,94 z" fill="#DCEAFD"/>
+<text x="675.0" y="60" font-size="14" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="675.0" y="82" font-size="17" text-anchor="middle" font-weight="700">WeaponBehavior</text>
+<line x1="560" y1="94" x2="790" y2="94" stroke="#1F3146" stroke-width="1.6"/>
+<text x="572" y="118.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ UseWeapon()</text>
+<rect x="560" y="40" width="230" height="92" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="480" y="210" width="140" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M480,244 L480,216 Q480,210 486,210 L614,210 Q620,210 620,216 L620,244 z" fill="#DCEAFD"/>
+<text x="550.0" y="233" font-size="17" text-anchor="middle" font-weight="700">AxeBehavior</text>
+<line x1="480" y1="244" x2="620" y2="244" stroke="#1F3146" stroke-width="1.6"/>
+<text x="492" y="268.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ UseWeapon()</text>
+<rect x="480" y="210" width="140" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="640" y="210" width="140" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M640,244 L640,216 Q640,210 646,210 L774,210 Q780,210 780,216 L780,244 z" fill="#DCEAFD"/>
+<text x="710.0" y="233" font-size="17" text-anchor="middle" font-weight="700">BowBehavior</text>
+<line x1="640" y1="244" x2="780" y2="244" stroke="#1F3146" stroke-width="1.6"/>
+<text x="652" y="268.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ UseWeapon()</text>
+<rect x="640" y="210" width="140" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="800" y="210" width="140" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M800,244 L800,216 Q800,210 806,210 L934,210 Q940,210 940,216 L940,244 z" fill="#DCEAFD"/>
+<text x="870.0" y="233" font-size="17" text-anchor="middle" font-weight="700">NoWeapon</text>
+<line x1="800" y1="244" x2="940" y2="244" stroke="#1F3146" stroke-width="1.6"/>
+<text x="812" y="268.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ UseWeapon()</text>
+<rect x="800" y="210" width="140" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<path d="M550.0,210 L550.0,172" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M710.0,210 L710.0,172" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M870.0,210 L870.0,172" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M550.0,172 L870.0,172" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M675.0,172 L675.0,132" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<rect x="617" y="360" width="230" height="92" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M617,414 L617,366 Q617,360 623,360 L841,360 Q847,360 847,366 L847,414 z" fill="#DCEAFD"/>
+<text x="732.0" y="380" font-size="14" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="732.0" y="402" font-size="17" text-anchor="middle" font-weight="700">MoveBehavior</text>
+<line x1="617" y1="414" x2="847" y2="414" stroke="#1F3146" stroke-width="1.6"/>
+<text x="629" y="438.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ MoveTo()</text>
+<rect x="617" y="360" width="230" height="92" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="455" y="530" width="175" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M455,564 L455,536 Q455,530 461,530 L624,530 Q630,530 630,536 L630,564 z" fill="#DCEAFD"/>
+<text x="542.5" y="553" font-size="17" text-anchor="middle" font-weight="700">WalkBehavior</text>
+<line x1="455" y1="564" x2="630" y2="564" stroke="#1F3146" stroke-width="1.6"/>
+<text x="467" y="588.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ MoveTo()</text>
+<rect x="455" y="530" width="175" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="645" y="530" width="175" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M645,564 L645,536 Q645,530 651,530 L814,530 Q820,530 820,536 L820,564 z" fill="#DCEAFD"/>
+<text x="732.5" y="553" font-size="17" text-anchor="middle" font-weight="700">FlyBehavior</text>
+<line x1="645" y1="564" x2="820" y2="564" stroke="#1F3146" stroke-width="1.6"/>
+<text x="657" y="588.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ MoveTo()</text>
+<rect x="645" y="530" width="175" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="835" y="530" width="175" height="72" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M835,564 L835,536 Q835,530 841,530 L1004,530 Q1010,530 1010,536 L1010,564 z" fill="#DCEAFD"/>
+<text x="922.5" y="553" font-size="17" text-anchor="middle" font-weight="700">TeleportBehavior</text>
+<line x1="835" y1="564" x2="1010" y2="564" stroke="#1F3146" stroke-width="1.6"/>
+<text x="847" y="588.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ MoveTo()</text>
+<rect x="835" y="530" width="175" height="72" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<path d="M542.5,530 L542.5,492" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M732.5,530 L732.5,492" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M922.5,530 L922.5,492" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M542.5,492 L922.5,492" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M732.0,492 L732.0,452" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M350,70 L560,70" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="552" y="62" font-size="14" text-anchor="end">weaponBehavior</text>
+<text x="552" y="90" font-size="14" text-anchor="end">1</text>
+<path d="M450,70 L450,406 L617,406" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="609" y="398" font-size="14" text-anchor="end">moveBehavior</text>
+<text x="609" y="426" font-size="14" text-anchor="end">1</text>
+</g>
+</svg>

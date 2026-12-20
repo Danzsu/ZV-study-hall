@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="520" viewBox="0 0 980 520">
+<defs>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="openT" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="filled" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5 z" fill="#1F3146"/></marker>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L19,10 L1,19 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L12,1 L23,7 L12,13 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="40" width="330" height="134" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M40,74 L40,46 Q40,40 46,40 L364,40 Q370,40 370,46 L370,74 z" fill="#DCEAFD"/>
+<text x="205.0" y="63" font-size="17" text-anchor="middle" font-weight="700">Cache</text>
+<line x1="40" y1="74" x2="370" y2="74" stroke="#1F3146" stroke-width="1.6"/>
+<text x="52" y="98.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- items : Dictionary&lt;string, object&gt;</text>
+<line x1="40" y1="112" x2="370" y2="112" stroke="#1F3146" stroke-width="1.6"/>
+<text x="52" y="136.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Cache(syncObject : ILock)</text>
+<text x="52" y="160.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Lookup(key : string) : object</text>
+<rect x="40" y="40" width="330" height="134" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="620" y="40" width="200" height="116" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M620,94 L620,46 Q620,40 626,40 L814,40 Q820,40 820,46 L820,94 z" fill="#DCEAFD"/>
+<text x="720.0" y="60" font-size="14" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="720.0" y="82" font-size="17" text-anchor="middle" font-weight="700">ILock</text>
+<line x1="620" y1="94" x2="820" y2="94" stroke="#1F3146" stroke-width="1.6"/>
+<text x="632" y="118.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Acquire()</text>
+<text x="632" y="142.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Release()</text>
+<rect x="620" y="40" width="200" height="116" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<path d="M370,70 L620,70" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="610" y="62" font-size="15" text-anchor="end" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- syncObject</text>
+<text x="610" y="90" font-size="15" text-anchor="end">1</text>
+<rect x="470" y="250" width="200" height="96" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M470,284 L470,256 Q470,250 476,250 L664,250 Q670,250 670,256 L670,284 z" fill="#DCEAFD"/>
+<text x="570.0" y="273" font-size="17" text-anchor="middle" font-weight="700">NoLock</text>
+<line x1="470" y1="284" x2="670" y2="284" stroke="#1F3146" stroke-width="1.6"/>
+<text x="482" y="308.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Acquire()</text>
+<text x="482" y="332.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Release()</text>
+<rect x="470" y="250" width="200" height="96" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="720" y="250" width="240" height="134" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M720,284 L720,256 Q720,250 726,250 L954,250 Q960,250 960,256 L960,284 z" fill="#DCEAFD"/>
+<text x="840.0" y="273" font-size="17" text-anchor="middle" font-weight="700">ObjectLock</text>
+<line x1="720" y1="284" x2="960" y2="284" stroke="#1F3146" stroke-width="1.6"/>
+<text x="732" y="308.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- syncRoot : object</text>
+<line x1="720" y1="322" x2="960" y2="322" stroke="#1F3146" stroke-width="1.6"/>
+<text x="732" y="346.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Acquire()</text>
+<text x="732" y="370.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Release()</text>
+<rect x="720" y="250" width="240" height="134" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<path d="M570.0,250 L570.0,205" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M840.0,250 L840.0,205" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M570.0,205 L840.0,205" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M720.0,205 L720.0,156" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M40,240 L352.75,240 L366.75,254 L366.75,370 L40,370 z" fill="#fff" stroke="#38536A" stroke-width="1.5"/>
+<path d="M352.75,240 L352.75,254 L366.75,254" fill="#E2E8EC" stroke="#38536A" stroke-width="1.5"/>
+<text x="52" y="266" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Lookup(key) {</text>
+<text x="52" y="288" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">  syncObject.Acquire();</text>
+<text x="52" y="310" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">  try { return items[key]; }</text>
+<text x="52" y="332" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">  finally { syncObject.Release(); }</text>
+<text x="52" y="354" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">}</text>
+<path d="M200,174 L200,240" fill="none" stroke="#38536A" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M440,400 L571.25,400 L585.25,414 L585.25,464 L440,464 z" fill="#fff" stroke="#38536A" stroke-width="1.5"/>
+<path d="M571.25,400 L571.25,414 L585.25,414" fill="#E2E8EC" stroke="#38536A" stroke-width="1.5"/>
+<text x="452" y="426" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Acquire() { }</text>
+<text x="452" y="448" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Release() { }</text>
+<path d="M570.0,346 L530.0,400" fill="none" stroke="#38536A" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M608,430 L937.25,430 L951.25,444 L951.25,494 L608,494 z" fill="#fff" stroke="#38536A" stroke-width="1.5"/>
+<path d="M937.25,430 L937.25,444 L951.25,444" fill="#E2E8EC" stroke="#38536A" stroke-width="1.5"/>
+<text x="620" y="456" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Acquire() =&gt; Monitor.Enter(syncRoot);</text>
+<text x="620" y="478" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Release() =&gt; Monitor.Exit(syncRoot);</text>
+<path d="M840.0,384 L840.0,430" fill="none" stroke="#38536A" stroke-width="1.4" stroke-dasharray="4 4"/>
+</g>
+</svg>

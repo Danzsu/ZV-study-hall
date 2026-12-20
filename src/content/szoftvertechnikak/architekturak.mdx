@@ -22,11 +22,7 @@ A legfontosabb általános tervezési elv a Separation of Concerns (SoC): a kód
 
 A tipikus példa a felhasználói felület és az alkalmazáslogika különválasztása: ne kódoljunk mindent az eseménykezelőkbe. A lényeg a függőség iránya: a felület függhet a logikától, a logika viszont legyen független a felülettől. Ennek előnye, hogy a részek önmagukban könnyebben megérthetők, párhuzamosan fejleszthetők, egymástól függetlenül bővíthetők és lecserélhetők (például új UI-technológiánál a logika változatlan maradhat), újrafelhasználhatók, és külön unit tesztelhetők. A SoC rokona az egyfelelősségű osztály elve (SRP); osztályszinten is érvényes, de architektúraszinten különösen fontos. A dokumentum–nézet, az MVC és a rétegzés mind ennek az elvnek a megvalósításai.
 
-<Callout kind="figure" title="Ábra helye: A felület függ a logikától, fordítva nem">
-
-Két doboz, a Felhasználói felület és a Logika, köztük egyetlen szaggatott függőségi nyíl a felülettől a logika felé.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-01-ui-logika" caption="A felület függ a logikától, fordítva nem" alt="A Felhasználói felület doboztól szaggatott függőségi nyíl mutat a Logika doboz felé; a logikától a felület felé nincs nyíl." />
 
 ## Dokumentum–nézet: szereplők és működés
 
@@ -36,11 +32,7 @@ A **dokumentum** (Document) feladata az adatok tárolása és menedzselése. Oly
 
 Az architektúra támogatja több dokumentum egyidejű megnyitását (Word-dokumentumok, böngészőfülek), és azt, hogy egy dokumentumhoz több, akár különböző fajtájú nézet kapcsolódjon: ugyanaz az x = 3, y = 4, z = 5 adathalmaz látszhat táblázatként, oszlopdiagramként és kördiagramként. Ezeket a nézeteket konzisztensen kell tartani: ha a felhasználó az egyiken módosít, a többinek is frissülnie kell.
 
-<Callout kind="figure" title="Ábra helye: Egy dokumentum három nézete">
-
-Középen a dokumentum (x = 3, y = 4, z = 5), felette három nézet: táblázat, oszlopdiagram és kördiagram, mindegyik kétirányú nyíllal kapcsolódik a dokumentumhoz.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-02-harom-nezet" caption="Egy dokumentum három nézete" alt="Felül három nézet, táblázat, oszlopdiagram és kördiagram ugyanarról az adatról; mindhárom kétirányú nyíllal kapcsolódik az alsó dokumentumhoz, amelyben x = 3, y = 4, z = 5." />
 
 Kézenfekvő, de rossz megoldás, ha minden nézet közvetlenül hívja a többit. Ekkor a táblázat függ az oszlop- és a kördiagram konkrét osztályától, új nézetnél minden meglévő nézetet módosítani kell, és mivel az adat a megjelenítéssel össze van nőve, a modell nem újrafelhasználható. A jó megoldás az Observer minta: az adatokat és a rajtuk értelmezett műveleteket kiemeljük a dokumentumba, a nézetek beregisztrálnak a dokumentumnál, és ha valamelyik nézet módosítja az adatot, a dokumentum értesíti az összes beregisztrált nézetet. Az értesítés hatására minden nézet lekérdezi a dokumentum állapotát, és frissíti magát. A dokumentum a nézeteket csak egy közös nézetinterfészen vagy ősosztályon keresztül ismeri. A dokumentum–nézet tehát az Observer minta alkalmazása: a dokumentum a Subject, a nézetek az Observerek. Az Observer minta bevezető példája éppen ez az architektúra volt.
 
@@ -48,11 +40,7 @@ Az MVC a kódot három felelősségi körre bontja. A **Model** az adatokért é
 
 ## A dokumentum–nézet osztálydiagramja
 
-<Callout kind="figure" title="Ábra helye: A dokumentum–nézet osztálydiagramja (Excel-példa)">
-
-Document (UpdateAllViews), belőle származó ExcelDocument (data, SetData, GetData); View interfész vagy ős (Update) a TableView és PieChartView leszármazottakkal; Document –views→ View 0..* asszociáció és View –document→ Document 1 asszociáció, megjegyzésekkel a műveletek törzséről.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-03-docview-osztaly" caption="A dokumentum–nézet osztálydiagramja (Excel-példa)" alt="A Document (UpdateAllViews) -views szerepű asszociációval * multiplicitással ismeri a View-t (Update), a View -document szerepű asszociációval egy dokumentumot. Az ExcelDocument (data, SetData, GetData) a Document, a TableView és a PieChartView a View leszármazottja; megjegyzések adják meg az UpdateAllViews és a SetData törzsét és az Update jelentését." />
 
 A **Document** osztály objektumai egy-egy dokumentumot reprezentálnak. A `views` listában tárolja a beregisztrált nézeteket, de csak a közös View típuson keresztül, így nem függ a konkrét nézetosztályoktól. A regisztrációt AddView (és a leiratkozást RemoveView) művelet végzi. Az UpdateAllViews végigmegy a listán, és minden nézetre meghívja az Update műveletet.
 
@@ -116,11 +104,7 @@ A dokumentum csak `IView` listát ismer, így egy harmadik nézet (például osz
 
 ## A dokumentum–nézet szekvenciadiagramja
 
-<Callout kind="figure" title="Ábra helye: A dokumentum–nézet szekvenciadiagramja">
-
-Életvonalak: doc1 : ExcelDocument, view1 : TableView, view2 : PieChartView. A view1 SetData-t hív a dokumentumon, a dokumentum önmagán UpdateAllViews-t hív, majd sorban view1-en és view2-n Update-et, és mindkét nézet GetData-val visszakérdez.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-04-docview-szekvencia" caption="A dokumentum–nézet szekvenciadiagramja" alt="A view1 : TableView SetData-t hív a doc1 : ExcelDocumenten, amely önhívással UpdateAllViews-t futtat: Update-et küld a view1-nek, amely GetData-val visszakérdez, majd ugyanígy a view2 : PieChartView-nak." />
 
 A diagram a regisztráció utáni állapotból indul: korábban mindkét nézet beregisztrált a dokumentumnál (AddView), ezért a dokumentum `views` listájában view1 és view2 szerepel. A forgatókönyv lépései:
 
@@ -182,11 +166,7 @@ Igaz: 1, 3, 5, 7. Hamis: 2 (az UpdateAllViews a dokumentum művelete, és a néz
 
 A csővezeték (Pipes and Filters) architekturális minta adatfolyamot feldolgozó rendszereknek ad szerkezetet. Minden feldolgozási lépést egy szűrő (filter) végez el, a szűrőket csővezetékek (pipe) kötik össze, a lánc elején adatforrás, a végén adatnyelő áll. Mivel a szűrők többféleképpen kombinálhatók, ugyanazokból az elemekből több rendszer is összeállítható. Tipikus példa a videofolyam-feldolgozás (kontraszt-, világosság- és színmélység-állítás, átméretezés, formátumváltás, tömörítés) és a banki elektronikus jelentések feldolgozása (adattisztítás, normalizálás és további lépések). A Unix-parancsok `|` jellel összefűzött lánca is ilyen.
 
-<Callout kind="figure" title="Ábra helye: A csővezeték szerkezete">
-
-Négy doboz balról jobbra: Adatforrás → Szűrő1 → Szűrő2 → Adatnyelő, a dobozok között nyilak jelölik a csővezetékeket és az adatfolyam irányát.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-05-csovezetek" caption="A csővezeték szerkezete" alt="Adatforrás, Szűrő1, Szűrő2 és Adatnyelő doboz balról jobbra, köztük vastag nyilak jelölik a csöveket és az adatfolyam irányát." />
 
 A **szűrő** transzformációt hajt végre: bemenete és kimenete is egy-egy csővezeték. Két fajtája van. Az **aktív szűrő** saját vezérléssel, ciklusban várakozik: ha a bemenő csövön adat van, behúzza, feldolgozza, és a kimeneti csőre kitolja. A **passzív szűrő** nem kezdeményez: a bemenetén a szomszéd tolja be az adatot (Write hívással), vagy a kimenetén a szomszéd húzza ki (Read hívással). A **csővezeték** átviszi az adatot, pufferelheti (FIFO sorként), és aktív szűrők között szinkronizálhat: üres puffernél az olvasó, tele puffernél az író várakozik. Az **adatforrás** az adatfolyam kezdete (fájl, hálózat, kamera), az **adatnyelő** a vége (képernyő, fájl, adatbázis).
 
@@ -210,11 +190,7 @@ A szűrőnek Write(data) bemeneti művelete van, és a végén továbbhív a `ne
 
 </Reveal>
 
-<Callout kind="figure" title="Ábra helye: Adatforrás által vezérelt forgatókönyv szekvenciadiagramja">
-
-Életvonalak: Adatforrás (toló), Szűrő1 (toló), Szűrő2 (toló), Adatnyelő. Write(data) az adatforrástól Szűrő1-hez, ott f1 önhívás, Write(data) Szűrő2-höz, f2 önhívás, Write(data) a nyelőhöz, majd a visszatérések fordított sorrendben.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-06-push" caption="Adatforrás által vezérelt forgatókönyv szekvenciadiagramja" alt="Az Adatforrás Write(data)-t hív Szűrő1-en, az f1 után Szűrő1 Write(data)-val Szűrő2-t, az f2 után Szűrő2 az Adatnyelőt hívja; a visszatérések fordított sorrendben futnak vissza. Megjegyzés: f1 és f2 a ProcessData-t jelöli." />
 
 A szekvenciadiagramon a hívások egymásba ágyazódnak. Az adatforrás Write(data) hívására Szűrő1 elvégzi az f1 feldolgozást (a diagramon f1 és f2 jelöli a ProcessData-t), majd Write(data)-val továbbhív Szűrő2-re. Szűrő2 elvégzi az f2-t, és Write(data)-val átadja az eredményt a nyelőnek. A visszatérések ezután fordított sorrendben futnak vissza a nyelőtől a forrásig, a forrás csak ekkor küldheti a következő elemet. Az egész lánc egyetlen szálon, a forrás szálán fut.
 
@@ -237,11 +213,7 @@ A szűrőnek Read() művelete van visszatérési értékkel, és az elején a `p
 
 </Reveal>
 
-<Callout kind="figure" title="Ábra helye: Adatnyelő által vezérelt forgatókönyv szekvenciadiagramja">
-
-Életvonalak: Adatforrás, Szűrő1 (húzó), Szűrő2 (húzó), Adatnyelő (húzó). Read a nyelőtől Szűrő2-höz, onnan Szűrő1-hez, onnan a forráshoz; a data visszatérés a forrástól Szűrő1-hez, f1, data Szűrő2-höz, f2, data a nyelőhöz.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-07-pull" caption="Adatnyelő által vezérelt forgatókönyv szekvenciadiagramja" alt="Az Adatnyelő Read-et hív Szűrő2-n, az Szűrő1-en, az pedig az Adatforráson. A data visszatérési értékként halad balról jobbra, közben Szűrő1 elvégzi az f1-et, Szűrő2 az f2-t." />
 
 A szekvenciadiagramon a kérések jobbról balra, a nyelőtől a forrás felé haladnak: a nyelő Read hívása Szűrő2-ben újabb Read-et indít Szűrő1 felé, az pedig a forrás felé. Az adat ezután visszatérési értékként balról jobbra jön vissza: a forrás visszaadja az adatot Szűrő1-nek, az elvégzi az f1-et és visszaadja Szűrő2-nek, amely elvégzi az f2-t és visszaadja a nyelőnek. Egy szűrő egy kimeneti elemhez több bemeneti elemet is behúzhat, például egy kiválogató szűrő addig olvas, amíg megfelelő elemet nem talál.
 
@@ -299,11 +271,7 @@ A szűrőnek saját Run metódusa és benne ciklusa van, a ciklusban a bemenetr�
 
 </Reveal>
 
-<Callout kind="figure" title="Ábra helye: Egy aktív szűrő által vezérelt forgatókönyv szekvenciadiagramja">
-
-Életvonalak: Adatforrás (passzív), Szűrő (aktív, saját szálon), Adatnyelő (passzív). Ismétlődő ciklus: a szűrő Read-et hív a forráson, a forrás data-val tér vissza, a szűrő f önhívást végez, majd Write(data)-t hív a nyelőn.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-08-aktiv-szuro" caption="Egy aktív szűrő által vezérelt forgatókönyv szekvenciadiagramja" alt="Egy loop [data != null] fragmensben az aktív Szűrő Read-del adatot kér a passzív Adatforrástól, data választ kap, elvégzi az f-et, majd Write(data)-val a passzív Adatnyelőbe ír." />
 
 Ha a szűrő a passzív forrásból és nyelőbe közvetlenül olvas és ír, a lánc összes hívását a szűrő ciklusa indítja: a tőle balra levő passzív elemektől Read hívással kér adatot, a tőle jobbra levőknek Write hívással adja tovább. A diasor megjegyzi, hogy további forgatókönyvek is léteznek. Ilyen például, ha maga a cső aktív: az előző passzív szűrőből húz, és a következő passzív szűrőbe tol.
 
@@ -311,11 +279,7 @@ Ha a szűrő a passzív forrásból és nyelőbe közvetlenül olvas és ír, a 
 
 Ha több aktív szűrő van, mindegyik párhuzamosan, saját szálon fut, és a bemenetén megjelenő adatra várakozik. A szomszédos aktív szűrők között pufferelő csővezeték áll, amely FIFO sorként tárolja az elemeket és szinkronizálja a szálakat. Az adat kitolása nem blokkol, csak ha a kimeneti cső megtelt; az olvasás pedig addig vár, amíg a bemeneti csőbe adat érkezik. Minden szűrő ugyanazt a Run ciklust futtatja, mint az előző forgatókönyvben, csak a bemenete és a kimenete egy-egy puffer.
 
-<Callout kind="figure" title="Ábra helye: Több aktív szűrő szekvenciadiagramja">
-
-Két szál sávja. Az 1. szálon Szűrő1 Read-del húz az adatforrásból, f1, majd Write(data) a pufferelő csővezetékbe, és ezt ismétli. A 2. szálon Szűrő2 Read-del olvas a pufferből, f2, majd Write(data)-val ír az adatnyelőbe.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-architekturak-09-tobb-aktiv-szuro" caption="Több aktív szűrő szekvenciadiagramja" alt="Két szál sávja: az 1. szálon Szűrő1 Read-del olvas az Adatforrásból, f1 után Write(data)-val a Bufferelő csővezetékbe ír, és ezt ismétli; a 2. szálon Szűrő2 Read-del olvas a pufferből, f2 után Write(data)-val az Adatnyelőbe ír." />
 
 A diasor szekvenciadiagramján az első szál Szűrő1 ciklusát mutatja: Read-del húz egy elemet az adatforrásból, elvégzi az f1-et, és Write(data)-val a pufferelő csőbe írja; ezután azonnal a következő elemmel folytatja. A második szálon Szűrő2 a saját ütemében Read-del kiveszi az elemet a pufferből, elvégzi az f2-t, és Write(data)-val átadja a nyelőnek. A két szál csak a pufferen keresztül találkozik: Szűrő1 már a következő elemet dolgozza fel, miközben Szűrő2 az előzőt. Ebből jön a párhuzamos feldolgozás lehetősége.
 
