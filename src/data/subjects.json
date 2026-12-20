@@ -114,68 +114,82 @@
   "slug": "szoftvertechnologia",
   "title": "Szoftvertechnológia",
   "art": "st",
-  "blurb": "Folyamatmodellek, követelmények, UML, tesztelés és menedzsment, megoldott feladatokkal.",
+  "blurb": "Folyamatmodellek, követelmények, tervezés, teljes UML-ábratár, tesztelés, menedzsment és folyamatfejlesztés, megoldott feladatokkal.",
   "hasIntro": true,
   "hasGlossaryAppendix": false,
   "topics": [
    {
     "n": "01",
     "slug": "folyamatmodellek",
-    "title": "Fejlesztési folyamatok és modellek",
-    "minutes": 20,
+    "title": "A szoftverfejlesztési folyamat és modelljei",
+    "minutes": 75,
     "labs": 0
    },
    {
     "n": "02",
     "slug": "kovetelmenyek",
     "title": "Követelménykezelés és specifikáció",
-    "minutes": 20,
+    "minutes": 60,
     "labs": 0
    },
    {
     "n": "03",
     "slug": "tervezes",
     "title": "Architekturális és részletes tervezés",
-    "minutes": 20,
+    "minutes": 60,
     "labs": 0
    },
    {
     "n": "04",
-    "slug": "uml",
-    "title": "Objektumorientált modellezés és UML",
-    "minutes": 35,
-    "labs": 1
+    "slug": "uml-abratar",
+    "title": "UML-ábratár: elemek és jelölések",
+    "minutes": 75,
+    "labs": 0
    },
    {
     "n": "05",
-    "slug": "teszteles",
-    "title": "Verifikáció, validáció és tesztelés",
-    "minutes": 35,
-    "labs": 1
+    "slug": "uml",
+    "title": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "minutes": 75,
+    "labs": 0
    },
    {
     "n": "06",
-    "slug": "menedzsment",
-    "title": "Projekt-, minőség- és konfigurációmenedzsment",
-    "minutes": 25,
+    "slug": "uml-viselkedes",
+    "title": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "minutes": 85,
     "labs": 1
    },
    {
     "n": "07",
-    "slug": "folyamatfejlesztes",
-    "title": "Folyamatfejlesztés",
-    "minutes": 20,
-    "labs": 0
+    "slug": "teszteles",
+    "title": "Verifikáció, validáció és tesztelés",
+    "minutes": 90,
+    "labs": 1
    },
    {
     "n": "08",
+    "slug": "menedzsment",
+    "title": "Projekt-, minőség- és konfigurációmenedzsment",
+    "minutes": 90,
+    "labs": 1
+   },
+   {
+    "n": "09",
+    "slug": "folyamatfejlesztes",
+    "title": "Folyamatfejlesztés és mérés",
+    "minutes": 75,
+    "labs": 0
+   },
+   {
+    "n": "10",
     "slug": "feladatbank",
     "title": "Ábrás feladatbank",
     "minutes": 60,
     "labs": 1
    },
    {
-    "n": "09",
+    "n": "11",
     "slug": "melyito",
     "title": "Mélyítő jegyzet és vizsgaműhely",
     "minutes": 90,

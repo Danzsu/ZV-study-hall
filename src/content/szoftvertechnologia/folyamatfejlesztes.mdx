@@ -1,225 +1,912 @@
 ---
-title: "Folyamatfejlesztés"
-n: "07"
-order: 8
-minutes: 20
-objectives: ["Mérhető fejlesztési célt és kontrollmutatót választani."]
+title: "Folyamatfejlesztés és mérés"
+n: "09"
+order: 10
+minutes: 75
+objectives: ["Folyamatfejlesztési kört tervezni mérhető céllal, GQM-alapú mérőszámokkal és ellensúlyozó mutatóval.", "Szervezeteket és folyamatterületeket a CMMI-DEV 1.3 érettségi és képességi szintjeihez rendelni.", "Termékmetrikákat (LOC, ciklomatikus komplexitás, Halstead) kiszámítani, és felismerni a mérési hibákat."]
 ---
 
-## 7.1 Egy megfigyelésből ellenőrizhető változtatás
+## Miért fejlesztünk folyamatot?
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-01">
+A **folyamatfejlesztés** (software process improvement, SPI) a meglévő fejlesztési folyamat megértése és tervszerű megváltoztatása azért, hogy javuljon a termék minősége, csökkenjen a költség vagy rövidüljön a fejlesztési idő. Nem egyszeri projekt: a szervezet ciklikusan mér, elemez és módosít, és minden kör után új kiindulási állapothoz méri magát.
 
-A folyamatfejlesztés célja a fejlesztési folyamat mérhető javítása egy üzleti célhoz igazítva. Először az aktuális működést és az alapállapotot tárjuk fel. Ezután a valószínű okot elemezzük, beavatkozást választunk és kipróbáljuk, majd az eredményt kontrollmutatókkal értékeljük. A PDCA ciklus négy lépése tervezés, végrehajtás, ellenőrzés és beavatkozás. A bevált gyakorlatot beépítjük a folyamatba és új alapállapothoz mérünk. A nem eredményes kísérlet után módosíthatjuk a hipotézist.
+Az alapgondolat a gyártóiparból jön. Shewhart, Deming és Juran megmutatta, hogy a termék minőségét a gyártási folyamat stabilitása és javítása határozza meg. A szoftvertechnológiába Watts Humphrey ültette át ezt a gondolatot, ebből született a SEI képességi érettségi modellje (CMM). A feltevés: **ha a folyamat minősége javul, a termék minősége is javul.**
 
-</Block>
+A szoftvernél az analógia csak részben érvényes. A szoftvert nem gyártjuk, hanem tervezzük, ezért az egyéni szaktudás és kreativitás nagyobb szerepet kap, mint egy futószalag mellett. A termékminőséget négy tényező együtt határozza meg:
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-02">
+| Tényező | Mit jelent? | Mikor domináns? |
+| --- | --- | --- |
+| Fejlesztési technológia | Eszközök, nyelvek, módszerek, automatizálás | Ha új vagy éretlen a technológia, az a szűk keresztmetszet |
+| Folyamatminőség | Mennyire definiált, ismételhető, ellenőrzött a munka | Nagy, sokszereplős rendszereknél: az integráció és a koordináció a kritikus |
+| Az emberek minősége | Tapasztalat, szakértelem, csapatmunka | Kis csapatoknál: néhány ember képessége többet számít bármely folyamatnál |
+| Költség, idő, ütemezés | Reális-e a keret | Mindig: irreális határidő vagy költségvetés mellett a legjobb folyamat sem ad jó terméket |
 
-A mérőszám definíciója legyen ismételhető. Például átfutási idő a review-kérés és az első érdemi emberi visszajelzés között, munkaórában. A medián kevésbé érzékeny egy kiugró megfigyelésre, mint az átlag. A hosszú várakozásokhoz használható egy felső percentilis, megfelelő mintanagysággal. A szállítási idő mellé minőségi vagy stabilitási mutatót is válassz, hogy az egyik cél gyorsítása ne rejtse el a másik romlását.
+A folyamatfejlesztés tehát fontos, de nem kizárólagos eszköz. A tesztelés sem pótolja: a jó minőséghez hibamegelőzés és hibaelkerülés is kell, és a kódoláson kívül a követelménykezelés, a tervezés, a konfigurációmenedzsment és a projektirányítás is befolyásolja a végeredményt.
 
-</Block>
+<Callout kind="figure" title="Ábra helye: A termékminőség négy tényezője">
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-03">
-
-A folyamatképesség egy folyamat teljesítését és intézményesülését, az érettség egy szervezet gyakorlatait összevontabban értékelheti. A CMMI egy értékelési és fejlesztési modellcsalád. Vizsgán a megnevezett modell verziójával és terminológiájával dolgozz, mert a skálák környezete eltérhet. Egy rendelkező folyamatleírás megléte gyengébb bizonyíték, mint az ismételt, mérhető végrehajtás.
-
-</Block>
-
-## Érettség, folyamatképesség és minőségi szabványok
-
-<Callout kind="tip" title="Mire figyelj a feladatban?">
-
-<Term name="Folyamatképesség" variant="highlight">Folyamatképesség</Term>. Az állítás előtt írd oda a modellt és verziót, majd azt, hogy folyamatot vagy szervezetet értékelünk. A két skála egyforma száma nem jelent azonos követelményt.
+Középen a „Termékminőség” ellipszis, köré négy doboz (fejlesztési technológia, folyamatminőség, emberek minősége, költség–idő–ütemezés), mindegyikből nyíl mutat a középre; alatta egy skála, amely jelzi, hogy kis projektnél az emberek, nagy projektnél a folyamat súlya nagyobb.
 
 </Callout>
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-modellek">
+A jó folyamat a környezettől függ. Egy startup új szolgáltatásánál a gyors kísérletezés, kevés dokumentáció és egyszerű folyamat az ésszerű. Egy autó fékrendszerénél biztonsági szabványoknak kell megfelelni, többszintű ellenőrzéssel. Egy bank beszállítójától minősítést (ISO, CMMI) és jól definiált folyamatok követését várják. Nincs általánosan legjobb módszertan vagy gyakorlat: a fejlesztés célja a szervezet saját üzleti céljaihoz igazított folyamat.
 
-Először azonosítsd, mit értékel a modell. A **SW-CMM** korábbi szoftverfolyamat-érettségi modell. Öt szintje az Initial, Repeatable, Defined, Managed és Optimizing. A **CMMI-DEV v1.3** lépcsőzetes szervezeti érettségi skálája Initial, Managed, Defined, Quantitatively Managed és Optimizing. A „Managed” ezért SW-CMM-ben 4-es, CMMI-DEV v1.3-ban 2-es. A CMMI-DEV v1.3 folyamatos értékelésében egy kiválasztott folyamatterület képességét a 0–3 skálán vizsgáljuk. E két CMMI-skála jelentése, tartománya és alkalmazási egysége eltér.
+<Callout kind="figure" title="Ábra helye: Különböző környezet, különböző folyamatcélok">
 
-| Keret | Mit határoz meg? | Mit keresnél a példában? |
-| --- | --- | --- |
-| ISO/IEC/IEEE 12207 | Szoftver-életciklusfolyamatok kerete | Milyen célja és eredménye van például a verifikációnak? |
-| SPICE, történetileg ISO/IEC 15504 | Kiválasztott folyamatok értékelése | Melyik folyamat milyen képességi szintet ér el a bizonyítékok alapján? |
-| ISO 9001 | A minőségirányítási rendszer követelményei | Hogyan működteti és ellenőrzi a szervezet a minőségirányítást? |
-| ISO/IEC 25000 család, SQuaRE | A rendszer és a szoftver minőségi követelményeinek és értékelésének kerete | Hogyan írjuk le és mérjük például a válaszidőt és a használhatóságot? |
+Három oszlop: startup új szolgáltatása („move fast”, kevés dokumentáció), autó fékrendszere (biztonsági szabvány, többszintű ellenőrzés), banki beszállító (ISO- és CMMI-minősítés, definiált folyamatok); alattuk kérdőjeles gyakorlatok (Kanban, Scrum/SAFe, HiL-teszt, elfogadási teszt), amelyek környezetenként mást jelentenek.
 
-A történeti SPICE képességi skálája 0–5, a mai ISO-folyamatértékelésben a 330xx családot is megtalálod. Egy szervezet alkalmazhat például iteratív életciklust és ettől függetlenül vizsgálhatja egy folyamat képességét. Egy modell gyakorlataihoz bizonyítékot kell adni. A megvalósításhoz választott konkrét eszköz vagy jelölés, például egy UML use case diagram, ettől még nem lesz a modell univerzális előírása.
+</Callout>
 
-</Block>
+## A folyamatfejlesztési ciklus
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-cmmi-parositas">
+A folyamatfejlesztés három, ciklikusan ismétlődő szakaszból áll:
 
-**Saját párosítási minta.** Egy webes jegykiadó csapat kezeli a jóváhagyott igények változásait, levezeti a szolgáltatás részletes követelményeit, követi a termék- és folyamatmérőszámokat, majd statisztikailag irányít egy kritikus projektfolyamatot. A CMMI-DEV v1.3 lépcsőzetes besorolásában az első a Requirements Management (REQM, 2), a második a Requirements Development (RD, 3), a harmadik a Measurement and Analysis (MA, 2), a negyedik a Quantitative Project Management (QPM, 4).
+1. **Folyamatmérés.** Számszerű adatot gyűjtünk a jelenlegi folyamatról és termékről. Ez adja a kiinduló állapotot (baseline), amelyhez a változtatás hatását mérjük.
+2. **Folyamatelemzés.** Feltárjuk a folyamat gyenge pontjait és szűk keresztmetszeteit, és modellt készítünk a tényleges működésről.
+3. **Folyamatmódosítás.** Bevezetjük a változtatást, majd újra mérünk.
 
-| Szint | CMMI-DEV v1.3 folyamatterületek példái |
+A mérés nem öncél: a fejlesztést a szervezet üzleti céljai vezérlik, a mérés csak a döntéshez ad bizonyítékot.
+
+<Callout kind="figure" title="Ábra helye: A folyamatfejlesztési ciklus és a PDCA">
+
+Bal oldalon háromelemű kör: Mérés → Elemzés → Módosítás → vissza a Méréshez; jobb oldalon a PDCA négy negyede (Plan, Do, Check, Act) körben, és szaggatott vonal köti össze a megfelelő lépéseket (Mérés–Check, Elemzés–Plan, Módosítás–Do/Act).
+
+</Callout>
+
+### A folyamatmódosítás lépései
+
+A módosítás maga is folyamat, öt lépésben:
+
+| Lépés | Tartalom |
 | --- | --- |
-| 2 | Tervezés és projektkövetés (PP, PMC), igények kezelése (REQM), beszállítói megállapodás (SAM), mérés (MA), minőségbiztosítás (PPQA), konfigurációkezelés (CM) |
-| 3 | Követelmények kidolgozása (RD), műszaki megoldás (TS), termékintegráció (PI), verifikáció és validáció (VER, VAL), szervezeti képzés (OT), kockázatkezelés (RSKM), döntéselemzés (DAR) |
-| 4 | Szervezeti folyamatteljesítmény (OPP), kvantitatív projektmenedzsment (QPM) |
-| 5 | Szervezeti teljesítménymenedzsment (OPM), okfeltárás és intézkedés (CAR) |
+| Fejlesztési lehetőség azonosítása | A mérés és elemzés alapján kiválasztjuk, hol javítható a minőség, a költség vagy az idő |
+| Priorizálás | A lehetőségeket hatás, költség és kockázat szerint rangsoroljuk |
+| A változtatás bevezetése | Új eljárás, módszer vagy eszköz, és a folyamatleírás frissítése |
+| Képzés | Az érintettek megtanulják az új működést; képzés nélkül a változtatás nem tud érvényesülni |
+| Finomhangolás | A bevezetett változtatást a tapasztalatok alapján apró lépésekben igazítjuk |
 
-A párosításnál a tevékenység célja számít. Egy hibajegy rögzítése és egy ismétlődő hiba okának szisztematikus feltárása külön gyakorlat. A folyamatterület besorolása önmagában kevés a szervezeti érettség igazolásához.
+A változtatások egy része nem működik elsőre. A finomhangolás ezért a folyamat része, és a bevezetés után hónapokig is eltarthat, mire a hatás megjelenik a mérésekben.
 
-A CMMI-ben a lépcsőzetes érettségi értékeléshez meghatározott folyamatterületek tartoznak. A folyamatos értékelésben a kiválasztott területekből képességprofil készül. A magasabb képességi eredmények indokolhatnak kedvezőbb megítélést, de önmagában a jó eredmények darabszáma alapján nem osztunk ki érettségi szintet.
+### PDCA-ciklus
 
-<SourceLink id="szoftvertechnologia-b6">A záróvizsgához használt helyi Szoftvertechnológia-jegyzet az érettség és folyamatképesség kapcsolatát minőségi összefüggésként tárgyalja.</SourceLink>
+A **PDCA-ciklus** (Plan–Do–Check–Act, Shewhart- vagy Deming-ciklus) a folyamatos fejlesztés általános mintája. A Check helyett Deming később a Study szót használta (PDSA), hogy a tanulást hangsúlyozza.
 
-**Bizonyíték egy projektnél.** Egy méréseket feldolgozó szolgáltatás csapata az ügyfélnél futó kiadás összeállítását nem tudja visszaállítani, bár kódot szállít és verziókezelőt használ. A kódolás önmagában nem igazolja a TS gyakorlatainak teljesítését vagy a 3-as szintet. A konfigurációmenedzsmenthez például a kiadási baseline, a hozzá tartozó változtatási döntés és az összeállítás ellenőrzése is kell. Egy konkrét verziókezelő kiválasztása önmagában kevés. Az általános célokra külön bizonyítékot keresünk, például a folyamatot támogató vezetői szabályzatra, a kijelölt felelősre és az ellenőrzésre. A hiányos esetleírás alapján azt állítsd biztosan, amit ténylegesen alátámaszt.
+| Lépés | Kérdés | Tipikus kimenet |
+| --- | --- | --- |
+| Plan (tervezés) | Mi a probléma, mi a valószínű ok, mit változtatunk és mi a sikerkritérium? | Alapmérés, hipotézis, eredménymutató, ellensúlyozó mutató, küszöb |
+| Do (végrehajtás) | Kipróbáljuk a változtatást kis léptékben | Pilot egy csapatnál, egy időszakra |
+| Check (ellenőrzés) | Teljesült-e a cél, romlott-e közben valami más? | Összevetés az alapméréssel ugyanazzal a mérési szabállyal |
+| Act (beavatkozás) | Bevezetjük, módosítjuk vagy elvetjük? | Szabványosítás (folyamatleírás, képzés) vagy új hipotézis a következő körre |
 
-Források: <SourceLink id="szoftvertechnologia-bme-folyamatszabvanyok">BME MIT, folyamatmodellek és szabványok</SourceLink>, <SourceLink id="szoftvertechnologia-sei-cmmi-dev">SEI CMMI-DEV v1.3, 3. fejezet</SourceLink>, <SourceLink id="szoftvertechnologia-iso-szabvanyterkep">ISO/IEC JTC 1/SC 7 szabványtérkép</SourceLink>, <SourceLink id="szoftvertechnologia-iso-9001">ISO 9001</SourceLink>.
+A mérőszám definíciója legyen ismételhető. Például: a review-idő a review-kérés és az első érdemi emberi visszajelzés között eltelt munkaóra. Az alap- és az utóméréshez ugyanazt a definíciót kell használni. A medián kevésbé érzékeny egy kiugró megfigyelésre, mint az átlag; a hosszú várakozásokhoz egy felső percentilis (például a 90.) is hasznos, megfelelő mintanagysággal.
 
-</Block>
+Az eredménymutató mellé mindig kell egy **ellensúlyozó mutató** (guardrail) is, hogy az egyik cél gyorsítása ne rejtse el a másik romlását. Ez a folyamat-irányítás szempontjából kontrollmutató: ha romlik, a bevezetést meg kell állítani. A review gyorsítása mellett ilyen lehet az újranyitott hibák aránya.
 
-<ExamExample title="Indokolható-e szervezeti érettségi szint egy jó folyamattal?">
+<ExamExample title="Review-idő pilot értékelése PDCA szerint">
 
-Egy csapat minden kiadását azonosítható baseline-ból állítja elő. A vezetőség ebből a CMMI-DEV v1.3 szerinti 3-as szervezeti érettséget állítja. Milyen következtetés igazolható az esettől, és mi hiányzik a szint megállapításához?
+Egy csapatnál a review-idő (munkaóra) öt hasonló méretű módosításra 2, 4, 6, 8, 10. Kisebb módosításokat és rotáló review-felelőst próbálnak ki; az öt új megfigyelés 2, 3, 4, 5, 6. A terv szerinti cél legalább 25% mediáncsökkenés az újranyitott hibák arányának növekedése nélkül. Értékeld a kísérletet.
 
 <Reveal title="Megoldás">
 
-Az ismételhető baseline a konfigurációmenedzsment egyik bizonyítéka. Szét kell választani a kiválasztott folyamatterület értékelését a szervezeti érettségi szinttől. A konkrét szinthez az adott modellben elvárt többi terület és az intézményesülés bizonyítéka is szükséges. Ha az állítás csupán azt mondja, hogy a jó folyamatképesség kedvező jel az érettséghez, a megfigyelés releváns. A szint számszerű megállapításához viszont kevés.
+Az alapmedián 6 óra, az új medián 4 óra. A relatív csökkenést a kiinduló értékhez viszonyítjuk:
+
+$$
+\frac{6-4}{6}\cdot 100\% \approx 33{,}3\%
+$$
+
+A gyorsasági cél (legalább 25%) a mintában teljesült. A döntéshez azonban hiányzik az ellensúlyozó mutató (újranyitott hibák aránya) mérése, és öt megfigyelés kevés. A két egyidejű változtatás (kisebb módosítás, rotáló felelős) külön hatása ebből a mérésből nem azonosítható. Act lépésként a pilotot hosszabb időre, a kontrollmutató mérésével együtt érdemes folytatni, és ha a hatásokat szét kell választani, a két változtatást külön kell kipróbálni.
 
 </Reveal>
 
 </ExamExample>
+
+### IDEAL-modell és QIP
+
+Az **IDEAL-modell** a SEI szervezeti szintű folyamatfejlesztési programokhoz ajánlott életciklusa. Öt fázisa: Initiating (kezdeményezés: üzleti indok, szponzor, infrastruktúra), Diagnosing (diagnózis: jelenlegi és kívánt állapot, például CMMI-értékeléssel), Establishing (a fejlesztési terv, prioritások és célok rögzítése), Acting (megoldások kidolgozása, pilot, bevezetés) és Learning (tanulás: tapasztalatok elemzése, javaslat a következő körre). Lényegében egy nagyobb léptékű, szervezeti PDCA.
+
+A **QIP** (Quality Improvement Paradigm, Basili) hat lépése: a környezet jellemzése, mérhető célok kitűzése, a megfelelő folyamat kiválasztása, végrehajtás, elemzés, és a tapasztalatok „becsomagolása” újrafelhasználható formába. Két fő eszköze a **GQM-paradigma** (lásd a Folyamatmérés szakaszt) és az **Experience Factory** (EF). Az EF a projektektől elkülönülő szervezeti egység, amely összegyűjti, általánosítja és a projektek számára elérhetővé teszi a tapasztalatokat (becslési modelleket, folyamatleírásokat, hibastatisztikákat). Az EF munkatársai időnként maguk is projektben dolgoznak a saját maguk által leírt eljárások szerint, hogy a csomagolt tapasztalat ne szakadjon el a gyakorlattól.
+
+## Folyamatjellemzők és folyamattípusok
+
+A folyamatokat nemcsak az általuk előállított termékkel, hanem saját jellemzőikkel is értékelhetjük. A fejlesztés célja általában egy-két jellemző javítása.
+
+| Jellemző | Angol | Jelentés |
+| --- | --- | --- |
+| Érthetőség | Understandability | Mennyire explicit és könnyen érthető a folyamatdefiníció |
+| Láthatóság | Visibility | Ad-e a folyamat jól látható, külső szemmel is követhető eredményeket (dokumentumok, mérföldkövek) |
+| Támogathatóság | Supportability | Mennyire támogathatók a tevékenységek eszközökkel (CASE, CI, issue-követő) |
+| Elfogadhatóság | Acceptability | Elfogadják-e és használni tudják-e a fejlesztők |
+| Megbízhatóság | Reliability | Úgy van-e felépítve, hogy a folyamathibák elkerülhetők vagy még a termékhibák előtt elkaphatók legyenek |
+| Robusztusság | Robustness | Folytatható-e váratlan problémák (kivételek) esetén is |
+| Karbantarthatóság | Maintainability | Fejlődhet-e a folyamat a változó szervezeti igényekkel |
+| Gyorsaság | Rapidity | Milyen gyorsan juthatunk el a specifikációtól a kész rendszerig |
+
+A jellemzők között feszültség van. A láthatóság dokumentumokat és ellenőrzési pontokat igényel, ez lassítja a folyamatot (gyorsaság). A gyors, informális folyamat viszont kevésbé látható és kevésbé ismételhető.
+
+### Folyamatosztályozás
+
+A folyamatokat formalitásuk szerint négy csoportba soroljuk:
+
+| Típus | Jellemzés | Hol illik? | Eszköztámogatás |
+| --- | --- | --- | --- |
+| Informális | Nincs szigorúan definiált folyamatmodell; a csapat választja a működését, egyes formális eljárásokat (például konfigurációmenedzsment) használhat | Kis rendszerek, prototípusok, kis csapatok | Általános eszközök |
+| Menedzselt | Definiált folyamatmodell vezérli a fejlesztést: tevékenységek, ütemezés, kapcsolatok | Nagy, hosszú élettartamú rendszerek | Tervezési, ütemezési, konfigurációmenedzsment-eszközök |
+| Módszeres | Egy meghatározott fejlesztési módszert (például rendszerezett OO-elemzés és -tervezés) követnek | Jól ismert alkalmazási területek | Elemző- és tervezőeszközök, modellezőeszközök |
+| Fejlesztésre képes | A folyamatba eleve beépült a fejlesztés célja: van dedikált erőforrás a folyamatfejlesztésre, és a kvantitatív folyamatmérés a folyamat része | Nagy, hosszú élettartamú rendszerek érett szervezetben | Speciális mérési és elemzőeszközök |
+
+A típusok nem egymást kizáró fokozatok: egy szervezet a prototípusokat informálisan, a termékvonalat menedzselt folyamattal fejlesztheti.
+
+## Folyamatelemzés és -modellezés
+
+A folyamatelemzés célja a **tényleges** folyamat megismerése, nem a kézikönyvben leírté. A kettő gyakran eltér: a fejlesztők kerülőutakat használnak, kihagynak lépéseket, vagy le nem írt informális egyeztetésekkel pótolják a hiányosságokat. Az elemzés technikái:
+
+- **Kérdőívek és interjúk.** A résztvevőket megkérdezzük a tényleges munkájukról. A kérdőív gyors, de csak arra kapunk választ, amire rákérdezünk; a nyitott interjú rugalmasabb.
+- **Etnográfiai elemzés.** Megfigyeljük a munkát, ahogy ténylegesen zajlik. Mélyebb képet ad a rejtett gyakorlatokról, de lassú és drága, ezért inkább egy-egy folyamatrész alapos megértésére való.
+- **Publikált modellek és szabványok** kiindulópontként: a CMMI vagy az ISO/IEC 12207 folyamatleírásaihoz hasonlítjuk a helyi gyakorlatot.
+
+Az elemzés eredménye egy **folyamatmodell**: az aktuális folyamat absztrakt, a lényeget kiemelő leírása. A folyamatmodell sosem tükrözi a teljes valóságot, csak az érdekelt felek számára fontos részét. A tipikus elemek:
+
+| Elem | Jelentés |
+| --- | --- |
+| Tevékenység (activity) | Világos célú, be- és kimenettel rendelkező munkaegység, például „specifikáció átvizsgálása” |
+| Folyamat (process) | Összefüggő tevékenységek közös célú halmaza |
+| Termék (deliverable) | Egy tevékenység kézzelfogható kimenete, például terv, tesztjelentés |
+| Feltétel (condition) | Elő- vagy utófeltétel, amelynek teljesülnie kell egy tevékenység előtt vagy után |
+| Szerep (role) | Meghatározott felelősségi kör, például konfigurációmenedzser |
+| Kivétel (exception) | A szokásos menettől eltérő helyzet és kezelése |
+| Kommunikáció | Információcsere szerepek vagy tevékenységek között |
+
+Egy jól leírt folyamatnak minden esetben tartalmaznia kell a **célját**, **bemeneteit és kimeneteit**, **tevékenységeit**, a **felelősségeket, hatásköröket és szükséges kompetenciákat**, az **ellenőrzési pontokat**, valamint a **mértékeket, metrikákat és teljesítményelvárásokat**. A végrehajtás konkrét ideje és költsége viszont nem a folyamatleírás része: az projektenként a tervezéskor dől el.
+
+<Callout kind="figure" title="Ábra helye: Folyamatmodell-részlet szerepekkel és kivétellel">
+
+Egyszerűsített folyamatábra a „változtatási kérelem kezelése” folyamatról: szerepek sávokban (bejelentő, változtatási bizottság, fejlesztő), tevékenységek lekerekített téglalapban, termékek dokumentum-ikonnal, egy előfeltétel a döntés előtt, és egy kivételág („sürgős biztonsági javítás”), amely megkerüli a bizottságot.
+
+</Callout>
+
+### Folyamatkivételek
+
+A valós projektekben rendszeresen előfordulnak olyan helyzetek, amelyeket a folyamatmodell nem ír le: egy kulcsember hirtelen kiesik, biztonsági incidens miatt azonnali javítás kell, átszervezik a szervezetet, vagy a megrendelő sürgős új követelményt hoz. Ezek a **folyamatkivételek**. Minden kivételt nem lehet előre modellezni; ha megpróbáljuk, a modell kezelhetetlenül bonyolult lesz. A gyakorlati megoldás a gyakori kivételek explicit leírása (például „sürgős javítás” útvonal) és a ritkákra a felelős döntési jogkörének rögzítése. A kivételkezelés képessége a folyamat robusztusságának része.
+
+<ExamExample title="Mi kötelező eleme egy folyamatleírásnak?">
+
+Döntsd el, mely elemek szükségesek minden folyamat leírásában a CMMI-szemlélet szerint: a) a folyamat célja; b) bemenetek és kimenetek; c) a végrehajtáshoz szükséges idő; d) felelősségek és kompetenciák; e) ellenőrzési pontok; f) a végrehajtás költsége; g) mértékek és teljesítményelvárások.
+
+<Reveal title="Megoldás">
+
+Szükséges: a), b), d), e), g), és természetesen maguk a tevékenységek. Nem a folyamatleírás része: c) és f). Az idő és a költség az adott projekt tervezésekor, becsléssel dől el, a folyamat ugyanis sokféle méretű projektben futhat. A folyamatleírás azt mondja meg, mit, ki, milyen bemenetből, milyen ellenőrzéssel és milyen mértékek mellett végez.
+
+</Reveal>
+
+</ExamExample>
+
+## Folyamatmérés
+
+A folyamatmérés számszerű adatot ad a folyamatról. Három fő mérési osztály:
+
+| Osztály | Példák |
+| --- | --- |
+| Egy tevékenység vagy folyamat időigénye | Egy tevékenység naptári ideje, a teljes átfutási idő, a review-ra várakozás ideje |
+| Erőforrásigény | Ráfordítás emberórában vagy embernapban, utazási költség, számítógépes erőforrás |
+| Események előfordulásának száma | Átvizsgáláskor talált hibák száma, kért követelményváltozások száma, egy követelményváltozás miatt módosított kódsorok átlagos száma |
+
+A mérés akkor értelmes, ha a folyamat elég stabil és definiált ahhoz, hogy a számok összehasonlíthatók legyenek. Kaotikus folyamatban minden projekt máshogy dolgozik, ezért ugyanaz a mérőszám projektenként mást jelent. Ezért kerül a CMMI-ben a mérés és elemzés (MA) a 2. szintre: a mérést korán el kell kezdeni, de a kvantitatív irányítás csak a 4. szinten jelenik meg.
+
+A gyakorlatban elterjedt folyamatmetrikák:
+
+- **Agilis mutatók.** A sebesség (velocity) a sprintenként befejezett story pointok összege; a burndown diagram a hátralévő munkát, a burn-up diagram az elkészült és a teljes munkamennyiséget mutatja az idő függvényében. Ezek csapaton belüli tervezési eszközök, csapatok közötti összevetésre nem valók.
+- **DORA-mutatók.** A DevOps-kutatásokban négy szállítási teljesítménymutató terjedt el: a telepítési gyakoriság (deployment frequency), a változtatások átfutási ideje a committól az éles futásig (lead time for changes), a szolgáltatás helyreállításának ideje (time to restore service) és a hibát okozó változtatások aránya (change failure rate). Az első kettő a sebességet, a második kettő a stabilitást méri, így egymás ellensúlyai.
+
+### A GQM-paradigma
+
+A **GQM** (Goal–Question–Metric, Basili és Rombach) a mérési program célvezérelt tervezésének módszere. Arra válaszol, hogy **mit** érdemes mérni. Ahelyett, hogy minden elérhető számot összegyűjtenénk, a céltól indulunk lefelé:
+
+1. **Cél (Goal).** Mit akar elérni a szervezet? A cél megnevezi a mérés tárgyát, célját, a minőségi szempontot, a nézőpontot és a környezetet. Sablon: „Elemezzük a [tárgy]-t [cél] céljából [minőségi szempont] tekintetében [nézőpont] szemszögéből [környezet] környezetben.”
+2. **Kérdések (Questions).** Milyen kérdésekre kell választ kapni ahhoz, hogy eldöntsük, közeledünk-e a célhoz? A kérdések a bizonytalan területeket fogalmazzák meg, megírásukhoz folyamatismeret kell.
+3. **Metrikák (Metrics).** Milyen mérésekkel válaszolhatók meg a kérdések? Egy metrika több kérdést is kiszolgálhat.
+
+A GQM fentről lefelé **definiál**, a kiértékelés lentről felfelé **értelmez**: a mért adatokból válaszolunk a kérdésekre, a válaszokból döntünk a cél teljesüléséről.
+
+**Példa.** Cél: elemezzük a hibajavítási folyamatot az átfutási idő csökkentése céljából, a javítás minőségének megőrzése mellett, a fejlesztési vezető szemszögéből, a webáruház-termékcsapatnál.
+
+| Kérdés | Metrika |
+| --- | --- |
+| Q1. Mennyi most a hibajavítás átfutási ideje? | M1: a bejelentés és a lezárás közti idő mediánja és 90. percentilise munkanapban |
+| Q2. Hol várakozik egy hibajegy? | M2: állapotonkénti tartózkodási idő (triázs, fejlesztés, review, teszt); M3: egyszerre nyitott jegyek száma (WIP) |
+| Q3. Romlik-e a javítások minősége? | M4: újranyitott hibajegyek aránya; M5: javításhoz köthető regressziós hibák száma kiadásonként |
+| Q4. Javul-e a helyzet a változtatás után? | M1 és M4 összevetése az alapméréssel, azonos definícióval |
+
+<Callout kind="figure" title="Ábra helye: GQM-fa a hibajavítási átfutási időre">
+
+Háromszintű fa: felül egy cél-doboz, alatta négy kérdés-doboz (Q1–Q4), legalul öt metrika-ovális (M1–M5); a vonalak megmutatják, hogy M1 és M4 két kérdéshez is tartozik; bal oldalon lefelé mutató nyíl „definiálás”, jobb oldalon felfelé mutató nyíl „értelmezés” felirattal.
+
+</Callout>
+
+A GQM ajánlott módszer, de egyetlen modell sem írja elő kötelezően. A CMMI a mérés és elemzés folyamatterületén azt várja el, hogy a mérési célok az információigényekből és a szervezeti célokból származzanak; hogy ezt GQM-mel vagy más módszerrel érjük el, a szervezet döntése.
+
+## Metrikák fajtái
+
+A **metrika** (mérőszám) objektíven mérhető, számszerű mennyiség, amelynek rögzített a skálája és mértékegysége, a mérési módszere és az értelmezése. Ezek nélkül a szám nem hasonlítható össze két mérés között. A forráskódra vonatkozó metrikákat leggyakrabban statikus elemzéssel, automatikusan számoljuk.
+
+A metrikák szintjei: forráskód-metrikák, tesztelési metrikák (például lefedettség, talált hibák), futásidejű metrikák (válaszidő, kihasználtság), a fejlesztési folyamatra vonatkozó metrikák, és a teljes működésre vonatkozó (üzleti) metrikák.
+
+A mérés tárgya szerint háromféle metrikát különböztetünk meg:
+
+| Típus | Mit mér? | Példa |
+| --- | --- | --- |
+| Termékmetrika | A szoftvertermék vagy egy munkatermék jellemzőjét | Kódsorszám, ciklomatikus komplexitás, funkciópontszám, hibasűrűség |
+| Folyamatmetrika | A terméket előállító folyamat jellemzőjét | Tervezéssel eltöltött idő, a tesztelésben talált súlyos hibák száma, átfutási idő |
+| Erőforrásmetrika | A folyamatot végrehajtó erőforrások jellemzőjét | Fejlesztői tapasztalat az adott programnyelvben, csapatméret, eszközök költsége |
+
+További megkülönböztetések:
+
+- **Közvetlen és származtatott metrika.** A közvetlen metrika egyetlen attribútumot mér közvetlenül, más mérésre nem épül (kódsorszám, talált hibák száma, ráfordított órák). A származtatott metrika más metrikákból számolt érték (hibasűrűség = hibák száma / ezer kódsor; termelékenység = méret / ráfordítás).
+- **Belső és külső attribútum.** A belső attribútum maga a termék vizsgálatával mérhető (méret, komplexitás, csatolás). A külső attribútum, például a karbantarthatóság, a megbízhatóság vagy a használhatóság, csak a használat során vagy közvetve mérhető. A termékmetrikák feltevése, hogy a mérhető belső attribútumok összefüggenek a fontos külső attribútumokkal. Ezt az összefüggést adatokkal kell igazolni, nem elég feltételezni.
+- **Kontroll- és prediktív mutató.** A **kontrollmutató** (control metric) a folyamat irányítását támogatja: jellemzően folyamatmetrika, például a hibajavítás átlagos ráfordítása és ideje. A **prediktív mutató** (predictor metric) a termék egy jellemzőjének előrejelzésére szolgál: jellemzően termékmetrika, például a ciklomatikus komplexitásból a karbantartási ráfordításra vagy a hibára való hajlamra következtetünk. Mindkettő befolyásolja a vezetői döntéseket.
+- **Statikus és dinamikus termékmetrika.** A statikus metrika a rendszer reprezentációjából (kód, terv) számolható, a dinamikus metrikát futás közben mérjük (válaszidő, meghibásodások száma).
+- **Objektív és szubjektív metrika.** A szubjektív metrika (például szakértői becslés egy skálán, a story point) korlátai ismeretében hasznos lehet, ha nincs objektív alternatíva.
+
+A mérési skála meghatározza, milyen műveletek értelmesek az adaton. Névleges (nominális) skálán csak egyezést vizsgálunk (hibatípus), sorrendi (ordinális) skálán rendezést is (súlyossági kategória), intervallumskálán különbséget (naptári dátum), arányskálán arányt is (kódsorszám, idő). Két súlyossági kategória „átlaga” értelmetlen.
+
+### Mire használjuk a metrikákat?
+
+- **Becslés támogatására.** Korábbi projektek specifikációjának mérhető elemeiből (követelmények, funkciók), eredményeinek mérhető értékeiből (bonyolultság, minőség) és ráfordításából becslő modellt paraméterezünk vagy tanítunk. Erre a modellre adjuk be az új feladat specifikációját, és ez adja a becslést. A COCOMO-szerű modellek így kalibrálhatók saját adatokra.
+- **Minőségértékelésre.** Hol lehet hiba a szoftverben, melyik részét érdemes átalakítani, mennyire lesz karbantartható. A metrika relatív összehasonlításra való, nem abszolút mérce.
+- **Célzott ellenőrzésre.** Az automatikusan számolt értékek kijelölik, hova érdemes a code review vagy a tesztelés figyelmét fordítani.
+
+<Callout kind="figure" title="Ábra helye: Metrikák a becslés támogatásában">
+
+Bal oldalon három adatforrás-doboz (korábbi projektek specifikációjának mérhető elemei, eredményeinek mérhető értékei, mérhető ráfordítása), nyíl a középső „Becslő módszer: paraméterezés, tanítás” dobozba, onnan a „Becslő modell” dobozba; felülről az új feladat specifikációja érkezik a modellbe, alul a kimenet: „Becslés”.
+
+</Callout>
+
+## Konkrét termékmetrikák kiszámítása
+
+A strukturális metrikák a kód felépítéséből (vezérlési szerkezet, hívások, függőségek), a szótár alapú metrikák a kódban előforduló műveletekből és operandusokból indulnak ki.
+
+### Kódsorszám (LOC)
+
+A **kódsorszám** (lines of code, LOC) a legegyszerűbb méretmetrika, de több változata van, ezért mindig meg kell mondani, melyiket használjuk:
+
+| Változat | Mit számol? |
+| --- | --- |
+| Fizikai sorok (LOC) | A forrásfájl összes sora, üres és megjegyzéssor is |
+| Nem üres, nem megjegyzés sorok (NCLOC, SLOC) | Azok a sorok, amelyeken kód áll; a kódot és megjegyzést is tartalmazó sor kódsornak számít |
+| Megjegyzéssorok (CLOC) | Azok a sorok, amelyeken megjegyzés áll |
+| Logikai sorok (LLOC) | Utasítások száma, a tördeléstől függetlenül |
+
+A **megjegyzés–kód arány** (comment to code ratio) a megjegyzéssorok és a kódsorok hányadosa; egyes szervezetek minimumot írnak elő rá. A LOC nyelvfüggő (ugyanaz a funkció Javában több sor, mint Pythonban), tördelésfüggő, és nem méri a funkcionalitást. Termelékenységi mutatóként félrevezető: a tömör, újrafelhasznált kódot bünteti, a másolást jutalmazza. Nyelvfüggetlen méretmérésre a funkciópont-alapú módszerek (például COSMIC) valók.
+
+### Ciklomatikus komplexitás
+
+A **vezérlési folyamgráf** (control flow graph) irányított gráf: a csomópontok utasítások vagy utasításblokkok, az élek a köztük lehetséges vezérlésátadások. Az alábbi euklideszi algoritmusban a ciklusfeltétel és az elágazás két döntési pontot ad.
+
+```java
+while (a != b) {
+  if (a > b) {
+    a = a - b;
+  } else {
+    b = b - a;
+  }
+}
+return a;
+```
+
+A **ciklomatikus komplexitás** (McCabe, 1976) a gráfban lévő lineárisan független utak száma:
+
+$$
+M = E - N + 2P
+$$
+
+ahol $E$ az élek, $N$ a csomópontok száma, $P$ az összefüggő komponensek száma (egy függvénynél $P = 1$, ezért a dián $M = E - N + 2$ szerepel). Két ekvivalens számolási mód: kétirányú döntések esetén $M$ = döntési pontok száma + 1; síkba rajzolt gráfnál $M$ = a gráf által határolt tartományok száma, a külső tartományt is beleszámolva.
+
+A példa gráfjában a kezdő- és végpontot is csomópontnak véve $N = 9$ csomópont (kezdőpont, ciklus-összefutás, ciklusfeltétel, elágazás, két értékadás, elágazás-összefutás, return, végpont) és $E = 10$ él van, így $M = 10 - 9 + 2 = 3$. A döntési pontok száma 2 (while, if), tehát $M = 2 + 1 = 3$ is adódik.
+
+<Callout kind="figure" title="Ábra helye: Vezérlési folyamgráf és ciklomatikus komplexitás">
+
+A fenti euklideszi algoritmus UML-aktivitásszerű vezérlési gráfja: kezdőpont, összefutó rombusz, a [a == b] ág a return a csomópontra, a [a != b] ág egy újabb döntésre, ahonnan [a > b] és [a ≤ b] vezet a két értékadáshoz, majd összefutás és visszaél a ciklus elejére; mellette szövegbuborék: M = E − N + 2.
+
+</Callout>
+
+Értelmezés:
+
+- $M$ a bázisút-teszteléshez szükséges tesztesetek száma: ennyi független út fedi le a gráf összes élét lineáris kombinációként. Ezért $M$ felső korlátja az ághibák lefedéséhez szükséges tesztek számának.
+- A gyakori ökölszabály szerint egy függvény $M$ értéke legfeljebb 10 legyen; fölötte a kódot érdemes felbontani.
+- Összetett logikai feltételnél (`&&`, `||`) a statikus elemzők többsége minden rövidzáras operátort külön döntésnek számol. Ha a feltételt egyetlen döntési csomópontként rajzoljuk, eggyel kisebb értéket kapunk. A számolási konvenciót ezért mindig rögzíteni kell.
+- A `switch` minden `case` ága egy döntésnek számít.
+
+### Egyéb strukturális metrikák
+
+- **Legmélyebb beágyazás** (max nesting): a legmélyebben egymásba ágyazott vezérlési szerkezetek száma. A struktúrát méri, nem a végrehajtást.
+- **Csomósodás** (knots): az egymást keresztező vezérlésátadások (párhuzamos ágak) száma, jellemzően ugrások miatt.
+- **Fan-in és fan-out.** Egy függvény vagy modul **fan-in** értéke azon függvények száma, amelyek őt hívják; **fan-out** értéke azon függvények száma, amelyeket ő hív. A magas fan-in azt jelzi, hogy egy változtatás sok helyre hat ki; a magas fan-out bonyolult, sok függőségű vezérlő logikára utal. Henry és Kafura információáramlási komplexitása ezekből számol: hossz × (fan-in × fan-out)².
+- **Csatolás és kohézió.** A csatolás (coupling) a modulok közötti függőség erőssége, a kohézió (cohesion) egy modulon belüli elemek összetartozása; a jó felépítés laza csatolást és erős kohéziót mutat. A csatolási kapcsolat lehet **strukturális** (statikus elemzésből: változóelérés, hívás, öröklődés), **dinamikus** (futás közbeni üzenetküldés, dinamikus kötés), **szemantikus** (a kód mint szótár: hasonló azonosítók, megjegyzések, felépítés) és **logikai** (mely fájlok változtak együtt a verziókezelő története szerint).
+
+Az értékeket függvény- vagy modulszinten számoljuk, és összesítve értékeljük: maximum, átlag, illetve a 90. percentilis (az értékek 90%-a ez alatt van). Ez utóbbi a kiugró függvények jelenlétét jobban mutatja, mint az átlag.
+
+Objektumorientált kódra a **CK-metrikák** (Chidamber és Kemerer) terjedtek el:
+
+| Metrika | Jelentés |
+| --- | --- |
+| WMC (Weighted Methods per Class) | Az osztály metódusainak súlyozott összege, a súly gyakran a metódus ciklomatikus komplexitása |
+| DIT (Depth of Inheritance Tree) | Az osztály mélysége az öröklődési fában |
+| NOC (Number of Children) | Az osztály közvetlen leszármazottainak száma |
+| CBO (Coupling Between Object classes) | Hány másik osztályhoz csatolódik az osztály |
+| RFC (Response For a Class) | Az osztály egy üzenetére potenciálisan végrehajtódó metódusok száma |
+| LCOM (Lack of Cohesion in Methods) | A kohézió hiánya: mennyire használnak a metódusok közös attribútumokat |
+
+### Halstead-metrikák
+
+A Halstead-féle szótár alapú módszer a programot nyelvként kezeli: a „szavak” a műveletek (operátorok), illetve a változók és konstansok (operandusok). Jelölések: $n_1$ az egyedi operátorok, $n_2$ az egyedi operandusok száma; $N_1$ az operátorok, $N_2$ az operandusok összes előfordulása.
+
+| Mérték | Képlet |
+| --- | --- |
+| Szótár mérete (vocabulary) | $n = n_1 + n_2$ |
+| Hossz (length) | $N = N_1 + N_2$ |
+| Volumen, a program „entrópiája” (volume) | $V = N \cdot \log_2 n$ |
+| Nehézség (difficulty) | $D = \frac{n_1}{2} \cdot \frac{N_2}{n_2}$ |
+| Ráfordítás, a megértés és továbbfejlesztés igénye (effort) | $E = D \cdot V$ |
+| Becsült hibaszám | $V$-vel arányos, a gyakran idézett alak $B \approx V / 3000$ |
+
+A konstansok nyelv- és területfüggők, ezért a becslések csak kalibrálás után használhatók. A számolás előtt rögzíteni kell, mi számít operátornak (a példában az értékadás, az aritmetikai műveletek és az utasításlezáró pontosvessző).
+
+```c
+z = x + y;
+w = z * x;
+```
+
+Operátorok: `=` (2), `+` (1), `*` (1), `;` (2), tehát $n_1 = 4$, $N_1 = 6$. Operandusok: `z` (2), `x` (2), `y` (1), `w` (1), tehát $n_2 = 4$, $N_2 = 6$. Ebből $n = 8$, $N = 12$, $V = 12 \cdot \log_2 8 = 36$, $D = \frac{4}{2}\cdot\frac{6}{4} = 3$ és $E = 3 \cdot 36 = 108$.
+
+## Mérési adatok kiértékelése
+
+A metrika önmagában szám; tudássá az elemzés teszi. A vizuális adatelemzés négy célja: modellt alkotni a rendszer működéséről, a modellt adatokkal validálni, a modell paramétereit megbecsülni, és kiértékelni, hogy a rendszer teljesíti-e a követelményeket.
+
+A mérési adatokat táblázatban kezeljük: egy sor egy mérés vagy modellelem, egy oszlop egy tulajdonság (az R és Python dataframe-je is így működik). A változók típusa meghatározza a használható statisztikát:
+
+| Változótípus | Altípus | Jellemző | Példa |
+| --- | --- | --- | --- |
+| Numerikus | Folytonos | Mért érték, egy tartományon belül adott pontossággal bármit felvehet | Válaszidő, átlaghőmérséklet |
+| Numerikus | Diszkrét | Számolt érték, véges sok lehetséges érték | Talált hibák száma, előadáson ülők száma |
+| Kategorikus | Ordinális | Az értékek teljesen rendezhetők, de aritmetika nem értelmezhető | Hibasúlyosság, szállodai csillagok |
+| Kategorikus | Nominális | Csak megkülönböztetés, rendezés sincs | Modul neve, nem, telefonszám |
+
+### Középérték és szóródás
+
+A **várható érték** $\mu = E(X)$ az átlagos viselkedés, a **szórás** $\sigma = \sqrt{E\left((X-\mu)^2\right)}$ az eltérések mértéke. Az eloszlásfüggvény $F(x) = P(X \le x)$ (cumulative distribution function, CDF) megadja, mekkora eséllyel nem nagyobb egy megfigyelés egy adott értéknél; a sűrűségfüggvény (PDF) azt, hogy milyen gyakran esnek értékek egy intervallumba. Ezeket a valóságban jellemzően nem ismerjük, ezért a mintából tapasztalati közelítést (hisztogram, tapasztalati eloszlás) készítünk.
+
+- A **medián** a sorba rendezett adatok középső eleme; páros elemszámnál a két középső érték átlaga.
+- A **módusz** a leggyakoribb érték; több is lehet.
+- Az $n$-edik **percentilisnél** az értékek $n$%-a nem nagyobb. A kvartilisek: $Q_1$ a 25., $Q_2$ az 50. (medián), $Q_3$ a 75. percentilis. Az interkvartilis terjedelem $IQR = Q_3 - Q_1$.
+
+Példa: a $\lbrace 3, 4, 4, 5, 5, 6, 10, 20\rbrace$ halmazban a 25. percentilis 4, az 50. percentilis 5, a 75. percentilis 6.
+
+A **boxplot** (doboz-bajusz ábra) öt jellemzővel írja le az eloszlást. A doboz $Q_1$-től $Q_3$-ig tart, benne a medián vonala, és a megfigyelések felét tartalmazza. A bajuszok a $Q_1 - 1{,}5 \cdot IQR$ és $Q_3 + 1{,}5 \cdot IQR$ határig (vagy a legkisebb, illetve legnagyobb megfigyelésig) nyúlnak; az ezeken kívüli pontok a kiugró értékek (outlierek). Normális eloszlásnál a ±1,5 IQR-es határ nagyjából ±3σ-nak felel meg. A boxplot absztrakció: két eltérő alakú eloszlásnak (például kétcsúcsúnak és egycsúcsúnak) lehet azonos boxplotja, ezért érdemes hisztogrammal együtt nézni.
+
+<Callout kind="figure" title="Ábra helye: A boxplot részei">
+
+Egy függőleges boxplot feliratokkal: medián vonala a dobozban, Q1 a doboz alja, Q3 a teteje, felső bajusz végén „Q3 + 1,5·IQR (vagy max.)”, alsó végén „Q1 − 1,5·IQR (vagy min.)”, a bajuszon kívül pontokként a kiugró értékek; mellette ugyanazon adatok hisztogramja.
+
+</Callout>
+
+A medián **robusztus**, az átlag nem. Vegyünk 1000 válaszidő-mérést, egyenletes eloszlással 1 és 5 ms között: az átlag és a medián is kb. 3 ms. Egyetlen hibás, 20 s-os mérési pont hozzáadása után a medián kb. 3,02 ms marad, az átlag viszont $(20\,000 + 1000 \cdot 3) / 1001 \approx 23$ ms-ra ugrik. Ezért a válaszidőt és az átfutási időt mediánnal és percentilisekkel jellemezzük.
+
+<Callout kind="figure" title="Ábra helye: Medián és átlag egy kiugró érték után">
+
+Három párhuzamos számegyenes: a válaszidők sávja 3 ± 2 ms-nál és egy távoli, 20 s-os hibás pont; alatta a medián pontja, amely alig mozdul (3,02 ms, „robusztus”), és az átlag pontja, amely kb. 23 ms-ra ugrik („nem robusztus”).
+
+</Callout>
+
+### Korreláció és összefüggés
+
+Két változó lineáris kapcsolatát a korrelációs együttható méri:
+
+$$
+r = \frac{E(XY) - E(X)\,E(Y)}{D(X)\,D(Y)}
+$$
+
+Értéke −1 és 1 között van; függvényszerű lineáris kapcsolatnál −1 vagy 1 közeli. Ha a két változó független, a korreláció 0, de fordítva nem igaz: a nulla korreláció csak a lineáris kapcsolat hiányát jelzi. A korreláció nem okság: két metrika együtt mozoghat egy harmadik, közös ok miatt.
+
+Az **Anscombe-négyes** négy adathalmaza azonos átlagú ($x$ átlaga 9, $y$ átlaga kb. 7,5), azonos szóródású, korrelációja kb. 0,816, és ugyanaz rájuk illesztett regressziós egyenes is. Ábrázolva mégis teljesen eltérnek: az egyik valóban lineáris, a másik görbe, a harmadikat egy kiugró pont torzítja, a negyediket egyetlen távoli pont „hozza létre”. Tanulság: azonos összegző statisztika nem jelent azonos eloszlást, ezért az adatot mindig ábrázolni kell. A „same stats, different graphs” kísérletek ugyanezt mutatják akár egy dinoszaurusz alakú ponthalmazzal. A vizualizáció okot is feltárhat: John Snow 1854-ben a londoni kolerás esetek térképre rajzolásával azonosította a fertőzött kutat.
+
+<Callout kind="figure" title="Ábra helye: Anscombe-négyes">
+
+Négy kis szórásdiagram 2×2 rácsban, mindegyiken ugyanaz a ráillesztett egyenes; mellettük a közös statisztikák (átlagok, korreláció kb. 0,816), és felirat: „azonos statisztika, eltérő eloszlás”.
+
+</Callout>
+
+**Példa: terhelés és kihasználtság.** Egy szerver CPU-kihasználtságát a terhelés (kérések száma) függvényében mérve kis és közepes terhelésnél nagyjából lineáris kapcsolat látszik. A nagy kihasználtságú kiugró pontok háttérműveletekre utalhatnak, és a lineáris trendtől is vannak eltérések. Nagy terhelésnél a működés már nem jósolható: a boxplotok szétszélesednek. A teljes tartományra számolt egyetlen korrelációs érték vagy lineáris modell ezt elrejtené, és a kis terhelésen kapott modellt nem szabad a nagy terhelésre extrapolálni. A kérdés az is, hogy a megfigyelt változók közül melyik melyikre hat, és van-e rejtett közös ok.
+
+<Callout kind="figure" title="Ábra helye: Terhelés és kihasználtság">
+
+Szórásdiagram és terhelésszintenkénti boxplotok: vízszintes tengelyen a terhelés, függőlegesen a CPU-kihasználtság; zöld szaggatott vonal a lineáris szakaszon, sárga keret a kiugró pontokon („háttérműveletek?”), piros keret a nagy terhelésű, szétszóródó tartományon („nem jósolható működés”).
+
+</Callout>
+
+## Mérési buktatók
+
+A mérés akkor árt, ha rossz mutatót választunk, vagy a mutatót célként kezeljük.
+
+- **Goodhart-törvény.** Ha egy mérőszámból cél lesz, megszűnik jó mérőszámnak lenni. Ha a csapatot a sebesség (velocity) növelésével értékelik, a story pointok becslése felfelé kúszik, a tényleges teljesítmény nem változik. Ha a lefedettség kötelező küszöb, megjelennek az ellenőrzés nélküli, csak lefedettséget növelő tesztek.
+- **Rossz mutató.** A LOC/nap nem termelékenység; a lezárt jegyek száma nem teljesítmény, ha a jegyek mérete eltér. Az emberek által lezárt jegyek alapján egyéni rangsort készíteni, miközben eltérő méretű feladatokat vállalnak, félrevezető és demotiváló.
+- **Cél nélküli mérés.** Ha mindent mérünk, ami elérhető, sok adat lesz és kevés döntés. A GQM pont ezt előzi meg.
+- **Inkonzisztens definíció.** Átlag és medián, vagy két eltérően definiált alapmérés közvetlen összevetése hamis következtetéshez vezet.
+- **Kis minta, egyszerre több változtatás.** Néhány megfigyelés jelezhet javulást, de nem bizonyít. Több egyidejű változtatás külön hatása külön vizsgálat nélkül nem állapítható meg.
+- **Ellensúlyozó mutató hiánya.** A gyorsítás elrejtheti a minőség romlását, ha csak az egyik oldalt mérjük.
+- **Abszolút mérceként használt relatív metrika.** A komplexitás- és méretmetrikák összehasonlításra valók, nincs olyan küszöb, amely minden kódra igaz.
+- **Szűk sikerkritérium.** A határidő, a költségkeret és a terjedelem tartása (on time, on budget, on scope) nem elég: egy projekt ezek teljesítése mellett is lehet sikertelen (Iridium: időben elkészült, de a 3000 dolláros telefon nem kellett a piacnak), és túllépésük mellett is sikeres (Titanic-film: dupla költség, mégis óriási bevétel). A minőség, a karbantarthatóság és az üzleti hatás is a siker része.
+
+<ExamExample title="Mi a hiba ebben a mérési programban?">
+
+Egy cég vezetése a fejlesztők termelékenységét a napi új kódsorok számával és a lezárt hibajegyek számával méri, és a legjobb 10%-ot jutalmazza. Három hónap alatt a napi kódsorszám 40%-kal, a lezárt jegyek száma 30%-kal nőtt, az ügyfelek által bejelentett hibák száma viszont megduplázódott. A vezetés a programot sikeresnek tartja. Milyen mérési hibákat követtek el, és mit javasolsz helyette?
+
+<Reveal title="Megoldás">
+
+1. **Rossz mutató.** A LOC nem termelékenység: a másolt, terjengős kódot jutalmazza, a refaktorálást és az újrafelhasználást bünteti. A lezárt jegyek száma jegyméret nélkül nem összehasonlítható; jegyek feldarabolásával könnyen növelhető.
+2. **Goodhart-hatás.** A mutatóból cél lett, ezért a fejlesztők a mutatóra optimalizáltak, nem a minőségre.
+3. **Ellensúlyozó mutató hiánya.** A minőségi oldalt senki nem figyelte, pedig a duplázódott ügyfélhiba pont ezt jelzi.
+4. **Egyéni rangsorolás** csapatmunkában: rontja az együttműködést (review, segítségnyújtás nem „termel” jegyet).
+5. **Cél nélküli mérés.** Nem volt GQM-szerű levezetés az üzleti célból.
+
+Javaslat: üzleti célból induló GQM (például „gyorsabb és megbízható szállítás”), csapatszintű folyamatmetrikák (átfutási idő mediánja, telepítési gyakoriság) ellensúlyozó minőségi mutatóval (hibát okozó változtatások aránya, ügyfélhibák száma), és a metrikák fejlesztési, nem jutalmazási célú használata.
+
+</Reveal>
+
+</ExamExample>
+
+## A CMMI folyamatfejlesztési keretrendszer
+
+A **CMMI** (Capability Maturity Model Integration) a Carnegie Mellon Egyetem SEI intézetében kidolgozott folyamatfejlesztési és -értékelési modellcsalád. A korábbi, külön fejlesztett modelleket (a szoftveres SW-CMM-et, a rendszermérnöki és az integrált termékfejlesztési modellt) egyesítette. A fejlesztő szervezetekre vonatkozó változat a **CMMI for Development (CMMI-DEV)**, ennek 1.3-as verziója (2010) a tárgy hivatkozási alapja. (Később megjelent a CMMI V2.0 és V3.0 is, eltérő szerkezettel; az alábbi nevek és számok az 1.3-as verzióra érvényesek.)
+
+A CMMI azt írja le, **mit** kell elérnie egy érett folyamatnak, nem azt, **hogyan**. Nem ír elő életciklusmodellt (vízesés, iteratív, agilis egyaránt megfelel), konkrét eszközt (például SVN-t), becslési módszert (COSMIC, funkciópont), dokumentációs jelölést (UML, RUP-sablon) vagy mérési módszert (GQM). Ezért agilis szervezetek is alkalmazhatják, és együtt használható az ISO 9001-gyel, az Automotive SPICE-szal vagy a tesztelési TMMi-vel is.
+
+### Folyamatterületek, célok és gyakorlatok
+
+A CMMI-DEV 1.3 **22 folyamatterületet** (process area, PA) tartalmaz. Egy folyamatterület egymással összefüggő gyakorlatok csoportja, amelyek együttes végrehajtása egy fontos célt szolgál. A modell elemei három csoportba tartoznak:
+
+| Elem | Szerep | Mi tartozik ide? |
+| --- | --- | --- |
+| Kötelező (required) | Ezek teljesülését vizsgálja az értékelés | **Sajátos célok** (specific goal, SG) és **általános célok** (generic goal, GG) |
+| Elvárt (expected) | A célok elérésének tipikus útja; helyettük egyenértékű alternatív gyakorlat is elfogadható | **Sajátos gyakorlatok** (specific practice, SP) és **általános gyakorlatok** (generic practice, GP) |
+| Tájékoztató (informative) | Segítség a megértéshez | Algyakorlatok, példa munkatermékek, magyarázatok |
+
+A **sajátos cél** egy adott folyamatterület egyedi jellemzője (például a követelménymenedzsmentben: a követelmények kezelése, ide tartozik a kétirányú követhetőség). Az **általános cél** minden folyamatterületre ugyanaz, és a folyamat **intézményesülését** írja le, vagyis azt, hogy a folyamat mennyire beépült a szervezet működésébe:
+
+- **GG1** Sajátos célok elérése: a munkát elvégzik.
+- **GG2** Menedzselt folyamat intézményesítése: van szervezeti szabályzat, terv, erőforrás, felelős, képzés, a munkatermékek konfigurációkezelés alatt állnak, az érintetteket bevonják, a folyamatot követik és irányítják, a betartását objektíven ellenőrzik, és a felső vezetés áttekinti.
+- **GG3** Definiált folyamat intézményesítése: a folyamat a szervezeti szabványfolyamatból testreszabott, és a tapasztalatokat visszagyűjtik a szervezeti folyamatvagyonba.
+
+A folyamatterületek négy kategóriába sorolhatók: folyamatmenedzsment, projektmenedzsment, fejlesztés (engineering) és támogatás.
+
+| Érettségi szint | Folyamatterület (rövidítés) | Kategória |
+| --- | --- | --- |
+| 2 | Követelménymenedzsment (REQM) | Projektmenedzsment |
+| 2 | Projekttervezés (PP) | Projektmenedzsment |
+| 2 | Projektkövetés és -irányítás (PMC) | Projektmenedzsment |
+| 2 | Beszállítói megállapodások menedzsmentje (SAM) | Projektmenedzsment |
+| 2 | Mérés és elemzés (MA) | Támogatás |
+| 2 | Folyamat- és termékminőség-biztosítás (PPQA) | Támogatás |
+| 2 | Konfigurációmenedzsment (CM) | Támogatás |
+| 3 | Követelményfejlesztés (RD) | Fejlesztés |
+| 3 | Műszaki megoldás (TS) | Fejlesztés |
+| 3 | Termékintegráció (PI) | Fejlesztés |
+| 3 | Verifikáció (VER) | Fejlesztés |
+| 3 | Validáció (VAL) | Fejlesztés |
+| 3 | Szervezeti folyamatfókusz (OPF) | Folyamatmenedzsment |
+| 3 | Szervezeti folyamatdefiníció (OPD) | Folyamatmenedzsment |
+| 3 | Szervezeti képzés (OT) | Folyamatmenedzsment |
+| 3 | Integrált projektmenedzsment (IPM) | Projektmenedzsment |
+| 3 | Kockázatmenedzsment (RSKM) | Projektmenedzsment |
+| 3 | Döntéselemzés és -meghozatal (DAR) | Támogatás |
+| 4 | Szervezeti folyamatteljesítmény (OPP) | Folyamatmenedzsment |
+| 4 | Kvantitatív projektmenedzsment (QPM) | Projektmenedzsment |
+| 5 | Szervezeti teljesítménymenedzsment (OPM) | Folyamatmenedzsment |
+| 5 | Okelemzés és megoldás (CAR) | Támogatás |
+
+Néhány következmény: a mérés (MA) és a konfigurációmenedzsment (CM) már a 2. szinten kötelező; minden fejlesztési (engineering) folyamatterület a 3. szinten jelenik meg, a tervezés a műszaki megoldás (TS), a tesztelés a verifikáció (VER) és validáció (VAL) része; a kockázatmenedzsment (RSKM) 3. szintű. A CMMI a tesztelési technikák közül csak az átvizsgálást (peer review) nevesíti, a VER folyamatterületen belül.
+
+### Szakaszos ábrázolás: érettségi szintek
+
+A **szakaszos ábrázolás** (staged representation) a szervezet egészét egy ötfokú **érettségi** skálán értékeli. Egy **érettségi szint** (maturity level, ML) a folyamatterületek előre meghatározott halmazán elért fejlettség: a szint akkor teljesül, ha a hozzá és az alacsonyabb szintekhez rendelt összes folyamatterület minden célja teljesül. Szintet kihagyni nem lehet, mert minden szint az előzőre épít.
+
+| Szint | Név (CMMI-DEV 1.3) | Jellemzés |
+| --- | --- | --- |
+| 1 | Kezdeti (Initial) | A folyamatok ad hoc jellegűek és kaotikusak. A siker az egyes emberek kompetenciáján és „hősiességén” múlik, nem a bevált folyamatokon. Gyakori a túlvállalás, válságban elhagyják a folyamatot, a korábbi sikerek nem ismételhetők. |
+| 2 | Menedzselt (Managed) | A projektek folyamatait tervezik és a szabályzat szerint hajtják végre, követik, irányítják és felülvizsgálják. A projektmenedzsment-folyamatokat megértették, dokumentálták és alkalmazzák, így a bevált gyakorlat stresszhelyzetben is megmarad, és a sikerek ismételhetők. A fegyelem projektszintű: projektenként eltérhet a működés. |
+| 3 | Definiált (Defined) | A szervezetnek szabványos folyamatkészlete van, amelyet eljárások, szabványok, eszközök és módszerek írnak le. A projektek ebből testreszabási útmutató szerint alakítják ki a saját folyamatukat, ezért a szervezeten belül egységes a működés. A folyamatok proaktívak. |
+| 4 | Kvantitatívan menedzselt (Quantitatively Managed) | A szervezet és a projektek mennyiségi célokat tűznek ki a minőségre és a folyamatteljesítményre, és statisztikai módszerekkel irányítják a kiválasztott alfolyamatokat. A folyamatteljesítmény előre jelezhető; a variabilitás különleges okait felismerik és kezelik. |
+| 5 | Optimalizáló (Optimizing) | A szervezet a teljesítmény mennyiségi megértése alapján folyamatosan fejleszti a folyamatait, inkrementális és innovatív változtatásokkal. Megértik a hibák és a variabilitás közönséges okait, és célzottan szüntetik meg őket. |
+
+<Callout kind="figure" title="Ábra helye: A CMMI szakaszos ábrázolásának lépcsője">
+
+Ötfokú lépcső alulról felfelé (1 Kezdeti, 2 Menedzselt, 3 Definiált, 4 Kvantitatívan menedzselt, 5 Optimalizáló), minden foknál a kulcsszó (ad hoc, projektfegyelem, szervezeti szabvány, statisztikai irányítás, folyamatos fejlesztés) és a szint új folyamatterületeinek rövidítései; a lépcső mellett felfelé mutató nyíl „csökkenő kockázat, növekvő előrejelezhetőség” felirattal.
+
+</Callout>
+
+A szintneveket a modell verziójával együtt kell használni. A régebbi **SW-CMM** öt szintje Initial, Repeatable, Defined, Managed és Optimizing volt; a „Managed” ott a 4., a CMMI-DEV 1.3-ban a 2. szint neve.
+
+### Folytonos ábrázolás: képességi szintek
+
+A **folytonos ábrázolás** (continuous representation) nem a szervezet egészét, hanem egyenként a kiválasztott folyamatterületeket értékeli. Egy folyamatterület **képességi szintje** (capability level, CL) azt mutatja, mennyire fejlett és intézményesült az adott folyamat. A CMMI-DEV 1.3-ban négy képességi szint van:
+
+| Szint | Név | Jelentés |
+| --- | --- | --- |
+| 0 | Nem teljes (Incomplete) | A folyamatot nem vagy csak részben hajtják végre; legalább egy sajátos cél nem teljesül |
+| 1 | Végrehajtott (Performed) | A sajátos célok teljesülnek, a munkát elvégzik (GG1), de nincs intézményesítve |
+| 2 | Menedzselt (Managed) | A végrehajtott folyamatot tervezik, szabályzat szerint, erőforrással, felelőssel, követéssel és ellenőrzéssel hajtják végre (GG2) |
+| 3 | Definiált (Defined) | A menedzselt folyamat a szervezeti szabványfolyamatból testreszabott, és tapasztalatokkal gazdagítja a szervezeti folyamatvagyont (GG3) |
+
+A korábbi (1.1 és 1.2) verziókban volt CL4 (kvantitatívan menedzselt) és CL5 (optimalizáló) is; ezeket az 1.3 megszüntette, a kvantitatív irányítást és az optimalizálást a 4. és 5. érettségi szint folyamatterületei (OPP, QPM, OPM, CAR) hordozzák.
+
+Az értékelés eredménye **képességprofil**: folyamatterületenként egy oszlop a megállapított szinttel. A szervezet **célprofilt** is meghatározhat, és a két profil különbsége mutatja a fejlesztendő területeket. A folytonos ábrázolás előnye, hogy a szervezet a saját üzleti igényeinek megfelelő folyamatokat választhatja ki és fejlesztheti.
+
+<Callout kind="figure" title="Ábra helye: Képességprofil és célprofil">
+
+Oszlopdiagram: vízszintes tengelyen hét folyamatterület (REQM, PP, PMC, SAM, MA, PPQA, CM), függőlegesen a 0–3 képességi szint; teli oszlopok a megállapított profil, szaggatott vonal a célprofil (mindenhol CL2), és a CM oszlop kiemelve, mert csak CL1.
+
+</Callout>
+
+### A két ábrázolás kapcsolata
+
+A két ábrázolás ugyanazokat a folyamatterületeket és célokat használja, ezért átjárható. Az **ekvivalens szakaszolás** (equivalent staging) megadja, milyen képességprofil felel meg egy érettségi szintnek:
+
+| Érettségi szint | Szükséges képességprofil |
+| --- | --- |
+| ML2 | A 2. szintű folyamatterületek mind legalább CL2 |
+| ML3 | A 2. és 3. szintű folyamatterületek mind CL3 |
+| ML4 | A 2–4. szintű folyamatterületek mind CL3 |
+| ML5 | Mind a 22 folyamatterület CL3 |
+
+Mivel a képességi szint legfeljebb 3, a 4. érettségi szinthez sem kell CL4 (ilyen az 1.3-ban nincs), hanem a 4. szintű folyamatterületek (OPP, QPM) teljesítése CL3-on.
+
+| Szempont | Szakaszos | Folytonos |
+| --- | --- | --- |
+| Mit értékel? | A szervezet egészét, előre rögzített folyamatterület-halmazon | Egyenként a kiválasztott folyamatterületeket |
+| Eredmény | Egyetlen érettségi szint (1–5) | Képességprofil (folyamatterületenként 0–3) |
+| Fejlesztési út | Előre megadott sorrend, szintről szintre | A szervezet választja ki a prioritást |
+| Előny | Egyszerű összehasonlítás, bevált út, kompatibilis az SW-CMM-mel | Rugalmas, a kritikus területekre fókuszálható |
+| Hátrány | Nem feltétlenül a szervezet legégetőbb problémáját kezeli először | Összetettebb, nehezebben összevethető szervezetek között |
 
 <ExamExample title="Két azonos pontszámú képességprofil">
 
-Az A szervezetnél a CMMI-DEV v1.3 második érettségi szintjéhez tartozó hét alkalmazandó folyamatterület mindegyike CL2. A B szervezet hat ilyen területe CL3, a konfigurációmenedzsmentje azonban CL1, miközben a harmadik érettségi szinthez tartozó validációja CL3. Mindkét szervezet hét magasabb képességű területet mutathat fel. Eléri-e mindkettő a második érettségi szintet egyenértékű szakaszolással?
+Az A szervezetnél a CMMI-DEV 1.3 második érettségi szintjéhez tartozó hét folyamatterület mindegyike CL2. A B szervezet hat ilyen területe CL3, a konfigurációmenedzsmentje azonban CL1, miközben a 3. szintű validációja CL3. Mindkét szervezet hét magasabb képességű területet mutathat fel. Eléri-e mindkettő a második érettségi szintet az ekvivalens szakaszolás szerint?
 
 <Reveal title="Megoldás">
 
-A esetében az ML2 küszöbe teljesül a megadott képességprofil alapján. B esetében a második szinthez szükséges konfigurációmenedzsment még nem érte el a CL2-t. Ezt a megelőző hiányt egy fejlettebb, másik területen elért CL3 nem helyettesíti. A harmadik szinthez az első két érintett csoport minden alkalmazandó folyamatterületének CL3-ra kell eljutnia.
-
-<SourceLink id="szoftvertechnologia-sei-cmmi-dev">CMMI-DEV v1.3, 3. fejezet, Equivalent Staging, 3.4. ábra.</SourceLink>
+A esetében az ML2 feltétele teljesül: mind a hét 2. szintű terület legalább CL2. B nem éri el az ML2-t, mert a 2. szinthez szükséges konfigurációmenedzsment csak CL1. Ezt a hiányt egy másik, akár magasabb szintű területen elért CL3 (validáció) nem pótolja: az ekvivalens szakaszolás minden előírt területre külön küszöböt szab, nem összesít.
 
 </Reveal>
 
 </ExamExample>
 
-<Callout kind="exam" title="Vizsgán: a magas képességű folyamat és a szervezeti érettség összefügg">
+<ExamExample title="Indokolható-e szervezeti érettségi szint egy jó folyamattal?">
 
-A korábbi feladat általános modellismereti állításában a magas folyamatképesség növekedése a szervezeti érettség javulásának jele. Ez a kurzus összefoglaló értelmezése. Amikor viszont konkrét CMMI szintet kell megállapítani, a verzióhoz rendelt célprofil teljesülését ellenőrizd. Az ISO 15504 a SPICE történeti szabványa, míg a 12207 szoftver-életciklusfolyamatokat ír le. Az ISTQB vagy egy ágazat megnevezése önmagában nem igazol CMMI szintet.
+Egy csapat minden kiadását azonosítható baseline-ból állítja elő, a változtatásokat bizottság hagyja jóvá, a buildet ellenőrzik. A vezetőség ebből a CMMI-DEV 1.3 szerinti 3-as szervezeti érettséget állítja. Mi igazolható, és mi hiányzik a szint megállapításához?
 
-</Callout>
+<Reveal title="Megoldás">
 
-### Hét terület és egy küszöb
-
-A küszöböt minden előírt területen külön ellenőrizd. Az ábra a célprofil vizsgálatát szemlélteti, a tényleges szervezeti értékeléshez bizonyítékokra is szükség van.
-
-## Megoldott vizsgafeladat – PDCA
-
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-04">
-
-Egy csapatnál a review ideje (munkaóra) öt hasonló méretű módosításra 2, 4, 6, 8, 10. Kisebb módosításokat és rotáló review-felelőst próbálnak ki, az öt új megfigyelés 2, 3, 4, 5, 6. Értékeld a kísérletet.
-
-</Block>
-
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-05">
-
-**Megoldás.** Az alapmedián 6 óra, az új 4 óra. A relatív csökkenés (6 − 4) / 6 ≈ 33,3%. Tervezéskor a cél például legalább 25% mediáncsökkenés az újranyitott hibák arányának növekedése nélkül. Végrehajtás a pilot, ellenőrzés a mérés mindkét mutatóval. A várakozási cél a mintában teljesült, a kontrollmutató adata és nagyobb, összehasonlítható minta kell a tartós bevezetési döntéshez. A két egyidejű változtatás külön hatása ebből a mérésből nem azonosítható.
-
-</Block>
-
-$$
-\frac{6-4}{6}\cdot100\% \approx 33{,}3\%
-$$
-
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-06">
-
-**Gyakori hiba.** Az emberek által lezárt jegyek száma alapján egyéni teljesítményt rangsorolni, miközben a csapatok eltérő méretű feladatokat vállalnak. Az átlagos és medián érték, valamint két eltérően definiált alapmérés közvetlen összevetése félrevezető lehet.
-
-</Block>
-
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-07">
-
-**Rövid vizsgaválasz.** Adj meg célt, alapmérést, mérhető hipotézist, próba-beavatkozást, eredmény- és kontrollmutatót, valamint döntést a folytatásról.
-
-</Block>
-
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-08">
-
-**Önellenőrzés.** A review gyorsult, a kiadás utáni hibák megduplázódtak. Mi legyen a következő lépés? Megoldás. Vizsgáld meg a kiadási méretet és a hibák súlyosságát és okát. A rövidülés egyedül kevés a szabály kiterjesztéséhez. A hipotézist célszerű újramérni a minőségi korláttal együtt.
-
-</Block>
-
-<Callout kind="definition" title="Melyik mutató állíthatja meg a bevezetést?">
-
-A review ideje a fő mutató. Az újranyitott hibák aránya lehet a <Term name="Kontrollmutató" variant="underline">kontrollmutató</Term>. Ha a medián átfutás javul, de nő az újranyitott hibák aránya, teljesült-e mindkét feltétel?
-
-</Callout>
-
-<Reveal title="Ellenőrizd a bevezetési döntést">
-
-A gyorsasági feltétel teljesülhet, de a minőségi feltétel sérült. A csapat előbb vizsgálja meg, miért nőttek az újranyitások, és a következő próbában mérje meg mindkét mutatót.
+Az ismételhető baseline, a változtatási döntés és a build-ellenőrzés a konfigurációmenedzsment (CM) sajátos gyakorlatainak bizonyítéka; ez egyetlen folyamatterület. Az ML3-hoz mind a hét 2. szintű és mind a tizenegy 3. szintű folyamatterület céljainak teljesülése kell, az általános célokkal együtt (szervezeti szabályzat, felelős, képzés, objektív ellenőrzés, a szervezeti szabványfolyamatból testreszabott folyamat). Ezeket egy hivatalos értékelés (SCAMPI A) állapítja meg. Az eset legfeljebb annyit támaszt alá, hogy a CM területen magas a folyamatképesség, ami kedvező jel, de nem szint.
 
 </Reveal>
 
-## Gyors ismétlés és összetett feladat
+</ExamExample>
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-09">
+### Folyamatképesség és folyamatérettség
 
-Folyamatmodell · Hol dől el a következő lépés, mikor kapunk visszajelzést, melyik kockázatra reagál?
+A két fogalmat gyakran keverik:
 
-</Block>
+- A **folyamatképesség** (process capability) egy adott folyamat követésével elérhető eredmények várható tartománya. Az értékelésben a folyamatterület képességi szintjével fejezzük ki: egyetlen folyamatra vonatkozik.
+- A **folyamatérettség** (process maturity) azt mutatja, mennyire explicit módon definiált, menedzselt, mért, irányított és hatékony egy szervezet folyamatkészlete. Az érettségi szint a szervezet egészére vonatkozik.
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-10">
+A jó képességű folyamatok növekedése az érettség javulásának jele, de konkrét érettségi szintet csak a verzióhoz rendelt célprofil teljesülése alapján lehet megállapítani. Az ISO/IEC 25010 termékminőségi modelljében az „érettség” (maturity) a megbízhatóság egyik aljellemzője, vagyis termékre vonatkozó nemfunkcionális követelmény; ez más fogalom, mint a folyamatérettség.
 
-Követelmény · Ki mit szeretne, milyen körülmények között és hogyan ellenőrizhető? Melyik tervhez és teszthez kapcsolódik?
+### Értékelés: SCAMPI
 
-</Block>
+A CMMI szerinti hivatalos értékelési módszer a **SCAMPI** (Standard CMMI Appraisal Method for Process Improvement). Három osztálya van:
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-11">
+| Osztály | Jelleg | Eredmény |
+| --- | --- | --- |
+| SCAMPI A | A legszigorúbb, minősített vezető értékelő (lead appraiser) vezeti, a projektek reprezentatív mintáján, dokumentumok és interjúk alapján | Hivatalos érettségi szint vagy képességprofil, jellemzően három évig érvényes |
+| SCAMPI B | Kevésbé formális, a gyakorlatok bevezetésének ellenőrzése | Erősségek és gyengeségek, hivatalos szint nélkül |
+| SCAMPI C | Gyors, olcsó áttekintés, például egy fejlesztési program indításakor | Gyors helyzetkép, hivatalos szint nélkül |
 
-Tervezés és UML · Melyik nézet vagy diagram ad bizonyítékot? Mit jelent a nyíl és a szám? Melyik állapot vagy összefüggés invariáns?
+A CMMI-értékelés a folyamatokat vizsgálja, nem a kód minőségét; és nem egyenértékű egy ISO 9001-audittal, mert más követelményrendszerhez mér.
 
-</Block>
+<ExamExample title="Folyamatterületek párosítása">
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-12">
+Egy webes jegykiadó csapat (1) kezeli a jóváhagyott igények változásait és követi, melyik követelményből melyik terv, kód és teszt lett; (2) levezeti a szolgáltatás részletes követelményeit az ügyféligényekből; (3) gyűjti és elemzi a termék- és folyamatmérőszámokat; (4) statisztikailag irányítja egy kritikus projektfolyamat teljesítményét; (5) a visszatérő hibák gyökérokát szisztematikusan feltárja és megszünteti. Rendeld a tevékenységeket CMMI-DEV 1.3 folyamatterülethez és érettségi szinthez.
 
-Tesztelés · Mi a tesztalap, az orákulum, a tesztszint és a lefedettség nevezője? Melyik új teszt tölti ki a hiányt?
+<Reveal title="Megoldás">
 
-</Block>
+(1) Követelménymenedzsment (REQM), 2. szint; a kétirányú követhetőség ennek része. (2) Követelményfejlesztés (RD), 3. szint. (3) Mérés és elemzés (MA), 2. szint. (4) Kvantitatív projektmenedzsment (QPM), 4. szint. (5) Okelemzés és megoldás (CAR), 5. szint. A párosításnál a tevékenység célja számít: egy hibajegy rögzítése még nem CAR, a visszatérő hibák okának rendszerszerű feltárása és megszüntetése igen. A folyamatterületek besorolása önmagában nem igazolja a szervezet érettségét.
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-13">
+</Reveal>
 
-Menedzsment · Mi a kritikus függőség, az elfogadási bizonyíték és az összeállítás azonosítója?
+</ExamExample>
 
-</Block>
+## Egyéb modellek és szabványok
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-14">
+### ISO/IEC 15504 (SPICE)
 
-Folyamatfejlesztés · Mi a kiinduló mérés, a sikerküszöb, a kontrollmutató és a következő döntés?
+A **SPICE** (Software Process Improvement and Capability dEtermination) eredetileg az ISO/IEC 15504 szabványt kidolgozó projekt neve volt; ma a szabványra is így hivatkozunk. Utódja az ISO/IEC 330xx szabványcsalád. A SPICE **folytonos** modell: nem a szervezetet, hanem egyes folyamatokat értékel. A szervezet maga választja ki, mely folyamatokat értékeli és fejleszti. A folyamatokat egy folyamat-referenciamodell (szoftverre jellemzően az ISO/IEC 12207, autóiparra az Automotive SPICE saját modellje) adja.
 
-</Block>
+Minden folyamatra hatfokú **képességi skálát** alkalmaz: 0 nem teljes (incomplete), 1 végrehajtott (performed), 2 menedzselt (managed), 3 kialakított (established), 4 előre jelezhető (predictable), 5 optimalizáló (optimizing). A szinteket folyamatattribútumok (például folyamatdefiníció, folyamatmérés) teljesülése alapján, négyfokú skálán (nem, részben, nagyrészt, teljesen teljesül) értékelik. Az értékelés eredménye a kiválasztott folyamatok **képességprofilja**, nem a cég érettségi szintje; ezért egy SPICE-értékelés nem egyenértékű egy CMM- vagy CMMI-értékeléssel, és a CMM nem a SPICE angol változata.
 
-### Összetett önellenőrzés
+### ISO 9001 és más szabványok
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-15">
+Az **ISO 9001** a minőségirányítási rendszer (QMS) követelményeit adja meg, bármilyen ágazatban, nem csak szoftverfejlesztésben. Központi eleme a szervezet minőségirányítása, nem a termék: a folyamatszemléletet, a vevői elégedettséget, a kockázatalapú gondolkodást és a folyamatos fejlesztést hangsúlyozza (a szabvány szerkezete maga is PDCA-logikát követ). A tanúsítás auditon alapul, amely azt vizsgálja, hogy a szervezet a saját dokumentált rendszere szerint működik-e, és az megfelel-e a szabványnak; a kód minőségét nem vizsgálja. Agilis szervezetnél is alkalmazható, és a CMMI-vel együtt is használható.
 
-A könyvtár előzetes foglalási várólistát kér. Az elsőként várakozó hallgatót az eszköz felszabadulásakor értesíteni kell, és 15 perc álljon rendelkezésére a foglalás indítására. Adj mérhető követelményt, diagramválasztást és legalább három tesztet.
+| Modell vagy szabvány | Központi elem | Jelleg |
+| --- | --- | --- |
+| CMMI | A szervezet fejlesztési folyamatai | Szakaszos és folytonos, érettség és képesség |
+| ISO/IEC 15504 (SPICE), ISO/IEC 330xx | Kiválasztott folyamatok képessége | Folytonos, képességprofil |
+| ISO 9001 | Minőségirányítási rendszer | Tanúsítható követelményrendszer, nem szoftverspecifikus |
+| ISO/IEC 12207 | Szoftver-életciklus folyamatai | Folyamatkeret, nem ír elő életciklusmodellt |
+| ISO/IEC 25000 (SQuaRE) | A szoftvertermék minősége | Termékminőségi modell és értékelés |
+| TMMi | Tesztelési folyamatok | A CMMI mintájára épülő, szakaszos tesztérettségi modell |
+| ISO/IEC 29110 | Nagyon kis szervezetek (legfeljebb 25 fő) életciklus-profiljai | Egyszerűsített folyamatkészlet |
 
-</Block>
+### Lean
 
-<Block id="szoftvertechnologia-folyamatfejlesztes-jegyzet-bekezdes-16">
+A **lean** szemlélet a Toyota gyártási rendszeréből ered, és a vevő számára értéket nem teremtő tevékenységek, a **pazarlás** megszüntetésére épít. A gyártás hét pazarlása közül a túltermelés szoftveres megfelelője a **felesleges funkció**; a szoftverfejlesztésre adaptált lista további elemei a félkész munka, az újratanulás, az átadások, a feladatváltás, a várakozás és a hibák. A Kanban lean módszer: láthatóvá teszi a munkafolyamot, korlátozza a párhuzamosan végzett munkát (WIP-limit), és az átfutási időt méri.
 
-**Megoldás.** Szabály: a felszabadulást követően a jogosult várakozók közül az első az előírt csatornán értesítést kap a definiált határidőn belül. A 15 perc kezdőpontjáról, az egyidejű jelentkezésről és a külső csatorna hibájáról külön megállapodás kell. Az állapotdiagram a várakozó, értesített, felhasznált és lejárt állapotokat tartalmazhatja. Az atomiságot szekvenciadiagramon mutatnám be a tárolónál. Tesztek: két várakozó közül az első értesítése, határidő előtti és határidőn túli indítás, két egyidejű foglalási kísérlet egyetlen sikerrel. Változáskontrollkor vizsgáljuk R1/R2 hatását, pilotban az értesítési késleltetést és az elakadt foglalásokat.
+## Agilis folyamatfejlesztés
 
-</Block>
+Az agilis módszerek a folyamatfejlesztést nem különálló programként, hanem a mindennapi működés részeként végzik, rövid visszacsatolási körökkel.
+
+A Scrum **retrospektívje** (Sprint Retrospective) a sprint utolsó eseménye. A csapat megvizsgálja, hogyan ment a sprint az egyének, az együttműködés, a folyamatok, az eszközök és a Definition of Done szempontjából: mi segítette és mi akadályozta a munkát, és mik voltak a problémák. Kiválasztja a leghasznosabb változtatásokat, és ezeket mielőbb végrehajtja; akár a következő sprint backlogjába is felveheti őket. Egyhónapos sprintnél legfeljebb három óra. A retrospektív kicsiben egy teljes PDCA-kör: a tapasztalatból hipotézis, abból kísérlet, amelynek hatását a következő retrospektív ellenőrzi.
+
+A **kaizen** a folyamatos, kis lépésekben történő fejlesztés elve: mindenki, mindennap, apró javításokkal. A nagy, egyszeri átszervezés helyett sok kis kísérletet futtat, amelyek kockázata kicsi, és gyorsan visszavonhatók.
+
+Agilis környezetben is mérünk: sebesség, burndown és burn-up diagram, átfutási idő, a DORA-mutatók. A CMMI agilis szervezetekben is alkalmazható, mert a célokat írja elő, nem a módszert. Abból, hogy egy szervezet CMMI 3. szinten van, nem következik, hogy agilis vagy hagyományos módon dolgozik.
+
+## Kis szervezetek és a folyamatfejlesztés korlátai
+
+A folyamatfejlesztési modelleket eredetileg nagy szervezetekre, hosszú élettartamú, nagy rendszerekre tervezték. Kis szervezetben a teljes CMMI-program aránytalanul drága: a SCAMPI A értékelés, a szervezeti folyamatvagyon kiépítése és a mérési infrastruktúra jelentős költség, a dokumentációs teher pedig elvonja a kevés embert a fejlesztéstől. Kis csapatban az emberek képessége és az informális kommunikáció többet számít, mint a formalizált folyamat. Kis szervezeteknek ezért a könnyűsúlyú megközelítés való: a modellek egy-egy kiválasztott gyakorlatának átvétele (például verziókezelés, kódátvizsgálás, CI), agilis retrospektívek, az ISO/IEC 29110 egyszerűsített profiljai, vagy célzott, folytonos fejlesztés egy-két kritikus folyamaton.
+
+A folyamatfejlesztés általános korlátai:
+
+- **Az érettségi szint nem garantálja a termékminőséget.** Egy 3. szintű szervezet is szállíthat rossz terméket, ha a technológia, az emberek vagy a keretek nem megfelelők.
+- **Bürokratizálódás.** A túlzott formalizálás csökkenti a gyorsaságot és az elfogadhatóságot; a fejlesztők megkerülik a folyamatot, és a leírt és a tényleges folyamat szétválik.
+- **Minősítés mint öncél.** Ha a cél a tanúsítvány (például egy tender feltétele), a szervezet a látszatra optimalizál, nem a valódi javulásra.
+- **Kreativitás és innováció.** A szigorúan előírt folyamat nehezen fér össze az új, bizonytalan termékek felfedező fejlesztésével.
+- **Kivételek.** A folyamat soha nem fed le minden helyzetet; a robusztusság a döntési jogkörök világosságán is múlik.
+- **Kultúra és emberek.** Képzés, vezetői támogatás és a fejlesztők elfogadása nélkül a legjobb folyamatleírás sem változtat a működésen.
+
+A szoftverfejlesztés kreatív tevékenység, de ebből nem következik, hogy nem kell vagy nem lehet szabályozni: a cél a környezethez illő, mérhetően javuló folyamat.
 
 <Summary>
 
-- A PDCA során megtervezzük a változtatást, kipróbáljuk, ellenőrizzük a hatását, majd döntünk a beépítéséről vagy módosításáról.
-- Az alap- és utóméréshez ugyanazt a mérési szabályt használd. A javulást ellenőrizd egy kapcsolódó minőségi vagy stabilitási mutatóval is.
-- Egy kis mérési minta jelezhet javulást. Több egyszerre bevezetett változtatás egyedi hatását külön vizsgálat nélkül nem lehet megállapítani.
+- A folyamatfejlesztés ciklikus: mérés, elemzés, módosítás; kis léptékben a PDCA, szervezeti szinten az IDEAL követi ezt a logikát. A folyamatminőség a termékminőség egyik tényezője a technológia, az emberek és a költség–idő keret mellett.
+- A GQM a céltól indul: cél → kérdések → metrikák. Mérni lehet a terméket, a folyamatot és az erőforrásokat; az eredménymutató mellé mindig kell ellensúlyozó mutató.
+- A ciklomatikus komplexitás $M = E - N + 2$, kétirányú döntéseknél a döntések száma + 1. A LOC változatait és a számolási konvenciókat mindig rögzíteni kell.
+- A medián robusztus, az átlag nem; azonos statisztika nem jelent azonos eloszlást; a korreláció nem okság. Ha egy mutatóból cél lesz, elveszti mérő szerepét (Goodhart).
+- A CMMI-DEV 1.3 érettségi szintjei: Kezdeti, Menedzselt, Definiált, Kvantitatívan menedzselt, Optimalizáló; a folytonos ábrázolás képességi szintjei 0–3. Az ML3-hoz a 2. és 3. szintű folyamatterületek CL3-on kellenek.
+- A SPICE folytonos modell (képességi szintek 0–5, képességprofil); az ISO 9001 a minőségirányítási rendszert, az ISO 25000 a terméket célozza. A CMMI nem ír elő életciklust, eszközt vagy módszert.
 
 </Summary>
 
-<ExamExample title="Vizsgakérdés">
-  Mekkora relatív csökkenés 6 óráról 4 órára?
-</ExamExample>
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="GQM-fa egy kiadási célhoz">
+
+Egy SaaS-cég célja, hogy gyakrabban, de nem kockázatosabban adjon ki új verziót. Készíts GQM-fát: fogalmazd meg a célt a GQM-sablon szerint, adj legalább három kérdést, és mindegyikhez legalább egy metrikát, pontos definícióval.
 
 <Reveal title="Megoldás">
-  Körülbelül 33,3%. A csökkenést a kiinduló 6 órához viszonyítjuk.
+
+**Cél.** Elemezzük a kiadási folyamatot a szállítási gyakoriság növelése céljából, a stabilitás megőrzése mellett, a termékvezető és az üzemeltetés szemszögéből, a cég fő webes szolgáltatásánál.
+
+| Kérdés | Metrika |
+| --- | --- |
+| Q1. Milyen gyakran adunk ki most? | M1: éles telepítések száma hetente (telepítési gyakoriság) |
+| Q2. Mennyi ideig tart, amíg egy változtatás élesbe kerül? | M2: a commit és az éles futás közti idő mediánja és 90. percentilise órában |
+| Q3. Hol akad el a változtatás? | M3: várakozási idő szakaszonként (review, CI, jóváhagyás, telepítés) |
+| Q4. Romlik-e a stabilitás? | M4: hibát okozó telepítések aránya (rollback vagy hotfix kellett); M5: a szolgáltatás helyreállításának ideje |
+
+M1 és M2 a sebességet, M4 és M5 a stabilitást méri: ezek egymás ellensúlyai. Az értékelés lentről felfelé halad: ha M1 nő, M2 csökken, és M4 nem romlik az alapméréshez képest, a cél teljesül.
+
 </Reveal>
+
+</ExamExample>
+
+<ExamExample title="CMMI-szintek leírt szervezetekre">
+
+Melyik CMMI-DEV 1.3 érettségi szint jellemzi leginkább az alábbi szervezeteket? Indokolj!
+
+1. Egy cégnél minden projekt más módszerrel dolgozik. A sikeres projektek két tapasztalt vezető fejlesztőn múlnak; határidő-válságban a teszteket kihagyják.
+2. Minden projektnek van terve, a haladást hetente követik, a követelményváltozásokat nyilvántartják, a munkatermékek verziókezelés alatt vannak, a minőségbiztosítás ellenőrzi a folyamat betartását. Projektenként eltér, ki milyen sablont és eljárást használ.
+3. A szervezetnek egységes, dokumentált szabványfolyamata van, amelyet a projektek testreszabási útmutató szerint igazítanak. Van szervezeti képzési program, kockázatmenedzsment és formális döntéselemzés, a terveket és a kódot átvizsgálják.
+4. Az előzőn túl a szervezet folyamatteljesítmény-alapvonalakat tart fenn (például átvizsgálási hibasűrűség), és a projektek statisztikai folyamatszabályozással irányítják a kritikus alfolyamatokat, mennyiségi minőségi célok mentén.
+5. Az előzőn túl a visszatérő hibák gyökérokát rendszeresen elemzik, a javasolt folyamatinnovációkat pilotban, mennyiségi üzleti célokhoz mérve vezetik be.
+6. Egy cég Scrumban dolgozik, kétheti sprintekkel és burndown diagrammal.
+
+<Reveal title="Megoldás">
+
+1. **ML1, Kezdeti.** Ad hoc folyamat, a siker egyének hősiességén múlik, válságban elhagyják a folyamatot.
+2. **ML2, Menedzselt.** Megvannak a 2. szintű területek (PP, PMC, REQM, CM, PPQA), de a fegyelem projektszintű: nincs szervezeti szabványfolyamat, ezért nem ML3.
+3. **ML3, Definiált.** Szervezeti szabványfolyamat testreszabással (OPD, IPM), képzés (OT), RSKM, DAR, átvizsgálás (VER).
+4. **ML4, Kvantitatívan menedzselt.** Folyamatteljesítmény-alapvonalak (OPP) és statisztikai irányítás (QPM).
+5. **ML5, Optimalizáló.** Okelemzés (CAR) és szervezeti teljesítménymenedzsment (OPM) a közönséges okok szisztematikus kezelésével.
+6. **A leírásból nem dönthető el.** Az életciklusmodell és az agilis gyakorlatok (sprint, burndown) semmit nem mondanak a CMMI-célok teljesüléséről; egy Scrum-csapat bármely szinten lehet.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Metrikaszámítás egy függvényre">
+
+Számold ki az alábbi Java-függvény fizikai sorszámát, nem üres és nem megjegyzés kódsorainak számát (NCLOC), megjegyzéssorainak számát, valamint ciklomatikus komplexitását. A ciklomatikus számnál add meg mindkét szokásos konvenció szerinti értéket a `&&` operátorra, és rajzold fel (vagy írd le) a vezérlési gráfot.
+
+```java
+// Visszaadja a limitnél nagyobb páros elemek
+// és a negatív elemek számának különbségét.
+int score(int[] values, int limit) {
+    int count = 0;
+
+    for (int v : values) {
+        if (v > limit && v % 2 == 0) {
+            count++;
+        } else if (v < 0) {
+            count--; // negatív elem
+        }
+    }
+    return count;
+}
+```
+
+<Reveal title="Megoldás">
+
+**Sorok.** Fizikai sor: 14. Üres sor: 1. Csak megjegyzést tartalmazó sor: 2. NCLOC = 14 − 1 − 2 = 11 (a `count--; // negatív elem` sor kódsornak számít). Megjegyzést tartalmazó sor: 3, így a megjegyzés–kód arány 3 / 11 ≈ 0,27. Logikai utasítás: 7 (deklaráció, for, if, `count++`, else-if, `count--`, return).
+
+**Vezérlési gráf** (a feltételt egy csomópontnak véve): 1. `count = 0`; 2. ciklusfeltétel; 3. if-feltétel; 4. `count++`; 5. else-if feltétel; 6. `count--`; 7. a ciklustörzs vége; 8. `return`. Élek: 1→2, 2→3, 2→8, 3→4, 3→5, 4→7, 5→6, 5→7, 6→7, 7→2, összesen 10. Így $M = 10 - 8 + 2 = 4$, ami egyezik a döntések száma + 1 értékkel (for, if, else-if: 3 + 1).
+
+**A `&&` külön döntésként** (a legtöbb statikus elemző így számol): a feltétel két csomópontra bomlik, a gráf 9 csomópontú és 12 élű, $M = 12 - 9 + 2 = 5$, vagyis 4 döntés + 1. A legmélyebb beágyazás 2 (for, azon belül if, else-if).
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Percentilisek és kiugró értékek">
+
+Nyolc hibajegy javítási átfutási ideje napban: 3, 4, 4, 5, 5, 6, 10, 20. Számold ki az átlagot, a mediánt, $Q_1$-et, $Q_3$-at és az IQR-t, határozd meg a boxplot szerinti kiugró értékeket, és mondd meg, melyik középértékkel jellemeznéd az átfutási időt.
+
+<Reveal title="Megoldás">
+
+Átlag: 57 / 8 = 7,125 nap. Medián: (5 + 5) / 2 = 5 nap. $Q_1 = 4$, $Q_3 = 6$ (a percentilis-definíció szerint az értékek 25%, illetve 75%-a nem nagyobb), $IQR = 2$. Kiugróérték-határok: $4 - 1{,}5\cdot 2 = 1$ és $6 + 1{,}5\cdot 2 = 9$, így a 10 és a 20 kiugró érték. A két kiugró érték miatt az átlag 2 nappal a medián fölé került, ezért a mediánt (és egy felső percentilist) érdemes használni. A kiugró értékeket nem törölni kell, hanem megvizsgálni: lehet mérési hiba vagy valódi, súlyos eset.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="PDCA-kör tervezése build-törésekre">
+
+Egy termékcsapatnál a fő ágra kerülő merge-ek kb. 30%-a eltöri a buildet, és ilyenkor átlagosan fél napig senki nem tud integrálni. Tervezz egy teljes PDCA-kört: alapmérés, hipotézis, cél, beavatkozás, eredmény- és ellensúlyozó mutató, értékelés és döntés.
+
+<Reveal title="Megoldás">
+
+**Plan.** Alapmérés: az elmúlt 8 hét merge-einek aránya, amely eltörte a fő ág buildjét, és a törés helyreállításának mediánideje, rögzített definícióval (törés = a merge utáni első CI-futás piros). Okelemzés (például 5 miért): a merge előtt csak a fejlesztő gépén futnak a tesztek. Hipotézis: kötelező merge előtti CI-futás mellett a törési arány csökken. Cél: 8 hét alatt 10% alá, úgy, hogy a változtatások átfutási idejének mediánja legfeljebb 20%-kal nőjön (ellensúlyozó mutató).
+
+**Do.** Pilot egy csapatnál négy hétig: a merge-kérés csak zöld CI-futás után olvasztható be.
+
+**Check.** Ugyanazzal a definícióval mérjük a törési arányt és az átfutási időt, összevetve az alapméréssel és a pilotban nem részt vevő csapatokkal. Megvizsgáljuk, maradt-e törés, és miért (például környezetfüggő tesztek).
+
+**Act.** Ha a cél teljesült és az átfutási idő a korláton belül maradt: szabványosítás (folyamatleírás és Definition of Done frissítése, képzés, a többi csapatra kiterjesztés). Ha nem: a hipotézis módosítása (például instabil tesztek javítása), és új kör. A következő kör alapmérése az új állapot.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Szakaszos és folytonos CMMI">
+
+Hasonlítsd össze a CMMI szakaszos és folytonos ábrázolását! Mit értékelnek, mi az eredményük, mikor melyiket választaná egy szervezet, és hogyan kapcsolódnak egymáshoz?
+
+<Reveal title="Megoldás">
+
+A szakaszos ábrázolás a szervezet egészét értékeli előre rögzített folyamatterület-halmazokon, eredménye egyetlen érettségi szint (1–5: Kezdeti, Menedzselt, Definiált, Kvantitatívan menedzselt, Optimalizáló). Előnye a bevált fejlesztési sorrend és az egyszerű összehasonlíthatóság (például tendereken). A folytonos ábrázolás egyenként értékeli a kiválasztott folyamatterületeket, eredménye képességprofil (CL0–CL3: Nem teljes, Végrehajtott, Menedzselt, Definiált). Akkor előnyös, ha a szervezet egy-két, üzletileg kritikus területre akar fókuszálni. A kettőt az ekvivalens szakaszolás köti össze: például ML3 = a 2. és 3. szintű területek mind CL3-on.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? CMMI">
+
+1. A CMMI modell lépcsős és folytonos nézetben is használható.
+2. A CMMI modell kötelező elemei a sajátos célok és az általános célok.
+3. A CMMI modell 1. érettségi szintjének jellemzője, hogy a cég sikeressége az egyes emberek hősiességétől függ.
+4. A Mérés és elemzés (MA) folyamat a CMMI modellben a 4-es érettségi szinten van.
+5. A kockázatkezelés (RSKM) a CMMI modell 5-ös érettségi szintjén jellemző.
+6. 4-es érettségi szinten az összes, 4-es szinten kötelező folyamatnak legalább 4-es képességi szintűnek kell lennie.
+7. A CMMI modell előírja, hogy a méréseket GQM paradigma szerint kell végezni.
+8. Agilis projektekben nem lehet CMMI modellt alkalmazni.
+9. A CMMI 2-es érettségi szintjén levő cégnél a folyamatok szabványosak, dokumentáltak, és a sajátos eseteket testreszabási útmutatókban írták le.
+10. A tervezés (design) a CMMI-ben a 3-as érettségi szinten megjelenő műszaki megoldás (TS) része.
+11. A kétirányú követhetőség a 2-es szintű követelménymenedzsment (REQM) egyik eleme.
+12. A CMMI modell 5. érettségi szintjén a cégnél megértik a hibák okait, és képesek a folyamatokat célzottan fejleszteni.
+
+<Reveal title="Megoldás">
+
+1. **Igaz.** Szakaszos (érettségi szint) és folytonos (képességi szint) ábrázolás.
+2. **Igaz.** A célok kötelezők, a gyakorlatok elvártak.
+3. **Igaz.** Az ML1 ad hoc, egyénekre épülő működés.
+4. **Hamis.** Az MA a 2. szinten van: a mérést korán el kell kezdeni.
+5. **Hamis.** Az RSKM a 3. szinten van.
+6. **Hamis.** Az 1.3-ban a képességi szint legfeljebb 3; az ML4 a 2–4. szintű területeket CL3-on kívánja.
+7. **Hamis.** A CMMI nem ír elő mérési módszert, a GQM csak egy lehetséges út.
+8. **Hamis.** A CMMI nem ír elő életciklust, agilis szervezetek is alkalmazzák.
+9. **Hamis.** Ez a 3. szint jellemzője; a 2. szinten a fegyelem még projektszintű.
+10. **Igaz.** A tervezés a TS folyamatterület része.
+11. **Igaz.**
+12. **Igaz.** Ez az okelemzés (CAR) és a szervezeti teljesítménymenedzsment (OPM) szintje.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Mérés és egyéb modellek">
+
+1. A szoftverfejlesztés során mérni lehet a szoftverterméket, a terméket előállító folyamatot és a folyamatot végrehajtó erőforrások jellemzőit is.
+2. A GQM (Goal–Question–Metric) paradigma és az Experience Factory a QIP két eszköze.
+3. A GQM paradigma és a COSMIC a QIP két eszköze.
+4. Az erőforrások mérőszáma lehet az adott programnyelvben korábban szerzett tapasztalat.
+5. A szubjektív metrikák korlátaik ismeretében hasznosak lehetnek, ha nincs objektív alternatíva.
+6. A SPICE lépcsős érettségi modell.
+7. A SPICE alapján végzett értékelés eredménye egy képességi profil a cég által kiválasztott és értékelt folyamatokról.
+8. A SPICE 6 érettségi szintet határoz meg egy szoftverfejlesztő cég számára, így a cégek érettsége összemérhető.
+9. Az ISO 9001 alapú audit a kód minőségét vizsgálja.
+10. Az ISO 9001 a CMMI modellel együtt is alkalmazható.
+11. Az ISO 25000 szabványcsalád központi eleme a szoftvertermék.
+12. A folyamatok közül tulajdonképpen csak a kódolás befolyásolja a szoftver minőségét.
+
+<Reveal title="Megoldás">
+
+1. **Igaz.** Termék-, folyamat- és erőforrásmetrikák.
+2. **Igaz.**
+3. **Hamis.** A COSMIC funkcionális méretmérési módszer, nem a QIP eszköze.
+4. **Igaz.** Ez erőforrásmetrika.
+5. **Igaz.** Például szakértői becslés vagy story point.
+6. **Hamis.** A SPICE folytonos modell.
+7. **Igaz.**
+8. **Hamis.** A 0–5 skála folyamatok képességi szintje, nem a cég érettségi szintje.
+9. **Hamis.** A minőségirányítási rendszert vizsgálja.
+10. **Igaz.**
+11. **Igaz.** Az ISO 9001, a CMMI és az ISO 15504 központi eleme nem a termék, hanem a szervezet, illetve a folyamat.
+12. **Hamis.** A követelménykezelés, tervezés, tesztelés, konfigurációmenedzsment és projektirányítás is befolyásolja.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Halstead-mértékek számolása">
+
+Számold ki a Halstead-féle szótárméretet, hosszt, volument és nehézséget az alábbi kódra. Operátornak tekintsd az `=`, `+`, `*` jeleket és a pontosvesszőt, operandusnak a változókat és a konstansokat.
+
+```c
+s = a + b;
+s = s * 2;
+```
+
+<Reveal title="Megoldás">
+
+Operátorok: `=` (2), `+` (1), `*` (1), `;` (2), tehát $n_1 = 4$, $N_1 = 6$. Operandusok: `s` (3), `a` (1), `b` (1), `2` (1), tehát $n_2 = 4$, $N_2 = 6$. Szótár: $n = 8$; hossz: $N = 12$; volumen: $V = 12 \cdot \log_2 8 = 36$; nehézség: $D = \frac{4}{2} \cdot \frac{6}{4} = 3$; ráfordítás: $E = 108$. Az eredmény a számolási konvenciótól függ, ezért azt mindig meg kell adni.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="szt-sommerville" />
+- <SourceLink id="szt-2024-metrikak" />
+- <SourceLink id="szt-2024-projekt" />
+- <SourceLink id="szt-2024-eletciklus" />
+- <SourceLink id="szt-2024-agilis" />
+- <SourceLink id="szt-softeng-01" />
+- <SourceLink id="szt-kviz" />
+- <SourceLink id="szoftvertechnologia-sei-cmmi-dev" />
+- <SourceLink id="szoftvertechnologia-iso-9001" />
+- <SourceLink id="szoftvertechnologia-iso-szabvanyterkep" />
+- <SourceLink id="szoftvertechnologia-s3" />
+- <SourceLink id="szoftvertechnologia-b8" />
+
+</Sources>

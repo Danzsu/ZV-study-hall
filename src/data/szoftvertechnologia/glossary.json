@@ -1,212 +1,4854 @@
 [
  {
+  "id": "extend",
+  "term": "«extend»",
+  "definition": "Szaggatott nyitott nyíl a kiterjesztő esetből az alapesetre: a kiterjesztés feltételesen, egy kiterjesztési pontnál bővíti az önmagában is teljes alapesetet.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "include-és-extend",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "include",
+  "term": "«include»",
+  "definition": "Szaggatott nyitott nyíl az alapesetből a beillesztett esetre: a beillesztett eset mindig, kötelezően lefut az alapeset részeként.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "include-és-extend",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "4-1-nezetmodell",
+  "term": "4+1 nézetmodell",
+  "definition": "Kruchten architektúraleíró modellje négy nézettel (logikai, folyamat-, fejlesztési és fizikai nézet), amelyeket egy ötödik, a forgatókönyvek (használati esetek) nézete köt össze és ellenőriz.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "nézetek-és-dokumentálás",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "absztrakcio",
+  "term": "Absztrakció",
+  "definition": "Az IEEE szerint egy dolog olyan nézete, amely az adott cél szempontjából fontos információra összpontosít, és a többit elhanyagolja. A tervezés kulcskérdése a problémához illő absztrakciós szint megtalálása.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "absztrakció",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "absztrakt-osztaly",
+  "term": "Absztrakt osztály",
+  "definition": "Közvetlenül nem példányosítható osztály; jele dőlt név vagy {abstract}.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "helyettesíthetőség-és-absztrakt-osztály",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": "öröklődés-és-helyettesíthetőség"
+   }
+  ]
+ },
+ {
+  "id": "agilis-kialtvany",
+  "term": "Agilis kiáltvány",
+  "definition": "A 2001-ben megfogalmazott Agile Manifesto, amely szerint az egyéneket és interakciókat a folyamatoknál, a működő szoftvert az átfogó dokumentációnál, a megrendelővel való együttműködést a szerződéses egyeztetésnél, a változásra reagálást a terv követésénél többre tartjuk. Tizenkét elv részletezi, köztük a korai és folyamatos szállítás és a működő szoftver mint az előrehaladás mércéje.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "az-agilis-megközelítés",
+  "also": []
+ },
+ {
+  "id": "akcio",
+  "term": "Akció",
+  "definition": "Az aktivitásdiagram elemi lépése; lekerekített téglalap igei névvel.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "akció-és-vezérlési-csomópontok",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "aktiv-osztaly",
+  "term": "Aktív osztály",
+  "definition": "Olyan osztály, amelynek példányai saját vezérlési szállal rendelkeznek és külső hívás nélkül is működnek, például egy érzékelőt periodikusan lekérdező objektum; a passzív objektumok csak hívásra reagálnak.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "öröklődés-és-helyettesíthetőség",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "aktivitas",
+  "term": "Aktivitás",
+  "definition": "Folyamatot leíró viselkedés, amely akciókból, vezérlési csomópontokból és köztük futó vezérlési vagy objektumfolyamokból áll; szemantikája a Petri-hálókon alapuló tokenjáték, és potenciálisan párhuzamos végrehajtást ír le.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "folyamat-és-aktivitás",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "aktivitas-vege-es-folyam-vege",
+  "term": "Aktivitás vége és folyam vége",
+  "definition": "A céltábla alakú aktivitás vége az egész aktivitást leállítja; az X-es kör alakú folyam vége csak az odaérkező szálat.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "akció-és-vezérlési-csomópontok",
+  "also": []
+ },
+ {
+  "id": "aktivitasparticio",
+  "term": "Aktivitáspartíció",
+  "definition": "Sáv (swimlane), amely a csomópontokat aszerint csoportosítja, ki felel értük.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "partíciók",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "allapot",
+  "term": "Állapot",
+  "definition": "Lekerekített téglalap, amely helyzetet ír le; alsó rekeszében entry, do, exit viselkedés és belső átmenet lehet.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "állapot-és-belső-viselkedések",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "allapotatmenet",
+  "term": "Állapotátmenet",
+  "definition": "Nyíl a forrásállapotból a célállapotba trigger [őrfeltétel] / effekt címkével.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "átmenet-címkéje",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "allapotatmenet-teszteles",
+  "term": "Állapotátmenet-tesztelés",
+  "definition": "Fekete doboz technika, amely a rendszer állapotgépéből származtat eseménysorozatokat. Célja lehet minden állapot, minden érvényes átmenet (0-switch) vagy átmenetsorozatok (N-switch) lefedése, valamint az érvénytelen átmenetek elutasításának ellenőrzése.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "állapotátmenet-tesztelés",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "allapotgep",
+  "term": "Állapotgép",
+  "definition": "Reaktív, eseményvezérelt viselkedés modellje: diszkrét, egymástól megkülönböztethető állapotokból és a köztük események hatására bekövetkező átmenetekből áll; elméleti alapja a véges automata.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "állapotalapú-modellezés",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   },
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "allapotkonfiguracio",
+  "term": "Állapotkonfiguráció",
+  "definition": "Összetett állapotok esetén az aktív állapotok hierarchikus halmaza: a legfelső régióban és minden aktív összetett állapot minden régiójában pontosan egy aktív állapot, például {On, SoundOn, Show, Clock}.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "összetett-állapotok-és-állapotkonfiguráció",
+  "also": []
+ },
+ {
   "id": "alt-fragmentum",
   "term": "alt fragmentum",
-  "definition": "A szekvenciadiagram feltételes alternatívákat ábrázoló kerete. Az egyes ágakhoz őrfeltétel tartozik, az else ág akkor alkalmazható, ha a többi feltétel hamis.",
-  "topic": "uml",
+  "definition": "Alternatívák: az operandusok közül legfeljebb az fut le, amelyiknek az őrfeltétele igaz.",
+  "topic": "uml-abratar",
   "n": "04",
-  "topicTitle": "Objektumorientált modellezés és UML",
-  "anchor": "próbáld-ki-az-alt-ágakat",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "kombinált-fragmentumok",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "kombinált-fragmentumok-jelentése"
+   }
+  ]
+ },
+ {
+  "id": "altalanos-cel",
+  "term": "Általános cél",
+  "definition": "Minden CMMI-folyamatterületre azonos, kötelező elem (generic goal, GG), amely a folyamat intézményesülését írja le: GG1 a sajátos célok elérése, GG2 menedzselt, GG3 definiált folyamat intézményesítése. Az általános gyakorlatok (GP) valósítják meg.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatterületek-célok-és-gyakorlatok",
+  "also": []
+ },
+ {
+  "id": "altalanositas",
+  "term": "Általánosítás",
+  "definition": "Speciális és általános elem közötti kapcsolat; jele folytonos vonal üres háromszöggel az általános elemen. A speciális örököl az általánostól, és helyettesítheti azt.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "általánosítás-ki-örököl-kitől",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "altalanositashalmaz",
+  "term": "Általánosításhalmaz",
+  "definition": "Egy szülő általánosításainak csoportja (generalization set) a {complete/incomplete, disjoint/overlapping} tulajdonságokkal.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "általánosításhalmaz",
+  "also": []
+ },
+ {
+  "id": "architektura",
+  "term": "Architektúra",
+  "definition": "Az IEEE szerint a rendszer alapvető fogalmai vagy tulajdonságai a környezetében, amelyek az elemeiben, ezek kapcsolataiban, valamint a tervezés és továbbfejlesztés elveiben testesülnek meg. Később nehéz megváltoztatni, és meghatározza a rendszer sok minőségi tulajdonságát.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "az-architektúra-és-a-minőségi-követelmények",
+  "also": []
+ },
+ {
+  "id": "architektura-dontesi-rekord",
+  "term": "Architektúra-döntési rekord",
+  "definition": "Egyetlen architekturális döntés rövid, verziókezelt leírása (Architecture Decision Record, ADR): cím, állapot, kontextus, a döntés és következményei. A döntés indoklását őrzi meg a későbbi módosításokhoz.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "nézetek-és-dokumentálás",
   "also": []
  },
  {
   "id": "architekturalis-dontes",
   "term": "Architekturális döntés",
-  "definition": "A rendszer fő részeinek kapcsolatát, felelősségét vagy együttműködését meghatározó döntés, amely több részletmegoldásra is kihat.",
+  "definition": "A rendszer fő részeinek felelősségét, kapcsolatát vagy együttműködését meghatározó döntés, amely sok későbbi részletmegoldásra kihat, ezért drága visszafordítani. Indoklását a döntéssel együtt dokumentálni kell.",
   "topic": "tervezes",
   "n": "03",
   "topicTitle": "Architekturális és részletes tervezés",
-  "anchor": "31-a-döntések-szintje",
+  "anchor": "architekturális-döntések",
+  "also": []
+ },
+ {
+  "id": "architekturalis-stilus",
+  "term": "Architekturális stílus",
+  "definition": "A SWEBOK szerint elem- és kapcsolattípusok specializációja azokkal a kényszerekkel együtt, amelyek megmondják, hogyan használhatók. Bevált szerkezet (például rétegzett, kliens–szerver, csővezeték és szűrő), amelyet az adott platformra szabva valósítunk meg.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "architekturális-stílusok",
+  "also": []
+ },
+ {
+  "id": "aszinkron-uzenet",
+  "term": "Aszinkron üzenet",
+  "definition": "Folytonos vonal nyitott nyílheggyel: jel vagy aszinkron hívás, a küldő nem vár.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "üzenetfajták",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "asszociacio",
+  "term": "Asszociáció",
+  "definition": "Osztályok példányai közötti tartós szemantikai kapcsolat; jele folytonos vonal, végein multiplicitással és szerepnévvel.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "asszociáció-multiplicitás-és-navigálhatóság",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "asszociacios-osztaly",
+  "term": "Asszociációs osztály",
+  "definition": "Az asszociációhoz szaggatott vonallal kötött osztály, amelynek példányai magukhoz a kapcsolatokhoz tartoznak.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "asszociációs-osztály-és-minősített-asszociáció",
+  "also": []
+ },
+ {
+  "id": "atmenet",
+  "term": "Átmenet",
+  "definition": "Forrás- és célcsúcs közötti irányított él trigger [őrfeltétel] / effektus felirattal: ha a forrás aktív, a trigger megérkezik és az őr igaz, lefut az effektus, és a cél lesz aktív.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "átmenet-trigger-őrfeltétel-effektus",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "attributum",
+  "term": "Attribútum",
+  "definition": "Az osztály tulajdonsága; szintaxisa: láthatóság, opcionális /, név : típus [multiplicitás] = alapérték {módosítók}.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "attribútum-szintaxisa",
+  "also": []
+ },
+ {
+  "id": "atvizsgalas",
+  "term": "Átvizsgálás",
+  "definition": "Walkthrough: többnyire informális felülvizsgálat, amelyben a szerző végigvezeti a résztvevőket a dokumentumon vagy kódon. Célja a közös megértés, a tudásátadás és a hibák, alternatívák felvetése.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "a-felülvizsgálatok-fajtái",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "befejezodesi-atmenet",
+  "term": "Befejeződési átmenet",
+  "definition": "Trigger nélküli átmenet, amely akkor tüzel, amikor a forrásállapot belső viselkedése és régiói befejeződtek (completion transition).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "átmenet-címkéje",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "átmenet-trigger-őrfeltétel-effektus"
+   }
+  ]
+ },
+ {
+  "id": "belso-atmenet",
+  "term": "Belső átmenet",
+  "definition": "Az állapot rekeszébe írt esemény / akció sor; lefutásakor az exit és az entry nem hajtódik végre.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "belső-átmenet-és-önátmenet",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "entry-exit-do-és-a-végrehajtási-sorrend"
+   }
+  ]
+ },
+ {
+  "id": "betateszt",
+  "term": "Bétateszt",
+  "definition": "Felhasználói teszt, amelyben a szoftver előzetes kiadását a felhasználók saját környezetükben használják, és visszajelzik a problémákat. Az alfateszttel szemben, amely a fejlesztő telephelyén zajlik.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "elfogadási-tesztelés-alfa-és-béta",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "boxplot",
+  "term": "Boxplot",
+  "definition": "Doboz-bajusz ábra: a doboz Q1-től Q3-ig tart a medián vonalával, a bajuszok a Q1 − 1,5·IQR és Q3 + 1,5·IQR határig nyúlnak, az ezen kívüli pontok a kiugró értékek. Absztrakció: eltérő alakú eloszlásoknak is lehet azonos boxplotja.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "középérték-és-szóródás",
+  "also": []
+ },
+ {
+  "id": "branch",
+  "term": "Branch",
+  "definition": "A verziótörténet elágaztatásával létrejövő, a többitől függetlenül változtatható codeline. A Gitben egy commitra mutató, új commitnál előrelépő mozgatható mutató.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "commit-branch-merge-és-konfliktus",
   "also": []
  },
  {
   "id": "burndown-diagram",
   "term": "Burndown diagram",
-  "definition": "Idősor, amely a hátralévő munka pillanatnyi becslését mutatja ugyanabban a mértékegységben.",
+  "definition": "Az idő függvényében a pillanatnyilag hátralévő munka becslését ábrázoló diagram, egyenletes referenciavonallal; sprint- és kiadásszinten is használják. A nettó vonal a kész munkát, az új munkát és az újrabecslést összevonja, ezért egy emelkedésből nem következik az oka.",
   "topic": "folyamatmodellek",
   "n": "01",
-  "topicTitle": "Fejlesztési folyamatok és modellek",
-  "anchor": "burndown-és-a-hátralévő-munka",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "burndown-diagram",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "ciklomatikus-komplexitas",
+  "term": "Ciklomatikus komplexitás",
+  "definition": "McCabe metrikája: M = E − N + 2P (élek, csomópontok, összefüggő komponensek), kétirányú döntéseknél a döntések száma + 1. A lineárisan független utak száma; felső korlát a 100%-os döntési lefedettséghez szükséges tesztek számára.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "ciklomatikus-komplexitás",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "ck-metrikak",
+  "term": "CK-metrikák",
+  "definition": "Chidamber és Kemerer objektumorientált metrikái: WMC (súlyozott metódusszám), DIT (öröklődési mélység), NOC (közvetlen leszármazottak száma), CBO (osztályok közötti csatolás), RFC (osztály válaszhalmaza) és LCOM (a metódusok kohéziójának hiánya).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "egyéb-strukturális-metrikák",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "cleanroom-fejlesztes",
+  "term": "Cleanroom-fejlesztés",
+  "definition": "Hibaelkerülésre épülő fejlesztési módszer: formális specifikáció, inkrementális fejlesztés, strukturált programozás, matematikai érvelésen alapuló statikus verifikáció (fejlesztői egységtesztelés nélkül) és használati profil szerinti statisztikai tesztelés a megbízhatóság becslésére.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "formális-verifikáció-és-cleanroom-fejlesztés",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "cmmi",
+  "term": "CMMI",
+  "definition": "Capability Maturity Model Integration: a SEI által kidolgozott folyamatfejlesztési és -értékelési modellcsalád; a CMMI-DEV 1.3 22 folyamatterületet tartalmaz szakaszos és folytonos ábrázolásban. Azt írja le, mit kell elérni, nem ír elő életciklust, eszközt vagy módszert.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "a-cmmi-folyamatfejlesztési-keretrendszer",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   },
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "cocomo",
+  "term": "COCOMO",
+  "definition": "Boehm 1981-es, a forráskód becsült méretére épülő regressziós költségbecslő modellje (Constructive Cost Model). A ráfordítás A · Méret^B · EAF alakú, ahol az EAF költségszorzók szorzata; a projektet organikus, félig kötött vagy beágyazott típusba sorolja.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "cocomo-és-cosysmo",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "code-smell",
+  "term": "Code smell",
+  "definition": "A kód olyan felszíni tünete (például duplikált kód, hosszú metódus, hosszú paraméterlista), amely mélyebb tervezési problémára utal. Nem hiba, a kód működik, de nehezen érthető és módosítható.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "code-smell-és-refaktorálás",
   "also": []
+ },
+ {
+  "id": "commit",
+  "term": "Commit",
+  "definition": "Összetartozó változtatások egysége metaadatokkal (szerző, időpont, üzenet), egyedi azonosítóval és szülő commit(ok)ra mutató hivatkozással; a commit művelet új revíziót hoz létre a verziótörténetben.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "commit-branch-merge-és-konfliktus",
+  "also": []
+ },
+ {
+  "id": "crc-kartya",
+  "term": "CRC-kártya",
+  "definition": "Class–Responsibility–Collaborator kártya: egy osztály nevét, felelősségeit és együttműködő osztályait rögzíti. Forgatókönyveken végigjátszva segít a felelősségek osztályokhoz rendelésében.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "felelősségek-és-crc-kártyák",
+  "also": []
+ },
+ {
+  "id": "csapatsebesseg",
+  "term": "Csapatsebesség",
+  "definition": "Egy sprintben a Definition of Done szerint befejezett tételek story pointjainak összege (team velocity). Néhány sprint átlagából előre jelezhető a hátralévő munka sprintszáma; csapatok összehasonlítására nem alkalmas.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "becslés-story-point-planning-poker-csapatsebesség",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "csatolas",
+  "term": "Csatolás",
+  "definition": "Az IEEE szerint a szoftvermodulok közötti függőség módja és mértéke. A laza csatolás, amikor a modulok keveset tudnak egymásról, csökkenti egy változás továbbterjedését.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "kohézió-és-csatolás",
+  "also": []
+ },
+ {
+  "id": "csomagdiagram",
+  "term": "Csomagdiagram",
+  "definition": "Szerkezeti UML-diagram, amely a modellelemeket névtérként csoportosító csomagokat és a köztük lévő függőségeket (például «import») mutatja, jellemzően rétegzett architektúra dokumentálására.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "csomagdiagram",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "csonk",
+  "term": "Csonk",
+  "definition": "Stub: a tesztelt komponens által hívott, még hiányzó vagy kiváltott komponens helyettesítője, amely előre beállított válaszokat ad. Felülről lefelé integrációnál és egységtesztben használjuk.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "integrációs-tesztelés-és-stratégiái",
+  "also": []
+ },
+ {
+  "id": "csovezetek-es-szuro",
+  "term": "Csővezeték és szűrő",
+  "definition": "Funkcióorientált stílus, amelyben a bemenetet egymás után kötött transzformációk (szűrők) alakítják kimenetté, és az adat csöveken áramlik közöttük. Kötegelt adatfeldolgozáshoz illik, interaktív rendszerekhez kevésbé.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "moduláris-felbontás",
+  "also": []
+ },
+ {
+  "id": "daily-scrum",
+  "term": "Daily Scrum",
+  "definition": "A fejlesztők legfeljebb 15 perces napi eseménye, amelyen megvizsgálják a haladást a sprintcél felé, és megtervezik a következő munkanapot. Klasszikus formájában három kérdésre épül: mit csináltam, mit fogok csinálni, mi akadályoz.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "események",
+  "also": []
+ },
+ {
+  "id": "definition-of-done",
+  "term": "Definition of Done",
+  "definition": "Az inkrementumra vonatkozó közös minőségi feltétel: ellenőrzőlista arról, mikor tekinthető késznek egy tétel (például a tesztek sikeresek, megtörtént a kódátvizsgálás, teljesülnek az elfogadási kritériumok). Minden tételre egyformán vonatkozik, szemben a tételenkénti elfogadási kritériummal.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "definition-of-done-és-elfogadási-kritérium",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "dora-mutatok",
+  "term": "DORA-mutatók",
+  "definition": "Négy szoftverszállítási teljesítménymutató: telepítési gyakoriság, a változtatások átfutási ideje a committól az éles futásig, a szolgáltatás helyreállításának ideje és a hibát okozó változtatások aránya. Az első kettő a sebességet, a második kettő a stabilitást méri.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatmérés",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "dontes-es-egyesites",
+  "term": "Döntés és egyesítés",
+  "definition": "Rombusz: a döntés a tokent egyetlen, igaz őrfeltételű kimenetre adja, az egyesítés bármelyik bemenetről várakozás nélkül továbbengedi.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "döntés-és-egyesítés",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "dontesi-csomopont",
+  "term": "Döntési csomópont",
+  "definition": "Vezérlési csomópont (decision), amely egy bejövő tokent legfeljebb egy kimenő élre továbbít, amelynek őrfeltétele igaz; több igaz őr esetén a választás nemdeterminisztikus, [else] ág is megadható.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "vezérlési-csomópontok-szemantikája",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "dontesi-lefedettseg",
   "term": "Döntési lefedettség",
-  "definition": "A megfigyelt és az összes vizsgált (döntés, kimenet) pár számának aránya. Ha $m$ külön párt figyeltünk meg az összes $n$ vizsgált párból, a lefedettség $m/n$. Itt két logikai döntéshez külön-külön két kimenet tartozik, ezért $n=4$.",
+  "definition": "A tesztelés során előfordult különböző döntési kimenetek aránya az összes lehetséges kimenethez (a döntések kimeneteinek összegéhez) képest. 100%-a magában foglalja a 100%-os utasításlefedettséget, de a feltételek kombinációit nem vizsgálja.",
   "topic": "teszteles",
-  "n": "05",
+  "n": "07",
   "topicTitle": "Verifikáció, validáció és tesztelés",
-  "anchor": "54-interaktív-gyakorlat--döntési-kimenetek-és-teljes-utak",
+  "anchor": "döntési-lefedettség",
+  "also": []
+ },
+ {
+  "id": "dontesi-tabla",
+  "term": "Döntési tábla",
+  "definition": "A bemeneti feltételek és a kimeneti akciók logikai kapcsolatát leíró táblázat, amelynek minden oszlopa egy szabály (feltétel-értékkombináció és akciók). n feltételnél legfeljebb 2ⁿ szabály; a nem releváns feltételt „mindegy” jelöli, és szabályonként legalább egy teszt készül.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "döntési-tábla",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "dry-elv",
+  "term": "DRY elv",
+  "definition": "Don't Repeat Yourself: minden tudásdarabnak egyetlen, egyértelmű helye legyen a rendszerben. A duplikált logikát változáskor több helyen kell módosítani, és könnyű egyet kihagyni.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "felelősségek-szétválasztása-solid-dry-kiss-yagni",
+  "also": []
+ },
+ {
+  "id": "earned-value",
+  "term": "Earned value",
+  "definition": "Projektkövetési módszer, amely a tervezett értéket (PV), az elvégzett munka tervezett költségét (EV) és a tényleges költséget (AC) veti össze. Ebből az ütemezési eltérés SV = EV − PV, a költségeltérés CV = EV − AC és az SPI = EV / PV index számolható.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "az-earned-value-módszer",
+  "also": [
+   {
+    "topic": "melyito",
+    "n": "11",
+    "topicTitle": "Mélyítő jegyzet és vizsgaműhely",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "egyesito-csomopont",
+  "term": "Egyesítő csomópont",
+  "definition": "Vezérlési csomópont (merge), amely bármelyik bemenetén érkező tokent szinkronizáció nélkül azonnal továbbadja; ha több ág is aktív, a mögötte lévő rész többször lefut.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "vezérlési-csomópontok-szemantikája",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "egysegbezaras",
+  "term": "Egységbezárás",
+  "definition": "Az objektum állapotának és az azt kezelő műveleteknek egy egységben kezelése úgy, hogy az állapot csak a műveleteken keresztül érhető el. Így az objektum betartatja az invariánsait, és belső ábrázolása a kliensek módosítása nélkül cserélhető.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "egységbezárás-és-interfész",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "egysegteszt",
+  "term": "Egységteszt",
+  "definition": "Unit, modul- vagy komponensteszt: egy önálló egység (függvény, osztály, modul) tesztelése a többitől elkülönítve, jellemzően a fejlesztő által, tesztkódból, a függőségeket teszthelyettesítőkkel kiváltva.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tesztszintek",
   "also": []
  },
  {
   "id": "ekvivalenciaparticio",
   "term": "Ekvivalenciapartíció",
-  "definition": "Olyan bemenetek csoportja, amelyek a tesztelt viselkedés szempontjából a specifikáció szerint ugyanabba az esetbe esnek.",
+  "definition": "Egy változó értékkészletének olyan részhalmaza, amelyben a specifikáció szerint minden érték azonosan kezelendő. Az ekvivalenciaparticionálás minden partíciót egy reprezentatív elemmel fed le; az érvénytelen partíciókat külön tesztekben vizsgálja.",
   "topic": "teszteles",
-  "n": "05",
+  "n": "07",
   "topicTitle": "Verifikáció, validáció és tesztelés",
-  "anchor": "52-specifikációalapú-teszttervezés",
+  "anchor": "ekvivalenciaparticionálás",
   "also": []
+ },
+ {
+  "id": "ekvivalens-szakaszolas",
+  "term": "Ekvivalens szakaszolás",
+  "definition": "A CMMI képességprofiljainak és érettségi szintjeinek megfeleltetése: ML2-höz a 2. szintű folyamatterületek legalább CL2-n, ML3-hoz a 2. és 3. szintűek CL3-on, ML4-hez a 2–4. szintűek, ML5-höz mind a 22 terület CL3-on szükséges.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "a-két-ábrázolás-kapcsolata",
+  "also": []
+ },
+ {
+  "id": "eldobhato-prototipus",
+  "term": "Eldobható prototípus",
+  "definition": "A rosszul értett követelmények tisztázására készülő prototípus, amelyet a tanulság levonása után eldobnak, az éles rendszer pedig külön készül. Termékként nem szabad átadni, mert nem hangolható a nem funkcionális követelményekre, dokumentálatlan, és lazább minőségi szabványokkal készült.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "evolúciós-fejlesztés-és-prototípus",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "elemzesi-osztalymodell",
+  "term": "Elemzési osztálymodell",
+  "definition": "A szakterület fogalmait, attribútumait, felelősségeit és kapcsolatait a megvalósítástól függetlenül leíró osztálymodell; arra felel, mit kell a rendszernek kezelnie. Láthatóságot, navigálhatóságot és programnyelvi típusokat még nem tartalmaz.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "elemzési-osztálymodell",
+  "also": []
+ },
+ {
+  "id": "eletvonal",
+  "term": "Életvonal",
+  "definition": "Szekvenciadiagramon egy szereplő (lifeline): név : Típus fejű, nem aláhúzott téglalap, alatta szaggatott függőleges vonal.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "életvonal-és-végrehajtási-előfordulás",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "elfogadasi-kriterium",
   "term": "Elfogadási kritérium",
-  "definition": "Megfigyelhető feltétel, amely alapján a megoldás megfelelése eldönthető. Mért jellemzőnél a küszöb mellett a mértékegységet és a mérési körülményeket is érdemes megadni.",
+  "definition": "Azoknak a feltételeknek a rögzítése, amelyek teljesülésekor egy story vagy követelmény késznek és elfogadottnak tekinthető. Konkretizálja a határokat, és az elfogadási tesztek alapja; gyakran Given–When–Then formában írják.",
   "topic": "kovetelmenyek",
   "n": "02",
   "topicTitle": "Követelménykezelés és specifikáció",
-  "anchor": "21-az-igénytől-a-tesztelhető-állításig",
+  "anchor": "user-story-és-elfogadási-kritérium",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   },
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "elfogadasi-teszt",
+  "term": "Elfogadási teszt",
+  "definition": "Az a tesztszint, amely annak eldöntésére irányul, hogy a rendszer elfogadható-e a megrendelő és a felhasználók számára. Fajtái: felhasználói, üzemeltetési, szerződéses és jogszabályi elfogadási teszt, alfa- és bétateszt.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "elfogadási-tesztelés-alfa-és-béta",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "ellenorizheto-kovetelmeny",
+  "term": "Ellenőrizhető követelmény",
+  "definition": "Olyan követelmény, amelyről objektíven eldönthető, hogy a kész rendszer teljesíti-e. Nemfunkcionális követelménynél ehhez mérőszám, küszöbérték, mértékegység és mérési környezet kell.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "mérhető-követelmények",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "ellensulyozo-mutato",
+  "term": "Ellensúlyozó mutató",
+  "definition": "Az eredménymutató mellé választott mérőszám (guardrail), amely jelzi, ha a javítás egy másik szempontból rontást okoz, például a review gyorsítása mellett az újranyitott hibák aránya. Ha romlik, a bevezetést meg kell állítani.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "pdca-ciklus",
   "also": []
  },
  {
   "id": "elofeltetel",
   "term": "Előfeltétel",
-  "definition": "A megoldás előtt ellenőrzendő ismeret vagy feltétel, amely nélkül a további levezetés megszakad.",
-  "topic": "index",
-  "n": "00",
-  "topicTitle": "Bevezető",
-  "anchor": null,
+  "definition": "Egy művelet szerződésének az a része, amelynek a hívás előtt teljesülnie kell, és amelynek biztosítása a hívó kötelessége. Ha nem teljesül, a hívott semmit nem garantál.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "komponens-interfész-és-szerződés",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   },
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "elore-tervezes",
+  "term": "Előre tervezés",
+  "definition": "Forward engineering: kód vagy kódváz előállítása modellből, kézzel vagy generátorral.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "előre-és-visszafelé-tervezés",
   "also": []
+ },
+ {
+  "id": "erettsegi-szint",
+  "term": "Érettségi szint",
+  "definition": "A CMMI szakaszos ábrázolásában a szervezet egészének fejlettsége a folyamatterületek előre meghatározott halmazán. A CMMI-DEV 1.3 szintjei: 1 Kezdeti (Initial), 2 Menedzselt (Managed), 3 Definiált (Defined), 4 Kvantitatívan menedzselt (Quantitatively Managed), 5 Optimalizáló (Optimizing).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "szakaszos-ábrázolás-érettségi-szintek",
+  "also": []
+ },
+ {
+  "id": "erintett",
+  "term": "Érintett",
+  "definition": "Egyén vagy szervezet, akinek joga, részesedése, igénye vagy érdeke fűződik a rendszerhez vagy annak jellemzőihez (stakeholder). A megrendelőn és a felhasználón túl ide tartozik például az üzemeltető, a beszállító és az engedélyező hatóság is.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "érintettek-források-és-a-rendszer-környezete",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "eroforrasmetrika",
+  "term": "Erőforrásmetrika",
+  "definition": "A folyamatot végrehajtó erőforrások jellemzőjét mérő metrika, például a fejlesztők tapasztalata az adott programnyelvben, a csapatméret vagy az eszközök költsége.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": []
+ },
+ {
+  "id": "esemeny-elofordulas",
+  "term": "Esemény-előfordulás",
+  "definition": "Egy esemény egy konkrét bekövetkezése egy adott időpontban. Egy üzenethez két előfordulás tartozik: a küldés a küldő és a fogadás a fogadó életvonalán.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "esemény-üzenet-viselkedés-végrehajtás",
+  "also": []
+ },
+ {
+  "id": "esemenyvezerelt-vezerles",
+  "term": "Eseményvezérelt vezérlés",
+  "definition": "Vezérlési modell, amelyben nincs kitüntetett vezérlő alrendszer, a működést külső események irányítják; a szórásos változatban az alrendszerek feliratkoznak az őket érdeklő eseményekre, a megszakításvezérelt változatban megszakításkezelő továbbítja azokat.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "vezérlési-modellek",
+  "also": []
+ },
+ {
+  "id": "etnografia",
+  "term": "Etnográfia",
+  "definition": "Megfigyelésen alapuló feltárási technika: az elemző a felhasználók valódi munkakörnyezetében figyeli a munkát, így a tényleges (nem a formálisan leírt) munkamódot és az implicit követelményeket tárja fel. Új funkciók felfedezésére kevésbé alkalmas.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelményfeltárás",
+  "also": []
+ },
+ {
+  "id": "evolucios-fejlesztes",
+  "term": "Evolúciós fejlesztés",
+  "definition": "Folyamatmodell, amely gyorsan elkészít egy kezdeti változatot, és a felhasználói visszajelzések alapján több változaton át finomítja; a specifikáció, a fejlesztés és a validáció párhuzamosan zajlik. Változatai a feltáró fejlesztés és az eldobható prototípus-készítés; előnye a korai visszajelzés, hátránya a rossz láthatóság és a romló szerkezet.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "evolúciós-fejlesztés-és-prototípus",
+  "also": []
+ },
+ {
+  "id": "extreme-programming",
+  "term": "Extreme Programming",
+  "definition": "Kent Beck agilis módszere (XP), amely a jónak elismert gyakorlatokat szélsőségesen alkalmazza. Gyakorlatai: user story-alapú inkrementális tervezés, kis kiadások, egyszerű tervezés, tesztelés először, refaktorálás, páros programozás, kollektív kódtulajdon, folyamatos integráció, fenntartható tempó, ügyfél a helyszínen.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "extreme-programming-xp",
+  "also": []
+ },
+ {
+  "id": "fan-in-es-fan-out",
+  "term": "Fan-in és fan-out",
+  "definition": "Egy függvény vagy modul fan-in értéke az őt hívó, fan-out értéke az általa hívott függvények száma. A magas fan-in nagy változtatási hatást, a magas fan-out bonyolult, sok függőségű logikát jelez.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "egyéb-strukturális-metrikák",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "felderito-teszteles",
+  "term": "Felderítő tesztelés",
+  "definition": "Exploratory testing: tapasztalatalapú tesztelés, amelyben a teszttervezés, a végrehajtás és az eredmények értelmezése párhuzamosan zajlik, a tesztelő a termékről tanulva dönt a következő lépésről; gyakran időkorlátos munkamenetekben, tesztcéllal.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tapasztalatalapú-és-hibaalapú-technikák",
+  "also": []
+ },
+ {
+  "id": "felelossegek-szetvalasztasa",
+  "term": "Felelősségek szétválasztása",
+  "definition": "Tervezési elv (separation of concerns), amely szerint a különböző szempontokat kezelő kód külön részekbe kerül; például egy metódus nem keveri az üzleti logikát az adatbázis- vagy fájlkezeléssel.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "felelősségek-szétválasztása-solid-dry-kiss-yagni",
+  "also": []
+ },
+ {
+  "id": "felhasznaloi-kovetelmeny",
+  "term": "Felhasználói követelmény",
+  "definition": "Természetes nyelven, ábrákkal, a felhasználó szóhasználatával megfogalmazott leírás arról, milyen szolgáltatásokat nyújtson a rendszer és milyen megszorítások mellett működjön. A megrendelőnek és a végfelhasználónak szól.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelményszintek",
+  "also": []
+ },
+ {
+  "id": "felsorolas",
+  "term": "Felsorolás",
+  "definition": "Előre megadott literálokból álló adattípus (enumeration); jele téglalap «enumeration» sztereotípiával.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "sztereotípiák-felsorolás-és-adattípus",
+  "also": []
+ },
+ {
+  "id": "feltaro-fejlesztes",
+  "term": "Feltáró fejlesztés",
+  "definition": "Az evolúciós fejlesztés azon változata, amelyben a fejlesztők a megrendelővel együtt tárják fel a követelményeket, és a végleges rendszer a kezdeti változatból fejlődik ki. A jól megértett követelményekkel kezdenek, és a megrendelő javaslatára bővítenek.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "evolúciós-fejlesztés-és-prototípus",
+  "also": []
+ },
+ {
+  "id": "felulvizsgalat",
+  "term": "Felülvizsgálat",
+  "definition": "Emberek által végzett statikus ellenőrzés (review): a dokumentum olvasása és elemzése, általában ellenőrzőlista alapján. Szintjei az informális felülvizsgálattól az átvizsgáláson és technikai felülvizsgálaton át az inspekcióig terjednek.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "validációs-technikák",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "feregirto-paradoxon",
+  "term": "Féregirtó paradoxon",
+  "definition": "A tesztelés egyik alapelve: ha ugyanazokat a teszteket ismételjük, egy idő után nem találnak új hibát, ezért a teszteket rendszeresen felül kell vizsgálni és bővíteni. Alapelv, nem tesztelési technika.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "a-tesztelés-hét-alapelve",
+  "also": []
+ },
+ {
+  "id": "finomitas",
+  "term": "Finomítás",
+  "definition": "A modell gazdagítása részletekkel úgy, hogy az eredeti modell az új modell érvényes absztrakciója maradjon. Fajtái például a hierarchikus finomítás (dobozok kibontása) és a halmaz- vagy adatfinomítás (értékkészlet pontosítása).",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "absztrakció-és-finomítás",
+  "also": []
+ },
+ {
+  "id": "fogalmi-szotar",
+  "term": "Fogalmi szótár",
+  "definition": "A szakterületi fogalmak, szinonimáik és magyarázatuk gyűjteménye, amely biztosítja, hogy ugyanazt a fogalmat minden modellben ugyanúgy nevezzék.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "fogalmak-kigyűjtése-főnévige-elemzéssel",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "folyam-vege-csomopont",
+  "term": "Folyam vége csomópont",
+  "definition": "Végcsomópont (flow final), amely csak a beérkező tokent semmisíti meg, a többi folyamra nincs hatással; szemben az aktivitás vége csomóponttal, amely az egész aktivitást leállítja.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "vezérlési-csomópontok-szemantikája",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "folyamaterettseg",
+  "term": "Folyamatérettség",
+  "definition": "Annak mértéke, hogy egy szervezet folyamatkészlete mennyire explicit módon definiált, menedzselt, mért, irányított és hatékony. A szervezet egészére vonatkozik, és érettségi szinttel fejezzük ki.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatképesség-és-folyamatérettség",
+  "also": []
+ },
+ {
+  "id": "folyamatfejlesztes",
+  "term": "Folyamatfejlesztés",
+  "definition": "A meglévő szoftverfejlesztési folyamat megértése és tervszerű, mérésekkel alátámasztott megváltoztatása a termékminőség javítása, a költség vagy a fejlesztési idő csökkentése érdekében. Ciklikus tevékenység: mérés, elemzés, módosítás.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "miért-fejlesztünk-folyamatot",
+  "also": []
+ },
+ {
+  "id": "folyamatjellemzok",
+  "term": "Folyamatjellemzők",
+  "definition": "A folyamat saját minőségi jellemzői: érthetőség, láthatóság, támogathatóság, elfogadhatóság, megbízhatóság, robusztusság, karbantarthatóság és gyorsaság. Egymással ütközhetnek, például a láthatóság a gyorsaság rovására megy.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatjellemzők-és-folyamattípusok",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "folyamatkepesseg",
   "term": "Folyamatképesség",
-  "definition": "Egy kiválasztott folyamat működésének és intézményesülésének, meghatározott modell skáláján igazolt szintje.",
+  "definition": "Egy adott folyamat követésével elérhető eredmények várható tartománya. Egyetlen folyamatra vonatkozik, és az értékelésben a képességi szinttel fejezzük ki.",
   "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatképesség-és-folyamatérettség",
+  "also": []
+ },
+ {
+  "id": "folyamatkivetel",
+  "term": "Folyamatkivétel",
+  "definition": "A folyamatmodell által le nem írt, a szokásos menettől eltérő helyzet, például kulcsember kiesése, biztonsági incidens miatti azonnali javítás vagy sürgős követelményváltozás. Kezelése a folyamat robusztusságának része.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatkivételek",
+  "also": []
+ },
+ {
+  "id": "folyamatmetrika",
+  "term": "Folyamatmetrika",
+  "definition": "A terméket előállító folyamat jellemzőjét mérő metrika, például egy tevékenység időigénye, a ráfordítás vagy a tesztelésben talált súlyos hibák száma.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "folyamatmodell",
+  "term": "Folyamatmodell",
+  "definition": "A szoftverfolyamat egyszerűsített, absztrakt leírása egy adott nézőpontból, amely sosem a teljes valóságot, csak az érdekelt felek számára fontos részét tükrözi. Életciklus-modellként azt határozza meg, kinek, mikor, mit kell tennie a fejlesztés során.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "folyamatmodellek-áttekintése",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "folyamatos-integracio",
+  "term": "Folyamatos integráció",
+  "definition": "Fejlesztési gyakorlat (continuous integration, CI), amelyben a csapattagok gyakran, legalább naponta integrálják munkájukat, és minden integrációt tesztekkel együtt futó automatikus build ellenőriz. Gyakorlat, nem eszköz: CI-kiszolgáló ritka integrációval nem CI.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "folyamatos-integráció",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "folyamatosztalyozas",
+  "term": "Folyamatosztályozás",
+  "definition": "A folyamatok formalitás szerinti besorolása: informális (nincs szigorú modell), menedzselt (definiált folyamatmodell vezérli), módszeres (meghatározott fejlesztési módszert követ) és fejlesztésre képes (beépült a folyamatfejlesztés és a kvantitatív mérés).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatosztályozás",
+  "also": []
+ },
+ {
+  "id": "folyamatterulet",
+  "term": "Folyamatterület",
+  "definition": "A CMMI-ben egymással összefüggő gyakorlatok csoportja, amelyek együttes végrehajtása egy fontos célt szolgál, például követelménymenedzsment (REQM) vagy konfigurációmenedzsment (CM). Négy kategóriája: folyamatmenedzsment, projektmenedzsment, fejlesztés és támogatás.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatterületek-célok-és-gyakorlatok",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "forgatokonyv",
+  "term": "Forgatókönyv",
+  "definition": "Egy használati eset egy konkrét lefutása lépések sorozataként (scenario). A fő forgatókönyv a leggyakoribb sikeres lefutás, az alternatív és kivételes forgatókönyvek a ritkább vagy sikertelen lefutások.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "használatieset-modell-készítése",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   },
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "fork-csomopont",
+  "term": "Fork csomópont",
+  "definition": "Párhuzamos elágazás: a bejövő tokent minden kimenő élre lemásolja, így a folyam több konkurens ágra bomlik.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "vezérlési-csomópontok-szemantikája",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "fork-es-join",
+  "term": "Fork és join",
+  "definition": "Vastag vonal: a fork a tokent minden kimenetre lemásolja, a join minden bemenetére vár, és egy tokent ad tovább.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "párhuzamosítás-és-szinkronizáció",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "fonev-ige-elemzes",
+  "term": "Főnév–ige elemzés",
+  "definition": "Objektumazonosítási technika, amely a követelményszöveg főneveit osztály- vagy attribútumjelöltnek, igéit művelet- vagy használatieset-jelöltnek tekinti, majd a jelölteket szűri (szereplő, attribútum, kényszer vagy elhagyható).",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "fogalmak-kigyűjtése-főnévige-elemzéssel",
+  "also": []
+ },
+ {
+  "id": "funkcionalis-kovetelmeny",
+  "term": "Funkcionális követelmény",
+  "definition": "Azt rögzíti, milyen eredményt, viselkedést kell a rendszernek előállítania: milyen szolgáltatást nyújt, és hogyan reagál bizonyos bemenetekre, helyzetekre.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "funkcionális-és-nemfunkcionális-követelmények",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   },
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "funkciopont",
+  "term": "Funkciópont",
+  "definition": "A szoftver funkcionális méretének kódtól független mértéke, amely a külső bemeneteket, kimeneteket, lekérdezéseket, belső logikai állományokat és külső interfészállományokat bonyolultság szerint súlyozva összegzi. Már a specifikációból számolható.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "funkciópont-elemzés",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "furps",
+  "term": "FURPS³",
+  "definition": "A követelményfajták egy felosztása: funkcionalitás, használhatóság (usability), megbízhatóság (reliability), teljesítmény (performance), valamint biztonságosság (safety), (adat)biztonság (security) és támogathatóság (supportability).",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "minőségi-jellemzők-furps-és-isoiec-25010",
+  "also": []
+ },
+ {
+  "id": "fuggoseg",
+  "term": "Függőség",
+  "definition": "A leggyengébb kapcsolat: szaggatott nyitott nyíl a kliensből a szállítóra, amely szerint a szállító változása kihathat a kliensre; fajtáját sztereotípia (például «use») adja meg.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "függőség-és-fajtái",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "gantt-diagram",
+  "term": "Gantt-diagram",
+  "definition": "Oszlopdiagram, amely a tevékenységeket időtengely mentén vízszintes sávokként ábrázolja a becsült időtartammal, a készültséggel és a függőségekkel; a mérföldkövek rombuszok. Az ütemterv megjelenítése, nem a teljes projektterv.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "gantt-diagram",
+  "also": []
+ },
+ {
+  "id": "given-when-then",
+  "term": "Given–When–Then",
+  "definition": "Forgatókönyv-alapú elfogadási kritérium szerkezete: Given (milyen kiinduló helyzetben), When (ki mit tesz), Then (mi legyen az eredmény).",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "specifikáció-példákon-keresztül-gherkin",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "goodhart-torveny",
+  "term": "Goodhart-törvény",
+  "definition": "Ha egy mérőszámból cél lesz, megszűnik jó mérőszámnak lenni, mert az érintettek a mutatóra optimalizálnak, nem a mögötte lévő valódi célra (például story point infláció a sebesség növelésekor).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "mérési-buktatók",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "gqm-paradigma",
+  "term": "GQM-paradigma",
+  "definition": "Goal–Question–Metric: célvezérelt módszer a mérési program tervezésére. A szervezeti célból kérdéseket, a kérdésekből metrikákat vezetünk le; a kiértékelés fordítva, a mért adatokból a kérdéseken át a célig halad.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "a-gqm-paradigma",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "gyenge-sorrendezes",
+  "term": "Gyenge sorrendezés",
+  "definition": "Az interakciórészek alapértelmezett összekapcsolása (seq): azonos életvonalon az első rész előfordulásai előbb vannak, különböző életvonalakon a két rész előfordulásai tetszőleges sorrendben jöhetnek.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "eseményelőfordulások-és-részleges-rendezés",
+  "also": []
+ },
+ {
+  "id": "gyors-alkalmazasfejlesztes",
+  "term": "Gyors alkalmazásfejlesztés",
+  "definition": "Üzleti adatfeldolgozó alkalmazások gyors elkészítésére szolgáló eszközök és technikák összefoglaló neve (rapid application development, RAD): adatbázis-programozási nyelv, felület- és jelentésgenerátor, vizuális programozás, kész szoftverek összekapcsolása. Mai megfelelői az alacsony kódú platformok.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "gyors-alkalmazásfejlesztés",
+  "also": []
+ },
+ {
+  "id": "halstead-metrikak",
+  "term": "Halstead-metrikák",
+  "definition": "Szótár alapú metrikák, amelyek a programot operátorok és operandusok nyelvének tekintik. Az egyedi (n1, n2) és összes (N1, N2) előfordulásokból számolják a szótárméretet, a hosszt, a volument (V = N · log2 n), a nehézséget és a ráfordítást.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "halstead-metrikák",
+  "also": []
+ },
+ {
+  "id": "hamis-pozitiv",
+  "term": "Hamis pozitív",
+  "definition": "Statikus elemzőnél olyan találat, amely valójában nem okoz hibát (false positive); az előfordulás indoklással elnyomható. Párja a hamis negatív, amikor az eszköz nem jelez egy létező hibát.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "statikus-elemzés",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "hasznalati-eset",
+  "term": "Használati eset",
+  "definition": "Ellipszissel jelölt, ige és főnév alkotta nevű, kívülről látható hasznos funkció (use case); közös célú forgatókönyvek halmaza.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "használati-eset-és-rendszerhatár",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "hasznalatieset-leiras",
+  "term": "Használatieset-leírás",
+  "definition": "A használati eset táblázatos szöveges leírása: azonosító, szereplők, kiváltó esemény, előfeltétel, standard lefutás, kivételek és alternatívák, utófeltétel, eredmény, időtartam.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "használatieset-leírás",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "hatarertek-elemzes",
+  "term": "Határérték-elemzés",
+  "definition": "Fekete doboz technika, amely a rendezett ekvivalenciapartíciók minimumán és maximumán, illetve azok közvetlen szomszédain tervez teszteket (két- vagy háromértékű változat). Tipikusan rossz relációs operátort és ciklushatár-hibát talál.",
+  "topic": "teszteles",
   "n": "07",
-  "topicTitle": "Folyamatfejlesztés",
-  "anchor": "érettség-folyamatképesség-és-minőségi-szabványok",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "határérték-elemzés",
+  "also": []
+ },
+ {
+  "id": "hiba",
+  "term": "Hiba",
+  "definition": "Fault, defect, bug: a munkatermékben (kódban, tervben, követelményben) lévő hiányosság, amely egy tévedés eredménye. Végrehajtáskor hibás állapotot, majd meghibásodást okozhat, de nem feltétlenül okoz.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tévedés-hiba-hibás-állapot-meghibásodás",
+  "also": []
+ },
+ {
+  "id": "hibas-allapot",
+  "term": "Hibás állapot",
+  "definition": "A program belső állapotának eltérése a helyestől, amely a hibás kódrész végrehajtásakor jön létre (a megbízhatósági terminológiában error). Ha a kimenetre is kihat, meghibásodást okoz.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tévedés-hiba-hibás-állapot-meghibásodás",
+  "also": []
+ },
+ {
+  "id": "hibatures",
+  "term": "Hibatűrés",
+  "definition": "A rendszer azon képessége, hogy hardver- vagy szoftverhiba esetén is szolgáltatást nyújt; tipikus eszköze a redundancia, például replikált adatbázis hibadetektálással és átállással a másodlagos példányra.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "elosztott-rendszerek-tervezési-kihívásai",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "hierarchikus-sorszamozas",
+  "term": "Hierarchikus sorszámozás",
+  "definition": "Kommunikációs diagramon az 1, 1.1, 1.1.1 alakú sorszámok, amelyek a hívási beágyazást mutatják.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "sorszámozás",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "ideal-modell",
+  "term": "IDEAL-modell",
+  "definition": "A SEI szervezeti folyamatfejlesztési programokhoz ajánlott ötfázisú életciklusa: Initiating (kezdeményezés), Diagnosing (diagnózis), Establishing (terv és célok), Acting (megvalósítás) és Learning (tanulás).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "ideal-modell-és-qip",
+  "also": []
+ },
+ {
+  "id": "informaciorejtes",
+  "term": "Információrejtés",
+  "definition": "Tervezési elv, amely szerint egy modul belső felépítése és működése rejtve marad a többi modul elől, és csak az interfésze nyilvános. Így a belső megvalósítás (például az adatszerkezet) a modult használók módosítása nélkül cserélhető.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "dekompozíció-modularizáció-és-információrejtés",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "ingadozo-kovetelmeny",
+  "term": "Ingadozó követelmény",
+  "definition": "Olyan követelmény (volatile requirement), amely valószínűleg változni fog; fajtái a változékony, a felbukkanó, a következményes és a kompatibilitási követelmény. Ellentéte a szervezet alaptevékenységéből fakadó tartós követelmény.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelménymenedzsment",
+  "also": []
+ },
+ {
+  "id": "inkrementalis-fejlesztes",
+  "term": "Inkrementális fejlesztés",
+  "definition": "Fejlesztési elv, amely a rendszert részenként, inkrementumokban fejleszti és szállítja, mindegyik inkrementum a kívánt funkcionalitás egy használható részét adja. A követelményeket prioritás szerint osztják az inkrementumokhoz, a folyamatban lévő inkrementum követelményei befagynak, és egy inkrementumon belül egy kis vízesés fut le.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "iteratív-és-inkrementális-fejlesztés",
+  "also": []
+ },
+ {
+  "id": "inspekcio",
+  "term": "Inspekció",
+  "definition": "A legformálisabb felülvizsgálat: moderátor vezeti, rögzített szerepekkel (szerző, moderátor, inspektor, felolvasó, írnok) és lépésekkel (tervezés, indítás, egyéni előkészítés, megbeszélés, átdolgozás, követés), kilépési feltételekkel és mérőszámokkal. Fagan dolgozta ki az IBM-nél.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "az-inspekció-szerepei-és-lépései",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   },
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "integracios-teszt",
+  "term": "Integrációs teszt",
+  "definition": "Az a tesztszint, amely a komponensek vagy rendszerek egymás közötti kölcsönhatásaira, az interfészekre fókuszál. Stratégiái: big bang, felülről lefelé (csonkokkal), alulról felfelé (meghajtókkal), vegyes.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "integrációs-tesztelés-és-stratégiái",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "interakcio",
+  "term": "Interakció",
+  "definition": "Szereplők (életvonalak) közötti üzenetváltást leíró viselkedés egy forgatókönyvre. Részleges viselkedést ad: a lefutások egy részhalmazát, nem a teljes viselkedést; szekvencia-, kommunikációs, időzítési és interakciós áttekintő diagram jelenítheti meg.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "forgatókönyv-mint-részleges-viselkedés",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "interakciohasznalat",
+  "term": "Interakcióhasználat",
+  "definition": "ref fülű keret, amely egy máshol kifejtett interakciót illeszt be a diagramba (interaction use).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "interakcióhasználat-és-kapu",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "interakcióhasználat-kapu-és-áttekintő-diagram"
+   }
+  ]
+ },
+ {
+  "id": "interfesz",
+  "term": "Interfész",
+  "definition": "Azoknak a műveleteknek a nyilvános leírása, amelyeket egy komponens vagy osztály nyújt, illetve amelyeket másoktól igényel. A modulhatárt jelöli: ami mögötte van, az információrejtés szerint szabadon változhat.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "komponens-interfész-és-szerződés",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   },
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": "interfész-doboz-és-nyalóka-foglalat"
+   }
+  ]
+ },
+ {
+  "id": "interfeszrealizacio",
+  "term": "Interfészrealizáció",
+  "definition": "Szaggatott vonal üres háromszöggel az interfészen: a megvalósító osztály teljesíti az interfész szerződését.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "interfészrealizáció",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "interfeszspecifikacio",
+  "term": "Interfészspecifikáció",
+  "definition": "A rendszer és más rendszerek közötti kapcsolódási pontok pontos leírása a követelménydokumentumban: eljárásinterfészek (API), átadott adatszerkezetek és adatábrázolás, gyakran elő- és utófeltételekkel.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "interfészspecifikáció",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "invarians",
+  "term": "Invariáns",
+  "definition": "Olyan feltétel, amely egy objektum vagy rendszer minden érvényes, kívülről megfigyelhető állapotában igaz, így minden művelet előtt és után is teljesül (például: eszközönként legfeljebb egy aktív foglalás).",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "komponens-interfész-és-szerződés",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "invest",
+  "term": "INVEST",
+  "definition": "A jó backlogtétel tulajdonságainak betűszava: független (Independent), megtárgyalható (Negotiable), értékes (Valuable), becsülhető (Estimable), kicsi (Small) és tesztelhető (Testable).",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "user-story",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "iso-9001",
+  "term": "ISO 9001",
+  "definition": "A minőségirányítási rendszerek tanúsítható követelményeit rögzítő általános szabvány, bármely szervezetre alkalmazható. A folyamatokra és azok betartására irányul, nem minősít szoftverterméket, és kiemelten hangsúlyozza a vevői elégedettséget.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "iso-9000-és-iso-9001",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "iso-iec-25010",
+  "term": "ISO/IEC 25010",
+  "definition": "Szabványos termékminőségi modell (az ISO/IEC 9126 utódja). A 2011-es változat nyolc jellemzője: funkcionális alkalmasság, teljesítményhatékonyság, kompatibilitás, használhatóság, megbízhatóság, biztonság, karbantarthatóság, hordozhatóság; a 2023-as kiadás a biztonságosságot is felveszi.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "minőségi-jellemzők-furps-és-isoiec-25010",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   },
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "iterativ-fejlesztes",
+  "term": "Iteratív fejlesztés",
+  "definition": "Fejlesztési elv, amelyben ugyanazt a terméket vagy részt ismételt ciklusokban dolgozzák át: minden iterációban lefut a tervezés–megvalósítás–ellenőrzés kör, és a visszajelzés alapján javítják a meglévő megoldást. Az iteráció időbeli ütem, míg az inkrementum a termék új tartalma.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "iteratív-és-inkrementális-fejlesztés",
   "also": []
  },
  {
   "id": "join-csomopont",
   "term": "Join csomópont",
-  "definition": "UML-aktivitás csomópontja, amely több bejövő ágat szinkronizál. Alapesetben minden bejövő ágról kell token a továbblépéshez.",
-  "topic": "uml",
-  "n": "04",
-  "topicTitle": "Objektumorientált modellezés és UML",
-  "anchor": "45-állapotgép-és-aktivitásdiagram",
+  "definition": "Párhuzamos egyesítés: alapértelmezésben megvárja, hogy minden bejövő élén legyen token, és csak akkor ad tovább; vezérlési tokenekből egyet, objektumtokeneket továbbítva.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "vezérlési-csomópontok-szemantikája",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "jolstrukturalt-folyamatmodell",
+  "term": "Jólstrukturált folyamatmodell",
+  "definition": "Csak megengedett, egymásba ágyazható mintákból (szekvencia, decision–merge, fork–join, ciklus, elemi tevékenység) felépülő aktivitás; garantáltan holtpontmentes.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "holtpont-szinkronizációhiány-és-jólstrukturáltság",
   "also": []
+ },
+ {
+  "id": "kaizen",
+  "term": "Kaizen",
+  "definition": "A folyamatos, kis lépésekben, mindenki által végzett fejlesztés elve: nagy, egyszeri átszervezés helyett sok kis, alacsony kockázatú és visszavonható kísérlet.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "agilis-folyamatfejlesztés",
+  "also": []
+ },
+ {
+  "id": "kanban",
+  "term": "Kanban",
+  "definition": "A Toyota termelési rendszeréből származó, a lean gondolkodásra épülő pehelysúlyú módszer, amely a munkafolyamatot táblán láthatóvá teszi, a folyamatban lévő munkát korlátozza, és az áramlást méri. Nincs benne kötelező iteráció és előírt szerep.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "kanban-és-lean",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kapu",
+  "term": "Kapu",
+  "definition": "Egy interakció vagy interakcióhasználat határán lévő pont (gate), amelyen üzenet lép be vagy ki; elrejti, hogy belül melyik életvonal fogadja az üzenetet.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "interakcióhasználat-kapu-és-áttekintő-diagram",
+  "also": []
+ },
+ {
+  "id": "kenyszer",
+  "term": "Kényszer",
+  "definition": "A megoldás terét szűkítő előírás (constraint), például kötelező külső interfész, platform, programozási nyelv, szabvány, fizikai vagy időbeli korlát.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "szakterületi-követelmények-és-kényszerek",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kepessegi-szint",
+  "term": "Képességi szint",
+  "definition": "A CMMI folytonos ábrázolásában egy adott folyamatterület fejlettsége és intézményesültsége. A CMMI-DEV 1.3-ban: 0 Nem teljes (Incomplete), 1 Végrehajtott (Performed), 2 Menedzselt (Managed), 3 Definiált (Defined).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folytonos-ábrázolás-képességi-szintek",
+  "also": []
+ },
+ {
+  "id": "kepessegprofil",
+  "term": "Képességprofil",
+  "definition": "A folytonos értékelés eredménye: folyamatterületenként (vagy SPICE-ban folyamatonként) a megállapított képességi szint. A célprofillal összevetve kijelöli a fejlesztendő területeket.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folytonos-ábrázolás-képességi-szintek",
+  "also": []
+ },
+ {
+  "id": "kiadas",
+  "term": "Kiadás",
+  "definition": "Egy konfigurációs elem vagy a rendszer meghatározott verziója, amelyet egy adott célra elérhetővé tesznek (release). Egyedi azonosítója van, és minden futtatáshoz szükséges állományt tartalmaz: kódot, konfigurációt, adatot, telepítőt, dokumentációt.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "kiadáskezelés",
+  "also": []
+ },
+ {
+  "id": "kilepesi-feltetel",
+  "term": "Kilépési feltétel",
+  "definition": "Exit criteria: azok a feltételek, amelyek teljesülése esetén egy tesztszint vagy fázis tesztelése befejezhető, például elért lefedettség, végrehajtott tesztek, nyitott kritikus hibák hiánya, elfogadható fennmaradó kockázat.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "kilépési-feltételek-és-tesztjelentés",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kiss-elv",
+  "term": "KISS elv",
+  "definition": "Keep It Simple, Stupid: a legegyszerűbb olyan megoldást kell választani, amely teljesíti a követelményeket, mert a fölösleges bonyolultság hibák és nehéz megértés forrása.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "felelősségek-szétválasztása-solid-dry-kiss-yagni",
+  "also": []
+ },
+ {
+  "id": "kiterjesztesi-pont",
+  "term": "Kiterjesztési pont",
+  "definition": "Az alapeset elnevezett helye (extension point), ahová egy «extend» kapcsolat beilleszthető; az ellipszis külön rekeszében sorolják fel.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "include-és-extend",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kliens-szerver-architektura",
+  "term": "Kliens–szerver architektúra",
+  "definition": "Stílus, amelyben független szerverek szolgáltatásokat nyújtanak, és a kliensek hálózaton keresztül veszik igénybe őket; a kliens ismeri a szervert, a szerver nem ismeri a klienseket. A szerver szűk keresztmetszet és egyetlen hibapont lehet.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "rendszerstrukturálás-tároló-kliensszerver-rétegek",
+  "also": []
+ },
+ {
+  "id": "kockazatalapu-teszteles",
+  "term": "Kockázatalapú tesztelés",
+  "definition": "Olyan megközelítés, amely a tesztelési erőfeszítést a kockázat szintje (hatás × valószínűség) szerint osztja el: a nagy hatású és valószínű hibalehetőségek korábbi és alaposabb tesztelést kapnak.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tesztstratégia-tesztterv-és-kockázatalapú-tesztelés",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kockazati-kitettseg",
+  "term": "Kockázati kitettség",
+  "definition": "Egy kockázat várható terhe: a bekövetkezés valószínűségének és a veszteségnek a szorzata (risk exposure). Azonos kitettség mellett a ritka, de katasztrofális kockázat külön figyelmet igényel.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "a-kockázatkezelés-folyamata",
+  "also": []
+ },
+ {
+  "id": "kockazati-lista",
+  "term": "Kockázati lista",
+  "definition": "A projekt kockázatainak élő nyilvántartása (kockázati regiszter), soronként egy kockázattal: leírás, típus, valószínűség, hatás, kezelési stratégia, felelős, jelző és állapot.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "kockázati-lista",
+  "also": []
+ },
+ {
+  "id": "kockazatkezeles",
+  "term": "Kockázatkezelés",
+  "definition": "A projektet, a terméket vagy az üzletet fenyegető bizonytalan események azonosítása, elemzése (valószínűség és hatás), a kezelésük megtervezése és folyamatos figyelése. Célja a hatások minimalizálása és a felkészülés, nem a kockázatok nullára csökkentése.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "kockázatkezelés",
+  "also": []
+ },
+ {
+  "id": "kodatvizsgalas",
+  "term": "Kódátvizsgálás",
+  "definition": "Manuális, emberek által végzett statikus ellenőrzés (code review), amelyben a forráskódot végrehajtás nélkül, többnyire ellenőrző lista alapján olvassák és elemzik; a formális inspekciótól a modern, pehelysúlyú, eszköztámogatott átvizsgálásig terjed.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "kódátvizsgálás",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kodolasi-iranyelv",
+  "term": "Kódolási irányelv",
+  "definition": "Ajánlásokat adó szabályhalmaz a forráskód stílusára (formázás, elnevezés, szerkezet) és a programozási szerkezetek használatára. Lehet szakterület- (MISRA C), platform- (.NET) vagy szervezetspecifikus (Google).",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "kódolási-irányelvek",
+  "also": []
+ },
+ {
+  "id": "kodsorszam-loc",
+  "term": "Kódsorszám (LOC)",
+  "definition": "A forráskód méretének legegyszerűbb mértéke. Változatai a fizikai sorok, a nem üres és nem megjegyzés sorok (NCLOC), a megjegyzéssorok és a logikai utasítások száma; nyelv- és tördelésfüggő, ezért termelékenységi mutatóként félrevezető.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "kódsorszám-loc",
+  "also": []
+ },
+ {
+  "id": "kohezio",
+  "term": "Kohézió",
+  "definition": "Az IEEE szerint annak módja és mértéke, hogy egy modul által elvégzett feladatok mennyire kapcsolódnak egymáshoz. Az erős kohézió, amikor egy modul egyetlen jól körülhatárolt feladatot lát el, a karbantarthatóságot segíti.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "kohézió-és-csatolás",
+  "also": []
+ },
+ {
+  "id": "kombinalt-fragmentum",
+  "term": "Kombinált fragmentum",
+  "definition": "A szekvenciadiagram bekeretezett része operátorral (alt, opt, loop, par stb.) és szögletes zárójeles őrfeltételű operandusokkal.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "kombinált-fragmentumok",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kommunikacios-diagram",
+  "term": "Kommunikációs diagram",
+  "definition": "Egy interakció olyan nézete, amely a szereplők közötti kapcsolatok mentén, hierarchikus sorszámokkal mutat egy konkrét lefutást; a sorszám a hívások egymásba ágyazását fejezi ki, elágazást és ciklust nem ábrázol.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "szekvencia--és-kommunikációs-diagram-egy-interakció-két-nézete",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "komponens",
+  "term": "Komponens",
+  "definition": "Az UML szerint egységbezárt, önálló, teljes és ezért cserélhető egység, amely függetlenül működtethető, telepíthető és más komponensekkel összekapcsolható; szolgáltatásait nyújtott, igényeit igényelt interfészeken át adja meg.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "tervezési-nézetek-uml-diagramokkal",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   },
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": "komponensdiagram"
+   }
+  ]
+ },
+ {
+  "id": "komponensalapu-szoftverfejlesztes",
+  "term": "Komponensalapú szoftverfejlesztés",
+  "definition": "Újrafelhasználás-orientált folyamatmodell, amelyben a rendszer jelentős részét meglévő komponensekből (kész termékek, könyvtárak, szolgáltatások) állítják össze. Lépései a komponenselemzés, a követelmények módosítása, a rendszertervezés újrafelhasználással, a fejlesztés és integráció; előnye a kisebb költség és gyorsabb szállítás, hátránya a követelmény-kompromisszum és a komponensek feletti kontroll hiánya.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "újrafelhasználás-orientált-fejlesztés",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "komponensdiagram",
+  "term": "Komponensdiagram",
+  "definition": "Szerkezeti UML-diagram, amely a rendszer komponenseit, biztosított és elvárt interfészeit, portjait és belső felépítését (részek, delegációs és összeszerelő összeköttetések) mutatja; az architektúra leírására szolgál.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "komponensdiagram",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   },
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kompozicio",
+  "term": "Kompozíció",
+  "definition": "Erős rész–egész kapcsolat; jele teli rombusz az egész oldalán. A rész egyszerre legfeljebb egy kompozitban van, és az egész törlésekor vele együtt törlődik.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "a-rész-élettartama",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "konfiguraciomenedzsment",
+  "term": "Konfigurációmenedzsment",
+  "definition": "A változó szoftverrendszerek kezelésének szabályrendszere, folyamatai és eszközei; fő tevékenységei a változáskezelés, a verziókezelés, a rendszerépítés és a kiadáskezelés. Támogató folyamat, agilis fejlesztésben is szükséges.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "konfigurációmenedzsment-alapfogalmai",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "konfiguracios-baseline",
   "term": "Konfigurációs baseline",
-  "definition": "Azonosított és elfogadott referenciaállapot, amelyhez ellenőrzött változtatások tartoznak.",
+  "definition": "Komponensverziók formálisan átvizsgált és elfogadott, rögzített gyűjteménye, amely a további fejlesztés referenciája, és csak formális változáskezeléssel módosítható (például követelmény-, tervezési vagy termék-baseline).",
   "topic": "menedzsment",
-  "n": "06",
+  "n": "08",
   "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
-  "anchor": "63-konfigurációmenedzsment",
+  "anchor": "alapfogalmak",
+  "also": []
+ },
+ {
+  "id": "konfiguracios-elem",
+  "term": "Konfigurációs elem",
+  "definition": "Bármely munkatermék, amely a konfigurációmenedzsment ellenőrzése alá kerül, és több verziója lehet: forráskód, követelmény, terv, teszt, build-szkript, konfiguráció, dokumentáció, indokolt esetben hardverelem és tervrajz is.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "alapfogalmak",
+  "also": []
+ },
+ {
+  "id": "konfliktusban-allo-atmenetek",
+  "term": "Konfliktusban álló átmenetek",
+  "definition": "Két engedélyezett átmenet, amelyek által elhagyott állapotok halmazának metszete nem üres, ezért nem tüzelhetnek ugyanabban a lépésben. Feloldás: az alállapotból induló átmenet prioritása nagyobb; a maradék választás nemdeterminisztikus.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "eseményfeldolgozás-run-to-completion",
   "also": []
  },
  {
   "id": "kontrollmutato",
   "term": "Kontrollmutató",
-  "definition": "Kiegészítő mérőszám, amely jelzi, ha a javítani kívánt mutató kedvező változása mellett más fontos eredmény romlik.",
+  "definition": "A folyamat irányítását támogató metrika (control metric), jellemzően folyamatmetrika, például a hibajavítás átlagos ráfordítása és ideje. Jelzi, ha a folyamatba be kell avatkozni.",
   "topic": "folyamatfejlesztes",
-  "n": "07",
-  "topicTitle": "Folyamatfejlesztés",
-  "anchor": "megoldott-vizsgafeladat--pdca",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "koltsegteljesitmeny-index",
+  "term": "Költségteljesítmény-index",
+  "definition": "Az elvégzett munka tervezett és tényleges költségének hányadosa, CPI = EV / AC. Ha 1 alatti, egységnyi munka többe kerül a tervezettnél; a várható teljes költség ekkor BAC / CPI.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "az-earned-value-módszer",
+  "also": []
+ },
+ {
+  "id": "kotelezosegi-kulcsszavak",
+  "term": "Kötelezőségi kulcsszavak",
+  "definition": "Az RFC 2119 szerinti szabványos segédigék: MUST/SHALL (kötelező), SHOULD (ajánlott, indokolt esetben eltérhetünk), MAY (választható), valamint ezek tagadó alakjai. Az RFC 8174 szerint a különleges jelentés csak a nagybetűs alakhoz tartozik.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "kötelezőségi-kulcsszavak-és-megfogalmazási-tanácsok",
+  "also": []
+ },
+ {
+  "id": "kovetelmeny",
+  "term": "Követelmény",
+  "definition": "Olyan feltétel vagy képesség, amelyre a felhasználónak egy probléma megoldásához vagy cél eléréséhez szüksége van, illetve amelyet a rendszernek teljesítenie kell egy megállapodás, szabvány vagy specifikáció kielégítéséhez (IEEE 24765). A problémát (miért, mit) rögzíti, nem a megoldást (hogyan).",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "a-követelmény-fogalma-és-szerepe",
   "also": []
  },
  {
   "id": "kovetelmeny-nyomonkovethetoseg",
   "term": "Követelmény-nyomonkövethetőség",
-  "definition": "A követelmény kapcsolata a forrásával, a megvalósító elemekkel és az ellenőrző bizonyítékokkal.",
+  "definition": "A követelmény kapcsolatainak dokumentálása a forrásához és a belőle született munkatermékekhez (terv, kód, teszt), mindkét irányban bejárhatóan. Előre irányban a követelménytől a tesztig, hátrafelé a kódtól vagy teszttől a követelményig vezet.",
   "topic": "kovetelmenyek",
   "n": "02",
   "topicTitle": "Követelménykezelés és specifikáció",
-  "anchor": "nyomon-követés-a-követelménytől-a-tesztig",
+  "anchor": "nyomonkövethetőség",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   },
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   },
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kovetelmenyfeltaras",
+  "term": "Követelményfeltárás",
+  "definition": "A követelmények összegyűjtése az érintettekkel együttműködve (elicitation), sok iterációban. Technikái például az interjú, a workshop, a megfigyelés (etnográfia), a kérdőív, a forgatókönyv, a prototípus és a dokumentumelemzés.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelményfeltárás",
   "also": []
+ },
+ {
+  "id": "kovetelmenykezeles",
+  "term": "Követelménykezelés",
+  "definition": "A követelmények feltárásának, dokumentálásának, validálásának és egyeztetésének, valamint menedzsmentjének iteratív, szisztematikus folyamata (requirements engineering). Célja, hogy az érintettek problémájából tervezhető, ellenőrizhető követelmények legyenek.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "a-követelménytervezési-folyamat",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kovetelmenymenedzsment",
+  "term": "Követelménymenedzsment",
+  "definition": "A változó követelmények nyilvántartásának, követésének és a változások szabályozott kezelésének folyamata a fejlesztés alatt és után. Része az egyedi azonosítás, a változáskezelés, a nyomonkövethetőség és az eszköztámogatás.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelménymenedzsment",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kovetelmenyspecifikacio",
+  "term": "Követelményspecifikáció",
+  "definition": "A hivatalos dokumentum (software requirements specification, SRS) arról, mit kell a fejlesztőknek megvalósítaniuk; tartalmazza a felhasználói és rendszerkövetelményeket. Szerkezetét szabványok (IEEE 830, ISO/IEC/IEEE 29148) adják meg.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "a-követelményspecifikációs-dokumentum",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kovetelmenyvalidacio",
+  "term": "Követelményvalidáció",
+  "definition": "Annak ellenőrzése, hogy a követelmények valóban azt a rendszert írják-e le, amelyet a megrendelő akar. Szempontjai az érvényesség, konzisztencia, teljesség, megvalósíthatóság és ellenőrizhetőség; technikái a felülvizsgálat, a prototípus, a példák és a tesztesetek generálása.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelményvalidáció",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "kritikus-ut",
   "term": "Kritikus út",
-  "definition": "Az adott időtartamokkal és függőségekkel a projekt kezdete és vége közti leghosszabb út. Hossza a projekt legkorábbi befejezését adja korlátlan erőforrás mellett. Több azonos hosszú kritikus út is lehet.",
+  "definition": "A tevékenységháló kezdetétől a végéig vezető, nulla teljes tartalékú tevékenységekből álló, leghosszabb út. Hossza a projekt legkorábbi befejezése adott időtartamok és korlátlan erőforrás mellett, bármely tevékenységének késése a projektet késlelteti.",
   "topic": "menedzsment",
-  "n": "06",
+  "n": "08",
   "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
-  "anchor": "megoldott-vizsgafeladat--kritikus-út",
+  "anchor": "előre--és-hátraszámolás",
+  "also": [
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   },
+   {
+    "topic": "melyito",
+    "n": "11",
+    "topicTitle": "Mélyítő jegyzet és vizsgaműhely",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "kulso-kovetelmeny",
+  "term": "Külső követelmény",
+  "definition": "A rendszeren és a fejlesztési folyamaton kívüli tényezőkből eredő nemfunkcionális követelmény: szabályozási, etikai vagy jogszabályi (például adatvédelmi) előírás.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "a-nemfunkcionális-követelmények-csoportjai",
   "also": []
+ },
+ {
+  "id": "lathatosag",
+  "term": "Láthatóság",
+  "definition": "A tag elérhetősége: + nyilvános, - privát, # védett, ~ csomagszintű.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "láthatóság-statikus-absztrakt-és-származtatott-elemek",
+  "also": []
+ },
+ {
+  "id": "lefutas",
+  "term": "Lefutás",
+  "definition": "Egy viselkedés egy konkrét végrehajtása (trace): esemény-előfordulások, illetve bemenet–kimenet lépések sorozata. A viselkedési modell a lehetséges lefutások halmazát szűkíti az elfogadottakra.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "lefutások-halmaza",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "link",
+  "term": "Link",
+  "definition": "Az asszociáció példánya két objektum között; folytonos vonal multiplicitás és rombusz nélkül.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "objektumdiagram",
+  "also": []
+ },
+ {
+  "id": "liskov-fele-helyettesitesi-elv",
+  "term": "Liskov-féle helyettesítési elv",
+  "definition": "Az öröklődés viselkedési követelménye: a leszármazott példánya mindenhol helyettesítheti az ősét a program helyességének sérülése nélkül, ezért nem szigoríthatja az előfeltételeket, nem gyengítheti az utófeltételeket, és meg kell tartania az ős invariánsait.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "öröklődés-és-helyettesíthetőség",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "loop-fragmentum",
+  "term": "loop fragmentum",
+  "definition": "Ciklus alsó és felső ismétlésszámmal, loop(min, max) alakban.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "kombinált-fragmentumok",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "kombinált-fragmentumok-jelentése"
+   }
+  ]
+ },
+ {
+  "id": "masodlagos-szereplo",
+  "term": "Másodlagos szereplő",
+  "definition": "Olyan külső szereplő (secondary actor), amelyre a rendszer egy szolgáltatás nyújtása közben támaszkodik, a diagram jobb oldalán.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "szereplő",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "mc-dc",
+  "term": "MC/DC",
+  "definition": "Modified Condition/Decision Coverage: a feltétel/döntés lefedettségen túl minden atomi feltételről meg kell mutatni, hogy önállóan, a többi változatlansága mellett megváltoztatja a döntés kimenetét. n feltételhez általában n + 1 teszt kell; a DO-178 a legkritikusabb repülőgépes szoftverekre írja elő.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "feltétel--mcdc--és-útlefedettség",
+  "also": []
+ },
+ {
+  "id": "meghajto",
+  "term": "Meghajtó",
+  "definition": "Driver: a tesztelt komponenst hívó, még hiányzó komponens helyettesítője, amely a tesztadatokkal meghívja a komponenst és ellenőrzi az eredményt. Alulról felfelé integrációnál használjuk.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "integrációs-tesztelés-és-stratégiái",
+  "also": []
+ },
+ {
+  "id": "meghibasodas",
+  "term": "Meghibásodás",
+  "definition": "Failure: a rendszer megfigyelhető viselkedésének eltérése az elvárttól. A tesztelés a meghibásodást mutatja ki, a mögötte álló hibát a hibakeresés keresi meg.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tévedés-hiba-hibás-állapot-meghibásodás",
+  "also": []
+ },
+ {
+  "id": "megosztott-aggregacio",
+  "term": "Megosztott aggregáció",
+  "definition": "Laza rész–egész csoportosítás; jele üres rombusz az egész oldalán, a rész több csoportban is szerepelhet.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "a-rész-élettartama",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "megszakithato-regio",
+  "term": "Megszakítható régió",
+  "definition": "Aktivitásrész, amelyből megszakító él vezet ki; ha token halad át ezen az élen, a régión belüli összes token és futó akció megszűnik, a régión kívüliek érintetlenek maradnak.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "kivételek-megszakítható-régiók-kifejtési-régiók",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "megvalositasi-osztalymodell",
+  "term": "Megvalósítási osztálymodell",
+  "definition": "A célnyelv fogalmaival (típusok, sablonosztályok, konstruktorok) dolgozó osztálymodell, amelynek osztályai egy profil segítségével közvetlenül leképezhetők a programnyelv osztályaira.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "megvalósítási-osztálymodell",
+  "also": []
+ },
+ {
+  "id": "merfoldko",
+  "term": "Mérföldkő",
+  "definition": "A projekt egy egyértelműen ellenőrizhető állapota, amikor egy tevékenységcsoport lezárul, és döntés születhet (milestone). Az eredménytermék konkrét, átadható kimenet, a mérföldkő állapot.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "munkalebontási-struktúra-munkacsomag-mérföldkő",
+  "also": []
+ },
+ {
+  "id": "merge",
+  "term": "Merge",
+  "definition": "Két ág változtatásainak összefésülése. Ha a cél ág nem változott, fast-forward történik; különben a háromutas merge két szülős merge commitot hoz létre, és a párhuzamos történet megmarad.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "merge-és-rebase",
+  "also": []
+ },
+ {
+  "id": "metamodell",
+  "term": "Metamodell",
+  "definition": "Egy modellezési nyelv modellje, amely a nyelv fogalmait és azok kapcsolatait írja le; az UML metamodellje definiálja például a Class és a Property elemet. Elkülönítendő tőle a nyelven készült modell és a modellezett rendszer.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "metamodell-és-metaszintek",
+  "also": []
+ },
+ {
+  "id": "metrika",
+  "term": "Metrika",
+  "definition": "Objektíven mérhető, számszerű mennyiség, amelynek rögzített a skálája és mértékegysége, a mérési módszere és az értelmezése. Ezek nélkül két mérés eredménye nem hasonlítható össze.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "mikroszolgaltatas-architektura",
+  "term": "Mikroszolgáltatás-architektúra",
+  "definition": "Stílus, amelyben az üzleti funkciókat külön, autonóm, saját adattal rendelkező szolgáltatások valósítják meg, amelyek hálózati API-n kommunikálnak, és egymástól függetlenül fejleszthetők, telepíthetők és skálázhatók. A monolit ellentéte; ára az elosztott működés bonyolultsága.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "stílusok-összevetése",
+  "also": []
+ },
+ {
+  "id": "minosegbiztositas",
+  "term": "Minőségbiztosítás",
+  "definition": "A jó minőségű szoftverhez vezető szervezeti eljárások és szabványok kerete (quality assurance). Folyamatközpontú és megelőző: a hibák bevitelét igyekszik megakadályozni; nem azonos a jó teszteléssel.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "minőségmenedzsment",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "minosegellenorzes",
+  "term": "Minőségellenőrzés",
+  "definition": "Annak ellenőrzése, hogy a projektben betartották a szabványokat és eljárásokat, és a munkatermékek megfelelnek a céloknak (quality control). Termékközpontú és feltáró; eszközei a review, az inspekció, a tesztelés és a mérés.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "minőségmenedzsment",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "minosegi-kapu",
+  "term": "Minőségi kapu",
+  "definition": "Fázisátmenetnél vagy kiadás előtt elhelyezett ellenőrzési pont, ahol előre rögzített, mérhető feltételek (például sikeres tesztek, lefedettségi küszöb, jóváhagyott review) teljesülése esetén engedik tovább a munkát (quality gate).",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "minőségi-kapuk",
+  "also": []
+ },
+ {
+  "id": "minosegi-profil",
+  "term": "Minőségi profil",
+  "definition": "Egy adott szoftverre meghatározott lista arról, mely minőségi jellemzők számítanak, milyen súllyal és milyen elvárt szinttel. Azért szükséges, mert a szoftverminőség függ a szoftver típusától, az értékelőtől és a környezettől, így általánosan nem rögzíthető.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "a-szoftverminőség-meghatározásának-nehézségei",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "minosegkoltseg",
   "term": "Minőségköltség",
-  "definition": "A megelőzés, az értékelés és a belső vagy külső hibák kezelésének költségeiből összetevődő nézőpont.",
-  "topic": "melyito",
-  "n": "09",
-  "topicTitle": "Mélyítő jegyzet és vizsgaműhely",
-  "anchor": "97-minőségköltség-mérési-terv-és-folyamatfejlesztés",
+  "definition": "A minőséggel kapcsolatos összes költség (cost of quality): a megfelelőség költsége (megelőzés, értékelés) és a nemmegfelelőség költsége (belső és külső hibák). A megfelelőség költsége hosszú távon alacsonyabb.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "a-minőség-költsége",
+  "also": [
+   {
+    "topic": "melyito",
+    "n": "11",
+    "topicTitle": "Mélyítő jegyzet és vizsgaműhely",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "minositett-asszociacio",
+  "term": "Minősített asszociáció",
+  "definition": "Olyan asszociáció, amelynek végén kulcsot tartalmazó minősítő téglalap áll; a kulcs a túloldali példányokat szétválogatja, a multiplicitás így jellemzően 0..1-re csökken.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "asszociációs-osztály-és-minősített-asszociáció",
+  "also": []
+ },
+ {
+  "id": "mock-objektum",
+  "term": "Mock objektum",
+  "definition": "Olyan teszthelyettesítő, amely bemeneteket ad a tesztelt egységnek, rögzíti annak kimenő hívásait, és a teszt sikerességét az elvárt hívások (viselkedés) alapján döntjük el. Rokonai a stub, a spy és a fake.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "teszthelyettesítők-csonk-kém-mock-fake",
+  "also": []
+ },
+ {
+  "id": "model-view-controller",
+  "term": "Model–View–Controller",
+  "definition": "Interaktív rendszerek architekturális stílusa (MVC), amely szétválasztja a modellt (adat és üzleti logika), a nézetet (megjelenítés) és a vezérlőt (felhasználói bemenet kezelése); ugyanannak az adatnak több nézetét teszi lehetővé.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "stílusok-összevetése",
+  "also": []
+ },
+ {
+  "id": "modell",
+  "term": "Modell",
+  "definition": "Egy valós vagy elképzelt rendszer egy részének egyszerűsített képe, amely bizonyos megfontolásokban helyettesíti a rendszert. Jó modell hasznos, egyszerűsített és pragmatikus, vagyis adott célra készül.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "mit-jelent-a-modell",
+  "also": []
+ },
+ {
+  "id": "modell-es-diagram",
+  "term": "Modell és diagram",
+  "definition": "A modell a rendszer elemeinek és kapcsolatainak összessége; a diagram ennek egy részleges nézete, amely a modellelemeknek csak egy részét mutatja.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "modell-és-diagram",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "modellezesi-nyelv",
+  "term": "Modellezési nyelv",
+  "definition": "Az a nyelv, amely megadja, mik a jól formált modellek és mit jelentenek. Pontos definíciójához absztrakt szintaxis, konkrét szintaxis, jólformáltsági kényszerek és szemantika kell.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "a-nyelv-definíciója-szintaxis-és-szemantika",
+  "also": []
+ },
+ {
+  "id": "modellvezerelt-fejlesztes",
+  "term": "Modellvezérelt fejlesztés",
+  "definition": "Model-driven engineering: a modelleket elsődleges fejlesztési terméknek tekintő megközelítés, amelyben a kód, a konfiguráció és a tesztek jelentős része modellekből generálódik; az MDA a számítástól független, a platformfüggetlen és a platformspecifikus modell szintjeit különíti el.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "modellvezérelt-fejlesztés",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "modularis-dekompozicio",
+  "term": "Moduláris dekompozíció",
+  "definition": "Az IEEE szerint a rendszer komponensekre bontásának folyamata, amely a tervezést és a fejlesztést segíti. Feltétele a jól definiált interfész és az információrejtés.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "dekompozíció-modularizáció-és-információrejtés",
+  "also": []
+ },
+ {
+  "id": "moscow-priorizalas",
+  "term": "MoSCoW-priorizálás",
+  "definition": "Egyszerű priorizálási módszer, amely a követelményeket négy csoportba sorolja: Must have, Should have, Could have, Won't have this time.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "priorizálás",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "multiplicitas",
+  "term": "Multiplicitás",
+  "definition": "Az asszociáció végén álló alsó..felső intervallum: azt adja meg, hogy a másik vég egy példányához hány példány tartozhat ebből az osztályból.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "multiplicitás-olvasása",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "munkacsomag",
+  "term": "Munkacsomag",
+  "definition": "Összetartozó feladatok és tevékenységek csoportja együttesen számonkérhető eredménnyel és költséggel, felelőssel és erőforrással (work package). Kimenete eredménytermék vagy mérföldkő.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "munkalebontási-struktúra-munkacsomag-mérföldkő",
+  "also": []
+ },
+ {
+  "id": "munkalebontasi-struktura",
+  "term": "Munkalebontási struktúra",
+  "definition": "A projekt teljes munkájának hierarchikus felbontása egyre kisebb, becsülhető és felelőshöz rendelhető egységekre (Work Breakdown Structure, WBS). A gyerekelemek együtt pontosan a szülő munkáját fedik le.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "munkalebontási-struktúra-munkacsomag-mérföldkő",
+  "also": []
+ },
+ {
+  "id": "mutacios-teszteles",
+  "term": "Mutációs tesztelés",
+  "definition": "Hibaalapú technika: a programot apró szintaktikai módosításokkal (mutánsokkal) változtatja meg, és azt méri, a tesztkészlet a mutánsok mekkora részét „öli meg”, azaz veszi észre elbukó teszttel.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tapasztalatalapú-és-hibaalapú-technikák",
+  "also": []
+ },
+ {
+  "id": "muvelet",
+  "term": "Művelet",
+  "definition": "Az osztály meghívható viselkedési jellemzője; paraméterei in, out, inout vagy return irányúak, és visszatérési típusa is lehet.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "művelet-szintaxisa",
   "also": []
  },
  {
   "id": "muveleti-szerzodes",
   "term": "Műveleti szerződés",
-  "definition": "Egy művelet megfigyelhető viselkedésének leírása. Rögzíti a bemenet feltételeit és a garantált eredményt, valamint azt, mi történik elutasítás esetén.",
+  "definition": "Egy művelet megfigyelhető viselkedésének leírása előfeltétellel, utófeltétellel és az érintett invariánsokkal. Rögzíti, mit vár el a hívótól, mit garantál siker esetén, és mi történik elutasításkor.",
   "topic": "tervezes",
   "n": "03",
   "topicTitle": "Architekturális és részletes tervezés",
-  "anchor": "32-foglalási-komponensek-és-szerződés",
+  "anchor": "műveleti-szerződés-a-foglalási-példa",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "n-aris-asszociacio",
+  "term": "N-áris asszociáció",
+  "definition": "Három vagy több osztályt összekötő asszociáció; jele nagy üres rombusz, amelyből minden résztvevőhöz vonal fut.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "kétirányú-reflexív-és-n-áris-asszociáció",
   "also": []
+ },
+ {
+  "id": "navigalhatosag",
+  "term": "Navigálhatóság",
+  "definition": "Azt jelzi, hogy egy asszociációvég példányai hatékonyan elérhetők a másik végről; nyitott nyílhegy jelöli, a nem navigálható véget kis x.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "navigálhatóság",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "nem-meggyozo-lefutas",
+  "term": "Nem meggyőző lefutás",
+  "definition": "Olyan lefutás (inconclusive trace), amely egy interakció szerint sem nem érvényes, sem nem érvénytelen: a diagram nem nyilatkozik róla. Érvénytelen lefutást csak a neg és az assert fragmentum ad.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "eseményelőfordulások-és-részleges-rendezés",
+  "also": []
+ },
+ {
+  "id": "nemfunkcionalis-kovetelmeny",
+  "term": "Nemfunkcionális követelmény",
+  "definition": "Nem azt írja le, mit csinál a rendszer, hanem hogyan, milyen minőségben: teljesítmény, megbízhatóság, használhatóság, biztonság, illetve a fejlesztésre és üzemeltetésre vonatkozó megszorítások. Sommerville szerint termék-, szervezeti és külső követelmény lehet.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "funkcionális-és-nemfunkcionális-követelmények",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   },
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   },
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "nyaloka-foglalat-jeloles",
+  "term": "Nyalóka-foglalat jelölés",
+  "definition": "Az interfész rövid jelölése (ball-and-socket): teli kör a biztosított, félkör az elvárt interfész; összeillesztve a két elem ezen az interfészen kapcsolódik.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "interfész-doboz-és-nyalóka-foglalat",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "nyomonkovethetosegi-matrix",
+  "term": "Nyomonkövethetőségi mátrix",
+  "definition": "Táblázat, amelynek soraiban a követelmények, oszlopaiban a tervelemek vagy tesztek állnak, a cellák a kapcsolatot jelölik. Üres sora ellenőrizetlen követelményt, üres oszlopa követelmény nélküli munkaterméket mutat.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "nyomonkövethetőség",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   },
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "object-constraint-language",
+  "term": "Object Constraint Language",
+  "definition": "Object Constraint Language: UML-modellekhez tartozó formális, deklaratív nyelv invariánsok, elő- és utófeltételek és lekérdezések megadására. Kiértékelése mellékhatásmentes.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "kényszerek-és-ocl",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "objektum",
+  "term": "Objektum",
+  "definition": "Futás közbeni entitás, amelynek identitása, állapota (attribútumai és kapcsolatai pillanatnyi értéke) és viselkedése (az állapotot kezelő műveletek) van. Identitása akkor is megkülönbözteti, ha minden attribútumértéke megegyezik egy másikéval.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "objektum-és-osztály",
+  "also": []
+ },
+ {
+  "id": "objektumdiagram",
+  "term": "Objektumdiagram",
+  "definition": "A rendszer egy pillanatképe példányspecifikációkkal, slotokkal és linkekkel. Az osztálymodell által megengedett állapotok egyikét mutatja, ezért a modell ellenőrzésére és ellenpélda megadására használható.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "példányspecifikáció-és-link",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "objektumfolyam",
+  "term": "Objektumfolyam",
+  "definition": "Adatot szállító él a termelő kimeneti pinjétől vagy objektumcsomópontjától a fogyasztó bemeneti pinjéig (object flow).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "objektumcsomópont-pin-és-objektumfolyam",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "objektumfolyam-pinek-és-adattárak"
+   }
+  ]
+ },
+ {
+  "id": "ortogonalis-regio",
+  "term": "Ortogonális régió",
+  "definition": "Szaggatott vonallal elválasztott, párhuzamosan aktív része egy összetett állapotnak (AND-finomítás).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "összetett-állapot-és-ortogonális-régiók",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": "összetett-állapotok-és-állapotkonfiguráció"
+   }
+  ]
+ },
+ {
+  "id": "osztaly",
+  "term": "Osztály",
+  "definition": "Objektumok közös szerkezetének (attribútumok), viselkedésének (műveletek) és kényszereinek leírása, az objektumok sablonja. Modellszinttől függően jelenthet szakterületi fogalmat, típust, objektumhalmazt vagy programnyelvi megvalósítást.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "objektum-és-osztály",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "osztalyleltar",
+  "term": "Osztályleltár",
+  "definition": "A rendszer összes osztályának teljes leírása (attribútumok típussal és kezdőértékkel, műveletek paraméterekkel, kapcsolódó diagramok, használati esetek, kényszerek), táblázatban vagy kibővített osztályként; a tervezési fázisban készül.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "taxonómia-és-osztályleltár",
+  "also": []
+ },
+ {
+  "id": "onatmenet",
+  "term": "Önátmenet",
+  "definition": "Az állapotból önmagába visszatérő külső átmenet; sorrendje exit, effekt, entry.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "belső-átmenet-és-önátmenet",
+  "also": []
+ },
+ {
+  "id": "orfeltetel",
+  "term": "Őrfeltétel",
+  "definition": "Mellékhatás nélküli logikai kifejezés egy átmeneten (vagy döntési ágon, fragmentum-operanduson), amelyet a trigger feldolgozásakor értékelünk ki; ha hamis, az átmenet nem engedélyezett.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "átmenet-trigger-őrfeltétel-effektus",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "oroklodes",
+  "term": "Öröklődés",
+  "definition": "Az UML-ben általánosítás–specializálás: a speciális osztály megörökli az általános osztály tagjait, kibővítheti vagy nem ellentmondó módon felüldefiniálhatja őket. Értelme a helyettesíthetőség: a speciális példány használható ott, ahol az általános elvárt.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "öröklődés-és-helyettesíthetőség",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "osszetett-allapot",
   "term": "Összetett állapot",
-  "definition": "UML-állapot belső állapotokat tartalmazó régióval. Egyrégiós modellben a befoglaló állapot mellett egy belső állapot is aktív; kilépéskor a ténylegesen elhagyott állapotok akcióit kell követni.",
-  "topic": "uml",
-  "n": "04",
-  "topicTitle": "Objektumorientált modellezés és UML",
-  "anchor": "összetett-állapot-és-akciósorrend",
+  "definition": "Legalább egy régióval rendelkező állapot. Egy régió esetén OR-finomítás (pontosan egy alállapot aktív), több ortogonális régió esetén AND-finomítás (minden régióban pontosan egy alállapot aktív).",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "összetett-állapotok-és-állapotkonfiguráció",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "par-fragmentum",
+  "term": "par fragmentum",
+  "definition": "Párhuzamosságot kifejező kombinált fragmentum: az operandusok előfordulásai tetszőlegesen összefésülődhetnek, csak az egyes operandusokon belüli sorrend marad meg.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "kombinált-fragmentumok-jelentése",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "paronkenti-teszteles",
+  "term": "Páronkénti tesztelés",
+  "definition": "Kombinatorikus technika, amely olyan tesztkészletet választ, amelyben bármely két paraméter bármely két értékének párosa legalább egyszer szerepel; így a teljes kombinációnál jóval kevesebb teszttel fedi le a kétparaméteres kölcsönhatásokat.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "páronkénti-és-kombinatorikus-tesztelés",
   "also": []
+ },
+ {
+  "id": "paros-programozas",
+  "term": "Páros programozás",
+  "definition": "Gyakorlat, amelyben ketten dolgoznak egy gép előtt: a vezető (driver) írja a kódot és a következő kis lépésre koncentrál, a navigátor folyamatosan ellenőrzi és az egész rendszerre gondol, a szerepeket rendszeresen cserélik. Tudásmegosztást, mentorálást és folyamatos kódátvizsgálást ad.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "páros-programozás",
+  "also": []
+ },
+ {
+  "id": "particio",
+  "term": "Partíció",
+  "definition": "Az aktivitás csomópontjait szereplőhöz (osztály, példány, külső szereplő, szervezeti egység) rendelő sáv (swimlane); azt mutatja, kinek a felelőssége az adott lépés.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "partíciók-és-aktivitáshívás",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "pdca-ciklus",
+  "term": "PDCA-ciklus",
+  "definition": "A folyamatos fejlesztés négylépéses mintája (Plan–Do–Check–Act, Shewhart- vagy Deming-ciklus): a változtatás megtervezése mérhető céllal, kis léptékű kipróbálása, a hatás ellenőrzése az alapméréshez képest, majd szabványosítás vagy új hipotézis.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "pdca-ciklus",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "peldanyspecifikacio",
+  "term": "Példányspecifikáció",
+  "definition": "Objektumdiagramon egy konkrét példány (InstanceSpecification): aláhúzott név : Osztály fejléc, slotokban attribútum = érték.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "objektumdiagram",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "planning-poker",
+  "term": "Planning poker",
+  "definition": "Agilis, csoportos becslési technika, amelyben a csapattagok egyszerre mutatják fel story pointban adott becslésüket, a szélső értékeket megindokolják, majd újrabecsülnek, amíg a vélemények közelednek.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "becslés-agilis-projektben",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "polimorfizmus",
+  "term": "Polimorfizmus",
+  "definition": "Többalakúság: ugyanaz a művelethívás az objektum tényleges típusától függően más megvalósítást futtat (altípusos polimorfizmus, dinamikus kötéssel). Tágabb értelemben a parametrikus (sablon) és az ad hoc (túlterhelés) változat is ide tartozik.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "polimorfizmus",
+  "also": []
+ },
+ {
+  "id": "prediktiv-mutato",
+  "term": "Prediktív mutató",
+  "definition": "A termék valamely jellemzőjének előrejelzésére szolgáló metrika (predictor metric), jellemzően termékmetrika, például a ciklomatikus komplexitásból a karbantartási ráfordításra vagy a hibára való hajlamra következtetünk.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "product-backlog",
+  "term": "Product Backlog",
+  "definition": "A termékhez szükséges összes munka (követelmények, hibák, feladatok) sorrendezett listája, amelynek a Product Owner a felelőse, és amelyhez a termékcél tartozik. Bárki javasolhat bele tételt; a tételeket folyamatosan finomítják és story pointban becsülik.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "termékek-és-vállalások",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "product-owner",
+  "term": "Product Owner",
+  "definition": "A Scrum termékgazda szerepe: felel a termék értékének maximalizálásáért, a termékcélért, valamint a Product Backlog tételeinek létrehozásáért, érthető megfogalmazásáért és sorrendezéséért. Ő fogadja el a kész tételeket, de nem írja elő, ki mit és mennyi idő alatt csináljon.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "szerepek",
+  "also": []
+ },
+ {
+  "id": "projektharomszog",
+  "term": "Projektháromszög",
+  "definition": "A hatókör, az idő és a költség kölcsönös függését kifejező modell, középen a minőséggel. Ha egy csúcsot rögzítünk, a másik kettőnek vagy a minőségnek kell engednie.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "a-projektháromszög",
+  "also": []
+ },
+ {
+  "id": "projektmenedzsment",
+  "term": "Projektmenedzsment",
+  "definition": "A projekt céljainak elérését szolgáló tervezés, szervezés, követés és irányítás. Szoftverprojektnél nehezíti, hogy a termék nem kézzelfogható, a projektek gyakran egyediek, és a követelmények menet közben változnak.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "a-projekt-és-a-projektmenedzsment",
+  "also": []
+ },
+ {
+  "id": "projektterv",
+  "term": "Projektterv",
+  "definition": "A projekt céljait, szervezetét, kockázatait, erőforrásigényét, munkalebontását, ütemtervét és a követés módját rögzítő, a projekt során rendszeresen frissített dokumentum. Több, mint egy Gantt-diagram: a támogató tevékenységeket (konfigurációkezelés, mérés) és a tesztelést is tartalmazza.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "projekttervezés-és-munkalebontás",
+  "also": []
+ },
+ {
+  "id": "protokoll-allapotgep",
+  "term": "Protokoll-állapotgép",
+  "definition": "Az állapotgép {protocol} jelölésű változata, amely azt írja le, milyen állapotban és sorrendben hívhatók egy osztály vagy interfész műveletei; átmenetei [előfeltétel] művelet / [utófeltétel] alakúak, effektus és entry/exit/do nélkül.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "protokoll-állapotgép-és-viselkedési-állapotgép",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "prototipus",
+  "term": "Prototípus",
+  "definition": "A rendszer kezdeti változata, amely koncepciók bemutatására, tervezési lehetőségek kipróbálására és a követelmények feltárására, validálására szolgál. Formája a képernyőtervtől a csak a fő lefutást kezelő programig terjedhet; nem azonos a termékkel.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "evolúciós-fejlesztés-és-prototípus",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "pszeudoallapot",
+  "term": "Pszeudoállapot",
+  "definition": "Átmeneti csomópont (kezdőállapot, választás, csomópont, fork, join, történet, belépési és kilépési pont, lezárás), amelyben a vezérlés nem marad.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "pszeudoállapotok",
+  "also": []
+ },
+ {
+  "id": "pull-request",
+  "term": "Pull request",
+  "definition": "Verziókezelő platformok funkciója, amely az integrációt és a kódreview-t kombinálja: egy ág változtatásainak a fő ágba fésülését kéri, amelyet automatikus CI-ellenőrzés és kolléga általi átvizsgálás előz meg.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "pull-request-és-kódreview",
+  "also": []
+ },
+ {
+  "id": "quality-improvement-paradigm-qip",
+  "term": "Quality Improvement Paradigm (QIP)",
+  "definition": "Basili hatlépéses minőségfejlesztési paradigmája: a környezet jellemzése, célkitűzés, folyamatválasztás, végrehajtás, elemzés és a tapasztalatok becsomagolása. Két fő eszköze a GQM-paradigma és az Experience Factory.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "ideal-modell-és-qip",
+  "also": []
+ },
+ {
+  "id": "rational-unified-process",
+  "term": "Rational Unified Process",
+  "definition": "Iteratív, inkrementális, használatieset-vezérelt és architektúraközpontú hibrid folyamatmodell (RUP). Négy fázisa a kezdés, a kidolgozás, a megvalósítás és az átadás, mindegyik mérföldkővel zárul; munkafolyamatai (követelmények, elemzés és tervezés, implementáció, tesztelés stb.) minden fázisban jelen vannak. Nem szekvenciális és nem agilis.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "rational-unified-process-rup",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "rebase",
+  "term": "Rebase",
+  "definition": "Git-művelet, amely egy ág commitjait egy másik ág csúcsára újra alkalmazza, így új azonosítójú commitok és lineáris történet jön létre. Mivel átírja a történetet, már megosztott commitokat nem szabad rebase-elni.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "merge-és-rebase",
+  "also": []
+ },
+ {
+  "id": "refaktoralas",
+  "term": "Refaktorálás",
+  "definition": "A meglévő kód átstrukturálására szolgáló fegyelmezett technika, amely a belső szerkezetet a kívülről látható viselkedés megváltoztatása nélkül alakítja át. Célja a karbantarthatóság, olvashatóság javítása és a technikai adósság csökkentése; az agilis fejlesztésben folyamatosan végzik.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "refaktorálás",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "reflexiv-asszociacio",
+  "term": "Reflexív asszociáció",
+  "definition": "Egy osztályt önmagával összekötő asszociáció, amelynek végeit szerepnevek különböztetik meg.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "kétirányú-reflexív-és-n-áris-asszociáció",
+  "also": []
+ },
+ {
+  "id": "regresszios-teszteles",
+  "term": "Regressziós tesztelés",
+  "definition": "A tesztelt elem vagy a működési környezet módosítása után végzett tesztelés, amely azt vizsgálja, hogy a nem módosított részekben nem jelentek-e meg meghibásodások. Az automatizálás elsődleges jelöltje.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "regressziós-és-megerősítő-tesztelés",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "rendszerhatar",
+  "term": "Rendszerhatár",
+  "definition": "A rendszert a környezetétől (kontextusától) elválasztó határ (system boundary). Kijelöli, mi a fejlesztendő rendszer része, és mi az, amivel csak együttműködik.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "érintettek-források-és-a-rendszer-környezete",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   },
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": "használati-eset-és-rendszerhatár"
+   }
+  ]
+ },
+ {
+  "id": "rendszerkovetelmeny",
+  "term": "Rendszerkövetelmény",
+  "definition": "A rendszer funkcióinak, szolgáltatásainak és működési megszorításainak részletes, pontos leírása, a felhasználói követelmények kifejtése. Gyakran a fejlesztési szerződés alapja, és a fejlesztőknek, tesztelőknek szól.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelményszintek",
+  "also": []
+ },
+ {
+  "id": "rendszerteszt",
+  "term": "Rendszerteszt",
+  "definition": "Az a tesztszint, amely a teljes, integrált rendszernek a rendszerszintű követelményeknek való megfelelését vizsgálja, funkcionális és nemfunkcionális szempontból, jellemzően független tesztcsapattal.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "rendszer--és-kiadási-tesztelés",
+  "also": []
+ },
+ {
+  "id": "reszleges-rendezes",
+  "term": "Részleges rendezés",
+  "definition": "A szekvenciadiagram csak a küldés–fogadás és az egy életvonalon belüli sorrendet köti meg (partial order).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "az-időrend-olvasása",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "retegzett-architektura",
+  "term": "Rétegzett architektúra",
+  "definition": "Stílus, amelyben a rendszer egymásra épülő rétegekből áll, és mindegyik réteg csak az alatta lévő szolgáltatásait használja. Előnye a rétegek cserélhetősége és a rétegenkénti védelem, ára a rétegeken átmenő hívások költsége.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "rendszerstrukturálás-tároló-kliensszerver-rétegek",
+  "also": []
+ },
+ {
+  "id": "retrospektiv",
+  "term": "Retrospektív",
+  "definition": "A Scrum sprintjét lezáró esemény (Sprint Retrospective), amelyen a csapat megvizsgálja az egyének, az együttműködés, a folyamatok, az eszközök és a Definition of Done működését, és kiválasztja a leghasznosabb fejlesztéseket a következő sprintre.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "agilis-folyamatfejlesztés",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "run-to-completion",
+  "term": "Run-to-completion",
+  "definition": "Az állapotgép eseményfeldolgozási elve: egyszerre egyetlen eseményt dolgoz fel, és amíg a lépés (exit, effektus, entry) teljesen be nem fejeződött és új stabil konfiguráció nem állt elő, nem vesz ki újat az eseménytárból.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "eseményfeldolgozás-run-to-completion",
+  "also": []
+ },
+ {
+  "id": "sajatos-cel",
+  "term": "Sajátos cél",
+  "definition": "Egy CMMI-folyamatterület egyedi, kötelező (required) eleme (specific goal, SG), amelyet a hozzá tartozó elvárt sajátos gyakorlatok (SP) végrehajtása valósít meg.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "folyamatterületek-célok-és-gyakorlatok",
+  "also": []
+ },
+ {
+  "id": "scampi",
+  "term": "SCAMPI",
+  "definition": "Standard CMMI Appraisal Method for Process Improvement: a CMMI szerinti értékelési módszer. Csak a legszigorúbb, minősített vezető értékelő által végzett SCAMPI A ad hivatalos érettségi szintet vagy képességprofilt; a B és C osztály hivatalos szint nélküli áttekintés.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "értékelés-scampi",
+  "also": []
+ },
+ {
+  "id": "scrum",
+  "term": "Scrum",
+  "definition": "Schwaber és Sutherland iteratív, inkrementális agilis keretrendszere, amely az átláthatóság, megfigyelés és alkalmazkodás pillérére épül. Szerepei a Product Owner, a Scrum Master és a fejlesztők; eseményei a sprint, a Sprint Planning, a Daily Scrum, a Sprint Review és a Sprint Retrospective; termékei a Product Backlog, a Sprint Backlog és az inkrementum.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "scrum",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "scrum-master",
+  "term": "Scrum Master",
+  "definition": "A Scrum szerepe, amely a Scrum bevezetéséért és a csapat eredményességéért felel: coacholja a csapatot, segíti az eseményeket és a Product Ownert, elhárítja az akadályokat. Szolgáló vezető, nem hagyományos projektvezető.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "szerepek",
+  "also": []
+ },
+ {
+  "id": "skalazhatosag",
+  "term": "Skálázhatóság",
+  "definition": "Annak mértéke, hogy több erőforrás hozzáadásával arányosan nő-e a rendszer teljesítménye. Felfelé skálázásnál (scale up) egy kiszolgáló kap több erőforrást, oldalra skálázásnál (scale out) több párhuzamos kiszolgáló osztozik a terhelésen.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "elosztott-rendszerek-tervezési-kihívásai",
+  "also": []
+ },
+ {
+  "id": "solid-elvek",
+  "term": "SOLID elvek",
+  "definition": "Robert C. Martin öt objektumorientált tervezési elve: egyetlen felelősség, nyitott–zárt, Liskov-féle helyettesítés, interfészek szétválasztása és függőségek megfordítása. Karbantartható, újrafelhasználható osztályszerkezetet céloznak.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "felelősségek-szétválasztása-solid-dry-kiss-yagni",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "specification-by-example",
+  "term": "Specification by Example",
+  "definition": "Követelménymegadási módszer, amely konkrét példákon keresztül teremt közös megértést, és a példákat közvetlenül tesztté kapcsolja. Jellemző nyelve a Gherkin (Feature, Scenario, Given–When–Then, Background).",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "specifikáció-példákon-keresztül-gherkin",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "spice",
+  "term": "SPICE",
+  "definition": "Az ISO/IEC 15504 szabvány (utódja az ISO/IEC 330xx család) és az azt kidolgozó projekt neve. Folytonos modell: a szervezet által kiválasztott folyamatokat hatfokú (0–5) képességi skálán értékeli, eredménye képességprofil, nem a cég érettségi szintje.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "isoiec-15504-spice",
+  "also": []
+ },
+ {
+  "id": "spiralmodell",
+  "term": "Spirálmodell",
+  "definition": "Boehm kockázatvezérelt folyamatmodellje, amelyben a folyamat spirál, minden köre egy fázis, és négy szektoron halad át: célok meghatározása, kockázatbecslés és -csökkentés, fejlesztés és validálás, a következő kör tervezése. A fejlesztési módszert körönként a maradó kockázatok alapján választják.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "spirálmodell",
+  "also": []
+ },
+ {
+  "id": "sprint",
+  "term": "Sprint",
+  "definition": "A Scrum legfeljebb egy hónapos, állandó hosszú, időkeretes iterációja, amely a többi esemény tárolója, és egy vagy több Definition of Done szerinti inkrementumot állít elő. A sprintcél a sprint alatt nem változik.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "események",
+  "also": []
+ },
+ {
+  "id": "sprint-backlog",
+  "term": "Sprint Backlog",
+  "definition": "Az adott sprintre kiválasztott Product Backlog-tételek, a sprintcél és a megvalósítás terve; a fejlesztők tulajdona. A Daily Scrumon áttekintik, a haladását sprint burndown méri.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "termékek-és-vállalások",
+  "also": []
+ },
+ {
+  "id": "statikus-analizis",
+  "term": "Statikus analízis",
+  "definition": "A program automatizált elemzése végrehajtás nélkül, hibaminták (például inicializálatlan vagy nem használt változó) vagy a dinamikus tulajdonságok közelítése (például lehetséges null-hivatkozás) alapján. Hamis pozitív és hamis negatív találatot is adhat.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "automatizált-statikus-elemzés",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "statikus-elemzes",
+  "term": "Statikus elemzés",
+  "definition": "A program elemzése végrehajtás nélkül, általában automatizált eszközökkel; a mintázatalapú változat ismert hibamintákat keres, az interpretációalapú dinamikus tulajdonságokat (például null-hivatkozást) közelít.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "statikus-elemzés",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "statikus-teszteles",
+  "term": "Statikus tesztelés",
+  "definition": "A munkatermékek (követelmény, terv, modell, kód) vizsgálata végrehajtás nélkül, emberi felülvizsgálattal vagy statikus analízissel. A kódolás előtt és után is alkalmazható, és közvetlenül a hibát találja meg.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "statikus-és-dinamikus-ellenőrzés",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "story-point",
+  "term": "Story point",
+  "definition": "Egy backlogtétel relatív méretének mértékegysége, amely a bonyolultságot, a kockázatot és a bizonytalanságot együtt fejezi ki egy referenciatételhez viszonyítva. Nem időarányos; jellemzően Fibonacci-szerű skálán, például planning pokerrel becsülik.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "becslés-story-point-planning-poker-csapatsebesség",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "stresszteszt",
+  "term": "Stresszteszt",
+  "definition": "Nemfunkcionális teszt, amely a rendszert a tervezett maximális terhelésen túl működteti, hogy kiderüljön a meghibásodás módja (fokozatos vagy katasztrofális) és a helyreállás képessége.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "teszttípusok",
+  "also": []
+ },
+ {
+  "id": "strukturalt-termeszetes-nyelv",
+  "term": "Strukturált természetes nyelv",
+  "definition": "Olyan követelményleírás, amelyben minden követelmény egy rögzített minta vagy űrlap szerint készül (például Subject–Auxiliary–Verb–Object–Conditions, vagy funkció, bemenet, kimenet, előfeltétel, utófeltétel mezők). Egységesebb és pontosabb a szabad szövegnél.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "strukturált-szöveg-és-sablonok",
+  "also": []
+ },
+ {
+  "id": "szabad-tartalek",
+  "term": "Szabad tartalék",
+  "definition": "Az az idő, amennyivel egy tevékenység úgy csúszhat, hogy egyik követőjének legkorábbi kezdését sem tolja el: a követők ES-einek minimuma mínusz a saját EF (free float). Sosem nagyobb a teljes tartaléknál.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "előre--és-hátraszámolás",
+  "also": []
+ },
+ {
+  "id": "szakterulet-specifikus-nyelv",
+  "term": "Szakterület-specifikus nyelv",
+  "definition": "Egy adott problémakörre célzott számítógépes nyelv (domain-specific language, DSL) saját fogalmakkal és konkrét szintaxissal, szemben az általános célú nyelvekkel, mint az UML. Lehet szöveges vagy grafikus.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "általános-és-szakterület-specifikus-nyelvek",
+  "also": []
+ },
+ {
+  "id": "szakteruleti-kovetelmeny",
+  "term": "Szakterületi követelmény",
+  "definition": "A rendszer alkalmazási területéből, annak fogalmaiból és szabályaiból eredő követelmény (domain requirement), nem egy konkrét felhasználó kívánságából. Gyakran implicit marad, mert a szakértőnek magától értetődő.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "szakterületi-követelmények-és-kényszerek",
+  "also": []
+ },
+ {
+  "id": "szarmaztatott-metrika",
+  "term": "Származtatott metrika",
+  "definition": "Más, közvetlenül mért metrikákból számolt érték, például a hibasűrűség (hibák száma ezer kódsoronként) vagy a termelékenység (méret per ráfordítás). Ellentéte a közvetlen metrika, amely egyetlen attribútumot mér más mérésre építés nélkül.",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": []
+ },
+ {
+  "id": "szarmaztatott-tulajdonsag",
+  "term": "Származtatott tulajdonság",
+  "definition": "Más adatokból kiszámítható tulajdonság; jele a név elé írt perjel (/).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "láthatóság-statikus-absztrakt-és-származtatott-elemek",
+  "also": []
+ },
+ {
+  "id": "szemantika",
+  "term": "Szemantika",
+  "definition": "A modellezési nyelvben az a definíció, amely megadja, mit jelent egy modell, vagyis milyen tartományra képezhető le. Precíz megadása a legnehezebb, ezért gyakran matematikai fogalmakra képezik le (deklaratív vagy operációs szemantika).",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "a-nyelv-definíciója-szintaxis-és-szemantika",
+  "also": []
+ },
+ {
+  "id": "szemantikus-verziozas",
+  "term": "Szemantikus verziózás",
+  "definition": "MAJOR.MINOR.PATCH alakú verziószámozási konvenció: a MAJOR nem kompatibilis API-változásnál, a MINOR kompatibilis új funkciónál, a PATCH kompatibilis hibajavításnál nő; az előzetes kiadást kötőjeles címke jelöli.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "szemantikus-verziózás",
+  "also": []
+ },
+ {
+  "id": "szereplo",
+  "term": "Szereplő",
+  "definition": "A rendszeren kívüli szerep (actor), amely a rendszerrel kapcsolatba lép; ember, külső rendszer vagy eszköz is lehet. Jele pálcikaember vagy «actor» téglalap.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "szereplő",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "szervezeti-kovetelmeny",
+  "term": "Szervezeti követelmény",
+  "definition": "A megrendelő vagy a fejlesztő szervezet szabályzataiból és eljárásaiból eredő nemfunkcionális követelmény: működési környezetre, üzemeltetésre vagy a fejlesztési folyamatra (nyelv, eszköz, módszer) vonatkozik.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "a-nemfunkcionális-követelmények-csoportjai",
+  "also": []
+ },
+ {
+  "id": "szinkron-uzenet",
+  "term": "Szinkron üzenet",
+  "definition": "Folytonos vonal teli nyílheggyel: a hívó blokkol, amíg a hívott művelet véget nem ér.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "üzenetfajták",
+  "also": [
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "szoftver",
+  "term": "Szoftver",
+  "definition": "Számítógépes programok, eljárások, valamint a számítógépes rendszer üzemeltetésére vonatkozó dokumentáció és adatok összessége. Nem azonos a forráskóddal: a működéshez szükséges szabályok, konfiguráció és leírások is a részei.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "szoftver-szoftvertermék-szoftvertechnológia",
+  "also": []
+ },
+ {
+  "id": "szoftverfolyamat",
+  "term": "Szoftverfolyamat",
+  "definition": "Tevékenységek strukturált halmaza, amely szoftvertermék előállításához vagy továbbfejlesztéséhez vezet. Négy alaptevékenysége a specifikáció, a tervezés és implementáció, a verifikáció és validáció, valamint az evolúció; leírásában fázisok és kimenetek, függőségek, döntési pontok és szerepkörök szerepelnek.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "a-szoftverfolyamat-és-alaptevékenységei",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "szoftverkrizis",
+  "term": "Szoftverkrízis",
+  "definition": "Az 1968-as NATO-konferencián használt kifejezés a szoftverfejlesztési ambíciók és az elért eredmények közötti növekvő szakadékra: késő, költségkeretet túllépő, megbízhatatlan és nehezen karbantartható szoftverekre. A szoftvertechnológia mint mérnöki szemlélet erre válaszul született.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "szoftverkrízis-és-a-szoftvertechnológia-nézőpontjai",
+  "also": []
+ },
+ {
+  "id": "szoftvertechnologia",
+  "term": "Szoftvertechnológia",
+  "definition": "Az a mérnöki ág (software engineering), amely olyan alapos módszerek kidolgozására és használatára összpontosít, amelyekkel a tervezett és fejlesztett szoftvertermékek megbízhatóan ellátják a meghatározott feladatokat. A programozáson túl a csapatmunkát, a hosszú életciklust, a változó igényeket és a kompromisszumokat is kezeli.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "szoftver-szoftvertermék-szoftvertechnológia",
+  "also": []
+ },
+ {
+  "id": "szoftvertermek",
+  "term": "Szoftvertermék",
+  "definition": "A felhasználónak átadásra szánt programok, eljárások, szabályok, a hozzájuk tartozó dokumentáció és adatok teljes készlete, amely felhasználói adatokat is tartalmazhat. Lehet általános (piacra szánt) vagy egyedi (megrendelésre készülő) termék.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "szoftver-szoftvertermék-szoftvertechnológia",
+  "also": []
+ },
+ {
+  "id": "sztereotipia",
+  "term": "Sztereotípia",
+  "definition": "Francia idézőjelek közé írt név («interface», «use»), amely egy UML-elem speciális fajtáját jelöli.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "közös-jelölési-elemek",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "talalt-es-elveszett-uzenet",
+  "term": "Talált és elveszett üzenet",
+  "definition": "Ismeretlen küldőjű (teli körből induló) és ismeretlen fogadójú (teli körben végződő) üzenet.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "talált-és-elveszett-üzenet",
+  "also": []
+ },
+ {
+  "id": "tarolo-architektura",
+  "term": "Tároló architektúra",
+  "definition": "Stílus (repository), amelyben az alrendszerek egy közös, központi adattárban osztoznak, és ezen keresztül cserélnek adatot. Nagy, hosszú életű, megosztott adatmennyiségnél előnyös; ára a közös adatmodell kényszere és a nehéz elosztás.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "rendszerstrukturálás-tároló-kliensszerver-rétegek",
+  "also": []
+ },
+ {
+  "id": "taxonomia",
+  "term": "Taxonómia",
+  "definition": "Speciális osztálydiagram, amely csak az osztályok közötti öröklődési hierarchiát mutatja, attribútumok és műveletek nélkül, és minden osztályt és öröklődést tartalmaz.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "taxonómia-és-osztályleltár",
+  "also": []
+ },
+ {
+  "id": "technikai-adossag",
+  "term": "Technikai adósság",
+  "definition": "A rossz minőségű kód kijavításának jövőbeli költsége (technical debt); a statikus elemző platformok becslik és időben követik.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "statikus-elemzés",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "telepitesi-diagram",
+  "term": "Telepítési diagram",
+  "definition": "UML-ábra (kihelyezési diagram), amely a szoftverelemek (termékek, «artifact») hardvercsomópontokra («device») és futási környezetekre («executionEnvironment») való elhelyezését mutatja.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "tervezési-nézetek-uml-diagramokkal",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   },
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": "telepítési-diagram"
+   }
+  ]
  },
  {
   "id": "teljes-tartalek",
   "term": "Teljes tartalék",
-  "definition": "Ennyivel csúszhat a tevékenység kezdete a projekt legkorábbi befejezésének eltolása nélkül, ha a többi ütemezési feltétel adott. A legkésőbbi és legkorábbi kezdés különbsége.",
+  "definition": "Az az idő, amennyivel egy tevékenység a projekt befejezésének késése nélkül csúszhat: LS − ES = LF − EF (total float). A kritikus tevékenységeké nulla.",
   "topic": "menedzsment",
-  "n": "06",
+  "n": "08",
   "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
-  "anchor": "megoldott-vizsgafeladat--kritikus-út",
+  "anchor": "előre--és-hátraszámolás",
+  "also": [
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "teljesseg-es-egyertelmuseg",
+  "term": "Teljesség és egyértelműség",
+  "definition": "Az állapotgép két alaptulajdonsága. Teljes, ha minden állapotkonfiguráció, őrfeltétel-kiértékelés és esemény hármasra legalább egy viselkedés definiálva van (nincs nem specifikált viselkedés); egyértelmű, ha legfeljebb egy (nincs nemdeterminisztikus viselkedés).",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "teljesség-egyértelműség-és-jó-gyakorlatok",
   "also": []
  },
  {
-  "id": "tetelkor",
-  "term": "Tételkör",
-  "definition": "A felkészüléshez közzétett témacsoportok határa. Az előkészítéshez jelzi, mely fogalmakat és feladattípusokat érdemes gyakorolni.",
-  "topic": "index",
-  "n": "00",
-  "topicTitle": "Bevezető",
-  "anchor": null,
+  "id": "termekbacklog",
+  "term": "Termékbacklog",
+  "definition": "Az agilis projekt priorizált követelménylistája (product backlog): minden, ami a termék céljaihoz kell (storyk, hibák, feladatok). A termékgazda tulajdona, a finomítási megbeszéléseken pontosítják.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "agilis-követelménykezelés",
+  "also": [
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   },
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "termekkovetelmeny",
+  "term": "Termékkövetelmény",
+  "definition": "A szoftver futás közbeni viselkedését megszabó nemfunkcionális követelmény, például használhatósági, hatékonysági, megbízhatósági vagy (adat)biztonsági előírás.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "a-nemfunkcionális-követelmények-csoportjai",
+  "also": []
+ },
+ {
+  "id": "termekmetrika",
+  "term": "Termékmetrika",
+  "definition": "A szoftvertermék vagy egy munkatermék jellemzőjét mérő metrika, például kódsorszám, ciklomatikus komplexitás, funkciópontszám vagy hibasűrűség. Lehet statikus (a kódból számolt) vagy dinamikus (futás közben mért).",
+  "topic": "folyamatfejlesztes",
+  "n": "09",
+  "topicTitle": "Folyamatfejlesztés és mérés",
+  "anchor": "metrikák-fajtái",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "tervezes",
+  "term": "Tervezés",
+  "definition": "Az IEEE szerint az a folyamat, amely meghatározza a rendszer architektúráját, elemeit, interfészeit és egyéb jellemzőit; az angol design szó a folyamat eredményét, a tervet is jelenti. Fő célja a rendszer részekre bontása és pontosítása úgy, hogy a követelmények teljesüljenek.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "a-tervezés-célja-és-szintjei",
+  "also": []
+ },
+ {
+  "id": "tervezesi-minta",
+  "term": "Tervezési minta",
+  "definition": "A SWEBOK szerint gyakori megoldás egy gyakori problémára egy adott helyzetben (például a gyártófüggvény vagy a megfigyelő minta).",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "részletes-tervezés",
+  "also": []
+ },
+ {
+  "id": "tervezesi-osztalymodell",
+  "term": "Tervezési osztálymodell",
+  "definition": "Az elemzési modell finomítása, amely már a megvalósítás módját írja le: típusokat, láthatóságot, teljes műveletszignatúrákat, navigálhatóságot, interfészeket és technikai (vezérlő, adatelérési) osztályokat tartalmaz.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "az-elemzési-modellből-tervezési-modell",
+  "also": [
+   {
+    "topic": "tervezes",
+    "n": "03",
+    "topicTitle": "Architekturális és részletes tervezés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "teszteset",
+  "term": "Teszteset",
+  "definition": "Bemeneti értékek, végrehajtási feltételek (előfeltételek) és elvárt eredmények halmaza, amelyet egy konkrét célra, például egy programút bejárására vagy egy követelmény ellenőrzésére fejlesztettek.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "teszteset-tesztkészlet-és-tesztorákulum",
+  "also": []
+ },
+ {
+  "id": "tesztorakulum",
+  "term": "Tesztorákulum",
+  "definition": "Olyan elv vagy módszer, amely eldönti, hogy a teszt sikeres volt-e: például a specifikációból megadott elvárt kimenet, összeomlás figyelése (implicit orákulum) vagy összevetés egy korábbi verzióval (származtatott orákulum).",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "teszteset-tesztkészlet-és-tesztorákulum",
+  "also": []
+ },
+ {
+  "id": "tesztvezerelt-fejlesztes",
+  "term": "Tesztvezérelt fejlesztés",
+  "definition": "Az XP-ből származó gyakorlat (test-driven development, TDD), amelyben a kód kis lépésekben készül: először tesztet írunk a még nem létező kódhoz, majd annyi kódot, amennyitől a teszt sikeres, végül refaktorálunk. A tesztek tehát a kód előtt készülnek, és a kívülről látható viselkedés pontos megfogalmazását is szolgálják.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "tesztvezérelt-fejlesztés",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "tevedes",
+  "term": "Tévedés",
+  "definition": "Error, mistake: olyan emberi cselekvés, amely helytelen eredményt okoz, és hibát visz a munkatermékbe, például egy követelmény félreértése.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "tévedés-hiba-hibás-állapot-meghibásodás",
+  "also": []
+ },
+ {
+  "id": "tevekenyseghalo",
+  "term": "Tevékenységháló",
+  "definition": "A projekt tevékenységeinek és függőségeinek irányított, körmentes gráfja (activity network). A csúcsok lehetnek a tevékenységek (precedenciadiagram) vagy, a PERT-hálóban, a projektállapotok, amelyek között az élek a tevékenységek.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "tevékenységháló",
+  "also": []
+ },
+ {
+  "id": "token",
+  "term": "Token",
+  "definition": "Az aktivitás végrehajtási állapotát jelző jelölő, amelyet a csomópontok felajánlanak és elfogadnak, és amely az éleken áramlik. A vezérlési token érték nélküli, az objektumtoken adatot hordoz.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "tokenjáték",
+  "also": []
+ },
+ {
+  "id": "tokenjatek",
+  "term": "Tokenjáték",
+  "definition": "Az aktivitás végrehajtási szemantikája: a vezérlési és adattokenek az éleken haladnak, és a csomópontok szabályai szerint keletkeznek, várakoznak vagy semmisülnek meg.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "tokenjáték",
+  "also": []
+ },
+ {
+  "id": "torteneti-allapot",
+  "term": "Történeti állapot",
+  "definition": "Régióbeli pszeudoállapot, amely megjegyzi a régió legutóbbi kilépéskori konfigurációját, és visszatéréskor azt állítja vissza. A sekély (H) csak a felső szintet, a mély (H*) a teljes hierarchiát; korábbi aktivitás híján az alapértelmezett belépés érvényes.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "történeti-állapot",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "torteneti-pszeudoallapot",
+  "term": "Történeti pszeudoállapot",
+  "definition": "Körben H (sekély) vagy H* (mély): visszatéréskor a régió legutóbbi aktív alállapotát, illetve teljes konfigurációját állítja vissza.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "pszeudoállapotok",
+  "also": []
+ },
+ {
+  "id": "unified-modeling-language",
+  "term": "Unified Modeling Language",
+  "definition": "Unified Modeling Language: az OMG által gondozott, szabványos, vizuális, általános célú nyelv szoftverrendszerek szerkezetének és viselkedésének leírására. Fejlesztési módszertant nem rögzít.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "az-uml-felépítése",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   },
+   {
+    "topic": "uml-viselkedes",
+    "n": "06",
+    "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "user-story",
+  "term": "User story",
+  "definition": "Egy funkció rövid, a felhasználó nyelvén megfogalmazott leírása, jellemzően „Mint szerep, szeretnék cél, hogy érték” formában. A kártyát beszélgetés pontosítja, a megerősítést elfogadási tesztek adják; a fejlesztők technikai feladatokra bontják, és story pointban becsülik.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "user-story",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "utasitaslefedettseg",
+  "term": "Utasításlefedettség",
+  "definition": "A tesztelés során legalább egyszer végrehajtott különböző utasítások aránya az összes utasításhoz képest. 100%-a sem garantálja az üres (például hiányzó else) ágak bejárását.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "utasításlefedettség",
   "also": []
  },
  {
   "id": "utlefedettseg",
   "term": "Útlefedettség",
-  "definition": "A bejárással ténylegesen lefedett teljes végrehajtási utak aránya a vizsgált, megvalósítható utakhoz képest. Egy teljes út a döntések kimeneteinek sorrendjét is megőrzi. Ezért a teljes döntési lefedettség mellett is maradhat bejáratlan út.",
+  "definition": "A vezérlési gráf összes lehetséges belépéstől kilépésig tartó útjának bejárása. A legerősebb vezérlésifolyam-alapú kritérium, de ciklusok esetén az utak száma korlátlan lehet, ezért a gyakorlatban a független utak bejárására szűkítik.",
   "topic": "teszteles",
-  "n": "05",
+  "n": "07",
   "topicTitle": "Verifikáció, validáció és tesztelés",
-  "anchor": "54-interaktív-gyakorlat--döntési-kimenetek-és-teljes-utak",
+  "anchor": "feltétel--mcdc--és-útlefedettség",
   "also": []
+ },
+ {
+  "id": "utofeltetel",
+  "term": "Utófeltétel",
+  "definition": "Egy művelet szerződésének az a része, amelyet a művelet a befejezése után garantál, feltéve, hogy az előfeltétel teljesült.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "komponens-interfész-és-szerződés",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   },
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "uzenet",
+  "term": "Üzenet",
+  "definition": "Két viselkedés közötti kommunikáció, amely művelethívást vagy jelzés fogadását kéri; lehet szinkron, aszinkron vagy válasz. Küldése és fogadása két külön esemény-előfordulás.",
+  "topic": "uml-viselkedes",
+  "n": "06",
+  "topicTitle": "Viselkedési modellek: interakciók, állapotgépek, aktivitások",
+  "anchor": "esemény-üzenet-viselkedés-végrehajtás",
+  "also": [
+   {
+    "topic": "uml-abratar",
+    "n": "04",
+    "topicTitle": "UML-ábratár: elemek és jelölések",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "uzleti-folyamat",
+  "term": "Üzleti folyamat",
+  "definition": "Több rendszert és személyt érintő, hosszú (akár hetekig tartó), megszakítható szakterületi lefutás, amelynek lépései használati esetekként írhatók le; a használati eset ezzel szemben egyetlen rendszer rövid, automatikus munkalépése.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "üzleti-folyamat-és-használati-eset",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "uzleti-kovetelmeny",
+  "term": "Üzleti követelmény",
+  "definition": "A szervezet célját rögzítő, legmagasabb szintű követelmény: miért készül a rendszer, milyen üzleti eredményt várnak tőle. A vezetésnek és a megrendelőnek szól.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "követelményszintek",
+  "also": []
+ },
+ {
+  "id": "uzletifolyamat-leltar",
+  "term": "Üzletifolyamat-leltár",
+  "definition": "A rendszer üzleti folyamatainak és a hozzájuk kapcsolódó szereplőknek az áttekintő felsorolása, amely kijelöli a rendszer határait. Párja a használatieset-leltár, amely a használati eseteket alrendszerek szerint csoportosítja.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "interjútól-a-használatieset-leltárig",
+  "also": [
+   {
+    "topic": "uml",
+    "n": "05",
+    "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "v-modell",
   "term": "V-modell",
-  "definition": "Fejlesztési modell, amelynek bal oldali specifikációs és tervezési szintjeihez a jobb oldalon tesztelési szintek tartoznak.",
+  "definition": "Kritikus rendszerekhez kialakított szekvenciális modell, amelyben minden tervezési szinthez előre megtervezik az ellenőrzés párját: követelményelemzés–rendszervalidáció, specifikáció–rendszerteszt, architektúra–integrációs teszt, modulterv–modulteszt. Kiemelt benne a nyomonkövethetőség és a szabványoknak való megfelelés.",
   "topic": "folyamatmodellek",
   "n": "01",
-  "topicTitle": "Fejlesztési folyamatok és modellek",
-  "anchor": "12-modellválasztás",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "v-modell",
+  "also": [
+   {
+    "topic": "teszteles",
+    "n": "07",
+    "topicTitle": "Verifikáció, validáció és tesztelés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "valaszuzenet",
+  "term": "Válaszüzenet",
+  "definition": "Szaggatott vonal nyitott nyílheggyel a hívottól a hívóhoz: visszatérés egy szinkron hívásból.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "üzenetfajták",
   "also": []
+ },
+ {
+  "id": "validacio",
+  "term": "Validáció",
+  "definition": "Annak ellenőrzése, hogy a rendszer kielégíti-e a felhasználók és a megrendelő valós igényeit, alkalmas-e a rendeltetésszerű használatra: „a jó rendszert építjük-e?”. A követelményekben rejlő problémákat is felderíti.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "verifikáció-és-validáció",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   },
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
  },
  {
   "id": "valtozashatas-elemzes",
   "term": "Változáshatás-elemzés",
-  "definition": "A módosítás miatt érintett követelmények, megvalósítási elemek és tesztek azonosítása.",
-  "topic": "feladatbank",
+  "definition": "Egy követelményváltozás következményeinek felmérése (change impact analysis): a nyomonkövethetőségi kapcsolatok bejárásával azonosítja az érintett követelményeket, tervelemeket, kódot és teszteket, és ebből becsüli a költséget és a kockázatot.",
+  "topic": "kovetelmenyek",
+  "n": "02",
+  "topicTitle": "Követelménykezelés és specifikáció",
+  "anchor": "nyomonkövethetőség",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   },
+   {
+    "topic": "feladatbank",
+    "n": "10",
+    "topicTitle": "Ábrás feladatbank",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "valtozasi-esemeny",
+  "term": "Változási esemény",
+  "definition": "when(feltétel) alakú trigger, amely akkor következik be, amikor a kifejezés hamisról igazra vált (change event).",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "eseménytípusok",
+  "also": []
+ },
+ {
+  "id": "valtozaskezeles",
+  "term": "Változáskezelés",
+  "definition": "A változtatási igények ellenőrzött befogadása: a változáskérés benyújtása, érvényességének ellenőrzése, hatáselemzés és költségbecslés, döntés, megvalósítás és tesztelés, végül a változás beépítése egy új baseline-ba vagy kiadásba.",
+  "topic": "menedzsment",
   "n": "08",
-  "topicTitle": "Ábrás feladatbank",
-  "anchor": "b-követelmény-elfogadási-teszt-és-változáshatás",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "változáskezelés",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "valtoztatasvezerlo-bizottsag",
+  "term": "Változtatásvezérlő bizottság",
+  "definition": "A változáskérésekről döntő testület (Change Control Board, CCB), amely a hatáselemzés alapján mérlegeli a változás hasznát, költségét, az érintett felhasználókat és a kiadási ciklust, majd elfogadja, elutasítja vagy elhalasztja a kérést.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "változáskezelés",
+  "also": []
+ },
+ {
+  "id": "vegrehajtasi-elofordulas",
+  "term": "Végrehajtási előfordulás",
+  "definition": "Az életvonalon ülő keskeny téglalap (execution specification), amely jelzi, hogy a szereplő épp dolgozik vagy egy hívás válaszára vár.",
+  "topic": "uml-abratar",
+  "n": "04",
+  "topicTitle": "UML-ábratár: elemek és jelölések",
+  "anchor": "életvonal-és-végrehajtási-előfordulás",
+  "also": []
+ },
+ {
+  "id": "verifikacio",
+  "term": "Verifikáció",
+  "definition": "Annak ellenőrzése, hogy a munkatermék megfelel-e a specifikációjának, illetve az előző fázis eredményének: „jól építjük-e a rendszert?”. Objektív, részben automatizálható; tervezési és implementációs hibákat keres.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "verifikáció-és-validáció",
+  "also": [
+   {
+    "topic": "kovetelmenyek",
+    "n": "02",
+    "topicTitle": "Követelménykezelés és specifikáció",
+    "anchor": null
+   },
+   {
+    "topic": "folyamatmodellek",
+    "n": "01",
+    "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "verziokezeles",
+  "term": "Verziókezelés",
+  "definition": "Fájlhalmazok azonosított állapotainak, sorrendjének és metaadatainak tárolása egy tárhelyben, a változtatások történetének rögzítése és a párhuzamos munka összehangolása. Lehet centralizált vagy elosztott.",
+  "topic": "menedzsment",
+  "n": "08",
+  "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+  "anchor": "verziókezelés",
+  "also": []
+ },
+ {
+  "id": "vezerlesi-folyamgraf",
+  "term": "Vezérlési folyamgráf",
+  "definition": "Control-flow graph (CFG): irányított gráf, amelynek csomópontjai a program utasításai vagy blokkjai, élei a vezérlés lehetséges átadásai. A struktúraalapú lefedettségek és a ciklomatikus komplexitás számításának alapja.",
+  "topic": "teszteles",
+  "n": "07",
+  "topicTitle": "Verifikáció, validáció és tesztelés",
+  "anchor": "a-vezérlési-folyamgráf-felrajzolása",
+  "also": [
+   {
+    "topic": "folyamatfejlesztes",
+    "n": "09",
+    "topicTitle": "Folyamatfejlesztés és mérés",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "visszafele-tervezes",
+  "term": "Visszafelé tervezés",
+  "definition": "Reverse engineering: modell előállítása meglévő kódból, például örökölt rendszer dokumentálásához; az eredeti modell szemantikáját (például kompozíció vagy asszociáció) nem mindig állítja vissza.",
+  "topic": "uml",
+  "n": "05",
+  "topicTitle": "Objektumorientált modellezés: használati eset és osztálymodell",
+  "anchor": "előre-és-visszafelé-tervezés",
+  "also": []
+ },
+ {
+  "id": "vizesesmodell",
+  "term": "Vízesésmodell",
+  "definition": "Az első jól definiált, szekvenciális életciklus-modell (Royce, 1970): követelmények, tervezés, implementáció, integráció és tesztelés, telepítés, karbantartás követik egymást, mindegyik dokumentált kimenete a következő bemenete. Egyszerű és jól tervezhető, de a változásokat nehezen kezeli, és a felhasználó későn látja az eredményt.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "vízesésmodell",
+  "also": []
+ },
+ {
+  "id": "wip-limit",
+  "term": "WIP-limit",
+  "definition": "A Kanban-tábla egy oszlopában egyszerre folyamatban lévő tételek megengedett legnagyobb száma. Ha az oszlop tele van, új munkát nem kezdenek, hanem a szűk keresztmetszet kiürítésén dolgoznak, ami csökkenti az átfutási időt.",
+  "topic": "folyamatmodellek",
+  "n": "01",
+  "topicTitle": "A szoftverfejlesztési folyamat és modelljei",
+  "anchor": "kanban-és-lean",
+  "also": [
+   {
+    "topic": "menedzsment",
+    "n": "08",
+    "topicTitle": "Projekt-, minőség- és konfigurációmenedzsment",
+    "anchor": null
+   }
+  ]
+ },
+ {
+  "id": "yagni-elv",
+  "term": "YAGNI elv",
+  "definition": "You Aren't Gonna Need It: nem építünk be funkciót vagy általánosítást arra az esetre, ha egyszer majd szükség lenne rá; ami most nem kell, azt karbantartani sem kell.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "felelősségek-szétválasztása-solid-dry-kiss-yagni",
   "also": []
  }
 ]
