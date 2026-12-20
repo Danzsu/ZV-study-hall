@@ -16,11 +16,7 @@ A modell és a diagram nem ugyanaz. A modell a rendszer elemeit és kapcsolatait
 
 Ebből két olvasási szabály következik. Ami nem látszik a diagramon, arról a diagram alapján nem lehet állítást tenni: ha egy asszociáció végén nincs multiplicitás, a szabvány szerint a modellbeli multiplicitásról semmi nem következik. Ha két diagram ugyanazt az elemet mutatja, a jelentésük nem mondhat ellent egymásnak, mert mindkettő ugyanabból a modellből készül.
 
-<Callout kind="figure" title="Ábra helye: Egy modell, két diagram">
-
-Bal oldalon a modell elemei listaként (Person, Address, Country és tulajdonságaik), jobb oldalon két diagram, amelyek ennek csak egy-egy részét rajzolják ki.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-01-egy-modell-ket-diagram" caption="1. ábra. Egy modell, két diagram: a diagram a modellnek csak egy nézete. A tárgy előadásdiája alapján." />
 
 ### A diagramfajták térképe
 
@@ -43,11 +39,7 @@ Az UML diagramfajtái két nagy csoportba sorolhatók. A szerkezeti (strukturál
 
 Az állapotgép és az aktivitás egy viselkedés összes megengedett lefutását írja le. Egy interakció ezzel szemben csak egy forgatókönyvet vagy néhány fontos példát mutat be, nem a teljes viselkedést.
 
-<Callout kind="figure" title="Ábra helye: Az UML diagramfajták fája">
-
-Fa szerkezet: a gyökér a Diagram, alatta a szerkezeti és a viselkedési ág, a viselkedési ágon belül külön csoportként az interakciós diagramok.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-02-az-uml-diagramfajtak-faja" caption="2. ábra. Az UML diagramfajták fája: szerkezeti, viselkedési és interakciós diagramok. A tárgy előadásdiája alapján." />
 
 ### Közös jelölési elemek
 
@@ -105,11 +97,7 @@ Az UML-ábrák jelentésének nagy részét a vonalak hordozzák. Egy vonal jele
 
 A táblázatból három általános szabály olvasható ki. A szaggatott vonal mindig valamilyen gyengébb, nem szerkezeti viszonyt jelöl: függőséget, realizációt, use case-kapcsolatot vagy választ. Az üres háromszög mindig a „nagyobb”, általánosabb vagy szerződést adó elemre mutat. A rombusz mindig az egész oldalán van, sosem a részén.
 
-<Callout kind="figure" title="Ábra helye: Minden vonalvég egy lapon">
-
-Táblázatszerű ábra: minden sorban egy vonal két dobozzal (A és B), a vonal típusa és végjele, mellette a kapcsolat neve és a „honnan → hová” nyíl.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-03-minden-vonalveg-egy-lapon" caption="3. ábra. Minden vonalvég egy lapon: vonaltípus, végjel és irány. A tárgy gyakorlati anyaga alapján." />
 
 <ExamExample title="Melyik irányba mutat?">
 
@@ -152,11 +140,7 @@ A használati eset nevét ige és főnév alkotja: angolul *Order book*, magyaru
 
 A rendszerhatár (subject, system boundary) téglalap, amelynek bal felső sarkában a rendszer neve áll, a használati esetek ellipszisei pedig benne vannak. Használata nem kötelező, de segít eldönteni, mi tartozik a rendszerhez és mi nem.
 
-<Callout kind="figure" title="Ábra helye: A használatieset-diagram elemei">
-
-Rendszerhatár téglalap „Online könyváruház” névvel, benne ellipszisek. Bal oldalon pálcikaember Olvasó (elsődleges), jobb oldalon «actor» téglalap Bankkártya-társaság API (másodlagos), mindkettő sima vonallal kötve az esetekhez.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-04-a-hasznalatieset-diagram-elemei" caption="4. ábra. A használatieset-diagram elemei: rendszerhatár, szereplők, esetek. A tárgy előadásdiája alapján." />
 
 ### Asszociáció szereplő és eset között
 
@@ -171,11 +155,7 @@ Asszociáció csak szereplő és használati eset között húzható. Két szere
 | «include» | nem | nem | igen |
 | «extend» | nem | nem | igen |
 
-<Callout kind="figure" title="Ábra helye: Engedett és tiltott use case-kapcsolatok">
-
-Fent a kapcsolatfajták és elemtípusok táblázata, alatta áthúzva a tiltott minták: «include» két szereplő között, «include» szereplőből esetbe, sima vonallal összekötött esetek láncolata.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-05-engedett-es-tiltott-use" caption="5. ábra. Engedett és tiltott use case-kapcsolatok. A tárgy előadásdiája alapján." />
 
 ### «include» és «extend»
 
@@ -193,11 +173,7 @@ Az «include» olvasata: „az alapeset a saját lefutásában végrehajtja a be
 
 Az «extend» olvasata: „a kiterjesztő eset bizonyos feltétel mellett kibővíti az alapesetet”. A nyíl a kiegészítő esettől indul, és a nagyobb, önállóan is teljes eset felé mutat. Az alapeset ellipszisében külön rekeszben, `extension points` cím alatt sorolhatók fel a kiterjesztési pontok (extension point), vagyis azok a helyek, ahová a kiterjesztés beilleszthető. A feltétel (condition) és a használt kiterjesztési pont a kapcsolathoz kötött megjegyzésben adható meg, például `Condition: {a tétel védett}`, `extension point: Azonosítás`.
 
-<Callout kind="figure" title="Ábra helye: Az include és az extend iránya">
-
-Bal oldalon a „Könyv rendelése” felől «include» nyíl a „Fizetés” felé. Jobb oldalon a „Biometrikus azonosítás” felől «extend» nyíl a „Katalógus megtekintése” felé, az alapeset ellipszisében „extension points: Védett tétel” rekesz, a nyílhoz kötött megjegyzésben a feltétel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-06-az-include-es-az" caption="6. ábra. Az «include» és az «extend» iránya. A tárgy előadásdiája alapján." />
 
 ### Szereplők és esetek általánosítása
 
@@ -225,11 +201,7 @@ Az osztály téglalap, amelyet vízszintes vonalak rekeszekre osztanak. A felső
 
 A névrekeszben a név fölött sztereotípia állhat («interface», «enumeration», «abstract»), alatta vagy mellette tulajdonság, például `{abstract}`. Egy tervezési modell további rekeszeket is felvehet (például a kapcsolódó használati esetek vagy kényszerek számára).
 
-<Callout kind="figure" title="Ábra helye: Az osztály anatómiája">
-
-Egy Számla osztály három rekesszel. A rekeszekre mutató feliratok: név, attribútumok, műveletek; az egyes attribútumokon és műveleteken nyíllal jelölve a láthatóság, a típus, a multiplicitás, az alapérték, a paraméterirány és a visszatérési típus.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-07-az-osztaly-anatomiaja" caption="7. ábra. Az osztály anatómiája: rekeszek, attribútum- és műveletszintaxis. A tárgy előadásdiája alapján." />
 
 ### Attribútum szintaxisa
 
@@ -289,11 +261,7 @@ Az interfész (interface) nyilvános műveletek és kötelezettségek összetart
 
 Az olvasat mindkét alaknál ugyanaz: „a Radar megvalósítja az ISensor interfészt”, illetve „a Navigátor elvárja az ISensor interfészt”.
 
-<Callout kind="figure" title="Ábra helye: Az interfész két jelölése">
-
-Felül: «interface» ISensor doboz, a Radar felől szaggatott vonal üres háromszöggel, a Navigátor felől szaggatott nyitott nyíl «use» felirattal. Alul ugyanez nyalóka-foglalat alakban: Radar nyalókával, Navigátor foglalattal, a kettő összeillesztve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-08-az-interfesz-ket-jelolese" caption="8. ábra. Az interfész két jelölése: «interface» doboz és nyalóka-foglalat. A tárgy előadásdiája alapján." />
 
 ### Objektumdiagram
 
@@ -312,11 +280,7 @@ Egy példánymodell akkor felel meg az osztálydiagramnak, ha minden példány e
 | Kapcsolat | Asszociáció multiplicitással | Link multiplicitás nélkül |
 | Mit ír le | Minden lehetséges példány közös szerkezetét | Egy konkrét állapotot egy időpontban |
 
-<Callout kind="figure" title="Ábra helye: Holdjáró osztály- és példánymodellje">
-
-Bal oldalon a Rover, Engine, Wheel, Camera osztályok asszociációkkal és multiplicitásokkal. Jobb oldalon az Explorer példánymodell: aláhúzott fejlécű példányok, slotokban a 100 W-os teljesítmény, linkek az egyes motorok és a kerekek között.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-09-holdjaro-osztaly-es-peldanymodellje" caption="9. ábra. Holdjáró osztály- és példánymodellje. A tárgy gyakorlati anyaga alapján." />
 
 ## Asszociáció, multiplicitás és navigálhatóság
 
@@ -350,11 +314,7 @@ Négy kis példa, mindegyik két mondatban:
 
 Ha az egyik végen nincs szám, a diagram arról nem mond semmit. Ez nem jelenti azt, hogy az érték `1`.
 
-<Callout kind="figure" title="Ábra helye: Multiplicitás olvasása az Ügyfél–Rendelés–Termék láncon">
-
-Három osztály egy sorban, a végeken 1, 0..*, 0..*, 1..* értékekkel. Színes ívek mutatják, melyik szám melyik osztály egy példányára vonatkozik („egy Ügyfélhez → 0..* Rendelés”).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-10-multiplicitas-olvasasa-az-ugyfel" caption="10. ábra. Multiplicitás olvasása az Ügyfél–Rendelés–Termék láncon. A tárgy előadásdiája alapján." />
 
 ### Kétirányú, reflexív és n-áris asszociáció
 
@@ -379,11 +339,7 @@ A navigálhatóság (navigability) azt jelzi, hogy egy asszociációvég példá
 
 A `Labirintus 1 ——> 0..* Mező` olvasata: egy labirintus eléri a mezőit (a Labirintusban lesz egy kollekció). Ha a Mező felől is nyíl lenne, a Mező egy Labirintus típusú referenciát is tárolna. Az asszociációvég birtoklását (melyik osztály tárolja a végét) egy kis teli pont jelölheti a vonal végén, de ritkán használják.
 
-<Callout kind="figure" title="Ábra helye: A navigálhatóság öt változata">
-
-Öt egymás alatti A–B osztálypár: nyíl mindkét végen; x mindkét végen; jelölés nélkül; x az egyik, nyíl a másik végen; csak nyíl az egyik végen. Mellettük egy-egy mondatos olvasat.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-11-a-navigalhatosag-ot-valtozata" caption="11. ábra. A navigálhatóság öt változata. A tárgy előadásdiája alapján." />
 
 ### Asszociációs osztály és minősített asszociáció
 
@@ -421,11 +377,7 @@ Példák a gyakorlati feladatokból:
 - Egy műholdnak 1–2 kommunikációs alrendszere és tetszőleges számú szenzora van. A műhold törlésekor a kommunikációs alrendszerek törlődnek, a szenzorok megmaradnak: `Műhold 1 ◆—— 1..2 KommAlrendszer`, a szenzorok felé pedig sima asszociáció vagy üres rombusz.
 - Egy vasúti körzet törlésekor az útvonalai is törlődnek, a pályaelemek és a szenzorok megmaradnak: az útvonal felé teli rombusz, a többi felé nem.
 
-<Callout kind="figure" title="Ábra helye: Megosztott aggregáció és kompozíció">
-
-Két kapcsolat egymás alatt: Csapat ◇—— 0..* Játékos (egy játékos több csapatban is lehet), illetve Számla 1 ◆—— 1..* Tétel. A rombuszok az egész oldalán, mellettük az élettartamra vonatkozó szabály.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-12-megosztott-aggregacio-es-kompozicio" caption="12. ábra. Megosztott aggregáció és kompozíció: a rombusz az egész oldalán. A tárgy előadásdiája alapján." />
 
 ### Mikor elég sima asszociáció?
 
@@ -475,11 +427,7 @@ Az általánosításhalmaz (generalization set) ugyanazon szülő több általá
 
 A szabványban az alapértelmezés `{incomplete, disjoint}`. Ha a `Jármű` alosztályai `{complete, disjoint}` halmazban a `Kamion` és a `Vonat`, akkor minden jármű pontosan az egyik a kettő közül, és a `Jármű` lényegében absztrakt.
 
-<Callout kind="figure" title="Ábra helye: Általánosítás és általánosításhalmaz">
-
-Bal oldalon Ügyfél ← VIP ügyfél üres háromszöggel, a VIP ügyfélben új és felüldefiniált attribútum. Jobb oldalon az absztrakt Kártya és három alosztálya közös háromszöggel, a vonalon `{complete, disjoint}` felirat.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-13-altalanositas-es-altalanositashalmaz" caption="13. ábra. Általánosítás és általánosításhalmaz. A tárgy előadásdiája alapján." />
 
 ### Interfészrealizáció
 
@@ -499,11 +447,7 @@ A függőség (dependency) a leggyengébb kapcsolat. Azt jelenti, hogy a száll�
 
 A komponensdiagramon a sima függőség jelzi, hogy egy komponens a másikra épül, de a pontos interfészt még nem rögzítették. Ha később interfész is kerül közéjük, a függőség realizációra és «use»-ra bomlik, vagy nyalóka-foglalat összekapcsolássá alakul.
 
-<Callout kind="figure" title="Ábra helye: Függőség komponensek között">
-
-OrderService komponens felől szaggatott nyitott nyíl az EmailNotifier felé. Alatta ugyanez interfésszel: az EmailNotifier nyalókával biztosítja a Notifier interfészt, az OrderService foglalattal elvárja.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-14-fuggoseg-komponensek-kozott" caption="14. ábra. Függőség komponensek között: sima függőség és nyalóka–foglalat interfész. Saját ábra." />
 
 ### Tipikus hibák a hierarchiában
 
@@ -541,11 +485,7 @@ Az üzenet argumentumai a név utáni zárójelben állnak. A kötőjel (`-`) te
 
 A talált üzenet (found message) küldője ismeretlen vagy a leírás hatókörén kívül esik. Jele egy kis teli körből induló nyíl. Az elveszett üzenet (lost message) fogadója ismeretlen. Jele egy kis teli körben végződő nyíl. A talált üzenet tipikusan egy diagram kezdő eseménye, amelynek a forrását nem akarjuk részletezni.
 
-<Callout kind="figure" title="Ábra helye: A szekvenciadiagram üzenetfajtái">
-
-Két életvonal (: Client, : Socket). Szinkron hívás teli nyílheggyel, szaggatott válasz, létrehozó üzenet a Socket fejére, a Socket életvonalán aktivációs sáv, talált és elveszett üzenet teli körrel, végül törlő üzenet X-szel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-15-a-szekvenciadiagram-uzenetfajtai" caption="15. ábra. A szekvenciadiagram üzenetfajtái: szinkron, válasz, aszinkron, létrehozás, törlés, talált és elveszett üzenet. A tárgy előadásdiája alapján." />
 
 ### Kombinált fragmentumok
 
@@ -566,11 +506,7 @@ A kombinált fragmentum (combined fragment) a szekvenciadiagram egy bekeretezett
 | `ignore`, `consider` | Mely üzeneteket hagyunk figyelmen kívül, illetve csak melyeket vesszük figyelembe | nincs |
 | `ref` | Interakcióhasználat: egy másik, máshol kifejtett interakció beillesztése | nincs |
 
-<Callout kind="figure" title="Ábra helye: Alt, opt és loop fragmentum egy ábrán">
-
-Kliens és szerver életvonal. Egy `alt` keret két operandussal (`[operation pending]` és `[else]`), alatta egy `loop(1,3)` keret egy újrapróbálkozó hívással, mellette egy `opt` keret. Minden fülön az operátor neve, az operandusok között szaggatott elválasztó.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-16-alt-opt-es-loop" caption="16. ábra. Alt, loop és opt kombinált fragmentum operátorfüllel, őrfeltétellel és operandus-elválasztóval. A tárgy előadásdiája alapján." />
 
 ### Interakcióhasználat és kapu
 
@@ -632,11 +568,7 @@ A beágyazott számozás tehát a hívási hierarchiát mutatja: a `4.1.1` üzen
 
 Az ismétlődő üzenet sorszáma után csillag áll, mögötte szögletes zárójelben az iteráció leírása, például `1.1 *[i := 1..n]: frissít()` vagy `1 *[minden jármű]: takarításEsetén(v)`. A feltételes üzenet sorszáma után szögletes zárójelben az őrfeltétel áll, például `2 [egyenleg < 0]: értesít()`.
 
-<Callout kind="figure" title="Ábra helye: Kommunikációs diagram hierarchikus számozással">
-
-Négy szereplő (m : Monster, p : Pacman, f1 : Field, f2 : Field) linkekkel. A linkek mellett sorszámozott üzenetek (1: GetNeighbor(d), 2: f2 válaszként szaggatott nyíllal, 3: Remove(m), 4: Accept(m), 4.1: CollideWith(m), 4.1.1: HitBy(p), 4.1.1.1: Die()), kiemelve a keret, a sorszám, a szinkron és a válaszüzenet.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-17-kommunikacios-diagram-hierarchikus-szamozassal" caption="17. ábra. Kommunikációs diagram hierarchikus számozással: Monster kills Pacman. A tárgy előadásdiája alapján." />
 
 ### Átalakítás szekvenciadiagramból és vissza
 
@@ -691,11 +623,7 @@ when(hőmérséklet > 80) / riaszt()
 
 Az átmenet jelentése: ha a forrásállapotban vagyunk, megérkezik a trigger eseménye, és az őrfeltétel igaz, akkor végrehajtódik az effekt, és a célállapot lesz az aktív. Mindhárom rész elhagyható. A trigger nélküli átmenet befejeződési átmenet (completion transition): akkor tüzel, amikor a forrásállapot befejeződött (lefutott az entry és a do, összetett állapotnál minden régió végállapotba ért). Ha egy állapotban olyan esemény érkezik, amelyre nincs átmenet, az esemény elvész, az állapot nem változik.
 
-<Callout kind="figure" title="Ábra helye: Állapot és átmenet elemei">
-
-Waiting és Closing állapot, köztük `receive [invalid] / sendError` címkéjű átmenet, a címke részeire mutató feliratokkal (trigger, őrfeltétel, effekt). A Waiting állapot alsó rekeszében entry, do és exit sor, a kezdőállapotból nyíl a Waitingbe.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-18-allapot-es-atmenet-elemei" caption="18. ábra. Állapot és átmenet elemei: a trigger [őrfeltétel] / effekt címke részei. A tárgy előadásdiája alapján." />
 
 ### Pszeudoállapotok
 
@@ -716,11 +644,7 @@ A pszeudoállapot (pseudostate) átmeneti csomópont: a vezérlés nem marad ben
 
 Ha a történeti pszeudoállapotba először lépünk, és még nem volt aktív alállapot, akkor a belőle kimenő átmenet célja lesz az aktív. Ha ilyen átmenet nincs, a régió kezdőállapota szerinti alapértelmezett belépés történik.
 
-<Callout kind="figure" title="Ábra helye: Pszeudoállapotok egy összetett állapoton">
-
-Egy Üzemben összetett állapot: a régióban kezdőállapot, két alállapot, a jobb felső sarokban H és H* kör, a határon belépési pont (üres kör) és kilépési pont (X-es kör), mellette választás rombusza `[else]` ággal és egy végállapot.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-19-pszeudoallapotok-egy-osszetett-allapoton" caption="19. ábra. Pszeudoállapotok egy összetett állapoton: kezdő, történeti, belépési és kilépési pont, választás, végállapot. Saját ábra." />
 
 ### Belső átmenet és önátmenet
 
@@ -739,11 +663,7 @@ Az összetett állapot (composite state) legalább egy régiót (region) tartalm
 
 Ha az összetett állapot belseje nem fér el a diagramon, a név mellé kis ikont (két összekötött lekerekített téglalap) rajzolnak, és a belsőt külön diagramon fejtik ki.
 
-<Callout kind="figure" title="Ábra helye: OR- és AND-finomítás a GPS-óra kijelzőjén">
-
-Off állapot Standby és Disconnected alállapottal; On állapot szaggatott vonallal két ortogonális régióra osztva (Sound: SoundOn, SoundOff; Image: Show, Coordinates, a Show-n belül Clock, NoClock). Minden régióban kezdőállapot.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-20-or-es-and-finomitas" caption="20. ábra. OR- és AND-finomítás a GPS-óra kijelzőjén. A tárgy előadásdiája alapján." />
 
 ### Eseménytípusok
 
@@ -769,11 +689,7 @@ Példa: az S összetett állapotban vagyunk, azon belül S1-ben (konfiguráció 
 
 Ha több átmenet is engedélyezett ugyanarra az eseményre, a belsőbb (alállapotból induló) átmenet prioritása nagyobb, mint a tartalmazó állapotból indulóé. A különböző ortogonális régiók átmenetei egy lépésen belül együtt is tüzelhetnek.
 
-<Callout kind="figure" title="Ábra helye: Exit és entry sorrend összetett átmenetnél">
-
-S állapot benne S1, T állapot benne T1, mindegyiken entry és exit felirat. Az S1 → T1 átmenet `e / a` címkével; alatta számozott idővonal: exit S1, exit S, a, entry T, entry T1.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-21-exit-es-entry-sorrend" caption="21. ábra. Exit és entry sorrend összetett átmenetnél. A tárgy előadásdiája alapján." />
 
 <ExamExample title="Belső átmenet vagy önátmenet?">
 
@@ -809,11 +725,7 @@ Az aktivitásdiagram (activity diagram) folyamatot ír le: lépéseket (csomópo
 
 Kezdő- és végcsomópont használata nem kötelező, és egy aktivitásnak több kezdőcsomópontja is lehet: ilyenkor indításkor mindegyikből egy-egy párhuzamos folyam indul.
 
-<Callout kind="figure" title="Ábra helye: Az aktivitásdiagram vezérlési elemei">
-
-Szerkesztés–fordítás–linkelés folyamat: kezdőcsomópont, akciók, döntés `[modified]` és `[unmodified]` ágakkal, egyesítés, fork két fordítási ággal, join, az egyik ágon folyam vége, a végén aktivitás vége. A Compile akción hívó akció villajel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-22-az-aktivitasdiagram-vezerlesi-elemei" caption="22. ábra. Az aktivitásdiagram vezérlési elemei: szerkesztés–fordítás–linkelés. A tárgy előadásdiája alapján." />
 
 ### Döntés és egyesítés
 
@@ -850,11 +762,7 @@ Az objektumfolyam (object flow) a termelőtől a fogyasztóig tart, és ugyanoly
 
 Egy kimeneti pin egy tokent termel. Ha ugyanarra a kimenetre két fogyasztó kapcsolódik, versengenek érte, és csak az egyik kapja meg. Ha mindkettőnek meg kell kapnia, a megosztást fork végzi. Az adattár («datastore») minden bejövő adatot megőriz, és kiolvasáskor nem törli. A puffer («centralBuffer») ideiglenes tároló. Az aktivitás paramétereit a keret határára rakott téglalapok jelölik.
 
-<Callout kind="figure" title="Ábra helye: Objektumfolyam pinekkel és a token megosztása">
-
-Bal oldalon a Link akció `objs : ObjectFile[*]` bemeneti és `exe : Executable` kimeneti pinnel. Jobb oldalon a Produce akció kimenete két fogyasztóba kötve (verseny), alatta ugyanez forkkal (mindkettő megkapja).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-23-objektumfolyam-pinekkel-es-a" caption="23. ábra. Objektumfolyam pinekkel, versengő fogyasztók és megosztás forkkal. A tárgy előadásdiája alapján." />
 
 ### Partíciók
 
@@ -871,11 +779,7 @@ Az aktivitáspartíció (activity partition, sáv, swimlane) a csomópontokat as
 
 Az eseményfogadó és az időesemény akciónak nem kell bejövő éle. Ilyenkor az aktivitás indulásától kezdve várakozik, és minden bekövetkezéskor új tokent ad.
 
-<Callout kind="figure" title="Ábra helye: Partíciók, jelküldés, eseményfogadás és időesemény">
-
-Három sáv (Foglaltságérzékelő, Kamera, Pozicionáló rendszer), bennük akciók. Az egyik sávban jelküldés ötszöge, egy másikban eseményfogadás bevágott ötszöge és egy homokóra `after(5 s)` felirattal, valamint egy villajeles hívó akció.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-24-particiok-jelkuldes-esemenyfogadas-es" caption="24. ábra. Partíciók, jelküldés, eseményfogadás, időesemény és hívó akció. A tárgy előadásdiája alapján." />
 
 ### Kivételkezelő és megszakítható régió
 
@@ -928,11 +832,7 @@ Aktivitásdiagram:
 4. Aktivitás vége ott, ahol csak egy szálat kellene lezárni (folyam vége kellene): korai terminálás.
 5. Adat neve akcióként (főnév egy lekerekített téglalapban), vagy objektumfolyam közvetlenül akcióba pin nélkül.
 
-<Callout kind="figure" title="Ábra helye: Döntés join-nal, a tipikus holtpont">
-
-Fizetési mód döntése Bankkártya és Készpénz ággal, a két ág egy join-ba fut, utána Készletcsökkentés. Pirossal jelölve, hogy a join a sosem érkező második tokenre vár. Mellette a javított változat egyesítéssel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-abratar-25-dontes-join-nal-a" caption="25. ábra. Döntés join-nal, a tipikus holtpont, és a javított változat egyesítéssel. A tárgy előadásdiája alapján." />
 
 ### Gyors ellenőrzőlista vizsgaábrához
 

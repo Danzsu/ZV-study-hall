@@ -112,7 +112,7 @@ A lemondás eredményéhez rendeld hozzá a modellt. „Mit kap vissza a kliens?
 
 A verifikáció munkaterméket ellenőriz a hozzá tartozó elvárás alapján. Egy követelmény felülvizsgálata, egy kódelemzés és egy futtatott teszt is lehet verifikáció. A validáció a rendeltetésszerű alkalmasságról ad bizonyítékot, például a kioszkot az eszköztár tényleges nyitvatartásában használva. A tesztalap lehet követelményszöveg, terv, állapotgép vagy megvalósított program. Az elvárt eredménynek az ellenőrizendő viselkedést kell megadnia. Az az állítás, hogy „lefutott az oldal”, kevés a foglalási szabály ellenőrzéséhez.
 
-<Figure assetId="szoftvertechnologia-melyito-30-teszttervezes" caption="30. ábra. Teszttervezés a tesztalaptól az ellenőrizhető elváráson át a visszamérésig. Saját ábra." />
+<Figure assetId="szoftvertechnologia-melyito-30-teszttervezes" caption="30. ábra. Teszttervezés a tesztalaptól az ellenőrizhető elváráson át az eredményig (pass/fail) és a visszamérésig. Saját ábra." />
 
 Ismételhető hibajelentés. K4 verzió, szintetikus E21 és H07 adatok, adott kliens és időpont. Két böngésző ugyanakkor küld foglalást. Várt: csak egy siker és egy aktív rekord. Tényleges: két siker és két aktív rekord. Bizonyíték: kérésazonosítók, állapotpillanatképek, időbélyegek a titkok és személyes adatok kihagyásával. A javítás ellenőrzése pontosan ezt az esetet futtatja újra, a regresszió külön megvizsgálja az egyedüli foglalást, a lemondást és a határidős lejáratot. A hibajegy rögzíti a súlyosságot (hatás), a javítás prioritását és a környezetet.
 
@@ -264,7 +264,7 @@ Két kioszk majdnem egyszerre próbálja lefoglalni az E21 eszközt a 10:00–11
 
 Az alapállapotban az idősáv még szabad. Indítsunk két külön felhasználói kérést külön kérésazonosítóval, az érkezés sorrendjét pedig tesztoldali szinkronizálással szabályozzuk. Mindkét kérés olvashatja ugyanazt a szabad állapotot. Atomi mentéskor döntsön a tároló vagy a foglalási szolgáltatás megfelelő tranzakciós szabálya. A szinkronizált futásban az A nyer: A elfogadást és új foglalásazonosítót kap, B ütközést. A teszt ellenőrzi, hogy E21-hez ebben az idősávban pontosan egy elfogadott foglalás tartozik, és az A azonosítójához kapcsolódik. Megfordított indulással is legyen futás, ahol B nyer. Ha a modellben szerepel hibaüzenet, annak a sikertelen mentés eredményéből kell következnie.
 
-<Figure assetId="szoftvertechnologia-melyito-36-parhuzamos-foglalas" caption="36. ábra. Két majdnem egyidejű kérés és az atomi foglalás két válasza. Saját szekvenciavázlat." />
+<Figure assetId="szoftvertechnologia-melyito-36-parhuzamos-foglalas" caption="36. ábra. Két majdnem egyidejű kérés, a szolgáltatás két atomi mentése és a két válasz. Saját szekvenciadiagram." />
 
 </Reveal>
 

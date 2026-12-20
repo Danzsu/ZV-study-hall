@@ -10,11 +10,7 @@ objectives: ["Követelményeket szintek és fajták szerint besorolni, és mérh
 
 A követelménykezelés (requirements engineering, RE) a megrendelő problémája és a műszaki megoldás közti szakadékot hidalja át. A megrendelőnek üzleti vagy szervezeti problémája van, és úgy gondolja, hogy egy szoftver segíthet rajta. Az igényeit ritkán fogalmazza meg informatikai fogalmakkal: nem látja, mire képes a szoftver, és gyakran egy papíron vagy a fizikai világban működő folyamatot szeretne egy az egyben átültetni, holott létezne hatékonyabb szoftveres megoldás. Saját termék (például egy új piacot célzó startup) esetén sincsenek kész követelmények, csak elképzelések, amelyeket rendszerezni, priorizálni és adatokkal (prototípus, felhasználói felmérés) alátámasztani kell. A követelménykezelés célja, hogy az igényt és az eredeti problémát azonosítsa, megfogalmazza, és több iterációban olyan formára hozza, amelyre tervezni lehet.
 
-<Callout kind="figure" title="Ábra helye: a hinta-karikatúra">
-
-Képsor arról, hogyan értette meg ugyanazt a hintát a megrendelő, az elemző, a tervező, a programozó és az üzemeltető, és mire volt valójában szüksége a megrendelőnek; minden kocka más-más, egymástól eltérő hintát mutat.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-01-a-hinta-karikatura" caption="1. ábra. A hinta-karikatúra: tíz nézőpont ugyanarra a hintára. A tárgy előadásdiája alapján." />
 
 Az IEEE 24765 szótár két, egymást kiegészítő definíciót ad. A követelmény (requirement) egyrészt olyan feltétel vagy képesség, amelyre a felhasználónak egy probléma megoldásához vagy egy cél eléréséhez szüksége van. Másrészt olyan feltétel vagy képesség, amelyet a rendszernek, rendszerkomponensnek, terméknek vagy szolgáltatásnak teljesítenie kell vagy rendelkeznie kell vele, hogy megfeleljen egy megállapodásnak, szabványnak, specifikációnak vagy más formálisan előírt dokumentumnak. Az első a felhasználó céljából, a második a rendszer kötelezettségéből indul.
 
@@ -48,19 +44,11 @@ Egy elektromos autók töltését vezérlő szoftvermodul érintettjei például
 
 A követelmény nem csak az érintettek elvárásaiból származik. Forrás lehet egy korábbi rendszer (hasonló funkció, együttműködés, adatimport), egy szabvány vagy jogszabály, egy meglévő dokumentáció, és lehetnek kényszerek (constraint) is: fizikai korlát térben, időben vagy működésben, illetve külső történés (egy Mars-misszió indítási ablaka attól függ, mikor van elég közel a bolygó).
 
-<Callout kind="figure" title="Ábra helye: a követelmények forrásai">
-
-Középen a „Követelmény” csomópont, amelybe az „Érintettek”, a „Korábbi rendszer”, a „Kényszerek” és egy „…” (szabványok, dokumentumok) jelű forrás felől mutat nyíl.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-02-a-kovetelmenyek-forrasai" caption="2. ábra. A követelmények forrásai. A tárgy előadásdiája alapján." />
 
 A rendszert környezetével együtt kell vizsgálni. Az IREB fogalmai szerint a kontextus (context) a rendszer környezetének az a része, amely a rendszer és követelményei megértéséhez szükséges. A rendszerhatár (system boundary) választja el a rendszert a kontextustól, a kontextushatár (context boundary) pedig a kontextust a környezet lényegtelen részétől. A hatókör (scope) azoknak a dolgoknak a köre, amelyeket a fejlesztés során alakíthatunk; ez nem feltétlenül esik egybe a rendszerhatárral, mert például egy szomszédos folyamatot is átszervezhetünk.
 
-<Callout kind="figure" title="Ábra helye: rendszer, kontextus és hatókör">
-
-Egymásba ágyazott ellipszisek: legbelül a „Rendszer” a rendszerhatárral, körülötte a vele részben átfedő „Hatókör”, majd a „Kontextus” a kontextushatárral, azon kívül az „Alkalmazási terület”, legkívül „A világ többi része”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-03-rendszer-kontextus-es-hatokor" caption="3. ábra. Rendszer, kontextus és hatókör (IREB CPRE). A tárgy előadásdiája alapján." />
 
 ## Követelményszintek
 
@@ -76,11 +64,7 @@ A felhasználói és a rendszerkövetelmény megkülönböztetése központi: ug
 
 Összetett rendszerben a szintek hierarchiát alkotnak. Az érintetti követelményekből (stakeholder requirement) rendszerkövetelmények lesznek, amelyek a teljes rendszerre vonatkoznak; ezeket a rendszerelemekre bontjuk: szoftver-, hardver-, mechanikai és egyéb komponenskövetelményekre. A szintek száma és neve szabványtól és szakterülettől függ. A lebontás minden lépését dokumentálni kell, hogy a legalsó szintről is visszakövethető legyen, melyik magasabb szintű elvárásból származik egy követelmény.
 
-<Callout kind="figure" title="Ábra helye: a követelmények hierarchiája">
-
-Fastruktúra: felül egy érintetti követelmény, alatta két rendszerkövetelmény, az egyik alatt egy hardver- és egy szoftverkövetelmény; a nyilak a finomítás irányát (felülről lefelé) mutatják.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-04-a-kovetelmenyek-hierarchiaja" caption="4. ábra. A követelmények hierarchiája. A tárgy előadásdiája alapján." />
 
 A hierarchia megszakadásának következménye lehet katasztrófa is. A NASA Mars Polar Lander (1999) szondája eljutott a Marsig, belépett a légkörbe, a fékezés egy ideig rendben zajlott, majd a kapcsolat megszakadt. A legvalószínűbb ok egy követelményfinomítási hiba: a rendszerkövetelmény kimondta, hogy a leszállásérzékelők (touchdown sensor) jelét csak 12 méteres magasság alatt szabad figyelembe venni, mert nagyobb magasságban, a lábak kinyitásakor hamis jelet adhatnak. Ez a megszorítás nem került át a repülésirányító szoftver követelményei közé. A szoftver a saját követelményeinek megfelelt, de az átmeneti hamis jel hatására idő előtt leállította a hajtóműveket.
 
@@ -285,11 +269,7 @@ Az IREB szerint a követelménykezelés négy fő tevékenységből áll, amelye
 
 Ugyanezt a négy tevékenységet szokás az üzleti elemző (business analyst) fő feladataiként is felsorolni: felmérés, dokumentálás, egyeztetés, kezelés.
 
-<Callout kind="figure" title="Ábra helye: a követelménykezelés tevékenységei">
-
-Négy dobozból álló kör: Feltárás, Dokumentálás, Validáció és egyeztetés, Menedzsment; a nyilak körbe mutatnak, és bármely tevékenységből vissza lehet lépni a feltáráshoz, jelezve az iterativitást.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-05-a-kovetelmenykezeles-tevekenysegei" caption="5. ábra. A követelménykezelés tevékenységei (IREB). A tárgy előadásdiája alapján." />
 
 A folyamat a következő lépésekre bontható:
 
@@ -300,21 +280,13 @@ A folyamat a következő lépésekre bontható:
 
 Mindezt végigkíséri a követelménymenedzsment, mert a követelmények a fejlesztés alatt és után is változnak.
 
-<Callout kind="figure" title="Ábra helye: a feltárás és elemzés spirálja">
-
-Spirál négy negyeddel: felderítés, osztályozás és szervezés, priorizálás és egyeztetés, dokumentálás; a spirál kifelé haladva az egyre részletesebb követelménydokumentum felé vezet.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-06-a-feltaras-es-elemzes" caption="6. ábra. A feltárás és elemzés spirálja. Sommerville alapján." />
 
 ### Priorizálás
 
 Mindent nem lehet megvalósítani, ezért el kell dönteni, mire fókuszáljunk először. Az IREB kockázatalapú szemléletében két szempontot vetünk össze: mennyire fontos a követelmény az érintettnek (kisebb, jelentős, kritikus), és mekkora kár származik abból, ha kimarad (alacsony, közepes, magas). A két tengely által kijelölt mátrix „kritikus” sarkában lévő követelmények érdemelnek nagy erőfeszítést, a „nem kritikus” sarokban lévők keveset. A kategóriák jellemzően magas szintűek, nem pontos számértékek.
 
-<Callout kind="figure" title="Ábra helye: kockázatalapú priorizálási mátrix">
-
-3×3-as rács: vízszintes tengelyen az érintett szerinti fontosság (kisebb, jelentős, kritikus), függőlegesen a kimaradás hatása (alacsony, közepes, magas); a jobb felső, sötétített rész felirata „Kritikus: nagy erőfeszítést érdemel”, a bal alsóé „Nem kritikus: kevés erőfeszítést érdemel”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-07-kockazatalapu-priorizalasi-matrix" caption="7. ábra. Kockázatalapú priorizálási mátrix (IREB CPRE). A tárgy előadásdiája alapján." />
 
 Elterjedt egyszerű módszer a MoSCoW-priorizálás, amelyet főleg agilis projektekben használnak: Must have (nélküle nincs kiadás), Should have (fontos, de átmenetileg megkerülhető), Could have (ha marad rá idő), Won't have this time (most biztosan nem, de rögzítjük). A prioritás nem kőbe vésett: piaci, jogszabályi vagy üzleti változás miatt újra kell egyeztetni. Priorizálni minden projektben kell, nemcsak agilisban, hiszen a kapacitás hagyományos projektben is véges.
 
@@ -362,11 +334,7 @@ A strukturált szövegből azonosítjuk az üzleti folyamatokat és a használat
 
 Az üzleti folyamatok felsorolása, az üzletifolyamat-leltár (process inventory) kijelöli a rendszer határait: az ábrán a rendszer fő folyamatai és a hozzájuk kapcsolódó szereplők látszanak. A használatieset-leltár a használati eseteket alrendszerek szerint csoportosítja. A leltárak készítése közben kiderülnek az interjúból kimaradt részletek, ezért az érintettekkel többször kell egyeztetni, és a már véglegesnek hitt leírások is változhatnak. A használatieset-diagram jelölését és a «include», «extend» kapcsolatok szemantikáját az UML-ábratárban és a használati esetekről szóló fejezetben részletezzük.
 
-<Callout kind="figure" title="Ábra helye: üzletifolyamat-leltár">
-
-A TicketFirst rendszerhatár-téglalapjában négy üzleti folyamat ellipszise (Jegyvásárlás, Koncert lebonyolítása, Bónuszpontok jóváírása, Bónuszpontok felhasználása), a határon kívül a szereplők (Néző, Személyzet, Terjesztőpartner, Partner jegyiroda, Bónuszpartner) pálcikaemberként, összekötő vonalakkal a folyamataikhoz, alul a kapcsolódó Partner-nyilvántartó rendszer.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-08-uzletifolyamat-leltar" caption="8. ábra. A TicketFirst üzletifolyamat-leltára. Tarczali Tünde UML-jegyzete alapján." />
 
 ## Megfogalmazási formák
 
@@ -561,11 +529,7 @@ Az ISO/IEC/IEEE 29148 rendszerkövetelmény-specifikációjának szerkezete:
 | 4. Ellenőrzés | A 3. fejezet alpontjaival párhuzamosan: hogyan ellenőrizzük az egyes követelményeket |
 | 5. Függelékek | Feltételezések és függőségek, rövidítések |
 
-<Callout kind="figure" title="Ábra helye: az ISO/IEC/IEEE 29148 szerinti dokumentumszerkezet">
-
-Fejezetvázlat két keretben: felül Bevezetés és Hivatkozások, alul a Rendszerkövetelmények tizenhárom alpontja, az Ellenőrzés (a 3. fejezettel párhuzamos) és a Függelékek.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-09-az-iso-iec-ieee" caption="9. ábra. Rendszerkövetelmény-specifikáció fejezetvázlata (ISO/IEC/IEEE 29148). A tárgy előadásdiája alapján." />
 
 Elterjedt az IEEE 830 szabványra épülő, a felhasználói és a rendszerkövetelményt elválasztó szerkezet: előszó (olvasók, verziótörténet); bevezetés (miért kell a rendszer, hogyan illeszkedik a szervezet céljaihoz); fogalomtár; felhasználói követelmények (szolgáltatások és nemfunkcionális követelmények közérthetően); rendszerarchitektúra (magas szintű áttekintés az alrendszerek elosztásáról); rendszerkövetelmény-specifikáció (részletes funkcionális és nemfunkcionális követelmények, interfészek); rendszermodellek; a rendszer evolúciója (az alapvető feltételezések és a várható változások); függelékek; tárgymutató.
 
@@ -573,11 +537,7 @@ Elterjedt az IEEE 830 szabványra épülő, a felhasználói és a rendszerköve
 
 A követelményvalidáció (requirements validation) azt vizsgálja, hogy a követelmények valóban azt a rendszert írják-e le, amelyet a megrendelő akar. Azért kell korán elvégezni, mert a hiba javításának költsége a fejlesztés előrehaladtával meredeken nő. Ha egy követelményből kimarad egy speciális eset, és ez csak a kész rendszer tesztelésekor vagy a felhasználói visszajelzésből derül ki, meg kell keresni az okot, kitalálni a javítást, ellenőrizni, hogy az nem ront-e el mást, módosítani a dokumentációt, kiadni és telepíteni egy új verziót. A követelmény-átvizsgáláskor ugyanez a hiba szinte költség nélkül javítható.
 
-<Callout kind="figure" title="Ábra helye: a hibajavítás költsége az életciklus során">
-
-Görbe, amelynek vízszintes tengelyén a fejlesztés fázisai (koncepció, tervezés, fejlesztés, tesztelés, commit, integráció, éles üzem), függőlegesen a hibajavítás költsége áll; a görbe az elején lapos, az éles üzem felé meredeken emelkedik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-10-a-hibajavitas-koltsege-az" caption="10. ábra. A hibajavítás költsége a fejlesztés fázisaiban (Software Engineering at Google). A tárgy előadásdiája alapján." />
 
 A validáció során vizsgált szempontok:
 
@@ -617,19 +577,11 @@ A formális felülvizsgálat lépései:
 5. **Átdolgozás:** a javítások elvégzése, a módosítások rögzítése.
 6. **Követés:** a javítások ellenőrzése, a kilépési feltétel ellenőrzése.
 
-<Callout kind="figure" title="Ábra helye: a felülvizsgálat folyamata">
-
-Hat egymás után következő doboz balról jobbra: Tervezés, Indítás, Előkészítés, Megbeszélés, Átdolgozás, Követés; mindegyik alatt két-két kulcsszó a tevékenységeiből.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-11-a-felulvizsgalat-folyamata" caption="11. ábra. A felülvizsgálat folyamata és lépései (ISTQB). A tárgy előadásdiája alapján." />
 
 Az alapos átvizsgálás időigényes: tipikusan 5–10 oldal óránként, de lehet akár óránként 1 oldal is. Túl sok anyagban nehéz megtalálni a hibát, ezért gyakorlati korlát a legfeljebb kétórás megbeszélés és a legfeljebb 30–40 oldal. A ráfordítás megtérül: a NASA valós projektjeinek adatai szerint a javítások jelentős részét a funkcionális specifikáció és a terv felülvizsgálata során találták meg, a tervfelülvizsgálat egymaga több hibát szűrt ki, mint bármely későbbi tesztfázis.
 
-<Callout kind="figure" title="Ábra helye: fázisonként talált javítások">
-
-Oszlopdiagram fázisonként (funkcionális specifikáció, annak felülvizsgálata, terv, tervfelülvizsgálat, kód, kódfelülvizsgálat, egységteszt-tervezés és -futtatás, integrációs és rendszerteszt): világos oszlop a fázisban talált javítások száma (a tervfelülvizsgálatnál a legmagasabb, 332), sötét oszlop a halmozott összeg 1 095-ig.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-12-fazisonkent-talalt-javitasok" caption="12. ábra. Fázisonként talált és halmozott javítások (The Economics of Unit Testing). A tárgy előadásdiája alapján." />
 
 Agilis környezetben a követelményminőség szempontjai részben eltérnek: a szakirodalmi összegzések az INVEST mellett az egyedi azonosítót, a követhetőséget, az elfogadási kritériumok meglétét és a storyk közti konzisztenciát emelik ki.
 
@@ -656,11 +608,7 @@ A követelményváltozás kezelésének lépései:
 
 Sürgős esetben csábító először a rendszert javítani, és utólag a dokumentumot. Ez a követelménydokumentum és a megvalósítás elcsúszásához vezet; a dokumentumot a megvalósítás előtt vagy azzal együtt kell frissíteni. A változáskérelmek döntéshozó testületéről és a konfigurációkezelésről a menedzsmentfejezet szól.
 
-<Callout kind="figure" title="Ábra helye: a követelményváltozás kezelésének folyamata">
-
-Balról jobbra három doboz: „Problémaelemzés és változásspecifikáció”, „Változáselemzés és költségbecslés”, „Változás megvalósítása”; bal oldalon a bemenő „Azonosított probléma”, jobb oldalon a kimenő „Módosított követelmények”, az első dobozból visszacsatoló nyíl a kérelmező felé.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-13-a-kovetelmenyvaltozas-kezelesenek-folyamata" caption="13. ábra. A követelményváltozás kezelésének folyamata. Saját ábra." />
 
 ### Nyomonkövethetőség
 
@@ -671,11 +619,7 @@ A követelmény-nyomonkövethetőség (requirements traceability) azt jelenti, h
 
 A kettő együtt a kétirányú követhetőség (bidirectional traceability). Három kapcsolattípus különíthető el: forráskövetés (a követelmény és az azt javasló érintett, illetve az indoklás kapcsolata), követelmények közti követés (az egymástól függő követelmények kapcsolata) és tervkövetés (a követelmény és az azt megvalósító tervelemek kapcsolata).
 
-<Callout kind="figure" title="Ábra helye: előre és hátrafelé irányú követhetőség">
-
-Három oszlop: bal oldalon követelmények (R3.1 „Az ajtó nyitott állapotában nem lehet…”, R3.2), középen a megvalósító kódrészlet (az ajtóállapotot kezelő switch-szerkezet), jobb oldalon a TC101 tesztlépései; felül balról jobbra mutató „előre” nyíl, alul jobbról balra mutató „hátra” nyíl, és egy kérdőjeles, követelmény nélküli kódrészlet.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-kovetelmenyek-14-elore-es-hatrafele-iranyu" caption="14. ábra. Előre és hátrafelé irányú követhetőség. A tárgy előadásdiája alapján." />
 
 A gyakorlatban a követelményhez stabil azonosítót rendelünk, és összekötjük a felelős tervrésszel, a kóddal és az ellenőrző teszttel. Példa: az `R-14` szerint egyszerre legfeljebb meghatározott számú jelentés tölthető le. Rögzítjük, hogy a jelentéskiszolgáló korlátozója (limiter) érvényesíti, az integrációs teszt pedig a határon és fölötte ellenőrzi. Az azonosító kódkommentben is megjelenhet, a kapcsolatok követelménykezelő eszközben vagy követési táblában tarthatók nyilván, a követelmény teljes szövege viszont egyetlen irányadó helyen áll. Ha a korlát változik, az azonosító alapján megtalálható a megvalósítás és az érintett teszt. Egy követelményhez több teszt, egy teszthez több követelmény is kapcsolódhat.
 

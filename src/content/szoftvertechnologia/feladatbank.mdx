@@ -20,7 +20,7 @@ Hat hét múlva bemutatót tartanak. A kölcsönzési szabály stabil, az olvas�
 
 <Reveal title="Megoldás">
 
-<Figure assetId="szoftvertechnologia-atlasz-09-vmodell" caption="9. ábra. Három fejlesztési munkatermék és a hozzájuk tartozó tesztcél. Saját V-modell-vázlat." />
+<Figure assetId="szoftvertechnologia-atlasz-09-vmodell" caption="9. ábra. A V-modell lépései: a bal ágon a tervezési szintek, középen a teszttervek, a jobb ágon az ellenőrzési és integrációs szintek. A tárgy V-modell-diája alapján." />
 
 Az olvasóhoz az első héten prototípust és mérhető átvételi feltételt tervezünk. Például 30+30 beolvasást két különböző eszköztípussal, rögzített körülmények között. Ez kockázatcsökkentő kísérlet. Az elfogadásnál a hallgató önállóan fejez be egy kölcsönzést, a rendszerteszt a foglalási és elutasítási szabályokat vizsgálja, a komponensintegrációs próba a kioszk–olvasó interfészt ellenőrzi. Az elfogadási kritériumot akkor írjuk meg, amikor az igényt rögzítjük, a tesztet akkor futtatjuk, amikor van ellenőrizhető rendszer.
 
@@ -84,7 +84,7 @@ A kioszk foglalást kér, az értesítési szolgáltatót később cserélnék. 
 
 <Reveal title="Megoldás">
 
-<Figure assetId="szoftvertechnologia-atlasz-12-komponens" caption="12. ábra. Komponensek és a két nyújtott interfész. A szaggatott nyitott nyíl az interfész használatát, a szaggatott üres háromszög a megvalósítást mutatja. Saját UML-ábra." />
+<Figure assetId="szoftvertechnologia-atlasz-12-komponens" caption="12. ábra. Komponensek és a két nyújtott interfész. A nyalóka a nyújtott, a foglalat az igényelt interfészt jelöli, illeszkedésük a komponensek közti összekötő. Saját UML-ábra." />
 
 A Kioszk a FoglalásAPI-t használja, amelyet a Foglalási szolgáltatás valósít meg. A szolgáltatás az Értesítés interfészt használja, amelyet a Küldő adapter valósít meg. A külső szolgáltató részletei az adapteren belül maradnak. A szerződés például enqueue(eseményAzonosító, címzett, tartalom) műveletet ad. Az elfogadott eredmény tartós sorba vételt jelent. Ugyanazon azonosító újraküldése ugyanazt az elfogadott eredményt adja új sorbejegyzés nélkül. Ez integrációs teszttel vizsgálható. A kézbesítés külön állapot.
 
@@ -296,7 +296,7 @@ A kioszk K4 kiadásába az olvasó v2 adaptere és egy megváltozott konfigurác
 
 **Baseline.** K4 baseline-jában rögzítsük a commitot, a build bemeneteit és a létrejött csomag lenyomatát, a konfiguráció revízióját, valamint a teszt eredményét és környezetét. Így visszaállítható egy ismert csomag–konfiguráció páros. Ha az adattárolás sémája is változott, az előző csomag visszaváltásához az adatkompatibilitást külön ellenőrizni kell.
 
-<Figure assetId="szoftvertechnologia-atlasz-23-utemezes" caption="23. ábra. Ütemezési háló. Az ábrán az egyes dobozokban az időtartam, az ES/EF és a teljes tartalék látszik. Saját ábra." />
+<Figure assetId="szoftvertechnologia-atlasz-23-utemezes" caption="23. ábra. Ütemezési háló PERT-jelöléssel: a csomópontok események, az éleken a tevékenység és ideje. Kiemelve a kritikus út és B tartaléka. Saját ábra." />
 
 **Ütemezés.** A végpontjai 0 és 2. B 2-től 5-ig, C 2-től 6-ig fut legkorábban. D kezdete max(5,6) = 6, vége 8. B legkésőbbi kezdete 6 − 3 = 3, tehát a tartaléka 3 − 2 = 1 nap. A kritikus út A–C–D. Az ütemezés csak a megadott függőségeket és időtartamokat veszi figyelembe.
 

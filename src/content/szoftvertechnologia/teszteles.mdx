@@ -53,11 +53,7 @@ A két csoport kiegészíti egymást. Az átvizsgálás nem tudja megmondani, el
 
 A hibák jelentős része a korai fázisokban kerül a rendszerbe: ellentmondásos követelmények, rosszul meghatározott rendszercél, olyan architektúra, amely nem tudja teljesíteni az elvárásokat. Egy hiba hatását minél később vesszük észre, annál nehezebb és költségesebb megtalálni és javítani. Ha a problémát csak a teljes rendszer elkészülte után, rendszertesztelés közben észleljük, sok idő megy el az ok felderítésére, a javítás több komponens áttervezését, a teljes újratesztelést, a dokumentáció módosítását és több csapat egyeztetését igényelheti. Ugyanez a hiba az architektúraterv átvizsgálásán jóval olcsóbban kiderült volna.
 
-<Callout kind="figure" title="Ábra helye: a hibák bevitele, felfedezése és javítási költsége a fázisok mentén">
-
-Vízszintes időtengelyen a fázisok (elemzés, koncepcionális tervezés, programozás, tervezési teszt, rendszerteszt, üzemeltetés); a bevitt hibák görbéje a tervezés–programozás körül, a felfedezett hibáké a teszteléskor csúcsosodik, a hibánkénti javítási költség pedig a végére meredeken nő.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-01-a-hibak-bevitele-felfedezese" caption="1. ábra. A hibák bevitele, felfedezése és hibánkénti javítási költsége a fázisok mentén. A tárgy előadásdiája alapján." />
 
 Emiatt a legtöbb fejlesztési folyamat hangsúlyt helyez a korai V&V-tevékenységekre. Ennek mai hívószava a **shift left**: az ellenőrzéseket a fejlesztés korábbi szakaszára „toljuk balra”.
 
@@ -106,11 +102,7 @@ A folyamat lépései:
 5. **Átdolgozás (rework):** a szerző elvégzi a javításokat és rögzíti a módosításokat.
 6. **Követés (follow-up):** a moderátor ellenőrzi a javításokat és a kilépési feltételt; szükség esetén újabb inspekciót rendel el.
 
-<Callout kind="figure" title="Ábra helye: a felülvizsgálat folyamatának hat lépése">
-
-Hat egymást követő doboz balról jobbra (tervezés, kick-off, előkészítés, megbeszélés, átdolgozás, követés), mindegyik alatt a lépés két-két fő teendőjével.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-02-a-felulvizsgalat-folyamatanak-hat" caption="2. ábra. A felülvizsgálat folyamatának hat lépése. A tárgy előadásdiája alapján." />
 
 Az alapos átvizsgálás időigényes: tipikusan 5–10 oldal óránként, de akár 1 oldal óránként is lehet. Túl sok anyagban már nehéz hibát találni, ezért a gyakorlati korlát legfeljebb kétórás megbeszélés és legfeljebb 30–40 oldal egy alkalommal.
 
@@ -214,11 +206,7 @@ A hibák keletkezése és megjelenése egy ok-okozati láncot alkot. A magyar sz
 
 Az „error” szó tehát két jelentésben is előfordul: az ISTQB-szóhasználatban az emberi tévedést, a megbízhatósági (dependability) szakirodalomban a hibás belső állapotot jelenti. Nem minden hiba okoz meghibásodást: a hibás kódrész lehet, hogy sosem fut le, a hibás állapotot egy későbbi lépés felülírhatja, vagy a meghibásodás csak ritka bemenetre jelentkezik. Meghibásodást környezeti hatás (például sugárzás vagy hardverhiba) is okozhat.
 
-<Callout kind="figure" title="Ábra helye: a tévedéstől a meghibásodásig">
-
-Négy doboz balról jobbra nyilakkal: tévedés (fejlesztő) → hiba (a kódban) → hibás állapot (futás közben) → meghibásodás (a felhasználó látja); a dobozok alatt a 3 napos kölcsönzési példa egy-egy mondata.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-03-a-tevedestol-a-meghibasodasig" caption="3. ábra. A tévedéstől a meghibásodásig. Saját ábra." />
 
 A **tesztelés** és a **hibakeresés** (debugging) két külön tevékenység. A tesztelés kimutatja a meghibásodást vagy az eltérést; a hibakeresés megkeresi a mögötte álló hibát, elemzi az okát és kijavítja. A javítás után megerősítő teszt igazolja, hogy a hiba megszűnt, regressziós teszt pedig azt, hogy a javítás máshol nem rontott el semmit.
 
@@ -233,11 +221,7 @@ A **tesztelés** és a **hibakeresés** (debugging) két külön tevékenység. 
 - **Tesztorákulum (test oracle):** olyan elv vagy módszer, amely eldönti, hogy a teszt sikeres volt-e. A legegyszerűbb orákulum a teszteset tervezésekor a specifikációból pontosan megadott elvárt kimenet. Ha ez nem lehetséges vagy túl költséges, más orákulum is használható: összeomlás vagy kivétel figyelése (implicit orákulum), összehasonlítás egy korábbi verzióval vagy egy másik megvalósítással (származtatott orákulum), illetve emberi szakértői ítélet.
 - **Eredmény (verdict):** *pass*, ha az elvárt eredményt kaptuk; *fail*, ha a kapott eredmény eltér az elvárttól, vagyis a teszt hibára vagy eltérésre mutatott rá; *inconclusive*, ha a válasz se nem a helyesként, se nem a hibásként megadott; *error*, ha a hiba magában a tesztrendszerben keletkezett, így nem dönthető el, milyen volt a SUT válasza.
 
-<Callout kind="figure" title="Ábra helye: a tesztelés alapfogalmai egy folyamatban">
-
-Balról jobbra: a specifikációból és követelményekből tesztesetek készülnek, ezeket a tesztvégrehajtás a SUT-on futtatja, a kimenetet az orákulum értékeli, és az eredmény pass, fail, error vagy inconclusive verdikt.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-04-a-teszteles-alapfogalmai-egy" caption="4. ábra. A tesztelés alapfogalmai egy folyamatban. A tárgy előadásdiája alapján." />
 
 ### Regressziós és megerősítő tesztelés
 
@@ -271,11 +255,7 @@ A tesztelés maga is folyamat, amelynek tevékenységei öt csoportba rendezhet�
 | Kilépési feltételek értékelése és jelentés | (A monitorozás és a végrehajtás része) | Teljesültek-e a kilépési feltételek, abbahagyhatjuk-e a tesztelést? Metrikák, összefoglaló jelentés. |
 | Lezárás | Teszt lezárása | Mérföldkő után: tapasztalatok gyűjtése, az újrahasznosítható testware (eszközök, környezet, tesztadatok) archiválása. |
 
-<Callout kind="figure" title="Ábra helye: a tesztelési folyamat lépései">
-
-Fa szerkezet: a „Szoftvertesztelés” gyökér alatt öt ág (folyamat, szintek, típusok, technikák, életciklus), a folyamat ág alatt függőlegesen az öt lépés a tervezés és irányítástól a tesztelés lezárásáig.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-05-a-tesztelesi-folyamat-lepesei" caption="5. ábra. A tesztelési folyamat lépései az ISTQB szerint. A tárgy előadásdiája alapján." />
 
 ### Tesztstratégia, tesztterv és kockázatalapú tesztelés
 
@@ -373,11 +353,7 @@ Az integrációs tesztelés a komponensek összeépítését és együttműköd�
 | Mit csinál? | Előre beállított, egyszerű válaszokat ad a hívásokra. | Meghívja a tesztelt komponenst a tesztadatokkal, és ellenőrzi az eredményt. |
 | Melyik stratégiához kell? | Felülről lefelé integráció. | Alulról felfelé integráció. |
 
-<Callout kind="figure" title="Ábra helye: felülről lefelé és alulról felfelé integráció csonkokkal és meghajtókkal">
-
-Két egymás melletti hívási hierarchia (A hívja B-t és C-t, B hívja D-t): a bal oldalon a top-down változat, ahol A valódi, B, C és D szaggatott keretű csonk; a jobb oldalon a bottom-up változat, ahol D és C valódi, felettük szaggatott keretű meghajtók hívják őket; a hívási nyilak felülről lefelé mutatnak.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-06-felulrol-lefele-es-alulrol" caption="6. ábra. Felülről lefelé és alulról felfelé integráció csonkokkal és meghajtókkal. Saját ábra." />
 
 ### Rendszer- és kiadási tesztelés
 
@@ -426,11 +402,7 @@ A **nemfunkcionális tesztek** azt vizsgálják, *hogyan* működik a rendszer: 
 
 A tesztelés helye a fejlesztési folyamattól függ. A **V-modell** a vízesésmodell tesztelésközpontú változata: a bal ágon a követelményelemzéstől a modultervezésen át a modulimplementációig haladunk, a jobb ágon a modulverifikációtól a rendszerintegráción és a rendszerverifikáción át a rendszervalidációig és az üzemeltetésig. Minden bal oldali fázisban megtervezzük a neki megfelelő jobb oldali ellenőrzést: a modultervből a modulteszt, az architektúratervből az integrációs teszt, a rendszerspecifikációból a rendszerteszt, a követelményekből a validációs (elfogadási) teszt terve készül. A rendszer validálása így az életciklus végére kerül, de a terve már az elején elkészül. A V-modell minden fázisához más V&V-technikák illeszkednek: ellenőrző listák, átvizsgálás, modellellenőrzés, gyors prototípus, kódolási irányelvek, statikus analízis, teszttervezés ekvivalenciaosztályokkal és határértékekkel, kódlefedettség, szimuláció, monitorozás.
 
-<Callout kind="figure" title="Ábra helye: V&V a V-modellben">
-
-V alakú diagram: a bal ágon a követelményelemzéstől a modulimplementációig lefelé haladó fejlesztési fázisok, a jobb ágon a modulverifikációtól a rendszervalidációig felfelé haladó ellenőrzési fázisok, a két ág között vízszintes nyilakkal a tesztterv-kapcsolatok; mellettük a fázisokhoz illő technikák listája.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-07-v-v-a-v" caption="7. ábra. V&V a V-modellben. A tárgy előadásdiája alapján." />
 
 Az **agilis** fejlesztésben a tesztelés nem külön fázis, hanem iteratívan és folyamatosan zajlik. A tesztelők nem különülnek el a fejlesztőktől, egy csapatban dolgoznak velük, folyamatos kommunikációban. A felhasználói történetekből már a munka elején elfogadási kritériumok és tesztesetek készülnek, sokszor előbb, mint a kód. Naponta akár több build is készül, ezért a tesztelés jelentős része automatizált, és minden build után lefut. Az agilis projektben is van tesztterv és tesztdokumentáció, legfeljebb könnyebb formában.
 
@@ -441,11 +413,7 @@ Az agilis tesztstratégia kidolgozását az **agilis tesztelési kvadránsok** (
 | Üzleti szempontú | **Q2:** funkcionális példák (elvárt és hibás viselkedés), külső integrációk példái, szerződésalapú API-tesztek. | **Q3:** füsttesztek, felderítő tesztelés, használhatóság, monitorozás, tesztelés éles környezetben. |
 | Technológiai szempontú | **Q1:** egységtesztek, statikus analízis, komponensintegráció, teszthelyettesítők a külső integrációkhoz, adatintegritás. | **Q4:** teljesítmény, terhelés, stressz, megbízhatóság, helyreállíthatóság, skálázhatóság, biztonságosság. |
 
-<Callout kind="figure" title="Ábra helye: agilis tesztelési kvadránsok">
-
-Kétszer kettes mátrix: a függőleges tengely felül „üzleti”, alul „technológiai” szempont, a vízszintes tengely bal oldalt „a fejlesztést irányítja”, jobb oldalt „a terméket kritizálja”; a négy cellában Q1–Q4 jellemző tesztjei.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-08-agilis-tesztelesi-kvadransok" caption="8. ábra. Agilis tesztelési kvadránsok (Gregory és Crispin). A tárgy előadásdiája alapján." />
 
 ## Teszttervezési technikák áttekintése
 
@@ -461,11 +429,7 @@ A teszttervezési technikák célja, hogy a végtelen bemeneti térből szisztem
 
 A fekete doboz technikák a programot függvényként kezelik, amely a bemeneti tartományt a kimeneti tartományra képezi (függvényelméleti szemlélet). A fehér doboz technikák a program szerkezetét gráfként modellezik, és annak bejárására törekednek (gráfelméleti szemlélet). A fekete doboz tesztelés így a követelményspecifikáción, a fehér doboz tesztelés a kód belső szerkezetén alapul, de mindkettő dinamikus: a teszteseteket végre kell hajtani. A struktúraalapú tesztesetek sem a nemfunkcionális követelményekből, hanem a kód szerkezetéből származnak.
 
-<Callout kind="figure" title="Ábra helye: a teszttervezési technikák családfája">
-
-Fa szerkezet: a „Teszttervezési technikák” csomópont alatt öt ág (tapasztalat alapján, specifikáció alapján, struktúra alapján, hibaalapú, valószínűségi), a specifikáció és a struktúra ága alatt a fő technikák.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-09-a-teszttervezesi-technikak-csaladfaja" caption="9. ábra. A teszttervezési technikák családfája. A tárgy előadásdiája alapján." />
 
 A technikák tervezett tesztjeinek teljességét **lefedettségi metrikákkal** mérjük: a tesztelhető elemek hány százalékát érintette a tesztkészlet. Tesztelhető elem a specifikációban egy követelmény, funkció vagy ekvivalenciaosztály, a struktúrában egy utasítás vagy döntés. A **lefedettségi feltétel** (coverage criterion) „X% az Y metrikán” alakú elvárás, például 100% döntési lefedettség. A lefedettség nem hibafedés: mivel a rendszerben lévő hibák számát nem ismerjük, sosem mondhatjuk, hogy a hibák X%-át megtaláltuk. A lefedettségi metrikák kétféleképpen használhatók: a meglévő tesztek **kiértékelésére** és a hiányzó tesztek azonosítására, illetve a tesztek **kiválasztására**, amikor egy adott metrika adott százalékának elérését tűzzük ki célul (erre tesztgeneráló eszközök is léteznek).
 
@@ -488,11 +452,7 @@ A kimenetnek is vannak ekvivalenciaosztályai: olyan bemeneteket is választani 
 
 Egy egyszerű példa: „A csomagfeladás felületén megadjuk a csomag súlyát, és a rendszer kiírja, hogy a csomag XS-es (5 kg alatt), S-es (10 kg alatt) vagy M-es (15 kg alatt).” A súly osztályai: I1 érvénytelen (≤ 0), V1 XS, V2 S, V3 M. A specifikáció nem mondja meg, mi történik 15 kg felett: létezik-e nagyobb kategória, vagy a bemenet érvénytelen (I2)? Már a particionálás felveti ezt a kérdést.
 
-<Callout kind="figure" title="Ábra helye: ekvivalenciaosztályok a csomagsúly számegyenesén">
-
-Vízszintes számegyenes a 0, 5, 10 és 15 kg osztópontokkal; a szakaszok fölött az osztályok jele (I1 érvénytelen ≤ 0, V1 XS, V2 S, V3 M, I2 kérdőjellel 15 felett).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-10-ekvivalenciaosztalyok-a-csomagsuly-szamegyenesen" caption="10. ábra. Ekvivalenciaosztályok a csomagsúly számegyenesén. A tárgy előadásdiája alapján." />
 
 Tesztesetek származtatásakor több bemenet osztályait kell összekapcsolni:
 
@@ -526,11 +486,7 @@ Két elterjedt változata van:
 - **Kétértékű határérték-elemzés:** minden határhoz a határértéket és a szomszédos osztály legközelebbi elemét teszteljük (például 4 és 5).
 - **Háromértékű határérték-elemzés:** a határértéket és mindkét közvetlen szomszédját (például 4, 5 és 6). Így egy határ három tesztet jelent, egy kétoldalú tartomány pedig a középső reprezentáns elemmel együtt 5–7 tesztet.
 
-<Callout kind="figure" title="Ábra helye: tipikus tesztadatok határértékeknél">
-
-Két számegyenes: a felsőn egyetlen határérték és három piros nyíl (alatta, rajta, felette); az alsón egy kétoldalú tartomány a két határértékkel, a határokon és mellettük nyilakkal, valamint egy nyíllal a tartomány közepén.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-11-tipikus-tesztadatok-hatarertekeknel" caption="11. ábra. Tipikus tesztadatok határértékeknél. A tárgy előadásdiája alapján." />
 
 Egész értékű paraméternél egyszerű a határ melletti érték: eggyel kisebb vagy nagyobb. Valós számoknál már a határérték kiválasztása is kérdéses, ezért tudni kell, milyen pontossággal kell dolgozni (például két tizedesjegy pénzösszegeknél).
 
@@ -660,11 +616,7 @@ A táblában 8 érvényes átmenet van. Minden átmenetet lefed a következő h�
 
 A legfontosabb érvénytelen átmenet a Z állapotban beírt jó jelszó: ekkor a rendszernek zárolva kell maradnia, és nem léptethet be. Ezt a biztonsági szempontból kritikus esetet csak az állapottábla teszi láthatóvá.
 
-<Callout kind="figure" title="Ábra helye: a bejelentkezés zárolásának állapotgépe">
-
-Öt állapot (K0, K1, K2, B, Z) lekerekített téglalapként, K0-ból kezdőállapot-nyíl; a rossz jelszó nyilai K0 → K1 → K2 → Z irányban, a jó jelszó nyilai K0, K1 és K2 felől B-be, kilépés B-ből K0-ba, feloldás Z-ből K0-ba.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-12-a-bejelentkezes-zarolasanak-allapotgepe" caption="12. ábra. A bejelentkezés zárolásának állapotgépe. Saját ábra." />
 
 <ExamExample title="Dokumentum-jóváhagyás állapotátmenet-tesztjei">
 
@@ -765,11 +717,7 @@ Kidolgozott példa: rajzoljuk fel az alábbi metódus vezérlési folyamgráfjá
 11: }
 ```
 
-<Callout kind="figure" title="Ábra helye: a calc metódus vezérlési folyamgráfja">
-
-Hét téglalap csomópont felülről lefelé (a=0, b && x>10, x=10, x>0, x--, a++, return a); az if hamis ága megkerüli az x=10 csomópontot, az a++ csomópontból visszaél vezet az x>0 csomópontba, és az x>0 hamis ága a return a csomópontba mutat.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-13-a-calc-metodus-vezerlesi" caption="13. ábra. A calc metódus vezérlési folyamgráfja. A tárgy gyakorlati anyaga alapján." />
 
 ### Ciklomatikus komplexitás
 
@@ -801,11 +749,7 @@ return a;
 
 Gráffal számolva: a csomópontok 1: `a != b`, 2: `a > b`, 3: `a = a - b`, 4: `b = b - a`, 5: `return a`; az élek 1→2, 1→5, 2→3, 2→4, 3→1, 4→1. E = 6, N = 5, tehát M = 6 − 5 + 2 = 3. A három bázisút: 1→5; 1→2→3→1→5; 1→2→4→1→5.
 
-<Callout kind="figure" title="Ábra helye: ciklomatikus komplexitás egy ciklust és elágazást tartalmazó gráfon">
-
-Vezérlési gráf kezdő- és végcsomóponttal: a ciklusfeltétel rombuszából [a == b] él a return a felé, [a != b] él a belső döntés felé, amelynek `[a > b]` és `[a <= b]` ága egy-egy értékadáson át egy összefutó csomópontba, onnan vissza a ciklusfeltételhez vezet; mellette a képlet: M = E − N + 2.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-14-ciklomatikus-komplexitas-egy-ciklust" caption="14. ábra. Ciklomatikus komplexitás egy ciklust és elágazást tartalmazó gráfon. A tárgy előadásdiája alapján." />
 
 <ExamExample title="A pow függvény gráfja és ciklomatikus száma">
 
@@ -875,11 +819,7 @@ if (a > 0) {
 m = 1 / k;
 ```
 
-<Callout kind="figure" title="Ábra helye: 100%-os utasításlefedettség hiányzó üres ággal">
-
-Kis vezérlési gráf: k=0 csomópont, utána döntés `[a>0]` és `[a<=0]` ágakkal; az igaz ág a k=1 csomóponton át, a hamis ág közvetlenül az m=1/k csomópontba fut; a hamis él pirossal kiemelve, felirata: hiányzik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-15-100-os-utasitaslefedettseg-hianyzo" caption="15. ábra. 100%-os utasításlefedettség hiányzó üres ággal. A tárgy előadásdiája alapján." />
 
 ### Döntési lefedettség
 
@@ -889,11 +829,7 @@ Egy kétirányú döntésnek két kimenete van (igaz és hamis), egy `switch`-ne
 
 A 100%-os döntési lefedettség magában foglalja a 100%-os utasításlefedettséget (minden utasítás valamelyik döntési ágon van), és az üres ágakat is lefedi. A feltételek kombinációira viszont nem figyel. Ha egy `safe(c) || safe(b)` döntést a (igaz, hamis) és a (hamis, hamis) bemenettel tesztelünk, a döntés igaz és hamis is volt, a döntési lefedettség 100%, mégsem futott le soha a `safe(b) == true` eset.
 
-<Callout kind="figure" title="Ábra helye: 100%-os döntési lefedettség, mégis hiányzó feltételérték">
-
-Döntési csomópont két kimenő éllel ([safe(c) || safe(b)] és [else]), mellette kétsoros igazságtábla (T, F → T; F, F → F) és a megjegyzés, hogy a safe(b) = igaz eset hiányzik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-16-100-os-dontesi-lefedettseg" caption="16. ábra. 100%-os döntési lefedettség, mégis hiányzó feltételérték. A tárgy előadásdiája alapján." />
 
 Folytassuk a `calc` metódus példáját. Egy olyan bemenet kell, amellyel belépünk az `if` igaz ágába és a ciklusba is: x = 11, b = igaz.
 
@@ -922,11 +858,7 @@ foglalható(aktív, napok, hosszabbíthat):
 
 Az utasításlefedettség nevezője az öt megjelölt S-utasítás. A döntési kimenetekhez döntésenként két kimenet tartozik, így a nevező 6. A rövidzáras részkifejezéseket itt egy-egy döntéssé vonjuk össze. Az egyszerűsített vezérlési gráfnak 10 csomópontja (belépés, S1, D1, S2, D2, S3, D3, S4, S5, kilépés) és 12 éle van, így a ciklomatikus szám 12 − 10 + 2 = 4, ami egyezik a döntések száma + 1 értékkel.
 
-<Callout kind="figure" title="Ábra helye: a kölcsönzési szabály 12 élű vezérlési gráfja">
-
-Belépés → S1 → D1; D1 igaz ága S2-be, hamis ága D2-be; D2 igaz ága S3-ba, hamis ága D3-ba; D3 igaz ága S4-en át S5-be, hamis ága közvetlenül S5-be; S2, S3 és S5 a kilépésbe fut.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12" caption="17. ábra. A kölcsönzési szabály 12 élű vezérlési gráfja. Saját ábra." />
 
 | Teszt | Bemenet (aktív, napok, hosszabbíthat) | Elvárt | D1 / D2 / D3 |
 | --- | --- | --- | --- |
@@ -1076,11 +1008,7 @@ Az **útlefedettség** (path coverage) a gráf összes lehetséges útjának bej
 
 A kritériumok közötti tartalmazási (subsumption) viszony: a 100%-os útlefedettség magában foglalja a döntési lefedettséget; az MCC magában foglalja az MC/DC-t, az MC/DC a C/DC-t, a C/DC pedig a döntési és a feltétellefedettséget; a döntési lefedettség magában foglalja az utasításlefedettséget. A feltétellefedettség és a döntési lefedettség egymást nem foglalja magában.
 
-<Callout kind="figure" title="Ábra helye: a vezérlésifolyam-alapú lefedettségi kritériumok hierarchiája">
-
-Felülről lefelé rendezett csomópontok nyilakkal (a nyíl a gyengébb kritérium felé mutat): útlefedettség → döntési lefedettség; MCC → MC/DC → C/DC → döntési lefedettség és feltétellefedettség; döntési lefedettség → utasításlefedettség; a feltétellefedettség és a döntési lefedettség között nincs nyíl.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-18-a-vezerlesifolyam-alapu-lefedettsegi" caption="18. ábra. A vezérlésifolyam-alapú lefedettségi kritériumok hierarchiája. Saját ábra." />
 
 <ExamExample title="MC/DC tesztkészlet a pow függvényhez">
 
@@ -1162,11 +1090,7 @@ Az egységteszt akkor jó, ha gyors, megismételhető és független a környeze
 | Mock objektum | Bemeneteket ad a SUT-nak és megfigyeli a SUT hívásait; a teszt kimenetét az elvárt hívások alapján döntjük el (viselkedés-ellenőrzés). |
 | Fake | Működő, de egyszerűsített megvalósítás, például memóriában tárolt adatbázis. |
 
-<Callout kind="figure" title="Ábra helye: teszthelyettesítő a SUT függősége helyén">
-
-Bal oldalt a teszt négy fázisa egymás alatt (setup, exercise, verify, teardown), nyíl a SUT dobozára; a SUT a jobb oldali, felhővel jelölt fixture-ben a valódi függőség (DOC) helyett a teszthelyettesítőt hívja, és onnan kap választ.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-19-teszthelyettesito-a-sut-fuggosege" caption="19. ábra. Teszthelyettesítő a SUT függősége helyén. A tárgy előadásdiája alapján." />
 
 Az alábbi teszt a sikertelen kérések figyelőjét vizsgálja egy Mockito-val készített mock objektummal. A valódi levelezőszolgáltatás helyett a mock csak rögzíti a hívásokat, a teszt végén pedig azt ellenőrizzük, hogy az ötödik sikertelen kérés után pontosan egy értesítés ment ki.
 
@@ -1195,11 +1119,7 @@ A **tesztvezérelt fejlesztés** (test-driven development, TDD) az extrém progr
 2. **Green:** annyi kódot írunk, amennyi a teszt sikerességéhez szükséges.
 3. **Refactor:** a viselkedés megőrzése mellett javítjuk az új és a régi kód, valamint a tesztkód szerkezetét, és újrafuttatjuk a teljes tesztkészletet.
 
-<Callout kind="figure" title="Ábra helye: a TDD ciklusa">
-
-Körkörös diagram három állomással és körbe mutató nyilakkal: teszt írása (piros) → kód írása (zöld) → refaktorálás (kék) → vissza a teszt írásához.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-20-a-tdd-ciklusa" caption="20. ábra. A TDD ciklusa. A tárgy előadásdiája alapján." />
 
 A TDD-ben tehát a tesztek a kód előtt készülnek, nem utána. A tesztek nemcsak utólagos ellenőrzésre valók: arra kényszerítenek, hogy előre végiggondoljuk, mit kell kívülről látni a kódból, milyen viselkedést várunk tőle. Példa: a kávéáruházban elsőként a „pontosan 30 éves vásárló nem kap kedvezményt” tesztet írjuk meg. Ha a megvalósítás `age >= 30` feltétellel adja a kedvezményt, a teszt elbukik (red). A feltétel `age > 30`-ra javítása után lefut (green). A 30 és 50 határ elnevezett konstansba emelése a refactor lépés. A TDD előnyei: a kód nagy része tesztekkel lefedett, a tesztek folyamatosan bővülő regressziós készletet adnak, a hibakeresés egyszerűbb (a hiba az utoljára írt kis kódrészben van), és a tesztek a kód viselkedésének végrehajtható dokumentációjaként szolgálnak.
 
@@ -1207,11 +1127,7 @@ A TDD-ben tehát a tesztek a kód előtt készülnek, nem utána. A tesztek nemc
 
 A **tesztelési piramis** (Mike Cohn, Alister Scott, Martin Fowler) azt írja le, milyen arányban érdemes a különböző szintű automatizált teszteket készíteni. Az alapot a sok, gyors, olcsó és stabil automatizált egységteszt adja. Fölötte kevesebb komponens-, integrációs és API-teszt áll, a csúcson pedig kevés automatizált GUI-teszt és kézi, munkamenet-alapú felderítő tesztelés. Minél feljebb haladunk, annál lassabb, drágább és törékenyebb egy teszt, és annál nehezebb a meghibásodás okát lokalizálni. A piramis ellentéte a **fagylalttölcsér antiminta** (ice-cream cone): sok kézi és GUI-teszt, kevés egységteszt. Ez lassú visszajelzést és drága karbantartást eredményez.
 
-<Callout kind="figure" title="Ábra helye: tesztelési piramis és fagylalttölcsér antiminta">
-
-Bal oldalt fejjel lefelé álló tölcsér (felül nagy felhő kézi tesztekkel, alatta automatizált GUI-, integrációs, legalul keskeny egységteszt-réteg), jobb oldalt piramis (alul széles egységteszt-réteg, felette komponens-, integrációs és API-tesztek, majd GUI-tesztek, a csúcson kis felhő a kézi, munkamenet-alapú teszteléssel).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-teszteles-21-tesztelesi-piramis-es-fagylalttolcser" caption="21. ábra. Tesztelési piramis és fagylalttölcsér antiminta. A tárgy előadásdiája alapján." />
 
 A Google gyakorlata a teszteket méret szerint osztályozza (a kicsi nagyjából egység-, a közepes integrációs, a nagy rendszerteszt), és ehhez erőforrás-korlátokat rendel:
 
