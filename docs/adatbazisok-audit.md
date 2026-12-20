@@ -185,6 +185,8 @@ Nem készült külön labor: attribútumlezárt/kulcskeresés (már van), BCNF/3
 
 Új ábrák (SVG-forrás: `docs/abra-svg/adatbazisok/`, forrásoldal-képek: `docs/abra-forrasok/adatbazisok/`): háromrétegű modell, 7 rétegű DBMS-modell, B*-fa beszúrás (3.7–3.8.), ER-jelölés, specializáció és gyenge egyed, ER → relációs leképezés (9.1–9.2.), foglalási séma, szelekciósüllyesztés, S₁ precedenciagráfja, élrajzolási szabályok (10.2–10.4.), adategység-hierarchia (10.5.), redo protokoll idővonala.
 
+Ellenőrzés (forrásoldal és saját ábra egymás mellett): a 2.1., 2.2., 3.7–3.8., 4.1–4.2., 4.4–4.5., 9.1–9.2., 10.2–10.5. és a 189. oldali redo-példa tartalma (csomópontok, kulcsok, élek, feliratok, nyílirányok) egyezik az eredetivel. Hozzáadott elemek: kiemelő szín és jelmagyarázat (B*-fa, redo commit), az adatfüggetlenségek jelölése a háromrétegű modellen (a felirat jelzi). Saját példák, „Saját ábra” jelöléssel: S₁ precedenciagráf, specializáció és gyenge egyed (3b.), foglalási séma, szelekciósüllyesztés.
+
 ## Koordináció
 
 A `claude/szofttech-content-ee72bb` ág újrarajzolja a `adatbazisok-blokkos-join-pufferek`, `-idobelyeg-verziok`, `-rekordlap-tomorites`, `-hash-kosarlanc`, `-ritka-index-hasitas`, `-suru-index-mutatoi` ábrákat, és ezek `<Figure>` sorait. Ezeket a sorokat és az `assets.json` meglévő kulcsait ez az ág nem módosítja; az új kulcsok hozzáadása additív.
