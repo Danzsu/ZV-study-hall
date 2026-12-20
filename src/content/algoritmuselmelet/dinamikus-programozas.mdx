@@ -610,11 +610,164 @@ A pótakku nélkül $K[3,9]=20$. A pótakkuval $13+K[3,3]=13+8=21$. A kilencegys
 
 </Reveal>
 
+### Részhalmazösszeg logikai táblával
+
+<Block id="algel-dinamikus-programozas-bov-reszhalmaz-01">
+
+Adottak az $a_1,\dots,a_n$ pozitív egészek és a $b$ cél. Azt kérdezzük, kiválasztható-e néhány szám úgy, hogy az összegük pontosan $b$ legyen, és minden szám legfeljebb egyszer szerepeljen. Itt nincs érték, így a hátizsáktábla számai helyett igaz–hamis cellák elegendők. Legyen $P[i,c]$ igaz, ha az első $i$ számból kirakható pontosan $c$. A kezdősor és az első oszlop: $P[i,0]$ igaz (az üres részhalmaz), $P[0,c]$ hamis minden $c\ge1$ esetén.
+
+</Block>
+
+$$
+P[i,c]=P[i-1,c]\ \lor\ P[i-1,\,c-a_i]\quad(\text{a második tag csak }c\ge a_i\text{ esetén}).
+$$
+
+<Block id="algel-dinamikus-programozas-bov-reszhalmaz-02">
+
+A válasz $P[n,b]$. A tábla $(n+1)(b+1)$ cellájának kitöltése $O(nb)$ lépés, ez a hátizsákhoz hasonlóan pszeudopolinomiális: a $b$ számértékétől függ, nem a bitjei számától. Az $a=(3,5,4)$, $b=9$ esetben a tábla (1 = igaz):
+
+</Block>
+
+| $i \backslash c$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| 3 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 1 | 1 | **1** |
+
+<Callout kind="warning" title="Saját sor vagy előző sor?">
+
+<Block id="algel-dinamikus-programozas-bov-reszhalmaz-03">
+
+Ha a második tagban $P[i,c-a_i]$ áll, ugyanabban a sorban olvasunk vissza, és az $a_i$ szám többször is felhasználható. A fenti példában $P[1,6]$ ekkor igaz lenne ($3+3$), holott egyetlen hármasból 6 nem rakható ki. A 0/1 változatban az előző sorra, $P[i-1,c-a_i]$-re hivatkozunk. A feleletválasztós kérdésekben a két képlet gyakran egymás mellett szerepel, a különbség az első index.
+
+</Block>
+
+</Callout>
+
+<ExamExample title="A tábla olvasása számolás nélkül">
+
+<Block id="algel-dinamikus-programozas-bov-reszhalmaz-04">
+
+Legyen $a_i=2^{i-1}$, azaz az $1,2,4,8,\dots$ sorozat. Igaz-e $P[5,20]$, $P[4,20]$, $P[3,8]$ és $P[10,1000]$? A táblát ne töltsd ki.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Az első $i$ szám a $0,1,\dots,2^i-1$ minden értékét kirakja (bináris felírás), és ennél nagyobbat nem. Indukcióval: ha $c<2^{i-1}$, az első tag ad választ; ha $c\ge2^{i-1}$, a második tagban $c-2^{i-1}\le2^{i-1}-1$. Tehát $P[i,c]$ pontosan akkor igaz, ha $c\le2^i-1$. Így $P[5,20]$ igaz ($20\le31$), $P[4,20]$ hamis ($20>15$), $P[3,8]$ hamis ($8>7$), $P[10,1000]$ igaz ($1000\le1023$).
+
+</Reveal>
+
+### A hátizsák fordított változata
+
+<Block id="algel-dinamikus-programozas-bov-forditott-01">
+
+Más a kérdés akkor, ha a súlykorlát $b$ adott, és legalább $K$ értéket szeretnénk elérni. Az $i$-edik tárgy súlya $s_i$, értéke $v_i$. Az oszlopindex most az érték, a cella pedig a költség: $T[i,j]$ az a legkisebb összsúly, amellyel az első $i$ tárgyból legalább $j$ érték elérhető. Az átmenetben az index az értékkel csökken, a hozzáadott tag a súly:
+
+</Block>
+
+$$
+T[i,j]=\min\{\,T[i-1,j],\ T[i-1,\max(0,j-v_i)]+s_i\,\}.
+$$
+
+<Block id="algel-dinamikus-programozas-bov-forditott-02">
+
+Kezdőértékek: $T[i,0]=0$, mert nulla érték az üres kiválasztással elérhető. $T[0,j]=\infty$ ($j\ge1$), mert tárgy nélkül pozitív érték nem érhető el. A $\infty$ azért helyes, mert a minimum semleges eleme: a lehetetlen ág sosem nyer, és a hozzáadott súlytól sem lesz véges. Nulla kezdőérték azt állítaná, hogy érték ingyen is kapható. A $\max(0,\cdot)$ a „legalább” miatt kell: ha $v_i\ge j$, az $i$-edik tárgy egymaga is elég. A válasz: igen, ha $T[n,K]\le b$.
+
+</Block>
+
+<Block id="algel-dinamikus-programozas-bov-forditott-03">
+
+A súlyok $s=(2,3,4)$, az értékek $v=(3,4,6)$, $K=10$:
+
+</Block>
+
+| $i \backslash j$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
+| 1 | 0 | 2 | 2 | 2 | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
+| 2 | 0 | 2 | 2 | 2 | 3 | 5 | 5 | 5 | ∞ | ∞ | ∞ |
+| 3 | 0 | 2 | 2 | 2 | 3 | 4 | 4 | 5 | 6 | 6 | **7** |
+
+<Block id="algel-dinamikus-programozas-bov-forditott-04">
+
+Az $i=3$ sor $j=5$ celláját a vágás adja: $T[2,\max(0,5-6)]+4=0+4=4<5=T[2,5]$. Például $b=6$ mellett $T[3,9]=6\le6$, tehát a 9 érték elérhető, de $T[3,10]=7>6$, így a 10 nem. A két feladat összefügg: a legnagyobb elérhető érték $b$ súlykorlát mellett az a legnagyobb $j$, amelyre $T[n,j]\le b$.
+
+</Block>
+
+<ExamExample title="Egy sor kiszámítása a fordított táblából">
+
+<Block id="algel-dinamikus-programozas-bov-forditott-05">
+
+Az előző táblában a 2. sor ismert. Számold ki $T[3,6]$-ot és $T[3,8]$-at, majd döntsd el, elérhető-e legalább 8 érték 5 súlykorláttal.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+$T[3,6]=\min\{T[2,6],\,T[2,0]+4\}=\min\{5,4\}=4$. $T[3,8]=\min\{T[2,8],\,T[2,2]+4\}=\min\{\infty,6\}=6$. Mivel $T[3,8]=6>5$, a 8 érték 5 súllyal nem érhető el.
+
+</Reveal>
+
+<SourceLink id="algel-source-031">A hátizsák-változatok és a tábla-értelmezés a hivatalos DP-diákon.</SourceLink>
+
 ### BSz2-előismeretek
 
 - <LessonLink id="bsz2-algel-halmazok">Halmaz, tömb, részsorozat és indexintervallum</LessonLink>
 - <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
 - <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
+
+## Maximális összegű résztömb
+
+<Block id="algel-dinamikus-programozas-bov-resztomb-01">
+
+Adott az $A[1..n]$ egészekből álló tömb, és a legnagyobb összegű, nemüres összefüggő részt keressük. Az állapot az utolsó elem rögzítése: $L[i]$ az $i$-edik helyen végződő résztömbök legnagyobb összege. Ilyen résztömb vagy csak az $A[i]$, vagy egy $i-1$-ben végződő, kiegészítve $A[i]$-vel. Az előbbi akkor jobb, ha az eddigi rész negatív.
+
+</Block>
+
+$$
+L[1]=A[1],\qquad L[i]=\max\{A[i],\ L[i-1]+A[i]\},\qquad \text{válasz}=\max_i L[i].
+$$
+
+<Block id="algel-dinamikus-programozas-bov-resztomb-02">
+
+Egy menet elég, $O(n)$ idő és (futó értékekkel) $O(1)$ tár. A legjobb résztömb kezdetét onnan olvasod le, ahol $L[i]=A[i]$ volt a legutóbbi „újrakezdés”. Az $A=(-2,3,-1,4,-5,2,-1)$ tömbre:
+
+</Block>
+
+| $i$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $A[i]$ | −2 | 3 | −1 | 4 | −5 | 2 | −1 |
+| $L[i]$ | −2 | 3 | 2 | **6** | 1 | 3 | 2 |
+
+<Block id="algel-dinamikus-programozas-bov-resztomb-03">
+
+A maximum 6, a $3,-1,4$ résztömb. Ha minden elem negatív, a válasz a legnagyobb elem, mert az üres rész nem megengedett. Ha a **szorzat** a cél, egy érték nem elég: negatív szám a legkisebb szorzatot a legnagyobbá fordítja, ezért $i$-ben végződően a legnagyobb és a legkisebb szorzatot is követni kell, és az új értékek az $A[i]$, $M[i-1]A[i]$, $m[i-1]A[i]$ közül adódnak.
+
+</Block>
+
+<ExamExample title="Maximális összegű résztömb">
+
+<Block id="algel-dinamikus-programozas-bov-resztomb-04">
+
+Add meg az $L$ tömböt és a legnagyobb résztömb-összeget az $A=(4,-6,3,2,-1,5,-8,4)$ bemenetre.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+$L=(4,\,-2,\,3,\,5,\,4,\,9,\,1,\,5)$. A második helyen $\max\{-6,\,4-6\}=-2$, a harmadikon $\max\{3,\,-2+3\}=3$: a negatív előzmény miatt új résztömb indul. A maximum 9, a $3,2,-1,5$ résztömb.
+
+</Reveal>
+
+<SourceLink id="algel-source-031">A maximális összegű résztömb a hivatalos DP-diákon is szerepel.</SourceLink>
 
 ## Ellenőrző feladatok
 
