@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#1F3146"/></marker><marker id="nest" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1F3146" stroke-width="1.5"/><path d="M4,9 H14 M9,4 V14" stroke="#1F3146" stroke-width="1.4"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="60" y="30" width="300" height="76" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="210.0" y="53" font-size="17" text-anchor="middle" font-weight="700">LecturerPortal</text>
+<path d="M60,64 L360,64" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M60,76 L360,76" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="70" y="98" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ OnPublishClicked()</text>
+<rect x="60" y="180" width="380" height="174" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="250.0" y="203" font-size="17" text-anchor="middle" font-weight="700">GradeBook</text>
+<path d="M60,214 L440,214" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M60,264 L440,264" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="70" y="236" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- observers: List&lt;IGradeObserver&gt;</text>
+<text x="70" y="256" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- publications: List&lt;ZhPublication&gt;</text>
+<text x="70" y="286" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Attach(o: IGradeObserver)</text>
+<text x="70" y="306" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Detach(o: IGradeObserver)</text>
+<text x="70" y="326" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Publish(p: ZhPublication)</text>
+<text x="70" y="346" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- Notify(p: ZhPublication)</text>
+<rect x="630" y="200" width="310" height="92" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="785.0" y="220" font-size="14" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="785.0" y="240" font-size="17" text-anchor="middle" font-weight="700">IGradeObserver</text>
+<path d="M630,250 L940,250" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M630,262 L940,262" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="640" y="284" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Update(p: ZhPublication)</text>
+<path d="M476,316 H746 L760,330 V406 Q760,412 754,412 H476 Q470,412 470,406 V322 Q470,316 476,316 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M746,316 V330 H760" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="482" y="340" font-size="14" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Notify(p) {</text>
+<text x="482" y="360" font-size="14" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">  foreach (var o in observers)</text>
+<text x="482" y="380" font-size="14" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">    o.Update(p);</text>
+<text x="482" y="400" font-size="14" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">}</text>
+<path d="M470,341.0 L440,341.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="4 4"/>
+<path d="M210.0,106 L210.0,180" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M440,246 L630,246" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="452" y="236" font-size="15" text-anchor="start" font-weight="700">observers</text>
+<text x="620" y="268" font-size="15" text-anchor="end" font-weight="700">0..*</text>
+<rect x="40" y="490" width="280" height="76" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="180.0" y="513" font-size="17" text-anchor="middle" font-weight="700">StudentApp</text>
+<path d="M40,524 L320,524" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M40,536 L320,536" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="50" y="558" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Update(p: ZhPublication)</text>
+<rect x="360" y="490" width="280" height="76" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="500.0" y="513" font-size="17" text-anchor="middle" font-weight="700">EmailNotifier</text>
+<path d="M360,524 L640,524" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M360,536 L640,536" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="370" y="558" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Update(p: ZhPublication)</text>
+<rect x="680" y="490" width="280" height="94" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="820.0" y="513" font-size="17" text-anchor="middle" font-weight="700">StatisticsPanel</text>
+<path d="M680,524 L960,524" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M680,554 L960,554" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="690" y="546" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- histogram: int[5]</text>
+<text x="690" y="576" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Update(p: ZhPublication)</text>
+<path d="M180.0,490 L180.0,455" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M500.0,490 L500.0,455" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M820.0,490 L820.0,455" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M180.0,455 L820.0,455" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M785.0,455 L785.0,292" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)" stroke-dasharray="7 5"/>
+<path d="M30,200 L60,200" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="30" cy="200" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="30" y="205.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">1</text>
+<path d="M970,220 L940,220" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="970" cy="220" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="970" y="225.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">2</text>
+<path d="M560,280 L560,246" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="560" cy="280" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="560" y="285.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">3</text>
+<path d="M20,474 L46,494" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="20" cy="474" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="20" y="479.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">4</text>
+<path d="M30,50 L60,50" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="30" cy="50" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="30" y="55.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">5</text>
+</g>
+</svg>

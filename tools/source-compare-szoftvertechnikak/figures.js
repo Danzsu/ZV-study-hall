@@ -1155,5 +1155,255 @@ window.FIGURES = [
   "fidelity": "saját",
   "notes": "A dia csak szöveg; az osztálydiagram a fejezet C#-kódjából készült (Cache, ILock, NoLock, ObjectLock), megjegyzésekben a Lookup, a NoLock és az ObjectLock műveleteinek törzsével.",
   "topicTitle": "10. Viselkedési minták: Emlékeztető, Megfigyelő, Stratégia"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-01-zh-naiv-feltetelek",
+  "topic": "mintak-peldakon",
+  "section": "Abstract Factory (Elvont gyár) · A probléma",
+  "title": "A naiv ZH-generátor: formátumvizsgálat minden létrehozásnál",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv generátor három formátumfeltétele, köztük egy elírt, és az ebből adódó kevert ZH-csomag.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-02-zh-gyar-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Abstract Factory (Elvont gyár) · Szerkezet",
+  "title": "A ZH-generátor Abstract Factoryval",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Az Abstract Factory szerepei a ZH-generátor osztályaival, számozott körökkel.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-03-ertesito-switch",
+  "topic": "mintak-peldakon",
+  "section": "Factory Method (Gyártófüggvény) · A probléma",
+  "title": "A naiv értesítő: csatornaválasztás a küldés közepén",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A küldés közepére írt csatorna-switch, annak másolata és az új csatorna okozta módosítási kényszer.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-04-ertesito-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Factory Method (Gyártófüggvény) · Szerkezet",
+  "title": "Az értesítő Factory Methoddal",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A Factory Method szerepei az értesítő osztályaival, számozott körökkel.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-05-ertesito-szekvencia",
+  "topic": "mintak-peldakon",
+  "section": "Factory Method (Gyártófüggvény) · Példa kóddal",
+  "title": "Egy értesítés útja a virtuális CreateChannel() hívással",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Egy e-mailes értesítés hívássorrendje a virtuális CreateChannel() hívással.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-06-spooler-tobb-sor",
+  "topic": "mintak-peldakon",
+  "section": "Singleton (Egyke) · A probléma",
+  "title": "Példányonként egy sor: három sor, egy nyomtató",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Három külön PrintSpooler-példány ugyanahhoz a nyomtatóhoz: ütköző sorszámok, kevert lapok.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-07-spooler-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Singleton (Egyke) · Szerkezet",
+  "title": "A PrintSpooler mint Singleton",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A Singleton kellékei a PrintSpooler osztályon, számozott körökkel és kódmegjegyzésekkel.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-08-spooler-di",
+  "topic": "mintak-peldakon",
+  "section": "Singleton (Egyke) · Példa kóddal",
+  "title": "Klasszikus Singleton és egyetlen példány DI-konténerből",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A klasszikus Singleton rejtett függősége szemben az AddSingleton regisztrációval és konstruktoros beadással.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-21-adapter-problema",
+  "topic": "mintak-peldakon",
+  "section": "Adapter (Illesztő) · A probléma",
+  "title": "A naiv jegykezelő: háromszor lemásolt exportfeldolgozás",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv változat: három kliens ugyanazzal a lemásolt exportfeldolgozással, közvetlen függéssel a NeptunExporttól.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-22-adapter-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Adapter (Illesztő) · Szerkezet",
+  "title": "A jegyforrás objektumadaptere",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Az objektumadapter osztálydiagramja a példa neveivel, számozott szerepekkel (Client, Target, Adaptee, Adapter, GetGrades törzse).",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-23-adapter-szekvencia",
+  "topic": "mintak-peldakon",
+  "section": "Adapter (Illesztő) · Példa kóddal",
+  "title": "Egy GetGrades hívás útja az adapteren át",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Egy GetGrades hívás végigkövetése: export hívása, soronkénti feldolgozás és jegyátváltás, GradeRecordok visszaadása.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-24-composite-problema",
+  "topic": "mintak-peldakon",
+  "section": "Composite (Összetett) · A probléma",
+  "title": "Típusvizsgálat minden kliensben",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv változat: típusvizsgáló if-lánc és tizenkét függőség a három kliens és a négy konkrét osztály között.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-25-composite-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Composite (Összetett) · Szerkezet",
+  "title": "A kurzusfa Composite-szerkezete",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A kurzusfa Composite-szerkezete számozott szerepekkel (Client, Component, Leaf, Composite, children aggregáció).",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-26-composite-fa",
+  "topic": "mintak-peldakon",
+  "section": "Composite (Összetett) · Példa kóddal",
+  "title": "Egy Moodle-kurzus fája a becsült terhelésekkel",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A kódpélda objektumfája a hetek, a beágyazott szakasz és a levelek becsült perceivel.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-27-proxy-problema",
+  "topic": "mintak-peldakon",
+  "section": "Proxy (Helyettes) · A probléma",
+  "title": "A naiv diaböngésző mind a 14 PDF-et betölti",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv diaböngésző: a lista megnyitásakor mind a 14 PDF betöltődik, pedig a hallgató egyet nyit meg.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-28-proxy-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Proxy (Helyettes) · Szerkezet",
+  "title": "A diasor virtuális proxyja",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A virtuális proxy osztálydiagramja a példa neveivel, számozott szerepekkel (Client, Subject, RealSubject, Proxy, RenderPage törzse).",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-29-proxy-szekvencia",
+  "topic": "mintak-peldakon",
+  "section": "Proxy (Helyettes) · Példa kóddal",
+  "title": "Címlekérdezés és két oldal megnyitása a proxyn át",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A címek lekérdezése betöltés nélkül, majd az első RenderPage létrehozza a PdfSlideDecket, a második már újrahasználja.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-41-memento-problema",
+  "topic": "mintak-peldakon",
+  "section": "Memento · A probléma",
+  "title": "A naiv visszavonás: a történet mezőnként másolja az órarendet",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv visszavonás: a PlannerHistory mezőnként másolja a publikussá tett mezőket, az új mező kimarad, más osztály megsértheti az invariánst.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-42-memento-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Memento · Szerkezet",
+  "title": "Az órarendtervező Memento-szerkezete",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A Memento szerepei az órarendtervezőben: Originator, beágyazott privát Memento, szűk interfész, Caretaker és Client, számozott körökkel.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-43-observer-problema",
+  "topic": "mintak-peldakon",
+  "section": "Observer · A probléma",
+  "title": "A naiv jegynyilvántartás minden fogyasztót közvetlenül hív",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv GradeBook három konkrét fogyasztót hív közvetlenül, egy új fogyasztó (MoodleSync) a Publish módosítását igényli.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-44-observer-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Observer · Szerkezet",
+  "title": "A jegynyilvántartás Observer-szerkezete",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Az Observer szerepei a jegynyilvántartásban: Subject, Observer-interfész, observers-lista, három ConcreteObserver és a Client.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-45-observer-szekvencia",
+  "topic": "mintak-peldakon",
+  "section": "Observer · Szerkezet",
+  "title": "Feliratkozás, közzététel és értesítés",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Szekvencia: három Attach, majd Publish, Notify és sorban három Update.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-46-strategy-problema",
+  "topic": "mintak-peldakon",
+  "section": "Strategy · A probléma",
+  "title": "Egyetlen switch minden tárgy jegyszámítására",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A naiv jegyszámítás egyetlen switch-ben; három szabályváltozás mind ugyanabba a metódusba mutat.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-47-strategy-szerkezet",
+  "topic": "mintak-peldakon",
+  "section": "Strategy · Szerkezet",
+  "title": "A jegyszámítás Strategy-szerkezete",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "A Strategy szerepei a jegyszámításban: Context, Strategy-interfész, három ConcreteStrategy, Client és az átadott StudentRecord.",
+  "topicTitle": "11. Tervezési minták példákon"
+ },
+ {
+  "assetId": "szoftvertechnikak-mintak-peldakon-48-strategy-harom-szabaly",
+  "topic": "mintak-peldakon",
+  "section": "Strategy · Szerkezet",
+  "title": "Ugyanaz a hallgató, három jegyszámítási szabály",
+  "sources": [],
+  "fidelity": "saját",
+  "notes": "Ugyanaz a hallgató három szabállyal 3-as, 1-es és 4-es jegyet kap, a számítás lépéseivel.",
+  "topicTitle": "11. Tervezési minták példákon"
  }
 ]

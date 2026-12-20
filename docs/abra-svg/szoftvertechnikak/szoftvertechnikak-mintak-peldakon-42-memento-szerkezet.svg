@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#1F3146"/></marker><marker id="nest" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1F3146" stroke-width="1.5"/><path d="M4,9 H14 M9,4 V14" stroke="#1F3146" stroke-width="1.4"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="370" y="30" width="290" height="96" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="515.0" y="53" font-size="17" text-anchor="middle" font-weight="700">PlannerPage</text>
+<path d="M370,64 L660,64" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M370,76 L660,76" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="380" y="98" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ OnCourseDropped(code, slot)</text>
+<text x="380" y="118" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ OnUndoClicked()</text>
+<rect x="50" y="190" width="350" height="194" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="225.0" y="213" font-size="17" text-anchor="middle" font-weight="700">Timetable</text>
+<path d="M50,224 L400,224" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M50,294 L400,294" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="60" y="246" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- placements: List&lt;Placement&gt;</text>
+<text x="60" y="266" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- conflicts: List&lt;string&gt;</text>
+<text x="60" y="286" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- creditTotal: int</text>
+<text x="60" y="316" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Place(code, credits, slot)</text>
+<text x="60" y="336" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Move(code, slot)</text>
+<text x="60" y="356" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Save(label): ITimetableSnapshot</text>
+<text x="60" y="376" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Restore(s: ITimetableSnapshot)</text>
+<rect x="610" y="190" width="340" height="134" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="780.0" y="213" font-size="17" text-anchor="middle" font-weight="700">PlannerHistory</text>
+<path d="M610,224 L950,224" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M610,274 L950,274" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="620" y="246" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- timetable: Timetable</text>
+<text x="620" y="266" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- undoStack: Stack&lt;ITimetableSnapshot&gt;</text>
+<text x="620" y="296" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Backup(label)</text>
+<text x="620" y="316" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Undo(): string?</text>
+<rect x="50" y="460" width="370" height="136" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="235.0" y="483" font-size="17" text-anchor="middle" font-weight="700">TimetableSnapshot</text>
+<path d="M50,494 L420,494" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M50,584 L420,584" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="60" y="516" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Label: string</text>
+<text x="60" y="536" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Placements: IReadOnlyList&lt;Placement&gt;</text>
+<text x="60" y="556" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Conflicts: IReadOnlyList&lt;string&gt;</text>
+<text x="60" y="576" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ CreditTotal: int</text>
+<rect x="630" y="460" width="300" height="92" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="780.0" y="480" font-size="14" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="780.0" y="500" font-size="17" text-anchor="middle" font-weight="700">ITimetableSnapshot</text>
+<path d="M630,510 L930,510" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M630,522 L930,522" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="640" y="544" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Label: string</text>
+<path d="M410,126 L410,150 L310,150 L310,190" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M620,126 L620,150 L690,150 L690,190" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M610,240 L400,240" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M780.0,460 L780.0,324" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#diamond)" marker-start="url(#open)"/>
+<text x="790.0" y="450" font-size="15" text-anchor="start" font-weight="700">0..*</text>
+<path d="M420,506 L630,506" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)" stroke-dasharray="7 5"/>
+<path d="M110,460 L110,384" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#nest)"/>
+<text x="118" y="438" font-size="14" text-anchor="start" font-style="italic" fill="#38536A" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">beágyazott, privát</text>
+<path d="M330,384 L330,460" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)" stroke-dasharray="7 5"/>
+<text x="338" y="418" font-size="14" text-anchor="start" fill="#38536A" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">«create»</text>
+<text x="780.0" y="576" font-size="14" text-anchor="middle" font-style="italic" fill="#38536A" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">szűk interfész a Caretaker felé</text>
+<text x="235.0" y="620" font-size="14" text-anchor="middle" font-style="italic" fill="#38536A" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">széles interfész: csak a Timetable látja</text>
+<path d="M24,210 L50,210" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="24" cy="210" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="24" y="215.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">1</text>
+<path d="M24,480 L50,480" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="24" cy="480" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="24" y="485.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">2</text>
+<path d="M960,480 L930,480" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="960" cy="480" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="960" y="485.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">3</text>
+<path d="M976,210 L950,210" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="976" cy="210" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="976" y="215.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">4</text>
+<path d="M340,50 L370,50" fill="none" stroke="#1D6365" stroke-width="1.4"/>
+<circle cx="340" cy="50" r="13" fill="#fff" stroke="#1D6365" stroke-width="1.8"/>
+<text x="340" y="55.5" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">5</text>
+</g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6" stroke-linejoin="miter"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="165" y="96" text-anchor="middle" font-size="16" fill="#1D6365" font-weight="700">Moodle-import család</text>
+<text x="835" y="96" text-anchor="middle" font-size="16" fill="#38536A" font-weight="700">Nyomtatható PDF család</text>
+<rect x="50" y="110" width="230" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="165.0" y="133" text-anchor="middle" font-size="17" font-weight="700">MoodleQuestionSheet</text>
+<line x1="50" y1="144" x2="280" y2="144" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="50" y1="156" x2="280" y2="156" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="720" y="110" width="230" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="835.0" y="133" text-anchor="middle" font-size="17" font-weight="700">PdfQuestionSheet</text>
+<line x1="720" y1="144" x2="950" y2="144" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="720" y1="156" x2="950" y2="156" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="50" y="200" width="230" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="165.0" y="223" text-anchor="middle" font-size="17" font-weight="700">MoodleAnswerKey</text>
+<line x1="50" y1="234" x2="280" y2="234" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="50" y1="246" x2="280" y2="246" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="720" y="200" width="230" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="835.0" y="223" text-anchor="middle" font-size="17" font-weight="700">PdfAnswerKey</text>
+<line x1="720" y1="234" x2="950" y2="234" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="720" y1="246" x2="950" y2="246" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="50" y="290" width="230" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="165.0" y="313" text-anchor="middle" font-size="17" font-weight="700">MoodleGradingGuide</text>
+<line x1="50" y1="324" x2="280" y2="324" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="50" y1="336" x2="280" y2="336" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="720" y="290" width="230" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="835.0" y="313" text-anchor="middle" font-size="17" font-weight="700">PdfGradingGuide</text>
+<line x1="720" y1="324" x2="950" y2="324" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="720" y1="336" x2="950" y2="336" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="345" y="40" width="310" height="320" rx="6" fill="#fff" stroke="#1F3146" stroke-width="1.8"/>
+<text x="500" y="64" text-anchor="middle" font-size="16" fill="#1F3146" font-weight="700">ExamGenerator.Generate(exam)</text>
+<line x1="345" y1="78" x2="655" y2="78" stroke="#1F3146" stroke-width="1.4"/>
+<text x="500" y="129" text-anchor="middle" font-size="13" fill="#38536A">feladatlap</text>
+<text x="500" y="151" text-anchor="middle" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">if (format == "moodle")</text>
+<path d="M345,139 L280,139" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<path d="M655,139 L720,139" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<text x="312" y="131" text-anchor="middle" font-size="13" fill="#38536A">igaz</text>
+<text x="688" y="131" text-anchor="middle" font-size="13" fill="#38536A">hamis</text>
+<text x="500" y="219" text-anchor="middle" font-size="13" fill="#38536A">megoldókulcs</text>
+<text x="500" y="241" text-anchor="middle" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">if (format == "moodle")</text>
+<path d="M345,229 L280,229" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<path d="M655,229 L720,229" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<text x="312" y="221" text-anchor="middle" font-size="13" fill="#38536A">igaz</text>
+<text x="688" y="221" text-anchor="middle" font-size="13" fill="#38536A">hamis</text>
+<rect x="355" y="287" width="290" height="56" rx="4" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.3"/>
+<text x="500" y="309" text-anchor="middle" font-size="13" fill="#B4473C">pontozási útmutató</text>
+<text x="500" y="331" text-anchor="middle" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">if (format == "pdf")</text>
+<path d="M345,319 L280,319" fill="none" stroke="#B4473C" stroke-width="1.6" marker-end="url(#open-red)" stroke-dasharray="7 5"/>
+<path d="M655,319 L720,319" fill="none" stroke="#B4473C" stroke-width="1.6" marker-end="url(#open-red)" stroke-dasharray="7 5"/>
+<text x="312" y="311" text-anchor="middle" font-size="13" fill="#B4473C">igaz</text>
+<text x="688" y="311" text-anchor="middle" font-size="13" fill="#B4473C">hamis</text>
+<text x="50" y="408" text-anchor="start" font-size="15" fill="#1F3146" font-weight="700">Kimenet format == "moodle" esetén:</text>
+<path d="M50,424 H164 L180,440 V516 H50 z" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/><path d="M164,424 V440 H180" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="115.0" y="468" text-anchor="middle" font-size="15" fill="#1F3146" font-weight="700">feladatlap</text>
+<text x="115.0" y="492" text-anchor="middle" font-size="14" fill="#1F3146">Moodle XML</text>
+<path d="M200,424 H314 L330,440 V516 H200 z" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/><path d="M314,424 V440 H330" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="265.0" y="468" text-anchor="middle" font-size="15" fill="#1F3146" font-weight="700">megoldókulcs</text>
+<text x="265.0" y="492" text-anchor="middle" font-size="14" fill="#1F3146">Moodle XML</text>
+<path d="M350,424 H464 L480,440 V516 H350 z" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/><path d="M464,424 V440 H480" fill="none" stroke="#B4473C" stroke-width="1.4"/>
+<text x="415.0" y="468" text-anchor="middle" font-size="15" fill="#B4473C" font-weight="700">pontozás</text>
+<text x="415.0" y="492" text-anchor="middle" font-size="14" fill="#B4473C">PDF</text>
+<text x="50" y="545" text-anchor="start" font-size="14" fill="#B4473C">kevert csomag: a harmadik dokumentum más formátumú</text>
+<rect x="530" y="400" width="430" height="130" rx="6" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+<text x="548" y="428" text-anchor="start" font-size="15" fill="#B4473C" font-weight="700">Ami fáj</text>
+<text x="548" y="454" text-anchor="start" font-size="14" fill="#1F3146">• a formátumdöntés minden létrehozásnál ismétlődik</text>
+<text x="548" y="478" text-anchor="start" font-size="14" fill="#1F3146">• egyetlen elírt feltétel kevert csomagot ad</text>
+<text x="548" y="502" text-anchor="start" font-size="14" fill="#1F3146">• új formátumhoz (pl. LaTeX) mindhárom feltételt</text>
+<text x="560" y="522" text-anchor="start" font-size="14" fill="#1F3146">bővíteni kell</text>
+</g>
+</svg>

@@ -421,5 +421,10 @@
   "title": "Refactoring.Guru: Design Patterns (katalógus; Mi a tervezési minta?, A minták kritikája, Csoportosítás)",
   "author": "Alexander Shvets",
   "url": "https://refactoring.guru/design-patterns"
+ },
+ {
+  "id": "sztech-peldak-sajat",
+  "title": "Saját összeállítás: a fejezet példái, analógiái, ábrái és kódvázlatai",
+  "author": "ZV Study Hall"
  }
 ]

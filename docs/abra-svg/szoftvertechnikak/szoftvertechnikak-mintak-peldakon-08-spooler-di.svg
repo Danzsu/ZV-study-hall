@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="425" viewBox="0 0 1000 425">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6" stroke-linejoin="miter"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="30" y="34" text-anchor="start" font-size="16" fill="#1F3146" font-weight="700">Klasszikus Singleton</text>
+<text x="510" y="34" text-anchor="start" font-size="16" fill="#1D6365" font-weight="700">Egy példány a DI-konténerből</text>
+<line x1="485" y1="16" x2="485" y2="404" stroke="#C5D5E4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="30" y="60" width="200" height="76" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="130.0" y="83" text-anchor="middle" font-size="17" font-weight="700">LabStation</text>
+<line x1="30" y1="94" x2="230" y2="94" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="30" y1="106" x2="230" y2="106" stroke="#1F3146" stroke-width="1.4"/>
+<text x="40" y="128" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Print(file)</text>
+<rect x="300" y="60" width="150" height="76" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="375.0" y="83" text-anchor="middle" font-size="17" font-weight="700">PrintSpooler</text>
+<line x1="300" y1="94" x2="450" y2="94" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="300" y1="106" x2="450" y2="106" stroke="#1F3146" stroke-width="1.4"/>
+<text x="310" y="128" font-family="Consolas, 'Courier New', monospace" font-size="15" text-decoration="underline" xml:space="preserve">+ Instance</text>
+<path d="M230,98.0 L300,98.0" fill="none" stroke="#B4473C" stroke-width="1.6" marker-end="url(#open-red)" stroke-dasharray="7 5"/>
+<rect x="237.5" y="73" width="55.0" height="19" fill="#fff"/><text x="265" y="86" text-anchor="middle" font-size="14" fill="#B4473C">rejtett</text>
+<path d="M36,160 H276 L290,174 V250 Q290,256 284,256 H36 Q30,256 30,250 V166 Q30,160 36,160 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M276,160 V174 H290" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="42" y="184" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">Print(file) {</text>
+<text x="42" y="204" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  PrintSpooler.Instance</text>
+<text x="42" y="224" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">    .Enqueue(user, file);</text>
+<text x="42" y="244" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">}</text>
+<path d="M130,136 L130,160" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="7 5"/>
+<rect x="30" y="286" width="430" height="108" rx="6" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+<text x="46" y="312" text-anchor="start" font-size="15" fill="#B4473C" font-weight="700">Ami fáj</text>
+<text x="46" y="336" text-anchor="start" font-size="14" fill="#1F3146">• a konstruktor nem árulja el, hogy sor kell neki</text>
+<text x="46" y="358" text-anchor="start" font-size="14" fill="#1F3146">• tesztben nem cserélhető le egy FakeSpoolerre</text>
+<text x="46" y="380" text-anchor="start" font-size="14" fill="#1F3146">• a tesztek látják egymás nyomtatási feladatait</text>
+<rect x="510" y="56" width="470" height="70" rx="6" fill="#EDF6F6" stroke="#1D6365" stroke-width="1.8"/>
+<text x="524" y="82" text-anchor="start" font-size="14" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">services.AddSingleton&lt;IPrintSpooler, PrintSpooler&gt;();</text>
+<text x="524" y="110" text-anchor="start" font-size="14" fill="#38536A">a konténer egy példányt hoz létre, és mindenkinek azt adja be</text>
+<rect x="510" y="166" width="225" height="94" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="622.5" y="189" text-anchor="middle" font-size="17" font-weight="700">LabStation</text>
+<line x1="510" y1="200" x2="735" y2="200" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="510" y1="230" x2="735" y2="230" stroke="#1F3146" stroke-width="1.4"/>
+<text x="520" y="222" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">- spooler: IPrintSpooler</text>
+<text x="520" y="252" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ LabStation(spooler)</text>
+<rect x="770" y="166" width="210" height="92" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="875.0" y="186" text-anchor="middle" font-size="14" fill="#38536A">«interface»</text>
+<text x="875.0" y="206" text-anchor="middle" font-size="17" font-weight="700">IPrintSpooler</text>
+<line x1="770" y1="216" x2="980" y2="216" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="770" y1="228" x2="980" y2="228" stroke="#1F3146" stroke-width="1.4"/>
+<text x="780" y="250" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Enqueue(owner, file)</text>
+<path d="M735,214 L770,214" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M625,126 L625,166" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<text x="635" y="152" text-anchor="start" font-size="14" fill="#1D6365">beadja</text>
+<rect x="640" y="330" width="160" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="720.0" y="353" text-anchor="middle" font-size="17" font-weight="700">PrintSpooler</text>
+<line x1="640" y1="364" x2="800" y2="364" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="640" y1="376" x2="800" y2="376" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="830" y="330" width="150" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="905.0" y="353" text-anchor="middle" font-size="17" font-weight="700">FakeSpooler</text>
+<line x1="830" y1="364" x2="980" y2="364" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="830" y1="376" x2="980" y2="376" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M720.0,330 L860,258" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)" stroke-dasharray="7 5"/>
+<path d="M905.0,330 L905.0,258" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)" stroke-dasharray="7 5"/>
+<text x="720.0" y="410" text-anchor="middle" font-size="13" fill="#38536A">éles: egy példány</text>
+<text x="905.0" y="410" text-anchor="middle" font-size="13" fill="#38536A">teszthez</text>
+</g>
+</svg>
