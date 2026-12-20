@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="410" viewBox="0 0 780 410">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="780" height="410" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="120" y="44" font-size="17" text-anchor="middle">tranzakció</text>
+<text x="300" y="44" font-size="17" text-anchor="middle">napló</text>
+<line x1="40" y1="56" x2="400" y2="56" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="210" y1="26" x2="210" y2="390" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="218" y="221" width="176" height="30" rx="0" fill="#FFF3D9" stroke="none" stroke-width="0"/>
+<text x="224" y="84" font-size="17">(<tspan font-style="italic">T</tspan>, begin)</text>
+<text x="50" y="116" font-size="17">LOCK <tspan font-style="italic">A</tspan></text>
+<text x="50" y="148" font-size="17">LOCK <tspan font-style="italic">B</tspan></text>
+<text x="224" y="180" font-size="17">(<tspan font-style="italic">T</tspan>, <tspan font-style="italic">A</tspan>, <tspan font-style="italic">v</tspan>)</text>
+<text x="224" y="212" font-size="17">(<tspan font-style="italic">T</tspan>, <tspan font-style="italic">B</tspan>, <tspan font-style="italic">w</tspan>)</text>
+<text x="224" y="244" font-size="17">(<tspan font-style="italic">T</tspan>, commit)</text>
+<text x="50" y="276" font-size="17">WRITE <tspan font-style="italic">A</tspan></text>
+<text x="50" y="308" font-size="17">WRITE <tspan font-style="italic">B</tspan></text>
+<text x="50" y="340" font-size="17">UNLOCK <tspan font-style="italic">A</tspan></text>
+<text x="50" y="372" font-size="17">UNLOCK <tspan font-style="italic">B</tspan></text>
+<path d="M408,64 Q416,64 416,72 V134 Q416,142 424,142 Q416,142 416,150 V212 Q416,220 408,220" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="450" y="114" font-size="16">Ha itt jön a rendszerhiba, akkor a</text>
+<text x="450" y="138" font-size="16">helyreállítás során <tspan font-style="italic">A</tspan> és <tspan font-style="italic">B</tspan> értéke</text>
+<text x="450" y="162" font-size="16">változatlan marad.</text>
+<line x1="436" y1="238" x2="398" y2="238" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="450" y="244" font-size="16">Ezen a ponton a napló stabil tárba</text>
+<text x="450" y="268" font-size="16">írandó. Ha ezután jön a rendszerhiba,</text>
+<text x="450" y="292" font-size="16">akkor később a tranzakció már bármikor</text>
+<text x="450" y="316" font-size="16">helyreállítható.</text>
+</g>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="880" viewBox="0 0 1180 880">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="1180" height="880" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="30" y="34" font-size="16" font-weight="700">Egyszerű modell</text>
+<text x="100" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<text x="230" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="34" y1="76" x2="296" y2="76" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="165" y1="48" x2="165" y2="256" stroke="#1F3146" stroke-width="1.5"/>
+<text x="100" y="100" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="100" font-size="16" text-anchor="middle">⋮</text>
+<text x="100" y="125" font-size="16" text-anchor="middle">LOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="150" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="150" font-size="16" text-anchor="middle">⋮</text>
+<text x="100" y="175" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="200" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="200" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="225" font-size="16" text-anchor="middle">LOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="250" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="250" font-size="16" text-anchor="middle">⋮</text>
+<path d="M314,182 Q320,182 320,188.5 V188.5 Q320,195 326,195 Q320,195 320,201.5 V201.5 Q320,208 314,208" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="334" y="201" font-size="16">Itt más tranzakció nem nyúl <tspan font-style="italic">A</tspan>-hoz</text>
+<text x="459" y="231" font-size="22" text-anchor="middle">⇕</text>
+<circle cx="404" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="404" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<circle cx="514" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="514" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="422" y1="261" x2="496" y2="261" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="610" y="34" font-size="16" font-weight="700">R/W modell: RLOCK … WLOCK</text>
+<text x="680" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<text x="810" y="66" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="614" y1="76" x2="876" y2="76" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="745" y1="48" x2="745" y2="256" stroke="#1F3146" stroke-width="1.5"/>
+<text x="680" y="100" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="100" font-size="16" text-anchor="middle">⋮</text>
+<text x="680" y="125" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
+<text x="680" y="150" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="150" font-size="16" text-anchor="middle">⋮</text>
+<text x="680" y="175" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
+<text x="680" y="200" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="200" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="225" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
+<text x="680" y="250" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="250" font-size="16" text-anchor="middle">⋮</text>
+<path d="M894,182 Q900,182 900,188.5 V188.5 Q900,195 906,195 Q900,195 900,201.5 V201.5 Q900,208 894,208" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="914" y="201" font-size="16">Itt más tranzakció nem írja <tspan font-style="italic">A</tspan>-t</text>
+<text x="1039" y="231" font-size="22" text-anchor="middle">⇕</text>
+<circle cx="984" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="984" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<circle cx="1094" cy="261" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="1094" y="266.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="1002" y1="261" x2="1076" y2="261" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="324" font-size="16" font-weight="700">R/W modell: WLOCK … WLOCK</text>
+<text x="100" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<text x="230" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="34" y1="366" x2="296" y2="366" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="165" y1="338" x2="165" y2="546" stroke="#1F3146" stroke-width="1.5"/>
+<text x="100" y="390" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="390" font-size="16" text-anchor="middle">⋮</text>
+<text x="100" y="415" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="440" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="440" font-size="16" text-anchor="middle">⋮</text>
+<text x="100" y="465" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="490" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="490" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="515" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="540" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="540" font-size="16" text-anchor="middle">⋮</text>
+<path d="M314,472 Q320,472 320,478.5 V478.5 Q320,485 326,485 Q320,485 320,491.5 V491.5 Q320,498 314,498" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="334" y="491" font-size="16">Itt más tranzakció nem nyúl <tspan font-style="italic">A</tspan>-hoz</text>
+<text x="459" y="521" font-size="22" text-anchor="middle">⇕</text>
+<circle cx="404" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="404" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<circle cx="514" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="514" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="422" y1="551" x2="496" y2="551" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="610" y="324" font-size="16" font-weight="700">R/W modell: WLOCK … RLOCK</text>
+<text x="680" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<text x="810" y="356" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="614" y1="366" x2="876" y2="366" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="745" y1="338" x2="745" y2="546" stroke="#1F3146" stroke-width="1.5"/>
+<text x="680" y="390" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="390" font-size="16" text-anchor="middle">⋮</text>
+<text x="680" y="415" font-size="16" text-anchor="middle">WLOCK <tspan font-style="italic">A</tspan></text>
+<text x="680" y="440" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="440" font-size="16" text-anchor="middle">⋮</text>
+<text x="680" y="465" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
+<text x="680" y="490" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="490" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="515" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
+<text x="680" y="540" font-size="16" text-anchor="middle">⋮</text>
+<text x="810" y="540" font-size="16" text-anchor="middle">⋮</text>
+<path d="M894,472 Q900,472 900,478.5 V478.5 Q900,485 906,485 Q900,485 900,491.5 V491.5 Q900,498 894,498" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="914" y="491" font-size="16">Itt más tranzakció nem írja <tspan font-style="italic">A</tspan>-t</text>
+<text x="1039" y="521" font-size="22" text-anchor="middle">⇕</text>
+<circle cx="984" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="984" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<circle cx="1094" cy="551" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="1094" y="556.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="1002" y1="551" x2="1076" y2="551" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="30" y="614" font-size="16" font-weight="700">R/W modell: RLOCK … RLOCK (nincs él)</text>
+<text x="100" y="646" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<text x="230" y="646" font-size="17" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="34" y1="656" x2="296" y2="656" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="165" y1="628" x2="165" y2="836" stroke="#1F3146" stroke-width="1.5"/>
+<text x="100" y="680" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="680" font-size="16" text-anchor="middle">⋮</text>
+<text x="100" y="705" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="730" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="730" font-size="16" text-anchor="middle">⋮</text>
+<text x="100" y="755" font-size="16" text-anchor="middle">UNLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="780" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="780" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="805" font-size="16" text-anchor="middle">RLOCK <tspan font-style="italic">A</tspan></text>
+<text x="100" y="830" font-size="16" text-anchor="middle">⋮</text>
+<text x="230" y="830" font-size="16" text-anchor="middle">⋮</text>
+<path d="M314,762 Q320,762 320,768.5 V768.5 Q320,775 326,775 Q320,775 320,781.5 V781.5 Q320,788 314,788" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="334" y="781" font-size="16">Itt más tranzakció nem nyúl <tspan font-style="italic">A</tspan>-hoz</text>
+<text x="459" y="811" font-size="22" text-anchor="middle">⇕</text>
+<circle cx="404" cy="841" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="404" y="846.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">i</tspan></text>
+<circle cx="514" cy="841" r="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="514" y="846.6" font-size="16" text-anchor="middle"><tspan font-style="italic">T</tspan><tspan dy="5" font-size="12" font-style="italic">j</tspan></text>
+<line x1="24" y1="290" x2="1156" y2="290" stroke="#C9D3DE" stroke-width="2"/>
+<line x1="24" y1="580" x2="1156" y2="580" stroke="#C9D3DE" stroke-width="2"/>
+<line x1="590" y1="20" x2="590" y2="860" stroke="#C9D3DE" stroke-width="2"/>
+<text x="630" y="720" font-size="16">Két olvasás között nem rajzolunk élt;</text>
+<text x="630" y="744" font-size="16">Tᵢ és Tⱼ között az ütemezés más</text>
+<text x="630" y="768" font-size="16">műveletpárja miatt még keletkezhet él.</text>
+</g>
+</svg>

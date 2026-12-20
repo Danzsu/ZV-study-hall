@@ -139,6 +139,97 @@
   "width": 840,
   "height": 530
  },
+ "adatbazisok-haromretegu-modell": {
+  "src": "media/adatbazisok-haromretegu-modell.png",
+  "alt": "Felül a Nézet 1, Nézet 2, …, Nézet N doboz, mindegyik vonallal a középső Fogalmi adatbázishoz kapcsolódik, az pedig alatta a Fizikai adatbázishoz. Jobb oldalt kétirányú nyíl jelöli a nézetek és a fogalmi szint között a logikai adatfüggetlenséget (a fogalmi adatbázis változása nem érinti a nézeteket), a fogalmi és a fizikai szint között a fizikai adatfüggetlenséget (a fizikai szint változása nem érinti a fogalmi adatbázist).",
+  "mime": "image/png",
+  "width": 1020,
+  "height": 400
+ },
+ "adatbazisok-dbms-retegmodell": {
+  "src": "media/adatbazisok-dbms-retegmodell.png",
+  "alt": "Fentről lefelé a működtető parancsok alatt hét réteg: 7. Adatbázis alkalmazás, 6. Fordítás, optimalizálás, 5. Logikai keresés, 4. Rekord menedzsment, 3. Buffer kezelés, 2. Háttértár kezelés, 1. DB (henger). A szomszédos rétegek között kétirányú nyíl, mellette az interfész neve: halmazorientált, rekordorientált, belső rekord-, laporientált buffer-, blokkorientált fájl- és háttértár-interfész. A 3. és a 2. réteg között vonal választja el a DBMS-t az operációs rendszertől (OS).",
+  "mime": "image/png",
+  "width": 720,
+  "height": 920
+ },
+ "adatbazisok-bcsillag-fa-beszuras": {
+  "src": "media/adatbazisok-bcsillag-fa-beszuras.png",
+  "alt": "Felül az eredeti B*-fa: a B1 gyökér (25, 144) a B2 (9, –), B3 (64, 100) és B4 (196, –) indexblokkra mutat, ezek a B5–B11 adatblokkra (1 4 –, 9 16 –, 25 36 49, 64 81 –, 100 121 –, 144 169 –, 196 225 256). Alul ugyanez a 32 beszúrása után: a B7 25 32 –-re, a B3 36-ra, a B1 25-re módosul, új a B12 (36 49 –) adatblokk, a B13 (100) és B14 (144) indexblokk és a B15 (64) gyökér; a fa eggyel magasabb lett. A módosult és az új blokkok kiemelve, nevük félkövér.",
+  "mime": "image/png",
+  "width": 1200,
+  "height": 750
+ },
+ "adatbazisok-er-jeloles": {
+  "src": "media/adatbazisok-er-jeloles.png",
+  "alt": "Az ER-diagram jelei négy részben. Felül: egyedhalmaz téglalap (EMBER), attribútum ellipszis (név), kulcs aláhúzott attribútum (szem_szám), kapcsolattípus rombusz (TAN), mellette az EMBER a név, anyja_neve, szül_dátum és az aláhúzott szem_szám attribútummal. Középen a funkcionalitás: 1:1 OSZTÁLY ←(1) FŐNÖK (1)→ EMBER, N:1 EMBER (N) DOLGOZIK (1)→ OSZTÁLY, N:M TANÁR (N) TAN (M) DIÁK, a nyíl az „egy” oldal felé mutat; mellette a specializáció: a PILÓTA egy ISA háromszögön át nyíllal a SZEMÉLYZET-re mutat. Alul a gyenge egyedhalmaz: a dupla keretes KURZUS (félév, előadó aláhúzva) a dupla rombuszos INDUL determináló kapcsolaton át nyíllal a TÁRGY tulajdonos egyedhalmazra mutat.",
+  "mime": "image/png",
+  "width": 1160,
+  "height": 950
+ },
+ "adatbazisok-er-specializacio-gyenge-egyed": {
+  "src": "media/adatbazisok-er-specializacio-gyenge-egyed.png",
+  "alt": "Bal oldalt a HALLGATÓ és az OKTATÓ egy-egy ISA háromszögön át nyíllal a SZEMÉLY egyedhalmazra mutat. Jobb oldalt a TEREM (aláhúzott terem_id kulcs, név) és a dupla keretes SZÉK gyenge egyedhalmaz (aláhúzott sorszám) között a dupla rombuszos TARTOZIK determináló kapcsolat áll; a nyíl a TEREM felé mutat, a TEREM oldalán (1), a SZÉK oldalán (N).",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 370
+ },
+ "adatbazisok-er-relacios-lekepezes": {
+  "src": "media/adatbazisok-er-relacios-lekepezes.png",
+  "alt": "Felül az E egyedhalmaz A1, A2, …, Ak attribútummal nyíllal az E(A1, A2, …, Ak) sémába képződik, ami kétirányú nyíllal az E tábla A1 | A2 | … | Ak oszlopfejének felel meg. Alul az R kapcsolat az E1, E2, E3 egyedhalmaz között az R(A1,…,Ak,B1,…Bn,C1,…,Cm) sémába képződik; a három attribútumcsoport rendre E1, E2 és E3 kulcsa, és a séma kétirányú nyíllal az R tábla oszlopfejének felel meg.",
+  "mime": "image/png",
+  "width": 990,
+  "height": 640
+ },
+ "adatbazisok-foglalasi-sema": {
+  "src": "media/adatbazisok-foglalasi-sema.png",
+  "alt": "Négy relációs séma cellasorként: TEREM(terem_id, nev), TAG(tag_id, nev), FOGLALAS(foglalas_id, terem_id, tag_id, nap, allapot, ertekeles) és SZEK(terem_id, sorszam). A kulcsok egyszer, az idegen kulcsok kétszer aláhúzva; a SZEK terem_id attribútuma kulcsrész és idegen kulcs is, ezért mindkét aláhúzást viseli. Nyilak a FOGLALAS.terem_id-ből és a SZEK.terem_id-ből a TEREM.terem_id-re, a FOGLALAS.tag_id-ből a TAG.tag_id-re mutatnak.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 500
+ },
+ "adatbazisok-szelekcio-sullyesztes": {
+  "src": "media/adatbazisok-szelekcio-sullyesztes.png",
+  "alt": "Bal oldalt a kanonikus alak relációs algebrai fája: π terem.nev alatt σ foglalas.allapot='aktiv' ∧ foglalas.terem_id=terem.terem_id, alatta a foglalas × terem szorzat. Jobb oldalt az optimalizált fa: π nev alatt a ⋈ illesztés, bal ága π terem_id, alatta σ allapot='aktiv', alatta foglalas, jobb ága terem. A két fa közötti nyíl a heurisztikus lépéseket sorolja: 2. a σ konjunkció szétbontása, 3. szelekciók lefelé, 5. σ + × → illesztés, 6. vetítés lefelé.",
+  "mime": "image/png",
+  "width": 1120,
+  "height": 420
+ },
+ "adatbazisok-precedenciagraf-s1": {
+  "src": "media/adatbazisok-precedenciagraf-s1.png",
+  "alt": "Felül az ütemezés: S₁ = r₁(X) w₁(X) r₂(X) r₃(Y) w₂(Y). Alatta a precedenciagráf: T₁-ből X címkéjű él mutat T₂-be (w₁(X) a r₂(X) előtt), T₃-ból Y címkéjű él T₂-be (r₃(Y) a w₂(Y) előtt). Alul a gráf két topologikus rendezése mint soros ekvivalens: T₁, T₃, T₂ és T₃, T₁, T₂.",
+  "mime": "image/png",
+  "width": 820,
+  "height": 340
+ },
+ "adatbazisok-precedencia-szabalyok": {
+  "src": "media/adatbazisok-precedencia-szabalyok.png",
+  "alt": "Öt kétoszlopos Tᵢ | Tⱼ ütemezésrészlet, mindegyik mellett kapcsos zárójel a köztes szakaszra és alatta a gráfrészlet. Egyszerű modell: Tᵢ LOCK A … UNLOCK A, majd Tⱼ LOCK A, „Itt más tranzakció nem nyúl A-hoz”, Tᵢ → Tⱼ él. R/W modell: RLOCK … WLOCK és WLOCK … RLOCK esetén „Itt más tranzakció nem írja A-t”, WLOCK … WLOCK esetén „nem nyúl A-hoz”, mindháromban Tᵢ → Tⱼ él. RLOCK … RLOCK esetén nincs él a két csúcs között; más műveletpár miatt még keletkezhet.",
+  "mime": "image/png",
+  "width": 1180,
+  "height": 880
+ },
+ "adatbazisok-adategyseg-hierarchia": {
+  "src": "media/adatbazisok-adategyseg-hierarchia.png",
+  "alt": "Adategységek hierarchiája körökkel: az A gyökér gyerekei B és C, B gyerekei D és E, C gyerekei F és G.",
+  "mime": "image/png",
+  "width": 440,
+  "height": 250
+ },
+ "adatbazisok-fa-protokoll-hierarchia": {
+  "src": "media/adatbazisok-fa-protokoll-hierarchia.png",
+  "alt": "Adategységek fája körökkel: az A gyökér gyerekei B és C, B gyerekei D és E, E gyerekei F és G; C-nek nincs gyereke.",
+  "mime": "image/png",
+  "width": 340,
+  "height": 300
+ },
+ "adatbazisok-redo-protokoll-idovonal": {
+  "src": "media/adatbazisok-redo-protokoll-idovonal.png",
+  "alt": "Kétoszlopos táblázat, bal oldalt a tranzakció, jobb oldalt a napló sorai időrendben: (T, begin), LOCK A, LOCK B, (T, A, v), (T, B, w), (T, commit), WRITE A, WRITE B, UNLOCK A, UNLOCK B. A (T, begin)…(T, B, w) szakaszra kapcsos zárójel: ha itt jön a rendszerhiba, a helyreállítás során A és B értéke változatlan marad. A kiemelt (T, commit) sorra nyíl mutat: ezen a ponton a napló stabil tárba írandó, ha ezután jön a hiba, a tranzakció már bármikor helyreállítható.",
+  "mime": "image/png",
+  "width": 780,
+  "height": 410
+ },
  "szoftvertechnologia-lefedettsegi-munkalap": {
   "src": "media/lefedettsegi-munkalap.csv",
   "alt": "Négy teszt bemenete, valamint üres oszlopok a kimenetek és a lefedettség számításához.",

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="920" viewBox="0 0 720 920">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="720" height="920" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="360" y="40" font-size="17" text-anchor="middle">működtető parancsok</text>
+<text x="630" y="40" font-size="17" text-anchor="middle">réteg</text>
+<line x1="360" y1="50" x2="360" y2="82" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<rect x="210" y="84" width="300" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="118" font-size="17" text-anchor="middle">Adatbázis alkalmazás</text>
+<text x="630" y="118" font-size="17" text-anchor="middle">7.</text>
+<line x1="360" y1="142" x2="360" y2="202" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="170" y="166" font-size="15">halmazorientált</text>
+<text x="170" y="185" font-size="15">interfész</text>
+<rect x="210" y="204" width="300" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="238" font-size="17" text-anchor="middle">Fordítás, optimalizálás</text>
+<text x="630" y="238" font-size="17" text-anchor="middle">6.</text>
+<line x1="360" y1="262" x2="360" y2="322" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="170" y="286" font-size="15">rekordorientált</text>
+<text x="170" y="305" font-size="15">interfész</text>
+<rect x="210" y="324" width="300" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="358" font-size="17" text-anchor="middle">Logikai keresés</text>
+<text x="630" y="358" font-size="17" text-anchor="middle">5.</text>
+<line x1="360" y1="382" x2="360" y2="442" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="170" y="406" font-size="15">belső rekord-</text>
+<text x="170" y="425" font-size="15">interfész</text>
+<rect x="210" y="444" width="300" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="478" font-size="17" text-anchor="middle">Rekord menedzsment</text>
+<text x="630" y="478" font-size="17" text-anchor="middle">4.</text>
+<line x1="360" y1="502" x2="360" y2="562" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="170" y="526" font-size="15">laporientált</text>
+<text x="170" y="545" font-size="15">buffer-interfész</text>
+<rect x="210" y="564" width="300" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="598" font-size="17" text-anchor="middle">Buffer kezelés</text>
+<text x="630" y="598" font-size="17" text-anchor="middle">3.</text>
+<line x1="360" y1="622" x2="360" y2="682" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="170" y="646" font-size="15">blokkorientált</text>
+<text x="170" y="665" font-size="15">fájl-interfész</text>
+<rect x="210" y="684" width="300" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="718" font-size="17" text-anchor="middle">Háttértár kezelés</text>
+<text x="630" y="718" font-size="17" text-anchor="middle">2.</text>
+<line x1="360" y1="742" x2="360" y2="802" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="170" y="766" font-size="15">háttértár-</text>
+<text x="170" y="785" font-size="15">interfész</text>
+<path d="M290,820 L290,884 A70,14 0 0 0 430,884 L430,820 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="360" cy="820" rx="70" ry="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="862" font-size="17" text-anchor="middle">DB</text>
+<text x="630" y="862" font-size="17" text-anchor="middle">1.</text>
+<line x1="560" y1="652" x2="700" y2="652" stroke="#1F3146" stroke-width="2"/>
+<text x="630" y="640" font-size="17" text-anchor="middle">DBMS</text>
+<text x="630" y="676" font-size="17" text-anchor="middle">OS</text>
+</g>
+</svg>
