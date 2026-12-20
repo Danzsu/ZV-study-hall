@@ -1,58 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="570" viewBox="0 0 1030 570">
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="536" viewBox="0 0 940 536">
 <defs>
-<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
-<marker id="callout" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L11,6 L1,10.5" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="none"/></marker>
 </defs>
-<rect width="1030" height="570" fill="#fff"/>
+<rect width="940" height="536" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<!-- activity partitions (swimlanes) with header cells -->
-<rect x="180" y="30" width="680" height="50" fill="#F3F5FA"/>
-<rect x="180" y="30" width="680" height="510" fill="none" stroke="#1F3146" stroke-width="2"/>
-<line x1="180" y1="80" x2="860" y2="80" stroke="#1F3146" stroke-width="2"/>
-<line x1="520" y1="30" x2="520" y2="540" stroke="#1F3146" stroke-width="2"/>
-<text x="350" y="61" text-anchor="middle" font-weight="700" font-size="17">Kölcsönzési szolgáltatás</text>
-<text x="690" y="61" text-anchor="middle" font-weight="700" font-size="17">Dokumentumkezelő</text>
-<!-- initial node, fork, actions, join, activity final -->
-<circle cx="350" cy="120" r="11" fill="#1F3146"/>
-<rect x="270" y="166" width="500" height="8" fill="#1F3146"/>
-<rect x="210" y="220" width="280" height="60" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="350" y="256" text-anchor="middle" font-size="17">A. Tartozékállapot mentése</text>
-<rect x="570" y="220" width="240" height="60" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="690" y="256" text-anchor="middle" font-size="17">B. Bizonylat készítése</text>
-<rect x="270" y="326" width="500" height="8" fill="#1F3146"/>
-<rect x="270" y="380" width="160" height="60" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="350" y="416" text-anchor="middle" font-size="17">C. Értesítés</text>
-<circle cx="350" cy="490" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<circle cx="350" cy="490" r="8" fill="#1F3146"/>
-<!-- control flows -->
-<g stroke="#1F3146" stroke-width="2" marker-end="url(#open)">
-<line x1="350" y1="131" x2="350" y2="165"/>
-<line x1="350" y1="174" x2="350" y2="219"/>
-<line x1="690" y1="174" x2="690" y2="219"/>
-<line x1="350" y1="281" x2="350" y2="325"/>
-<line x1="690" y1="281" x2="690" y2="325"/>
-<line x1="350" y1="334" x2="350" y2="379"/>
-<line x1="350" y1="441" x2="350" y2="474"/>
+<!-- activity partitions: outer frame, header row, equal lanes -->
+<rect x="200" y="24" width="520" height="452" fill="none" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="200" y1="70" x2="720" y2="70" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="460" y1="24" x2="460" y2="476" stroke="#1F3146" stroke-width="2.5"/>
+<text x="330" y="53" text-anchor="middle" font-size="18">Kölcsönzési szolgáltatás</text>
+<text x="590" y="53" text-anchor="middle" font-size="18">Dokumentumkezelő</text>
+<!-- initial node, fork, actions, join, C, activity final -->
+<circle cx="330" cy="104" r="11" fill="#1F3146"/>
+<rect x="300" y="146" width="320" height="7" fill="#1F3146"/>
+<rect x="237" y="190" width="186" height="60" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="215" text-anchor="middle" font-size="17">A. Tartozékállapot</text>
+<text x="330" y="236" text-anchor="middle" font-size="17">mentése</text>
+<rect x="497" y="190" width="186" height="60" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="590" y="215" text-anchor="middle" font-size="17">B. Bizonylat</text>
+<text x="590" y="236" text-anchor="middle" font-size="17">készítése</text>
+<rect x="300" y="292" width="320" height="7" fill="#1F3146"/>
+<rect x="237" y="336" width="186" height="60" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="372" text-anchor="middle" font-size="17">C. Értesítés</text>
+<circle cx="330" cy="438" r="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="330" cy="438" r="8" fill="#1F3146"/>
+<!-- control flows: dashed, open V heads -->
+<g stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#open)">
+<line x1="330" y1="115" x2="330" y2="145"/>
+<line x1="330" y1="153" x2="330" y2="189"/>
+<line x1="590" y1="153" x2="590" y2="189"/>
+<line x1="330" y1="251" x2="330" y2="291"/>
+<line x1="590" y1="251" x2="590" y2="291"/>
+<line x1="330" y1="299" x2="330" y2="335"/>
+<line x1="330" y1="397" x2="330" y2="423"/>
 </g>
-<!-- callouts -->
-<g stroke="#1D6365" stroke-width="2" fill="none" marker-end="url(#callout)">
-<line x1="172" y1="120" x2="336" y2="120"/>
-<line x1="172" y1="170" x2="268" y2="170"/>
-<line x1="172" y1="330" x2="268" y2="330"/>
-<line x1="172" y1="490" x2="333" y2="490"/>
-<line x1="876" y1="250" x2="812" y2="250"/>
-<line x1="876" y1="55" x2="862" y2="55"/>
+<!-- callout bubbles (outside the frame, tails point at the element) -->
+<g fill="#1D6365">
+<rect x="30" y="24" width="132" height="60" rx="10"/>
+<polygon points="160,38 160,58 200,47"/>
+<rect x="752" y="130" width="162" height="39" rx="10"/>
+<polygon points="756,138 756,162 621,149.5"/>
+<rect x="752" y="276" width="162" height="39" rx="10"/>
+<polygon points="756,284 756,308 621,295.5"/>
 </g>
-<g fill="#1D6365" font-size="15">
-<text x="165" y="115" text-anchor="end">kezdőcsomópont</text>
-<text x="165" y="133" text-anchor="end">[initial node]</text>
-<text x="165" y="175" text-anchor="end">elágazás [fork]</text>
-<text x="165" y="335" text-anchor="end">egyesítés [join]</text>
-<text x="165" y="485" text-anchor="end">aktivitás vége</text>
-<text x="165" y="503" text-anchor="end">[activity final]</text>
-<text x="884" y="255">akció [action]</text>
-<text x="884" y="50">partíció</text>
-<text x="884" y="68">(swimlane)</text>
+<g fill="#fff" font-size="17" text-anchor="middle">
+<text x="96" y="49">Partíció</text>
+<text x="96" y="71">(swimlane)</text>
+<text x="833" y="155">Elágazás [fork]</text>
+<text x="833" y="301">Egyesítés [join]</text>
+</g>
+<!-- key -->
+<g font-size="15">
+<circle cx="160" cy="507" r="7" fill="#1F3146"/>
+<text x="174" y="512">kezdőcsomópont [initial node]</text>
+<rect x="406" y="498" width="30" height="18" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<text x="444" y="512">akció [action]</text>
+<circle cx="571" cy="507" r="9" fill="#fff" stroke="#1F3146" stroke-width="1.5"/>
+<circle cx="571" cy="507" r="5" fill="#1F3146"/>
+<text x="587" y="512">aktivitás vége [activity final]</text>
 </g>
 </g>
 </svg>

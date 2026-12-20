@@ -46,8 +46,8 @@ Az SVG-források a [`abra-svg/adatbazisok/`](abra-svg/adatbazisok/), a hivatkozo
 | 6e | `adatbazisok-adategyseg-hierarchia` | 10.5. Az adategységek hierarchiája | `gajdos2019-p181.png` |
 | 6f | `adatbazisok-redo-protokoll-idovonal` | 189. o. redo protokoll példa | `gajdos2019-p189.png` |
 | 6g | `adatbazisok-idobelyeg-ellenorzes` | 10.6. Lavina megelőzése időbélyegekkel | `gajdos2019-p196.png` |
-| 11a | `adatbazisok-blokkos-join-pufferek` | blokkalapú nested loop join, blokkpárok bejárása | – |
-| 11b | `adatbazisok-blokkos-join-pszeudokod` | 6.4. a BNL join pszeudokódja | – |
+| 11a | `adatbazisok-blokkos-join-pufferek` | 6.3. és 6.4. a nested loop és a block nested loop join összevetése (a pszeudokódok és a költségek rajza) | `gajdos2019-p94.png` |
+| 11b | `adatbazisok-blokkos-join-pszeudokod` | 6.4. a BNL join pszeudokódja | `gajdos2019-p94.png` |
 | 11c | `adatbazisok-blokkos-join-tobbpuffer` | saját ábra: a lap M = 12 pufferlapos példája | – |
 | 12 | `adatbazisok-idobelyeg-verziok` | 197. o. MVCC-példa, verzióválasztás | – |
 

@@ -2,81 +2,81 @@
 <defs><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker></defs>
 <rect width="1100" height="1150" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<circle cx="250" cy="40" r="12" fill="#1F3146"/>
-<rect x="130" y="84" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="250.0" y="112.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S1:</tspan> eredmény ← TILT</text>
-<path d="M250,166 L294,196 L250,226 L206,196 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="196" y="202" text-anchor="end" font-size="17" font-weight="700">D1</text>
-<rect x="560" y="174" width="220" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="670.0" y="202.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S2:</tspan> vissza FIÓK</text>
-<path d="M250,286 L294,316 L250,346 L206,316 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="196" y="322" text-anchor="end" font-size="17" font-weight="700">D2</text>
-<rect x="560" y="294" width="220" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="670.0" y="322.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S3:</tspan> vissza NAP</text>
-<path d="M250,406 L294,436 L250,466 L206,436 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="196" y="442" text-anchor="end" font-size="17" font-weight="700">D3</text>
-<rect x="380" y="506" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="500.0" y="534.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S4:</tspan> eredmény ← OK</text>
-<path d="M250,580 L268,596 L250,612 L232,596 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<rect x="130" y="650" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="250.0" y="678.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S5:</tspan> vissza eredmény</text>
-<path d="M670,754 L688,770 L670,786 L652,770 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<circle cx="670" cy="850" r="15" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
-<circle cx="670" cy="850" r="8" fill="#1F3146"/>
-<text x="226" y="45" text-anchor="end" font-size="15">belépés</text>
-<text x="696" y="855" font-size="15">kilépés</text>
-<path d="M250,52 V82" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="262" y="72" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e1</text>
-<path d="M250,128 V164" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="262" y="151" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e2</text>
-<path d="M294,196 H558" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="426" y="216" text-anchor="middle" font-size="14" font-style="italic" fill="#1D6365">e3</text>
-<text x="426" y="186" text-anchor="middle" font-size="15">[nem aktív]</text>
-<path d="M250,226 V284" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="238" y="262" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e4</text>
-<text x="262" y="262" text-anchor="start" font-size="15">[else]</text>
-<path d="M294,316 H558" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="426" y="336" text-anchor="middle" font-size="14" font-style="italic" fill="#1D6365">e5</text>
-<text x="426" y="306" text-anchor="middle" font-size="15">[napok &lt; 1 vagy napok &gt; 7]</text>
-<path d="M250,346 V404" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="238" y="382" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e6</text>
-<text x="262" y="382" text-anchor="start" font-size="15">[else]</text>
-<path d="M294,436 H500 V504" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="510" y="482" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e7</text>
-<text x="302" y="426" text-anchor="start" font-size="15">[napok ≤ 3 vagy hosszabbíthat]</text>
-<path d="M250,466 V578" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="238" y="530" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e8</text>
-<text x="262" y="530" text-anchor="start" font-size="15">[else]</text>
-<path d="M500,550 V596 H270" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="392" y="586" text-anchor="middle" font-size="14" font-style="italic" fill="#1D6365">e9</text>
-<path d="M250,612 V648" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="238" y="637" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e10</text>
-<path d="M250,694 V770 H650" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="238" y="738" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e11</text>
-<path d="M670,338 V752" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="682" y="520" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e12</text>
-<path d="M780,196 H850 V770 H690" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="862" y="520" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e13</text>
-<path d="M670,786 V833" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<text x="658" y="812" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e14</text>
-<rect x="908" y="40" width="168" height="124" rx="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="992" y="68" text-anchor="middle" font-size="16">Ciklomatikus</text>
-<text x="992" y="90" text-anchor="middle" font-size="16">komplexitás</text>
-<text x="992" y="124" text-anchor="middle" font-size="17" font-weight="700">M = <tspan fill="#1D6365">E</tspan> − N + 2</text>
-<text x="992" y="150" text-anchor="middle" font-size="16">= 14 − 12 + 2 = 4</text>
-<text x="908" y="204" font-size="15" font-weight="700">N = 12 csomópont</text>
-<text x="908" y="226" font-size="15" font-weight="700" fill="#1D6365">E = 14 él (e1–e14)</text>
-<circle cx="920" cy="262" r="9" fill="#1F3146"/>
-<text x="940" y="267" font-size="15">belépés</text>
-<circle cx="920" cy="294" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="920" cy="294" r="6" fill="#1F3146"/>
-<text x="940" y="299" font-size="15">kilépés</text>
-<path d="M920,315 L934,326 L920,337 L906,326 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="940" y="331" font-size="15">döntés</text>
-<rect x="906" y="348" width="28" height="20" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
-<text x="940" y="363" font-size="15">utasítás</text>
-<path d="M920,381 L931,390 L920,399 L909,390 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
-<text x="940" y="395" font-size="15">összefutás (merge)</text>
-<text x="908" y="427" font-size="15">[…] őrfeltétel</text>
+<circle cx="360" cy="40" r="12" fill="#1F3146"/>
+<text x="336" y="45" text-anchor="end" font-size="15">belépés</text>
+<rect x="240" y="84" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="360.0" y="112.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S1:</tspan> eredmény ← TILT</text>
+<path d="M360,166 L404,196 L360,226 L316,196 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="202" text-anchor="middle" font-size="17" font-weight="700">D1</text>
+<rect x="670" y="250" width="180" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="760.0" y="278.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S2:</tspan> vissza FIÓK</text>
+<path d="M360,286 L404,316 L360,346 L316,316 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="322" text-anchor="middle" font-size="17" font-weight="700">D2</text>
+<rect x="40" y="370" width="180" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="130.0" y="398.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S3:</tspan> vissza NAP</text>
+<path d="M360,406 L404,436 L360,466 L316,436 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="442" text-anchor="middle" font-size="17" font-weight="700">D3</text>
+<rect x="450" y="506" width="220" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="560.0" y="534.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S4:</tspan> eredmény ← OK</text>
+<path d="M360,584 L378,600 L360,616 L342,600 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="240" y="650" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="360.0" y="678.0" text-anchor="middle" font-size="17"><tspan font-weight="700">S5:</tspan> vissza eredmény</text>
+<path d="M360,754 L378,770 L360,786 L342,770 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<circle cx="360" cy="850" r="15" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<circle cx="360" cy="850" r="8" fill="#1F3146"/>
+<text x="386" y="855" font-size="15">kilépés</text>
+<path d="M360,52 V82" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="372" y="72" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e1</text>
+<path d="M360,128 V164" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="372" y="151" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e2</text>
+<path d="M404,196 H760 V248" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="600" y="218" text-anchor="middle" font-size="14" font-style="italic" fill="#1D6365">e3</text>
+<text x="412" y="186" text-anchor="start" font-size="15">[nem aktív]</text>
+<path d="M360,226 V284" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="348" y="262" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e4</text>
+<text x="372" y="262" text-anchor="start" font-size="15">[else]</text>
+<path d="M316,316 H130 V368" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="220" y="338" text-anchor="middle" font-size="14" font-style="italic" fill="#1D6365">e5</text>
+<text x="308" y="306" text-anchor="end" font-size="15">[napok &lt; 1 vagy napok &gt; 7]</text>
+<path d="M360,346 V404" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="348" y="382" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e6</text>
+<text x="372" y="382" text-anchor="start" font-size="15">[else]</text>
+<path d="M404,436 H560 V504" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="572" y="482" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e7</text>
+<text x="412" y="426" text-anchor="start" font-size="15">[napok ≤ 3 vagy hosszabbíthat]</text>
+<path d="M360,466 V582" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="348" y="530" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e8</text>
+<text x="372" y="494" text-anchor="start" font-size="15">[else]</text>
+<path d="M560,550 V600 H380" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="470" y="590" text-anchor="middle" font-size="14" font-style="italic" fill="#1D6365">e9</text>
+<path d="M360,616 V648" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="348" y="637" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e10</text>
+<path d="M360,694 V752" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="348" y="735" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e11</text>
+<path d="M130,414 V770 H340" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="142" y="600" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e12</text>
+<path d="M760,294 V770 H380" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="772" y="600" text-anchor="start" font-size="14" font-style="italic" fill="#1D6365">e13</text>
+<path d="M360,786 V833" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="348" y="812" text-anchor="end" font-size="14" font-style="italic" fill="#1D6365">e14</text>
+<path d="M902,30 H1064 A12,12 0 0 1 1076,42 V158 A12,12 0 0 1 1064,170 H902 A12,12 0 0 1 890,158 V126 L826,142 L890,102 V42 A12,12 0 0 1 902,30 z" fill="#fff" stroke="#1F3146" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="983.0" y="62" text-anchor="middle" font-size="17">Ciklomatikus</text>
+<text x="983.0" y="86" text-anchor="middle" font-size="17">komplexitás</text>
+<text x="983.0" y="124" text-anchor="middle" font-size="18" font-weight="700">M = <tspan fill="#1D6365">E</tspan> − <tspan fill="#1F3146">N</tspan> + 2</text>
+<text x="983.0" y="152" text-anchor="middle" font-size="16">= 14 − 12 + 2 = 4</text>
+<text x="890" y="210" font-size="15" font-weight="700">N = 12 csomópont</text>
+<text x="890" y="232" font-size="15" font-weight="700" fill="#1D6365">E = 14 él (e1–e14)</text>
+<circle cx="902" cy="268" r="9" fill="#1F3146"/>
+<text x="922" y="273" font-size="15">belépés</text>
+<circle cx="902" cy="300" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="902" cy="300" r="6" fill="#1F3146"/>
+<text x="922" y="305" font-size="15">kilépés</text>
+<path d="M902,321 L916,332 L902,343 L888,332 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="922" y="337" font-size="15">döntés</text>
+<rect x="888" y="354" width="28" height="20" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="922" y="369" font-size="15">utasítás</text>
+<path d="M902,387 L913,396 L902,405 L891,396 z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="922" y="401" font-size="15">összefutás (merge)</text>
+<text x="890" y="433" font-size="15">[…] őrfeltétel</text>
 <rect x="30" y="906" width="842" height="34" fill="#EDF6F6"/>
 <rect x="30" y="972" width="842" height="32" fill="#F3F5FA"/>
 <rect x="30" y="1036" width="842" height="32" fill="#F3F5FA"/>
