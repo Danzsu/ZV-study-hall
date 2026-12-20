@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="662" viewBox="0 0 900 662">
+<defs></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="24" y="26" font-size="18" text-anchor="start" font-weight="700" font-family="Consolas, 'Courier New', monospace">AutoResetEvent</text>
+<text x="186" y="64" font-size="15" text-anchor="end">Esemény</text>
+<rect x="200" y="46" width="600" height="26" rx="3" fill="#fff" stroke="#38536A" stroke-width="1.3"/>
+<rect x="440" y="46" width="15.0" height="26" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.3"/>
+<text x="320" y="64" font-size="14" text-anchor="middle" fill="#38536A">nem jelzett</text>
+<text x="620" y="64" font-size="14" text-anchor="middle" fill="#38536A">nem jelzett (automatikusan visszaállt)</text>
+<text x="186" y="122" font-size="15" text-anchor="end">1. szál</text>
+<rect x="200" y="104" width="60" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="264" y="100" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="260" y1="117.0" x2="440" y2="117.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="440" y="104" width="360" height="26" rx="4" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.6"/>
+<text x="620.0" y="122" font-size="14" text-anchor="middle" font-weight="700" fill="#2F7F72">átjutott</text>
+<text x="186" y="168" font-size="15" text-anchor="end">2. szál</text>
+<rect x="200" y="150" width="90.0" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="294.0" y="146" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="290.0" y1="163.0" x2="800" y2="163.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="808" y="168.0" font-size="14" text-anchor="start" fill="#38536A">vár</text>
+<text x="186" y="214" font-size="15" text-anchor="end">3. szál</text>
+<rect x="200" y="196" width="120" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="324" y="192" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="320" y1="209.0" x2="800" y2="209.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="808" y="214.0" font-size="14" text-anchor="start" fill="#38536A">vár</text>
+<text x="186" y="260" font-size="15" text-anchor="end">később érkező</text>
+<rect x="530.0" y="242" width="60.0" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="594.0" y="238" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="590.0" y1="255.0" x2="800" y2="255.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="808" y="260.0" font-size="14" text-anchor="start" fill="#38536A">vár</text>
+<line x1="440" y1="40" x2="440" y2="288" stroke="#B4473C" stroke-width="2"/>
+<text x="440" y="36" font-size="15" text-anchor="middle" font-weight="700" fill="#B4473C" font-family="Consolas, 'Courier New', monospace">Set()</text>
+<text x="200" y="308" font-size="15" text-anchor="start" fill="#38536A" font-style="italic">Egy Set() egyetlen várakozót enged át (hogy melyiket, az ütemező dönti el).</text>
+<line x1="20" y1="326" x2="880" y2="326" stroke="#C5D5E4" stroke-width="1.5"/>
+<text x="24" y="364" font-size="18" text-anchor="start" font-weight="700" font-family="Consolas, 'Courier New', monospace">ManualResetEvent</text>
+<text x="186" y="402" font-size="15" text-anchor="end">Esemény</text>
+<rect x="200" y="384" width="600" height="26" rx="3" fill="#fff" stroke="#38536A" stroke-width="1.3"/>
+<rect x="440" y="384" width="300" height="26" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.3"/>
+<text x="320" y="402" font-size="14" text-anchor="middle" fill="#38536A">nem jelzett</text>
+<text x="590.0" y="402" font-size="14" text-anchor="middle" font-weight="700" fill="#1D6365">jelzett, amíg nincs Reset()</text>
+<text x="770.0" y="402" font-size="13" text-anchor="middle" fill="#38536A">nem j.</text>
+<text x="186" y="460" font-size="15" text-anchor="end">1. szál</text>
+<rect x="200" y="442" width="60" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="264" y="438" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="260" y1="455.0" x2="440" y2="455.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="440" y="442" width="360" height="26" rx="4" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.6"/>
+<text x="620.0" y="460" font-size="14" text-anchor="middle" font-weight="700" fill="#2F7F72">átjutott</text>
+<text x="186" y="506" font-size="15" text-anchor="end">2. szál</text>
+<rect x="200" y="488" width="90.0" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="294.0" y="484" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="290.0" y1="501.0" x2="440" y2="501.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="440" y="488" width="360" height="26" rx="4" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.6"/>
+<text x="620.0" y="506" font-size="14" text-anchor="middle" font-weight="700" fill="#2F7F72">átjutott</text>
+<text x="186" y="552" font-size="15" text-anchor="end">3. szál</text>
+<rect x="200" y="534" width="120" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="324" y="530" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<line x1="320" y1="547.0" x2="440" y2="547.0" stroke="#38536A" stroke-width="1.8" stroke-dasharray="6 4"/>
+<rect x="440" y="534" width="360" height="26" rx="4" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.6"/>
+<text x="620.0" y="552" font-size="14" text-anchor="middle" font-weight="700" fill="#2F7F72">átjutott</text>
+<text x="186" y="598" font-size="15" text-anchor="end">később érkező</text>
+<rect x="530.0" y="580" width="60.0" height="26" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="594.0" y="576" font-size="12.5" text-anchor="start" fill="#38536A" font-family="Consolas, 'Courier New', monospace">WaitOne()</text>
+<rect x="590.0" y="580" width="210.0" height="26" rx="4" fill="#D1EEE8" stroke="#2F7F72" stroke-width="1.6"/>
+<text x="695.0" y="598" font-size="14" text-anchor="middle" font-weight="700" fill="#2F7F72">azonnal átmegy</text>
+<line x1="440" y1="378" x2="440" y2="626" stroke="#B4473C" stroke-width="2"/>
+<text x="440" y="374" font-size="15" text-anchor="middle" font-weight="700" fill="#B4473C" font-family="Consolas, 'Courier New', monospace">Set()</text>
+<line x1="740" y1="378" x2="740" y2="414" stroke="#38536A" stroke-width="2"/>
+<text x="740" y="374" font-size="14" text-anchor="middle" fill="#38536A" font-family="Consolas, 'Courier New', monospace">Reset()</text>
+<text x="200" y="646" font-size="15" text-anchor="start" fill="#38536A" font-style="italic">Egy Set() mindenkit átenged, a később érkezőket is, egészen a Reset()-ig.</text>
+</g>
+</svg>

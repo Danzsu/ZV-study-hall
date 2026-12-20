@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#1F3146"/></marker><marker id="nest" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1F3146" stroke-width="1.5"/><path d="M4,9 H14 M9,4 V14" stroke="#1F3146" stroke-width="1.4"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30" y="90" width="300" height="230" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="180" y="120" font-size="17" text-anchor="middle" font-weight="700">ABC123 eredményei</text>
+<path d="M30,134 L330,134" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="46" y="162" font-size="15" text-anchor="start">ZH1</text>
+<rect x="150" y="149" width="100" height="16" rx="3" fill="#fff" stroke="#C5D5E4" stroke-width="1.2"/>
+<rect x="150" y="149" width="64.0" height="16" rx="3" fill="#DCEAFD" stroke="#38536A" stroke-width="1.2"/>
+<text x="260" y="162" font-size="14" text-anchor="start">64%</text>
+<text x="46" y="196" font-size="15" text-anchor="start">ZH2</text>
+<rect x="150" y="183" width="100" height="16" rx="3" fill="#fff" stroke="#C5D5E4" stroke-width="1.2"/>
+<rect x="150" y="183" width="35.0" height="16" rx="3" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.2"/>
+<text x="260" y="196" font-size="14" text-anchor="start">35%</text>
+<text x="46" y="230" font-size="15" text-anchor="start">ZH3</text>
+<rect x="150" y="217" width="100" height="16" rx="3" fill="#fff" stroke="#C5D5E4" stroke-width="1.2"/>
+<rect x="150" y="217" width="81.0" height="16" rx="3" fill="#DCEAFD" stroke="#38536A" stroke-width="1.2"/>
+<text x="260" y="230" font-size="14" text-anchor="start">81%</text>
+<text x="46" y="264" font-size="15" text-anchor="start">Házi feladat</text>
+<rect x="150" y="251" width="100" height="16" rx="3" fill="#fff" stroke="#C5D5E4" stroke-width="1.2"/>
+<rect x="150" y="251" width="90.0" height="16" rx="3" fill="#DCEAFD" stroke="#38536A" stroke-width="1.2"/>
+<text x="260" y="264" font-size="14" text-anchor="start">90%</text>
+<text x="46" y="300" font-size="15" text-anchor="start" fill="#38536A">aláírás: megvan</text>
+<rect x="400" y="30" width="400" height="104" rx="7" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<text x="416" y="58" font-size="16" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve" font-weight="700">WeightedAveragePolicy(0,7)</text>
+<text x="416" y="90" font-size="15" text-anchor="start">0,7 · (64 + 35 + 81) / 3 + 0,3 · 90</text>
+<text x="416" y="116" font-size="15" text-anchor="start">= 42 + 27 = 69%</text>
+<path d="M330,205 L365,205 L365,82 L400,82" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M800,82 L850,82" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<circle cx="890" cy="76" r="28" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="890" y="85" font-size="26" text-anchor="middle" font-weight="700" fill="#1F3146">3</text>
+<text x="890" y="124" font-size="14" text-anchor="middle" fill="#1F3146">közepes</text>
+<rect x="400" y="158" width="400" height="104" rx="7" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<text x="416" y="186" font-size="16" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve" font-weight="700">MinimumPerZhPolicy(40)</text>
+<text x="416" y="218" font-size="15" text-anchor="start">ZH2 = 35% &lt; 40%</text>
+<text x="416" y="244" font-size="15" text-anchor="start">a küszöb nem teljesül</text>
+<path d="M330,205 L365,205 L365,210 L400,210" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M800,210 L850,210" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<circle cx="890" cy="204" r="28" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+<text x="890" y="213" font-size="26" text-anchor="middle" font-weight="700" fill="#B4473C">1</text>
+<text x="890" y="252" font-size="14" text-anchor="middle" fill="#B4473C">elégtelen</text>
+<rect x="400" y="286" width="400" height="104" rx="7" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<text x="416" y="314" font-size="16" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve" font-weight="700">BestTwoOfThreePolicy</text>
+<text x="416" y="346" font-size="15" text-anchor="start">a legjobb két ZH: 81% és 64%</text>
+<text x="416" y="372" font-size="15" text-anchor="start">(81 + 64) / 2 = 72,5%</text>
+<path d="M330,205 L365,205 L365,338 L400,338" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M800,338 L850,338" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<circle cx="890" cy="332" r="28" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="890" y="341" font-size="26" text-anchor="middle" font-weight="700" fill="#1F3146">4</text>
+<text x="890" y="380" font-size="14" text-anchor="middle" fill="#1F3146">jó</text>
+<text x="30" y="410" font-size="14" text-anchor="start" fill="#38536A">Ponthatárok (GradeScale): 40% → 2, 55% → 3, 70% → 4, 85% → 5.</text>
+</g>
+</svg>

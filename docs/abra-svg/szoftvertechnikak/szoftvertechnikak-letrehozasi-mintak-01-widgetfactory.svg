@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="750" viewBox="0 0 1000 750">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="30" width="360" height="96" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="220.0" y="53" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">WidgetFactory</text>
+<line x1="40" y1="64" x2="400" y2="64" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="40" y1="76" x2="400" y2="76" stroke="#1F3146" stroke-width="1.4"/>
+<text x="50" y="98" font-family="Consolas, 'Courier New', monospace" font-size="15" font-style="italic" xml:space="preserve">«abstract» + CreateScrollBar()</text>
+<text x="50" y="118" font-family="Consolas, 'Courier New', monospace" font-size="15" font-style="italic" xml:space="preserve">«abstract» + CreateWindow()</text>
+<rect x="820" y="30" width="140" height="58" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="890.0" y="53" text-anchor="middle" font-size="17" font-weight="700">Client</text>
+<line x1="820" y1="64" x2="960" y2="64" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="820" y1="76" x2="960" y2="76" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="20" y="260" width="210" height="96" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="125.0" y="283" text-anchor="middle" font-size="17" font-weight="700">PMWidgetFactory</text>
+<line x1="20" y1="294" x2="230" y2="294" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="20" y1="306" x2="230" y2="306" stroke="#1F3146" stroke-width="1.4"/>
+<text x="30" y="328" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateScrollBar()</text>
+<text x="30" y="348" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateWindow()</text>
+<rect x="260" y="260" width="210" height="96" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="365.0" y="283" text-anchor="middle" font-size="17" font-weight="700">MotifWidgetFactory</text>
+<line x1="260" y1="294" x2="470" y2="294" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="260" y1="306" x2="470" y2="306" stroke="#1F3146" stroke-width="1.4"/>
+<text x="270" y="328" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateScrollBar()</text>
+<text x="270" y="348" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateWindow()</text>
+<rect x="610" y="150" width="150" height="58" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="685.0" y="173" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">Window</text>
+<line x1="610" y1="184" x2="760" y2="184" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="610" y1="196" x2="760" y2="196" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="530" y="250" width="160" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="610.0" y="273" text-anchor="middle" font-size="17" font-weight="700">MotifWindow</text>
+<line x1="530" y1="284" x2="690" y2="284" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="530" y1="296" x2="690" y2="296" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="720" y="250" width="150" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="795.0" y="273" text-anchor="middle" font-size="17" font-weight="700">PMWindow</text>
+<line x1="720" y1="284" x2="870" y2="284" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="720" y1="296" x2="870" y2="296" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="640" y="410" width="150" height="58" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="715.0" y="433" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">ScrollBar</text>
+<line x1="640" y1="444" x2="790" y2="444" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="640" y1="456" x2="790" y2="456" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="560" y="540" width="160" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="640.0" y="563" text-anchor="middle" font-size="17" font-weight="700">MotifScrollBar</text>
+<line x1="560" y1="574" x2="720" y2="574" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="560" y1="586" x2="720" y2="586" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="760" y="620" width="160" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="840.0" y="643" text-anchor="middle" font-size="17" font-weight="700">PMScrollBar</text>
+<line x1="760" y1="654" x2="920" y2="654" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="760" y1="666" x2="920" y2="666" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M125.0,260 L125.0,126" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M365.0,260 L365.0,126" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M610.0,250 L660.0,208" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M795.0,250 L720.0,208" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M640.0,540 L690.0,468" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M840.0,620 L750.0,468" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M820,58 L400,58" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M850,88 L850,179.0 L760,179.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M930,88 L930,439.0 L790,439.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M470,340 L610.0,340 L610.0,308" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="507.0" y="331" width="66.0" height="20" fill="#fff"/><text x="540" y="345" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+<path d="M420,356 L420,569.0 L560,569.0" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="457.0" y="560.0" width="66.0" height="20" fill="#fff"/><text x="490" y="574.0" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+<path d="M180,356 L180,649.0 L760,649.0" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<rect x="437.0" y="640.0" width="66.0" height="20" fill="#fff"/><text x="470" y="654.0" text-anchor="middle" font-size="15" fill="#38536A">«create»</text>
+<path d="M80,356 L80,725 L980,725 L980,279.0 L870,279.0" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<rect x="497.0" y="716" width="66.0" height="20" fill="#fff"/><text x="530" y="730" text-anchor="middle" font-size="15" fill="#38536A">«create»</text>
+</g>
+</svg>

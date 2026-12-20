@@ -57,14 +57,14 @@
     "slug": "csharp",
     "title": "Modern nyelvi eszközök C# nyelven",
     "minutes": 38,
-    "labs": 0
+    "labs": 3
    },
    {
     "n": "04",
     "slug": "tobbszalusag",
     "title": "Többszálú alkalmazások .NET-ben",
     "minutes": 65,
-    "labs": 2
+    "labs": 3
    },
    {
     "n": "05",
@@ -106,6 +106,13 @@
     "slug": "viselkedesi-mintak",
     "title": "Viselkedési minták: Emlékeztető, Megfigyelő, Stratégia",
     "minutes": 40,
+    "labs": 1
+   },
+   {
+    "n": "11",
+    "slug": "mintak-peldakon",
+    "title": "Tervezési minták példákon",
+    "minutes": 90,
     "labs": 1
    }
   ]

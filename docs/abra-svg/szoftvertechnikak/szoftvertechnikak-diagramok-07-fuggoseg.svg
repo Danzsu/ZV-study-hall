@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="404" viewBox="0 0 860 404">
+<defs>
+<marker id="tri" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="open" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="fill" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diaf" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1F3146"/></marker>
+<marker id="triT" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="fillT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1D6365" stroke="#1D6365" stroke-width="1"/></marker>
+<marker id="diaT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="diafT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1D6365" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="smallT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1D6365"/></marker>
+<marker id="triS" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="fillS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#38536A" stroke="#38536A" stroke-width="1"/></marker>
+<marker id="diaS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="diafS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#38536A" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="smallS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#38536A"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="30" y="40" font-size="21" font-weight="700">Függőség</text>
+<text x="30" y="66" font-size="16" fill="#38536A">szaggatott vonal, nyitott nyílhegy a használtnál</text>
+<path d="M30,82 H830" stroke="#C5D5E4" stroke-width="1.5"/>
+<rect x="80" y="112" width="190" height="60" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M80,152 H270 M80,162 H270" stroke="#1F3146" stroke-width="1.5"/>
+<text x="175.0" y="138" font-size="17" text-anchor="middle" font-weight="700">MyApplication</text>
+<rect x="590" y="112" width="190" height="60" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M590,152 H780 M590,162 H780" stroke="#1F3146" stroke-width="1.5"/>
+<text x="685.0" y="138" font-size="17" text-anchor="middle" font-weight="700">MyDocument</text>
+<path d="M270,132 L590,132" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#open)"/>
+<text x="430" y="120" font-size="16" text-anchor="middle">«create»</text>
+<text x="340" y="230" font-size="15" text-anchor="middle" font-style="italic" fill="#38536A">szaggatott vonal</text>
+<path d="M340,212 L340,134" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="340" cy="134" r="3" fill="#38536A"/>
+<text x="574" y="230" font-size="15" font-style="italic" fill="#38536A">nyitott nyílhegy: a használtnál</text>
+<path d="M582,212 L582,139" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="582" cy="139" r="3" fill="#38536A"/>
+<rect x="30" y="250" width="800" height="44" rx="8" fill="#FFDDD9"/>
+<text x="48" y="278" font-size="16" font-weight="700" fill="#B4473C">Vigyázz!</text>
+<path d="M150,272 L230,272" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#tri)"/>
+<text x="242" y="278" font-size="16">= megvalósítás</text>
+<path d="M420,272 L500,272" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#open)"/>
+<text x="512" y="278" font-size="16">= függőség</text>
+<text x="640" y="278" font-size="15" font-style="italic" fill="#38536A">(csak a végjel más)</text>
+<rect x="30" y="312" width="800" height="70" rx="8" fill="#F4F6FB" stroke="#C5D5E4" stroke-width="1.5"/>
+<text x="48" y="341" font-size="16"><tspan font-weight="700">Kimondva: </tspan>„a MyApplication létrehoz MyDocument példányokat, de nem tárolja őket”</text>
+<text x="48" y="368" font-size="15"><tspan font-weight="700" font-size="16">C#: </tspan><tspan font-family="Consolas, 'Courier New', monospace">protected override Document CreateDocument() =&gt; new MyDocument();</tspan></text>
+</g>
+</svg>

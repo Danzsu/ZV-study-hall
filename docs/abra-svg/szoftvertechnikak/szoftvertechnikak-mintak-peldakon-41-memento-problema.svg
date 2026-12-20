@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="400" viewBox="0 0 980 400">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 z" fill="#1F3146"/></marker><marker id="nest" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><circle cx="9" cy="9" r="7.5" fill="#fff" stroke="#1F3146" stroke-width="1.5"/><path d="M4,9 H14 M9,4 V14" stroke="#1F3146" stroke-width="1.4"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="50" width="330" height="174" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="205.0" y="73" font-size="17" text-anchor="middle" font-weight="700">Timetable</text>
+<path d="M40,84 L370,84" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M40,174 L370,174" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="43" y="91" width="324" height="20" rx="3" fill="#FFDDD9"/>
+<text x="50" y="106" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Placements: List&lt;Placement&gt;</text>
+<rect x="43" y="111" width="324" height="20" rx="3" fill="#FFDDD9"/>
+<text x="50" y="126" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Conflicts: List&lt;string&gt;</text>
+<rect x="43" y="131" width="324" height="20" rx="3" fill="#FFDDD9"/>
+<text x="50" y="146" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ CreditTotal: int</text>
+<rect x="43" y="151" width="324" height="20" rx="3" fill="#FFDDD9"/>
+<text x="50" y="166" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve" fill="#B4473C">+ LockedSlots: List&lt;string&gt;</text>
+<text x="50" y="196" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Place(code, credits, slot)</text>
+<text x="50" y="216" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Move(code, slot)</text>
+<text x="40" y="32" font-size="14" text-anchor="start" font-style="italic" fill="#B4473C">a mezők csak a mentés miatt publikusak</text>
+<rect x="620" y="50" width="340" height="114" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="790.0" y="73" font-size="17" text-anchor="middle" font-weight="700">PlannerHistory</text>
+<path d="M620,84 L960,84" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M620,114 L960,114" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="630" y="106" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- undoStack: Stack&lt;(List, List, int)&gt;</text>
+<text x="630" y="136" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Backup(t: Timetable)</text>
+<text x="630" y="156" font-size="15" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ Undo(t: Timetable)</text>
+<path d="M620,101.0 L470,101.0 L470,101.0 L370,101.0" fill="none" stroke="#1D6365" stroke-width="1.5" marker-end="url(#open-teal)" stroke-dasharray="6 4"/>
+<path d="M620,101.0 L470,101.0 L470,121.0 L370,121.0" fill="none" stroke="#1D6365" stroke-width="1.5" marker-end="url(#open-teal)" stroke-dasharray="6 4"/>
+<path d="M620,101.0 L470,101.0 L470,141.0 L370,141.0" fill="none" stroke="#1D6365" stroke-width="1.5" marker-end="url(#open-teal)" stroke-dasharray="6 4"/>
+<text x="545" y="133.0" font-size="14" text-anchor="middle" fill="#1D6365">mezőnként másol</text>
+<text x="545" y="151.0" font-size="14" text-anchor="middle" fill="#1D6365">és visszaír</text>
+<path d="M374,161.0 L420,161.0 L420,282 L440,282" fill="none" stroke="#B4473C" stroke-width="1.5" stroke-dasharray="3 4"/>
+<rect x="440" y="250" width="340" height="64" rx="7" fill="#fff" stroke="#B4473C" stroke-width="1.5"/>
+<text x="456" y="276" font-size="14" text-anchor="start" fill="#B4473C">Új mező: a Backup és az Undo nem tud róla,</text>
+<text x="456" y="298" font-size="14" text-anchor="start" fill="#B4473C">ezért a visszavonás nem állítja vissza.</text>
+<path d="M46,280 H326 L340,294 V330 Q340,336 334,336 H46 Q40,336 40,330 V286 Q40,280 46,280 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M326,280 V294 H340" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="52" y="304" font-size="14" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">// bármely más osztályban:</text>
+<text x="52" y="324" font-size="14" text-anchor="start" font-family="Consolas, 'Courier New', monospace" xml:space="preserve" fill="#B4473C">timetable.CreditTotal = 999;</text>
+<path d="M40,324 L18,324 L18,141.0 L40,141.0" fill="none" stroke="#B4473C" stroke-width="1.5" marker-end="url(#open-red)"/>
+<text x="40" y="362" font-size="14" text-anchor="start" fill="#B4473C">a kreditösszeg már nem egyezik a tárgyakkal</text>
+</g>
+</svg>

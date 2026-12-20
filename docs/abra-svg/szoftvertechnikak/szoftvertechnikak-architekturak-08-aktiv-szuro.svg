@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="610" viewBox="0 0 920 610">
+<defs>
+<marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="open" viewBox="-1 -1 13 12" refX="11" refY="5" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="tri" viewBox="-1 -1 18 18" refX="16" refY="8" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="70.0" y="24" width="200" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="170" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">Adatforrás (passzív)</text>
+<rect x="370.0" y="24" width="160" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="450" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">Szűrő (aktív)</text>
+<rect x="630.0" y="24" width="200" height="42" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="730" y="50.76" font-size="16" text-anchor="middle" font-weight="700" text-decoration="underline">Adatnyelő (passzív)</text>
+<line x1="170" y1="66" x2="170" y2="540" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="450" y1="66" x2="450" y2="540" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<line x1="730" y1="66" x2="730" y2="540" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="40" y="120" width="840" height="370" rx="0" fill="none" stroke="#38536A" stroke-width="1.5"/>
+<path d="M40,120 H120 V138 L110,148 H40 Z" fill="#F4F6FB" stroke="#38536A" stroke-width="1.5"/>
+<text x="52" y="140" font-size="16" text-anchor="start" font-weight="700">loop</text>
+<rect x="135.0" y="126.4" width="135.4" height="18.4" fill="#fff"/>
+<text x="140" y="140" font-size="16" text-anchor="start">[data != null]</text>
+<rect x="443.0" y="96" width="14" height="424" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="163.0" y="180" width="14" height="46" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="450.0" y="286" width="14" height="40" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="723.0" y="380" width="14" height="46" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="443.0" y1="180" x2="177.0" y2="180" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="310.0" y="172" font-size="16" text-anchor="middle">Read</text>
+<line x1="177.0" y1="226" x2="443.0" y2="226" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="310.0" y="218" font-size="16" text-anchor="middle">data</text>
+<path d="M457.0,240 C503.0,236 503.0,276 464.0,290" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="515.0" y="269.0" font-size="16" text-anchor="start">f</text>
+<line x1="457.0" y1="380" x2="723.0" y2="380" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<text x="590.0" y="372" font-size="16" text-anchor="middle">Write(data)</text>
+<line x1="723.0" y1="426" x2="457.0" y2="426" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<path d="M560,540 H866 L880,554 V590 H560 Z" fill="#fff" stroke="#38536A" stroke-width="1.5"/>
+<path d="M866,540 V554 H880" fill="none" stroke="#38536A" stroke-width="1.5"/>
+<text x="574" y="567.6" font-size="16" text-anchor="start" fill="#1F3146">Az f a ProcessData hívást jelöli.</text>
+</g>
+</svg>

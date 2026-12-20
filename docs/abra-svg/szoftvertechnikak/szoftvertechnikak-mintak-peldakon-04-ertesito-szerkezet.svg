@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6" stroke-linejoin="miter"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="30" width="290" height="112" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="185.0" y="50" text-anchor="middle" font-size="14" fill="#38536A">«abstract»</text>
+<text x="185.0" y="70" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">Notifier</text>
+<line x1="40" y1="80" x2="330" y2="80" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="40" y1="92" x2="330" y2="92" stroke="#1F3146" stroke-width="1.4"/>
+<text x="50" y="114" font-family="Consolas, 'Courier New', monospace" font-size="15" font-style="italic" xml:space="preserve">«abstract» # CreateChannel()</text>
+<text x="50" y="134" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Notify(ev, student)</text>
+<path d="M366,24 H596 L610,38 V154 Q610,160 604,160 H366 Q360,160 360,154 V30 Q360,24 366,24 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M596,24 V38 H610" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="372" y="48" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">Notify(ev, student) {</text>
+<text x="372" y="68" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  text = Format(ev)</text>
+<text x="372" y="88" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  ch = CreateChannel()</text>
+<text x="372" y="108" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  ch.Send(student, text)</text>
+<text x="372" y="128" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  log.Add(ev)</text>
+<text x="372" y="148" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">}</text>
+<path d="M330,129 L360,129" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="7 5"/>
+<rect x="640" y="40" width="320" height="92" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="800.0" y="60" text-anchor="middle" font-size="14" fill="#38536A">«interface»</text>
+<text x="800.0" y="80" text-anchor="middle" font-size="17" font-weight="700">INotificationChannel</text>
+<line x1="640" y1="90" x2="960" y2="90" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="640" y1="102" x2="960" y2="102" stroke="#1F3146" stroke-width="1.4"/>
+<text x="650" y="124" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Send(student, text)</text>
+<rect x="90" y="200" width="220" height="76" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="200.0" y="223" text-anchor="middle" font-size="17" font-weight="700">NeptunNotifier</text>
+<line x1="90" y1="234" x2="310" y2="234" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="90" y1="246" x2="310" y2="246" stroke="#1F3146" stroke-width="1.4"/>
+<text x="100" y="268" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve"># CreateChannel()</text>
+<rect x="640" y="200" width="270" height="76" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="775.0" y="223" text-anchor="middle" font-size="17" font-weight="700">NeptunMessageChannel</text>
+<line x1="640" y1="234" x2="910" y2="234" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="640" y1="246" x2="910" y2="246" stroke="#1F3146" stroke-width="1.4"/>
+<text x="650" y="268" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Send(student, text)</text>
+<path d="M90,238.0 L60,238.0" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M910,238.0 L940,238.0" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M310,238.0 L640,238.0" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="442.0" y="218.0" width="66.0" height="20" fill="#fff"/><text x="475" y="232.0" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+<rect x="90" y="300" width="220" height="76" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="200.0" y="323" text-anchor="middle" font-size="17" font-weight="700">EmailNotifier</text>
+<line x1="90" y1="334" x2="310" y2="334" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="90" y1="346" x2="310" y2="346" stroke="#1F3146" stroke-width="1.4"/>
+<text x="100" y="368" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve"># CreateChannel()</text>
+<rect x="640" y="300" width="270" height="76" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="775.0" y="323" text-anchor="middle" font-size="17" font-weight="700">EmailChannel</text>
+<line x1="640" y1="334" x2="910" y2="334" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="640" y1="346" x2="910" y2="346" stroke="#1F3146" stroke-width="1.4"/>
+<text x="650" y="368" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Send(student, text)</text>
+<path d="M90,338.0 L60,338.0" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M910,338.0 L940,338.0" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M310,338.0 L640,338.0" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="442.0" y="318.0" width="66.0" height="20" fill="#fff"/><text x="475" y="332.0" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+<rect x="90" y="400" width="220" height="76" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="200.0" y="423" text-anchor="middle" font-size="17" font-weight="700">PushNotifier</text>
+<line x1="90" y1="434" x2="310" y2="434" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="90" y1="446" x2="310" y2="446" stroke="#1F3146" stroke-width="1.4"/>
+<text x="100" y="468" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve"># CreateChannel()</text>
+<rect x="640" y="400" width="270" height="76" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="775.0" y="423" text-anchor="middle" font-size="17" font-weight="700">PushChannel</text>
+<line x1="640" y1="434" x2="910" y2="434" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="640" y1="446" x2="910" y2="446" stroke="#1F3146" stroke-width="1.4"/>
+<text x="650" y="468" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Send(student, text)</text>
+<path d="M90,438.0 L60,438.0" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M910,438.0 L940,438.0" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<path d="M310,438.0 L640,438.0" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="442.0" y="418.0" width="66.0" height="20" fill="#fff"/><text x="475" y="432.0" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+<path d="M60,438.0 L60,142" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M940,438.0 L940,132" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)" stroke-dasharray="7 5"/>
+<line x1="22" y1="22" x2="40" y2="36" stroke="#1D6365" stroke-width="1.4"/><circle cx="22" cy="22" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="22" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">1</text>
+<line x1="485" y1="182" x2="485" y2="160" stroke="#1D6365" stroke-width="1.4"/><circle cx="485" cy="182" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="485" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">2</text>
+<line x1="22" y1="109" x2="40" y2="109" stroke="#1D6365" stroke-width="1.4"/><circle cx="22" cy="109" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="22" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">3</text>
+<line x1="200" y1="182" x2="200" y2="200" stroke="#1D6365" stroke-width="1.4"/><circle cx="200" cy="182" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="200" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">4</text>
+<line x1="978" y1="28" x2="960" y2="50" stroke="#1D6365" stroke-width="1.4"/><circle cx="978" cy="28" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="978" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">5</text>
+<line x1="775" y1="182" x2="775" y2="200" stroke="#1D6365" stroke-width="1.4"/><circle cx="775" cy="182" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="775" y="187" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">6</text>
+</g>
+</svg>

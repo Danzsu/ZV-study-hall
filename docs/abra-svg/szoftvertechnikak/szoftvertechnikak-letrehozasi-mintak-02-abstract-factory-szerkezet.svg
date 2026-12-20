@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="740" viewBox="0 0 1000 740">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="30" width="360" height="112" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="220.0" y="50" text-anchor="middle" font-size="14" fill="#38536A">«abstract»</text>
+<text x="220.0" y="70" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">AbstractFactory</text>
+<line x1="40" y1="80" x2="400" y2="80" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="40" y1="92" x2="400" y2="92" stroke="#1F3146" stroke-width="1.4"/>
+<text x="50" y="114" font-family="Consolas, 'Courier New', monospace" font-size="15" font-style="italic" xml:space="preserve">«abstract» + CreateProductA()</text>
+<text x="50" y="134" font-family="Consolas, 'Courier New', monospace" font-size="15" font-style="italic" xml:space="preserve">«abstract» + CreateProductB()</text>
+<rect x="760" y="40" width="140" height="58" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="830.0" y="63" text-anchor="middle" font-size="17" font-weight="700">Client</text>
+<line x1="760" y1="74" x2="900" y2="74" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="760" y1="86" x2="900" y2="86" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="20" y="210" width="210" height="96" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="125.0" y="233" text-anchor="middle" font-size="17" font-weight="700">ConcreteFactory1</text>
+<line x1="20" y1="244" x2="230" y2="244" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="20" y1="256" x2="230" y2="256" stroke="#1F3146" stroke-width="1.4"/>
+<text x="30" y="278" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateProductA()</text>
+<text x="30" y="298" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateProductB()</text>
+<rect x="260" y="210" width="210" height="96" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="365.0" y="233" text-anchor="middle" font-size="17" font-weight="700">ConcreteFactory2</text>
+<line x1="260" y1="244" x2="470" y2="244" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="260" y1="256" x2="470" y2="256" stroke="#1F3146" stroke-width="1.4"/>
+<text x="270" y="278" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateProductA()</text>
+<text x="270" y="298" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CreateProductB()</text>
+<rect x="610" y="170" width="200" height="74" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="710.0" y="190" text-anchor="middle" font-size="14" fill="#38536A">«abstract»</text>
+<text x="710.0" y="210" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">AbstractProductB</text>
+<line x1="610" y1="220" x2="810" y2="220" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="610" y1="232" x2="810" y2="232" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="560" y="310" width="130" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="625.0" y="333" text-anchor="middle" font-size="17" font-weight="700">ProductB2</text>
+<line x1="560" y1="344" x2="690" y2="344" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="560" y1="356" x2="690" y2="356" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="720" y="310" width="130" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="785.0" y="333" text-anchor="middle" font-size="17" font-weight="700">ProductB1</text>
+<line x1="720" y1="344" x2="850" y2="344" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="720" y1="356" x2="850" y2="356" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="630" y="430" width="200" height="74" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="730.0" y="450" text-anchor="middle" font-size="14" fill="#38536A">«abstract»</text>
+<text x="730.0" y="470" text-anchor="middle" font-size="17" font-weight="700" font-style="italic">AbstractProductA</text>
+<line x1="630" y1="480" x2="830" y2="480" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="630" y1="492" x2="830" y2="492" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="580" y="560" width="130" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<text x="645.0" y="583" text-anchor="middle" font-size="17" font-weight="700">ProductA2</text>
+<line x1="580" y1="594" x2="710" y2="594" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="580" y1="606" x2="710" y2="606" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="740" y="620" width="130" height="58" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="805.0" y="643" text-anchor="middle" font-size="17" font-weight="700">ProductA1</text>
+<line x1="740" y1="654" x2="870" y2="654" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="740" y1="666" x2="870" y2="666" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M125.0,210 L125.0,142" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M365.0,210 L365.0,142" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M625.0,310 L680.0,244" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M785.0,310 L740.0,244" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M645.0,560 L700.0,504" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M805.0,620 L760.0,504" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M760,68 L400,68" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M780,98 L780,170" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M900,68 L950,68 L950,467.0 L830,467.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M445,306 L445,339.0 L560,339.0" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<rect x="469.0" y="330.0" width="66.0" height="20" fill="#fff"/><text x="502" y="344.0" text-anchor="middle" font-size="15" fill="#38536A">«create»</text>
+<path d="M300,306 L300,589.0 L580,589.0" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<rect x="407.0" y="580.0" width="66.0" height="20" fill="#fff"/><text x="440" y="594.0" text-anchor="middle" font-size="15" fill="#38536A">«create»</text>
+<path d="M190,306 L190,649.0 L740,649.0" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="327.0" y="640.0" width="66.0" height="20" fill="#fff"/><text x="360" y="654.0" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+<path d="M60,306 L60,715 L975,715 L975,339.0 L850,339.0" fill="none" stroke="#1D6365" stroke-width="1.6" marker-end="url(#open-teal)" stroke-dasharray="7 5"/>
+<rect x="487.0" y="706" width="66.0" height="20" fill="#fff"/><text x="520" y="720" text-anchor="middle" font-size="15" fill="#1D6365">«create»</text>
+</g>
+</svg>

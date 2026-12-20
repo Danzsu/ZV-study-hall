@@ -8,6 +8,7 @@ objectives: ["Értsd a folyamat és a szál különbségét, és szinkronizáld 
 
 import { CounterScheduleLab } from '@/components/counter-schedule-lab'
 import { PriorityInversionLab } from '@/components/priority-inversion-lab'
+import { UiResponsivenessLab } from '@/components/ui-responsiveness-lab'
 
 ## Folyamat
 
@@ -17,11 +18,7 @@ A folyamathoz tartozik egy saját virtuális címtartomány (private address spa
 
 A védelmet a virtuális memóriakezelés adja. Minden folyamat saját virtuális címeket lát (32 bites rendszeren kb. 2 GB-ot, mert a 4 GB-os címtér másik felét az OS tartja fenn magának; 64 bites rendszeren ennél nagyságrendekkel többet), a memóriamenedzser pedig ezeket fizikai címekre képezi le. Két folyamat ugyanazon virtuális címe más-más fizikai rekeszre mutat, ezért az egyik egyszerűen nem tudja megcímezni a másik adatait. A memória nem áll automatikusan rendelkezésre: a globális és statikus változók helye induláskor, a lokálisaké a veremben, a dinamikus adatoké `new` (C-ben `malloc`) hatására foglalódik le. Egy tetszőleges, le nem foglalt címre írás ("Access violation at address…") hibát okoz. .NET-ben a memóriát a futtatókörnyezet kezeli helyettünk.
 
-<Callout kind="figure" title="Ábra helye: Két folyamat virtuális címtere és a fizikai memória">
-
-Az A és a B folyamat 0-tól 2³²-ig terjedő virtuális címei különböző fizikai lapokra, illetve a lapozófájlba képződnek le, így egymás memóriáját nem érik el.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-01-cimterek" caption="Két folyamat virtuális címtere és a fizikai memória" alt="Az A és a B folyamat 0-tól 2³²-ig terjedő virtuális címtere. Az A1–A3 és a B1–B2 címek nyilakkal a fizikai memória különböző lapjaira mutatnak; alul a merevlemez a lapozófájllal." />
 
 ### A Process osztály
 
@@ -60,19 +57,21 @@ Nem preemptív (kooperatív) ütemezésnél egy szál csak akkor veszti el a fut
 
 Egy szál alapvetően három állapotban lehet. Futó, ha éppen egy magon végrehajtódik. Futásra kész, ha csak az ütemezőre vár. Várakozó (felfüggesztett, blokkolt), ha valamilyen eseményre vár: I/O-művelet befejezésére, egy zár felszabadulására, egy jelzésre vagy egy másik szál végére. A várakozó szál nem kap processzoridőt, amíg a feltétele nem teljesül.
 
-<Callout kind="figure" title="Ábra helye: Két szál futása egy processzoron">
-
-Idővonal: Thread 1 és Thread 2 felváltva kapja a processzort; amíg az egyik I/O-ra vár, a másik fut, a végén mindkettő befejeződik.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-02-ket-szal" caption="Két szál futása egy processzoron" alt="Idővonal két sávval: Szál 1 és Szál 2 felváltva fut, a processzor átadását függőleges nyilak jelzik. Amíg az egyik szál I/O-ra vár (szaggatott vonal), a másik fut, a végén mindkettő befejeződik." />
 
 ## A többszálúság előnyei
 
 **Jobb CPU-kihasználás blokkoló I/O mellett.** Egy egyszálú program, amely lemezről vagy hálózatról olvas, az I/O idejére teljesen megáll, a processzor pedig közben tétlen. Ha az I/O-t egy külön szál végzi, az a várakozás alatt felfüggesztődik, és egy másik, futásra kész szál dolgozhat. A várakozások így átlapolódnak a hasznos munkával, és ez már egyetlen magon is gyorsulást ad.
 
+<Figure assetId="szoftvertechnikak-tobbszalusag-10-io-atlapolas" caption="Blokkoló I/O átlapolása számítással egy magon" alt="Idővonal: egy szálon az olvasás és a számolás felváltva, 15 időegység alatt fut le, az olvasások alatt a processzor tétlen. Két szállal az I/O-szál már a következő blokkot olvassa, miközben a számoló szál az előzőt dolgozza fel, így 11 időegység elég." />
+
 **Párhuzamos végrehajtás többmagos gépen.** Egy szál egyszerre csak egy magon futhat, így egy egyszálú alkalmazás a nyolcmagos gépen is legfeljebb egy magot használ ki. Ha egy nagy adathalmaz feldolgozását annyi részre bontjuk, ahány mag van, és mindegyik részt külön szál dolgozza fel, a futási idő ideális esetben a magok számával arányosan csökken. A gyakorlatban a soros részek és a szinkronizáció ezt korlátozzák (lásd lent).
 
+<Figure assetId="szoftvertechnikak-tobbszalusag-11-tobb-mag" caption="Egy szál és négy szál négymagos gépen" alt="Fent egyetlen szál dolgozza fel a teljes adathalmazt az 1. magon T idő alatt, a másik három mag tétlen. Lent négy szál egy-egy negyedet dolgoz fel a négy magon, ideális esetben T/4 idő alatt." />
+
 **Válaszkész felhasználói felület.** GUI-alkalmazásban a fő szál dolga a felhasználói események (kattintás, gépelés, újrarajzolás) feldolgozása. Ha egy hosszú, blokkoló műveletet ebben a szálban futtatunk, a felület "befagy", amíg a művelet tart. Ha a műveletet háttérszálba tesszük, a fő szál szabad marad és reagál. (Ugyanezt ma `Task`-okkal és `async`/`await`-tel elegánsabban is meg lehet oldani.)
+
+<Figure assetId="szoftvertechnikak-tobbszalusag-12-valaszkesz-ui" caption="Blokkoló UI-szál és háttérszálas hosszú művelet" alt="Fent a hosszú művelet a UI-szálon fut: a közben érkező kattintás, gépelés és újrarajzolás csak a végén kerül sorra, a felület befagy. Lent a UI-szál háttérszálat indít a hosszú művelethez, és minden eseményre azonnal reagál." />
 
 **Időzítésérzékeny feladatok.** Ha egy feladatnak időben le kell futnia (például egy ipari folyamat vezérlése), külön, magasabb prioritású szálba tehetjük, így nem kell kivárnia a kevésbé sürgős munkát.
 
@@ -105,11 +104,7 @@ Egy folyamat szálai közös címtérben futnak: mindegyik eléri a folyamat glo
 | Kommunikáció | Nehéz, folyamatközi mechanizmus kell (cső, socket, megosztott memória, nevesített szinkronizációs objektum) | Könnyű, közös változókon keresztül, de szinkronizálni kell |
 | Hibaizoláció | Erős: egy folyamat összeomlása nem rántja magával a többit | Gyenge: egy szál hibás írása a többi szál adatait is elronthatja, egy kezeletlen kivétel az egész folyamatot leállítja |
 
-<Callout kind="figure" title="Ábra helye: Egyszálú és többszálú folyamat memóriája">
-
-Az 1. folyamatban csak a fő szál fut. A 2. folyamatban a fő szál, a Szál 1 és a Szál 2 mind saját veremmel rendelkezik, de közösen éri el a globális, statikus és dinamikus adatterületet.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-03-memoria" caption="Egyszálú és többszálú folyamat memóriája" alt="Az 1. folyamatban csak a fő szál fut. A 2. folyamatban a fő szál, a Szál 1 és a Szál 2 mind saját veremmel rendelkezik, és nyilak mutatják, hogy közösen érik el a globális, statikus és dinamikus adatterületet." />
 
 ## Szálak indítása
 
@@ -260,11 +255,7 @@ A szál életútját a `ThreadState` írja le. Az új szál `Unstarted`, a `Star
 
 A `Thread.Interrupt` a célszálban `ThreadInterruptedException` kivételt vált ki, ha az éppen `WaitSleepJoin` állapotban van; ha nem, a kivétel akkor keletkezik, amikor legközelebb blokkolódna. A `Thread.Abort` bármilyen állapotban `ThreadAbortException` kivételt váltott ki a célszálban. Ez veszélyes volt, mert nem tudhattuk, éppen mit csinál a szál, ezért a .NET Core-tól a modern .NET-ben nem támogatott (`PlatformNotSupportedException` kivételt dob). A szálak leállításának helyes módjait lent külön tárgyaljuk.
 
-<Callout kind="figure" title="Ábra helye: A szál állapotai">
-
-Állapotgép: Unstarted → (Start) → Running; Running ↔ WaitSleepJoin (blokkolódik / felszabadul); Running → Stopped (a szál véget ér). Szürkén a régi Abort ág: AbortRequested → Aborted.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-04-szalallapotok" caption="A szál állapotai" alt="Állapotdiagram: Unstarted a Start hatására Running lesz; Running és WaitSleepJoin között blokkolódás és felszabadulás; Running a szál végén Stopped. Szürkén a régi Abort-ág: AbortRequested, ResetAbort, Aborted. A tudandó négy állapotot keret emeli ki." />
 
 ### Szálprioritás és prioritásinverzió
 
@@ -301,15 +292,11 @@ Ha több szál ugyanahhoz a megosztott erőforráshoz (memóriában lévő vált
 
 Klasszikus példa egy verem, amelyben `pNext` az első szabad rekeszre mutat. A `Push` két lépésből áll: beírja az értéket oda, ahová `pNext` mutat, majd megnöveli `pNext`-et. Ha Szál 1 `Push(10)` hívásakor a beírás után, de a növelés előtt elveszti a futási jogot, és Szál 2 lefuttat egy teljes `Push(20)`-at, akkor a 20 ugyanabba a rekeszbe kerül, felülírva a 10-et. Szál 1 ezután megnöveli `pNext`-et, így a 20 utáni rekeszben egy korábbi, ismeretlen érték marad. Ugyanez a baj, ha több szál `Person` objektumokat ír egy fájlba mezőnként: Szál A félbehagyja o1 kiírását, Szál B kiírja o2-t, majd A befejezi o1-et, és a fájlban o2 adatai ékelődnek o1 két fele közé.
 
-<Callout kind="figure" title="Ábra helye: Versenyhelyzet a verem Push műveletében">
-
-Az s1 verem memóriaképe (pFirst, pNext, size; 12, 24, x, …) és a két szál lépései: Szál 1 beírja a 10-et az x rekeszbe, Szál 2 felülírja 20-szal, majd mindkettő növeli pNext-et.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-05-push-verseny" caption="Versenyhelyzet a verem Push műveletében" alt="Fent az s1 verem memóriaképe (pFirst, pNext, size; 12, 24, x, …). Alatta három lépés: Szál1 beírja a 10-et az x rekeszbe, Szál2 felülírja 20-szal és növeli pNext-et, majd Szál1 is növeli, így a tartalom 12, 24, 20, ? lesz 12, 24, 10, 20 helyett." />
 
 A legkisebb ilyen művelet a `x++`. Ez sem atomi, hanem három lépés: a változó kiolvasása, a megnövelése és a visszaírása. Ha x értéke 2, T1 kiolvassa a 2-t és elveszti a futási jogot, T2 kiolvassa a 2-t, növeli és visszaírja (x = 3), majd T1 a korábban kiolvasott 2-t növeli és szintén 3-at ír vissza. Kétszer futott le a `x++`, mégis 4 helyett 3 lett az eredmény: ez az elveszett frissítés.
 
-<Diagram kind="mermaid" title="Elveszett frissítés" description="Mindkét szál 0-t olvas. Mindkét visszaírás 1, így egy növelés elveszik." code={"sequenceDiagram\n  participant A as A szál\n  participant N as Közös n\n  participant B as B szál\n  A->>N: olvas\n  N-->>A: 0\n  B->>N: olvas\n  N-->>B: 0\n  A->>N: ír 1\n  B->>N: ír 1\n  Note over N: n = 1"} />
+<Figure assetId="szoftvertechnikak-tobbszalusag-06-elveszett-frissites" caption="Elveszett frissítés" alt="Szekvenciadiagram T1, a közös x és T2 között: T1 kiolvassa a 2-t és elveszti a futási jogot, T2 kiolvassa a 2-t és 3-at ír vissza, majd T1 is 3-at ír. Az eredmény x = 3 a várt 4 helyett." />
 
 Az atomiság azt jelenti, hogy egy műveletet más szál nem láthat félkész állapotban. C#-ban a 32 bites és kisebb típusok (`bool`, `char`, `byte`, `short`, `int`, `uint`, `float`) olvasása és írása, valamint a referenciák olvasása és írása atomi. A 64 bites típusoké (`long`, `double`) csak 64 bites folyamatban az. Az olvasás–módosítás–írás jellegű műveletek viszont (`x++`, `y += x`) sosem atomiak.
 
@@ -471,11 +458,7 @@ class ThreadSafeClass
 }
 ```
 
-<Callout kind="figure" title="Ábra helye: Statikus változó példányszintű zárral, és fordítva">
-
-A) Szál1 az obj1, Szál2 az obj2 zárját szerzi meg, és mindketten egyszerre érik el a statikus var1-et. B) Egyetlen statikus zár miatt Szál2 akkor is blokkolódik, amikor Szál1 egy másik objektum var1-ét használja.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-07-zar-szintek" caption="Statikus változó példányszintű zárral, és fordítva" alt="A) Szál1 az obj1.syncObject, Szál2 az obj2.syncObject zárat szerzi meg, és mindketten egyszerre érik el a statikus var1-et. B) Szál1 a statikus syncObject birtokában az obj1.var1-et használja, Szál2 a zárra várva blokkolt, ezért az obj2.var1-hez sem fér hozzá." />
 
 <ExamExample title="Szálbiztos-e a DataProcessor?">
 
@@ -704,11 +687,7 @@ A `lock` megoldja a kölcsönös kizárást, de arra nem alkalmas, hogy egy szá
 
 A `WaitHandle` az olyan osztályok absztrakt őse, amelyek objektumaira várakozni lehet. Közvetlen leszármazottja az `EventWaitHandle` (ebből származik az `AutoResetEvent` és a `ManualResetEvent`), a `Mutex` és a `Semaphore`. Egy `WaitHandle` natív OS-leírót csomagol, ezért `IDisposable`: ha már egyik szál sem használja, fel kell szabadítani.
 
-<Callout kind="figure" title="Ábra helye: A WaitHandle osztályhierarchiája">
-
-Osztálydiagram: WaitHandle (WaitOne, WaitAny, WaitAll) leszármazottai az EventWaitHandle (Set, Reset), a Mutex és a Semaphore; az EventWaitHandle-ből származik az AutoResetEvent és a ManualResetEvent.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-08-waithandle" caption="A WaitHandle osztályhierarchiája" alt="UML-osztálydiagram: az absztrakt WaitHandle (WaitOne, statikus WaitAny és WaitAll) leszármazottai az EventWaitHandle (Set, Reset), a Mutex és a Semaphore; az EventWaitHandle-ből származik az AutoResetEvent és a ManualResetEvent." />
 
 ### ManualResetEvent és AutoResetEvent
 
@@ -746,6 +725,8 @@ static void Demo(EventWaitHandle gate)
 Demo(new AutoResetEvent(false));     // egyetlen sor
 Demo(new ManualResetEvent(false));   // három sor
 ```
+
+<Figure assetId="szoftvertechnikak-tobbszalusag-13-auto-manual" caption="Egy Set() hatása AutoResetEvent és ManualResetEvent esetén" alt="Két idővonal három WaitOne-nál várakozó és egy később érkező szállal. AutoResetEvent: a Set után egy szál jut át, az esemény azonnal visszaáll nem jelzettre, a többiek tovább várnak. ManualResetEvent: mind a három átjut, a később érkező is azonnal átmegy, amíg a Reset újra nem jelzettre nem állítja." />
 
 A legegyszerűbb eset: egy szál a hálózatról olvas, egy másik szál az olvasott adatot dolgozná fel, de addig hatékonyan, processzoridő nélkül várnia kell. A feldolgozó a `WaitOne`-nál blokkolódik, az olvasó pedig, amikor kész, `Set`-tel felébreszti.
 
@@ -871,6 +852,8 @@ Más felületi keretrendszerekben ugyanez a szabály, csak más az eszköz neve.
 
 A szinkron `Invoke` holtpontot is okozhat. Ha a UI-szál `Join`-nal vár a munkásszálra, a munkásszál pedig közben `Invoke`-ot hív, egyik sem jut tovább: a munkás az `Invoke` befejezésére vár, az `Invoke` végrehajtásához viszont a UI-szálnak fel kellene dolgoznia az üzenetsort. Ugyanez történik, ha a munkásszál egy zár birtokában hív `Invoke`-ot, a UI-n futó kód pedig ugyanazt a zárat kéri. A UI-szál tehát ne blokkoljon munkásszálra, a munkás pedig a zárat elengedve frissítse a felületet, vagy használjon `BeginInvoke`-ot.
 
+<UiResponsivenessLab client:visible />
+
 <ExamExample title="Folyamatjelző frissítése háttérszálból">
 
 Egy Windows Forms űrlapon egy `statusLabel` címke és egy `Start` gomb van. A gomb hatására egy háttérszál tíz lépésben dolgozik (lépésenként `Thread.Sleep(500)`), és minden lépés után a címkébe írja: „3/10 kész”. Írja meg a gomb eseménykezelőjét és a háttérszál függvényét! Miért nem írhatja a háttérszál közvetlenül a `statusLabel.Text` tulajdonságot?
@@ -978,11 +961,7 @@ static void RunB()
 }
 ```
 
-<Callout kind="figure" title="Ábra helye: Körkörös várakozás két szál és két erőforrás között">
-
-Szál1 birtokolja EF1-et és EF2-re vár, Szál2 birtokolja EF2-t és EF1-re vár: a várakozási gráfban kör keletkezik.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-tobbszalusag-09-holtpont" caption="Körkörös várakozás két szál és két erőforrás között" alt="Szál1 (RunA) birtokolja EF1-et (syncObjectA) és EF2-re vár, Szál2 (RunB) birtokolja EF2-t (syncObjectB) és EF1-re vár. A folytonos nyíl a birtoklást, a szaggatott a várakozást jelöli; a várakozási gráfban kör keletkezik." />
 
 A holtpont felismerhető: a szálakból és erőforrásokból felépített irányított várakozási gráfban kört kell keresni. Ezt az adatbázis-kezelők meg is teszik, és egy „áldozat” tranzakciót visszagörgetnek, a saját .NET-kódunkhoz viszont nekünk kellene megírnunk. Ezért alkalmazásokban inkább az elkerülésre törekszünk.
 

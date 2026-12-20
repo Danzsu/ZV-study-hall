@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500">
+<defs>
+<marker id="inh" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L11.5,6 L0.6,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#1F3146" stroke-width="1.2"/></marker>
+<marker id="openT" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#2F7F72" stroke-width="1.2"/></marker>
+<marker id="call" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1F3146"/></marker>
+<marker id="dia" viewBox="0 0 20 12" refX="19.4" refY="6" markerWidth="26" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,6 L10,0.6 L19.4,6 L10,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="250" y="40" width="272" height="158" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="386.0" y="60.0" font-size="14" text-anchor="middle" fill="#38536A">«abstract»</text>
+<text x="386.0" y="81.0" font-size="17" text-anchor="middle" font-weight="700" font-style="italic">Component</text>
+<line x1="250" y1="92" x2="522" y2="92" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="250" y1="106" x2="522" y2="106" stroke="#1F3146" stroke-width="1.2"/>
+<text x="262.0" y="127.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + Operation()</text>
+<text x="262.0" y="147.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + Add(Component)</text>
+<text x="262.0" y="167.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + Remove(Component)</text>
+<text x="262.0" y="187.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + GetChild(int)</text>
+<rect x="40" y="96" width="120" height="62" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.6"/>
+<text x="100.0" y="119.0" font-size="17" text-anchor="middle" font-weight="700">Client</text>
+<line x1="40" y1="130" x2="160" y2="130" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="40" y1="144" x2="160" y2="144" stroke="#1F3146" stroke-width="1.2"/>
+<path d="M160.0,122.0 L250.0,122.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<rect x="170" y="300" width="150" height="80" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="245.0" y="323.0" font-size="17" text-anchor="middle" font-weight="700">Leaf</text>
+<line x1="170" y1="334" x2="320" y2="334" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="170" y1="348" x2="320" y2="348" stroke="#1F3146" stroke-width="1.2"/>
+<text x="182.0" y="369.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Operation()</text>
+<rect x="400" y="320" width="181" height="140" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="490.5" y="343.0" font-size="17" text-anchor="middle" font-weight="700">Composite</text>
+<line x1="400" y1="354" x2="581" y2="354" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="400" y1="368" x2="581" y2="368" stroke="#1F3146" stroke-width="1.2"/>
+<text x="412.0" y="389.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Operation()</text>
+<text x="412.0" y="409.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Add(Component)</text>
+<text x="412.0" y="429.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Remove(Component)</text>
+<text x="412.0" y="449.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ GetChild(int)</text>
+<path d="M245.0,300.0 L360.0,198.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#inh)"/>
+<path d="M490.5,320.0 L460.0,198.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#inh)"/>
+<path d="M581.0,337.0 L642.0,337.0 L642.0,142.0 L522.0,142.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)" marker-start="url(#dia)"/>
+<text x="534.0" y="132.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+children</text>
+<text x="536.0" y="166.0" font-size="15">0..*</text>
+<path d="M651,380 H865 L879,394 V476 H651 z" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M865,380 V394 H879" fill="none" stroke="#1F3146" stroke-width="1.2"/>
+<text x="663.0" y="403.0" font-size="15" font-family="Consolas, 'Courier New', monospace">Operation() {</text>
+<text x="679.5" y="423.0" font-size="15" font-family="Consolas, 'Courier New', monospace">for each g in children</text>
+<text x="696.0" y="443.0" font-size="15" font-family="Consolas, 'Courier New', monospace">g.Operation();</text>
+<text x="663.0" y="463.0" font-size="15" font-family="Consolas, 'Courier New', monospace">}</text>
+<path d="M581.0,384.0 L651.0,410.0" fill="none" stroke="#38536A" stroke-width="1.2" stroke-dasharray="5 4"/>
+</g>
+</svg>

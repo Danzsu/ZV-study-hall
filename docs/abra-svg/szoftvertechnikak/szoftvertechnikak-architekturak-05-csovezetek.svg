@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="200" viewBox="0 0 940 200">
+<defs>
+<marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="open" viewBox="-1 -1 13 12" refX="11" refY="5" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="tri" viewBox="-1 -1 18 18" refX="16" refY="8" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30" y="40" width="160" height="120" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="110" y="108" font-size="22" text-anchor="middle" font-weight="700">Adatforrás</text>
+<rect x="270" y="40" width="160" height="120" rx="7" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="350" y="108" font-size="22" text-anchor="middle" font-weight="700">Szűrő1</text>
+<rect x="510" y="40" width="160" height="120" rx="7" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="590" y="108" font-size="22" text-anchor="middle" font-weight="700">Szűrő2</text>
+<rect x="750" y="40" width="160" height="120" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="830" y="108" font-size="22" text-anchor="middle" font-weight="700">Adatnyelő</text>
+<path d="M194,85.0 H240 V69.0 L266,100 L240,131.0 V115.0 H194 Z" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M434,85.0 H480 V69.0 L506,100 L480,131.0 V115.0 H434 Z" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M674,85.0 H720 V69.0 L746,100 L720,131.0 V115.0 H674 Z" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+</g>
+</svg>

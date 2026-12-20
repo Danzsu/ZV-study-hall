@@ -16,11 +16,7 @@ Tágabb értelemben szinte minden bevált fogás „minta”, akár egy interfé
 
 Jó bevezető példa a Model–View–Controller felépítés, amely a Smalltalk-80 felhasználói felületeihez született. Az adat (model) és a megjelenítés (view) szét van választva, és köztük előfizetés–értesítés kapcsolat áll fenn. Egy modellhez több nézet csatolható, a modell változásakor mindegyik értesítést kap, és lekérdezve a modell állapotát frissíti magát. Új nézet a modell módosítása nélkül kapcsolható be. Ha ezt a viszonyt elvonatkoztatjuk a modell–nézet esettől, egy általános megoldást kapunk arra, hogy egy objektum változásakor tetszőleges más objektumokat értesíteni tudjon anélkül, hogy a konkrét osztályaikat ismerné. Ez az Observer minta.
 
-<Callout kind="figure" title="Ábra helye: Egy modell, három nézet">
-
-Egy táblázatos, egy oszlopdiagramos és egy kördiagramos nézet ugyanazt a modellt (a = 50%, b = 30%, c = 20%) mutatja, a nyilak a modell és a nézetek közti értesítést jelzik.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-mintak-01-egy-modell-harom-nezet" caption="Egy modell, három nézet" alt="Egy táblázatos, egy oszlopdiagramos és egy kördiagramos nézetablak ugyanazt a modellt (a = 50%, b = 30%, c = 20%) mutatja. Mindhárom ablakot kétirányú nyíl köti a modellt jelölő ellipszishez, ezek a modell és a nézetek közti értesítést és lekérdezést jelzik." />
 
 ## Mire jók a minták?
 

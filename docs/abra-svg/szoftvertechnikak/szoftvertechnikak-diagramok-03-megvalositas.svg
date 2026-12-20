@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="450" viewBox="0 0 860 450">
+<defs>
+<marker id="tri" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="open" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="fill" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diaf" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1F3146"/></marker>
+<marker id="triT" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="fillT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1D6365" stroke="#1D6365" stroke-width="1"/></marker>
+<marker id="diaT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="diafT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1D6365" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="smallT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1D6365"/></marker>
+<marker id="triS" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="fillS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#38536A" stroke="#38536A" stroke-width="1"/></marker>
+<marker id="diaS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="diafS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#38536A" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="smallS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#38536A"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="30" y="40" font-size="21" font-weight="700">Interfész megvalósítása</text>
+<text x="30" y="66" font-size="16" fill="#38536A">szaggatott vonal, üres háromszög az interfésznél</text>
+<path d="M30,82 H830" stroke="#C5D5E4" stroke-width="1.5"/>
+<rect x="280" y="100" width="260" height="74" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M280,154 H540 M280,164 H540" stroke="#1F3146" stroke-width="1.5"/>
+<text x="410.0" y="121" font-size="14" text-anchor="middle" fill="#38536A">«interface»</text>
+<text x="410.0" y="143" font-size="17" text-anchor="middle" font-weight="700">ITemperatureSensor</text>
+<rect x="280" y="274" width="260" height="60" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M280,314 H540 M280,324 H540" stroke="#1F3146" stroke-width="1.5"/>
+<text x="410.0" y="300" font-size="17" text-anchor="middle" font-weight="700">FahrenheitSensorAdapter</text>
+<rect x="600" y="274" width="230" height="60" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<path d="M600,314 H830 M600,324 H830" stroke="#1F3146" stroke-width="1.5"/>
+<text x="715.0" y="300" font-size="17" text-anchor="middle" font-weight="700">FahrenheitSensorAdapter</text>
+<path d="M410,274 L410,174" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="8 5" marker-end="url(#tri)"/>
+<text x="265" y="188" font-size="15" text-anchor="end" font-style="italic" fill="#38536A">üres háromszög az interfésznél</text>
+<path d="M270,183 L398,183" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="398" cy="183" r="3" fill="#38536A"/>
+<text x="265" y="232" font-size="15" text-anchor="end" font-style="italic" fill="#38536A">szaggatott vonal</text>
+<path d="M270,228 L408,228" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="408" cy="228" r="3" fill="#38536A"/>
+<path d="M572,100 V334" stroke="#C5D5E4" stroke-width="1.5" stroke-dasharray="4 5"/>
+<text x="715" y="122" font-size="15" text-anchor="middle" font-style="italic" fill="#38536A">rövid jelölés (nyalóka):</text>
+<path d="M715,274 L715,205" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<circle cx="715" cy="193" r="12" fill="#fff" stroke="#1F3146" stroke-width="1.8"/>
+<text x="715" y="170" font-size="15" text-anchor="middle" font-weight="700">ITemperatureSensor</text>
+<rect x="30" y="358" width="800" height="70" rx="8" fill="#F4F6FB" stroke="#C5D5E4" stroke-width="1.5"/>
+<text x="48" y="387" font-size="16"><tspan font-weight="700">Kimondva: </tspan>„a FahrenheitSensorAdapter megvalósítja az ITemperatureSensor interfészt”</text>
+<text x="48" y="414" font-size="15"><tspan font-weight="700" font-size="16">C#: </tspan><tspan font-family="Consolas, 'Courier New', monospace">class FahrenheitSensorAdapter : ITemperatureSensor</tspan></text>
+</g>
+</svg>

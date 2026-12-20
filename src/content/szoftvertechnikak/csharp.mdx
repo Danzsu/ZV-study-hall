@@ -6,7 +6,13 @@ minutes: 38
 objectives: ["Írj tulajdonságot validációval, delegálttal paraméterezett algoritmust, eseményt és saját attribútumot, és kövesd a futásukat."]
 ---
 
+import { PropertyAccessLab } from '@/components/property-access-lab'
+import { DelegateInvocationLab } from '@/components/delegate-invocation-lab'
+import { EventAccessLab } from '@/components/event-access-lab'
+
 ## Tulajdonság (property)
+
+<Figure assetId="szoftvertechnikak-csharp-01-tulajdonsag" caption="A tulajdonság útja a hívótól a háttérmezőig" alt="A hívó p1.YearOfBirth = 1995 értékadása a set ágat futtatja, amely validál, és a privát yearOfBirth mezőbe írja az értéket. Az 1000 érték a set ágban ArgumentException-t vált ki, a mező nem változik. A p1.Age olvasása az Age get ágát futtatja, amely a yearOfBirth mezőből számol, a p1.Age = 20 fordítási hiba, mert az Age-nek nincs set ága." />
 
 Egy osztály tagváltozóit általában nem célszerű publikussá tenni, mert akkor nem garantálható az objektum konzisztens állapota: a születési évbe például negatív érték is kerülhetne. A klasszikus megoldás a védett tagváltozó és hozzá egy `GetXxx` lekérdező és `SetXxx` beállító metódus. A C# erre szintaktikailag egyszerűbb nyelvi elemet ad, a tulajdonságot (property).
 
@@ -67,6 +73,8 @@ p1.YearOfBirth = 1000;        // futásidejű hiba: a set ArgumentException-t do
 A csak olvasható tulajdonság írása már fordításkor kiderül. A validáció viszont a `set` ágban futó kód, ezért a hibás érték csak futáskor, kivétel formájában derül ki.
 
 </Reveal>
+
+<PropertyAccessLab client:visible />
 
 Gyakori, hogy a tulajdonság csak visszaadja és validáció nélkül beállítja egy tagváltozó értékét. Erre való az **automatikusan implementált tulajdonság** (auto-implemented property): ha a `get` és a `set` után nem adunk meg törzset, a fordító generál hozzá egy kódból nem látható tagváltozót. Kezdőérték is megadható. Az elérési ágak láthatósága külön szigorítható (lazítani nem lehet): a `private set` kívülről csak olvasható, belülről írható tulajdonságot ad. A csak `get` ággal rendelkező automatikus tulajdonság csak a konstruktorban vagy a kezdőértékkel kaphat értéket. Egyetlen kifejezésből álló gettert kifejezéstörzsű (expression-bodied) formában is írhatunk.
 
@@ -168,6 +176,8 @@ A „beégetett” összehasonlítás elkerülésére más megoldás is van. Az 
 
 ### Híváslista: multicast delegált
 
+<Figure assetId="szoftvertechnikak-csharp-02-hivaslista" caption="A multicast delegált híváslistája" alt="Az fis1(c1, c2) hívás a fis1 delegált híváslistáját járja végig sorrendben. A [0] elem Targetje null, Methodja a statikus FirstIsSmaller_Complex, ezt hívja elsőként. Az [1] elem Targetje egy objektumra mutat, Methodja az AnotherComparer, amelyet a példában példánymetódusnak tekintünk, ezt hívja másodikként." />
+
 Minden delegált a `MulticastDelegate` leszármazottja, vagyis multicast delegált: több metódusreferenciát is tárolhat. A `+=` operátorral új metódust fűzünk a híváslistához, a `-=` operátorral eltávolítunk egyet. Meghíváskor a metódusok a felvétel sorrendjében, egymás után, ugyanazon a szálon futnak. Ha a delegáltnak van visszatérési értéke, a hívás az utolsó metódus eredményét adja. Ha valamelyik metódus kivételt dob, a hívás megszakad, és a lista hátralévő elemei nem futnak le.
 
 ```csharp
@@ -188,6 +198,8 @@ A `-=` a híváslistáról az egyező metódus utolsó előfordulását veszi ki
 </Reveal>
 
 </ExamExample>
+
+<DelegateInvocationLab client:visible />
 
 ### Lambdakifejezés, Func és Action
 
@@ -267,11 +279,9 @@ A legtöbb alkalmazás eseményvezérelt: egyes elemei eseményeket váltanak ki
 
 Az esemény hátterében a delegált áll. A kiadó osztály egy multicast delegált típusú tagot vesz fel, és az `event` kulcsszóval eseménnyé teszi. Az esemény így közönséges nyelvi elem lett: egy osztálynak tagváltozói, metódusai, tulajdonságai és eseményei lehetnek. Minden eseménynek van típusa (a delegálttípus, amely az eseménykezelők aláírását rögzíti) és neve. Az előfizetők azon metódusait, amelyekkel az eseményre reagálnak, eseménykezelőknek nevezzük. Elsütéskor a kiadó végigmegy a híváslistán, és sorban meghívja a feliratkozott kezelőket, az esemény adatait paraméterként átadva.
 
-<Callout kind="figure" title="Ábra helye: egy kiadó és három előfizető">
+<Figure assetId="szoftvertechnikak-csharp-03-kiado-elofizetok" caption="Egy kiadó és három előfizető" alt="A publisher objektumnak evt1, evt2 és evt3 eseménye van. A subscriber1 evt1_handler és evt2_handler, a subscriber2 evt2_handler, a subscriber3 evt2_handler és evt3_handler metódusa iratkozik fel szaggatott nyíllal, így az evt2 híváslistáján három kezelő van." />
 
-A kiadónak evt1, evt2 és evt3 eseménye van. Az első előfizető az evt1-re és evt2-re, a második az evt2-re, a harmadik az evt2-re és evt3-ra iratkozik fel, így az evt2 híváslistáján három kezelő szerepel.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-csharp-04-esemeny-logger" caption="A Logger eseménye, feliratkozók és elsütés" alt="A log objektum Log eseményének híváslistáján az app.WriteConsole és a fileListener.WriteToFile áll. Az app.Process() a WriteLine-t hívja, az a Logger belsejéből süti el az eseményt, és a két kezelő sorban lefut. Alul: kívülről csak a += és a -= használható, a log.Log = null és a log.Log(...) fordítási hiba." />
 
 Az alábbi példában a `Logger` egy általános naplózó osztály `Log` eseménnyel. A `WriteLine` nem csinál mást, mint elsüti az eseményt. Az `App` a konstruktorában két kezelőt regisztrál `+=` operátorral: a saját konzolra író metódusát és egy `FileLogListener` objektum fájlba író metódusát. A `-=` operátorral iratkozik le. Elsütés előtt meg kell vizsgálni, van-e feliratkozó, mert anélkül az esemény értéke `null`. Ezt a `?.Invoke` egy lépésben elvégzi.
 
@@ -317,6 +327,8 @@ class FileLogListener
     public void WriteToFile(string msg) { /* fájlba írás */ }
 }
 ```
+
+<EventAccessLab client:visible />
 
 ### Miben más az esemény, mint a delegált?
 
@@ -483,6 +495,8 @@ Két sort: `Megnevezés: Toll` és `Egységár (Ft): 250`. Az `InternalCode`-nak
 
 </Reveal>
 
+<Figure assetId="szoftvertechnikak-csharp-05-attributum-reflexio" caption="Attribútum: forráskód, metaadat, reflexiós kiolvasás" alt="A Product Name és Price tulajdonságán lévő Label attribútum a fordítás után a szerelvény metaadataiba kerül, az InternalCode-on nincs attribútum. Futáskor a PrintWithLabels reflexióval kiolvassa őket, és a Megnevezés: Toll és Egységár (Ft): 250 sorokat írja ki, az InternalCode kimarad." />
+
 <ExamExample title="Hosszkorlát saját attribútummal">
 
 Készíts egy `MaxLength` attribútumot, amely sztring típusú tulajdonságokra tehető, és megadja a megengedett legnagyobb hosszt! Írj hozzá egy `Validate(object obj)` metódust, amely reflexióval végignézi az objektum tulajdonságait, és visszaadja a hosszkorlátot megsértő tulajdonságok nevét.
@@ -610,15 +624,13 @@ A kimenet: `11 9`, `9 9` és `6`. A `b` önálló másolat, ezért a módosítá
 
 </Reveal>
 
+<Figure assetId="szoftvertechnikak-csharp-06-ertek-referencia" caption="Érték, referencia és boxing a memóriában" alt="A vermen az a és a b két önálló Reading érték (11 és 9). A first és a second ugyanarra a halmon lévő Box objektumra mutat, amelynek Value-ja 9. A saved egy halmon lévő dobozolt int-re mutat, amely a boxing pillanatában vett 6-ot őrzi." />
+
 ### Generikus típusok
 
 Az `object`-alapú általános tárolóknak (például a régi `ArrayList`-nek) négy gondja van: kasztolni kell, a típushiba csak futáskor derül ki, semmi sem akadályozza meg a különböző típusú elemek keveredését, és értéktípusoknál minden elem be- és kidobozolódik, ami nagyságrenddel lassabb és több memóriát foglal, mint egy `int[]`. A **generikus típusok** mindegyikre megoldást adnak: a típusparamétert a használatkor adjuk meg, így a `List<int>` típusbiztos, és dobozolás nélkül, közvetlenül tárolja az `int` értékeket.
 
-<Callout kind="figure" title="Ábra helye: object[] és int[] tárolás">
-
-Az `object[]` tömb elemei a halmon lévő, külön-külön bedobozolt `int` objektumokra mutatnak, az `int[]` tömbben az értékek egymás mellett, közvetlenül állnak.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-csharp-07-object-int-tomb" caption="object[] és int[] tárolás" alt="Felül az object[] items elemei (elem1, elem2, elem3) object referenciák, amelyek külön-külön bedobozolt int objektumokra (12, 24, 32) mutatnak. Alul az int[] items tömbben a 12, 24 és 32 egymás mellett, közvetlenül áll." />
 
 Generikus lehet osztály, struktúra, interfész, metódus és delegált (például `Stack<T>`, `IList<T>`, `Swap<T>`, `Predicate<T>`, `Func<T, TResult>`). A C++ sablonokkal szemben a .NET generikus típusai a buildkor IL-re fordulnak, nem minden használatkor fejtődnek ki. Ezért a hibák a generikus kód fordításakor kiderülnek, a forráskódnak nem kell a felhasználónál rendelkezésre állnia, és nincs kódburjánzás: értéktípusokhoz a futtatókörnyezet külön kódot készít, de minden referenciatípus közös kódot használ. Ennek ára, hogy a fordító a típusparaméteren csak a minden típusra értelmezett (az `object`-ben definiált) műveleteket engedi meg, hacsak egy **kényszer** (`where`) nem szűkíti a lehetséges típusokat.
 
