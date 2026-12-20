@@ -260,9 +260,9 @@ Szabály egy új művelethez: az adminisztrátori felülbírálás (A) önmagáb
 
 **Határérték.** Rögzített lejárat 12:00:00. A = hamis és B = igaz mellett 11:59:59-kor engedélyezett, 12:00:00-kor elutasított, 12:00:01-kor elutasított. A pontosan határon levő minta különbözteti meg a &lt; és ≤ feltételt. A példában az alkalmazás másodpercpontossággal értékel.
 
-<Diagram kind="mermaid" title="21. ábra. Mikor áll meg a kiértékelés?" description="A felülbírálás (A) igaz értéke azonnal engedélyez, így B és C kimarad. Ha A hamis, az aktív fiókot (B) vizsgáljuk. Inaktív fióknál elutasítunk, C kimarad. Aktív fióknál az oktatás érvényessége (C) dönt. Érvényes oktatással engedélyezünk, lejárt oktatással elutasítunk." code={"flowchart TD\n    A[\"`**A** igaz → enged`\"] --> B[\"`**B** hamis → elutasít`\"]\n    B --> C[\"`**C** igaz → enged\n**C** hamis → elutasít`\"]\n    classDef rule font-size:22px\n    class A,B,C rule"} />
+<Figure assetId="szoftvertechnologia-atlasz-21-kiertekeles" caption="21. ábra. Mikor áll meg a kiértékelés? A D = A ∨ (B ∧ C) szabály rövidzáras kiértékelése tevékenységdiagramon, a kihagyott feltételek jelölésével. Saját ábra." />
 
-Az ábra A-tól indul. Ha a feltétel értéke egyezik a felirattal, a döntés a nyíl után olvasható, és a kiértékelés megáll. Egyébként a következő feltétel jön. Felülbírálás nélkül, inaktív fióknál C kimarad.
+Az ábra A-tól indul. Minden döntésnél az őrfeltételnek megfelelő ágon haladunk. Ha az ág eredményhez vezet, a kiértékelés megáll, és a megjegyzés mutatja, mely feltételek maradnak ki. Felülbírálás nélkül, inaktív fióknál C kimarad.
 
 **Rövidzár és önálló hatás.** Az értéksorok (A, B, C) sorrendben, I = igaz, H = hamis. U1 = (H,H,I) → H. U2 = (I,H,I) → I. U3 = (H,I,I) → I. U4 = (H,I,H) → H. Az A önálló hatását U1 és U2 igazolja, mert B és C logikai bemenete azonos. B hatását U1 és U3, C hatását U3 és U4 mutatja. Rövidzárral U2-ben A után megállunk, U1-ben B hamis értéke után C kimarad, U3 és U4 mindhárom feltételt kiértékeli. A kihagyott kiértékelést külön jelöljük, mert eltér a hamis kimenettől.
 

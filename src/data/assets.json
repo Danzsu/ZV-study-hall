@@ -1,10 +1,10 @@
 {
  "adatbazisok-rekordlap-tomorites": {
   "src": "media/adatbazisok-rekordlap-tomorites.png",
-  "alt": "Négy sávban ugyanaz a 128 bájtos blokk: elöl a header (fejrész) 16 B fejléccel és három slottal, amelyek pointerként az A, B és C rekord kezdetére mutatnak. B törlésekor a rekordfejlécben a törölt bit 1 lesz, az 1. slot szabad, két rés marad (28 B és 24 B). A tömörítés (szemétgyűjtés) C-t 56-ról 80-ra tolja, így 52 B egybefüggő hely keletkezik, majd D a [40, 80) részbe kerül, és újra az 1. slotot kapja.",
+  "alt": "Felül keretben a jegyzet 3.1. és 3.2. ábrája: a blokkban a header (pointerek, foglalt/szabad bitek) után rec 1 … rec N, a végén a maradék hely, a rekordban a header (törölt bit) után mező 1 … mező M. Alatta a lap példája négy sávban ugyanazon a 128 bájtos skálán: a header [0, 28) a 16 B fejlécből és három slotból áll, minden slot sorszámot és foglalt/szabad bitet hordoz, pointere a rekord kezdetére mutat. B törlésekor a rekordfejléc törölt bitje 1, az 1. slot szabad, két rés marad (28 B és 24 B), a tömörítés C-t 56-ról 80-ra tolja, majd D a [40, 80) részbe kerül és újra az 1. slotot kapja.",
   "mime": "image/png",
   "width": 1100,
-  "height": 640
+  "height": 922
  },
  "adatbazisok-hash-kosarlanc": {
   "src": "media/adatbazisok-hash-kosarlanc.png",
@@ -29,10 +29,10 @@
  },
  "adatbazisok-blokkos-join-pufferek": {
   "src": "media/adatbazisok-blokkos-join-pufferek.png",
-  "alt": "A felső rész a forrás modellje: az r reláció blokkjait a külső, az s blokkjait a belső ciklus olvassa egy-egy pufferbe, a két blokk rekordpárjain fut a θ teszt, a találatok az eredménybe kerülnek. Mellette a blokkpárok rácsa mutatja, hogy minden r-blokkhoz s összes blokkja újra sorra kerül, a költség b_r + b_r · b_s. Az alsó rész a lap példáját mutatja: 12 pufferlapból 10 az R külső adagja, egy az S belső lapja, egy a kimenet, a költség 120 + 12 · 80 = 1 080 I/O.",
+  "alt": "Bal oldalon az r és az s reláció blokkjai. A külső ciklus r blokkjait (b_r olvasás), a belső s blokkjait (b_r · b_s olvasás) olvassa a memóriába, ahol egyszerre egy r- és egy s-blokk van. A két blokk minden (t_r, t_s) párján fut a θ teszt, a teljesülő párok t_r ∗ t_s alakban az eredménybe kerülnek. Jobb oldalon a blokkpárok rácsa: minden r-blokkhoz s összes blokkja újra sorra kerül, a legrosszabb eset költsége b_r + b_r · b_s.",
   "mime": "image/png",
-  "width": 1100,
-  "height": 704
+  "width": 1180,
+  "height": 476
  },
  "adatbazisok-idobelyeg-verziok": {
   "src": "media/adatbazisok-idobelyeg-verziok.png",
@@ -265,10 +265,10 @@
  },
  "szoftvertechnologia-melyito-26-kockazati-kor": {
   "src": "media/szoftvertechnologia-melyito-26-kockazati-kor.png",
-  "alt": "Hatás (Impact) × valószínűség (Probability of Failure) koordináta-rendszer 0–5 skálával, 2,5-nél négy negyedre osztva: P4 alacsony, P3 közepes, P2 magas, P1 kritikus. Az R1–R5 kockázat a becsült helyén áll, például az új olvasótípus (4, 4) a P1, a versengő kérések (5, 2) a P2 negyedben. Alatta a P1–P4 szintek angol magyarázata.",
+  "alt": "Balra a P1–P4 prioritások angol leírása a dia szerint (P1 Critical Impact: Must be tested … P4 Low Impact: May not be tested). Jobbra a 0–5 skálájú hatás (Impact) és valószínűség (Probability of Failure) diagram, 2,5-nél két vastag vonallal négy negyedre osztva: bal felül P3 (sárga), jobb felül P1 (piros), bal alul P4 (zöld), jobb alul P2 (barackszín); a színek a negyedek között átmenettel váltanak. Az öt kockázat: R1 közvetlen olvasóillesztés (4, 3) és R2 új olvasótípus (4, 4) P1, R3 versengő kérések (5, 2) P2, R4 kioszk használhatósága (2, 3) P3, R5 próbakörnyezet eltérése (2, 2) P4.",
   "mime": "image/png",
   "width": 1000,
-  "height": 714
+  "height": 818
  },
  "szoftvertechnologia-melyito-27-minosegforgatokonyv": {
   "src": "media/szoftvertechnologia-melyito-27-minosegforgatokonyv.png",
@@ -279,10 +279,10 @@
  },
  "szoftvertechnologia-melyito-28-architektura": {
   "src": "media/szoftvertechnologia-melyito-28-architektura.png",
-  "alt": "Felület, foglalási szabály és tárolás egy alkalmazásban, vagy külön kliens- és szerverfolyamatban.",
+  "alt": "Felül a Kliens, Hálózat és Szerver sáv, a szerver Megjelenítés, Üzleti logika és Adat részre bontva; alattuk vonalas ikonok nyilakkal: Felület (kioszk) → hálózat → Foglalási szabály (alkalmazásszerver) → Adattárolás (adatbázis). Alul szaggatott vonallal elválasztva két elrendezés: az egy folyamatban egyetlen alkalmazás tartalmazza a felület, a foglalási szabály és a tárolómodul komponenst egy adatbázissal; a külön folyamatokban a kliens felülete interfészhívással a hálózaton éri el a szervert, amely a foglalási szabályt és a tárolómodult futtatja.",
   "mime": "image/png",
-  "width": 940,
-  "height": 390
+  "width": 1000,
+  "height": 760
  },
  "szoftvertechnologia-melyito-29-uml-nezetek": {
   "src": "media/szoftvertechnologia-melyito-29-uml-nezetek.png",
@@ -1070,10 +1070,10 @@
  },
  "szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12": {
   "src": "media/szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12.png",
-  "alt": "Belépési ponttól (teli kör) S1, majd a D1, D2, D3 döntés (rombusz) jön; a döntési éleken őrfeltétel áll, például [nem aktív], [napok ≤ 3 vagy hosszabbíthat], illetve [else]. S2 és S3 közvetlenül a kilépéshez (célkör) vezet, S4 és D3 else ága S5-be fut, majd S5 a kilépésbe. Az e1–e12 élek szaggatottak, M = 12 − 10 + 2 = 4. Alatta a T1–T5 tesztek bemenete, D1–D3 kimenete és bejárt élei, valamint a lefedettség összefoglalása.",
+  "alt": "Belépési ponttól (teli kör) S1, majd a D1, D2, D3 döntés (rombusz) jön; a döntési éleken őrfeltétel áll, például [nem aktív], [napok ≤ 3 vagy hosszabbíthat], illetve [else]. D3 else ága és S4 egy kis összefutási rombuszban (M1) találkozik, onnan S5 következik; S5, S3 és S2 egy második összefutásba (M2) fut, abból vezet él a kilépésbe (célkör). Az e1–e14 élek szaggatottak, M = 14 − 12 + 2 = 4. Alatta a T1–T5 tesztek bemenete, D1–D3 kimenete és bejárt élei, valamint a lefedettség összefoglalása.",
   "mime": "image/png",
   "width": 1100,
-  "height": 1070
+  "height": 1150
  },
  "szoftvertechnologia-teszteles-18-a-vezerlesifolyam-alapu-lefedettsegi": {
   "src": "media/szoftvertechnologia-teszteles-18-a-vezerlesifolyam-alapu-lefedettsegi.png",
@@ -1679,10 +1679,10 @@
  },
  "szoftvertechnologia-melyito-35b-hibak-fazis-szerint": {
   "src": "media/szoftvertechnologia-melyito-35b-hibak-fazis-szerint.png",
-  "alt": "Öt sor (Requirements, Design, Code, Test verification, Operation monitoring) és hat oszlop (Requirements, Design, Implementation, UT/IT, System Tests, Operation) mozaiktáblája. A nem üres cellákban sáv mutatja a Major, Minor és Comment hibák arányát, alatta a százalékok; a többi cella „nincs hiba”. A Test verification × Implementation cellában a súlyos hibák aránya 76%. Alatta a három hibaosztály összesített sávja.",
+  "alt": "Öt sor (Requirements, Design, Code, Test verification, Operation monitoring) és hat oszlop (Requirements, Design, Implementation, UT/IT, System Tests, Operation) mozaikdiagramja. A nem üres cellákat teljes szélességben piros (Major), lila (Minor) és zöld (Comment) sávok töltik ki a hibák arányában, alattuk a mért százalékok; feltűnő a Test verification × Implementation cella 76% súlyos hibával. A jobb felső, a dián felugró ablakkal takart rész szaggatott kerettel jelölt, alatta a Barchart(Classification) jelmagyarázat: a Minor a leggyakoribb, a Major a legritkább.",
   "mime": "image/png",
-  "width": 1060,
-  "height": 820
+  "width": 1058,
+  "height": 1048
  },
  "adatbazisok-blokkos-join-pszeudokod": {
   "src": "media/adatbazisok-blokkos-join-pszeudokod.png",
@@ -1697,5 +1697,26 @@
   "mime": "image/png",
   "width": 1010,
   "height": 480
+ },
+ "szoftvertechnologia-atlasz-21-kiertekeles": {
+  "src": "media/szoftvertechnologia-atlasz-21-kiertekeles.png",
+  "alt": "Tevékenységdiagram: a kezdőpontból az A felülbírálás vizsgálata indul, a döntési rombuszból [A igaz] ágon engedélyezés következik, B és C kimarad. [A hamis] ágon az aktív fiók (B) vizsgálata jön; [B hamis] esetén elutasítás, C kimarad, [B igaz] esetén az érvényes oktatás (C) dönt: [C igaz] engedélyez, [C hamis] elutasít. Minden eredmény után záró csomópont áll.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 740
+ },
+ "szoftvertechnologia-melyito-38-visszaallitas": {
+  "src": "media/szoftvertechnologia-melyito-38-visszaallitas.png",
+  "alt": "Tevékenységdiagram: az azonosítás (V4 csomag, S5 séma, konfiguráció revíziója, új adatok típusai) után a V4 olvasási és írási kompatibilitási próbája következik S5 sémával, elkülönített szintetikus mintán. A döntésből [sikeres] ágon jóváhagyás, a V4 telepítése és füstteszt (foglalás és lemondás) jön, [sikertelen] ágon a javító kiadás vagy a jóváhagyott séma-visszaállítás mérlegelése. Jegyzet jelzi, hogy az új adatokat mindkét úton megőrizzük, és hogy az S4 mentés megléte önmagában kevés.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 790
+ },
+ "adatbazisok-blokkos-join-tobbpuffer": {
+  "src": "media/adatbazisok-blokkos-join-tobbpuffer.png",
+  "alt": "Tizenkét pufferlap egy sorban: az első tíz (M − 2) az r külső reláció aktuális adagja, a 11. az s belső reláció egy lapja, a 12. a kimenet. Alatta r = R, b_r = 120 és s = S, b_s = 80 mellett a költség b_r + ⌈b_r / (M − 2)⌉ · b_s = 120 + 12 · 80 = 1 080 I/O. Egylapos adaggal ugyanez a jegyzet b_r + b_r · b_s képlete.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 330
  }
 }

@@ -856,9 +856,9 @@ foglalható(aktív, napok, hosszabbíthat):
     vissza eredmény                                    # S5
 ```
 
-Az utasításlefedettség nevezője az öt megjelölt S-utasítás. A döntési kimenetekhez döntésenként két kimenet tartozik, így a nevező 6. A rövidzáras részkifejezéseket itt egy-egy döntéssé vonjuk össze. Az egyszerűsített vezérlési gráfnak 10 csomópontja (belépés, S1, D1, S2, D2, S3, D3, S4, S5, kilépés) és 12 éle van, így a ciklomatikus szám 12 − 10 + 2 = 4, ami egyezik a döntések száma + 1 értékkel.
+Az utasításlefedettség nevezője az öt megjelölt S-utasítás. A döntési kimenetekhez döntésenként két kimenet tartozik, így a nevező 6. A rövidzáras részkifejezéseket itt egy-egy döntéssé vonjuk össze. A vezérlési gráfnak 12 csomópontja (belépés, S1, D1, S2, D2, S3, D3, S4, S5, kilépés és a két összefutás) és 14 éle van, így a ciklomatikus szám 14 − 12 + 2 = 4, ami egyezik a döntések száma + 1 értékkel.
 
-<Figure assetId="szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12" caption="17. ábra. A kölcsönzési szabály vezérlési gráfja 10 csomóponttal és 12 éllel, őrfeltételekkel és a tesztek döntési kimeneteivel. Saját ábra." />
+<Figure assetId="szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12" caption="17. ábra. A kölcsönzési szabály vezérlési gráfja 12 csomóponttal és 14 éllel, két összefutási csomóponttal, őrfeltételekkel és a tesztek bejárt éleivel. Saját ábra." />
 
 | Teszt | Bemenet (aktív, napok, hosszabbíthat) | Elvárt | D1 / D2 / D3 |
 | --- | --- | --- | --- |
@@ -869,7 +869,7 @@ Az utasításlefedettség nevezője az öt megjelölt S-utasítás. A döntési 
 | T5 | (igaz, 4, igaz) | OK | H / H / I |
 
 - **T1 egyedül:** S1, S4 és S5 fut le, az utasításlefedettség 3/5 = 60%. A három érintett döntési kimenet (D1 hamis, D2 hamis, D3 igaz) 3/6 = 50%.
-- **T1 + T2 + T3:** mind az öt utasítás lefut, az utasításlefedettség 100%. A döntési kimenetek közül öt szerepel, a D3 hamis hiányzik, mert csak az OK-t eredményező út ment át D3-on: 5/6 ≈ 83,3%. A 12 élből 11-et bejártunk (11/12 ≈ 91,7%), csak a D3 hamis → S5 él hiányzik.
+- **T1 + T2 + T3:** mind az öt utasítás lefut, az utasításlefedettség 100%. A döntési kimenetek közül öt szerepel, a D3 hamis hiányzik, mert csak az OK-t eredményező út ment át D3-on: 5/6 ≈ 83,3%. A 14 élből 13-at bejártunk (13/14 ≈ 92,9%), csak a D3 hamis kimenetéből az összefutásba vezető él hiányzik.
 - **T4 hozzáadásával** a D3 hamis kimenete is lefut, mindhárom mérték 100%. A T1–T4 készlet egyben a négy bázisutat is bejárja.
 - **T5** a hosszabbítási jogosultság működését ellenőrzi, és ugyanazt az egyszerűsített utat járja be, mint T1, így lefedettséget nem növel, de a D3 második feltételét igazra állítja.
 
