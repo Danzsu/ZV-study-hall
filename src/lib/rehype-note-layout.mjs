@@ -4,6 +4,10 @@
 // 2. A code block is paired with the paragraphs that introduce it and the <Reveal> that explains it,
 //    so the code and its explanation sit side by side. Inside an <ExamExample> the solution stays
 //    out of the pair: it is drawn as a strip under the exam box.
+// 3. On topic pages the chapter-end check folds into a <details>, and the topic's own glossary
+//    (<TopicGlossary>) goes right before the last one, or at the end when a topic has none.
+
+import path from 'node:path'
 
 const MAX_INTRO_PARAGRAPHS = 3
 
@@ -68,6 +72,44 @@ function walk(node, inExam) {
   if (node.type === 'root' || node.type === 'mdxJsxFlowElement') pairCodeBlocks(node, childInExam)
 }
 
+const CHAPTER_CHECK = /^(Fejezetvégi önellenőrzés|Önellenőrzés megoldással)$/i
+
+function attribute(name, value) {
+  return { type: 'mdxJsxAttribute', name, value }
+}
+
+function foldChapterChecks(tree, file) {
+  const filePath = file.path ?? file.history?.[0]
+  if (!filePath) return
+  const topic = path.basename(filePath, path.extname(filePath))
+  if (topic.startsWith('_')) return
+  const subject = path.basename(path.dirname(filePath))
+  const glossary = { type: 'mdxJsxFlowElement', name: 'TopicGlossary', attributes: [attribute('subject', subject), attribute('topic', topic)], children: [] }
+
+  const children = tree.children
+  const checkStarts = children.flatMap((node, index) => (isElement(node, 'h2') && CHAPTER_CHECK.test(textOf(node).trim()) ? [index] : []))
+  if (!checkStarts.length) { children.push(glossary); return }
+
+  const result = []
+  let index = 0
+  while (index < children.length) {
+    if (!checkStarts.includes(index)) { result.push(children[index++]); continue }
+    const heading = children[index++]
+    const body = []
+    // The check ends at the next section or at the topic's source list, which stays unfolded.
+    while (index < children.length && !isElement(children[index], 'h2') && !isComponent(children[index], 'Sources')) body.push(children[index++])
+    if (checkStarts.at(-1) === children.indexOf(heading)) result.push(glossary)
+    result.push({
+      type: 'element', tagName: 'details', properties: { className: ['chapter-check'] },
+      children: [{ type: 'element', tagName: 'summary', properties: {}, children: [heading] }, div('chapter-check-body', body)],
+    })
+  }
+  tree.children = result
+}
+
 export default function rehypeNoteLayout() {
-  return tree => walk(tree, false)
+  return (tree, file) => {
+    walk(tree, false)
+    foldChapterChecks(tree, file)
+  }
 }

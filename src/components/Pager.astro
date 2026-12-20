@@ -1,7 +1,10 @@
 ---
 import { topicHref, withBase, type Subject } from '../lib/site'
 const { subject, current } = Astro.props as { subject: Subject; current: string }
-const order = [{ slug: 'index', n: '00', title: 'Bevezető' }, ...subject.topics, { slug: 'fogalomtar', n: 'Aa', title: 'Fogalomtár' }]
+const order = [
+  { slug: 'index', n: '00', title: 'Bevezető' }, ...subject.topics, { slug: 'fogalomtar', n: 'Aa', title: 'Fogalomtár' },
+  ...(subject.hasGlossaryAppendix ? [{ slug: 'definiciok', n: 'Df', title: 'Kidolgozott definíciók' }] : []),
+]
 const i = order.findIndex(t => t.slug === current)
 const href = (slug: string) => (slug === 'index' ? withBase(`${subject.slug}/`) : topicHref(subject.slug, slug))
 const prev = order[i - 1]

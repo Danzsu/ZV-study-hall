@@ -19,14 +19,14 @@ A `pnpm-workspace.yaml` 7 napos minimális kiadási kort ír elő minden függő
 
 | Hely | Tartalom |
 | --- | --- |
-| `src/content/<tárgy>/<témakör>.mdx` | A témakörök jegyzetei. `_intro.mdx` a tárgy bevezetője (vizsgahatár, tanulási tanácsok – ezek mindig ide kerülnek), `_glossary-appendix.mdx` opcionális kiegészítő. |
+| `src/content/<tárgy>/<témakör>.mdx` | A témakörök jegyzetei. `_intro.mdx` a tárgy bevezetője (vizsgahatár, tanulási tanácsok – ezek mindig ide kerülnek), `_glossary-appendix.mdx` opcionális: a „Kidolgozott definíciók” külön oldala (`/<tárgy>/definiciok/`), a Fogalomtár után. |
 | `src/data/` | `subjects.json` (tárgyak, témakörök sorrendje), `<tárgy>/glossary.json` (fogalomtár), `<tárgy>/sources.json`, `assets.json`, `lessons.json` |
 | `src/pages/` | Kezdőlap, tárgy-bevezető, témakör-oldal, fogalomtár |
 | `src/components/mdx/` | A jegyzetekben import nélkül használható elemek (`Callout`, `Reveal`, `Figure`, `Diagram`, `FrameSequence`…) |
 | `src/zv/` | Az interaktív laborok (React-szigetek, `client:visible`) |
 | `src/lib/rehype-terms.mjs` | A fogalomtár kifejezéseinek automatikus jelölése a jegyzetekben (első előfordulás kiemelve, hover-definíció) |
-| `src/lib/rehype-note-layout.mjs` | A szövegközi forrásjelölések eltávolítása (a források a témakör végén, összecsukva jelennek meg), illetve a kódblokkok párosítása a magyarázatukkal |
-| `src/scripts/` | Kliensoldali viselkedés: téma, pomodoro (fejléc jobb sarka), JR.Kazeaze kabala és emlékeztetők (`companion.ts`), egyedi vízszintes görgetősávok (`scrollers.ts`), tartalomjegyzék, kereső, scroll story, Mermaid |
+| `src/lib/rehype-note-layout.mjs` | A szövegközi forrásjelölések eltávolítása (a források a témakör végén, összecsukva jelennek meg), a kódblokkok párosítása a magyarázatukkal, illetve a „Fejezetvégi önellenőrzés” összecsukása; elé kerül a témakör saját fogalomtára (`TopicGlossary`, a `glossary.json` `topic`/`also` mezői alapján) |
+| `src/scripts/` | Kliensoldali viselkedés: téma, pomodoro (fejléc jobb sarka), JR.Kazeaze kabala és emlékeztetők (`companion.ts`), egyedi vízszintes görgetősávok (`scrollers.ts`), tartalomjegyzék, kereső, scroll story, Mermaid, ábranagyítás felugró ablakban (`figure-zoom.ts`) |
 | `public/` | Pixel-art hátterek a ZV Hub-ból (`lands/`, a témakörök fejlécei sorban váltják egymást), a kabala sprite-jai (`companion/`), a jegyzetek képei (`media/`) |
 | `design-preview/` | Az elfogadott statikus design-előnézet, referenciának |
 

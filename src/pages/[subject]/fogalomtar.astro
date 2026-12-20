@@ -4,8 +4,7 @@ import Pager from '../../components/Pager.astro'
 import Hero from '../../components/Hero.astro'
 import Icon from '../../components/Icon.astro'
 import GlossaryData from '../../components/GlossaryData.astro'
-import { mdxComponents } from '../../components/mdx'
-import { glossaryOf, noteModule } from '../../lib/content'
+import { glossaryOf } from '../../lib/content'
 import { inlineMath } from '../../lib/inline-math'
 import { SUBJECTS, subjectArt, topicHref, withBase } from '../../lib/site'
 
@@ -15,12 +14,10 @@ export function getStaticPaths() {
 
 const { subject } = Astro.props
 const entries = glossaryOf(subject.slug)
-const appendix = subject.hasGlossaryAppendix ? noteModule(subject.slug, '_glossary-appendix') : undefined
-const Appendix = appendix?.default
 
 const collator = new Intl.Collator('hu', { sensitivity: 'base' })
 const sorted = [...entries].sort((a, b) => collator.compare(a.term, b.term))
-const toc = Appendix ? [{ id: 'kidolgozott-definiciok', text: 'Kidolgozott definíciók' }] : []
+const toc: { id: string; text: string }[] = []
 const occurrence = (o: { topic: string; n: string; topicTitle: string; anchor: string | null }) =>
   ({ href: `${topicHref(subject.slug, o.topic)}${o.anchor ? `#${o.anchor}` : ''}`, label: `${o.n} › ${o.topicTitle}` })
 ---
@@ -58,12 +55,6 @@ const occurrence = (o: { topic: string; n: string; topicTitle: string; anchor: s
       })}
     </dl>
 
-    {Appendix && (
-      <section class="glossary-appendix">
-        <h2 id="kidolgozott-definiciok"><span class="badge">Aa</span>Kidolgozott definíciók</h2>
-        <Appendix components={mdxComponents} />
-      </section>
-    )}
     <Pager subject={subject} current="fogalomtar" />
   </article>
   <GlossaryData subject={subject.slug} />
