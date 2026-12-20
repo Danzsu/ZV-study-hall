@@ -1,6 +1,6 @@
 # Ábrajegyzék – Adatbázisok
 
-Az Adatbázisok ábrái a tankönyv (Gajdos Sándor: Adatbázisok, 2019) ábráit adják vissza. A tartalom (feliratok, értékek, nyilak, elrendezés) a könyvével egyezik, csak a stílus egységes. Saját példás ábra nincs; ahol a tankönyvnek nincs ábrája, ott a példát szöveg vagy táblázat adja.
+Az Adatbázisok ábrái a tankönyv (Gajdos Sándor: Adatbázisok, 2019) ábráit adják vissza. A tartalom (feliratok, értékek, nyilak, elrendezés) a könyvével egyezik, csak a stílus egységes. Egyetlen saját ábra maradt, a 11c (a lap M = 12 pufferlapos példája); máshol, ahol a tankönyvnek nincs ábrája, a példát szöveg vagy táblázat adja.
 
 Az SVG-források a [`abra-svg/adatbazisok/`](abra-svg/adatbazisok/), a hivatkozott könyvoldalak képei az [`abra-forrasok/adatbazisok/`](abra-forrasok/adatbazisok/) mappában vannak, `gajdos2019-p<oldal>.png` néven. Az oldalszám a nyomtatott oldalszám, ami a PDF-ben a következő oldal.
 
@@ -19,7 +19,11 @@ Az SVG-források a [`abra-svg/adatbazisok/`](abra-svg/adatbazisok/), a hivatkozo
 | 2f | `adatbazisok-invertalt-allomany` | 3.11. Invertált állomány logikai mutatókkal | `gajdos2019-p37.png` |
 | 3a | `adatbazisok-er-jeloles` | 4.1., 4.2., 4.4., 4.5. ER-jelölések | `gajdos2019-p44.png` … `-p47.png` |
 | 3b | `adatbazisok-er-diagram-pelda` | 4.3. ER-diagram (KIRENDELTSÉG–DOLGOZIK–ALKALMAZOTT) | `gajdos2019-p46.png` |
-| 7–10 | `adatbazisok-rekordlap-tomorites`, `-hash-kosarlanc`, `-ritka-index-hasitas`, `-suru-index-mutatoi` | a másik ág rajzolja (tankönyvi párjuk: 3.1–3.2., 3.3., 3.5., 3.9.) | – |
+| 7 | `adatbazisok-rekordlap-tomorites` | 3.1–3.2. blokk- és rekordszerkezet, a lap tömörítési példájával | `gajdos2019-p23.png` |
+| 8 | `adatbazisok-hash-kosarlanc` | 3.3. vödrös hash-szervezés | – |
+| 9a | `adatbazisok-ritka-index-szervezes` | 3.5. ritka index szervezés | – |
+| 9b | `adatbazisok-ritka-index-hasitas` | B*-fa a 42 beszúrása előtt és után | – |
+| 10 | `adatbazisok-suru-index-mutatoi` | 3.9. sűrű index | – |
 
 ## 02 Relációk, sématervezés és normálformák (`relaciok`)
 
@@ -42,6 +46,11 @@ Az SVG-források a [`abra-svg/adatbazisok/`](abra-svg/adatbazisok/), a hivatkozo
 | 6e | `adatbazisok-adategyseg-hierarchia` | 10.5. Az adategységek hierarchiája | `gajdos2019-p181.png` |
 | 6f | `adatbazisok-redo-protokoll-idovonal` | 189. o. redo protokoll példa | `gajdos2019-p189.png` |
 | 6g | `adatbazisok-idobelyeg-ellenorzes` | 10.6. Lavina megelőzése időbélyegekkel | `gajdos2019-p196.png` |
-| 11–12 | `adatbazisok-blokkos-join-pufferek`, `-idobelyeg-verziok` | a másik ág rajzolja (tankönyvi párjuk: 6.4. pszeudokód, 197. o. MVCC-példa) | – |
+| 11a | `adatbazisok-blokkos-join-pufferek` | blokkalapú nested loop join, blokkpárok bejárása | – |
+| 11b | `adatbazisok-blokkos-join-pszeudokod` | 6.4. a BNL join pszeudokódja | – |
+| 11c | `adatbazisok-blokkos-join-tobbpuffer` | saját ábra: a lap M = 12 pufferlapos példája | – |
+| 12 | `adatbazisok-idobelyeg-verziok` | 197. o. MVCC-példa, verzióválasztás | – |
 
-A 6.3. és 6.4. ábra (NL és BNL join pszeudokódja) kódblokként szerepel. A tankönyvi táblázatos példák (relációalgebra, normalizálás, ütemezések, MVCC) markdown-táblázatok a szövegben.
+A 6.3. ábra (NL join pszeudokódja) kódblokként szerepel. A tankönyvi táblázatos példák (relációalgebra, normalizálás, ütemezések, MVCC) markdown-táblázatok a szövegben.
+
+A 7–12. ábrákat a `claude/szofttech-content-ee72bb` ág rajzolta újra; a forrásoldal-képeik ott vannak, ahol az az ág elhelyezte őket.
