@@ -1,0 +1,55 @@
+/* Shared visuals of the C# and UI-thread labs: a code listing, labelled slots, and an invocation list. */
+.figure { margin: 0; min-width: 0; display: grid; gap: .65rem; }
+.figure figcaption { font-weight: 700; }
+.code { margin: 0; padding: .4rem 0; list-style: none; border: 1px solid var(--control-border); background: var(--code-bg); font-family: var(--mono); font-size: .88rem; }
+.code li { padding: .15rem .6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code li[aria-current='step'] { background: var(--wash); box-shadow: inset 3px 0 var(--accent); font-weight: 700; }
+.code li[data-done] { color: var(--muted); }
+.line { margin: 0; padding: .45rem .6rem; border: 1px solid var(--control-border); background: var(--code-bg); font-family: var(--mono); font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.line small { display: block; font-family: var(--body); color: var(--muted); margin-bottom: .15rem; }
+
+.path { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .45rem; }
+.slot { display: grid; align-content: start; gap: .15rem; padding: .5rem .6rem; border: 1px solid var(--control-border); background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
+.slot small { color: var(--muted); }
+.slot b { font-family: var(--mono); font-weight: 650; }
+.slot[data-state='active'] { border-inline-start: .3rem solid var(--accent); background: var(--wash); }
+.slot[data-state='changed'] { border-inline-start: .3rem solid var(--success); }
+.slot[data-state='error'] { border-inline-start: .3rem solid var(--alert); }
+.slot[data-state='error'] b { color: var(--alert); }
+.slot[data-state='idle'] b { color: var(--muted); }
+
+.list { display: flex; flex-wrap: wrap; gap: .45rem; margin: 0; padding: 0; list-style: none; min-height: 4.2rem; }
+.list li { display: grid; gap: .1rem; min-width: 9rem; padding: .45rem .6rem; border: 1px solid var(--control-border); background: var(--surface); counter-increment: entry; }
+.list li::before { content: counter(entry) '.'; color: var(--muted); font-size: .8rem; }
+.list li small { color: var(--muted); }
+.list li span { font-family: var(--mono); }
+.list li[data-state='called'] { background: var(--wash); }
+.list li[data-state='calling'] { border-inline-start: .3rem solid var(--accent); background: var(--wash); font-weight: 700; }
+.list li[data-state='failed'] { border-inline-start: .3rem solid var(--alert); }
+.list li[data-state='failed'] span { color: var(--alert); }
+.list li[data-state='skipped'] { opacity: .55; border-style: dashed; }
+.empty { color: var(--muted); font-style: italic; align-self: center; }
+
+.verdict { padding: .4rem .6rem; border-inline-start: .3rem solid var(--success); background: var(--surface-2); }
+.verdict[data-bad] { border-inline-start-color: var(--alert); }
+
+.lanes { display: grid; gap: .45rem; }
+.lane { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .5rem; align-items: center; padding: .45rem .6rem; border: 1px solid var(--control-border); background: var(--surface); }
+.lane small { color: var(--muted); }
+.lane b { font-family: var(--mono); font-weight: 650; overflow-wrap: anywhere; }
+.lane[data-busy] { border-inline-start: .3rem solid var(--accent); background: var(--wash); }
+.lane[data-stuck] { border-inline-start: .3rem solid var(--alert); }
+.queue { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.queue li { padding: .15rem .5rem; border: 1px dashed var(--control-border); background: var(--surface-2); font-size: .9rem; }
+.window { display: flex; justify-content: space-between; gap: .5rem; padding: .4rem .6rem; border: 1px solid var(--control-border); background: var(--surface-2); }
+.window[data-frozen] { border-color: var(--alert); color: var(--alert); font-weight: 700; }
+
+/* Full motion overrides the system setting; reduced motion gets a short fade, without travel. */
+:global(:root:not([data-motion='off'], [data-motion='reduced'])) :is(.list li[data-state='calling'], .slot[data-state='active'], .queue li) { animation: arrive .3s ease-out; }
+:global(:root[data-motion='reduced']) :is(.list li[data-state='calling'], .slot[data-state='active'], .queue li) { animation: fade var(--motion-enter) ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  :global(:root:not([data-motion='full'], [data-motion='off'])) :is(.list li[data-state='calling'], .slot[data-state='active'], .queue li) { animation: fade var(--motion-enter) ease-out; }
+}
+@keyframes arrive { from { transform: translateY(-.3rem); opacity: .4; } }
+@keyframes fade { from { opacity: .35; } }
+@media (max-width: 36rem) { .lane { grid-template-columns: minmax(0, 1fr); } }
