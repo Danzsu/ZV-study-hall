@@ -8,7 +8,7 @@
 .line { margin: 0; padding: .45rem .6rem; border: 1px solid var(--control-border); background: var(--code-bg); font-family: var(--mono); font-size: .88rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .line small { display: block; font-family: var(--body); color: var(--muted); margin-bottom: .15rem; }
 
-.path { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .45rem; }
+.path { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: .45rem; }
 .slot { display: grid; align-content: start; gap: .15rem; padding: .5rem .6rem; border: 1px solid var(--control-border); background: var(--surface); min-width: 0; overflow-wrap: anywhere; }
 .slot small { color: var(--muted); }
 .slot b { font-family: var(--mono); font-weight: 650; }
