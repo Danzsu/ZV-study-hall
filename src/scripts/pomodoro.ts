@@ -5,9 +5,11 @@ import { showCard } from './companion'
 type Phase = 'focus' | 'short' | 'long'
 type Timer = { phase: Phase; round: number; duration: number; end: number; left: number }
 type Minutes = Record<Phase, number>
+type Sound = { sound: number; volume: number }
 
-const STORAGE = { timer: 'zv-pomo-timer', minutes: 'zv-pomo-minutes' }
+const STORAGE = { timer: 'zv-pomo-timer', minutes: 'zv-pomo-minutes', sound: 'zv-pomo-sound' }
 const DEFAULT_MINUTES: Minutes = { focus: 25, short: 5, long: 10 }
+const DEFAULT_SOUND: Sound = { sound: 0, volume: 35 }
 const PHASE_NAME: Record<Phase, string> = { focus: 'Fókusz', short: 'Rövid szünet', long: 'Hosszú szünet' }
 const MINUTE = 60_000
 
@@ -16,11 +18,15 @@ const panel = document.getElementById('pomo-panel') as HTMLElement
 const playButton = document.getElementById('pomo-play') as HTMLButtonElement
 const resetButton = document.getElementById('pomo-reset') as HTMLButtonElement
 const minuteInputs = [...panel.querySelectorAll<HTMLInputElement>('[data-minutes]')]
+const soundSelect = document.getElementById('pomo-sound') as HTMLSelectElement
+const volumeInput = document.getElementById('pomo-volume') as HTMLInputElement
+const volumeValue = document.getElementById('pomo-volume-value') as HTMLOutputElement
 
 function readJson<T>(key: string, fallback: T): T {
   try { return JSON.parse(localStorage.getItem(key) ?? 'null') ?? fallback } catch { return fallback }
 }
 const readMinutes = (): Minutes => ({ ...DEFAULT_MINUTES, ...readJson<Partial<Minutes>>(STORAGE.minutes, {}) })
+const readSound = (): Sound => ({ ...DEFAULT_SOUND, ...readJson<Partial<Sound>>(STORAGE.sound, {}) })
 const readTimer = () => readJson<Timer | null>(STORAGE.timer, null)
 function saveTimer(timer: Timer | null) {
   if (timer) localStorage.setItem(STORAGE.timer, JSON.stringify(timer))
@@ -43,26 +49,37 @@ function advance(timer: Timer, now: number): Timer {
   return { phase, round, duration, end, left: duration }
 }
 
+// Sounds are synthesised, so no audio files ship: arcade arpeggio, glittery chime (from ZV Hub) and a two-note bell.
+const SOUNDS: { wave: OscillatorType; notes: number[]; gap: number; length: number }[] = [
+  { wave: 'square', notes: [523, 659, 784, 1047], gap: 0.1, length: 0.12 },
+  { wave: 'sine', notes: [784, 988, 1175, 1568], gap: 0.09, length: 0.46 },
+  { wave: 'sine', notes: [659, 988], gap: 0.21, length: 0.8 },
+]
 let audio: AudioContext | undefined
-function playArcade() {
-  audio ??= new AudioContext()
-  const start = audio.currentTime
-  for (const [frequency, at, length] of [[523, 0, 0.09], [659, 0.1, 0.09], [784, 0.2, 0.09], [1047, 0.3, 0.22]]) {
-    const oscillator = audio.createOscillator()
-    const gain = audio.createGain()
-    oscillator.type = 'square'
+function playSound({ sound, volume }: Sound = readSound()) {
+  if (!volume) return
+  try { audio ??= new AudioContext() } catch { return }
+  if (audio.state === 'suspended') void audio.resume().catch(() => {})
+  const { wave, notes, gap, length } = SOUNDS[sound] ?? SOUNDS[0]
+  // Square waves sound much louder than sines at the same gain.
+  const peak = (volume / 100) * (wave === 'square' ? 0.08 : 0.2)
+  notes.forEach((frequency, index) => {
+    const at = audio!.currentTime + index * gap
+    const oscillator = audio!.createOscillator()
+    const gain = audio!.createGain()
+    oscillator.type = wave
     oscillator.frequency.value = frequency
-    gain.gain.setValueAtTime(0.0001, start + at)
-    gain.gain.exponentialRampToValueAtTime(0.05, start + at + 0.02)
-    gain.gain.exponentialRampToValueAtTime(0.0001, start + at + length)
-    oscillator.connect(gain).connect(audio.destination)
-    oscillator.start(start + at)
-    oscillator.stop(start + at + length + 0.05)
-  }
+    gain.gain.setValueAtTime(0.0001, at)
+    gain.gain.exponentialRampToValueAtTime(peak, at + 0.015)
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length)
+    oscillator.connect(gain).connect(audio!.destination)
+    oscillator.start(at)
+    oscillator.stop(at + length + 0.05)
+  })
 }
 
 function announce(timer: Timer) {
-  playArcade()
+  playSound()
   if (timer.phase === 'focus') {
     showCard({ scene: 'read', kind: 'timer', title: 'Vége a szünetnek!', text: `Indul a ${timer.round}. fókuszkör.` })
   } else {
@@ -149,8 +166,27 @@ for (const input of minuteInputs) {
   })
 }
 
+function renderSound() {
+  const { sound, volume } = readSound()
+  soundSelect.value = String(sound)
+  volumeInput.value = String(volume)
+  volumeValue.value = volume ? `${volume}%` : 'Néma'
+}
+function saveSound(change: Partial<Sound>) {
+  localStorage.setItem(STORAGE.sound, JSON.stringify({ ...readSound(), ...change }))
+  renderSound()
+}
+soundSelect.addEventListener('change', () => { saveSound({ sound: Number(soundSelect.value) }); playSound() })
+volumeInput.addEventListener('input', () => saveSound({ volume: volumeInput.valueAsNumber }))
+volumeInput.addEventListener('change', () => playSound())
+document.getElementById('pomo-sound-test')?.addEventListener('click', () => playSound())
+renderSound()
+
 // The companion's "5 perc szünet" also pauses a running focus round.
 addEventListener('zv-break', () => { if (readTimer()?.end) toggle() })
-addEventListener('storage', event => { if (event.key === STORAGE.timer || event.key === STORAGE.minutes) render() })
+addEventListener('storage', event => {
+  if (event.key === STORAGE.timer || event.key === STORAGE.minutes) render()
+  if (event.key === STORAGE.sound) renderSound()
+})
 setInterval(tick, 1000)
 tick()

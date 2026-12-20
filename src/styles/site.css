@@ -41,7 +41,8 @@
   --motion-enter: 210ms;
   --topbar-h: 58px;
   --sidebar-w: 300px;
-  --col: 880px;
+  /* Reading column: 880px on laptops, growing on wide monitors up to about 1.4x. */
+  --col: clamp(880px, 46vw, 1240px);
   --sheet-pad: clamp(1.1rem, 3vw, 2.5rem);
   --sheet-w: calc(var(--col) + 2 * var(--sheet-pad));
   --page: light-dark(#d3e6fb, #0b0d21);
@@ -97,7 +98,7 @@ img { max-width: 100%; display: block; }
 }
 .topbar-lead { display: flex; align-items: center; gap: .6rem; min-width: 0; }
 .topbar-center { display: flex; align-items: center; gap: .5rem; }
-.topbar-end { display: flex; justify-content: flex-end; }
+.topbar-end { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); text-decoration: none; white-space: nowrap; }
 .brand-mark {
   width: 30px; height: 30px; display: grid; place-items: center;
@@ -676,6 +677,12 @@ astro-island > .lab { margin: 2.6rem 0 2rem; padding: 1.2rem 0 0; border-top: 2p
 .pomo-fields label { display: grid; gap: .2rem; font-size: .74rem; color: var(--muted); }
 .pomo-fields input { width: 100%; height: 34px; padding: 0 .45rem; border: 2px solid var(--control-border); border-radius: 3px; background: var(--surface-2); color: var(--text); font: 1rem var(--display); }
 .pomo-settings p { margin: .45rem 0 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+.pomo-sound { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: .45rem; align-items: end; margin-top: .75rem; }
+.pomo-sound label { display: grid; gap: .2rem; font-size: .74rem; color: var(--muted); }
+.pomo-sound select { height: 34px; padding: 0 .4rem; border: 2px solid var(--control-border); border-radius: 3px; background: var(--surface-2); color: var(--text); font: .85rem var(--body); }
+.pomo-sound .pomo-volume { grid-template-columns: 1fr auto; }
+.pomo-volume output { color: var(--text); font-variant-numeric: tabular-nums; }
+.pomo-volume input { grid-column: 1 / -1; width: 100%; height: 34px; margin: 0; accent-color: var(--action); }
 
 .switch { appearance: none; flex: none; width: 38px; height: 22px; border: 2px solid var(--control-border); border-radius: 3px; background: var(--wash); position: relative; cursor: pointer; }
 .switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: var(--control-border); border-radius: 1px; transition: left .12s; }

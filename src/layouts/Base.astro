@@ -12,11 +12,14 @@ const phases = [
   { id: 'short', label: 'Rövid szünet', icon: 'cup' },
   { id: 'long', label: 'Hosszú szünet', icon: 'bed' },
 ]
+const sounds = ['Árkád', 'Csillám', 'Harang']
 const reminderOptions = [
   { key: 'water', label: 'Ivás 20 percenként' },
   { key: 'rest', label: 'Pihenő óránként' },
   { key: 'enabled', label: 'JR.Kazeaze bekapcsolva' },
 ]
+// The theme toggle sits beside the search; pages without one (the landing) keep it in the right corner.
+const hasSearch = Astro.slots.has('search')
 const companion = (name: string) => withBase(`companion/${name}`)
 ---
 <!DOCTYPE html>
@@ -41,11 +44,10 @@ const companion = (name: string) => withBase(`companion/${name}`)
     </div>
     <div class="topbar-center">
       <slot name="search" />
-      <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása">
-        <Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" />
-      </button>
+      {hasSearch && <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása"><Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" /></button>}
     </div>
     <div class="topbar-end">
+      {!hasSearch && <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása"><Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" /></button>}
       <button class="pomo-widget" id="pomo-toggle" type="button" aria-label="Pomodoro" aria-expanded="false" aria-controls="pomo-panel">
         <Icon name="tomato" class="pomo-idle-icon" />
         <span class="pomo-live" aria-hidden="true">
@@ -82,13 +84,22 @@ const companion = (name: string) => withBase(`companion/${name}`)
     </div>
     <div class="pomo-bar" id="pomo-bar"><i></i></div>
     <details class="pomo-settings">
-      <summary><Icon name="gear" stroke={2.2} />Időtartamok</summary>
+      <summary><Icon name="gear" stroke={2.2} />Beállítások</summary>
       <div class="pomo-fields">
         {phases.map(p => (
           <label>{p.label}<input type="number" min="1" max="180" step="1" inputmode="numeric" data-minutes={p.id}></label>
         ))}
       </div>
       <p>Perc. Minden negyedik fókuszkör után hosszú szünet jön.</p>
+      <div class="pomo-sound">
+        <label>Hang
+          <select id="pomo-sound">{sounds.map((sound, index) => <option value={index}>{sound}</option>)}</select>
+        </label>
+        <label class="pomo-volume">Hangerő <output id="pomo-volume-value">35%</output>
+          <input id="pomo-volume" type="range" min="0" max="100" step="5">
+        </label>
+        <button class="pomo-icon-btn" id="pomo-sound-test" type="button" aria-label="Hang kipróbálása" title="Hang kipróbálása"><Icon name="volume" stroke={2.2} /></button>
+      </div>
     </details>
   </div>
 
