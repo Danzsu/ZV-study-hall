@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="590" viewBox="0 0 980 590">
+<rect width="980" height="590" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<ellipse cx="393" cy="329" rx="359" ry="225" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="386" cy="372" rx="299" ry="164" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="395" cy="415" rx="122" ry="81" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/>
+<ellipse cx="416" cy="413" rx="122" ry="71" fill="#FFF3D9" stroke="#1F3146" stroke-width="2.5"/>
+<ellipse cx="395" cy="415" rx="122" ry="81" fill="none" stroke="#1D6365" stroke-width="1.5" stroke-dasharray="7 5"/>
+<g text-anchor="middle">
+<text x="654" y="56" font-size="20">Rest of the world</text>
+<text x="654" y="78" font-size="16">(a világ többi része)</text>
+<text x="526" y="178" font-size="20">Application domain</text>
+<text x="526" y="198" font-size="16">(alkalmazási terület)</text>
+<text x="447" y="285" font-size="20">Context</text>
+<text x="447" y="305" font-size="16">(kontextus)</text>
+<text x="423" y="410" font-size="20" font-weight="700">System</text>
+<text x="423" y="431" font-size="16">(rendszer)</text>
+</g>
+<g text-anchor="end">
+<text x="196" y="406" font-size="20">Scope</text>
+<text x="196" y="426" font-size="16">(hatókör)</text>
+</g>
+<g font-size="20">
+<text x="770" y="429">Context boundary</text>
+<text x="770" y="449" font-size="16">(kontextushatár)</text>
+<text x="770" y="489">System boundary</text>
+<text x="770" y="509" font-size="16">(rendszerhatár)</text>
+</g>
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<line x1="204" y1="402" x2="274" y2="428"/>
+<line x1="685" y1="372" x2="762" y2="422"/>
+<line x1="538" y1="413" x2="762" y2="482"/>
+</g>
+<circle cx="274" cy="428" r="4.5"/>
+<circle cx="685" cy="372" r="4.5"/>
+<circle cx="538" cy="413" r="4.5"/>
+</g>
+</svg>

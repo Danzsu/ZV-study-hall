@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="564" viewBox="0 0 760 564">
+<rect width="760" height="564" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="712" height="516" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M24,58 H252 L270,40 V24" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="34" y="47" font-size="15"><tspan>cd </tspan><tspan font-weight="700">Koncertjegyértékesítés</tspan></text>
+<g stroke="#1F3146" stroke-width="2"><line x1="365" y1="174" x2="365" y2="238"/><line x1="386" y1="116" x2="586" y2="194"/><line x1="481" y1="286" x2="590" y2="214"/><line x1="481" y1="361" x2="628" y2="390"/><line x1="110" y1="344" x2="250" y2="334"/><line x1="110" y1="358" x2="318" y2="474"/><line x1="365" y1="426" x2="365" y2="474"/></g>
+<rect x="250" y="238" width="231" height="188" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="365" y="262" font-size="16" text-anchor="middle">TicketFirst</text>
+<rect x="276" y="474" width="180" height="42" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="366" y="501" font-size="16" text-anchor="middle">BestParts</text>
+<g stroke="#1F3146" stroke-width="2" fill="none"><circle cx="365" cy="90" r="9" fill="#fff"/><line x1="365" y1="99" x2="365" y2="124"/><line x1="350" y1="108" x2="380" y2="108"/><line x1="365" y1="124" x2="353" y2="142"/><line x1="365" y1="124" x2="377" y2="142"/></g>
+<text x="365" y="162" font-size="15" font-weight="700" text-anchor="middle">Néző</text>
+<g stroke="#1F3146" stroke-width="2" fill="none"><circle cx="604" cy="180" r="9" fill="#fff"/><line x1="604" y1="189" x2="604" y2="214"/><line x1="589" y1="198" x2="619" y2="198"/><line x1="604" y1="214" x2="592" y2="232"/><line x1="604" y1="214" x2="616" y2="232"/></g>
+<text x="604" y="252" font-size="15" font-weight="700" text-anchor="middle">Partner</text>
+<text x="604" y="270" font-size="15" font-weight="700" text-anchor="middle">Szervezőiroda</text>
+<g stroke="#1F3146" stroke-width="2" fill="none"><circle cx="645" cy="370" r="9" fill="#fff"/><line x1="645" y1="379" x2="645" y2="404"/><line x1="630" y1="388" x2="660" y2="388"/><line x1="645" y1="404" x2="633" y2="422"/><line x1="645" y1="404" x2="657" y2="422"/></g>
+<text x="645" y="442" font-size="15" font-weight="700" text-anchor="middle">Bónuszpartner</text>
+<g stroke="#1F3146" stroke-width="2" fill="none"><circle cx="91" cy="322" r="9" fill="#fff"/><line x1="91" y1="331" x2="91" y2="356"/><line x1="76" y1="340" x2="106" y2="340"/><line x1="91" y1="356" x2="79" y2="374"/><line x1="91" y1="356" x2="103" y2="374"/></g>
+<text x="91" y="394" font-size="15" font-weight="700" text-anchor="middle">Személyzet</text>
+</g>
+</svg>

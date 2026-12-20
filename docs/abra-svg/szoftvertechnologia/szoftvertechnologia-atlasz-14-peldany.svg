@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+<defs><marker id="dc" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="24" markerHeight="24" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker></defs>
+<rect width="1000" height="500" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- h07 : Hallgató -->
+<rect x="40" y="170" width="200" height="80" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="140" y="197" text-anchor="middle" font-weight="700" font-size="17" text-decoration="underline">h07 : Hallgató</text>
+<line x1="40" y1="210" x2="240" y2="210" stroke="#1F3146" stroke-width="2"/>
+<text x="54" y="236" font-size="16">id = "H07"</text>
+<!-- f81 : Foglalás -->
+<rect x="400" y="60" width="200" height="80" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="87" text-anchor="middle" font-weight="700" font-size="17" text-decoration="underline">f81 : Foglalás</text>
+<line x1="400" y1="100" x2="600" y2="100" stroke="#1F3146" stroke-width="2"/>
+<text x="414" y="126" font-size="16">állapot = lejárt</text>
+<!-- f82 : Foglalás -->
+<rect x="400" y="280" width="200" height="80" rx="2" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="307" text-anchor="middle" font-weight="700" font-size="17" text-decoration="underline">f82 : Foglalás</text>
+<line x1="400" y1="320" x2="600" y2="320" stroke="#1F3146" stroke-width="2"/>
+<text x="414" y="346" font-size="16">állapot = aktív</text>
+<!-- e19 : Kamera -->
+<rect x="760" y="170" width="200" height="80" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="860" y="197" text-anchor="middle" font-weight="700" font-size="17" text-decoration="underline">e19 : Kamera</text>
+<line x1="760" y1="210" x2="960" y2="210" stroke="#1F3146" stroke-width="2"/>
+<text x="774" y="236" font-size="16">id = "E19"</text>
+<!-- anonymous label object, composed by e19 -->
+<rect x="740" y="390" width="240" height="44" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="860" y="418" text-anchor="middle" font-weight="700" font-size="17" text-decoration="underline">: NyilvántartásiCímke</text>
+<line x1="860" y1="390" x2="860" y2="251" stroke="#1F3146" stroke-width="2" marker-end="url(#dc)"/>
+<!-- links -->
+<line x1="240" y1="190" x2="400" y2="110" stroke="#1F3146" stroke-width="2"/>
+<line x1="240" y1="230" x2="400" y2="310" stroke="#1F3146" stroke-width="2"/>
+<line x1="600" y1="110" x2="760" y2="190" stroke="#1F3146" stroke-width="2"/>
+<line x1="600" y1="310" x2="760" y2="230" stroke="#1F3146" stroke-width="2"/>
+<text x="248" y="134" font-size="15">tulajdonos</text>
+<text x="248" y="296" font-size="15">tulajdonos</text>
+<text x="754" y="150" text-anchor="end" font-size="15">eszköz</text>
+<text x="754" y="276" text-anchor="end" font-size="15">eszköz</text>
+<!-- R2 note on f82 -->
+<path d="M300,400 H552 L568,416 V462 H300 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M552,400 V416 H568" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="314" y="426" font-size="15">R2 teljesül: e19-nek egyetlen</text>
+<text x="314" y="448" font-size="15">aktív foglalása van (f82)</text>
+<line x1="470" y1="400" x2="470" y2="362" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- callouts -->
+<g fill="#1D6365" font-size="15">
+<text x="40" y="52">objektum: aláhúzott „név : Osztály”,</text>
+<text x="40" y="71">alatta „attribútum = érték”</text>
+<line x1="110" y1="80" x2="130" y2="168" stroke="#1D6365" stroke-width="1.5"/>
+<text x="680" y="40" text-anchor="middle">link: az asszociáció példánya</text>
+<line x1="680" y1="48" x2="680" y2="148" stroke="#1D6365" stroke-width="1.5"/>
+<text x="848" y="322" text-anchor="end">kompozíciós link:</text>
+<text x="848" y="341" text-anchor="end">a címke e19 része</text>
+</g>
+</g></svg>

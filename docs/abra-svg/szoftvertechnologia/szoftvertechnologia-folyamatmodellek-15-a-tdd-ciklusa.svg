@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="740" height="548" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M377.0,74.1 A200,200 0 0 1 546.6,367.9 L433.6,307.8 A72,72 0 0 0 372.5,202.0 Z" fill="#B23B3B" stroke="#1F3146" stroke-width="2"/>
+<text x="489.5" y="198.8" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Teszt</text>
+<text x="489.5" y="225.8" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">írása</text>
+<path d="M539.6,380.0 A200,200 0 0 1 200.4,380.0 L308.9,312.2 A72,72 0 0 0 431.1,312.2 Z" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="370.0" y="419.4" text-anchor="middle" font-size="21" font-weight="700" fill="#FFFFFF">Kód írása</text>
+<path d="M193.4,367.9 A200,200 0 0 1 363.0,74.1 L367.5,202.0 A72,72 0 0 0 306.4,307.8 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="250.5" y="212.3" text-anchor="middle" font-size="21" font-weight="700" fill="#1F3146">Refaktorálás</text>
+<path d="M386.0,44.6 A230,230 0 0 1 569.2,389.0" fill="none" stroke="#1F3146" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M560.7,402.6 A230,230 0 0 1 170.8,389.0" fill="none" stroke="#1F3146" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M163.3,374.8 A230,230 0 0 1 370.0,44.0" fill="none" stroke="#1F3146" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+<circle cx="370" cy="274" r="62" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="269.1" text-anchor="middle" font-size="16" font-weight="700">kis</text>
+<text x="370" y="290.1" text-anchor="middle" font-size="16" font-weight="700">lépések</text>
+</g>
+</svg>

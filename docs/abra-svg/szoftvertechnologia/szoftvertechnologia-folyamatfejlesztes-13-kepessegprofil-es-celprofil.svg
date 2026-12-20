@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="430" viewBox="0 0 940 430">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="940" height="430" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="180" y1="350" x2="720" y2="350" stroke="#C9D3DE" stroke-width="1.5"/>
+<text x="168" y="355" font-size="15" text-anchor="end">CL0 Nem teljes</text>
+<line x1="180" y1="250" x2="720" y2="250" stroke="#C9D3DE" stroke-width="1.5"/>
+<text x="168" y="255" font-size="15" text-anchor="end">CL1 Végrehajtott</text>
+<line x1="180" y1="150" x2="720" y2="150" stroke="#C9D3DE" stroke-width="1.5"/>
+<text x="168" y="155" font-size="15" text-anchor="end" font-weight="700">CL2 Menedzselt</text>
+<line x1="180" y1="50" x2="720" y2="50" stroke="#C9D3DE" stroke-width="1.5"/>
+<text x="168" y="55" font-size="15" text-anchor="end">CL3 Definiált</text>
+<rect x="193.57" y="150" width="50" height="200" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="218.57" y="374" font-size="16" text-anchor="middle" font-weight="700">REQM</text>
+<rect x="270.71" y="50" width="50" height="300" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="295.71" y="374" font-size="16" text-anchor="middle" font-weight="700">PP</text>
+<rect x="347.86" y="150" width="50" height="200" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="372.86" y="374" font-size="16" text-anchor="middle" font-weight="700">PMC</text>
+<rect x="425" y="150" width="50" height="200" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="450" y="374" font-size="16" text-anchor="middle" font-weight="700">SAM</text>
+<rect x="502.14" y="50" width="50" height="300" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="527.14" y="374" font-size="16" text-anchor="middle" font-weight="700">MA</text>
+<rect x="579.29" y="150" width="50" height="200" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="604.29" y="374" font-size="16" text-anchor="middle" font-weight="700">PPQA</text>
+<rect x="656.43" y="250" width="50" height="100" rx="3" fill="#FFF3D9" stroke="#B23B3B" stroke-width="2.5"/>
+<text x="681.43" y="374" font-size="16" text-anchor="middle" font-weight="700">CM</text>
+<line x1="715.43" y1="248" x2="715.43" y2="152" stroke="#B23B3B" stroke-width="2.5" marker-end="url(#r)" marker-start="url(#r)"/>
+<text x="723.43" y="205" font-size="15" font-weight="700" fill="#B23B3B">hiány</text>
+<line x1="180" y1="350" x2="720" y2="350" stroke="#1F3146" stroke-width="2"/>
+<line x1="170" y1="150" x2="730" y2="150" stroke="#1F3146" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="450" y="404" font-size="16" text-anchor="middle" font-weight="700">Az ML2-höz tartozó folyamatterületek</text>
+<rect x="770" y="90" width="28" height="22" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="2"/>
+<text x="808" y="106" font-size="15">megállapított</text>
+<text x="808" y="125" font-size="15">képességprofil</text>
+<line x1="770" y1="170" x2="798" y2="170" stroke="#1F3146" stroke-width="3" stroke-dasharray="10 6"/>
+<text x="808" y="166" font-size="15">célprofil:</text>
+<text x="808" y="185" font-size="15">mindenhol CL2</text>
+<rect x="770" y="222" width="28" height="22" rx="3" fill="#FFF3D9" stroke="#B23B3B" stroke-width="2.5"/>
+<text x="808" y="238" font-size="15">a cél alatt</text>
+<text x="808" y="257" font-size="15">(CM: csak CL1)</text>
+</g>
+</svg>

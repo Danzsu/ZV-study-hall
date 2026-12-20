@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="978" height="140" viewBox="0 0 978 140">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="978" height="140" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="97.5" y1="40.5" x2="938.8" y2="40.5" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="166.9" y1="33" x2="166.9" y2="47.9" stroke="#1F3146" stroke-width="2"/>
+<line x1="447.8" y1="33" x2="447.8" y2="47.9" stroke="#1F3146" stroke-width="2"/>
+<line x1="658.6" y1="33" x2="658.6" y2="47.9" stroke="#1F3146" stroke-width="2"/>
+<text x="166.3" y="78.1" font-size="22" text-anchor="middle">írás, olvasás, ehhez</text>
+<text x="166.3" y="111" font-size="22" text-anchor="middle">időbélyegek ellenőrzése</text>
+<text x="447.8" y="78.1" font-size="22" text-anchor="middle">készpont</text>
+<text x="656.7" y="78.1" font-size="22" text-anchor="middle">írás</text>
+<text x="659.2" y="111" font-size="22" text-anchor="middle">az adatbázisba</text>
+<text x="922.1" y="78.1" font-size="22" text-anchor="end" font-style="italic">idő</text>
+</g>
+</svg>

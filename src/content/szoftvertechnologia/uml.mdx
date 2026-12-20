@@ -56,11 +56,7 @@ A modellek formalitása folytonos skálán mozog:
 | Részletes specifikáció | A modell az elsődleges forrás, a szöveg kiegészíti | Pontos jelentés kell, ebből készül a megvalósítás |
 | Formális modell | Végrehajtható, szimulálható, kód generálható belőle | Gépi feldolgozhatóság és precíz szemantika kell |
 
-<Callout kind="figure" title="Ábra helye: modellezési stílusok a vázlattól a formális modellig">
-
-Balról jobbra növekvő precizitású skála négy állomással (ötletelés, illusztráció, részletes specifikáció, formális modell), alatta egy nyíl „egyre precízebb modellek és modellezési nyelvek” felirattal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-01-modellezesi-stilusok-a-vazlattol" caption="1. ábra. Modellezési stílusok a vázlattól a formális modellig. A tárgy előadásdiája alapján." />
 
 ### Absztrakció és finomítás
 
@@ -100,11 +96,7 @@ A **metamodell** egy modellezési nyelv modellje. Az UML metamodellje írja le, 
 
 A lánc felfelé is folytatható (a metamodellt is le kell írni valamilyen nyelven), de a gyakorlatban egy ponton elvágják. A lényeg a három dolog szétválasztása: a **rendszer**, amelyet modellezünk, a **modell**, amelyet készítünk, és a **modellezési nyelv**, amelyen a modellt leírjuk.
 
-<Callout kind="figure" title="Ábra helye: metaszintek az UML-ben">
-
-Három vízszintes sáv (M2 metamodell, M1 modell, M0 szemantikai tartomány); M2-ben Class és InstanceSpecification, M1-ben egy X osztály és egy anX példányspecifikáció, M0-ban X.java és egy futó anX objektum, a szintek között „instanceOf” és „interpretation” feliratú szaggatott nyilakkal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-02-metaszintek-az-uml-ben" caption="2. ábra. Metaszintek az UML-ben: metamodell, modell és szemantikai tartomány. A tárgy előadásdiája alapján." />
 
 ### Általános és szakterület-specifikus nyelvek
 
@@ -124,11 +116,7 @@ Az UML (Unified Modeling Language) szoftverrendszerek leírására szolgáló sz
 
 A **modell** és a **diagram** nem ugyanaz. A modell a rendszer szerkezetének vagy viselkedésének teljes leírása modellelemekkel, a diagram ennek egy nézete, amely az elemeknek csak egy részét jeleníti meg. Ugyanaz a Person osztály több diagramon is szerepelhet, és egy diagramról hiányzó kapcsolat nem jelenti, hogy a modellben sincs ilyen.
 
-<Callout kind="figure" title="Ábra helye: modell és diagram viszonya">
-
-Bal oldalt egy modellfa (Person, Address, Country osztályok tulajdonságaikkal), jobb oldalt két diagram, amelyek közül az egyik csak a Person osztályt, a másik a Person és Address osztályt és kapcsolatukat mutatja, nyilakkal jelölve, melyik diagramelem melyik modellelemre hivatkozik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-03-modell-es-diagram-viszonya" caption="3. ábra. Modell és diagram viszonya. A tárgy előadásdiája alapján." />
 
 Az UML néhány központi fogalma, amely minden diagramtípusban visszatér:
 
@@ -145,11 +133,7 @@ A diagramtípusok két nagy csoportba tartoznak:
 | Szerkezeti (struktúra) | Osztály-, objektum-, csomag-, komponens-, összetett struktúra-, telepítési, profildiagram |
 | Viselkedési | Használatieset-, aktivitás-, állapotgép-diagram, valamint az interakciós diagramok (szekvencia-, kommunikációs, időzítési, interakcióáttekintő diagram) |
 
-<Callout kind="figure" title="Ábra helye: az UML diagramtípusainak hierarchiája">
-
-Faszerkezet: a gyökér „Diagram”, alatta „Szerkezeti diagram” és „Viselkedési diagram”, a viselkedési ágon belül külön „Interakciós diagram” csoport; a levelek a tizennégy diagramtípus, a használatieset- és az osztálydiagram kiemelve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-04-az-uml-diagramtipusainak-hierarchiaja" caption="4. ábra. Az UML diagramtípusainak hierarchiája. A tárgy előadásdiája alapján." />
 
 Az UML **nem rögzít fejlesztési módszertant**: nem mondja meg, melyik diagram mikor és milyen sorrendben készüljön. Agilis környezetben gyakran egy-két diagram (használati eset, egyszerű osztálydiagram) elég, egy V-modell szerinti, formálisabb fejlesztésben részletes komponens- és viselkedésmodellek is készülnek. Mindig az dönt, hogy az adott modell mennyi értéket teremt: érthetőbbé teszi-e a rendszert, segíti-e a dokumentálást, vagy szabványkövetelményt teljesít-e.
 
@@ -222,11 +206,7 @@ Az objektumorientált tervezés a rendszert együttműködő, saját állapotuka
 
 A **tervezés evolúciója** az OO tervezés egyik előnye: mivel az objektumok egységbe zárják az állapotukat és csak interfészeken át kapcsolódnak, egy új igény (például az időjárásállomás kiegészítése légszennyezettség-méréssel) többnyire új objektumok felvételével, a meglévők kis módosításával teljesíthető. Egy jó tervező közben több alternatívát is mérlegel, és tervezési mintákat, architektúrastílusokat is megvizsgál.
 
-<Callout kind="figure" title="Ábra helye: az objektumorientált tervezés lépései és modelljei">
-
-Öt egymás utáni, visszacsatoló nyilakkal összekötött doboz (környezet és használat, architektúra, objektumok azonosítása, tervezési modellek, interfészspecifikáció), mindegyik alatt a jellemző UML-diagram neve (használatieset-, komponens-, osztály-, szekvencia- és állapotgép-diagram, interfész).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-05-az-objektumorientalt-tervezes-lepesei" caption="5. ábra. Az objektumorientált tervezés lépései és modelljei. Saját ábra." />
 
 A követelményektől a kódig vezető út ezen az oldalon egyetlen futó példán követhető: egy **tanszéki laboreszköz-kölcsönző** rendszeren. Leírása:
 
@@ -257,11 +237,7 @@ A használati esetek a leírás cselekvései, amelyek egy szereplő számára é
 
 Az adaptív sebességtartó (ACC) leírásában a kiemelés így néz ki: a vezető és a tesztmérnökök az elsődleges szereplők, a „sebesség tartása”, a „távolság tartása”, a „sebesség mérése” és a „távolság mérése” a használati esetek, a jármű sebességmérője és a lézeres szenzor (LIDAR) a másodlagos szereplők.
 
-<Callout kind="figure" title="Ábra helye: szereplők és használati esetek kijelölése az ACC leírásában">
-
-Az ACC szöveges leírása színes kiemelésekkel: kékkel az elsődleges szereplők (vezető, tesztmérnökök), pirossal a használati esetek (sebesség tartása, távolság tartása, sebesség mérése, távolság mérése), narancssárgával a másodlagos szereplők (sebességmérő, lézeres szenzor).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-06-szereplok-es-hasznalati-esetek" caption="6. ábra. Szereplők és használati esetek kijelölése az ACC leírásában. A tárgy előadásdiája alapján." />
 
 A szemcsézettség a leggyakoribb hiba. A használati eset egy szereplő egy céljához tartozik, egy ülésben lefut, és mérhető eredménnyel zárul. Az egyes képernyőlépések („Gomb megnyomása”, „Adatok beírása”) túl finomak, ezek a forgatókönyv lépései. A „Labor üzemeltetése” túl durva, az már üzleti folyamat. A futó példa használati esetei:
 
@@ -286,13 +262,11 @@ Szereplő és használati eset között **asszociáció** áll, amely azt jelzi,
 
 Az asszociáció csak szereplő és használati eset között, az «include» és «extend» csak használati esetek között, az általánosítás szereplők között és használati esetek között is értelmes. Szereplők közötti vagy használati esetek közötti sima asszociáció hibás.
 
+<Figure assetId="szoftvertechnologia-uml-24-a-hasznalatieset-diagram-jelolesei" caption="7. ábra. A használatieset-diagram jelölései az adaptív sebességtartó példáján: szereplők, rendszerhatár, asszociáció, «include», «extend» kiterjesztési ponttal és általánosítás. A tárgy előadásdiája alapján." />
+
 Az irány a jelentésből következik: az «include» a befogadó (nagyobb) esettől indul a beillesztett felé, az «extend» a kiterjesztő esettől indul az alapeset felé, mert a kiterjesztő eset „tudja”, hová illeszkedik, az alapeset pedig nem tud róla. A futó példában az Eszköz foglalása «include» Hallgató azonosítása, mert foglalás nem történhet azonosítás nélkül. A Várólistára vétel «extend» Eszköz foglalása, mert csak akkor fut, ha a kért eszköz foglalt.
 
-<Callout kind="figure" title="Ábra helye: az include két felhasználása">
-
-Két kis diagram egymás mellett: bal oldalt egy összetett használati eset három «include» nyíllal három részesetre bontva (felbontás), jobb oldalt két különböző használati eset, amelyek ugyanarra a közös esetre mutató «include» nyíllal kapcsolódnak (újrafelhasználás).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-07-az-include-ket-felhasznalasa" caption="8. ábra. Az «include» két felhasználása: felbontás és újrafelhasználás. A tárgy előadásdiája alapján." />
 
 Az «include» és az asszociáció közötti választásnál a sorrend nem érv. Ha a vásárló előbb széket állít össze, majd megrendeli, de összeállíthat széket megrendelés nélkül is, akkor a Megrendelés leadása külön asszociációval kapcsolódik a vásárlóhoz; egy Szék összeállítása «include» Megrendelés leadása azt állítaná, hogy minden összeállítás megrendeléssel jár. Az általánosítással implikált asszociációt (például a Szerző és a Könyv rendelése között, ha a Szerző az Olvasó specializációja) nem hiba, de fölösleges behúzni.
 
@@ -315,11 +289,7 @@ Egy online könyváruházban az olvasók könyveket rendelhetnek. Az áruház sz
 
 Gyakori hiba az «extend» használata a fizetésre: a fizetés nem feltételes kiegészítés, hanem a rendelés kötelező része.
 
-<Callout kind="figure" title="Ábra helye: a Könyváruház használatieset-diagramja">
-
-Rendszerhatár „Könyváruház” felirattal; bal oldalt Olvasó és alatta Szerző, köztük általánosítási nyíl a Szerzőtől az Olvasó felé; belül a Könyv rendelése és a Szerkesztő felkérése szaggatott «include» nyíllal a Fizetés felé, a Fizetés alatt két specializált fizetési eset általánosítási nyíllal; jobb oldalt a Bankkártya-társaság API a bankkártyás fizetéshez kötve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-08-a-konyvaruhaz-hasznalatieset-diagramja" caption="9. ábra. A Könyváruház használatieset-diagramja. A tárgy UML-példatára alapján." />
 
 </Reveal>
 
@@ -384,11 +354,7 @@ A koncertlátogatás (jegyvásárlás, koncert, bónuszpontok jóváírása) het
 
 Az **elemzési osztálymodell** (szakterületi, fogalmi modell) a szakterület fogalmait és azok kapcsolatait írja le, a megvalósítástól függetlenül: arról szól, **mit** kell a rendszernek kezelnie, nem arról, hogyan. Elemei üzleti fogalmak (vásárló, kosár, tétel), nem informatikai szerkezetek (tranzakciókat tároló lista). A szakirodalom két szintet különít el: a **fogalmi modell** csak a legfontosabb fogalmakat és kapcsolataikat gyűjti (akár papírvázlatként, gyakran változik), az **elemzési modell** ehhez hozzáadja a felelősségeket, az attribútumokat, a publikus műveleteket és a magas szintű viselkedést.
 
-<Callout kind="figure" title="Ábra helye: az osztálymodell részletességi szintjei">
-
-Három egymás melletti osztálydiagram-részlet ugyanarról a területről: fogalmak (csak osztálynevek és kapcsolatok), kezdeti analízis (attribútumok és műveletek nevei), részletes implementáció (típusok, láthatóság, minden metódus), az utóbbi mellett megjegyzés: „sokszor nem ezt a szintet kell modellezni”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-09-az-osztalymodell-reszletessegi-szintjei" caption="10. ábra. Az osztálymodell részletességi szintjei. A tárgy előadásdiája alapján." />
 
 A javasolt lépések egy szöveges leírásból:
 
@@ -435,11 +401,7 @@ Az „egy eszköznek legfeljebb egy aktív foglalása” felelőssége az Eszkö
 
 Az attribútum és az asszociáció hasonló dolgot modellez, csak mást hangsúlyoz: a `Customer` osztály `order: Order [0..*]` attribútuma és a Customer–Order asszociáció 0..* multiplicitással ugyanazt a kapcsolatot írja le. Az asszociáció akkor jobb, ha a másik oldal is a modell fontos fogalma, mert a kapcsolat így látható, elnevezhető, és mindkét vége multiplicitással ellátható. Hogy a kapcsolatot végül lista, tömb vagy idegen kulcs tárolja, megvalósítási részlet, ezért elemzési szinten nem írunk List vagy HashMap típust.
 
-<Callout kind="figure" title="Ábra helye: attribútum és asszociáció egyenértékűsége">
-
-Felül egy Customer és egy Order osztály asszociációval (1 és 0..* multiplicitással), alatta a Customer osztály order: Order [0..*] attribútummal, a kettő között „≈” jel; mellette áthúzva egy orders: List attribútum „tárolása implementációs részlet” megjegyzéssel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-10-attributum-es-asszociacio-egyenertekusege" caption="11. ábra. Attribútum és asszociáció egyenértékűsége. A tárgy előadásdiája alapján." />
 
 Egy fogalom akkor legyen **külön osztály** és ne szöveges attribútum, ha saját adatai vannak vagy lesznek, vagy ha a példányok azonossága számít. Az adatfeldolgozó rendszer feladatában a hozzájáruláskezelőt üzemeltető Szervezet lehetne String attribútum, de akkor nem lehetne kifejezni, hogy két hozzájáruláskezelőt **ugyanaz** a szervezet üzemeltet, márpedig az erre vonatkozó követelmény ellenőrzéséhez éppen ez kell.
 
@@ -463,11 +425,7 @@ Robot holdjárókat modellezünk. Négy vagy nyolc kerékkel rendelkező változ
 
 **Megjegyzések.** A „pontosan 4 vagy 8” követelményt a 4..8 nem fejezi ki pontosan (megengedi a 6-ot is): kényszerrel (`{kerekek száma = 4 vagy 8}`), megjegyzéssel vagy struktúrával lehet jelezni, például NégykerekűRover és NyolckerekűRover alosztályokkal, ahol a leszármazott `redefines` módosítóval 4-re, illetve 8-ra szűkíti az örökölt asszociációvéget. A szövegben nem specifikált multiplicitásokat (például hány holdjáróhoz tartozhat egy motor) a kompozíció egyértelművé teszi, a navigálhatóságot ezen a szinten még nem adjuk meg.
 
-<Callout kind="figure" title="Ábra helye: a holdjáró osztálymodellje">
-
-Felül Rover, három kompozíciós kapcsolattal (teli rombusz a Rover oldalán) az Engine (2), a Wheel (4..8) és a dőlt nevű Sensor (1..*) felé; az Engine és a Wheel között „controls” asszociáció 1 és 1..* multiplicitással; a Sensor alatt a Camera és a Radar általánosítási nyíllal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-11-a-holdjaro-osztalymodellje" caption="12. ábra. A holdjáró osztálymodellje. A tárgy gyakorlati anyaga alapján." />
 
 </Reveal>
 
@@ -498,11 +456,7 @@ Néhány további szabály:
 
 A multiplicitás olvasása (a távolabbi vég adja meg, hány másik példány tartozhat egy adott példányhoz) és a rombuszok, nyilak elhelyezése az UML-ábratár témája.
 
-<Callout kind="figure" title="Ábra helye: döntési fa a kapcsolattípus kiválasztásához">
-
-Kérdések sorozata dobozokban: „Csak egy művelet idejéig használja?” igen ág függőség; nem ág „Egyfajta-e (is-a)?” igen ág általánosítás; nem ág „Rész–egész?” nem ág asszociáció; igen ág „A rész egyszerre csak egy egészé és vele együtt törlődik?” igen ág kompozíció, nem ág megosztott aggregáció; mindegyik levélnél egy kis példa a futó példából.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-12-dontesi-fa-a-kapcsolattipus" caption="13. ábra. Döntési fa a kapcsolattípus kiválasztásához. Saját ábra." />
 
 ### Általánosítás vagy attribútum?
 
@@ -540,11 +494,9 @@ A követelmény szerint egy hallgató több eszközt foglalhat, egy eszköznek t
 
 **Gyakori hiba**: az Eszköz felőli foglalásvégre 0..1 multiplicitást írni. Ez a történeti foglalásokat is egyre korlátozná, így a korábbi foglalásokat nem lehetne megőrizni.
 
-<Callout kind="figure" title="Ábra helye: eszközfoglalás osztálymodellje és két pillanatkép">
+<Figure assetId="szoftvertechnologia-uml-13-eszkozfoglalas-osztalymodellje-es-ket" caption="14. ábra. Eszközfoglalás osztálymodellje és két pillanatkép. Saját ábra." />
 
-Bal oldalt osztálydiagram: Hallgató és Eszköz egy-egy asszociációval a Foglalás felé (1 és 0..* multiplicitással), a Foglalás állapot attribútuma FoglalásÁllapot felsorolás típusú, az Eszköz mellett megjegyzésben az OCL-invariáns. Jobb oldalt két objektumdiagram: H07, E19, F55 (lejárt) és F82 (aktív) linkekkel, illetve ugyanez F90 (aktív) objektummal kiegészítve, az E19 körül pirosan jelölve a sértett invariáns.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-state" caption="15. ábra. A Foglalás állapotgépe: a tulajdonos lemondása és a lejárati időesemény is lezárja az Aktív foglalást. Saját ábra." />
 
 </Reveal>
 
@@ -565,11 +517,7 @@ Az osztálymodell a fejlesztés során egyre részletesebb lesz. A szintek nem k
 
 A legrészletesebb, minden elemet tartalmazó modell ritkán éri meg a ráfordítást: a getter-setter szintű osztályt egy fejlesztőkörnyezetben gyorsabb megírni, mint grafikus szerkesztőben összekattintani. Hogy hol állunk meg, a projekt kockázatától függ: egy webes alkalmazásnál az elemzési modell is elég lehet, a jármű- vagy egészségügyi szoftvernél implementációs szintű, ellenőrizhető modell is kellhet.
 
-<Callout kind="figure" title="Ábra helye: elemzési és tervezési nézet ugyanarról az osztályról">
-
-Három oszlopban az Order osztály: Analysis (Placement Date, Delivery Date, Order Number attribútumok, Calculate Total és Calculate Taxes műveletek, típus nélkül), Design (privát, típusos attribútumok, védett, paraméterezett műveletek visszatérési típussal), With Scaffolding (konstruktorral, statikus keresőkkel, getterekkel és setterekkel), feliratokkal: láthatóság, paraméterek és visszatérés, megvalósításhoz illeszkedő nevek, „ez a szint már ritkán kell”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-14-elemzesi-es-tervezesi-nezet" caption="16. ábra. Elemzési, tervezési és megvalósítási nézet ugyanarról az osztályról. A tárgy előadásdiája alapján." />
 
 ### Az elemzési modellből tervezési modell
 
@@ -619,11 +567,7 @@ Két speciális osztálydiagram-nézet segíti a nagyobb modellek áttekintésé
 - A **taxonómia** csak az osztályok közötti öröklődési hierarchiát mutatja, attribútumok és műveletek nélkül, és teljesnek kell lennie (minden osztályt és öröklődést tartalmaz). Elemzési és megvalósítási szinten is használható. A **kompozíció-hierarchia** ugyanígy csak a rész–egész szerkezetet mutatja.
 - Az **osztályleltár** az összes osztály teljes leírása minden jellemzőjével: attribútumok típussal, kezdőértékkel és magyarázattal, műveletek paraméterekkel, a kapcsolódó tevékenységdiagramok és használati esetek, valamint a kényszerek. Táblázatban vagy kibővített rekeszű osztályként adható meg, jellemzően a tervezési fázisban készül, és a rendszerdokumentáció része.
 
-<Callout kind="figure" title="Ábra helye: partnerek taxonómiája">
-
-Öröklődési fa attribútumok és műveletek nélkül: a gyökér Partner, alatta PartnerSzervezőiroda, Néző és TerjesztőPartner, a TerjesztőPartner alatt JegyIroda és InternetesJegyiroda, csak általánosítási nyilakkal összekötve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-15-partnerek-taxonomiaja" caption="17. ábra. Partnerek taxonómiája. Tarczali Tünde UML-jegyzete alapján." />
 
 ## Objektumdiagram: pillanatkép és ellenőrzés
 
@@ -637,11 +581,7 @@ Az osztálydiagram a rendszer **lehetséges** állapotainak halmazát határozza
 
 A példányspecifikáció modellelem, nem maga a futó példány. Részleges lehet (nem kell minden slotot kitölteni), ezért több valós példány is megfelelhet neki. Leírhat olyan helyzetet is, amelynek nem szabadna előfordulnia, és éppen ez teszi alkalmassá ellenpélda megadására. Az objektum változását több pillanatkép mutatja, egy-egy objektumdiagram minden időpontra (például a jegykeresés után, a jegyvásárlás után és a koncert után).
 
-<Callout kind="figure" title="Ábra helye: az istálló osztály- és példánymodellje">
-
-Felül osztálydiagram: Stable kompozícióval 1..2 Row, a Row kompozícióval 1..* Box, a Box önmagához left és right végű, mindkét oldalon 0..1 szomszédasszociációval, a Box és az absztrakt Horse között asszociáció (Box oldalon 1, Horse oldalon 0..1), a Horse alatt Mare és Stallion. Alul példánymodell: s : Stable, r : Row, b1, b2, b3 : Box egymás melletti szomszédlinkekkel, b1-hez egy „: Stallion name = "Kapitány"”, b3-hoz egy „: Mare name = "Suhanó"” példány, b2 üres.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-16-az-istallo-osztaly-es" caption="18. ábra. Az istálló osztály- és példánymodellje. A tárgy UML-példatára alapján." />
 
 ### Konzisztencia-ellenőrzés az osztálymodell ellen
 
@@ -656,11 +596,7 @@ Egy osztálymodell akkor jó, ha a szakterület valós helyzetei leírhatók vel
 
 Két tipikus feladattípus épül erre. Az elsőben egy adott helyzetet kell példánymodellel leírni (az Explorer holdjáró), ezzel ellenőrizzük, hogy az osztálymodell elég kifejező-e. A másodikban egy új követelményhez kell **ellenpéldát** adni: olyan objektumdiagramot, amely megfelel az osztálymodellnek, de megsérti a követelményt, bizonyítva, hogy a modell a követelményt nem biztosítja. Az ellenpélda legyen minimális, de minden kötelező (nem nulla alsó korlátú) kapcsolatot tartalmazzon.
 
-<Callout kind="figure" title="Ábra helye: az Explorer holdjáró példánymodellje">
-
-Középen „explorer : Rover”, linkekkel két motorhoz („e1 : Engine power = 100”, „e2 : Engine power = 100”), négy kerékhez (fl, fr, rl, rr : Wheel) és egy „c : Camera” példányhoz; az e1 a két első, az e2 a két hátsó kerékhez is linkkel kapcsolódik; rombusz és multiplicitás sehol.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-17-az-explorer-holdjaro-peldanymodellje" caption="19. ábra. Az Explorer holdjáró példánymodellje. A tárgy gyakorlati anyaga alapján." />
 
 <ExamExample title="Ellenpélda a CubeSat-modellhez">
 
@@ -677,11 +613,7 @@ Minimális ellenpélda:
 
 Ez minden multiplicitást betart, és nem absztrakt osztályokat példányosít (CubeSat, KaAntenna), mégis a CubeSathoz két Ka sávú antenna tartozik. Szenzor nem kell, mert annak alsó korlátja 0. Hibás megoldás lenne az osztálydiagram részeinek megismétlése, `: Satellite` vagy `: Antenna` példány (absztraktak), multiplicitás vagy rombusz a linkeken, illetve egyetlen CommSubsystem-hez két antenna kötése, mert az sértené a pontosan 1 multiplicitást.
 
-<Callout kind="figure" title="Ábra helye: CubeSat-osztálymodell és ellenpélda">
-
-Bal oldalt a konstellációs osztálymodell (Constellation, absztrakt Satellite, CubeSat, SmallSat, CommSubsystem, Sensor, absztrakt Antenna, UHFAntenna, KaAntenna a megadott kompozíciókkal, aggregációval és multiplicitásokkal), jobb oldalt az ellenpélda objektumdiagramja: k : Constellation, c : CubeSat, két CommSubsystem példány és két KaAntenna példány linkekkel, rombusz és multiplicitás nélkül.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-18-cubesat-osztalymodell-es-ellenpelda" caption="20. ábra. CubeSat-osztálymodell és ellenpélda. A tárgy UML-példatára alapján." />
 
 </Reveal>
 
@@ -699,11 +631,7 @@ A szerkezeti modellezés célja a rendszer részekre bontása (**dekompozíció*
 
 A **csomag** (package) modellelemek hierarchikus csoportosítása és névtere, a programozási nyelvek névtereinek és csomagjainak megfelelője. A **csomagdiagram** a csomagokat és a köztük lévő függőségeket mutatja: «import» (a másik csomag nyilvános elemei minősítés nélkül használhatók), illetve általános függőség (az egyik csomag elemei használják a másikéit). Rétegzett architektúra dokumentálására használjuk: a felhasználói felület csomag függ az üzleti logikától, az üzleti logika az adatelérési interfészektől, fordítva nem. A jó csomagszerkezetben a függőségek nem alkotnak kört, és a gyakran változó csomagok a stabilakra épülnek.
 
-<Callout kind="figure" title="Ábra helye: a laboreszköz-kölcsönző csomagdiagramja">
-
-Három egymás alatti csomag (Felület, Foglaláslogika, Adatelérés) és egy oldalsó Közös csomag; szaggatott függőségi nyilak felülről lefelé és a Közös felé, a Foglaláslogikában a FoglalásTároló interfész, amelyet az Adatelérés valósít meg.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-19-a-laboreszkoz-kolcsonzo-csomagdiagramja" caption="21. ábra. A laboreszköz-kölcsönző csomagdiagramja. Saját ábra." />
 
 ### Komponensdiagram
 
@@ -752,17 +680,9 @@ public class OrderService {
 }
 ```
 
-<Callout kind="figure" title="Ábra helye: szoros és laza csatolás komponensdiagramon">
+<Figure assetId="szoftvertechnologia-uml-20-szoros-es-laza-csatolas" caption="22. ábra. Szoros és laza csatolás komponensdiagramon. A tárgy előadásdiája alapján." />
 
-Bal oldalt két komponens (OrderService, EmailNotifier) egyetlen szaggatott függőségi nyíllal; jobb oldalt az OrderService elvárt Notifier interfésze (foglalat) összekötve az EmailNotifier és a PushNotifier által biztosított Notifier interfésszel (nyalóka).
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: komponens belső felépítése portokkal és összeköttetésekkel">
-
-Nagy komponens doboz a határán portokkal; a külső portról delegációs összeköttetés egy belső rész portjára, belül két rész (szerep, típussal és multiplicitással) assembly összeköttetéssel, ball-and-socket jelöléssel összekapcsolva.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-21-komponens-belso-felepitese-portokkal" caption="23. ábra. Komponens belső felépítése portokkal és összeköttetésekkel. A tárgy előadásdiája alapján." />
 
 ### Telepítési diagram
 
@@ -775,11 +695,7 @@ A **telepítési diagram** (deployment diagram) azt mutatja, hogy a szoftver fut
 
 A telepítési diagram a teljesítmény és a biztonság vizsgálatának alapja: megmutatja, hány csomóponton halad át egy kérés, és melyik csomópont milyen porton, kivel kommunikál, vagyis mekkora a támadási felület.
 
-<Callout kind="figure" title="Ábra helye: a laboreszköz-kölcsönző telepítési diagramja">
-
-Három csomópont: a hallgató böngészője (device), egy alkalmazásszerver benne JVM végrehajtási környezettel és a kolcsonzo.jar artefaktummal, valamint egy adatbázis-szerver; a csomópontok között HTTPS és JDBC feliratú kommunikációs utak, oldalt a kari címtár szervere LDAPS úttal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-22-a-laboreszkoz-kolcsonzo-telepitesi" caption="24. ábra. A laboreszköz-kölcsönző telepítési diagramja. Saját ábra." />
 
 ## Modellek és kód
 
@@ -838,11 +754,7 @@ A részletes, végrehajtható modellek felhasználása nem áll meg a kódgener�
 
 A kódgenerálás haszna a duplikáció csökkentése. Egy valós projektben (a tárgy házifeladat-portálja) az üzleti logikát és az adatsémát kézzel írták, és ebből generálták a szerver- és kliensoldali adatelérést és a megjelenítési réteg egy részét; a generált és a kézzel írt részek aránya rétegenként eltérő volt.
 
-<Callout kind="figure" title="Ábra helye: modell és kód közötti irányok">
-
-Bal oldalt egy osztálydiagram, jobb oldalt egy Java-forrásfájl; felső nyíl „előre tervezés (generálás)”, alsó nyíl „visszafelé tervezés”, középen kétirányú nyíl „round-trip szinkronizáció”; alatta a CIM, PIM, PSM, kód sor lépcsőzetes dobozokban.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-23-modell-es-kod-kozotti" caption="25. ábra. Modell és kód közötti irányok. A tárgy előadásdiája alapján." />
 
 <Summary>
 

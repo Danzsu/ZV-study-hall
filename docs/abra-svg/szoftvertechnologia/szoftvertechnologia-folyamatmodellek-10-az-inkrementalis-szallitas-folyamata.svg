@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="454" viewBox="0 0 1000 454">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="454" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="70" y="24" width="260" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="200.0" y="51.1" text-anchor="middle" font-size="16" font-weight="700">Követelmények</text>
+<text x="200.0" y="72.1" text-anchor="middle" font-size="16" font-weight="700">körvonalazása</text>
+<path d="M330,56 H368" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="370" y="24" width="260" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="500.0" y="51.1" text-anchor="middle" font-size="16" font-weight="700">Követelmények</text>
+<text x="500.0" y="72.1" text-anchor="middle" font-size="16" font-weight="700">inkrementumokhoz rendelése</text>
+<path d="M630,56 H668" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="670" y="24" width="260" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="800.0" y="51.1" text-anchor="middle" font-size="16" font-weight="700">Rendszerarchitektúra</text>
+<text x="800.0" y="72.1" text-anchor="middle" font-size="16" font-weight="700">tervezése</text>
+<rect x="40" y="150" width="200" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="140.0" y="177.1" text-anchor="middle" font-size="16" font-weight="700">Inkrementum</text>
+<text x="140.0" y="198.1" text-anchor="middle" font-size="16" font-weight="700">fejlesztése</text>
+<path d="M240,182 H278" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="280" y="150" width="200" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="380.0" y="177.1" text-anchor="middle" font-size="16" font-weight="700">Inkrementum</text>
+<text x="380.0" y="198.1" text-anchor="middle" font-size="16" font-weight="700">validálása</text>
+<path d="M480,182 H518" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="520" y="150" width="200" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="620.0" y="177.1" text-anchor="middle" font-size="16" font-weight="700">Inkrementum</text>
+<text x="620.0" y="198.1" text-anchor="middle" font-size="16" font-weight="700">integrálása</text>
+<path d="M720,182 H758" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="760" y="150" width="200" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="860.0" y="177.1" text-anchor="middle" font-size="16" font-weight="700">Rendszer</text>
+<text x="860.0" y="198.1" text-anchor="middle" font-size="16" font-weight="700">validálása</text>
+<path d="M830,88 V112 Q830,119 823,119 H147 Q140,119 140,126 V148" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M860,248 L930,290 L860,332 L790,290 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="860" y="296" text-anchor="middle" font-size="17" font-weight="700">Kész?</text>
+<path d="M860,214 V246" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M790,290 H147 Q140,290 140,283 V216" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="500" y="280" text-anchor="middle" font-size="16" font-weight="700" fill="#1D6365">nem</text>
+<path d="M860,332 V378" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="872" y="362" text-anchor="start" font-size="16" font-weight="700" fill="#1D6365">igen</text>
+<rect x="760" y="380" width="200" height="50" rx="9" fill="#FFFFFF" stroke="#1F3146" stroke-width="2"/>
+<text x="860.0" y="410.6" text-anchor="middle" font-size="16" font-weight="700">Végleges rendszer</text>
+</g>
+</svg>

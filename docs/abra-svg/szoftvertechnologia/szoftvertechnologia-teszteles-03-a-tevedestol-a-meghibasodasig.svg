@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="264" viewBox="0 0 960 264">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="960" height="264" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="198" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="123.0" y="54" text-anchor="middle" font-size="20" font-weight="700">Tévedés</text>
+<text x="123.0" y="78" text-anchor="middle" font-size="15" font-style="italic">error, mistake</text>
+<text x="123.0" y="104" text-anchor="middle" font-size="15">(fejlesztő)</text>
+<line x1="123.0" y1="120" x2="123.0" y2="148" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="24" y="148" width="198" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="123.0" y="174" text-anchor="middle" font-size="15">A fejlesztő félreérti</text>
+<text x="123.0" y="196" text-anchor="middle" font-size="15">a „legfeljebb 3 nap”</text>
+<text x="123.0" y="218" text-anchor="middle" font-size="15">szabályt.</text>
+<line x1="222" y1="72" x2="260" y2="72" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="262" y="24" width="198" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="361.0" y="54" text-anchor="middle" font-size="20" font-weight="700">Hiba</text>
+<text x="361.0" y="78" text-anchor="middle" font-size="15" font-style="italic">fault, defect, bug</text>
+<text x="361.0" y="104" text-anchor="middle" font-size="15">(a kódban)</text>
+<line x1="361.0" y1="120" x2="361.0" y2="148" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="262" y="148" width="198" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="361.0" y="174" text-anchor="middle" font-size="15">A kódban napok &lt; 3</text>
+<text x="361.0" y="196" text-anchor="middle" font-size="15">áll napok &lt;= 3</text>
+<text x="361.0" y="218" text-anchor="middle" font-size="15">helyett.</text>
+<line x1="460" y1="72" x2="498" y2="72" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="500" y="24" width="198" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="599.0" y="54" text-anchor="middle" font-size="20" font-weight="700">Hibás állapot</text>
+<text x="599.0" y="78" text-anchor="middle" font-size="15" font-style="italic">error</text>
+<text x="599.0" y="104" text-anchor="middle" font-size="15">(futás közben)</text>
+<line x1="599.0" y1="120" x2="599.0" y2="148" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="500" y="148" width="198" height="112" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="599.0" y="174" text-anchor="middle" font-size="15">Pontosan 3 napnál</text>
+<text x="599.0" y="196" text-anchor="middle" font-size="15">az eredmény változó</text>
+<text x="599.0" y="218" text-anchor="middle" font-size="15">értéke TILT lesz</text>
+<text x="599.0" y="240" text-anchor="middle" font-size="15">OK helyett.</text>
+<line x1="698" y1="72" x2="736" y2="72" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="738" y="24" width="198" height="96" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="837.0" y="54" text-anchor="middle" font-size="20" font-weight="700">Meghibásodás</text>
+<text x="837.0" y="78" text-anchor="middle" font-size="15" font-style="italic">failure</text>
+<text x="837.0" y="104" text-anchor="middle" font-size="15">(a felhasználó látja)</text>
+<line x1="837.0" y1="120" x2="837.0" y2="148" stroke="#C9D3DE" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="738" y="148" width="198" height="112" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="837.0" y="174" text-anchor="middle" font-size="15">A felhasználó a</text>
+<text x="837.0" y="196" text-anchor="middle" font-size="15">felületen elutasítást</text>
+<text x="837.0" y="218" text-anchor="middle" font-size="15">kap egy szabályos</text>
+<text x="837.0" y="240" text-anchor="middle" font-size="15">3 napos kérésre.</text>
+</g>
+</svg>

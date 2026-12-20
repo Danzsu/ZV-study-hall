@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360">
+<defs><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="760" height="360" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="60" y="34" width="220" height="72" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<g stroke="#1F3146" stroke-width="1.5" fill="#EDF6F6"><rect x="256" y="43" width="16" height="13"/><rect x="252" y="45" width="8" height="3.5"/><rect x="252" y="50.5" width="8" height="3.5"/></g>
+<rect x="480" y="34" width="220" height="72" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<g stroke="#1F3146" stroke-width="1.5" fill="#EDF6F6"><rect x="676" y="43" width="16" height="13"/><rect x="672" y="45" width="8" height="3.5"/><rect x="672" y="50.5" width="8" height="3.5"/></g>
+<line x1="287" y1="70" x2="318" y2="70" stroke="#1F3146" stroke-width="2" />
+<path d="M330,59 A11,11 0 0 0 330,81" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="334" y1="70" x2="406" y2="70" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="370" y="100" font-size="15" text-anchor="middle">«call»</text>
+<circle cx="418" cy="70" r="10" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="428" y1="70" x2="473" y2="70" stroke="#1F3146" stroke-width="2" />
+<rect x="273" y="63" width="14" height="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="473" y="63" width="14" height="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="150" y="166" width="460" height="168" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<g stroke="#1F3146" stroke-width="1.5" fill="#EDF6F6"><rect x="586" y="175" width="16" height="13"/><rect x="582" y="177" width="8" height="3.5"/><rect x="582" y="182.5" width="8" height="3.5"/></g>
+<rect x="310" y="210" width="150" height="80" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<g stroke="#1F3146" stroke-width="1.5" fill="#F3F5FA"><rect x="436" y="219" width="16" height="13"/><rect x="432" y="221" width="8" height="3.5"/><rect x="432" y="226.5" width="8" height="3.5"/></g>
+<circle cx="50" cy="250" r="10" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="60" y1="250" x2="143" y2="250" stroke="#1F3146" stroke-width="2" />
+<rect x="143" y="243" width="14" height="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="157" y1="250" x2="248" y2="250" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="204" y="280" font-size="15" text-anchor="middle">«delegate»</text>
+<circle cx="260" cy="250" r="10" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="270" y1="250" x2="303" y2="250" stroke="#1F3146" stroke-width="2" />
+<rect x="303" y="243" width="14" height="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="453" y="243" width="14" height="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="467" y1="250" x2="494" y2="250" stroke="#1F3146" stroke-width="2" />
+<path d="M506,239 A11,11 0 0 0 506,261" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="510" y1="250" x2="601" y2="250" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="556" y="280" font-size="15" text-anchor="middle">«delegate»</text>
+<rect x="603" y="243" width="14" height="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="617" y1="250" x2="662" y2="250" stroke="#1F3146" stroke-width="2" />
+<path d="M674,239 A11,11 0 0 0 674,261" fill="none" stroke="#1F3146" stroke-width="2"/>
+</g>
+</svg>

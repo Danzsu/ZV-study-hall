@@ -1,45 +1,45 @@
 {
  "adatbazisok-rekordlap-tomorites": {
   "src": "media/adatbazisok-rekordlap-tomorites.png",
-  "alt": "Négy állapot azonos 128 bájtos skálán. B törlése után 28 és 24 bájt szabad. Tömörítéssel 52 bájt egybefügg, D beszúrása után 12 bájt marad.",
+  "alt": "Felül keretben a jegyzet 3.1. és 3.2. ábrája: a blokkban a header (pointerek, foglalt/szabad bitek) után rec 1 … rec N, a végén a maradék hely, a rekordban a header (törölt bit) után mező 1 … mező M. Alatta a lap példája négy sávban ugyanazon a 128 bájtos skálán: a header [0, 28) a 16 B fejlécből és három slotból áll, minden slot sorszámot és foglalt/szabad bitet hordoz, pointere a rekord kezdetére mutat. B törlésekor a rekordfejléc törölt bitje 1, az 1. slot szabad, két rés marad (28 B és 24 B), a tömörítés C-t 56-ról 80-ra tolja, majd D a [40, 80) részbe kerül és újra az 1. slotot kapja.",
   "mime": "image/png",
-  "width": 1400,
-  "height": 680
+  "width": 1100,
+  "height": 922
  },
  "adatbazisok-hash-kosarlanc": {
   "src": "media/adatbazisok-hash-kosarlanc.png",
-  "alt": "Az 1-es hash-kosár első lapján 9 és 13, a túlcsordulási lapon 17 és 21 található. A 21 és a 25 keresése két lapolvasás.",
+  "alt": "Bal oldalt a memóriában tartott vödörkatalógus 0, 1, 2 és B−1 = 3 bejegyzése, h(K) = K mod 4. Minden bejegyzés a vödre első blokkjára mutat, a blokkok fejlécmutatója a következő, túlcsordulási blokkra, az utolsó blokké üres. Az 1. vödör b3 blokkjában 9 és 13, b4 túlcsordulási blokkjában 17 és 21 áll; alul a 21 és a 25 keresése, mindkettő 2 blokkolvasás.",
   "mime": "image/png",
-  "width": 1400,
-  "height": 560
+  "width": 1040,
+  "height": 612
  },
  "adatbazisok-ritka-index-hasitas": {
   "src": "media/adatbazisok-ritka-index-hasitas.png",
-  "alt": "Kezdetben a 30 és 55 elválasztós gyökér három adatlapra mutat. A 42 beszúrása után a gyökér 42, alatta a 30 és 55 két külön indexlapon.",
+  "alt": "Felül a kezdeti B*-fa: a gyökérblokk mutató–30–mutató–55–mutató alakú, és az A, B, C adatblokkra mutat; a 42 a B-be jutna, ami túlcsordulna. Alul a 42 beszúrása után az új gyökérben csak 42 áll, alatta az I0 (30) és az I1 (55) indexblokk, legalul az A, BL (30, 39), BR (42, 47) és C adatblokk. A 42 keresési útja új gyökér → I1 → BR kiemelve.",
   "mime": "image/png",
-  "width": 1400,
-  "height": 810
+  "width": 1000,
+  "height": 760
  },
  "adatbazisok-suru-index-mutatoi": {
   "src": "media/adatbazisok-suru-index-mutatoi.png",
-  "alt": "A 41-es értékhez két találat tartozik, az egyik a P0 lap nulladik, a másik a P1 lap második slotjában.",
+  "alt": "Bal oldalt a sűrű index tipikus helye: hash vagy ritka index → sűrű index → adatállomány. Jobb oldalt a rendezett indexállomány kilenc kulcs–mutató párja (blokk, slot) keresztező nyilakkal mutat a rendezetlen adat (fő) állomány P0, P1 és P2 blokkjának rekordjaira. A két 41-es bejegyzés kiemelve a P0 0. és a P1 2. slotjára mutat.",
   "mime": "image/png",
-  "width": 1400,
-  "height": 542
+  "width": 1080,
+  "height": 540
  },
  "adatbazisok-blokkos-join-pufferek": {
   "src": "media/adatbazisok-blokkos-join-pufferek.png",
-  "alt": "A tizenkét pufferlapból az első tíz az R külső adagjáé, a tizenegyedik a beolvasott S-lapé, a tizenkettedik a kimeneté.",
+  "alt": "Bal oldalon az r és az s reláció blokkjai. A külső ciklus r blokkjait (b_r olvasás), a belső s blokkjait (b_r · b_s olvasás) olvassa a memóriába, ahol egyszerre egy r- és egy s-blokk van. A két blokk minden (t_r, t_s) párján fut a θ teszt, a teljesülő párok t_r ∗ t_s alakban az eredménybe kerülnek. Jobb oldalon a blokkpárok rácsa: minden r-blokkhoz s összes blokkja újra sorra kerül, a legrosszabb eset költsége b_r + b_r · b_s.",
   "mime": "image/png",
-  "width": 1400,
-  "height": 520
+  "width": 1180,
+  "height": 476
  },
  "adatbazisok-idobelyeg-verziok": {
   "src": "media/adatbazisok-idobelyeg-verziok.png",
-  "alt": "Az ötös időbélyegű olvasó a kettes verzióból 8-at, a tizenegyes a kilencesből 11-et olvas. A későn érkező négyes írás elutasítva.",
+  "alt": "A felső idővonalon X₂ = 8 és X₉ = 11 verzió áll W és R időbélyeggel. T₅ az X₂-t, T₁₁ az X₉-et olvassa, a 4-es írás abortál, mert t(T₄) = 4 a W(X₂) = 2 és az R(X₂) = 5 közé esik. Alatta a két szabály a forrás jelölésével, majd a forrás táblázata: t(T₁) = 10 és t(T₂) = 20 mellett soronként kitöltve az A₀, A₁, B₀, B₁ verziók R és W értékei a döntés feltételével, a végén T₁ WRITE A műveletének abortjával.",
   "mime": "image/png",
-  "width": 1400,
-  "height": 635
+  "width": 1100,
+  "height": 790
  },
  "sztech-prioritas-kep-0": {
   "src": "media/sztech-prioritas-kep-0.webp",
@@ -120,10 +120,10 @@
  },
  "szoftvertechnologia-state": {
   "src": "media/szoftvertechnologia-state.png",
-  "alt": "Kezdetben Aktív. Tulajdonosi lemondásra Lemondott, a lejárati időpontban Lejárt.",
+  "alt": "UML-állapotgép „state machine Foglalás” keretben: a kezdőállapotból az Aktív állapotba jut a foglalás. Az Aktívból „lemond [kérelmező = tulajdonos]” átmenet visz a Lemondott, az „at(lejárat)” időesemény a Lejárt állapotba, és mindkettőből átmenet vezet a végállapotba. Feliratok jelölik a kezdőállapotot, az állapotot, az átmenetet és a végállapotot, alatta jelmagyarázat a címke formájáról.",
   "mime": "image/png",
-  "width": 920,
-  "height": 260
+  "width": 1020,
+  "height": 500
  },
  "szoftvertechnologia-activity": {
   "src": "media/szoftvertechnologia-activity.png",
@@ -139,6 +139,167 @@
   "width": 840,
   "height": 530
  },
+ "adatbazisok-haromretegu-modell": {
+  "src": "media/adatbazisok-haromretegu-modell.png",
+  "alt": "Felül a Nézet 1, Nézet 2, …, Nézet N doboz, mindegyik vonallal az alattuk középen lévő Fogalmi adatbázishoz kapcsolódik (a vonalak között is …). A Fogalmi adatbázis egy függőleges vonallal az alatta lévő Fizikai adatbázishoz kapcsolódik.",
+  "mime": "image/png",
+  "width": 797,
+  "height": 298
+ },
+ "adatbazisok-dbms-retegmodell": {
+  "src": "media/adatbazisok-dbms-retegmodell.png",
+  "alt": "Fentről lefelé: működtető parancsok, nyíl az első dobozra; hét réteg, jobbra a sorszámuk: 7. Adatbázis alkalmazás, 6. Fordítás, optimalizálás, 5. Logikai keresés, 4. Rekord menedzsment, 3. Buffer kezelés, 2. Háttértár kezelés, 1. DB (henger). A szomszédos rétegek között kétirányú nyíl, balra az interfész neve: halmazorientált interfész, rekordorientált interfész, belső rekord-interfész, laporientált buffer-interfész, blokkorientált fájl-interfész, háttértár-interfész. A 3. és a 2. réteg között jobbra vízszintes vonal választja el a DBMS-t (fölötte) az OS-től (alatta).",
+  "mime": "image/png",
+  "width": 598,
+  "height": 1210
+ },
+ "adatbazisok-bcsillag-fa-beszuras": {
+  "src": "media/adatbazisok-bcsillag-fa-beszuras.png",
+  "alt": "Két B*-fa egymás alatt, a jegyzet ábracímeivel. 3.7. ábra, Egy adatstruktúra B*-fa szervezés esetén: a B1 gyökérblokk (25, 144) a B2 (9, –), B3 (64, 100) és B4 (196, –) indexblokkra mutat; ezek a B5 (1, 4, –), B6 (9, 16, –), B7 (25, 36, 49), B8 (64, 81, –), B9 (100, 121, –), B10 (144, 169, –) és B11 (196, 225, 256) adatblokkra. 3.8. ábra, A B*-fa a 32 kulcsú rekord beszúrása után: az új gyökér B15 (64, –) a B1 (25, –) és B14 (144, –) blokkra mutat; B1 alatt B2 (9, –) és B3 (36, –), B14 alatt B13 (100, –) és B4 (196, –); az adatblokkok: B5 (1, 4, –), B6 (9, 16, –), B7 (25, 32, –), B12 (36, 49, –), B8 (64, 81, –), B9 (100, 121, –), B10 (144, 169, –), B11 (196, 225, 256).",
+  "mime": "image/png",
+  "width": 1162,
+  "height": 688
+ },
+ "adatbazisok-er-jeloles": {
+  "src": "media/adatbazisok-er-jeloles.png",
+  "alt": "Négy ER-diagram egymás alatt, mindegyik alatt a jegyzet ábracíme. 4.1. ábra, Az ER-diagram elemei: balra jelmagyarázat: egyedhalmaz (entitáshalmaz) – EMBER téglalap, attribútum – név ellipszis, kapcsolattípus – TAN rombusz; jobbra az EMBER egyedhalmaz a név, anyja_neve, szül_dátum és az aláhúzott szem_szám attribútummal. 4.2. ábra, Kapcsolatok funkcionalitásának egy ábrázolása az ER-diagramoknál: OSZTÁLY (1) – FŐNÖK – (1) EMBER, mindkét oldalon nyíllal; EMBER (N) – DOLGOZIK – (1) OSZTÁLY, nyíl az OSZTÁLY felé; TANÁR (N) – TAN – (M) DIÁK, nyíl nélkül. 4.4. ábra, Specializáció ábrázolása ER-diagramon: SZEMÉLYZET az aláhúzott kódszám, a beosztás, a fizetés és a végzettség attribútummal; alatta ISA háromszög, amelytől nyíl mutat a SZEMÉLYZET felé; alatta PILÓTA a rep_eng_száma attribútummal. 4.5. ábra, Gyenge egyedhalmaz és a determináló kapcsolat ábrázolása ER-diagramon: TÁRGY (aláhúzott tárgykód, név, kredit), nyíllal felé mutató, dupla vonalú INDUL rombusz, majd a dupla keretes KURZUS (aláhúzott félév és előadó).",
+  "mime": "image/png",
+  "width": 984,
+  "height": 1450
+ },
+ "adatbazisok-er-relacios-lekepezes": {
+  "src": "media/adatbazisok-er-relacios-lekepezes.png",
+  "alt": "Két leképezés egymás alatt, a jegyzet ábracímeivel. 9.1. ábra, Entitáshalmaz transzformációja relációs sémába: az E egyedhalmaz az A1, A2, …, Ak attribútummal; nyíl az E(A1, A2, ..., Ak) sémára, kétirányú nyíl az E nevű táblára, amelynek oszlopai A1, A2, ..., Ak. 9.2. ábra, Kapcsolat transzformációja relációs sémába: az R rombusz az E1, E2 és E3 egyedhalmazt köti össze; nyíl az R(A1,A2,...,Ak,B1,B2,...Bn,C1,C2,...,Cm) sémára, amelyben zárójelek jelölik az E1 kulcsa, E2 kulcsa és E3 kulcsa részt; kétirányú nyíl az R táblára, oszlopai A1, A2, ..., Ak, B1, B2, ..., Bn, C1, C2, ..., Cm.",
+  "mime": "image/png",
+  "width": 996,
+  "height": 704
+ },
+ "adatbazisok-sorositasi-graf-pelda": {
+  "src": "media/adatbazisok-sorositasi-graf-pelda.png",
+  "alt": "Felül öt oszlopos ütemezés (T1–T5), sorrendben: T5 LOCK A, T1 LOCK B, T5 UNLOCK A, T4 LOCK C, T1 UNLOCK B, T2 LOCK A, T2 LOCK B, T2 UNLOCK A, T3 LOCK A, T3 UNLOCK A, T4 UNLOCK C, T2 UNLOCK B, T3 LOCK C, T3 UNLOCK C. Alatta „Sorosítási gráfja:” T1 → T2 → T3, T5 → T2, T4 → T3. Majd „Soros ekvivalens ütemezések lehetnek:” T1T5T2T4T3, T5T1T2T4T3, T1T5T4T2T3, T5T1T4T2T3, T4T1T5T2T3, T1T4T5T2T3, T5T4T1T2T3 vagy T4T5T1T2T3. Végül: „Tehát az ütemezés nyilvánvalóan sorosítható.”",
+  "mime": "image/png",
+  "width": 1028,
+  "height": 1254
+ },
+ "adatbazisok-er-diagram-pelda": {
+  "src": "media/adatbazisok-er-diagram-pelda.png",
+  "alt": "ER-diagram: balra a KIRENDELTSÉG egyedhalmaz a k_kód (aláhúzva, kulcs) és a hely attribútummal, jobbra az ALKALMAZOTT egyedhalmaz az a_kód (aláhúzva, kulcs), név, beosztás és fizetés attribútummal. A kettőt középen a DOLGOZIK kapcsolat (rombusz) köti össze, amelynek saját attribútuma a dátum.",
+  "mime": "image/png",
+  "width": 996,
+  "height": 261
+ },
+ "adatbazisok-invertalt-allomany": {
+  "src": "media/adatbazisok-invertalt-allomany.png",
+  "alt": "Felül az invertált állomány 1, …, invertált állomány n doboz; mindkettőből három-három nyíl mutat a középen álló index állomány elsődleges kulcs alapján dobozra, a nyilak keresztezik egymást. Az index állományt öt vonal köti össze az alatta álló adatállománnyal.",
+  "mime": "image/png",
+  "width": 831,
+  "height": 474
+ },
+ "adatbazisok-tobb-index": {
+  "src": "media/adatbazisok-tobb-index.png",
+  "alt": "Felül a ritka index 1, …, ritka index n doboz, mindegyik alatt a hozzá tartozó sűrű index 1, …, sűrű index n, egymással három-három vonallal összekötve. Mindkét sűrű indexből négy-négy vonal fut az alul középen álló adatállományhoz, a vonalak keresztezik egymást.",
+  "mime": "image/png",
+  "width": 833,
+  "height": 334
+ },
+ "adatbazisok-fa-index-szintek": {
+  "src": "media/adatbazisok-fa-index-szintek.png",
+  "alt": "Bal oldalon az index-szint felirat alatt a szintek: i–2., i–1., i. és legalul az adatállomány. Minden indexszint blokkjai kulcs- és mutatócellák váltakozó sorai, a mutatócellákban fekete pont. Az i–2. szint blokkjának első mutatója az i–1. szint blokkjára mutat, a többi mutatóból induló nyilak további, nem ábrázolt blokkokra mutatnak. Az i–1. szint blokkjának első két mutatója az i. szint két blokkjára mutat, az i. szint blokkjainak mutatói az adatállomány blokkjaira (négy rekordhelyes téglalapok). A sorok jobb végén . . . jelzi, hogy további blokkok is vannak.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 402
+ },
+ "adatbazisok-indexelt-szervezes": {
+  "src": "media/adatbazisok-indexelt-szervezes.png",
+  "alt": "Balra a keskeny index állomány, jobbra a széles adat (fő) állomány, mindkettő rekordok (sorok) sorozata, közepükön függőleges pontokkal jelzett kihagyással. Az index állomány minden sora két részből áll: balra a kulcsérték, jobbra egy ponttal jelölt mutató. Négy mutatóból nyíl indul az adatállomány egy-egy rekordjára, a nyilak keresztezik egymást, tehát az indexrekordok sorrendje nem az adatrekordoké. Alul két nyíl jelöli a kulcsértékek és a mutatók oszlopát.",
+  "mime": "image/png",
+  "width": 909,
+  "height": 545
+ },
+ "adatbazisok-blokk-rekord-szerkezet": {
+  "src": "media/adatbazisok-blokk-rekord-szerkezet.png",
+  "alt": "Felül egy blokk szerkezete: vízszintes sáv, balról egy keskeny, függőleges header feliratú cella, majd rec 1, rec 2, egy széles . . . cella, rec N, végül egy üres cella. A headerre mutató nyíl felirata: pointerek, foglalt/szabad bitek stb.; az utolsó, üres cellára mutató nyílé: maradék hely. Alul egy adatrekord szerkezete: header cella, majd mező 1, mező 2, mező 3, egy széles . . . cella és mező M; a headerre mutató nyíl felirata: törölt bit stb.",
+  "mime": "image/png",
+  "width": 984,
+  "height": 570
+ },
+ "adatbazisok-dbms-kornyezet": {
+  "src": "media/adatbazisok-dbms-kornyezet.png",
+  "alt": "Felül három ellipszis: Alkalmazás, Felhasználói lekérdezés és Sémaleírás. Az első kettő vonallal a Lekérdezésfeldolgozóhoz, a Sémaleírás a Sémafordítóhoz kapcsolódik. Mindkettőből nyíl mutat az alattuk középen lévő Adatbázis-menedzserre; ez a három doboz egy pontozott, DBMS feliratú keretben van. Az Adatbázis-menedzser alatt, a kereten kívül az Állománykezelő áll, amely három kétirányú nyíllal három adatbázis-hengerhez kapcsolódik; mellettük a felirat: fizikai adatbázis (DB).",
+  "mime": "image/png",
+  "width": 963,
+  "height": 486
+ },
+ "adatbazisok-idobelyeg-ellenorzes": {
+  "src": "media/adatbazisok-idobelyeg-ellenorzes.png",
+  "alt": "Jobbra mutató idő tengely három jelöléssel, időrendben: írás, olvasás, ehhez időbélyegek ellenőrzése; készpont; írás az adatbázisba.",
+  "mime": "image/png",
+  "width": 978,
+  "height": 140
+ },
+ "adatbazisok-utemezo-zarkezelo": {
+  "src": "media/adatbazisok-utemezo-zarkezelo.png",
+  "alt": "Blokkdiagram. A kérések három nyíllal az ütemezőbe érkeznek, amely kimenetként engedélyezett műveleteket ad, alul pedig visszajelez: várakoztatás vagy abort. Az ütemező és a fölötte lévő zármenedzser között kétirányú nyíl fut, felirata: zárkérések, illetve zárelhelyezés v. zárelutasítás. A zármenedzser kétirányú nyíllal kapcsolódik a zártáblázat feliratú adatbázis-hengerhez.",
+  "mime": "image/png",
+  "width": 905,
+  "height": 476
+ },
+ "adatbazisok-vegrehajtasi-terv": {
+  "src": "media/adatbazisok-vegrehajtasi-terv.png",
+  "alt": "Relációs algebrai fa megjegyzésekkel. Gyökér: π ügyfél_név, mellette: rendezzük, hogy a másodpéldányokat kiejtsük. Alatta egy illesztés (⋈) hash joinnal, amelynek bal ága egy merge joinnal végzett illesztés, jobb ága a betétes reláció. A merge join két ága csővezetéken kapja az adatot: bal oldalt a σ fiók_település = „Bázel” szelekció a fiók reláción, az 1. index használatával; jobb oldalt a σ egyenleg < 1000 szelekció a számla reláción, lineáris olvasás használatával.",
+  "mime": "image/png",
+  "width": 945,
+  "height": 448
+ },
+ "adatbazisok-ekvivalens-fak": {
+  "src": "media/adatbazisok-ekvivalens-fak.png",
+  "alt": "Két relációs algebrai fa, köztük az ekvivalencia jele (≡). A bal oldali fában a π ügyfél_név vetítés alatt a σ fiók_település = „Bázel” szelekció áll, alatta egy illesztés (⋈), amelynek bal ága a fiók reláció, jobb ága a számla és a betétes illesztése. A jobb oldali fában a π ügyfél_név alatt közvetlenül az illesztés áll: bal ága a σ fiók_település = „Bázel” szelekció a fiók reláción, jobb ága a számla és a betétes illesztése. A szelekció tehát lekerült a fiók reláció fölé.",
+  "mime": "image/png",
+  "width": 935,
+  "height": 365
+ },
+ "adatbazisok-pipelining-fa": {
+  "src": "media/adatbazisok-pipelining-fa.png",
+  "alt": "Relációs algebrai fa. A gyökér a π ügyfél_név vetítés, alatta egy természetes illesztés (⋈). Az illesztés bal ága a σ egyenleg < 2500 szelekció, amelynek levele a számla reláció; jobb ága a betétes reláció.",
+  "mime": "image/png",
+  "width": 509,
+  "height": 352
+ },
+ "adatbazisok-lekerdezes-feldolgozas": {
+  "src": "media/adatbazisok-lekerdezes-feldolgozas.png",
+  "alt": "Folyamatábra. A lekérdezés (query) az értelmező és fordító rombuszba jut, amely relációs algebrai kifejezést állít elő. Ebből az optimalizáló rombusz végrehajtási tervet készít; az optimalizálóba jobbról egy nyíl érkezik a „statisztika az adatokról” feliratú adatbázis-hengerből. A végrehajtási terv a kiértékelő motor rombuszba kerül, amely két, „adatok” feliratú adatbázis-hengerhez kapcsolódik, és a lekérdezés kimenetét adja.",
+  "mime": "image/png",
+  "width": 1046,
+  "height": 674
+ },
+ "adatbazisok-precedencia-szabalyok": {
+  "src": "media/adatbazisok-precedencia-szabalyok.png",
+  "alt": "Öt kétoszlopos Tᵢ | Tⱼ ütemezésrészlet a jegyzet ábracímeivel; mindegyikben Tᵢ előbb zárol, majd UNLOCK A, később Tⱼ zárol, a köztes szakaszt kapcsos zárójel jelöli, alatta ⇕ és a gráfrészlet. 10.2. ábra, Precedenciagráf rajzolása egyszerű tranzakció modellben: LOCK A … UNLOCK A, majd Tⱼ LOCK A; „Itt más tranzakció nem nyúl A-hoz”; Tᵢ → Tⱼ él. 10.3. ábra, Precedenciagráf rajzolása az R/W tranzakciómodellben: RLOCK A … WLOCK A: „Itt más tranzakció nem írja A-t”, Tᵢ → Tⱼ; WLOCK A … WLOCK A: „Itt más tranzakció nem nyúl A-hoz”, Tᵢ → Tⱼ; WLOCK A … RLOCK A: „Itt más tranzakció nem írja A-t”, Tᵢ → Tⱼ. 10.4. ábra: RLOCK A … RLOCK A: „Itt más tranzakció nem nyúl A-hoz”, Tᵢ és Tⱼ között nincs él; a cím szerint él az ütemezés másik szekvenciája miatt keletkezhet.",
+  "mime": "image/png",
+  "width": 997,
+  "height": 1918
+ },
+ "adatbazisok-adategyseg-hierarchia": {
+  "src": "media/adatbazisok-adategyseg-hierarchia.png",
+  "alt": "Kiegyensúlyozott bináris fa: az A gyökér gyerekei B és C; B gyerekei D és E, C gyerekei F és G.",
+  "mime": "image/png",
+  "width": 387,
+  "height": 299
+ },
+ "adatbazisok-fa-protokoll-hierarchia": {
+  "src": "media/adatbazisok-fa-protokoll-hierarchia.png",
+  "alt": "Fa: az A gyökér gyerekei B és C; B gyerekei D és E; E gyerekei F és G.",
+  "mime": "image/png",
+  "width": 333,
+  "height": 377
+ },
+ "adatbazisok-redo-protokoll-idovonal": {
+  "src": "media/adatbazisok-redo-protokoll-idovonal.png",
+  "alt": "Kétoszlopos táblázat (tranzakció | napló) időrendben: (T, begin), LOCK A, LOCK B, (T, A, v), (T, B, w), (T, commit), WRITE A, WRITE B, UNLOCK A, UNLOCK B. A (T, begin)…(T, B, w) sorokra kapcsos zárójel: „Ha itt jön a rendszerhiba, akkor a helyreállítás során A és B értéke változatlan marad.” A (T, commit) sorra balra mutató nyíl: „Ezen a ponton a napló stabil tárba írandó. Ha ezután jön a rendszerhiba, akkor később a tranzakció már bármikor helyreállítható.”",
+  "mime": "image/png",
+  "width": 1041,
+  "height": 444
+ },
  "szoftvertechnologia-lefedettsegi-munkalap": {
   "src": "media/lefedettsegi-munkalap.csv",
   "alt": "Négy teszt bemenete, valamint üres oszlopok a kimenetek és a lefedettség számításához.",
@@ -153,101 +314,101 @@
  },
  "szoftvertechnologia-atlasz-09-vmodell": {
   "src": "media/szoftvertechnologia-atlasz-09-vmodell.png",
-  "alt": "Három fejlesztési munkatermék és a hozzájuk tartozó tesztcél.",
+  "alt": "V alakú folyamatábra. A bal ágon lefelé mutató nyilak vezetnek a Requirement analysis, System specification, Architecture design és Module design szinten át a Module implementation lépésig, a jobb ágon felfelé mutató nyilak a Module verification, System integration, System verification és System validation szinten át az Operation, maintenance lépésig. Minden szinten szaggatott nyíl fut a bal ágtól a középső tesztterv-dobozon (System val. design, System test design, Integration test design, Module test design) át a jobb ágig; a magyar szintnevek külön címkéken állnak mellettük.",
   "mime": "image/png",
-  "width": 900,
-  "height": 290
+  "width": 1100,
+  "height": 626
  },
  "szoftvertechnologia-atlasz-10-rup": {
   "src": "media/szoftvertechnologia-atlasz-10-rup.png",
-  "alt": "A RUP négy fázisa és példák a fázison belüli iterációkra.",
+  "alt": "Négy egymást követő fázisdoboz: Inception (Indítás), Elaboration (Kidolgozás), Construction (Építés) és Transition (Átadás), mindegyikben a fázis fókuszával. Alattuk az iterációk sora (I1, E1–E2, C1–C3, T1–T2), legalul egy időtengely, amelyen minden fázis végén mérföldkő áll: Lifecycle Objectives, Lifecycle Architecture, Initial Operational Capability és Product Release, magyar nevükkel.",
   "mime": "image/png",
-  "width": 940,
-  "height": 205
+  "width": 1080,
+  "height": 340
  },
  "szoftvertechnologia-atlasz-11-nyomkovetes": {
   "src": "media/szoftvertechnologia-atlasz-11-nyomkovetes.png",
-  "alt": "Az R08 és a T08 közötti kétirányú nyomkövetés saját példája.",
+  "alt": "Négy sáv egymás alatt: Követelmény (R08, emlékeztető 20 perccel a lejárat előtt), Terv (Ütemező), Megvalósítás (a dispatchDue művelet, kiemelve a módosult esedékességi sor) és Tesztek (a T08 három lépése). Bal oldalon szaggatott nyilak vezetnek lefelé az R08-tól a T08-ig, jobb oldalon pont-vonalas nyilak a T08-tól vissza az R08-ig; a jelmagyarázat jobbra fent áll.",
   "mime": "image/png",
-  "width": 940,
-  "height": 183
+  "width": 900,
+  "height": 688
  },
  "szoftvertechnologia-atlasz-12-komponens": {
   "src": "media/szoftvertechnologia-atlasz-12-komponens.png",
-  "alt": "Komponensek és a két nyújtott interfész. A szaggatott nyitott nyíl az interfész használatát, a szaggatott üres háromszög a megvalósítást mutatja.",
+  "alt": "A Kioszk, a Foglalási szolgáltatás és a Küldő adapter komponens egy sorban áll; a Kioszk foglalata a Foglalási szolgáltatás FoglalásAPI nyalókájához, a Foglalási szolgáltatás foglalata a Küldő adapter Értesítés nyalókájához illeszkedik. Alattuk az «interface» Értesítés doboz az enqueue(eseményAzonosító, címzett, tartalom) művelettel: a Foglalási szolgáltatás «use» függőséggel mutat rá, a Küldő adapter üres háromszögű szaggatott nyíllal valósítja meg. Zöld feliratok magyarázzák a komponens, a nyalóka, a foglalat, a montázsösszekötő és az interfész jelentését.",
   "mime": "image/png",
-  "width": 920,
-  "height": 261
+  "width": 1100,
+  "height": 566
  },
  "szoftvertechnologia-atlasz-13-osztaly": {
   "src": "media/szoftvertechnologia-atlasz-13-osztaly.png",
-  "alt": "Specializáció, kompozíció, történeti multiplicitás és külön aktív korlát.",
+  "alt": "Osztálydiagram név-, attribútum- és műveletrekeszes osztályokkal: Hallgató 1 – 0..* Foglalás 0..* – 1 Eszköz, a végeken a tulajdonos és az eszköz szerepnévvel. A Kamera üres háromszöggel az Eszköz felé mutat, az Eszköz teli rombusszal tartja a NyilvántartásiCímkét (1–1). Az „R2: eszközönként legfeljebb egy aktív foglalás” megszorítás behajtott sarkú megjegyzésként szaggatott vonallal a Foglalás–Eszköz asszociációhoz kapcsolódik; alul jelmagyarázat a rombuszról, a háromszögről, a szerepnévről, a multiplicitásról és a megjegyzésről.",
   "mime": "image/png",
-  "width": 940,
-  "height": 265
+  "width": 1100,
+  "height": 604
  },
  "szoftvertechnologia-atlasz-14-peldany": {
   "src": "media/szoftvertechnologia-atlasz-14-peldany.png",
-  "alt": "Egy megengedett pillanatkép. Az E19-hez F81 és F82 kapcsolódik, és közülük F82 aktív.",
+  "alt": "Objektumdiagram aláhúzott „név : Osztály” fejlécekkel és „attribútum = érték” sorokkal: h07 : Hallgató (id = H07) linkkel kapcsolódik f81 : Foglalás (állapot = lejárt) és f82 : Foglalás (állapot = aktív) objektumhoz a tulajdonos szerepnévvel, mindkét foglalás az e19 : Kamera (id = E19) objektumhoz kapcsolódik az eszköz szerepnévvel. Az e19 teli rombuszos kompozíciós linkkel tartja a névtelen NyilvántartásiCímke objektumot; az f82-höz kötött megjegyzés szerint R2 teljesül.",
   "mime": "image/png",
-  "width": 940,
-  "height": 214
+  "width": 1000,
+  "height": 500
  },
  "szoftvertechnologia-atlasz-15-hasznalati": {
   "src": "media/szoftvertechnologia-atlasz-15-hasznalati.png",
-  "alt": "Kötelezően beillesztett ellenőrzés és a visszaigazolás kiterjesztési pontjához kötött nyomtatás.",
+  "alt": "Az Eszközkölcsönző rendszerhatáron kívül álló Hallgató a Foglalás használati esettel áll asszociációban. A Foglalás ellipszisének „extension points:” rekesze a visszaigazolás pontot adja meg; a Foglalás «include» szaggatott nyíllal mutat a Jogosultság-ellenőrzésre, a Bizonylat nyomtatása «extend» nyíllal a Foglalásra. Az «extend» nyílhoz kötött megjegyzés: Condition: a hallgató kéri, Extension point: visszaigazolás.",
   "mime": "image/png",
-  "width": 940,
-  "height": 275
+  "width": 1000,
+  "height": 404
  },
  "szoftvertechnologia-atlasz-16-allapot": {
   "src": "media/szoftvertechnologia-atlasz-16-allapot.png",
-  "alt": "Várólistás ajánlat állapotgépe. Az elfogadási őr határozza meg, melyik oldalra esik a határidő.",
+  "alt": "UML-állapotgép „state machine Várólistás ajánlat” keretben: a kezdőállapotból a Várakozik állapotba, onnan „felszabadul / ajánlat küldése” átmenettel az Ajánlat él állapotba jut a kérés. Az Ajánlat élből az „elfogad” trigger (őre: t a végidő előtt) a Foglalva, az „at(végidő)” időesemény a Lejárt állapotba visz, mindkettőből a végállapotba vezet átmenet. Az Ajánlat élhez kötött megjegyzés: végidő = ajánlat ideje + 15 perc; feliratok jelölik a kezdőállapotot, az állapotot, az átmenetet és a végállapotot.",
   "mime": "image/png",
-  "width": 940,
-  "height": 263
+  "width": 1100,
+  "height": 500
  },
  "szoftvertechnologia-atlasz-17-szekvencia": {
   "src": "media/szoftvertechnologia-atlasz-17-szekvencia.png",
-  "alt": "A két alternatív visszatérési eset szekvenciadiagramon.",
+  "alt": "sd Felvételi kérés keret: a Hallgató aktor aszinkron felvételkéréssel indítja az interakciót a k : Kioszk életvonalon. A kioszk szinkron felvétel(kérés) hívást küld az s : Szolgáltatásnak, az atomiMentés(kérés) hívást a t : Tárnak, a tár szaggatott eredmény választ ad. Az alt keret [mentve] ágában a kioszk foglalásId-t kap és visszaigazolást küld a hallgatónak, az [ütközés] ágban elutasítást kap és hibaüzenetet jelez.",
   "mime": "image/png",
-  "width": 940,
-  "height": 338
+  "width": 1000,
+  "height": 664
  },
  "szoftvertechnologia-atlasz-18-kommunikacio": {
   "src": "media/szoftvertechnologia-atlasz-18-kommunikacio.png",
-  "alt": "A 17. ábra két előrehívása kommunikációs diagramon.",
+  "alt": "sd Felvételi kérés keret: a k : Kioszk, az s : Szolgáltatás és a t : Tár téglalapját egyenes linkek kötik össze. A k–s linken az 1: felvétel(kérés), az s–t linken az 1.1: atomiMentés(kérés) üzenet áll, mellettük teli hegyű kis nyíl jelzi az irányt. Címkék magyarázzák a nyilat, a beágyazott 1.1-es sorszámot, a linket, az életvonal név : Típus alakját és azt, hogy k és t között nincs link.",
   "mime": "image/png",
-  "width": 930,
-  "height": 165
+  "width": 1040,
+  "height": 404
  },
  "szoftvertechnologia-atlasz-19-aktivitas": {
   "src": "media/szoftvertechnologia-atlasz-19-aktivitas.png",
-  "alt": "Párhuzamos ágak az indító és a szinkronizáló vonallal. A jelölés két külön sávban mutatja a munka elosztását.",
+  "alt": "UML-aktivitásdiagram két függőleges partícióval (Kölcsönzési szolgáltatás, Dokumentumkezelő), fejlécükben a nevükkel. A kezdőcsomópontból egy vastag elágazó vonal [fork] indítja az A. Tartozékállapot mentése és a B. Bizonylat készítése akciót a saját sávjukban, majd egy vastag egyesítő vonal [join] mindkettőt bevárja, és csak utána jön a C. Értesítés és az aktivitás vége. Feliratok jelölik a kezdőcsomópontot, a forkot, a joint, az akciót, a partíciót és az aktivitás végét.",
   "mime": "image/png",
-  "width": 920,
-  "height": 370
+  "width": 1030,
+  "height": 570
  },
  "szoftvertechnologia-atlasz-20-hatar": {
   "src": "media/szoftvertechnologia-atlasz-20-hatar.png",
-  "alt": "Az oktatási jogosultság időhatára, balról érvényes időpontokkal és a jobb tartományba eső határpillanattal.",
+  "alt": "Időtengely 11:59:59, 12:00:00 és 12:00:01 jelöléssel. Az Érvényes tartomány (12:00:00 előtt) üres körrel végződik a határon, a Lejárt tartomány (12:00:00-tól) teli körrel kezdődik ott. Három felfelé mutató tesztnyíl jelöli a határ alatti engedélyezett, a határon és a határ felett elutasított tesztpontot; az eredményt a nyíl színe és felirata mutatja.",
   "mime": "image/png",
   "width": 940,
-  "height": 190
+  "height": 336
  },
  "szoftvertechnologia-atlasz-22-kiadas": {
   "src": "media/szoftvertechnologia-atlasz-22-kiadas.png",
-  "alt": "Egy kiadás összeállítása. A kód, konfiguráció és tesztbizonyíték azonosítói együtt határozzák meg a visszaállítható állapotot.",
+  "alt": "Bal oldalon nyolcas alakú hurok a PLAN, CODE, BUILD, TEST, RELEASE, DEPLOY, OPERATE és MEASURE lépéssel, kiemelt RELEASE szakasszal. Innen szaggatott nyíl vezet a K4 kiadás dobozához, amely megadja a kiadás definícióját, és felsorolja, mit kell együtt rögzíteni: a binárist (build), a konfigurációs fájlt, az adatbázist, a tesztbizonyítékot és az egyedi verzióazonosítót (K4).",
   "mime": "image/png",
-  "width": 940,
-  "height": 194
+  "width": 1100,
+  "height": 418
  },
  "szoftvertechnologia-atlasz-23-utemezes": {
   "src": "media/szoftvertechnologia-atlasz-23-utemezes.png",
-  "alt": "Ütemezési háló. Az ábrán az egyes dobozokban az időtartam, az ES/EF és a teljes tartalék látszik.",
+  "alt": "Felül Gantt-diagram ID, Task Name, Predecessors és Duration oszlopokkal: A 2, B 3, C 4, D 2 nap; a kritikus A, C és D sáv kiemelt, B után sraffozott egynapos tartalék, Start és Finish mérföldkő, függőségi nyilak. Alul PERT-háló: a 10, 20, 30, 40, 50 események csomópontok, az éleken A, t=2; B, t=3; C, t=4; D, t=2 nap, a 30-ból 40-be szaggatott látszattevékenység vezet. A kritikus út A → C → D, a teljes idő 8 nap.",
   "mime": "image/png",
-  "width": 940,
-  "height": 271
+  "width": 1024,
+  "height": 888
  },
  "szoftvertechnologia-atlasz-24-pdca": {
   "src": "media/szoftvertechnologia-atlasz-24-pdca.png",
@@ -258,17 +419,17 @@
  },
  "szoftvertechnologia-melyito-25-modellvalasztas": {
   "src": "media/szoftvertechnologia-melyito-25-modellvalasztas.png",
-  "alt": "Stabil feltételekhez korai tesztterv, ismeretlen olvasóhoz kompatibilitási próba, változó igényhez rövid iteráció.",
+  "alt": "Három ábra egymás mellett. A V-modell a Concept of Operations szinttől az Implementationön át az Operation and Maintenance szintig tart, középen balra mutató Verification and Validation nyíllal, kívül a Project Definition, Project Test and Integration és Time nyíllal. Mellette a Scrum négy eseménye kör alakban, jegyzetekkel és a Backlog refinementtel, majd a Dev és Ops nyolcas hurka. Alattuk a párosítás: stabil átvételi feltételek → V-modell, változó felhasználói igény → rövid iteráció, gyakori kiadás → DevOps; külön sávban az ismeretlen olvasó → kompatibilitási próba mint kockázatvezérelt kiegészítés.",
   "mime": "image/png",
-  "width": 940,
-  "height": 338
+  "width": 1200,
+  "height": 600
  },
  "szoftvertechnologia-melyito-26-kockazati-kor": {
   "src": "media/szoftvertechnologia-melyito-26-kockazati-kor.png",
-  "alt": "Cél és alternatívák, az olvasó kockázata, próba és értékelés, majd döntés a következő körről. A két mérés 18 és 20 siker 20 próbából.",
+  "alt": "Balra a P1–P4 prioritások angol leírása a dia szerint (P1 Critical Impact: Must be tested … P4 Low Impact: May not be tested). Jobbra a 0–5 skálájú hatás (Impact) és valószínűség (Probability of Failure) diagram, 2,5-nél két vastag vonallal négy negyedre osztva: bal felül P3 (sárga), jobb felül P1 (piros), bal alul P4 (zöld), jobb alul P2 (barackszín); a színek a negyedek között átmenettel váltanak. Az öt kockázat: R1 közvetlen olvasóillesztés (4, 3) és R2 új olvasótípus (4, 4) P1, R3 versengő kérések (5, 2) P2, R4 kioszk használhatósága (2, 3) P3, R5 próbakörnyezet eltérése (2, 2) P4.",
   "mime": "image/png",
-  "width": 940,
-  "height": 330
+  "width": 1000,
+  "height": 818
  },
  "szoftvertechnologia-melyito-27-minosegforgatokonyv": {
   "src": "media/szoftvertechnologia-melyito-27-minosegforgatokonyv.png",
@@ -279,24 +440,24 @@
  },
  "szoftvertechnologia-melyito-28-architektura": {
   "src": "media/szoftvertechnologia-melyito-28-architektura.png",
-  "alt": "Felület, foglalási szabály és tárolás egy alkalmazásban, vagy külön kliens- és szerverfolyamatban.",
+  "alt": "Felül a Kliens, Hálózat és Szerver sáv, a szerver Megjelenítés, Üzleti logika és Adat részre bontva; alattuk vonalas ikonok nyilakkal: Felület (kioszk) → hálózat → Foglalási szabály (alkalmazásszerver) → Adattárolás (adatbázis). Alul szaggatott vonallal elválasztva két elrendezés: az egy folyamatban egyetlen alkalmazás tartalmazza a felület, a foglalási szabály és a tárolómodul komponenst egy adatbázissal; a külön folyamatokban a kliens felülete interfészhívással a hálózaton éri el a szervert, amely a foglalási szabályt és a tárolómodult futtatja.",
   "mime": "image/png",
-  "width": 940,
-  "height": 390
+  "width": 1000,
+  "height": 760
  },
  "szoftvertechnologia-melyito-29-uml-nezetek": {
   "src": "media/szoftvertechnologia-melyito-29-uml-nezetek.png",
-  "alt": "A lemondás szerkezeti, interakciós, példány- és életciklusnézete. Az aktív foglalásból lemondott állapot lesz.",
+  "alt": "Általánosítási fa üres háromszögekkel: a dőlt Diagram alatt a Behaviour Diagram és a Structure Diagram. A Behaviour Diagram alatt Activity, State Machine, Use Case és a dőlt Interaction Diagram, utóbbi alatt Communication, Interaction Overview, Sequence és Timing Diagram; a Structure Diagram alatt Composite Structure, Class, Deployment, Component, Package, Object és Profile Diagram. Kiemelt kitöltésű a használati eset, az osztály-, objektum-, szekvencia-, állapotgép- és aktivitásdiagram; alul jelmagyarázat.",
   "mime": "image/png",
-  "width": 940,
-  "height": 365
+  "width": 1100,
+  "height": 716
  },
  "szoftvertechnologia-melyito-30-teszttervezes": {
   "src": "media/szoftvertechnologia-melyito-30-teszttervezes.png",
-  "alt": "Az R2 tesztalaphoz két párhuzamos kérés tartozik, az elvárt eredmény egy siker és egy aktív rekord. A bizonyíték az eredmény és a tárolt állapot.",
+  "alt": "Tesztalap (R2: legfeljebb egy aktív foglalás) → Tesztfeltétel (két egyidejű, azonos eszközű kérés) → Orákulum (egy siker és egy aktív rekord) → Bizonyíték (kérések, eredmény, állapot). A Bizonyíték és az Orákulum együtt vezet az Eredmény (verdict) dobozba: pass/fail, megfelel-e az orákulumnak. Szaggatott nyíl a Bizonyítéktól vissza a Tesztfeltételhez: újrafuttatás a javítás után, fail esetén.",
   "mime": "image/png",
   "width": 940,
-  "height": 352
+  "height": 500
  },
  "szoftvertechnologia-melyito-31-dontesi-tabla": {
   "src": "media/szoftvertechnologia-melyito-31-dontesi-tabla.png",
@@ -314,14 +475,14 @@
  },
  "szoftvertechnologia-melyito-33-evm": {
   "src": "media/szoftvertechnologia-melyito-33-evm.png",
-  "alt": "PV 100, EV 80, AC 120. Ütemezési eltérés −20, költségeltérés −40.",
+  "alt": "Költség–idő diagram három kumulált görbével: a szaggatott BCWS = PV a teljes időszakra fut, az ACWP = AC és a BCWP = EV a státusznapig. A függőleges státusznap-vonalon AC = 120, PV = 100, EV = 80. A CV = EV − AC = −40 és az SV = EV − PV = −20 eltérést zárójel jelöli, a magyarázó dobozok a forrás magyar és angol nevét adják.",
   "mime": "image/png",
-  "width": 940,
-  "height": 323
+  "width": 1100,
+  "height": 604
  },
  "szoftvertechnologia-melyito-34-folyamatmeres": {
   "src": "media/szoftvertechnologia-melyito-34-folyamatmeres.png",
-  "alt": "A review-idők előtte 7, 9, 8, 10, 6 óra, utána 6, 5, 4, 7, 5 óra. A medián 8-ról 5-re csökken, a visszanyitás mindkét mintában 2/20.",
+  "alt": "Futásdiagram két szakasszal. Előtte: 7, 9, 8, 10, 6 óra, szaggatott mediánvonal 8 óránál. Utána: 6, 5, 4, 7, 5 óra, mediánvonal 5 óránál. Alatta: medián 8 → 5 óra, mindkét mintában 2/20 visszanyitás.",
   "mime": "image/png",
   "width": 940,
   "height": 365
@@ -335,10 +496,10 @@
  },
  "szoftvertechnologia-melyito-36-parhuzamos-foglalas": {
   "src": "media/szoftvertechnologia-melyito-36-parhuzamos-foglalas.png",
-  "alt": "Az atomi mentés után A sikeres és új azonosítót kap, B ütközést. E21-nek egy foglalása marad az idősávban.",
+  "alt": "sd Két kioszk, egy idősáv: az A : Kioszk és a B : Kioszk egymás után szinkron foglal(…, E21, 10–11) hívást küld a Foglalási szolgáltatásnak. A szolgáltatás önüzenettel, beágyazott futási specifikációval végzi az atomi mentést; A elfogadást és foglalásazonosítót, B foglalási ütközést kap. Szaggatott vonallal csatolt megjegyzések: a két küldés között nincs sorrend, a sorrendet csak a fogadások rögzítik a szolgáltatás életvonalán, a tranzakciós szabály dönt, és az adattárban pontosan egy elfogadott E21 foglalás marad.",
   "mime": "image/png",
-  "width": 940,
-  "height": 329
+  "width": 1100,
+  "height": 680
  },
  "algel-binary-search-step-1": {
   "src": "media/algel-binary-search-step-1.webp",
@@ -1102,5 +1263,1356 @@
   "mime": "image/png",
   "width": 1000,
   "height": 430
+ },
+ "szoftvertechnologia-folyamatfejlesztes-01-a-termekminoseg-negy-tenyezoje": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-01-a-termekminoseg-negy-tenyezoje.png",
+  "alt": "A középső „Termékminőség” ellipszisbe négy dobozból mutat nyíl: fejlesztési technológia, folyamatminőség, az emberek minősége, valamint költség, idő, ütemezés. Alatta egy átlósan kettéosztott sáv a projektméret tengelyén: kis projektnél az emberek, nagy, sokszereplős rendszernél a folyamat súlya nagyobb.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 500
+ },
+ "szoftvertechnologia-folyamatfejlesztes-02-kulonbozo-kornyezet-kulonbozo-folyamatcelok": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-02-kulonbozo-kornyezet-kulonbozo-folyamatcelok.png",
+  "alt": "Három oszlop: startup új szolgáltatása (move fast, gyors kísérletezés, kevés dokumentáció, egyszerű folyamat), autó fékrendszere (biztonsági szabványok, többszintű ellenőrzés), bank beszállítója (ISO- és CMMI-minősítés, jól definiált folyamatok). Alattuk kérdőjeles szaggatott kapcsolat egy sávhoz, amelyben a Kanban, Scrum/SAFe, HiL-teszt és elfogadási teszt gyakorlat környezetenként mást jelent.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 380
+ },
+ "szoftvertechnologia-folyamatfejlesztes-03-a-folyamatfejlesztesi-ciklus-es": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-03-a-folyamatfejlesztesi-ciklus-es.png",
+  "alt": "Bal oldalon a Mérés → Elemzés → Módosítás → Mérés kör, jobb oldalon a PDCA-kerék négy negyede (Plan, Do, Check, Act) az óramutató járása szerint. Szaggatott vonalak kötik össze a megfelelő lépéseket: Elemzés–Plan, Mérés–Check, Módosítás–Do és Módosítás–Act.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 430
+ },
+ "szoftvertechnologia-folyamatfejlesztes-04-folyamatmodell-reszlet-szerepekkel-es": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-04-folyamatmodell-reszlet-szerepekkel-es.png",
+  "alt": "Sávos folyamatábra három szereppel (bejelentő, változtatási bizottság, fejlesztő). A kérelem benyújtása után a „Változtatási kérelem” termék egy döntéshez jut: normál esetben a bizottság értékeli, és a „hatáselemzés kész” előfeltétel után elfogadja vagy indoklással elutasítja; a sürgős biztonsági javítás kivételága megkerüli a bizottságot, és közvetlenül a fejlesztő megvalósításához vezet, amelynek terméke a módosított kód.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 560
+ },
+ "szoftvertechnologia-folyamatfejlesztes-05-gqm-fa-a-hibajavitasi": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-05-gqm-fa-a-hibajavitasi.png",
+  "alt": "Felül a cél-doboz, alatta négy kérdés (Q1–Q4), legalul öt metrika-ovális (M1–M5). Q1–M1, Q2–M2 és M3, Q3–M4 és M5, Q4–M1 és M4 kapcsolatok; a két kérdéshez is tartozó M1 és M4 kiemelve. Bal oldalt lefelé mutató „definiálás”, jobb oldalt felfelé mutató „értelmezés” nyíl.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 476
+ },
+ "szoftvertechnologia-folyamatfejlesztes-06-metrikak-a-becsles-tamogatasaban": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-06-metrikak-a-becsles-tamogatasaban.png",
+  "alt": "Bal oldalon a korábbi projektek három mérhető adatforrása (specifikáció elemei, eredmények értékei, ráfordítás) egy gyűjtővonallal a „Becslő módszer: paraméterezés, tanítás” dobozba fut, onnan nyíl a „Becslő modell” dobozba. A modellbe felülről az adott feladat specifikációja érkezik, kimenete alul a kiemelt „Becslés”.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 372
+ },
+ "szoftvertechnologia-folyamatfejlesztes-07-vezerlesi-folyamgraf-es-ciklomatikus": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-07-vezerlesi-folyamgraf-es-ciklomatikus.png",
+  "alt": "UML-aktivitásszerű gráf: kezdőpont, ciklusfej-összefutás, [a == b] ág a return a csomóponthoz és a végponthoz, [a != b] ág egy döntéshez, ahonnan [a > b] az a = a − b, [a ≤ b] a b = b − a értékadáshoz vezet; összefutás után az él visszafut a ciklus elejére. Mellette szövegbuborék M = E − N + 2 képlettel; itt E = 10, N = 9, tehát M = 3.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 626
+ },
+ "szoftvertechnologia-folyamatfejlesztes-08-a-boxplot-reszei": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-08-a-boxplot-reszei.png",
+  "alt": "Két függőleges boxplot (F1, F2) a ZH-nagyfeladat pontszámaira, kétoldalt az ugyanazon adatokból készült hisztogramok. Az F2 dobozára mutató nyilak: felső outlier határ Q3 + 1,5·IQR (vagy a max.), Q3, medián, Q1, alsó outlier határ Q1 − 1,5·IQR (vagy a min.). Az F1 felső és alsó kiugró pontjai és az F2 alsó kiugró pontja bekarikázva.",
+  "mime": "image/png",
+  "width": 1030,
+  "height": 548
+ },
+ "szoftvertechnologia-folyamatfejlesztes-09-median-es-atlag-egy": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-09-median-es-atlag-egy.png",
+  "alt": "Három azonos léptékű számegyenes (0–30 ms, megszakítás után a 20 s-os pont). Fent az 1000 egyenletes eloszlású válaszidő 1–5 ms-os sávja (3 ms ± 2 ms) és a hibás 20 s-os pont; középen a medián 3 ms-ról 3,02 ms-ra mozdul (robusztus); lent az átlag 3 ms-ról kb. 23 ms-ra ugrik (nem robusztus).",
+  "mime": "image/png",
+  "width": 1080,
+  "height": 486
+ },
+ "szoftvertechnologia-folyamatfejlesztes-10-anscombe-negyes": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-10-anscombe-negyes.png",
+  "alt": "Négy szórásdiagram 2×2 rácsban Anscombe eredeti adataival, mindegyiken ugyanaz az y ≈ 3 + 0,5x egyenes: lineáris, görbe, egy kiugró ponttal torzított és egyetlen távoli pont által meghatározott eloszlás. Mellettük a közös statisztikák (M[x] = 9, M[y] ≈ 7,5, σ²[x] = 11, σ²[y] ≈ 4,12, korreláció ≈ 0,816) és a kiemelt felirat: azonos statisztika, eltérő eloszlás.",
+  "mime": "image/png",
+  "width": 1024,
+  "height": 530
+ },
+ "szoftvertechnologia-folyamatfejlesztes-11-terheles-es-kihasznaltsag": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-11-terheles-es-kihasznaltsag.png",
+  "alt": "Terhelésszintenkénti boxplotok és kiugró pontok: vízszintesen a terhelés (WORKLOAD, 100–4900), függőlegesen a CPU-kihasználtság 0–100%. Kis és közepes terhelésnél a mediánok egy szaggatott lineáris trendet követnek, 1000–2200 között egy folytonos görbe jelzi az eltérést; a halványsárga tartomány a trend fölötti kiugró pontokat jelöli („háttérműveletek?”), a piros keret a 3800 fölötti, szétszóródó tartományt („nagy terhelésnél nem jósolható működés”). Jobbra fent egy négy körből álló ok-okozati kérdésábra.",
+  "mime": "image/png",
+  "width": 1080,
+  "height": 520
+ },
+ "szoftvertechnologia-folyamatfejlesztes-12-a-cmmi-szakaszos-abrazolasanak": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-12-a-cmmi-szakaszos-abrazolasanak.png",
+  "alt": "Ötfokú lépcső alulról felfelé: 1 Kezdeti (ad hoc), 2 Menedzselt (projektfegyelem; REQM, PP, PMC, SAM, MA, PPQA, CM), 3 Definiált (szervezeti szabvány; RD, TS, PI, VER, VAL, OPF, OPD, OT, IPM, RSKM, DAR), 4 Kvantitatívan menedzselt (statisztikai irányítás; OPP, QPM), 5 Optimalizáló (folyamatos fejlesztés; OPM, CAR). A lépcső fölött felfelé mutató nyíl: csökkenő kockázat, növekvő előrejelezhetőség.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 556
+ },
+ "szoftvertechnologia-folyamatfejlesztes-13-kepessegprofil-es-celprofil": {
+  "src": "media/szoftvertechnologia-folyamatfejlesztes-13-kepessegprofil-es-celprofil.png",
+  "alt": "Oszlopdiagram a hét ML2-es folyamatterület képességi szintjével (CL0–CL3): REQM, PMC, SAM, PPQA CL2, PP és MA CL3, a CM pedig csak CL1, ezért kiemelve. A szaggatott vízszintes vonal a mindenhol CL2-es célprofil; a CM oszlop mellett piros nyíl jelzi a hiányt.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 430
+ },
+ "szoftvertechnologia-folyamatmodellek-01-a-hardver-kadgorbeje-es": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-01-a-hardver-kadgorbeje-es.png",
+  "alt": "Balra a hardver kádgörbéje: a csökkenő, állandó és növekvő meghibásodási ráta szakasza, a korai (infant mortality), a véletlen és a kopás miatti hibák görbéivel és az észlelt összesített görbével. Jobbra a szoftver meghibásodási rátája: az idealizált görbe folyamatosan csökken, a tényleges görbén minden „változás” feliratú nyíllal jelölt ponton új kiugrás jelenik meg.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 590
+ },
+ "szoftvertechnologia-folyamatmodellek-02-a-szoftverfejlesztes-tipikus-lepesei": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-02-a-szoftverfejlesztes-tipikus-lepesei.png",
+  "alt": "Fekvő nyolcas alakú hurok nyolc állomással: PLAN, CODE, BUILD, TEST a bal oldali hurkon, RELEASE a középső kereszteződésnél, DEPLOY, OPERATE, MEASURE a jobb oldali hurkon. A nyilak körbe mutatnak, a MEASURE-től a kereszteződésen át vissza a PLAN-hoz.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 380
+ },
+ "szoftvertechnologia-folyamatmodellek-03-egy-funkcio-utja-az": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-03-egy-funkcio-utja-az.png",
+  "alt": "A funkcióból és tervből a fejlesztő dolgozik (kódolási szabályok, statikus analízis, egységteszt), a kódot oda-vissza nyilakkal a verziókezelőbe küldi. Onnan a felülvizsgálóhoz és a folytonos integrációs kiszolgálóhoz jut, amely a rendszer- és E2E teszteket futtatja, majd az éles környezetbe telepít. A pipák az elfogadott lépéseket jelölik, a felügyelettől szaggatott visszajelző nyíl vezet a fejlesztőhöz.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 596
+ },
+ "szoftvertechnologia-folyamatmodellek-04-a-vizesesmodell-fazisai-es": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-04-a-vizesesmodell-fazisai-es.png",
+  "alt": "Hat lépcsőzetesen lefelé haladó fázis: követelmények és specifikáció, tervezés, implementáció, integráció és tesztelés, telepítés és konfiguráció, karbantartás. Mindegyik mellett a leírása és a kimenete (O:) áll, a fázisok között lefelé mutató nyilak és felfelé mutató, szaggatott visszacsatoló nyilak vannak.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 620
+ },
+ "szoftvertechnologia-folyamatmodellek-05-a-hibak-koltsege-a": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-05-a-hibak-koltsege-a.png",
+  "alt": "Bal oldalon a NIST oszlopdiagramja a hiba okozta kárról: Requirements 1X, Design/Architecture 3X, Coding 7X, Testing 15X, Deployment/Maintenance 30x…100x, „less” és „more” irányjelzéssel. Jobb oldalon az IBM diagramja a hibajavítás költségéről: Design 1, Implementation 6,5, Testing 15, Maintenance 100.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 488
+ },
+ "szoftvertechnologia-folyamatmodellek-06-a-v-modell-szintparjai": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-06-a-v-modell-szintparjai.png",
+  "alt": "V alakú ábra angol fázisdobozokkal és magyar címkékkel. A bal száron ferde nyilak vezetnek lefelé: Requirement analysis, System specification, Architecture design, Module design, majd alul Module implementation. Onnan ferdén felfelé: Module verification, System integration, System verification, System validation, Operation, maintenance. A középső oszlopban a teszttervek (System val., System test, Integration test, Module test design) állnak, szaggatott vízszintes nyilak kötik össze őket az azonos szintű párokkal.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 626
+ },
+ "szoftvertechnologia-folyamatmodellek-07-az-evolucios-fejlesztes-parhuzamos": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-07-az-evolucios-fejlesztes-parhuzamos.png",
+  "alt": "A körvonalas leírásból három párhuzamos tevékenység indul: specifikáció, fejlesztés és validáció, egymással kétirányú nyilakkal összekötve. Mindegyikből egy-egy kimenet születik: kezdeti változat, köztes változatok, végleges változat.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 394
+ },
+ "szoftvertechnologia-folyamatmodellek-08-a-prototipus-keszites-folyamata": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-08-a-prototipus-keszites-folyamata.png",
+  "alt": "Négy lépés balról jobbra: célok rögzítése, funkcionalitás meghatározása, prototípus fejlesztése, prototípus kiértékelése. Alattuk a kimeneteik: prototípus-terv, körvonalas definíció, végrehajtható prototípus, értékelő jelentés.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 230
+ },
+ "szoftvertechnologia-folyamatmodellek-09-a-komponensalapu-fejlesztes-lepesei": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-09-a-komponensalapu-fejlesztes-lepesei.png",
+  "alt": "Hat lépés balról jobbra: követelményspecifikáció, komponenselemzés, követelmények módosítása, rendszertervezés újrafelhasználással, fejlesztés és integráció, rendszervalidáció. A komponenselemzéshez alulról nyíl vezet a komponenstárat jelölő hengerből.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 276
+ },
+ "szoftvertechnologia-folyamatmodellek-10-az-inkrementalis-szallitas-folyamata": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-10-az-inkrementalis-szallitas-folyamata.png",
+  "alt": "Felül a követelmények körvonalazása, inkrementumokhoz rendelése és a rendszerarchitektúra tervezése. Alatta egy inkrementum fejlesztése, validálása, integrálása és a rendszer validálása, majd egy „Kész?” döntés: a „nem” ág visszavezet a fejlesztéshez, az „igen” ág a végleges rendszerhez.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 454
+ },
+ "szoftvertechnologia-folyamatmodellek-11-iteracio-es-inkrementum-osszevetese": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-11-iteracio-es-inkrementum-osszevetese.png",
+  "alt": "Felül az inkrementális sáv: három egyre nagyobb blokk (keresés; keresés és foglalás; keresés, foglalás és lemondás), mindegyikben kiemelve az új rész. Alul az iteratív sáv: ugyanannak a keresőképernyőnek három egyre kidolgozottabb változata, köztük „visszajelzés” feliratú íves nyilakkal.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 562
+ },
+ "szoftvertechnologia-folyamatmodellek-12-a-spiralmodell-negy-szektora": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-12-a-spiralmodell-negy-szektora.png",
+  "alt": "A középpontból kifelé, az óramutató járásával egyezően tekeredő spirál négy negyeden halad át: 1. célok meghatározása, 2. kockázatbecslés és -csökkentés, 3. fejlesztés és validálás, 4. a következő kör tervezése. A jobb felső negyedben körönként egy-egy prototípus-címke áll, a spirál bal oldali tengelymetszéspontjainál „átvizsgálás” felirat.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 640
+ },
+ "szoftvertechnologia-folyamatmodellek-13-a-rup-fazisai-es": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-13-a-rup-fazisai-es.png",
+  "alt": "Vízszintesen a négy fázis (kezdés, kidolgozás, megvalósítás, átadás) és iterációi (I1, E1–E2, C1–C3, T1–T2), függőlegesen a kilenc munkafolyamat, amelyek közül az utolsó három a támogató. Minden sorban egy púp mutatja a ráfordítás alakulását, a fázishatárokon a négy mérföldkő áll: életciklus-célok, életciklus-architektúra, kezdeti működőképesség, termékkiadás.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 610
+ },
+ "szoftvertechnologia-folyamatmodellek-14-az-xp-kiadasi-ciklusa": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-14-az-xp-kiadasi-ciklusa.png",
+  "alt": "Hat lépés körbe zárva: story-k kiválasztása a kiadáshoz, story-k feladatokra bontása, kiadás tervezése, szoftver fejlesztése, integrálása és tesztelése, szoftver kiadása, rendszer értékelése, majd vissza az elsőhöz.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 428
+ },
+ "szoftvertechnologia-folyamatmodellek-15-a-tdd-ciklusa": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-15-a-tdd-ciklusa.png",
+  "alt": "Három körcikk körbefutó nyilakkal: teszt írása (piros), kód írása (zöld), refaktorálás, majd vissza a teszt írásához. Középen a „kis lépések” felirat áll.",
+  "mime": "image/png",
+  "width": 740,
+  "height": 548
+ },
+ "szoftvertechnologia-folyamatmodellek-16-a-scrum-esemenyei": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-16-a-scrum-esemenyei.png",
+  "alt": "Négy negyedre osztott kör: Sprint Planning, Daily Scrum, Sprint Review és Sprint Retrospective, középen körbefutó nyilakkal. Mindegyik mellett egy szövegdoboz áll (például Sprint Goal és Sprint plan, 15-minute event, Inspect the outcome, Plan ways to increase quality), a kör mellett szaggatott keretben a Backlog refinement.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 620
+ },
+ "szoftvertechnologia-folyamatmodellek-17-a-scrum-folyamata-a": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-17-a-scrum-folyamata-a.png",
+  "alt": "A New projectből a Product Backlog, majd a Sprint Planning Meeting (Backlog és Planning, 4–4 óra) következik. Utána a 30 napos sprint jön napi megbeszéléssel, munkával és a hátralévő órák frissítésével, önmagába visszatérő Iteration nyíllal. Ezt a Sprint Review (szállítható termék bemutatása) és a Deploy? döntés követi. Végül a Project „Done” döntés: „Yes” ágon Stop, „No” ágon vissza a Product Backloghoz.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 446
+ },
+ "szoftvertechnologia-folyamatmodellek-18-burndown-es-burn-up": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-18-burndown-es-burn-up.png",
+  "alt": "Ugyanaz a négynapos sprint két diagramon. A burndownon a mért hátralévő munka 16, 12, 15, 8, 0, mellette szaggatott egyenletes referenciavonal. A burn-upon az elvégzett munka 0, 4, 6, 13, 21 pontra nő, a terjedelem 16-ról a második napon 21-re emelkedik, ezt „új munka +5” felirat jelzi.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 500
+ },
+ "szoftvertechnologia-folyamatmodellek-19-kanban-tabla-wip-limitekkel": {
+  "src": "media/szoftvertechnologia-folyamatmodellek-19-kanban-tabla-wip-limitekkel.png",
+  "alt": "Kanban-tábla öt oszloppal (Teendő, Fejlesztés (3), Átvizsgálás (2), Tesztelés (3), Kész) és két sávval (Sürgős, Normál). A Tesztelés oszlop 3/3-mal megtelt, a Fejlesztés oszlopban egy várakozó kártya piros „blokkolva” jelölést kapott. Alul megjegyzések magyarázzák a táblát, a listát és a kártyát.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 408
+ },
+ "szoftvertechnologia-kovetelmenyek-01-a-hinta-karikatura": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-01-a-hinta-karikatura.png",
+  "alt": "Tíz képkocka két sorban, mindegyikben más hinta: háromdeszkás hinta, a törzsön átvágott ülés, alátámasztott, kettévágott fa, a törzsre tekert kötél a földön fekvő üléssel, fotelhinta, üres táj, csupasz kötél, hullámvasút, csak egy tuskó, végül a valójában kívánt autógumi-hinta; alattuk angol felirat és magyar fordítás.",
+  "mime": "image/png",
+  "width": 1004,
+  "height": 660
+ },
+ "szoftvertechnologia-kovetelmenyek-02-a-kovetelmenyek-forrasai": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-02-a-kovetelmenyek-forrasai.png",
+  "alt": "A középső Követelmény körbe négy forrás felől mutat nyíl: balról az Érintettek, felülről a Korábbi rendszer és a Kényszerek, jobbról a „…” (szabványok, dokumentumok).",
+  "mime": "image/png",
+  "width": 940,
+  "height": 500
+ },
+ "szoftvertechnologia-kovetelmenyek-03-rendszer-kontextus-es-hatokor": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-03-rendszer-kontextus-es-hatokor.png",
+  "alt": "Egymásba ágyazott ellipszisek: a világ többi részén belül az alkalmazási terület, abban a kontextus, legbelül a rendszer, amelyet részben átfed a hatókör; jelölővonalak mutatják a rendszerhatárt és a kontextushatárt.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 590
+ },
+ "szoftvertechnologia-kovetelmenyek-04-a-kovetelmenyek-hierarchiaja": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-04-a-kovetelmenyek-hierarchiaja.png",
+  "alt": "Fastruktúra: az érintetti követelményből két rendszerkövetelmény felé mutat nyíl, a jobb oldali rendszerkövetelményből egy szoftver- és egy hardverkövetelmény felé; a nyilak a finomítás irányát jelzik.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 376
+ },
+ "szoftvertechnologia-kovetelmenyek-05-a-kovetelmenykezeles-tevekenysegei": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-05-a-kovetelmenykezeles-tevekenysegei.png",
+  "alt": "Négy egymás alatti sáv körrel: meghatározás és felmérés, dokumentálás, validáció és egyeztetés, követelmények menedzsmentje; a körök közti nyilak a sorrendet, a jobb oldali szaggatott visszacsatolás a feltáráshoz való visszalépést mutatja.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 420
+ },
+ "szoftvertechnologia-kovetelmenyek-06-a-feltaras-es-elemzes": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-06-a-feltaras-es-elemzes.png",
+  "alt": "A középpontból kifelé tekeredő spirál négy negyeden halad át sorban: felderítés, osztályozás és szervezés, priorizálás és egyeztetés, dokumentálás; a legkülső körből nyíl vezet az egyre részletesebb követelménydokumentumhoz.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 556
+ },
+ "szoftvertechnologia-kovetelmenyek-07-kockazatalapu-priorizalasi-matrix": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-07-kockazatalapu-priorizalasi-matrix.png",
+  "alt": "3×3-as rács: vízszintesen az érintett fontossága (minor, major, critical), függőlegesen a kimaradás hatása (low, medium, high); a lépcsős görbe feletti, kiemelt jobb felső rész kritikus, nagy erőfeszítést érdemel, a bal alsó nem kritikus, kevés erőfeszítést érdemel.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 616
+ },
+ "szoftvertechnologia-kovetelmenyek-08-uzletifolyamat-leltar": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-08-uzletifolyamat-leltar.png",
+  "alt": "A TicketFirst rendszerhatárán belül négy üzleti folyamat: jegyvásárlás, bónuszpontok jóváírása, koncert lebonyolítása, bónuszpontok felhasználása; körülöttük a Néző, Terjesztőpartner, Személyzet, Partner jegyiroda és Bónuszpartner szereplők vonallal kötődnek folyamataikhoz, alul a Partner Nyilvántartó Rendszer kapcsolódik a határhoz.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 624
+ },
+ "szoftvertechnologia-kovetelmenyek-09-az-iso-iec-ieee": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-09-az-iso-iec-ieee.png",
+  "alt": "Fejezetvázlat két keretben: felül 1. Introduction (1.1–1.4, a 1.3 alatt három alponttal) és 2. References, alul 3. System requirements tizenhárom alponttal (a 3.4 alatt kettővel), 4. Verification (a 3. fejezettel párhuzamosan) és 5. Appendices két alponttal.",
+  "mime": "image/png",
+  "width": 740,
+  "height": 836
+ },
+ "szoftvertechnologia-kovetelmenyek-10-a-hibajavitas-koltsege-az": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-10-a-hibajavitas-koltsege-az.png",
+  "alt": "Görbe: vízszintesen a fázisok (koncepció, tervezés, fejlesztés, tesztelés, commit, integráció, éles üzem), függőlegesen a hibajavítás költsége; a görbe az elején lapos, az integrációtól meredeken emelkedik, az éles üzemnél szinte függőleges.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 416
+ },
+ "szoftvertechnologia-kovetelmenyek-11-a-felulvizsgalat-folyamata": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-11-a-felulvizsgalat-folyamata.png",
+  "alt": "Hat egymás alatti lépés: tervezés, kick-off (indítás), előkészítés, megbeszélés, átdolgozás, követés; mindegyik mellett két tevékenység, a dokumentumok és résztvevők meghatározásától a kilépési feltétel ellenőrzéséig.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 496
+ },
+ "szoftvertechnologia-kovetelmenyek-12-fazisonkent-talalt-javitasok": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-12-fazisonkent-talalt-javitasok.png",
+  "alt": "Oszlopdiagram tizenhárom fázisra: világos oszlop a fázisban talált javítások száma (csúcs a tervfelülvizsgálatnál, 332), sötét oszlop a halmozott összeg 1095-ig; alatta adattáblázat és a rövidítések feloldása.",
+  "mime": "image/png",
+  "width": 1010,
+  "height": 596
+ },
+ "szoftvertechnologia-kovetelmenyek-13-a-kovetelmenyvaltozas-kezelesenek-folyamata": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-13-a-kovetelmenyvaltozas-kezelesenek-folyamata.png",
+  "alt": "Az azonosított probléma balról a problémaelemzés és változásspecifikáció lépésébe fut, majd a változáselemzés és költségbecslés, végül a változás megvalósítása következik, amelyből a módosított követelmények jönnek ki; az első lépésből szaggatott visszajelzés megy a kérelmezőnek.",
+  "mime": "image/png",
+  "width": 1076,
+  "height": 264
+ },
+ "szoftvertechnologia-kovetelmenyek-14-elore-es-hatrafele-iranyu": {
+  "src": "media/szoftvertechnologia-kovetelmenyek-14-elore-es-hatrafele-iranyu.png",
+  "alt": "Három sáv: követelmények (R3.1, R3.2), megvalósítás (switch szerkezet case OPEN és case JAMMED ággal), tesztek (TC101 három lépése); szaggatott előre nyíl vezet R3.1-től a case OPEN ághoz és onnan a TC101-hez, a case JAMMED ágból pontvonalas hátra nyíl egy kérdőjelhez, mert nincs mögötte követelmény.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 576
+ },
+ "szoftvertechnologia-menedzsment-01-a-projektharomszog": {
+  "src": "media/szoftvertechnologia-menedzsment-01-a-projektharomszog.png",
+  "alt": "Háromszög, amelynek csúcsain a hatókör, az idő és a költség doboza áll, kétirányú nyilakkal összekötve; a középen álló minőség mindhárom korláttól függ.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 520
+ },
+ "szoftvertechnologia-menedzsment-02-munkalebontasi-struktura-egy-webaruhaz": {
+  "src": "media/szoftvertechnologia-menedzsment-02-munkalebontasi-struktura-egy-webaruhaz.png",
+  "alt": "Fa szerkezet: a Webáruház 1.0 gyökér alatt öt munkacsomag (követelmények, tervezés, megvalósítás, tesztelés, projektmenedzsment) és tizenegy levélfeladat becsült embernappal és felelőssel; négy mérföldkő fekete rombusszal.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 560
+ },
+ "szoftvertechnologia-menedzsment-03-a-negy-fuggosegtipus": {
+  "src": "media/szoftvertechnologia-menedzsment-03-a-negy-fuggosegtipus.png",
+  "alt": "Négy panel, mindegyikben egy A és egy B sáv és a kettőt összekötő nyíl a forrás szerinti vég- vagy kezdőpontokon: Finish–Start, Start–Start, Finish–Finish, Start–Finish, mellettük egy-egy mondatos szabállyal.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 540
+ },
+ "szoftvertechnologia-menedzsment-04-pert-halo-esemenyekkel-es": {
+  "src": "media/szoftvertechnologia-menedzsment-04-pert-halo-esemenyekkel-es.png",
+  "alt": "Öt számozott körcsúcs (10, 20, 30, 40, 50) és hat él hónapban megadott idővel: A 3, B 4, C 3, D 1, E 3, F 3; a B–C és A–D–F kritikus utak (7 hónap) vastag színes vonallal, az E él vékonyan.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 610
+ },
+ "szoftvertechnologia-menedzsment-05-gantt-diagram-kritikus-uttal": {
+  "src": "media/szoftvertechnologia-menedzsment-05-gantt-diagram-kritikus-uttal.png",
+  "alt": "Táblázat a feladatokkal (Start, a–g, Finish), előzményekkel és időtartamokkal, mellette naptári sávok 2006. július 23-tól augusztus 13-ig; a kritikus a, c, e, g sávok pirosak, a b, d, f sávok mellett fekete vonal mutatja a tartalékot.",
+  "mime": "image/png",
+  "width": 1090,
+  "height": 530
+ },
+ "szoftvertechnologia-menedzsment-06-a-kockazatkezeles-negylepeses-ciklusa": {
+  "src": "media/szoftvertechnologia-menedzsment-06-a-kockazatkezeles-negylepeses-ciklusa.png",
+  "alt": "Négy kártya körben: azonosítás, elemzés, tervezés, figyelés, mindegyik a saját kimenetével (kockázati lista, rangsorolt lista, kezelési terv, felülvizsgált lista); a figyelésből nyíl vezet vissza az azonosításhoz.",
+  "mime": "image/png",
+  "width": 820,
+  "height": 420
+ },
+ "szoftvertechnologia-menedzsment-07-kockazati-matrix": {
+  "src": "media/szoftvertechnologia-menedzsment-07-kockazati-matrix.png",
+  "alt": "Öt valószínűségi sor és négy hatásoszlop rácsa, a cellák színe az alacsony, közepes és magas szintet jelzi; a K1, K2 és K3 kockázat a besorolása szerinti cellában áll, alattuk rövid leírással.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 560
+ },
+ "szoftvertechnologia-menedzsment-08-earned-value-gorbek": {
+  "src": "media/szoftvertechnologia-menedzsment-08-earned-value-gorbek.png",
+  "alt": "Költség–idő grafikon három görbével: tervezett érték (BCWS, PV), megszolgált érték (BCWP, EV) és tényleges költség (ACWP, AC); a vizsgált időpontban PV 500, EV 400, AC 600, a kapcsos zárójelek CV = −200 és SV = −100 eltérést mutatnak, a BAC 1000.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 610
+ },
+ "szoftvertechnologia-menedzsment-09-folyamatalapu-minoseg": {
+  "src": "media/szoftvertechnologia-menedzsment-09-folyamatalapu-minoseg.png",
+  "alt": "Folyamatábra: folyamat definiálása, termék fejlesztése, termékminőség értékelése, majd döntés; megfelelő minőségnél a folyamat szabványosítása, különben a folyamat javítása és vissza a termékfejlesztéshez.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 340
+ },
+ "szoftvertechnologia-menedzsment-10-az-iso-9126-minosegi": {
+  "src": "media/szoftvertechnologia-menedzsment-10-az-iso-9126-minosegi.png",
+  "alt": "Középen az ISO 9126, körülötte hat kör: funkcionalitás, megbízhatóság, használhatóság, hatékonyság, karbantarthatóság, hordozhatóság; mindegyik mellett az angol nevű aljellemzők listája.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 680
+ },
+ "szoftvertechnologia-menedzsment-11-a-minoseg-koltsegenek-osszetevoi": {
+  "src": "media/szoftvertechnologia-menedzsment-11-a-minoseg-koltsegenek-osszetevoi.png",
+  "alt": "Fa: a minőség költsége a megfelelőség költségére (megelőzés, értékelés) és a nemmegfelelőség költségére (belső hiba, külső hiba) bomlik, mindegyik levélen két példával.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 390
+ },
+ "szoftvertechnologia-menedzsment-12-a-valtozaskezelesi-folyamat": {
+  "src": "media/szoftvertechnologia-menedzsment-12-a-valtozaskezelesi-folyamat.png",
+  "alt": "UML-aktivitásdiagram: változáskérés benyújtása, érvényesség ellenőrzése, hatáselemzés és költségbecslés, a CCB döntése, majd elfogadás esetén megvalósítás, tesztelés és új baseline; az érvénytelen vagy elutasított kérés indoklással lezárul. A dobozokban a felelős szerep áll.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 452
+ },
+ "szoftvertechnologia-menedzsment-13-reviziok-es-variansok-a": {
+  "src": "media/szoftvertechnologia-menedzsment-13-reviziok-es-variansok-a.png",
+  "alt": "Öt verziódoboz (v0, v1, v2a, v2b, v3) mappa- és fájlikonokkal, a módosult fájlok pirossal; szaggatott nyilak mutatják, hogy v1-ből két variáns ágazik el, amelyek v3-ban egyesülnek.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 580
+ },
+ "szoftvertechnologia-menedzsment-14-centralizalt-es-elosztott-verziokezelo": {
+  "src": "media/szoftvertechnologia-menedzsment-14-centralizalt-es-elosztott-verziokezelo.png",
+  "alt": "Bal oldalon egy központi szerver a teljes történettel és két fejlesztő, akik csak egy-egy verziót tartanak maguknál; jobb oldalon három számítógép, mindegyiken a teljes tárhely, egymással kétirányú kapcsolatban.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 600
+ },
+ "szoftvertechnologia-menedzsment-15-elagazas-es-konfliktus": {
+  "src": "media/szoftvertechnologia-menedzsment-15-elagazas-es-konfliktus.png",
+  "alt": "C1-ből C2, abból két irányba C3 és B1 commit; mindegyik mellett a változók értéke, a változott rész pirosan kiemelve; B1 és C3 szaggatott nyíllal fut a konfliktus jelébe, mert ugyanazt a változót eltérően módosították.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 600
+ },
+ "szoftvertechnologia-menedzsment-16-a-git-helyi-tarhelyenek": {
+  "src": "media/szoftvertechnologia-menedzsment-16-a-git-helyi-tarhelyenek.png",
+  "alt": "Felül a munkakönyvtár, az érkeztető terület és a .git könyvtár, köztük checkout vagy switch, add és commit nyilak és két magyarázat; alul az Untracked, Unmodified, Modified és Staged állapot és a köztük vezető műveletek.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 660
+ },
+ "szoftvertechnologia-menedzsment-17-branch-es-head-mint": {
+  "src": "media/szoftvertechnologia-menedzsment-17-branch-es-head-mint.png",
+  "alt": "Commitlánc (98ca9, 34ac2, f30ab), a HEAD a master branchre, az a f30ab commitra mutat, a testing branch ugyanoda; alul egy új commit (87ab2) után a master és a HEAD előrelép, a testing a régi commiton marad.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 720
+ },
+ "szoftvertechnologia-menedzsment-18-merge-es-rebase-eredmenye": {
+  "src": "media/szoftvertechnologia-menedzsment-18-merge-es-rebase-eredmenye.png",
+  "alt": "Három sor: kiindulás C1–C3 a main és F1–F2 a feature ágon; merge után egy M commit két szülővel (C3, F2); rebase után lineáris C1–C2–C3–F1′–F2′ történet, a régi F1, F2 halványan áthúzva.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 510
+ },
+ "szoftvertechnologia-menedzsment-19-feature-branch-es-release": {
+  "src": "media/szoftvertechnologia-menedzsment-19-feature-branch-es-release.png",
+  "alt": "Felül Scarlett feature ága, saját mastere és a közös master: saját és mások commitjai, a mainline rendszeres befésülése, végül a kész funkció visszaintegrálása; alul a mainline M1–M6 és F1, F2 javító commitjai, az M1–3 állapotból induló release branch, ahova a javítások átkerülnek, és a v2.2 tag.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 640
+ },
+ "szoftvertechnologia-menedzsment-20-github-flow-gitflow-es": {
+  "src": "media/szoftvertechnologia-menedzsment-20-github-flow-gitflow-es.png",
+  "alt": "Három sáv: GitHub Flow feature ággal, commitokkal, pull requesttel, review-val, deployjal és merge-dzsel; GitFlow main, hotfix, release, develop és feature ágakkal és v1.0, v1.1, v2.0 tagekkel; trunk-based fejlesztés közös törzzsel, abból ágazó Release 12.1 és 12.2 ágakkal, ahová a fejlesztők nem commitolnak.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 860
+ },
+ "szoftvertechnologia-menedzsment-21-a-fejlesztesi-munkafolyamat-ci": {
+  "src": "media/szoftvertechnologia-menedzsment-21-a-fejlesztesi-munkafolyamat-ci.png",
+  "alt": "Funkció és terv, a fejlesztő kódolási szabályokkal, statikus analízissel és egységteszttel, verziókezelő rendszer kódreview-val, folytonos integráció kiszolgáló rendszer- és E2E teszttel, éles környezet és felügyelet; a lépések közti ellenőrzéseket pipák jelzik, a felügyelettől szaggatott visszacsatolás vezet a tervezéshez.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 600
+ },
+ "szoftvertechnologia-tervezes-01-a-tervezesi-folyamat-szintjei": {
+  "src": "media/szoftvertechnologia-tervezes-01-a-tervezesi-folyamat-szintjei.png",
+  "alt": "Bal oldalon a Követelmény, Rendszerterv, Architektúra és Komponens szint lefelé mutató nyilakkal; mellettük négy egymásra csúsztatott lap, mindegyikből íves nyíl vezet a következőbe. Az architektúralapon a szereplő, a Web UI, a Felhasználókezelő, az Adatbázis, az Üzenetsor és a Dokumentumtár, a Felhasználókezelő modul lapján a komponens Regisztráció és FelhasználóLekérdezés nyújtott interfésszel, valamint a Felhasználó osztály öt attribútummal.",
+  "mime": "image/png",
+  "width": 1080,
+  "height": 724
+ },
+ "szoftvertechnologia-tervezes-02-absztrakcios-szintek-a-fejlesztes": {
+  "src": "media/szoftvertechnologia-tervezes-02-absztrakcios-szintek-a-fejlesztes.png",
+  "alt": "Öt lépcsőzetesen eltolt doboz felülről lefelé: Üzleti követelmény, Rendszerterv, Architektúra, Részletes modulterv, Programkód, közöttük lefelé mutató nyilakkal. Mellettük szövegbuborék: nem jó, ha ugyanazon az absztrakciós szinten vannak, mert akkor nincs tervezés, csak átfordítás.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 456
+ },
+ "szoftvertechnologia-tervezes-03-a-kohezio-es-a": {
+  "src": "media/szoftvertechnologia-tervezes-03-a-kohezio-es-a.png",
+  "alt": "Kétdimenziós rács: függőlegesen a csatolás (Coupling), vízszintesen a kohézió (Cohesion) nő. Bal felül Poorly Selected Boundaries (vegyes színű csoportok), jobb felül God Object (egyetlen sűrű gráf), bal alul Destructive Decoupling (néhány, egymást láncban hívó csomópont), jobb alul Ideal: három egyszínű, belül sűrű csoport, egymás között csak négy nyíllal.",
+  "mime": "image/png",
+  "width": 904,
+  "height": 858
+ },
+ "szoftvertechnologia-tervezes-04-a-4-1-nezetmodell": {
+  "src": "media/szoftvertechnologia-tervezes-04-a-4-1-nezetmodell.png",
+  "alt": "Négy doboz egy négyzet sarkaiban: logikai nézet (osztály-, csomagdiagram), fejlesztési nézet (komponens-, csomagdiagram), folyamatnézet (szekvencia-, aktivitásdiagram) és fizikai nézet (telepítési diagram). Középen a kiemelt +1: forgatókönyvek doboz (használatieset-diagram), amely vonallal kapcsolódik mind a négyhez.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 528
+ },
+ "szoftvertechnologia-tervezes-05-a-ticketfirst-rendszer-kontextusdiagramja": {
+  "src": "media/szoftvertechnologia-tervezes-05-a-ticketfirst-rendszer-kontextusdiagramja.png",
+  "alt": "Koncertjegyértékesítés keretben középen a TicketFirst rendszer téglalapja, alatta a vele összekötött BestParts rendszer. Körülöttük a szereplők: Néző felül, Partner Szervezőiroda és Bónuszpartner jobbra, Személyzet balra; a Néző a Partner Szervezőirodával, a Személyzet a BestParts rendszerrel is össze van kötve.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 564
+ },
+ "szoftvertechnologia-tervezes-06-egyenrangu-komponensek-osszekotese-nyujtott": {
+  "src": "media/szoftvertechnologia-tervezes-06-egyenrangu-komponensek-osszekotese-nyujtott.png",
+  "alt": "Felül két egyenrangú komponens: a bal oldali portjáról igényelt interfész (félkör), onnan szaggatott «call» nyíl a jobb oldali komponens nyújtott interfészére (kör). Alul egy összetett komponens belső részével: a külső nyújtott interfész portjától «delegate» nyíl vezet a rész nyújtott interfészéhez, a rész igényelt interfészétől «delegate» nyíl a külső portig.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 360
+ },
+ "szoftvertechnologia-tervezes-07-termekek-elhelyezese-egy-csomoponton": {
+  "src": "media/szoftvertechnologia-tervezes-07-termekek-elhelyezese-egy-csomoponton.png",
+  "alt": "Két egyenértékű jelölés egymás mellett: bal oldalon a «device» Szerver csomópontban «executionEnvironment» Alkalmazásszerver, benne két Személyiakta termék (az egyik termékikonnal, a másik «Artifact» sztereotípiával); jobb oldalon ugyanez úgy, hogy a két Személyiakta neve csak a futási környezet dobozába van írva.",
+  "mime": "image/png",
+  "width": 780,
+  "height": 404
+ },
+ "szoftvertechnologia-tervezes-08-a-kliens-szerver-rendszerek": {
+  "src": "media/szoftvertechnologia-tervezes-08-a-kliens-szerver-rendszerek.png",
+  "alt": "Három oszlop: Kliens (mobilalkalmazás, webalkalmazás frontend, vastagkliens asztali alkalmazás), Hálózat (internet, vállalati hálózat) és Szerver. A szerveroldal Megjelenítés, Üzleti logika és Adat sávra oszlik: alattuk a webkiszolgáló, az alkalmazáskiszolgáló, illetve az adatbázis és a fájl- vagy objektumtár ikonja.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 468
+ },
+ "szoftvertechnologia-tervezes-09-tarolo-kliens-szerver-es": {
+  "src": "media/szoftvertechnologia-tervezes-09-tarolo-kliens-szerver-es.png",
+  "alt": "Három kis ábra. Tároló modell: négy alrendszer (Szerkesztő, Fordító, Hibakereső, Tervező) kétirányú nyíllal a középső közös adattárhoz. Kliens–szerver modell: három kliens nyíllal a hálózathoz, onnan két szerverhez. Rétegzett modell: Megjelenítés, Üzleti logika, Adatelérés egymás alatt, szaggatott „használja” függőségi nyilakkal lefelé.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 364
+ },
+ "szoftvertechnologia-tervezes-10-csovezetek-es-szurok": {
+  "src": "media/szoftvertechnologia-tervezes-10-csovezetek-es-szurok.png",
+  "alt": "Balról jobbra négy szűrő: Beolvasás, Ellenőrzés, Átalakítás, Kiírás. A bemenet az első szűrőbe érkezik, a szűrőket csövek kötik össze, amelyeken az adat a következő szűrőbe áramlik, az utolsóból a kimenet távozik.",
+  "mime": "image/png",
+  "width": 984,
+  "height": 130
+ },
+ "szoftvertechnologia-tervezes-11-monolit-es-mikroszolgaltatas-architektura": {
+  "src": "media/szoftvertechnologia-tervezes-11-monolit-es-mikroszolgaltatas-architektura.png",
+  "alt": "Szaggatott vonallal elválasztva: bal oldalon a monolit egyetlen alkalmazása három funkcióval, alatta egy közös adatbázis három táblacsoporttal, nyilakkal felfelé a felhasználókig. Jobb oldalon négy külön szolgáltatás egy közös felület felé; kettőnek saját adatbázisa van, a harmadik és negyedik egy közös adatbázison osztozik. Buborék: helyzetfüggő, mindkettőnek van előnye és hátránya.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 612
+ },
+ "szoftvertechnologia-tervezes-12-oldalra-skalazas-terheleselosztoval": {
+  "src": "media/szoftvertechnologia-tervezes-12-oldalra-skalazas-terheleselosztoval.png",
+  "alt": "Bal oldalon három kliens nyíllal a terheléselosztóhoz, amely két párhuzamos webkiszolgálóhoz továbbítja a kéréseket; mindkét webkiszolgáló kétirányú nyíllal kapcsolódik a közös adatbázishoz. A felső webkiszolgálóra mutató buborék kérdése: állapot tárolása?",
+  "mime": "image/png",
+  "width": 940,
+  "height": 392
+ },
+ "szoftvertechnologia-tervezes-13-hibatures-replikalt-adatbazissal": {
+  "src": "media/szoftvertechnologia-tervezes-13-hibatures-replikalt-adatbazissal.png",
+  "alt": "Három kliens nyíllal egy webkiszolgálóhoz. Az elsődleges adatbázis lánggal jelölve kiesett, a másodlagos adatbázissal kétirányú replikációs nyíl köti össze, a webkiszolgáló kétirányú nyíllal már a másodlagosra kapcsolódik (átállás).",
+  "mime": "image/png",
+  "width": 940,
+  "height": 420
+ },
+ "szoftvertechnologia-tervezes-14-pastebin-szeru-szolgaltatas-architekturaja": {
+  "src": "media/szoftvertechnologia-tervezes-14-pastebin-szeru-szolgaltatas-architekturaja.png",
+  "alt": "Felülről lefelé: a Client a DNS-hez, a CDN-hez és a Load Balancerhez fordul, a CDN az Object Store-ból szolgál ki. A Load Balancer mögött a Web Server, alatta Write API, Read API és Analytics; a Read API a Memory Cache-t és az SQL Read Replicas-t használja, a Write API az SQL Write Master-Slave-et. Kiemelve a terheléselosztó, a gyorsítótár és a replikált adatbázisok.",
+  "mime": "image/png",
+  "width": 950,
+  "height": 780
+ },
+ "szoftvertechnologia-tervezes-15-a-modern-kodatvizsgalas-folyamata": {
+  "src": "media/szoftvertechnologia-tervezes-15-a-modern-kodatvizsgalas-folyamata.png",
+  "alt": "A Changed code körből nyíl a Modern Code Review keretbe. Felül Review Planning and Setup: 1 Preparation, 2 Reviewer Selection, 3 Reviewer Notification; alul Code Review: 4 Code Checking, 5 Reviewer Interaction, 6 Review Decision. A döntés kimenete Rework, Reject vagy Accept; a Rework visszanyíl a kiinduló kódhoz, az Accept a szoftverfejlesztési folyamatban folytatódik.",
+  "mime": "image/png",
+  "width": 728,
+  "height": 806
+ },
+ "szoftvertechnologia-tervezes-16-a-minosegbiztosito-lepesek-a": {
+  "src": "media/szoftvertechnologia-tervezes-16-a-minosegbiztosito-lepesek-a.png",
+  "alt": "A fejlesztő a funkció és a terv alapján dolgozik; kiemelve nála a kódolási szabályok és a statikus analízis (mellette az egységteszt). A verziókezelő rendszerrel kétirányú nyilak kötik össze, onnan a kiemelt felülvizsgálóhoz, majd a folytonos integrációs kiszolgálóhoz jut a változás, amely rendszer- és E2E teszteket futtat, végül éles környezet és felügyelet következik. Pipák jelzik a sikeres ellenőrzéseket.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 606
+ },
+ "szoftvertechnologia-tervezes-17-hibaminta-keresese-az-absztrakt": {
+  "src": "media/szoftvertechnologia-tervezes-17-hibaminta-keresese-az-absztrakt.png",
+  "alt": "Bal oldalon a kód: f(String x, String y), benne if (x == y). Jobb oldalon a fa: BinaryOperation csomópont (Operator: ==, Type: boolean), alatta két VariableReference levél (Name: x, illetve y, Type: String). Kiemelve az == operátor és a két String típus: ez a hibaminta.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 330
+ },
+ "szoftvertechnologia-teszteles-01-a-hibak-bevitele-felfedezese": {
+  "src": "media/szoftvertechnologia-teszteles-01-a-hibak-bevitele-felfedezese.png",
+  "alt": "Grafikon a fázisok (Analysis, Conceptual Design, Programming, Design Test, System Test, Operation) nemlineáris időtengelyén, 0–50% skálával: a bevitt hibák folytonos görbéje a tervezés–programozás körül, a felfedezett hibák pontozott görbéje a rendszerteszt körül csúcsosodik, a hibánkénti javítási költség szaggatott görbéje a végére meredeken a maximumig nő.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 486
+ },
+ "szoftvertechnologia-teszteles-02-a-felulvizsgalat-folyamatanak-hat": {
+  "src": "media/szoftvertechnologia-teszteles-02-a-felulvizsgalat-folyamatanak-hat.png",
+  "alt": "Hat sor felülről lefelé: Tervezés, Kick-off, Előkészítés, Megbeszélés, Átdolgozás, Követés; mindegyik lépés mellett a két fő teendő, például a megbeszélésnél a problémák egyeztetése és rögzítése, valamint javaslatok.",
+  "mime": "image/png",
+  "width": 840,
+  "height": 504
+ },
+ "szoftvertechnologia-teszteles-03-a-tevedestol-a-meghibasodasig": {
+  "src": "media/szoftvertechnologia-teszteles-03-a-tevedestol-a-meghibasodasig.png",
+  "alt": "Négy doboz balról jobbra nyilakkal: Tévedés (error, mistake; fejlesztő) → Hiba (fault, defect, bug; a kódban) → Hibás állapot (error; futás közben) → Meghibásodás (failure; a felhasználó látja), alattuk a 3 napos kölcsönzési példa egy-egy mondata a félreértett szabálytól a szabályos kérés elutasításáig.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 264
+ },
+ "szoftvertechnologia-teszteles-04-a-teszteles-alapfogalmai-egy": {
+  "src": "media/szoftvertechnologia-teszteles-04-a-teszteles-alapfogalmai-egy.png",
+  "alt": "Balról jobbra Specification, requirements → Test cases → Test execution → Verdicts (pass / fail / error / inconclusive); a tesztvégrehajtás inputot ad a SUT-nak és visszakapja a kimenetét, a SUT kimenetét a teszt-orákulum értékeli, és az adja a verdiktet.",
+  "mime": "image/png",
+  "width": 944,
+  "height": 280
+ },
+ "szoftvertechnologia-teszteles-05-a-tesztelesi-folyamat-lepesei": {
+  "src": "media/szoftvertechnologia-teszteles-05-a-tesztelesi-folyamat-lepesei.png",
+  "alt": "Fa a „Szoftver-tesztelés” gyökérrel és öt ággal (tesztelési folyamat, tesztelési szintek, teszttípusok, teszttervezési technikák, tesztelés az életciklusban); a folyamat ág alatt az öt lépés: tervezés és irányítás, analízis és tervezés, megvalósítás és végrehajtás, kilépési feltétel ellenőrzés és jelentés, tesztelés lezárása.",
+  "mime": "image/png",
+  "width": 944,
+  "height": 672
+ },
+ "szoftvertechnologia-teszteles-06-felulrol-lefele-es-alulrol": {
+  "src": "media/szoftvertechnologia-teszteles-06-felulrol-lefele-es-alulrol.png",
+  "alt": "Két hívási hierarchia (A hívja B-t és C-t, B hívja D-t), hívási nyilak lefelé: balra a top-down változat, ahol A valódi, B, C és D szaggatott keretű csonk; jobbra a bottom-up változat, ahol C és D valódi, és az A, illetve B helyén szaggatott keretű meghajtó hívja őket.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 452
+ },
+ "szoftvertechnologia-teszteles-07-v-v-a-v": {
+  "src": "media/szoftvertechnologia-teszteles-07-v-v-a-v.png",
+  "alt": "V alakú modell: a bal ágon Requirement analysis, System specification, Architecture design, Module design le a Module implementationig, a jobb ágon Module verification, System integration, System verification, System validation fel az Operation, maintenance-ig; középen szaggatott nyilakkal a tesztterv-dobozok (System val. design, System test design, Integration test design, Module test design); mellettük a fázisokhoz illő technikák, például ellenőrző listák és FMEA, modellellenőrzés, SIL/HIL/PIL, elfogadási teszt.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 546
+ },
+ "szoftvertechnologia-teszteles-08-agilis-tesztelesi-kvadransok": {
+  "src": "media/szoftvertechnologia-teszteles-08-agilis-tesztelesi-kvadransok.png",
+  "alt": "Kétszer kettes mátrix: felül Business Facing, alul Technology Facing, balra Guide Development, jobbra Critique the Product tengelyfelirattal; Q2 funkcionális példák és szerződésalapú API-tesztek, Q3 füsttesztek, felderítő tesztelés, használhatóság, Q1 egységtesztek, statikus analízis, komponensintegráció, Q4 teljesítmény, terhelés, megbízhatóság, skálázhatóság.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 640
+ },
+ "szoftvertechnologia-teszteles-09-a-teszttervezesi-technikak-csaladfaja": {
+  "src": "media/szoftvertechnologia-teszteles-09-a-teszttervezesi-technikak-csaladfaja.png",
+  "alt": "A „Szoftver-tesztelés” fa öt ágából a teszttervezési technikák ág kibontva öt csoportra: tapasztalat alapján, specifikáció alapján, struktúra alapján, hibaalapú, valószínűségi; a specifikáció alapú ág mellett az ekvivalenciaparticionálástól az osztályozási fáig, a struktúra alapú mellett az utasításlefedettségtől az adatfolyam-alapú lefedettségig a fő technikák.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 854
+ },
+ "szoftvertechnologia-teszteles-10-ekvivalenciaosztalyok-a-csomagsuly-szamegyenesen": {
+  "src": "media/szoftvertechnologia-teszteles-10-ekvivalenciaosztalyok-a-csomagsuly-szamegyenesen.png",
+  "alt": "Számegyenes 0, 5, 10 és 15 kg osztópontokkal, alatta szakaszonként az osztályok: I1 érvénytelen bemenet ≤ 0 (piros), V1 XS, V2 S, V3 M érvényes bemenet (türkiz, teli kör a zárt, üres kör a nyitott végponton), és I2 15 felett piros, „további kategória? Felső limit?” kérdéssel.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 354
+ },
+ "szoftvertechnologia-teszteles-11-tipikus-tesztadatok-hatarertekeknel": {
+  "src": "media/szoftvertechnologia-teszteles-11-tipikus-tesztadatok-hatarertekeknel.png",
+  "alt": "Felül egyetlen határérték a számegyenesen három piros nyíllal (alatta, rajta, felette); alul egy kétoldalú tartomány a határérték 1 és határérték 2 között, mindkét határon és mellette nyilakkal (a tartományon belüli szomszédok szaggatottal, opcionálisan), valamint egy nyíllal a tartomány közepén.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 374
+ },
+ "szoftvertechnologia-teszteles-12-a-bejelentkezes-zarolasanak-allapotgepe": {
+  "src": "media/szoftvertechnologia-teszteles-12-a-bejelentkezes-zarolasanak-allapotgepe.png",
+  "alt": "Öt állapot (K0, K1, K2, B, Z), kezdőállapot-nyíl K0-ba; rossz jelszó: K0 → K1 → K2 → Z; jó jelszó: K0, K1 és K2 felől B-be; kilépés: B → K0; feloldás: Z → K0, összesen 8 átmenet.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 370
+ },
+ "szoftvertechnologia-teszteles-13-a-calc-metodus-vezerlesi": {
+  "src": "media/szoftvertechnologia-teszteles-13-a-calc-metodus-vezerlesi.png",
+  "alt": "Hét csomópont felülről lefelé (a=0, b && x>10, x=10, x>0, x--, a++, return a) és 8 él: az if hamis ága jobbról megkerüli az x=10 csomópontot, az a++ csomópontból balra visszaél vezet az x>0 csomópontba, az x>0 hamis ága jobbról a return a csomópontba fut.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 544
+ },
+ "szoftvertechnologia-teszteles-14-ciklomatikus-komplexitas-egy-ciklust": {
+  "src": "media/szoftvertechnologia-teszteles-14-ciklomatikus-komplexitas-egy-ciklust.png",
+  "alt": "Öt csomópontú vezérlési gráf a szöveg számozásával (1: a != b, 2: a > b, 3: a = a − b, 4: b = b − a, 5: return a) és hat szaggatott éllel: 1 → 5 [a == b], 1 → 2 [a != b], 2 → 3 [a > b], 2 → 4 [a ≤ b], valamint 3 → 1 és 4 → 1 visszaélek; mellette M = E − N + 2 = 6 − 5 + 2 = 3.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 496
+ },
+ "szoftvertechnologia-teszteles-15-100-os-utasitaslefedettseg-hianyzo": {
+  "src": "media/szoftvertechnologia-teszteles-15-100-os-utasitaslefedettseg-hianyzo.png",
+  "alt": "Kódrészlet (k = 0; if (a > 0) k = 1; m = 1 / k;) mellett vezérlési gráf: kezdőpont → k=0, onnan [a>0] él a k=1-be, majd az m=1/k-ba és a végpontba; a közvetlen [a≤0] él k=0-ból m=1/k-ba piros szaggatott, „hiányzik” felirattal; mellette: Utasításlefedettség 100%, DE hiányzik az [a≤0] ág.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 372
+ },
+ "szoftvertechnologia-teszteles-16-100-os-dontesi-lefedettseg": {
+  "src": "media/szoftvertechnologia-teszteles-16-100-os-dontesi-lefedettseg.png",
+  "alt": "A2 csomópontból két él: [safe(c) || safe(b)] az A4-be, [else] az A3-ba; mellette igazságtábla két sorral (T, F → T; F, F → F) és a megjegyzés: 100% döntési lefedettség, de a safe(b) = true eset hiányzik.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 328
+ },
+ "szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12": {
+  "src": "media/szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12.png",
+  "alt": "Belépési ponttól (teli kör) S1, majd a D1, D2, D3 döntés (rombusz) jön; a döntési éleken őrfeltétel áll, például [nem aktív], [napok ≤ 3 vagy hosszabbíthat], illetve [else]. D3 else ága és S4 egy kis összefutási rombuszban (M1) találkozik, onnan S5 következik; S5, S3 és S2 egy második összefutásba (M2) fut, abból vezet él a kilépésbe (célkör). Az e1–e14 élek szaggatottak, M = 14 − 12 + 2 = 4. Alatta a T1–T5 tesztek bemenete, D1–D3 kimenete és bejárt élei, valamint a lefedettség összefoglalása.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 1150
+ },
+ "szoftvertechnologia-teszteles-18-a-vezerlesifolyam-alapu-lefedettsegi": {
+  "src": "media/szoftvertechnologia-teszteles-18-a-vezerlesifolyam-alapu-lefedettsegi.png",
+  "alt": "Tartalmazási nyilak a gyengébb kritérium felé: útlefedettség → döntési lefedettség; MCC → MC/DC → C/DC → döntési lefedettség és feltétellefedettség; döntési lefedettség → utasításlefedettség; a feltétel- és a döntési lefedettség között nincs nyíl.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 494
+ },
+ "szoftvertechnologia-teszteles-19-teszthelyettesito-a-sut-fuggosege": {
+  "src": "media/szoftvertechnologia-teszteles-19-teszthelyettesito-a-sut-fuggosege.png",
+  "alt": "Bal oldalt a teszt négy fázisa (Setup, Exercise, Verify, Teardown); az Exercise fázisból nyíl a SUT-ra; a SUT a felhővel jelölt Fixture-ben a mögötte álló DOC helyett az elé tett Test Double-t hívja, és onnan kap választ.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 580
+ },
+ "szoftvertechnologia-teszteles-20-a-tdd-ciklusa": {
+  "src": "media/szoftvertechnologia-teszteles-20-a-tdd-ciklusa.png",
+  "alt": "Háromcikkelyes kör, kívül az óramutató járása szerint körbe mutató nyilakkal: Teszt írása (piros) → Kód írása (türkiz) → Refactor (sötétkék) → vissza a teszt írásához.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 584
+ },
+ "szoftvertechnologia-teszteles-21-tesztelesi-piramis-es-fagylalttolcser": {
+  "src": "media/szoftvertechnologia-teszteles-21-tesztelesi-piramis-es-fagylalttolcser.png",
+  "alt": "Balra a fagylalttölcsér antiminta: felül nagy felhő a Manual Tests-szel, alatta Automated GUI Tests, Integration Tests és a csúcson keskeny Unit Tests réteg; jobbra az ideális piramis: alul széles Automated Unit Tests, fölötte Component, Integration és API tesztek szaggatottal elválasztva, majd Automated GUI Tests, a csúcson kis felhőben a Manual Session Based Testing.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 664
+ },
+ "szoftvertechnologia-uml-01-modellezesi-stilusok-a-vazlattol": {
+  "src": "media/szoftvertechnologia-uml-01-modellezesi-stilusok-a-vazlattol.png",
+  "alt": "Négy egymás melletti állomás balról jobbra: Brainstorming, Illusztráció, Részletes specifikáció, Formális modell, mindegyik fölött egy jellemző kis rajzzal; alattuk kétirányú nyíl „Egyre precízebb modellek és modellezési nyelvek” felirattal.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 414
+ },
+ "szoftvertechnologia-uml-02-metaszintek-az-uml-ben": {
+  "src": "media/szoftvertechnologia-uml-02-metaszintek-az-uml-ben.png",
+  "alt": "Három sáv (M2, M1, M0): M2-ben Class és InstanceSpecification, valamint példányaik (: Class, : InstanceSpecification) +classifier kapcsolattal és «instanceOf» nyilakkal; M1-ben X és : anX «instanceOf» kapcsolattal; M0-ban X.java és anX „instance of” kapcsolattal. A szintek között szaggatott „interpretation” nyilak vezetnek lefelé, jobb oldalt a három sáv magyarázata.",
+  "mime": "image/png",
+  "width": 1090,
+  "height": 524
+ },
+ "szoftvertechnologia-uml-03-modell-es-diagram-viszonya": {
+  "src": "media/szoftvertechnologia-uml-03-modell-es-diagram-viszonya.png",
+  "alt": "Bal oldalt az UML nyelv (Class és Property), középen a modell fája (Person, Address, Country osztályok tulajdonságaikkal), jobb oldalt Diagram 1 csak a Person osztállyal, Diagram 2 az Address osztállyal (City, ZIP). Szaggatott nyilak mutatják, melyik diagramelem melyik modellelemre hivatkozik; alul „modell ≠ diagram”.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 520
+ },
+ "szoftvertechnologia-uml-04-az-uml-diagramtipusainak-hierarchiaja": {
+  "src": "media/szoftvertechnologia-uml-04-az-uml-diagramtipusainak-hierarchiaja.png",
+  "alt": "Általánosítási fa: a Diagram alatt Behaviour Diagram és Structure Diagram. A viselkedési ágon Activity, State Machine, Use Case és az Interaction Diagram, utóbbi alatt Communication, Interaction Overview, Sequence és Timing; a szerkezeti ágon Class, Component, Object, Composite Structure, Deployment, Package és Profile Diagram. A Use Case és a Class Diagram kiemelve.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 586
+ },
+ "szoftvertechnologia-uml-05-az-objektumorientalt-tervezes-lepesei": {
+  "src": "media/szoftvertechnologia-uml-05-az-objektumorientalt-tervezes-lepesei.png",
+  "alt": "Öt egymást követő lépés (környezet és használat, architektúra, objektumok azonosítása, tervezési modellek, interfész-specifikáció) előre mutató nyilakkal és visszafelé mutató szaggatott visszacsatoló ívekkel; minden lépés alatt a jellemző modell: használatieset-diagram és környezeti modell, komponens- és csomagdiagram, osztálydiagram, szekvencia- és állapotgép-diagram, interfész.",
+  "mime": "image/png",
+  "width": 1068,
+  "height": 352
+ },
+ "szoftvertechnologia-uml-06-szereplok-es-hasznalati-esetek": {
+  "src": "media/szoftvertechnologia-uml-06-szereplok-es-hasznalati-esetek.png",
+  "alt": "Az adaptív sebességtartó szöveges leírása keretezett kiemelésekkel: elsődleges szereplők (vezető, tesztmérnökök), használati esetek (sebességet tartja, tartani a távolságot, sebesség mérése, távolság mérése) és másodlagos szereplők (sebességmérő, lézeres szenzor), alul jelmagyarázattal.",
+  "mime": "image/png",
+  "width": 805,
+  "height": 548
+ },
+ "szoftvertechnologia-uml-07-az-include-ket-felhasznalasa": {
+  "src": "media/szoftvertechnologia-uml-07-az-include-ket-felhasznalasa.png",
+  "alt": "Felül a dekompozíció: a Use Case A-ba ágyazott B és C kiemelhető önálló esetté, UML-ben A két «include» nyíllal mutat B-re és C-re. Alul az újrafelhasználás: az A-ban és B-ben is szereplő C egyszer jelenik meg, és A és B is «include» nyíllal mutat rá.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 596
+ },
+ "szoftvertechnologia-uml-08-a-konyvaruhaz-hasznalatieset-diagramja": {
+  "src": "media/szoftvertechnologia-uml-08-a-konyvaruhaz-hasznalatieset-diagramja.png",
+  "alt": "„Könyváruház” rendszerhatár: az Olvasó a Könyv rendelése, a Szerző (az Olvasó specializációja) a Szerkesztő felkérése és az Eladási statisztika megtekintése esethez kapcsolódik. A rendelés és a felkérés «include» nyíllal mutat a dőlt betűs Fizetés esetre, amelynek két specializációja a Fizetés ajándékutalvánnyal és a Fizetés bankkártyával; utóbbihoz a Bankkártya társaság API szereplő kapcsolódik.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 520
+ },
+ "szoftvertechnologia-uml-09-az-osztalymodell-reszletessegi-szintjei": {
+  "src": "media/szoftvertechnologia-uml-09-az-osztalymodell-reszletessegi-szintjei.png",
+  "alt": "Ugyanaz a Window osztály három szinten: fogalmi szinten csak a név, kezdeti analízisben size és visibility attribútum, display() és hide() művelet, részletes implementációban láthatósággal, típusokkal, kezdőértékekkel és a privát attachX művelettel; ez utóbbinál figyelmeztetés: „Sokszor nem ezt a szintet kell modellezni!”",
+  "mime": "image/png",
+  "width": 960,
+  "height": 490
+ },
+ "szoftvertechnologia-uml-10-attributum-es-asszociacio-egyenertekusege": {
+  "src": "media/szoftvertechnologia-uml-10-attributum-es-asszociacio-egyenertekusege.png",
+  "alt": "Felül áthúzva a hibás változat: a Customer orders: List attribútuma és mellette a Customer–Order asszociáció, megjegyzéssel, hogy az asszociáció pont ilyen kapcsolatot ad meg, tárolása implementációs részlet; jobbra a modellfa az order : Order [0..*] tulajdonsággal. Alul a Customer–Order asszociáció (1 és 0..*) ≈ a Customer osztály order: Order [0..*] attribútumával.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 462
+ },
+ "szoftvertechnologia-uml-11-a-holdjaro-osztalymodellje": {
+  "src": "media/szoftvertechnologia-uml-11-a-holdjaro-osztalymodellje.png",
+  "alt": "A Rover három kompozícióval (teli rombusz a Rover oldalán) tartalmaz 2 Engine-t, 4..8 Wheel-t és 1..* absztrakt (dőlt nevű) Sensort; az Engine (power attribútummal) és a Wheel között „controls” asszociáció 1 és 1..* multiplicitással; a Camera és a Radar általánosítással a Sensorra mutat.",
+  "mime": "image/png",
+  "width": 820,
+  "height": 520
+ },
+ "szoftvertechnologia-uml-12-dontesi-fa-a-kapcsolattipus": {
+  "src": "media/szoftvertechnologia-uml-12-dontesi-fa-a-kapcsolattipus.png",
+  "alt": "Egymás alatti kérdések: csak egy művelet idejéig használja? (igen: függőség), egyfajta-e? (igen: általánosítás), rész–egész? (nem: asszociáció), a rész csak egy egészé és vele együtt törlődik? (igen: kompozíció, nem: megosztott aggregáció). Minden levélben kis UML-példa a helyes jelöléssel, például Műhold–Kommunikációs alrendszer kompozíció és Műhold–Szenzor aggregáció.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 712
+ },
+ "szoftvertechnologia-uml-abratar-01-egy-modell-ket-diagram": {
+  "src": "media/szoftvertechnologia-uml-abratar-01-egy-modell-ket-diagram.png",
+  "alt": "Bal oldalon az UML nyelv Class és Property eleme, középen a modell elemei listaként (Person, Address, Country és tulajdonságaik), jobb oldalon a Diagram 1 csak a Person osztályt, a Diagram 2 csak az Address osztályt mutatja City és ZIP attribútummal. Alul kiemelve: modell ≠ diagram.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 540
+ },
+ "szoftvertechnologia-uml-abratar-02-az-uml-diagramfajtak-faja": {
+  "src": "media/szoftvertechnologia-uml-abratar-02-az-uml-diagramfajtak-faja.png",
+  "alt": "Általánosítási fa: a dőlt (absztrakt) Diagram alatt a Behaviour Diagram és a Structure Diagram, közös üres háromszögekkel. A viselkedési ágon Activity, State Machine, Use Case és az absztrakt Interaction Diagram, utóbbi alatt Communication, Interaction Overview, Sequence és Timing; a szerkezeti ágon Class, Component, Object, Composite Structure, Deployment, Package és Profile.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 566
+ },
+ "szoftvertechnologia-uml-abratar-03-minden-vonalveg-egy-lapon": {
+  "src": "media/szoftvertechnologia-uml-abratar-03-minden-vonalveg-egy-lapon.png",
+  "alt": "Táblázatszerű ábra 13 sorral: minden sorban A és B elem között egy vonal a saját végjelével, mellette a kapcsolat neve, a vonal és végjel leírása és a honnan → hová irány. Osztálykapcsolatok (asszociáció, navigálható asszociáció, megosztott aggregáció, kompozíció, általánosítás, interfészrealizáció, «use» függőség), use case-kapcsolatok (szereplő–eset asszociáció, «include», «extend») és üzenetek (szinkron, aszinkron, válasz).",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 794
+ },
+ "szoftvertechnologia-uml-abratar-04-a-hasznalatieset-diagram-elemei": {
+  "src": "media/szoftvertechnologia-uml-abratar-04-a-hasznalatieset-diagram-elemei.png",
+  "alt": "Fent az Online könyváruház rendszerhatára három esettel; bal oldalon a pálcikaember Olvasó (elsődleges szereplő), jobb oldalon a Bankkártya-társaság API «actor» téglalap (másodlagos szereplő), mindkettő sima vonallal kötve. Alul a szereplők jelölései (Operator általánosítása Testing Engineer és Driver felé, Maintenance Team, «actor» Telemetry DB) és az esetek kapcsolatai («include», «extend», specializálás).",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 740
+ },
+ "szoftvertechnologia-uml-abratar-05-engedett-es-tiltott-use": {
+  "src": "media/szoftvertechnologia-uml-abratar-05-engedett-es-tiltott-use.png",
+  "alt": "Fent táblázat: asszociáció csak aktor és use case között, általánosítás aktorok és use case-ek között, «include» és «extend» csak use case-ek között. Alatta egy piros vonallal áthúzva a tiltott minták: «include» és «extend» két aktor között, «include» és «extend» aktorból use case-be, sima vonallal láncolt Login–Browse–Buy esetek.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 520
+ },
+ "szoftvertechnologia-uml-abratar-06-az-include-es-az": {
+  "src": "media/szoftvertechnologia-uml-abratar-06-az-include-es-az.png",
+  "alt": "Bal oldalon a Könyv rendelése és a Szerkesztő felkérése felől szaggatott «include» nyíl mutat a Fizetés felé. Jobb oldalon a Biometrikus azonosítás felől «extend» nyíl mutat a Katalógus megtekintése felé, amelynek ellipszisében extension points: Védett tétel rekesz van; a nyílhoz kötött megjegyzés a feltételt és a kiterjesztési pontot adja meg. Alul az Adaptive Cruise Control use case-diagramja kerettel, Driver és Speedometer szereplővel.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 770
+ },
+ "szoftvertechnologia-uml-abratar-07-az-osztaly-anatomiaja": {
+  "src": "media/szoftvertechnologia-uml-abratar-07-az-osztaly-anatomiaja.png",
+  "alt": "Egy Számla osztály három rekesszel (név, attribútumok, műveletek). Nyilak jelölik a láthatóságot, a származtatott jelet, a típust, az alapértéket, a multiplicitást, a tulajdonságot, a paraméterirányt (in, out) és a visszatérési típust.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 344
+ },
+ "szoftvertechnologia-uml-abratar-08-az-interfesz-ket-jelolese": {
+  "src": "media/szoftvertechnologia-uml-abratar-08-az-interfesz-ket-jelolese.png",
+  "alt": "Felül az «interface» ISensor doboz activate() és read() művelettel; a Navigátor felől szaggatott nyitott nyíl «use» felirattal, a Radar felől szaggatott vonal üres háromszöggel mutat rá. Alul a Radar nyalókával (biztosított interfész), a Navigátor foglalattal (elvárt interfész), jobbra a kettő összeillesztve.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 440
+ },
+ "szoftvertechnologia-uml-abratar-09-holdjaro-osztaly-es-peldanymodellje": {
+  "src": "media/szoftvertechnologia-uml-abratar-09-holdjaro-osztaly-es-peldanymodellje.png",
+  "alt": "Bal oldalon az osztálydiagram: a Rover kompozícióval tartalmaz 2 Engine-t, 4..8 Wheel-t és 1..* absztrakt Sensort; az Engine controls asszociációval 1..* Wheelhez kapcsolódik, a Camera és a Radar a Sensor alosztálya. Jobb oldalon az explorer : Rover példánymodell aláhúzott fejlécekkel: c : Camera, e1 és e2 : Engine power = 100 slottal, négy kerék (fl, fr, rl, rr), linkek a roverhez és minden motortól a saját két kerékhez.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 544
+ },
+ "szoftvertechnologia-uml-abratar-10-multiplicitas-olvasasa-az-ugyfel": {
+  "src": "media/szoftvertechnologia-uml-abratar-10-multiplicitas-olvasasa-az-ugyfel.png",
+  "alt": "Ügyfél 1 — 0..* Rendelés 0..* — 1..* Termék egy sorban. Felső teal ívek: egy Ügyfélhez 0..* Rendelés, egy Rendeléshez 1..* Termék; alsó szaggatott ívek: egy Rendeléshez 1 Ügyfél, egy Termékhez 0..* Rendelés. Alatta a szabály: a szám a másik végen álló osztály egy példányára vonatkozik.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 420
+ },
+ "szoftvertechnologia-uml-abratar-11-a-navigalhatosag-ot-valtozata": {
+  "src": "media/szoftvertechnologia-uml-abratar-11-a-navigalhatosag-ot-valtozata.png",
+  "alt": "Öt osztálypár 1..4 és 2..5 multiplicitással és szerepnevekkel: A–B nyíllal mindkét végen (mindkét irányban navigálható), C–D x-szel mindkét végen (egyik irányban sem), E–F jelölés nélkül (nem specifikált), G–H x a G végen és nyíl a H végen, I–J csak nyíl a J végen. Alul az A x— B —› C navigációs útvonal.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 498
+ },
+ "szoftvertechnologia-uml-abratar-12-megosztott-aggregacio-es-kompozicio": {
+  "src": "media/szoftvertechnologia-uml-abratar-12-megosztott-aggregacio-es-kompozicio.png",
+  "alt": "Fent Csapat üres rombusszal 0..* Játékoshoz, illetve Számla 1 teli rombusszal 1..* Tételhez, mellettük az élettartam-szabály. Alul a Window kompozíciója Slider (+scrollbar, 2), Header (+title, 1) és Panel (+body, 1) felé navigálható végekkel, valamint a Room 0..* — * Wall megosztott aggregáció.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 560
+ },
+ "szoftvertechnologia-uml-abratar-13-altalanositas-es-altalanositashalmaz": {
+  "src": "media/szoftvertechnologia-uml-abratar-13-altalanositas-es-altalanositashalmaz.png",
+  "alt": "Bal oldalon a VIP ügyfél üres háromszöggel az Ügyfélre mutat; a VIP ügyfél új kedvezmény attribútuma kibővítés, az email [1..2] redefines email felüldefiniálás. Jobb oldalon az absztrakt Kártya (dőlt név, abstract) alatt Belépőkártya, Hitelkártya és Bónuszkártya közös üres háromszöggel, a vonalon complete, disjoint felirattal.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 430
+ },
+ "szoftvertechnologia-uml-abratar-14-fuggoseg-komponensek-kozott": {
+  "src": "media/szoftvertechnologia-uml-abratar-14-fuggoseg-komponensek-kozott.png",
+  "alt": "Felül az OrderService komponensből szaggatott vonal nyitott nyílheggyel mutat az EmailNotifier komponensre (kliens a szállító felé). Alul ugyanez interfésszel: az EmailNotifier nyalókával biztosítja a Notifier interfészt, az OrderService foglalattal elvárja.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 372
+ },
+ "szoftvertechnologia-uml-abratar-15-a-szekvenciadiagram-uzenetfajtai": {
+  "src": "media/szoftvertechnologia-uml-abratar-15-a-szekvenciadiagram-uzenetfajtai.png",
+  "alt": "Bal oldalt : Client és : Server életvonal: request(data) szinkron hívás teli nyílheggyel, szaggatott válasz nyitott heggyel, close aszinkron üzenet nyitott heggyel. Jobb oldalt a Client aktivációs sávjából szaggatott létrehozó üzenet a lejjebb kezdődő : Socket fejére, a Socket sávjából elveszett üzenet teli körbe, teli körből talált üzenet a sávba, végül szaggatott törlő üzenet a Socket életvonalát lezáró X-re.",
+  "mime": "image/png",
+  "width": 1060,
+  "height": 440
+ },
+ "szoftvertechnologia-uml-abratar-16-alt-opt-es-loop": {
+  "src": "media/szoftvertechnologia-uml-abratar-16-alt-opt-es-loop.png",
+  "alt": "Client és Server életvonal. Felül alt keret két operandussal: [operation pending] ágon request(data) szinkron hívás és válasz, szaggatott elválasztó alatt [else] ágon close aszinkron üzenet. Alatta loop(1,3) keret [timeout] őrrel és újrapróbált request(data) hívással, legalul opt keret [keepAlive] őrrel és ping üzenettel. Türkiz feliratok jelölik az operátor fajtáját, az őrfeltételt, az operandusokat és a combined fragmentet.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 640
+ },
+ "szoftvertechnologia-uml-abratar-17-kommunikacios-diagram-hierarchikus-szamozassal": {
+  "src": "media/szoftvertechnologia-uml-abratar-17-kommunikacios-diagram-hierarchikus-szamozassal.png",
+  "alt": "sd Monster kills Pacman keretben m : Monster, p : Pacman, f1 : Field és f2 : Field linkekkel. A linkek mellett kis nyilak: 1: GetNeighbor(d) és 3: Remove(m) m-től f1-hez, 2: f2 szaggatott válasz vissza, 4: Accept(m) f2-höz, 4.1: CollideWith(m) f2-től p-hez, 4.1.1: HitBy(p) p-től m-hez, 4.1.1.1: Die() m-től p-hez. Türkiz feliratok jelölik az interakciót, a nevét, a sorszámot, a szinkron és a válaszüzenetet, a keretet, a lifeline-t, a nevet és a típust.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 580
+ },
+ "szoftvertechnologia-uml-abratar-18-allapot-es-atmenet-elemei": {
+  "src": "media/szoftvertechnologia-uml-abratar-18-allapot-es-atmenet-elemei.png",
+  "alt": "stm Handler keret: kezdőállapotból nyíl a Waitingbe, Waitingből receive [valid] a Processingbe, onnan done / sendOK vissza, Waitingből receive [invalid] / sendError a Closingba, majd végállapot. A címke alatt türkiz nyilak mutatnak a triggerre, az őrfeltételre és az effektre; a Waiting alsó rekeszében entry / startTimer, do / listen, exit / stopTimer.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 510
+ },
+ "szoftvertechnologia-uml-abratar-19-pszeudoallapotok-egy-osszetett-allapoton": {
+  "src": "media/szoftvertechnologia-uml-abratar-19-pszeudoallapotok-egy-osszetett-allapoton.png",
+  "alt": "Az Üzemben összetett állapot régiójában kezdőállapot a Készenlétbe, indít és leállít átmenet a Működikkel, jobb felső sarokban H (sekély) és H* (mély) kör. A Karbantartásból folytat átmenet a H-ba, újraindít a bal határon ülő hidegindítás belépési pontba (üres kör), onnan a Működikbe. A Működikből hiba átmenet a jobb határ hibakilépés kilépési pontjába (X-es kör), utána választás rombusza: [else] a végállapotba, [javítható] vissza a Karbantartásba.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 520
+ },
+ "szoftvertechnologia-uml-abratar-20-or-es-and-finomitas": {
+  "src": "media/szoftvertechnologia-uml-abratar-20-or-es-and-finomitas.png",
+  "alt": "Az On állapot szaggatott vonallal két ortogonális régióra oszlik: Image (Show, benne Clock és NoClock clk átmenetekkel; Coordinates, coor átmenetek) és Sound (SoundOn, SoundOff, snd és mute). Az Off állapotban Standby és Disconnected out és in átmenettel. Az On és Off között turnOff, turnOn és out átmenet. Minden régióban és a legfelső szinten kezdőállapot; alul AND+OR-finomítás és OR-finomítás felirat.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 620
+ },
+ "szoftvertechnologia-uml-abratar-21-exit-es-entry-sorrend": {
+  "src": "media/szoftvertechnologia-uml-abratar-21-exit-es-entry-sorrend.png",
+  "alt": "Felül S (benne S1) és T (benne T1) entry és exit viselkedésekkel, S1-ből e / a átmenet T1-be; alatta számozott sor: 1 xS1, 2 xS, 3 a, 4 eT, 5 eT1. Alul a kurzus példája: S-en belül S1-ből (S11 aktív) sig / t1 a kilépési pontra, / t2 a T11 belépési pontjára, / t3 a T111-be, megjegyzéssel, hogy S régiója a legkisebb közös ős; sorrend: xS11, t1, xS1, t2, eT1, eT11, t3, eT111.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 940
+ },
+ "szoftvertechnologia-uml-abratar-22-az-aktivitasdiagram-vezerlesi-elemei": {
+  "src": "media/szoftvertechnologia-uml-abratar-22-az-aktivitasdiagram-vezerlesi-elemei.png",
+  "alt": "Felül kezdőcsomópontból egyesítésen át fork két ágra; mindkét ágon döntés [modified] ággal Compile1, illetve Compile2 felé és [unmodified] kerülővel, majd egyesítés; join után Link, döntés: [syntax errors] Edit és vissza az egyesítésbe, [no syntax errors] aktivitás vége. Alul a fork–join rész Compile hívó akcióként villajellel, mellette a Compile aktivitás kifejtve, ahol mindkét ág folyam vége csomópontban zárul.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 800
+ },
+ "szoftvertechnologia-uml-abratar-23-objektumfolyam-pinekkel-es-a": {
+  "src": "media/szoftvertechnologia-uml-abratar-23-objektumfolyam-pinekkel-es-a.png",
+  "alt": "Bal oldalt a Link akció objs : ObjectFile[*] bemeneti és exe : Executable kimeneti pinnel, a pinekbe és pinekből objektumfolyam. Jobb felül a Produce kimeneti pinje két fogyasztó (Consume1, Consume2) bemeneti pinjébe fut: versengenek, csak az egyik kapja meg. Jobb alul a Produce kimenete forkba fut, onnan mindkét fogyasztó kap egy tokent.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 440
+ },
+ "szoftvertechnologia-uml-abratar-24-particiok-jelkuldes-esemenyfogadas-es": {
+  "src": "media/szoftvertechnologia-uml-abratar-24-particiok-jelkuldes-esemenyfogadas-es.png",
+  "alt": "Három sáv: Occupation Sensor (Foglaltságérzékelő), Camera (Kamera), Positioning System (Pozicionáló rendszer). A Camera sáv kezdőcsomópontjából egy fork három akciót indít (Monitor occupation, Observe environment, Follow position). Az első sávban Occupied jelküldés ötszöge, majd folyam vége; a másodikban bejövő él nélküli Occupied eseményfogadás bevágott ötszöge, majd villajeles Record video hívó akció; a harmadikban homokóra after(5 s) felirattal, majd Report position.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 620
+ },
+ "szoftvertechnologia-uml-abratar-25-dontes-join-nal-a": {
+  "src": "media/szoftvertechnologia-uml-abratar-25-dontes-join-nal-a.png",
+  "alt": "Bal oldalt a Fizetési mód? döntésből [Bankkártya] ág a Kártyás fizetésbe, [Készpénz] ág a Kasszakezelésbe, a két ág egy join-ba fut, utána Készletcsökkentés. Pirossal a token útja, piros kérdőjel a soha be nem érkező második bemeneten és piros X: holtpont. Jobb oldalt ugyanez egyesítés rombuszával, amely bármelyik ágról érkező tokent továbbadja.",
+  "mime": "image/png",
+  "width": 1090,
+  "height": 420
+ },
+ "szoftvertechnologia-uml-13-eszkozfoglalas-osztalymodellje-es-ket": {
+  "src": "media/szoftvertechnologia-uml-13-eszkozfoglalas-osztalymodellje-es-ket.png",
+  "alt": "Bal oldalt osztálydiagram: Hallgató 1 – 0..* Foglalás és Eszköz 1 – 0..* Foglalás, a Foglalás állapot attribútuma FoglalásÁllapot felsorolás (aktív, lejárt, lemondott, lezárt), az Eszközhöz kötött megjegyzésben a legfeljebbEgyAktiv OCL-invariáns. Jobb oldalt két objektumdiagram: H07 és E19 között F55 (lejárt) és F82 (aktív) foglalás, illetve ugyanez az F90 (aktív) foglalással, ahol az E19 piros kerete jelzi, hogy az invariáns sérül, mert két aktív foglalása van.",
+  "mime": "image/png",
+  "width": 1096,
+  "height": 676
+ },
+ "szoftvertechnologia-uml-14-elemzesi-es-tervezesi-nezet": {
+  "src": "media/szoftvertechnologia-uml-14-elemzesi-es-tervezesi-nezet.png",
+  "alt": "Három osztálydoboz egymás mellett: Analysis szinten az Order típus nélküli attribútumokkal (Placement Date, Delivery Date, Order Number) és műveletekkel (Calculate Total, Calculate Taxes); Design szinten privát, típusos attribútumokkal és védett, paraméterezett műveletekkel,; With Scaffolding szinten az OrderItem konstruktorral, aláhúzott statikus keresőkkel, getterekkel és setterekkel. Feliratok mutatnak a láthatóságra, a paraméterekre és visszatérésre, a megvalósításhoz illeszkedő nevekre, és egy kiemelt megjegyzés szerint ez a szint már ritkán kell.",
+  "mime": "image/png",
+  "width": 1080,
+  "height": 540
+ },
+ "szoftvertechnologia-uml-15-partnerek-taxonomiaja": {
+  "src": "media/szoftvertechnologia-uml-15-partnerek-taxonomiaja.png",
+  "alt": "Öröklődési fa attribútumok és műveletek nélkül: a Partner alá közös törzsvonallal és egy üres háromszögű általánosítással a PartnerSzervezőiroda, a Néző és a TerjesztőPartner tartozik, a TerjesztőPartner alá ugyanígy a JegyIroda és az InternetesJegyiroda.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 500
+ },
+ "szoftvertechnologia-uml-16-az-istallo-osztaly-es": {
+  "src": "media/szoftvertechnologia-uml-16-az-istallo-osztaly-es.png",
+  "alt": "Felül osztálydiagram: Stable kompozícióval 1..2 Row-t, a Row kompozícióval 1..* Box-ot tartalmaz, a Box önmagával neighbor asszociációban áll (right és left vég, mindkettő 0..1), a Box 1 – 0..1 asszociációval kapcsolódik az absztrakt Horse-hoz (name : String), amelynek alosztálya a Mare és a Stallion. Alul példánymodell: s : Stable – r : Row, a Row-hoz b1, b2, b3 : Box egymás közti szomszédlinkekkel, b1-hez egy „: Stallion” (name = „Kapitány”), b3-hoz egy „: Mare” (name = „Suhanó”), b2 üres.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 770
+ },
+ "szoftvertechnologia-uml-17-az-explorer-holdjaro-peldanymodellje": {
+  "src": "media/szoftvertechnologia-uml-17-az-explorer-holdjaro-peldanymodellje.png",
+  "alt": "Az explorer : Rover példány linkkel kapcsolódik a c : Camera példányhoz, a két motorhoz (e1 és e2 : Engine, power = 100) és a négy kerékhez (fl, fr, rl, rr : Wheel); az e1 az fl és fr, az e2 az rl és rr kerékhez is linkkel kötődik. Rombusz és multiplicitás nincs, mert linkek szerepelnek.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 410
+ },
+ "szoftvertechnologia-uml-18-cubesat-osztalymodell-es-ellenpelda": {
+  "src": "media/szoftvertechnologia-uml-18-cubesat-osztalymodell-es-ellenpelda.png",
+  "alt": "Felül az „Űrmisszió” keretben az osztálymodell: Constellation kompozícióval 1..* absztrakt Satellite-ot tartalmaz (alosztályai CubeSat és SmallSat), a Satellite kompozícióval 1..2 CommSubsystem-et és megosztott aggregációval 0..* Sensor-t, a CommSubsystem kompozícióval 1 absztrakt Antenna-t, amelynek alosztálya az UHFAntenna (0..3 önasszociáció) és a KaAntenna (0..4 önasszociáció). Alul az „Ellenpélda” keretben k : Constellation – c : CubeSat, a c-hez cs1 és cs2 : CommSubsystem, ezekhez a1 és a2 : KaAntenna linkkel, rombusz és multiplicitás nélkül, így a CubeSatnak két Ka-antennája van.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 934
+ },
+ "szoftvertechnologia-uml-19-a-laboreszkoz-kolcsonzo-csomagdiagramja": {
+  "src": "media/szoftvertechnologia-uml-19-a-laboreszkoz-kolcsonzo-csomagdiagramja.png",
+  "alt": "Három egymás alatti csomag: Felület (FoglalásNézet), Foglaláslogika (FoglalásSzolgáltatás és a «interface» FoglalásTároló), Adatelérés (JdbcFoglalásTároló), oldalt a Közös csomag (Időszak adattípus, FoglalásÁllapot felsorolás). Szaggatott függőségi nyíl mutat a Felülettől a Foglaláslogikára és mindhárom csomagtól a Közös felé; a JdbcFoglalásTároló szaggatott, üres háromszögű megvalósítási nyíllal valósítja meg a FoglalásTároló interfészt.",
+  "mime": "image/png",
+  "width": 950,
+  "height": 620
+ },
+ "szoftvertechnologia-uml-20-szoros-es-laza-csatolas": {
+  "src": "media/szoftvertechnologia-uml-20-szoros-es-laza-csatolas.png",
+  "alt": "Bal oldalt szoros csatolás: az OrderService komponenstől szaggatott függőségi nyíl mutat az EmailNotifier komponensre. Jobb oldalt laza csatolás: az OrderService elvárt Notifier interfésze (foglalat) összeköttetéssel kapcsolódik az EmailNotifier és a PushNotifier által biztosított Notifier interfészhez (nyalóka); alatta a Notifier interfész send(m: Message) művelettel.",
+  "mime": "image/png",
+  "width": 1010,
+  "height": 420
+ },
+ "szoftvertechnologia-uml-21-komponens-belso-felepitese-portokkal": {
+  "src": "media/szoftvertechnologia-uml-21-komponens-belso-felepitese-portokkal.png",
+  "alt": "A WebStore komponens bal oldali külső : OrderPort portja az Ordering interfészt nyújtja; delegációs összeköttetés vezet belőle a : OrderService rész : OrderPort portjához. A : OrderService és a : EmailNotifier rész assembly összeköttetéssel, ball-and-socket jelöléssel kapcsolódik a Notifier interfészen; a : EmailNotifier elvárt EmailSending interfésze a jobb oldali külső porton át kifelé delegálódik. A részek jobb felső sarkában 1 a multiplicitás.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 354
+ },
+ "szoftvertechnologia-uml-22-a-laboreszkoz-kolcsonzo-telepitesi": {
+  "src": "media/szoftvertechnologia-uml-22-a-laboreszkoz-kolcsonzo-telepitesi.png",
+  "alt": "A «device» Hallgatói gép csomópontban fut a Böngésző végrehajtási környezet, és HTTPS kommunikációs úton kapcsolódik az Alkalmazásszerverhez, amelyben a JVM végrehajtási környezet futtatja a kolcsonzo.jar artefaktumot. Az alkalmazásszerver JDBC úton éri el az Adatbázis-szervert, és LDAPS úton a Kari címtárat (LDAP-szerver).",
+  "mime": "image/png",
+  "width": 940,
+  "height": 380
+ },
+ "szoftvertechnologia-uml-23-modell-es-kod-kozotti": {
+  "src": "media/szoftvertechnologia-uml-23-modell-es-kod-kozotti.png",
+  "alt": "Bal oldalt a holdjáró osztálydiagramja (Rover kompozícióval 2 Engine, 4..8 Wheel és 1..* absztrakt Sensor), jobb oldalt a Rover.java forrásfájl a három List mezővel. Felül jobbra mutató nyíl: előre tervezés (generálás), alul balra mutató: visszafelé tervezés, középen kétirányú: round-trip szinkronizáció. Alatta lépcsőzetes sor: CIM (számítástól független) → PIM (platformfüggetlen) → PSM (platformspecifikus) → generált kód.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 514
+ },
+ "szoftvertechnologia-uml-viselkedes-01-kozos-viselkedesi-elemek": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-01-kozos-viselkedesi-elemek.png",
+  "alt": "Két példány (Instance, slot: values) és viselkedésük: a bal oldali viselkedés akciót hajt végre, az akció előfordulást okoz, amely üzenetet küld; az üzenet fogadási előfordulása bekerül a másik példány eseménytárába, onnan triggerként vált ki viselkedést. Az akció meghívható és megváltoztathatja a példány állapotát; az esemény az előfordulás típusa.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 580
+ },
+ "szoftvertechnologia-uml-viselkedes-02-lehetseges-elfogadott-es-konkret": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-02-lehetseges-elfogadott-es-konkret.png",
+  "alt": "Egymásba ágyazott halmazok: a lehetséges végrehajtások teljes halmazán belül a viselkedési modell által elfogadott végrehajtások, benne a definiált végrehajtások gráfja (állapottér) nyilakkal; egy kiemelt út a gráfban egy konkrét lefutás (trace).",
+  "mime": "image/png",
+  "width": 1064,
+  "height": 690
+ },
+ "szoftvertechnologia-uml-viselkedes-03-a-viselkedesi-modellcsaladok-egymas": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-03-a-viselkedesi-modellcsaladok-egymas.png",
+  "alt": "Öt UML-viselkedési diagram: a Bank ATM állapotgépe (Off, Self Test, Idle, Maintenance, Out of Service, összetett Serving Customer), az Online Shopping aktivitás döntésekkel és csatlakozókkal, valamint az interakciók három nézete: Online_Bookshop szekvencia- és kommunikációs diagram és a Website Timing időzítési diagram; alul a közös megállapítás, hogy mindhárom Interaction-t ábrázol.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 1794
+ },
+ "szoftvertechnologia-uml-viselkedes-04-egyszalu-hivaslanc-es-elosztott": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-04-egyszalu-hivaslanc-es-elosztott.png",
+  "alt": "Bal oldalon a Move(d) hívás egyetlen végrehajtási szálon: m : Monster szinkron hívásai f1, f2 és p felé (GetNeighbor, Remove, Accept, CollideWith, HitBy, Die) egymásba ágyazott aktivációkkal és válaszokkal. Jobb oldalon három független szereplő (1:, 2:, 3:) aszinkron üzenetei (SPGetLeader, SPLeaderAddress, SPGroupInfo, SPConnectionChanges, partitionGroups, SPGroupChange).",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 690
+ },
+ "szoftvertechnologia-uml-viselkedes-05-gyenge-sorrendezes-mint-reszleges": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-05-gyenge-sorrendezes-mint-reszleges.png",
+  "alt": "A egymás után küldi x-et és y-t B-nek, egyszer simán, egyszer seq fragmentum két operandusaként, megjelölt előfordulásokkal; jobb oldalon a happens-before gráf: !x-ből ?x-be és !y-ba, ?x-ből és !y-ból ?y-ba mutat nyíl, ?x és !y között nincs.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 330
+ },
+ "szoftvertechnologia-uml-viselkedes-06-uzenetsorszam-aszinkron-uzeneteknel": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-06-uzenetsorszam-aszinkron-uzeneteknel.png",
+  "alt": "A, B és C életvonal: A küldi az 1: m1, C a 2: m2 aszinkron üzenetet B-nek. A kiemelt megjegyzés szerint a két küldés különböző életvonalon van, ezért nem rendezett: a számozás ellenére m2 küldése is lehet az első.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 500
+ },
+ "szoftvertechnologia-uml-viselkedes-07-az-sd-c2-interakcio": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-07-az-sd-c2-interakcio.png",
+  "alt": "Az sd c2 keretben a : A és b : B életvonal, m1 a-ból b-be, m2 b-ből a-ba, m3 a-ból b-be. Mellette jegyzet a négy minősítendő lefutással (valid, invalid vagy inconclusive), az eltérő részek pirossal kiemelve.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 330
+ },
+ "szoftvertechnologia-uml-viselkedes-08-a-seq-es-a": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-08-a-seq-es-a.png",
+  "alt": "Fent az sd D (A→B: a) és sd E (A→B: b) interakció; alatta strict és seq fragmentum ref D és ref E operandussal, mellettük az előfordulások sorrendje: strict esetén SND(a)→RCV(a)→SND(b)→RCV(b) lánc, seq esetén ezen felül SND(a)→SND(b) és RCV(a)→RCV(b) nyíl.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 612
+ },
+ "szoftvertechnologia-uml-viselkedes-09-a-par-es-a": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-09-a-par-es-a.png",
+  "alt": "Fent par fragmentum ref D és ref E operandussal, mellette a két üzenet SND→RCV rendezése és a hat lehetséges összefésült lefutás. Alul ugyanez úgy, hogy ref E region keretben van: csak három lefutás marad, amelyekben SND(b) és RCV(b) közé nem ékelődik más.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 454
+ },
+ "szoftvertechnologia-uml-viselkedes-10-interakciohasznalat-es-kapu": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-10-interakciohasznalat-es-kapu.png",
+  "alt": "Client és Server életvonal két ref interakcióhasználattal (Establish Connection, Send request); az open üzenet kapun (gate) keresztül lép be az Establish Connection hivatkozásba. Jobb oldalon a kifejtett sd Establish Connection: a kapun érkező open-t a Server fogadja, majd register üzenetet küld.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 372
+ },
+ "szoftvertechnologia-uml-viselkedes-11-belepesi-folyamat-interakcios-attekinto": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-11-belepesi-folyamat-interakcios-attekinto.png",
+  "alt": "Az sd Koncertlebonyolítás interakciós áttekintő: kezdőpontból a ref Jegyellenőrzés, majd a ref Néző azonosítása következik; egy döntés után vagy közvetlenül, vagy a ref Csomagellenőrzésen át jut a folyam az összevonáshoz, onnan a végpontba.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 620
+ },
+ "szoftvertechnologia-uml-viselkedes-12-kommunikacios-diagram-hierarchikus-szamozassal": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-12-kommunikacios-diagram-hierarchikus-szamozassal.png",
+  "alt": "Az sd Monster kills Pacman kommunikációs diagram: m : Monster, f1 : Field, f2 : Field és p : Pacman linkekkel; az üzenetek a linkek mentén sorszámmal: 1: GetNeighbor(d), 2: f2 (válasz), 3: Remove(m), 4: Accept(m), 4.1: CollideWith(m), 4.1.1: HitBy(p), 4.1.1.1: Die(). Türkiz címkék magyarázzák a jelöléseket (sorszám, szinkron üzenet, válaszüzenet, lifeline, név, típus, keret).",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 560
+ },
+ "szoftvertechnologia-uml-viselkedes-13-a-foglalas-szekvencia-es": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-13-a-foglalas-szekvencia-es.png",
+  "alt": "Felül az sd Foglalás szekvenciadiagram: a Kliens foglal hívására a Szolgáltatás ellenőriz hívást küld a Szabályellenőrzőnek. A külső alt [szabály rendben] ágában atomiMentés megy a Tárolóhoz, majd egy belső alt [mentés sikerült] ágban foglalásazonosító, [ütközés] ágban elutasítás megy vissza; a [szabályhiba] ágban azonnal elutasítás. Alul a sikeres út kommunikációs diagramja: 1: foglal, 1.1: ellenőriz, 1.2: eredmény, 1.3: atomiMentés, 1.4: eredmény és 2: foglalásazonosító a linkek mentén, irányjelző nyilakkal.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 1094
+ },
+ "szoftvertechnologia-uml-viselkedes-14-gps-karora-hierarchikus-allapotgepe": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-14-gps-karora-hierarchikus-allapotgepe.png",
+  "alt": "Az Off állapot OR-finomítás (Standby, Disconnected, out és in átmenettel), az On állapot AND+OR-finomítás két ortogonális régióval: Image (Show benne Clock/NoClock, valamint Coordinates) és Sound (SoundOn, SoundOff). turnOff, turnOn és out átmenetek kötik össze őket; szaggatott türkiz keret jelöli az aktív konfigurációt: On, SoundOn, Show, Clock.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 664
+ },
+ "szoftvertechnologia-uml-viselkedes-15-elektromos-ajto-allapotgepe-zarolassal": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-15-elektromos-ajto-allapotgepe-zarolassal.png",
+  "alt": "Opened és összetett Closed állapot close / motorClose és open / motorOpen átmenettel, az Opened open hurokátmenettel; a Closed belül Unlocked (kezdő) és Locked állapot lock és unlock átmenettel. Alatta az open, close, lock, lock eseménysor táblázata a kiinduló és az új állapotkonfigurációkkal.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 530
+ },
+ "szoftvertechnologia-uml-viselkedes-16-tuzelesi-sorrend-osszetett-atmenetnel": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-16-tuzelesi-sorrend-osszetett-atmenetnel.png",
+  "alt": "Az S állapotban S1 (exit/xS1), benne az aktív S11 (exit/xS11), valamint T1 (entry/eT1), benne T11 (entry/eT11) és T111 (entry/eT111). sig/t1 S11-ből a kilépési pontra, /t2 a belépési pontra, /t3 T111-be visz; a végrehajtott elemek aláhúzva. Alul a tüzelés sorrendje: xS11, t1, xS1, t2, eT1, eT11, t3, eT111.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 552
+ },
+ "szoftvertechnologia-uml-viselkedes-17-egyregios-osszetett-vizsgalat-allapot": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-17-egyregios-osszetett-vizsgalat-allapot.png",
+  "alt": "A Vizsgálat összetett állapot (entry / NYIT, exit / ZÁR) belsejében a kezdőállapotból az Előkészítés (entry / E1, exit / E2) állapotba, onnan „futtatás / FUT” átmenettel az Ellenőrzés (entry / K1, exit / K2) állapotba jutunk. A Vizsgálat határáról „lezárás / NAPLÓ” vezet a Befejezett (entry / B1, exit / B2) állapotba, onnan „újranyitás / ÚJ” vissza a Vizsgálat határára.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 352
+ },
+ "szoftvertechnologia-uml-viselkedes-18-konfliktus-es-prioritas-osszetett": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-18-konfliktus-es-prioritas-osszetett.png",
+  "alt": "Az s1 állapot két ortogonális régiója: s11-ben s111-ből t1 s112-be, t2 s113-ba vezet; s12-ben s122-ből t3 s121-be. Az s1 határáról t4 vezet az s2-be, ahol s21-ből t5 megy s22-be. Kiemelt aktív konfiguráció: s1, s111 és s122; minden átmenet triggere az e esemény.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 560
+ },
+ "szoftvertechnologia-uml-viselkedes-19-sekely-es-mely-torteneti": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-19-sekely-es-mely-torteneti.png",
+  "alt": "Három változatban ugyanaz a K/SZ protokoll összetett állapot: Használatban (újraindítás / defer, alállapotokkal), Üzemen kívül, ki / átmenet a végállapotba. A „szüneteltet / vár(1mp)” átmenet az első változatban magára az állapotra tér vissza (újrakezdés a kezdőállapotból), a másodikban a H, a harmadikban a H* pszeudoállapotra; H csak a felső szintet, H* a teljes konfigurációt állítja vissza.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 560
+ },
+ "szoftvertechnologia-uml-viselkedes-20-kliens-szerver-protokoll-allapotgep": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-20-kliens-szerver-protokoll-allapotgep.png",
+  "alt": "Két protokoll-állapotgép. Kliens: Kijelentkezve és Bejelentkezve között bejelentkezik() / és kijelentkezik() / átmenet, Bejelentkezve két önhurokkal: [true] when(isAssigned(kérés))/ [feldolgozandóKérések = …@pre+1] és [feldolgozandóKérések > 1] kapottEredmények(szám,paraméter)/ […@pre-1]. Szerver: Leállítva és Elindítva között [true] start /[várakozásiSor.isEmpty()] és [várakozásiSor.isEmpty()] stop/, Elindítva önhurkai szolgáltatásMeghívása(kérés)/ és when(új_job_ütemezve)/ elő- és utófeltételekkel.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 684
+ },
+ "szoftvertechnologia-uml-viselkedes-21-rendelesfeldolgozas-tokenjateka-a-fork": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-21-rendelesfeldolgozas-tokenjateka-a-fork.png",
+  "alt": "A Process Order aktivitás három egymás utáni állapotban: Receive Order, döntés [order accepted]/[order rejected], Fill Order, fork, Send Invoice → Invoice → Accept Payment és Ship Order ág, join, merge, Close Order. (a) a fork két kimenő élén egy-egy vezérlési token; (b) a felső token a Send Invoice előtt, az alsó a join előtt vár; (c) Invoice-adattoken indul az Accept Payment felé, a join tovább vár. Jelmagyarázat: vezérlési token, Order- és Invoice-adattoken.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 1190
+ },
+ "szoftvertechnologia-uml-viselkedes-22-folyam-vege-es-aktivitas": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-22-folyam-vege-es-aktivitas.png",
+  "alt": "Fent a fő ciklus: Compile (hívó akció, kifejtve) → Link → döntés: [syntax errors] esetén Edit és vissza, [no syntax errors] esetén aktivitás vége. Lent a Compile kifejtése: fork után Compile1 és Compile2 ág, mindkettőben [modified]/[unmodified] döntés és merge, majd folyam vége csomópont (áthúzott kör); a kiemelt folyam vége csak a saját tokenjét semmisíti meg, a Compile2 ág tovább fut.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 590
+ },
+ "szoftvertechnologia-uml-viselkedes-23-fork-es-join-a": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-23-fork-es-join-a.png",
+  "alt": "Két változat: a Foglalási azonosító előállítása után fork két ágra, Visszaigazolás előkészítése (A) és Naplóbejegyzés (B). (a) A két ág joinban találkozik, utána Válasz küldése (C) és vég; (b) a join helyén kiemelt merge áll, utána ugyanígy Válasz küldése (C).",
+  "mime": "image/png",
+  "width": 940,
+  "height": 486
+ },
+ "szoftvertechnologia-uml-viselkedes-24-dontes-merge-nelkul-es": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-24-dontes-merge-nelkul-es.png",
+  "alt": "Két változat: a Fizetési mód? döntés Bankkártya ága a Kártyás fizetéshez, Készpénz ága a Kasszakezeléshez visz. (a) A két ág közvetlenül, (b) join csomóponton át fut a Készlet csökkentése akcióba. A tokent vivő Bankkártya-út pirossal kiemelve; mindkét változat mellett kérdőjel és „→ DEADLOCK” felirat.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 594
+ },
+ "szoftvertechnologia-uml-viselkedes-25-jolstrukturalt-folyamatmintak": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-25-jolstrukturalt-folyamatmintak.png",
+  "alt": "Hat megengedett minta pontozott keretben: üres folyamat (kezdet → vég), elemi tevékenység (Tevékenység/Alfolyamat), szekvencia (két Alfolyamat egymás után), döntés (decision, két Alfolyamat, merge), ciklus (merge, Alfolyamat, döntés, visszacsatolás a merge-be) és párhuzamosítás (fork, két Alfolyamat, join).",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 468
+ },
+ "szoftvertechnologia-uml-viselkedes-26-tesztfuttato-keretrendszer-aktivitasa": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-26-tesztfuttato-keretrendszer-aktivitasa.png",
+  "alt": "Compile tests, majd döntés: [success] ágon Run tests és fork; az egyik szálon Create XML report, a másikon Create HTML report, amelynek report kimeneti pinje a Publish HTML report bemeneti pinjéhez köt; join. A [failed] ágon Write error log. A két ág merge-ben találkozik, majd aktivitás vége.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 284
+ },
+ "szoftvertechnologia-uml-viselkedes-27-kimeneti-pin-megosztasa-forkkal": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-27-kimeneti-pin-megosztasa-forkkal.png",
+  "alt": "(a) A Produce akció egyetlen kimeneti pinjéből két él indul a Consume1 és a Consume2 bemeneti pinjéhez: a két fogyasztó versenyez az egy adatelemért. (b) A pin után fork áll, mindkét fogyasztó tokent kap; mellette „Nem feltétlen másolat” megjegyzés.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 344
+ },
+ "szoftvertechnologia-uml-viselkedes-28-particiok-egy-megfigyelo-rendszer": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-28-particiok-egy-megfigyelo-rendszer.png",
+  "alt": "Három partíció: Occupation Sensor, Camera, Positioning System. A Camera sávban lévő kezdőcsomópontból egy fork a partícióhatárokon átnyúlva indít három vezérlési élt a Monitor occupation, az Observe environment és a Follow position akcióhoz; a bal oldali címke jelöli a partíciót (swimlane).",
+  "mime": "image/png",
+  "width": 940,
+  "height": 424
+ },
+ "szoftvertechnologia-uml-viselkedes-29-megszakithato-regio": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-29-megszakithato-regio.png",
+  "alt": "Az „act kivétel hatásköre” aktivitásban a szaggatott keretes megszakítható régió a Tevékenység 1 akciót és a Megszakítás eseményfogadást tartalmazza. A Megszakításból villám alakú megszakító él vezet a Hibakezelés bemeneti pinjéhez; a régión kívüli Tevékenység 2 és Tevékenység 3 nem szakad meg.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 540
+ },
+ "szoftvertechnologia-uml-viselkedes-30-kifejtesi-regiok-harom-fajtaja": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-30-kifejtesi-regiok-harom-fajtaja.png",
+  "alt": "Három szaggatott keretes kifejtési régió egymás mellett «parallel», «stream» és «iterative» kulcsszóval. Mindegyik felső határán két bemeneti, alsó határán egy kimeneti kifejtési csomópont (három cellás négyzetsor) ül.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 236
+ },
+ "szoftvertechnologia-uml-viselkedes-31-bonuszpont-jovairas-use-case": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-31-bonuszpont-jovairas-use-case.png",
+  "alt": "Az „act Bónuszpontok jóváírása” aktivitás: Néző keresése, Számla megnyitása, fork két szálra. Egyik szálon Bónuszpontok kiszámolása és felírása, másikon Státuszpontok kiszámolása és jóváírása, majd [határérték elérése] esetén Utas státuszának megváltoztatása (döntés és merge). Join után Számla zárása, Protokoll lefuttatása, végállapot.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 974
+ },
+ "szoftvertechnologia-uml-viselkedes-32-automatikus-build-aktivitasa-particiokkal": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-32-automatikus-build-aktivitasa-particiokkal.png",
+  "alt": "Három partíció: Forráskódtár, Build szerver, Fordító szerver. A : Commit paramétercsomópontból Push fogadása, [van változás] esetén Forráskód letöltése, fork: Statikus analízis → Jelentés, illetve fordítási ciklus (merge, Fájl fordítása, döntés [van még fájl]/[vége]), Linkelés → Bináris. Join után Tömörítés, az archívum Aláírásra kerül, és a : Archívum paramétercsomóponton át kerül ki a fejlesztőhöz.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 1014
+ },
+ "szoftvertechnologia-uml-24-a-hasznalatieset-diagram-jelolesei": {
+  "src": "media/szoftvertechnologia-uml-24-a-hasznalatieset-diagram-jelolesei.png",
+  "alt": "Az uc diagramkereten belül az Adaptive Cruise Control rendszerhatár, nevével a bal felső sarokban. Kívül bal oldalt a Driver pálcikaember asszociációval a Keep speed esethez, alatta a Testing Engineer üres háromszöggel a Driver felé; jobb oldalt az «actor» Speedometer a Measure speed esethez kötve. Belül a Keep speed «include» nyíllal a Measure speedre, a Keep distance «extend» nyíllal a Keep speed „vehicle ahead” kiterjesztési pontjára mutat (feltétel a nyílhoz kötött megjegyzésben), a Keep distance «include» nyíllal a Measure distance-re, a Query LIDAR üres háromszöggel a Measure distance felé; minden elem mellett rövid zöld magyarázat.",
+  "mime": "image/png",
+  "width": 1200,
+  "height": 710
+ },
+ "szoftvertechnologia-uml-viselkedes-33-a-szekvenciadiagram-alapelemei": {
+  "src": "media/szoftvertechnologia-uml-viselkedes-33-a-szekvenciadiagram-alapelemei.png",
+  "alt": "a) A : Client és : Server életvonal futási specifikációkkal: request(data) szinkron hívás teli hegygyel, szaggatott, nyitott hegyű válasz, close aszinkron üzenet nyitott hegygyel; címkék nevezik meg az életvonalat, a műveleti paramétert, a futási specifikációt és a lefelé telő időt. b) Az A küldi 1: m1-et, a C küldi 2: m2-t a B-nek; B életvonalán ?m1 előbb van, mint ?m2, de !m1 és !m2 között nincs sorrend, ezért !m2 !m1 ?m1 ?m2 is érvényes lefutás.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 824
+ },
+ "szoftvertechnologia-melyito-35b-hibak-fazis-szerint": {
+  "src": "media/szoftvertechnologia-melyito-35b-hibak-fazis-szerint.png",
+  "alt": "Öt sor (Requirements, Design, Code, Test verification, Operation monitoring) és hat oszlop (Requirements, Design, Implementation, UT/IT, System Tests, Operation) mozaikdiagramja. A nem üres cellákat teljes szélességben piros (Major), lila (Minor) és zöld (Comment) sávok töltik ki a hibák arányában, alattuk a mért százalékok; feltűnő a Test verification × Implementation cella 76% súlyos hibával. A jobb felső, a dián felugró ablakkal takart rész szaggatott kerettel jelölt, alatta a Barchart(Classification) jelmagyarázat: a Minor a leggyakoribb, a Major a legritkább.",
+  "mime": "image/png",
+  "width": 1058,
+  "height": 1048
+ },
+ "adatbazisok-blokkos-join-pszeudokod": {
+  "src": "media/adatbazisok-blokkos-join-pszeudokod.png",
+  "alt": "Bal oldalon a négy egymásba ágyazott ciklus pszeudokódja: kívül az r blokkjai, azon belül az s blokkjai, majd a két blokk rekordjai, a θ feltételt teljesítő párok az eredménybe kerülnek. Jobb oldalon a költség: a külső ciklus b_r, a belső b_r · b_s blokkolvasás, a blokkon belüli ciklusok I/O nélkül futnak. Legrosszabb esetben b_r + b_r · b_s, jó esetben, ha a kisebbik reláció befér a memóriába, b_r + b_s.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 452
+ },
+ "adatbazisok-ritka-index-szervezes": {
+  "src": "media/adatbazisok-ritka-index-szervezes.png",
+  "alt": "Bal oldalt az indexállomány egyetlen indexblokkja a 10, 30, 55 és 81 kulccsal, mindegyik mellett mutatóval. A mutatók a jobb oldali adat (fő) állomány P0–P3 blokkjaira mutatnak, amelyek fizikailag tetszőleges sorrendben állnak, de belül kulcs szerint rendezettek. A 42 keresése kiemelve: a 42 a 30 és az 55 közé esik, ezért a P1 blokkot olvassuk, abban nincs 42.",
+  "mime": "image/png",
+  "width": 1010,
+  "height": 480
+ },
+ "szoftvertechnologia-atlasz-21-kiertekeles": {
+  "src": "media/szoftvertechnologia-atlasz-21-kiertekeles.png",
+  "alt": "Tevékenységdiagram: a kezdőpontból az A felülbírálás vizsgálata indul, a döntési rombuszból [A igaz] ágon engedélyezés következik, B és C kimarad. [A hamis] ágon az aktív fiók (B) vizsgálata jön; [B hamis] esetén elutasítás, C kimarad, [B igaz] esetén az érvényes oktatás (C) dönt: [C igaz] engedélyez, [C hamis] elutasít. Minden eredmény után záró csomópont áll.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 740
+ },
+ "szoftvertechnologia-melyito-38-visszaallitas": {
+  "src": "media/szoftvertechnologia-melyito-38-visszaallitas.png",
+  "alt": "Tevékenységdiagram: az azonosítás (V4 csomag, S5 séma, konfiguráció revíziója, új adatok típusai) után a V4 olvasási és írási kompatibilitási próbája következik S5 sémával, elkülönített szintetikus mintán. A döntésből [sikeres] ágon jóváhagyás, a V4 telepítése és füstteszt (foglalás és lemondás) jön, [sikertelen] ágon a javító kiadás vagy a jóváhagyott séma-visszaállítás mérlegelése. Jegyzet jelzi, hogy az új adatokat mindkét úton megőrizzük, és hogy az S4 mentés megléte önmagában kevés.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 790
+ },
+ "adatbazisok-blokkos-join-tobbpuffer": {
+  "src": "media/adatbazisok-blokkos-join-tobbpuffer.png",
+  "alt": "Tizenkét pufferlap egy sorban: az első tíz (M − 2) az r külső reláció aktuális adagja, a 11. az s belső reláció egy lapja, a 12. a kimenet. Alatta r = R, b_r = 120 és s = S, b_s = 80 mellett a költség b_r + ⌈b_r / (M − 2)⌉ · b_s = 120 + 12 · 80 = 1 080 I/O. Egylapos adaggal ugyanez a jegyzet b_r + b_r · b_s képlete.",
+  "mime": "image/png",
+  "width": 1100,
+  "height": 330
  }
 }

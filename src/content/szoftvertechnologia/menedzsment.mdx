@@ -25,11 +25,7 @@ A szoftverprojekt vezetése több okból nehezebb, mint egy hagyományos mérnö
 
 A projektháromszög (project management triangle, „vasháromszög”) a hatókör (scope), az idő és a költség kölcsönös függését fejezi ki. A háromszög közepén a minőség áll: ha egy csúcsot rögzítünk, a másik kettő vagy a minőség enged. Nagyobb hatókör több időt vagy több pénzt igényel. Szorosabb határidőhöz vagy több erőforrás, vagy kisebb hatókör kell. Ha egyiket sem engedjük, a minőség romlik.
 
-<Callout kind="figure" title="Ábra helye: a projektháromszög">
-
-Egyenlő oldalú háromszög, csúcsain „Hatókör”, „Idő” és „Költség” felirat, a közepén „Minőség”. Kétirányú nyilak jelzik, hogy egy csúcs megváltoztatása a másik kettőre hat.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-01-a-projektharomszog" caption="1. ábra. Hatókör, idő és költség a háromszög csúcsain, középen a minőség. Saját ábra." />
 
 | Változás | Tipikus következmény, ha a minőséget tartani akarjuk |
 | --- | --- |
@@ -112,11 +108,7 @@ A munkacsomag (work package) összetartozó feladatok és tevékenységek csopor
 
 Minden eredménytermék átadása mérföldkő, de nem minden mérföldkőhöz tartozik a megrendelőnek átadott eredménytermék: a belső mérföldkövek (például „a tervezési review lezárult”) a vezetésnek szóló ellenőrzési pontok. A mérföldkőnek egyértelműen eldönthetőnek kell lennie: a „90%-ban kész a modul” nem mérföldkő, a „a modul elfogadási tesztjei lefutottak” igen.
 
-<Callout kind="figure" title="Ábra helye: munkalebontási struktúra egy webáruház-projektre">
-
-Fa szerkezet: a gyökér a „Webáruház 1.0”, alatta a „Követelmények”, „Tervezés”, „Megvalósítás”, „Tesztelés” és „Projektmenedzsment” ágak, a levelekben munkacsomagok (például „Kosár modul”, „Fizetési adapter”) a ráfordítással és a felelőssel, a mérföldkövek rombusszal jelölve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-02-munkalebontasi-struktura-egy-webaruhaz" caption="2. ábra. Munkalebontási struktúra (WBS) egy webáruház-projektre, 78 embernap. Saját ábra." />
 
 A ráfordítás (effort) és az időtartam (duration) különböző mennyiség. A ráfordítás az elvégzendő munka mennyisége emberórában, emberhónapban. Az időtartam a naptári hossz. Egy 20 emberes ráfordítású munkacsomag két emberrel optimális esetben 10 nap, de a ráfordítás nem osztható tetszőlegesen szét: a kommunikáció és a betanulás miatt több ember nem csökkenti arányosan az időtartamot.
 
@@ -196,21 +188,13 @@ Az ütemezés során a munkalebontás tevékenységeihez időtartamot, függős�
 
 A függőséghez késleltetés (lag) is tartozhat. Ha a B fejlesztés egy nap jóváhagyási várakozással indulhat az A specifikáció befejezése után, és A 2-kor végez, akkor B legkorábban 2 + 1 = 3-kor kezdődhet.
 
-<Callout kind="figure" title="Ábra helye: a négy függőségtípus">
-
-Négy kis sávpár egymás alatt (A felül, B alul). FS: nyíl A végéből B elejébe; SS: A elejéből B elejébe; FF: A végéből B végébe; SF: A elejéből B végébe. Mindegyik mellett a rövid szöveges szabály.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-03-a-negy-fuggosegtipus" caption="3. ábra. A négy függőségtípus: FS, SS, FF és SF. A tárgy előadásdiája alapján." />
 
 ### Tevékenységháló
 
 A tevékenységháló (activity network) a tevékenységek és függőségeik irányított, körmentes gráfja. Két jelölési mód terjedt el. A tevékenység a csúcson (activity-on-node, precedenciadiagram) változatban a csúcsok a tevékenységek, az élek a függőségek. A PERT-háló (Program Evaluation and Review Technique, US Navy, 1958) eredeti, tevékenység az élen (activity-on-arrow) változatában a csúcsok események, helyesebben projektállapotok, mérföldkövek, az élek a tevékenységek a címkéjükkel és az idejükkel: „a 10-es állapotból a B elvégzésével a 20-as állapotba jutunk”. Mindkét esetben a feladat a leghosszabb út keresése a körmentes gráfban, ebből adódnak a kritikus utak, a tartalékok és az ütemezés.
 
-<Callout kind="figure" title="Ábra helye: PERT-háló eseményekkel és tevékenységélekkel">
-
-Öt körcsúcs (10, 20, 30, 40, 50) és hat címkézett él: A (10→30, 3 hónap), B (10→20, 4), C (20→50, 3), D (30→40, 1), E (30→50, 3), F (40→50, 3). A két kritikus út (B–C és A–D–F) vastag vonallal kiemelve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-04-pert-halo-esemenyekkel-es" caption="4. ábra. PERT-háló: 10–50 események, A–F tevékenységélek, kritikus utak kiemelve. A tárgy előadásdiája alapján." />
 
 ### Előre- és hátraszámolás
 
@@ -242,11 +226,7 @@ A PERT eredetileg valószínűségi becslést is használt: minden tevékenység
 
 A Gantt-diagram (Henry Gantt, 1910-es évek) oszlopdiagram, amely a tevékenységeket időtengely mentén vízszintes sávokként ábrázolja. A sorokban az elemi tevékenységek és munkacsomagok állnak, a sáv hossza a becsült időtartam, a sávba rajzolt kitöltés az aktuális készültség, a sávokat összekötő nyilak a függőségek. A mérföldkövek nulla hosszúságú rombuszok. A tervezőeszközök (például MS Project) a kritikus utat kiemelt színnel, a tartalékot a sáv utáni vonallal jelölik. A Gantt-diagram az ütemterv áttekintő megjelenítése, a projektterv csak egy része.
 
-<Callout kind="figure" title="Ábra helye: Gantt-diagram kritikus úttal és tartalékkal">
-
-Táblázat (azonosító, név, előd, időtartam) és mellette naptári időtengely. A kritikus tevékenységek piros sávjai összefüggő láncot alkotnak, a nem kritikus kék sávok után vékony fekete vonal jelzi a tartalékot, a Start és a Finish fekete rombusz.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-05-gantt-diagram-kritikus-uttal" caption="5. ábra. Gantt-diagram kritikus úttal (a, c, e, g) és tartalékkal. A tárgy előadásdiája alapján." />
 
 ### Erőforrás-tervezés
 
@@ -304,11 +284,7 @@ A kockázatkezelés négy lépésből álló, a projekt során folyamatosan ism�
 3. **Kockázattervezés:** minden kiemelt kockázathoz kezelési stratégia és felelős rendelése.
 4. **Kockázatfigyelés:** a kockázatok rendszeres újraértékelése. Minden kockázathoz megfigyelhető jelzőt (risk indicator) rendelünk: technológiai kockázatnál a hardver vagy a támogató szoftver késése, emberinél a romló morál, szervezetinél a pletykák és a vezetés tétlensége, eszköznél a csapat vonakodása az eszköz használatától, követelményinél a sok változáskérés, becslésinél a vállalt határidők elmulasztása.
 
-<Callout kind="figure" title="Ábra helye: a kockázatkezelés négylépéses ciklusa">
-
-Négy doboz körbe rendezve, nyilakkal összekötve: „Azonosítás” → „Elemzés” → „Tervezés” → „Figyelés” → vissza az „Azonosítás”-hoz. Mindegyik alatt a kimenete: kockázati lista, rangsorolt lista, kezelési terv, felülvizsgált lista.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-06-a-kockazatkezeles-negylepeses-ciklusa" caption="6. ábra. A kockázatkezelés négylépéses ciklusa. Saját ábra." />
 
 A kockázati kitettség (risk exposure) a valószínűség és a veszteség szorzata, a kockázat várható terhe. Egy 0,25 valószínűségű, 8 munkanapos többletmunkával járó kockázat kitettsége 0,25 × 8 = 2 munkanap. Azonos kitettség mellett is különbözhet két kockázat: egy ritka, de katasztrofális esemény (0,02 × 100 nap) mást igényel, mint egy gyakori, kis hatású (0,5 × 4 nap), ezért a rangsorolásnál a hatás súlyosságát külön is figyelembe kell venni.
 
@@ -334,11 +310,7 @@ A kockázati lista vagy kockázati regiszter (risk register) a projekt kockázat
 | K2 | A vezető fejlesztő kilép | Alacsony | Súlyos | Csökkentés: páros programozás, dokumentált architektúra | Projektmenedzser | Romló morál, szabadságkérések |
 | K3 | A követelmények jelentősen változnak | Magas | Elviselhető | Csökkentés: rövid iterációk, prioritásos backlog | Product Owner | Sok változáskérés |
 
-<Callout kind="figure" title="Ábra helye: kockázati mátrix">
-
-5 × 4-es rács: függőleges tengelyen a valószínűség (nagyon alacsonytól nagyon magasig), vízszintesen a hatás (jelentéktelentől katasztrofálisig). A cellák zöldtől pirosig színezettek, a K1–K3 kockázatok azonosítójukkal elhelyezve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-07-kockazati-matrix" caption="7. ábra. Kockázati mátrix: valószínűség és hatás, K1–K3 elhelyezve. Saját ábra." />
 
 <ExamExample title="Kockázati mátrix és kitettség">
 
@@ -391,11 +363,7 @@ Ezekből a mutatók:
 
 Az SV pénzben fejezi ki a csúszást. Az időben kifejezett csúszás, SV(t) az, amennyivel korábban kellett volna a tervezett görbének elérnie a jelenlegi EV-t.
 
-<Callout kind="figure" title="Ábra helye: earned value görbék">
-
-Költség–idő diagram három görbével: a tervezett BCWS (PV) S-görbe a teljes időtartamra, a tényleges ACWP (AC) és a teljesített BCWP (EV) a vizsgált időpontig. Függőleges vonal a vizsgált időpontnál, kapcsos zárójellel a CV (EV és AC között) és az SV (EV és PV között).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-08-earned-value-gorbek" caption="8. ábra. Earned value görbék: PV, EV és AC a vizsgált időpontban. A tárgy előadásdiája alapján." />
 
 A teljes költség előrejelzésére három feltevés szerinti becslés használatos. Az előadás példájában BAC = 1000, és a vizsgált időpontban PV = 500, EV = 400, AC = 600. Ekkor CV = 400 − 600 = −200, SV = 400 − 500 = −100, CPI = 400 / 600 ≈ 0,66, SPI = 400 / 500 = 0,8.
 
@@ -451,11 +419,7 @@ Ebből következik, hogy a minőségi attribútumokat nem lehet általánosan me
 
 A termékminőség a kész szoftver tulajdonságait jelenti, a folyamatminőség az előállítás módjáét. A gyártóiparban a kettő között szoros a kapcsolat: egy jól beállított folyamat egyenletesen jó terméket ad. A szoftverfejlesztésben a kapcsolat lazább, mert a fejlesztés tervezési, nem gyártási folyamat, és a termékminőséget az emberek tudása, az alkalmazott technológia, a folyamat minősége, valamint a költség- és időkorlátok együtt határozzák meg. A folyamatalapú minőségszemlélet mégis bevált: a folyamatot definiálják, a terméket elkészítik, értékelik a minőségét, és ha nem megfelelő, a folyamatot javítják. Ha megfelelő, a folyamatot szabványosítják. A minőségre minden fejlesztési folyamat hat, nem csak a kódolás.
 
-<Callout kind="figure" title="Ábra helye: folyamatalapú minőség">
-
-Folyamatábra: „Folyamat definiálása” → „Termék fejlesztése” → „Termékminőség értékelése” → döntés „Megfelelő?”. Nem ág: „Folyamat javítása” vissza a fejlesztéshez. Igen ág: „Folyamat szabványosítása”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-09-folyamatalapu-minoseg" caption="9. ábra. Folyamatalapú minőség: folyamat, termék, értékelés, javítás. Saját ábra." />
 
 ### Minőségi jellemzők és minőségi profil
 
@@ -472,11 +436,7 @@ A minőségi modellek a minőséget mérhetőbb jellemzőkre bontják. Az ISO/IE
 
 Az utódja, az ISO/IEC 25010 (a SQuaRE, ISO 25000 szabványcsalád része) nyolc termékminőségi jellemzőt ad meg: funkcionális megfelelőség, teljesítményhatékonyság, kompatibilitás, használhatóság, megbízhatóság, biztonság (security), karbantarthatóság és hordozhatóság. Az ISO 25000 középpontjában a szoftvertermék áll, szemben az ISO 9001-gyel, a CMMI-vel és az ISO 15504-gyel, amelyek a folyamatokat vizsgálják.
 
-<Callout kind="figure" title="Ábra helye: az ISO 9126 minőségi modell">
-
-Kör alakú elrendezés: középen „ISO 9126”, körülötte hat kör a fő jellemzőkkel (Functionality, Reliability, Usability, Efficiency, Maintainability, Portability), mindegyik mellett az aljellemzők listája, középen lent „+ Compliance”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-10-az-iso-9126-minosegi" caption="10. ábra. Az ISO 9126 minőségi modell hat jellemzője és aljellemzői. A tárgy előadásdiája alapján." />
 
 A minőségi profil (quality profile) egy adott szoftverre kiválasztott, súlyozott minőségi jellemzők halmaza, mindegyikhez mérhető célértékkel. Minőségi profilt minden szoftvernél ki kell alakítani, ha a jó minőségét pontosan meg akarjuk határozni, hiszen általános minőségdefiníció nincs. Példa:
 
@@ -568,11 +528,7 @@ A kiadási kapu döntését bizonyítékokkal kell alátámasztani. A jegyzőkö
 
 A minőség költsége (Cost of Quality) két részből áll. A megfelelőség költsége (cost of conformance) a megelőzés (képzés, szabványok, folyamatfejlesztés, tervezési review) és az értékelés (tesztelés, inspekció, audit) költsége. A nemmegfelelőség költsége (cost of non-conformance) a hibák költsége: a belső hibáké (a kiadás előtt talált hibák javítása, újratesztelés) és a külső hibáké (a felhasználónál jelentkező hibák javítása, ügyfélszolgálat, kártérítés, presztízsveszteség). Egy hiba javítása annál drágább, minél később derül ki. A megfelelőség költsége hosszú távon alacsonyabb, mint a nemmegfelelőségé, ezért érdemes minőségügyi rendszerek kidolgozásába, szabványok és módszertanok alkalmazásába befektetni. A rossz minőségű szoftver becsült ára csak az Egyesült Államokban 2020-ban évi kb. 2000 milliárd dollár volt.
 
-<Callout kind="figure" title="Ábra helye: a minőség költségének összetevői">
-
-Fa: „Minőség költsége” két ágra bomlik: „Megfelelőség költsége” (alatta „Megelőzés”, „Értékelés”) és „Nemmegfelelőség költsége” (alatta „Belső hiba”, „Külső hiba”), mindegyik levélnél két példával.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-11-a-minoseg-koltsegenek-osszetevoi" caption="11. ábra. A minőség költségének összetevői. Saját ábra." />
 
 ### Szoftvermérés és metrikák
 
@@ -669,11 +625,7 @@ A változáskérő űrlap tipikus mezői: azonosító, benyújtó, dátum, a ké
 
 Agilis fejlesztésben a változáskezelés könnyűsúlyú: a változási igény a backlogba kerül, a prioritásról a Product Owner dönt a megrendelő képviseletében, a belső átalakítás (refaktorálás) pedig nem igényel külön jóváhagyást. A követhetőség itt is megmarad: a commit és a pull request a feladat azonosítójára hivatkozik.
 
-<Callout kind="figure" title="Ábra helye: a változáskezelési folyamat">
-
-Aktivitásdiagram-szerű folyamat: „Változáskérés benyújtása” → „Érvényesség ellenőrzése” (érvénytelen: „Lezárás indoklással”) → „Hatáselemzés és költségbecslés” → „CCB döntés” (elutasítva: „Lezárás”) → „Megvalósítás” → „Tesztelés” → „Új baseline / kiadás”. A tevékenységek alatt az érintett szerepek (benyújtó, elemző, CCB, fejlesztő, tesztelő).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-12-a-valtozaskezelesi-folyamat" caption="12. ábra. A változáskezelési folyamat a kéréstől az új baseline-ig. Saját ábra." />
 
 <ExamExample title="Változáskérés egy elfogadott baseline után">
 
@@ -693,11 +645,7 @@ A verziókezelő rendszer (Version Control System, VCS) fájlhalmazok azonosíto
 
 A verziókezelő önmagában nem oldja meg az integrációt: egyeztetett folyamat is kell arról, ki mikor milyen ágon dolgozik és mikor fésül össze.
 
-<Callout kind="figure" title="Ábra helye: revíziók és variánsok a verziógráfban">
-
-Verziógráf: v0 → v1 → v2a és v1 → v2b elágazás, majd v2a → v3. A v0 → v1 él felirata „új revízió (javítás, fejlesztés), a régi megmarad”, a v2a és v2b mellett „variánsok: függetlenül létező verziók”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-13-reviziok-es-variansok-a" caption="13. ábra. Revíziók és variánsok a verziógráfban. A tárgy előadásdiája alapján." />
 
 ### Centralizált és elosztott verziókezelés
 
@@ -711,11 +659,7 @@ Verziógráf: v0 → v1 → v2a és v1 → v2b elágazás, majd v2a → v3. A v0
 
 A zárolás biztosan elkerüli az ütközést, de akár indokolatlanul sokáig blokkolhatja mások munkáját, ezért a modern centralizált rendszerek is ritkán használják. Elosztott verziókezelőnél mindig több párhuzamos ág létezik: a kijelölt közös tárhely main ága és minden fejlesztő helyi main ága is, ezért a helyi módosítást mindenképp integrálni kell, hogy mások lássák.
 
-<Callout kind="figure" title="Ábra helye: centralizált és elosztott verziókezelő">
-
-Bal oldalon egy központi szerver a teljes történettel (v1, v2) és körülötte fejlesztői gépek csak az aktuális fájlokkal. Jobb oldalon három egyenrangú gép, mindegyiken a teljes történet, közöttük kétirányú nyilak.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-14-centralizalt-es-elosztott-verziokezelo" caption="14. ábra. Centralizált és elosztott verziókezelő. A tárgy előadásdiája alapján." />
 
 ### Commit, branch, merge és konfliktus
 
@@ -730,11 +674,7 @@ A verziókezelés alapfogalmai (az angol kifejezéseket használjuk, mert a para
 
 Példa. A fájl a C1 commitban x = 1 és y = 0. C2-ben y értéke 1 lesz, C3-ban x értéke 0. A C2-ből elágaztatott ágon a B1 commit x értékét −1-re írja, és új sort ad hozzá (z = 0). C3 és B1 összefésülése nem végezhető el automatikusan, mert mindkettő módosította az x sort: valakinek el kell döntenie, mennyi legyen x, és hogy a döntés után is kell-e a z sor.
 
-<Callout kind="figure" title="Ábra helye: elágazás és konfliktus">
-
-Commitgráf: C1 → C2, majd C2-ből két él B1-be és C3-ba. Mellettük a fájl tartalma (C1: x = 1, y = 0; C2: x = 1, y = 1; C3: x = 0, y = 1; B1: x = −1, y = 1, z = 0), a változott sorok kiemelve. B1 és C3 szaggatott nyíllal egy „Konfliktus” feliratba fut.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-15-elagazas-es-konfliktus" caption="15. ábra. Elágazás és konfliktus két commit között. A tárgy előadásdiája alapján." />
 
 ## A Git verziókezelő
 
@@ -742,19 +682,11 @@ A Git elosztott verziókezelő, amelyet 2005-ben a Linux kernel fejlesztéséhez
 
 A helyi tárhely három része a munkakönyvtár (working directory, az aktuális állapot, amelyen dolgozunk), az érkeztető terület (staging area, a következő commitba szánt változtatások) és a .git könyvtár (a teljes történet speciális adatszerkezetekben). Egy fájl állapota lehet nem követett (untracked), nem módosított (unmodified), módosított (modified) vagy előkészített (staged). Az add a módosítást az érkeztető területre teszi, a commit az érkeztető terület tartalmából új commitot készít, a checkout vagy switch a munkakönyvtárat egy commit állapotára állítja.
 
-<Callout kind="figure" title="Ábra helye: a Git helyi tárhelyének részei és a fájlállapotok">
-
-Felül három oszlop: „Munkakönyvtár”, „Érkeztető terület”, „.git tárhely”, köztük add, commit, illetve checkout/switch feliratú nyilak. Alul a négy fájlállapot (untracked, unmodified, modified, staged) idővonalai a köztük lévő átmenetekkel (add, edit, stage, commit, remove).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-16-a-git-helyi-tarhelyenek" caption="16. ábra. A Git helyi tárhelyének részei és a fájlállapotok. A tárgy előadásdiája alapján." />
 
 Egy commit azonosítója a tartalmából számolt SHA-1 hash, és tartalmazza a szülő commit(ok) azonosítóját. A branch a Gitben egyszerűen egy mozgatható mutató egy commitra, amely új commit készítésekor előrelép. A HEAD speciális mutató, amely azt jelzi, hol áll éppen a helyi munkaterület (általában egy branchre mutat). Az init által létrehozott első branch neve hagyományosan master, ez átállítható (például main). Branch váltásakor a Git a munkakönyvtárat az adott commit snapshotjára állítja, ezért ha nem commitolt változtatás van, figyelmeztet, és nem hajtja végre a váltást.
 
-<Callout kind="figure" title="Ábra helye: branch és HEAD mint mutatók">
-
-Három commit láncban (98ca9 ← 34ac2 ← f30ab). A legutolsóra mutat a „main” címke, a „main”-re pedig a „HEAD” címke. Egy második, „testing” címke ugyanarra a commitra mutat; új commit után a HEAD-del jelölt ág mutatója előrelép.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-17-branch-es-head-mint" caption="17. ábra. Branch és HEAD mint mutatók. A tárgy előadásdiája alapján." />
 
 A leggyakoribb Git-parancsok egy helyi tárhely létrehozásától a commitolásig. A clone a teljes távoli tárhelyet lemásolja, a status a munkakönyvtár állapotát, a log a commitok történetét mutatja.
 
@@ -817,11 +749,7 @@ git switch main
 git merge --ff-only feature/kereses
 ```
 
-<Callout kind="figure" title="Ábra helye: merge és rebase eredménye">
-
-Két sor egymás alatt. Kiindulás: main C1–C2–C3, a feature ág C2-ből F1–F2. Merge után: új M commit C3 és F2 szülőkkel, a main M-re mutat. Rebase után: C1–C2–C3–F1′–F2′ lineáris lánc, az F1′ és F2′ új azonosítóval, a régi F1, F2 halványan áthúzva.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-18-merge-es-rebase-eredmenye" caption="18. ábra. Merge és rebase eredménye ugyanabból a kiindulásból. Saját ábra." />
 
 <ExamExample title="Merge vagy rebase eredménye">
 
@@ -859,11 +787,7 @@ Martin Fowler a forráskód-kezelés bevált megoldásait mintákba rendezte:
 
 A release branch-en a javítást végezhetik a mainline-on és onnan átemelhetik (például cherry-pickkel), vagy a release branch-en és onnan visszaintegrálhatják. Ha több párhuzamos verziót kell támogatni (ügyfélnél telepített változatok, mobilalkalmazások), több release branch él egyszerre, és a fontos javításokat mindegyikre át kell vinni, ami költséges karbantartást jelent. Hogy hány kiadást támogatnak, az üzleti döntés.
 
-<Callout kind="figure" title="Ábra helye: feature branch és release branch">
-
-Két idővonal-ábra. Felül: a mainline-ból feature ágak indulnak, és a funkció elkészültekor visszafutnak. Alul: a mainline-ból leágazó release branch, rajta csak „F” (fix) commitok és egy kiadási tag, a javítások szaggatott nyíllal visszakerülnek a mainline-ra.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-19-feature-branch-es-release" caption="19. ábra. Feature branch és release branch. A tárgy előadásdiája alapján." />
 
 ### Munkafolyamatok: GitHub Flow, GitFlow, trunk-based development
 
@@ -881,11 +805,7 @@ A mintákból teljes munkafolyamatok épülnek.
 | Kiadás | A main bármikor kiadható | Release ágból, tagelve a mainen | A trunkból vagy rövid release ágból |
 | Tipikus felhasználás | Nyílt forrás, webes szolgáltatás | Verziózott termék több támogatott kiadással | Szoros csapat, folyamatos szállítás |
 
-<Callout kind="figure" title="Ábra helye: GitHub Flow, GitFlow és trunk-based development">
-
-Három sávos ábra egymás alatt. GitHub Flow: main vonal, egy feature ág commitokkal, pull request ikon, review buborékok, deploy és merge vissza. GitFlow: main, hotfix, release, develop és feature sávok a köztük futó merge-ekkel és a mainen tagekkel. Trunk-based: egyetlen vastag trunk, rövid nyilakkal érkező kis commitok, fölötte leágazó release 12.1 és 12.2 ágak, amelyekre áthúzott nyíl jelzi, hogy a fejlesztők nem commitolnak rájuk.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-20-github-flow-gitflow-es" caption="20. ábra. GitHub Flow, GitFlow és trunk-based development. A tárgy előadásdiája alapján." />
 
 ### Pull request és kódreview
 
@@ -931,11 +851,7 @@ A folyamatos integráció (Continuous Integration, CI) olyan szoftverfejlesztés
 
 A CI gyakorlat, nem eszköz: attól, hogy van CI-szerverünk, még nem biztos, hogy folyamatosan integrálunk. Ha havonta egyszer fut a build, az továbbra is ritka integráció. A gyakorlat szabályai: a fejlesztő a mainline legfrissebb állapotára építve dolgozik, beküldés előtt helyben buildel és tesztel, a sikertelen buildet („törött build”) azonnal javítják, és senki sem épít törött buildre.
 
-<Callout kind="figure" title="Ábra helye: a fejlesztési munkafolyamat CI-jal">
-
-Balról jobbra: fejlesztő (kódolási szabályok, statikus elemzés, egységteszt) → verziókezelő rendszer → CI-kiszolgáló (build, teszt) → kódreview → rendszer- és E2E teszt → éles környezet → felügyelet, a felügyelettől visszacsatoló nyíl a tervezéshez.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-menedzsment-21-a-fejlesztesi-munkafolyamat-ci" caption="21. ábra. A fejlesztési munkafolyamat CI-jal: funkciótól az éles környezetig. A tárgy előadásdiája alapján." />
 
 ### Folyamatos szállítás és telepítés
 

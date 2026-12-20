@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="690" viewBox="0 0 1100 690">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="690" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="15">
+<!-- BAL: egyetlen végrehajtási szál -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="130" y1="80" x2="130" y2="620" stroke-dasharray="7 5"/>
+<line x1="280" y1="80" x2="280" y2="620" stroke-dasharray="7 5"/>
+<line x1="400" y1="80" x2="400" y2="620" stroke-dasharray="7 5"/>
+<line x1="550" y1="80" x2="550" y2="620" stroke-dasharray="7 5"/>
+</g>
+<g stroke="#1F3146" stroke-width="2" fill="#EDF6F6">
+<rect x="72" y="30" width="116" height="50" rx="4"/><rect x="228" y="30" width="104" height="50" rx="4"/>
+<rect x="348" y="30" width="104" height="50" rx="4"/><rect x="496" y="30" width="108" height="50" rx="4"/>
+</g>
+<g font-size="16" text-anchor="middle"><text x="130" y="61">m : Monster</text><text x="280" y="61">f1 : Field</text><text x="400" y="61">f2 : Field</text><text x="550" y="61">p : Pacman</text></g>
+<!-- aktivációk -->
+<g stroke="#1F3146" stroke-width="2" fill="#FFF3D9">
+<rect x="123" y="120" width="14" height="478"/>
+<rect x="273" y="158" width="14" height="48"/>
+<rect x="273" y="250" width="14" height="48"/>
+<rect x="393" y="340" width="14" height="222"/>
+<rect x="543" y="380" width="14" height="152"/>
+<rect x="131" y="420" width="14" height="92"/>
+<rect x="551" y="455" width="14" height="36"/>
+</g>
+<!-- szinkron hívások -->
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)">
+<line x1="24" y1="120" x2="123" y2="120"/>
+<line x1="137" y1="158" x2="273" y2="158"/>
+<line x1="137" y1="250" x2="273" y2="250"/>
+<line x1="137" y1="340" x2="393" y2="340"/>
+<line x1="407" y1="380" x2="543" y2="380"/>
+<line x1="543" y1="420" x2="145" y2="420"/>
+<line x1="145" y1="455" x2="551" y2="455"/>
+</g>
+<!-- válaszok -->
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)">
+<line x1="273" y1="200" x2="137" y2="200"/>
+<line x1="273" y1="292" x2="137" y2="292"/>
+<line x1="551" y1="485" x2="145" y2="485"/>
+<line x1="145" y1="508" x2="543" y2="508"/>
+<line x1="543" y1="530" x2="407" y2="530"/>
+<line x1="393" y1="560" x2="137" y2="560"/>
+<line x1="123" y1="594" x2="24" y2="594"/>
+</g>
+<g text-anchor="middle">
+<text x="70" y="111">Move(d)</text>
+<text x="205" y="149">GetNeighbor(d)</text>
+<text x="205" y="191">f2</text>
+<text x="205" y="241">Remove(m)</text>
+<text x="340" y="331">Accept(m)</text>
+<text x="475" y="371">CollideWith(m)</text>
+<text x="340" y="411">HitBy(p)</text>
+<text x="340" y="446">Die()</text>
+</g>
+<text x="625" y="345" text-anchor="middle" font-size="26" font-weight="700" fill="#1D6365">vs.</text>
+<!-- JOBB: elosztott rendszer, független szereplők -->
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5">
+<line x1="680" y1="74" x2="680" y2="620"/><line x1="860" y1="74" x2="860" y2="620"/><line x1="1050" y1="74" x2="1050" y2="620"/>
+</g>
+<g stroke="#1F3146" stroke-width="2" fill="#F3F5FA">
+<rect x="655" y="40" width="50" height="34" rx="4"/><rect x="835" y="40" width="50" height="34" rx="4"/><rect x="1025" y="40" width="50" height="34" rx="4"/>
+</g>
+<g font-size="16" text-anchor="middle"><text x="680" y="63">1:</text><text x="860" y="63">2:</text><text x="1050" y="63">3:</text></g>
+<g stroke="#1F3146" stroke-width="2" fill="#F3F5FA">
+<rect x="1043" y="120" width="14" height="130"/>
+<rect x="853" y="160" width="14" height="66"/>
+<rect x="853" y="270" width="14" height="200"/>
+<rect x="861" y="320" width="14" height="60"/>
+<rect x="673" y="400" width="14" height="60"/>
+<rect x="853" y="510" width="14" height="60"/>
+</g>
+<g stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)">
+<line x1="860" y1="120" x2="1043" y2="120"/>
+<line x1="1043" y1="160" x2="867" y2="160"/>
+<line x1="867" y1="210" x2="1043" y2="210"/>
+<line x1="680" y1="270" x2="853" y2="270"/>
+<path d="M867,296 H905 V320 H875"/>
+<line x1="853" y1="400" x2="687" y2="400"/>
+<line x1="1050" y1="510" x2="867" y2="510"/>
+</g>
+<g text-anchor="middle">
+<text x="955" y="111">SPGetLeader</text>
+<text x="955" y="151">SPLeaderAddress</text>
+<text x="955" y="201">SPGroupInfo</text>
+<text x="767" y="261">SPConnectionChanges</text>
+<text x="770" y="391">SPGroupChange</text>
+<text x="955" y="501">SPGroupChange</text>
+</g>
+<text x="915" y="314">partitionGroups</text>
+<!-- feliratok -->
+<g font-size="17" font-weight="700" text-anchor="middle">
+<text x="314" y="664">Egy végrehajtási „szál” ábrázolása</text>
+<text x="865" y="664">Elosztott rendszer több független szereplővel</text>
+</g>
+</g>
+</svg>

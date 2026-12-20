@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="626" viewBox="0 0 940 626">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="940" height="626" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<circle cx="380" cy="40" r="13" fill="#1F3146" stroke="none" stroke-width="2"/>
+<line x1="380" y1="53" x2="380" y2="84" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<path d="M380,86 L426,108 L380,130 L334,108 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="380" y1="130" x2="380" y2="162" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<path d="M380,164 L426,186 L380,208 L334,186 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="380" y1="208" x2="380" y2="240" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<text x="370" y="230" font-size="16" text-anchor="end" font-style="italic">[a != b]</text>
+<path d="M380,242 L426,264 L380,286 L334,264 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<path d="M334,264 H266 V304" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<text x="258" y="292" font-size="16" text-anchor="end" font-style="italic">[a &gt; b]</text>
+<path d="M426,264 H494 V304" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<text x="502" y="292" font-size="16" font-style="italic">[a &lt;= b]</text>
+<rect x="186" y="306" width="160" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="266" y="337" font-size="19" text-anchor="middle" font-style="italic">a = a − b</text>
+<rect x="414" y="306" width="160" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="494" y="337" font-size="19" text-anchor="middle" font-style="italic">b = b − a</text>
+<path d="M266,356 V414 H332" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<path d="M494,356 V414 H428" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<path d="M380,392 L426,414 L380,436 L334,414 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<path d="M380,436 V462 H130 V108 H332" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<path d="M426,186 H640 V486 H380 V498" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<text x="436" y="176" font-size="16" font-style="italic">[a == b]</text>
+<rect x="300" y="500" width="160" height="48" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="380" y="530" font-size="19" text-anchor="middle"><tspan font-weight="700">return</tspan><tspan font-style="italic"> a</tspan></text>
+<line x1="380" y1="548" x2="380" y2="574" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#ot)"/>
+<circle cx="380" cy="588" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="380" cy="588" r="7" fill="#1F3146" stroke="none" stroke-width="2"/>
+<path d="M682,40 H894 Q906,40 906,52 V140 Q906,152 894,152 H682 Q670,152 670,140 V118 L446,110 L670,92 V52 Q670,40 682,40 Z" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<text x="788" y="72" font-size="19" text-anchor="middle">Ciklomatikus</text>
+<text x="788" y="96" font-size="19" text-anchor="middle">komplexitás</text>
+<text x="788" y="130" font-size="22" text-anchor="middle"><tspan font-style="italic">M</tspan> = <tspan font-weight="700" font-style="italic" fill="#1D6365">E</tspan> − <tspan font-weight="700" font-style="italic">N</tspan> + 2</text>
+<line x1="686" y1="200" x2="730" y2="200" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="740" y="205" font-size="15"><tspan font-weight="700" font-style="italic" fill="#1D6365">E</tspan>: élek (vezérlésátadás)</text>
+<rect x="694" y="222" width="28" height="18" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="740" y="237" font-size="15"><tspan font-weight="700" font-style="italic">N</tspan>: csomópontok</text>
+<text x="686" y="272" font-size="15">itt: E = 10, N = 9</text>
+<text x="686" y="294" font-size="15" font-weight="700"><tspan font-style="italic">M</tspan> = 10 − 9 + 2 = 3</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="500" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="20">
+<g stroke="#1F3146" stroke-width="2">
+<line x1="170" y1="90" x2="170" y2="396" stroke-dasharray="7 5"/>
+<line x1="470" y1="90" x2="470" y2="396" stroke-dasharray="7 5"/>
+<line x1="770" y1="90" x2="770" y2="396" stroke-dasharray="7 5"/>
+<rect x="90" y="30" width="160" height="60" rx="4" fill="#EDF6F6"/>
+<rect x="390" y="30" width="160" height="60" rx="4" fill="#EDF6F6"/>
+<rect x="690" y="30" width="160" height="60" rx="4" fill="#EDF6F6"/>
+<rect x="162" y="150" width="16" height="100" fill="#fff"/>
+<rect x="462" y="150" width="16" height="86" fill="#fff"/>
+<rect x="462" y="282" width="16" height="86" fill="#fff"/>
+<rect x="762" y="282" width="16" height="98" fill="#fff"/>
+<line x1="178" y1="152" x2="462" y2="152" marker-end="url(#o)"/>
+<line x1="762" y1="284" x2="478" y2="284" marker-end="url(#o)"/>
+</g>
+<g font-size="22" text-anchor="middle"><text x="170" y="68">A</text><text x="470" y="68">B</text><text x="770" y="68">C</text></g>
+<text x="320" y="140" text-anchor="middle">1: m1</text>
+<text x="620" y="272" text-anchor="middle">2: m2</text>
+<!-- a két küldési előfordulás -->
+<g fill="#1D6365"><circle cx="178" cy="152" r="6"/><circle cx="762" cy="284" r="6"/></g>
+<g font-size="16" font-weight="700" fill="#1D6365"><text x="150" y="146" text-anchor="end">!m1</text><text x="790" y="278">!m2</text></g>
+<rect x="130" y="416" width="680" height="62" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<g font-size="16" text-anchor="middle"><text x="470" y="441">A két küldés (!m1 és !m2) különböző életvonalon van, ezért nem rendezett:</text><text x="470" y="464">a számozás ellenére m2 küldése is lehet az első.</text></g>
+</g>
+</svg>

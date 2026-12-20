@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="452" viewBox="0 0 1100 452">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><pattern id="free" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C9D3DE" stroke-width="3"/></pattern></defs>
+<rect width="1100" height="452" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="676" height="404" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="48" y="64" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">for</tspan><tspan> </tspan><tspan font-style="italic">minden b</tspan><tspan font-style="italic" font-size="13" dy="4">r</tspan><tspan font-style="italic" dy="-4"> ∈ r blokkra</tspan><tspan> </tspan><tspan font-weight="700">do</tspan></text>
+<text x="78" y="96" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">for</tspan><tspan> </tspan><tspan font-style="italic">minden b</tspan><tspan font-style="italic" font-size="13" dy="4">s</tspan><tspan font-style="italic" dy="-4"> ∈ s blokkra</tspan><tspan> </tspan><tspan font-weight="700">do</tspan></text>
+<text x="108" y="128" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">for</tspan><tspan> </tspan><tspan font-style="italic">minden t</tspan><tspan font-style="italic" font-size="13" dy="4">r</tspan><tspan font-style="italic" dy="-4"> ∈ b</tspan><tspan font-style="italic" font-size="13" dy="4">r</tspan><tspan font-style="italic" dy="-4"> rekordra</tspan><tspan> </tspan><tspan font-weight="700">do</tspan></text>
+<text x="138" y="160" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">for</tspan><tspan> </tspan><tspan font-style="italic">minden t</tspan><tspan font-style="italic" font-size="13" dy="4">s</tspan><tspan font-style="italic" dy="-4"> ∈ b</tspan><tspan font-style="italic" font-size="13" dy="4">s</tspan><tspan font-style="italic" dy="-4"> rekordra</tspan><tspan> </tspan><tspan font-weight="700">do</tspan></text>
+<text x="168" y="192" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">if</tspan><tspan> </tspan><tspan font-style="italic">a (t</tspan><tspan font-style="italic" font-size="13" dy="4">r</tspan><tspan font-style="italic" dy="-4">, t</tspan><tspan font-style="italic" font-size="13" dy="4">s</tspan><tspan font-style="italic" dy="-4">) pár kielégíti az illesztés θ feltételét</tspan><tspan> </tspan><tspan font-weight="700">then</tspan></text>
+<text x="198" y="224" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan>a t</tspan><tspan font-size="13" dy="4">r</tspan><tspan dy="-4"> ∗ t</tspan><tspan font-size="13" dy="4">s</tspan><tspan dy="-4"> rekordot az eredményhez adjuk</tspan></text>
+<text x="168" y="256" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">end</tspan></text>
+<text x="138" y="288" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">end</tspan></text>
+<text x="108" y="320" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">end</tspan></text>
+<text x="78" y="352" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">end</tspan></text>
+<text x="48" y="384" font-size="16" font-family="Consolas, 'Courier New', monospace"><tspan font-weight="700">end</tspan></text>
+<line x1="56" y1="74" x2="56" y2="362" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="86" y1="106" x2="86" y2="330" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="116" y1="138" x2="116" y2="298" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="146" y1="170" x2="146" y2="266" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="176" y1="202" x2="176" y2="234" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="336" y1="59" x2="730" y2="59" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="740" y="64" font-size="15"><tspan>r minden blokkja egyszer: </tspan><tspan font-weight="700">b</tspan><tspan font-weight="700" font-size="13" dy="4">r</tspan><tspan dy="-4">&#8203;</tspan></text>
+<line x1="366" y1="91" x2="730" y2="91" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="740" y="96" font-size="15"><tspan>s minden r-blokkhoz újra: </tspan><tspan font-weight="700">b</tspan><tspan font-weight="700" font-size="13" dy="4">r</tspan><tspan font-weight="700" dy="-4"> · b</tspan><tspan font-weight="700" font-size="13" dy="4">s</tspan><tspan dy="-4">&#8203;</tspan></text>
+<path d="M732,112 H740 V164 H732" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<text x="752" y="130" font-size="15"><tspan>blokkon belüli ciklusok:</tspan></text>
+<text x="752" y="162" font-size="15"><tspan>memóriában, nincs I/O</tspan></text>
+<text x="740" y="216" font-size="17" font-weight="700"><tspan>Blokkműveletek száma</tspan></text>
+<rect x="740" y="230" width="336" height="92" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="908" y="255" font-size="15" text-anchor="middle"><tspan>legrosszabb eset</tspan></text>
+<text x="908" y="284" font-size="20" font-weight="700" text-anchor="middle"><tspan>b</tspan><tspan font-size="14" dy="6">r</tspan><tspan dy="-6"> + b</tspan><tspan font-size="14" dy="6">r</tspan><tspan dy="-6"> · b</tspan><tspan font-size="14" dy="6">s</tspan><tspan dy="-6">&#8203;</tspan></text>
+<text x="908" y="310" font-size="15" text-anchor="middle"><tspan>egy r- és egy s-blokk fér a memóriába</tspan></text>
+<rect x="740" y="336" width="336" height="92" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="908" y="361" font-size="15" text-anchor="middle"><tspan>jó eset</tspan></text>
+<text x="908" y="390" font-size="20" font-weight="700" text-anchor="middle"><tspan>b</tspan><tspan font-size="14" dy="6">r</tspan><tspan dy="-6"> + b</tspan><tspan font-size="14" dy="6">s</tspan><tspan dy="-6">&#8203;</tspan></text>
+<text x="908" y="416" font-size="15" text-anchor="middle"><tspan>a kisebbik reláció befér a memóriába</tspan></text>
+</g>
+</svg>

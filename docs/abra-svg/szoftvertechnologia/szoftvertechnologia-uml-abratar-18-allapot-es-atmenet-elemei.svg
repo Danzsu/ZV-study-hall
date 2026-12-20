@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="510" viewBox="0 0 940 510">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="or" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B23B3B" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="510" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30" y="24" width="880" height="462" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M30,56 H152 L162,46 V24" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="40" y="47" font-size="17"><tspan font-weight="700">stm</tspan> Handler</text>
+<circle cx="110" cy="96" r="9" fill="#1F3146"/>
+<text x="128" y="101" font-size="15" fill="#1D6365">kezdőállapot [initial]</text>
+<line x1="110" y1="105" x2="110" y2="158" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<rect x="60" y="160" width="220" height="136" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="170" y="187" text-anchor="middle" font-size="19" font-weight="700">Waiting</text>
+<line x1="60" y1="200" x2="280" y2="200" stroke="#1F3146" stroke-width="2"/>
+<text x="76" y="226" font-size="16">entry / startTimer</text>
+<text x="76" y="252" font-size="16">do / listen</text>
+<text x="76" y="278" font-size="16">exit / stopTimer</text>
+<text x="296" y="266" font-size="15" fill="#1D6365">belső viselkedések</text>
+<text x="296" y="284" font-size="15" fill="#1D6365">(entry, do, exit)</text>
+<line x1="292" y1="272" x2="282" y2="272" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<rect x="640" y="160" width="200" height="56" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="740" y="194" text-anchor="middle" font-size="19" font-weight="700">Processing</text>
+<line x1="280" y1="188" x2="638" y2="188" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="460" y="178" text-anchor="middle" font-size="17">receive [valid]</text>
+<path d="M740,160 V112 H220 V158" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="480" y="102" text-anchor="middle" font-size="17">done / sendOK</text>
+<rect x="580" y="336" width="180" height="56" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="670" y="370" text-anchor="middle" font-size="19" font-weight="700">Closing</text>
+<path d="M160,296 V364 H578" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="206" y="392" font-size="18">receive</text>
+<text x="276" y="392" font-size="18">[invalid]</text>
+<text x="352" y="392" font-size="18">/ sendError</text>
+<text x="190" y="456" text-anchor="middle" font-size="15" fill="#1D6365">trigger</text>
+<line x1="204" y1="440" x2="232" y2="400" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="320" y="456" text-anchor="middle" font-size="15" fill="#1D6365">őrfeltétel [guard]</text>
+<line x1="312" y1="440" x2="310" y2="400" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="470" y="456" text-anchor="middle" font-size="15" fill="#1D6365">effekt [effect]</text>
+<line x1="450" y1="440" x2="410" y2="400" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<line x1="760" y1="364" x2="834" y2="364" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<circle cx="849" cy="364" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="849" cy="364" r="8" fill="#1F3146"/>
+</g>
+</svg>

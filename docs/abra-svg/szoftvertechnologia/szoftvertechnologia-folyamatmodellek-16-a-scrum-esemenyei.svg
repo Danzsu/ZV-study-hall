@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="620" viewBox="0 0 1000 620">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="620" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="268" height="134" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="40" y="54" text-anchor="start" font-size="16">• Sprint Backlog, i.e.:</text>
+<text x="58" y="76" text-anchor="start" font-size="16">• Sprint Goal</text>
+<text x="58" y="98" text-anchor="start" font-size="16">• Product Backlog</text>
+<text x="71" y="120" text-anchor="start" font-size="16">items selected</text>
+<text x="58" y="142" text-anchor="start" font-size="16">• Sprint plan</text>
+<rect x="708" y="24" width="268" height="134" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="724" y="54" text-anchor="start" font-size="16">• 15-minute event</text>
+<text x="724" y="76" text-anchor="start" font-size="16">• Progress toward</text>
+<text x="737" y="98" text-anchor="start" font-size="16">the Sprint Goal</text>
+<text x="724" y="120" text-anchor="start" font-size="16">• Actionable plan for</text>
+<text x="737" y="142" text-anchor="start" font-size="16">the next day</text>
+<rect x="24" y="506" width="268" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="40" y="536" text-anchor="start" font-size="16">• Plan ways to</text>
+<text x="53" y="558" text-anchor="start" font-size="16">increase quality</text>
+<text x="53" y="580" text-anchor="start" font-size="16">and effectiveness</text>
+<rect x="708" y="462" width="268" height="112" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="724" y="492" text-anchor="start" font-size="16">• Inspect the outcome</text>
+<text x="724" y="514" text-anchor="start" font-size="16">• Plan next</text>
+<text x="737" y="536" text-anchor="start" font-size="16">activities – adjust</text>
+<text x="737" y="558" text-anchor="start" font-size="16">Product Backlog</text>
+<path d="M495,305 L300,305 A195,195 0 0 1 495,110 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="400" y="208.8" text-anchor="middle" font-size="18" font-weight="700">Sprint</text>
+<text x="400" y="231.8" text-anchor="middle" font-size="18" font-weight="700">Planning</text>
+<path d="M505,305 L700,305 A195,195 0 0 0 505,110 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="600" y="220.3" text-anchor="middle" font-size="18" font-weight="700">Daily Scrum</text>
+<path d="M505,315 L700,315 A195,195 0 0 1 505,510 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="600" y="400.8" text-anchor="middle" font-size="18" font-weight="700">Sprint</text>
+<text x="600" y="423.8" text-anchor="middle" font-size="18" font-weight="700">Review</text>
+<path d="M495,315 L300,315 A195,195 0 0 0 495,510 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="400" y="400.8" text-anchor="middle" font-size="18" font-weight="700">Sprint</text>
+<text x="400" y="423.8" text-anchor="middle" font-size="18" font-weight="700">Retrospective</text>
+<circle cx="500" cy="310" r="40" fill="#fff" stroke="none"/>
+<path d="M472,304 A28,28 0 0 1 528,302" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#t)"/>
+<path d="M528,316 A28,28 0 0 1 472,318" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#t)"/>
+<rect x="740" y="272" width="210" height="76" rx="9" fill="#FFFFFF" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="845.0" y="304.9" text-anchor="middle" font-size="17" font-weight="700">Backlog</text>
+<text x="845.0" y="326.9" text-anchor="middle" font-size="17" font-weight="700">refinement</text>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="544" viewBox="0 0 720 544">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="720" height="544" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="270.0" y="44" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="72.3" text-anchor="middle" font-size="18">a=0</text>
+<rect x="270.0" y="112" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="140.3" text-anchor="middle" font-size="18">b &amp;&amp; x&gt;10</text>
+<rect x="270.0" y="180" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="208.3" text-anchor="middle" font-size="18">x=10</text>
+<rect x="270.0" y="260" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="288.3" text-anchor="middle" font-size="18">x&gt;0</text>
+<rect x="270.0" y="328" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="356.3" text-anchor="middle" font-size="18">x--</text>
+<rect x="270.0" y="396" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="424.3" text-anchor="middle" font-size="18">a++</text>
+<rect x="270.0" y="476" width="180" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="504.3" text-anchor="middle" font-size="18">return a</text>
+<line x1="234.0" y1="14" x2="268.0" y2="42" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="88" x2="360" y2="110" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="156" x2="360" y2="178" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="224" x2="360" y2="258" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="304" x2="360" y2="326" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="372" x2="360" y2="394" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450.0,134 H500.0 V236 H400 V258" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M270.0,418 H220.0 V282 H268.0" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M450.0,282 H520.0 V498 H452.0" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+</g>
+</svg>

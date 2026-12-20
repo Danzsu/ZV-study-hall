@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="404" viewBox="0 0 1000 404">
+<defs><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="404" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- system boundary -->
+<rect x="176" y="24" width="800" height="356" rx="3" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="196" y="52" font-weight="700" font-size="18">Eszközkölcsönző</text>
+<!-- actor -->
+<circle cx="84" cy="130" r="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M84,144 V188 M58,158 H110 M84,188 L64,222 M84,188 L104,222" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="84" y="248" text-anchor="middle" font-weight="700" font-size="17">Hallgató</text>
+<line x1="110" y1="158" x2="220" y2="160" stroke="#1F3146" stroke-width="2"/>
+<!-- base use case with extension point compartment -->
+<ellipse cx="370" cy="160" rx="150" ry="78" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="124" text-anchor="middle" font-weight="700" font-size="20">Foglalás</text>
+<line x1="226" y1="138" x2="514" y2="138" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="164" text-anchor="middle" font-weight="700" font-size="15">extension points:</text>
+<text x="370" y="186" text-anchor="middle" font-size="15">visszaigazolás:</text>
+<text x="370" y="206" text-anchor="middle" font-size="15">sikeres foglalás után</text>
+<!-- included and extending use cases -->
+<ellipse cx="800" cy="110" rx="150" ry="40" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="800" y="116" text-anchor="middle" font-size="18">Jogosultság-ellenőrzés</text>
+<ellipse cx="800" cy="290" rx="140" ry="40" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="800" y="296" text-anchor="middle" font-size="18">Bizonylat nyomtatása</text>
+<!-- «include»: base → included -->
+<line x1="515" y1="134" x2="649" y2="112" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="585" y="106" text-anchor="middle" font-size="16">«include»</text>
+<!-- «extend»: extending → base -->
+<line x1="661" y1="286" x2="472" y2="219" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="616" y="238" text-anchor="middle" font-size="16">«extend»</text>
+<!-- condition note attached to the «extend» -->
+<path d="M200,288 H486 L502,304 V352 H200 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M486,288 V304 H502" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="470" y1="288" x2="566" y2="253" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="214" y="314" font-size="15">Condition: {a hallgató kéri}</text>
+<text x="214" y="338" font-size="15">Extension point: visszaigazolás</text>
+<!-- explanatory labels -->
+<g fill="#1D6365" font-size="14">
+<text x="84" y="272" text-anchor="middle">elsődleges</text>
+<text x="84" y="290" text-anchor="middle">szereplő</text>
+<text x="956" y="52" text-anchor="end">rendszerhatár</text>
+<text x="585" y="84" text-anchor="middle">alap → beillesztett</text>
+<text x="800" y="356" text-anchor="middle">kiterjesztő → alap (feltételes)</text>
+</g>
+</g></svg>

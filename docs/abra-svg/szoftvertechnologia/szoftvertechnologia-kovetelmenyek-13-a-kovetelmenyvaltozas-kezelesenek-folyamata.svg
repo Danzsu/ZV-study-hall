@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1076" height="264" viewBox="0 0 1076 264">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker></defs>
+<rect width="1076" height="264" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" text-anchor="middle">
+<rect x="24" y="28" width="126" height="48" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="87" y="58" font-size="18" font-weight="700">Kérelmező</text>
+<g fill="#EDF6F6" stroke="#1F3146" stroke-width="2">
+<rect x="180" y="130" width="200" height="104" rx="9"/>
+<rect x="430" y="130" width="200" height="104" rx="9"/>
+<rect x="680" y="130" width="200" height="104" rx="9"/>
+</g>
+<g font-size="17" font-weight="700">
+<text x="280" y="163">Problémaelemzés</text>
+<text x="280" y="186">és változás-</text>
+<text x="280" y="209">specifikáció</text>
+<text x="530" y="176">Változáselemzés</text>
+<text x="530" y="199">és költségbecslés</text>
+<text x="780" y="176">Változás</text>
+<text x="780" y="199">megvalósítása</text>
+</g>
+<g font-size="16">
+<text x="74" y="176">Azonosított</text>
+<text x="74" y="196">probléma</text>
+<text x="994" y="176">Módosított</text>
+<text x="994" y="196">követelmények</text>
+</g>
+<g stroke="#1F3146" stroke-width="2.5">
+<line x1="128" y1="182" x2="178" y2="182" marker-end="url(#a)"/>
+<line x1="380" y1="182" x2="428" y2="182" marker-end="url(#a)"/>
+<line x1="630" y1="182" x2="678" y2="182" marker-end="url(#a)"/>
+<line x1="880" y1="182" x2="930" y2="182" marker-end="url(#a)"/>
+</g>
+<path d="M280,130 V52 H152" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="216" y="42" font-size="16" font-weight="700" fill="#1D6365">visszajelzés</text>
+</g>
+</svg>

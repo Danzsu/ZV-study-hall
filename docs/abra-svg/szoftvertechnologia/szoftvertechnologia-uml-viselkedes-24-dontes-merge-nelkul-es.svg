@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="594" viewBox="0 0 940 594">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker></defs>
+<rect width="940" height="594" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<text x="24" y="34" font-weight="700">(a) Döntés után nincs merge: a két ág közvetlenül fut a Készlet csökkentésébe</text>
+<path d="M24,170 H98" stroke="#B23B3B" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<path d="M130,138 L162,170 L130,202 L98,170 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="174" y="164">Fizetési</text><text x="174" y="184">mód?</text>
+<path d="M130,138 V100 H250" stroke="#B23B3B" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<text x="140" y="88">Bankkártya</text>
+<path d="M130,202 V240 H250" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="140" y="264">Készpénz</text>
+<rect x="252" y="72" width="150" height="56" rx="10" fill="#EDF6F6" stroke="#B23B3B" stroke-width="3"/>
+<text x="327.0" y="96.0" text-anchor="middle" font-size="18">Kártyás</text>
+<text x="327.0" y="116.0" text-anchor="middle" font-size="18">fizetés</text>
+<rect x="252" y="212" width="150" height="56" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="327.0" y="236.0" text-anchor="middle" font-size="18">Kassza-</text>
+<text x="327.0" y="256.0" text-anchor="middle" font-size="18">kezelés</text>
+<path d="M402,100 H480 V155 H598" stroke="#B23B3B" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<path d="M402,240 H480 V185 H598" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="600" y="140" width="170" height="60" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="685.0" y="166.0" text-anchor="middle" font-size="18">Készlet</text>
+<text x="685.0" y="186.0" text-anchor="middle" font-size="18">csökkentése</text>
+<path d="M770,170 H830" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="560" y="252" text-anchor="middle" font-weight="700" font-size="28" fill="#B23B3B">?</text>
+<text x="600" y="250" font-weight="700" font-size="22" fill="#B23B3B">→ DEADLOCK</text>
+<text x="24" y="338" font-weight="700">(b) Döntés után join</text>
+<path d="M24,474 H98" stroke="#B23B3B" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<path d="M130,442 L162,474 L130,506 L98,474 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="174" y="468">Fizetési</text><text x="174" y="488">mód?</text>
+<path d="M130,442 V404 H250" stroke="#B23B3B" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<text x="140" y="392">Bankkártya</text>
+<path d="M130,506 V544 H250" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="140" y="568">Készpénz</text>
+<rect x="252" y="376" width="150" height="56" rx="10" fill="#EDF6F6" stroke="#B23B3B" stroke-width="3"/>
+<text x="327.0" y="400.0" text-anchor="middle" font-size="18">Kártyás</text>
+<text x="327.0" y="420.0" text-anchor="middle" font-size="18">fizetés</text>
+<rect x="252" y="516" width="150" height="56" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="327.0" y="540.0" text-anchor="middle" font-size="18">Kassza-</text>
+<text x="327.0" y="560.0" text-anchor="middle" font-size="18">kezelés</text>
+<path d="M402,404 H470 V452 H516" stroke="#B23B3B" stroke-width="3" fill="none" marker-end="url(#r)"/>
+<path d="M402,544 H470 V496 H516" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="518" y="432" width="10" height="84" fill="#1F3146"/>
+<path d="M528,474 H598" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="600" y="444" width="170" height="60" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="685.0" y="470.0" text-anchor="middle" font-size="18">Készlet</text>
+<text x="685.0" y="490.0" text-anchor="middle" font-size="18">csökkentése</text>
+<path d="M770,474 H830" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="523" y="556" text-anchor="middle" font-weight="700" font-size="28" fill="#B23B3B">?</text>
+<text x="600" y="554" font-weight="700" font-size="22" fill="#B23B3B">→ DEADLOCK</text>
+</g>
+</svg>

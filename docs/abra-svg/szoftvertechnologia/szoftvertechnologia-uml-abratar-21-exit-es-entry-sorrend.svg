@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="940" viewBox="0 0 1000 940">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="or" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B23B3B" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="940" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="40" y="30" font-size="17" font-weight="700" fill="#1D6365">Egyszerű eset: S1 → T1</text>
+<rect x="40" y="46" width="380" height="236" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="230.0" y="69" text-anchor="middle" font-size="18" font-weight="700">S</text>
+<line x1="40" y1="80" x2="420" y2="80" stroke="#1F3146" stroke-width="2"/>
+<text x="54" y="102" font-size="16">entry / eS</text>
+<text x="54" y="124" font-size="16">exit / xS</text>
+<line x1="40" y1="134" x2="420" y2="134" stroke="#1F3146" stroke-width="2"/>
+<rect x="110" y="160" width="220" height="100" rx="14" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="220.0" y="183" text-anchor="middle" font-size="18" font-weight="700">S1</text>
+<line x1="110" y1="194" x2="330" y2="194" stroke="#1F3146" stroke-width="2"/>
+<text x="124" y="216" font-size="16">entry / eS1</text>
+<text x="124" y="238" font-size="16">exit / xS1</text>
+<rect x="580" y="46" width="380" height="236" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="770.0" y="69" text-anchor="middle" font-size="18" font-weight="700">T</text>
+<line x1="580" y1="80" x2="960" y2="80" stroke="#1F3146" stroke-width="2"/>
+<text x="594" y="102" font-size="16">entry / eT</text>
+<text x="594" y="124" font-size="16">exit / xT</text>
+<line x1="580" y1="134" x2="960" y2="134" stroke="#1F3146" stroke-width="2"/>
+<rect x="680" y="160" width="220" height="100" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="790.0" y="183" text-anchor="middle" font-size="18" font-weight="700">T1</text>
+<line x1="680" y1="194" x2="900" y2="194" stroke="#1F3146" stroke-width="2"/>
+<text x="694" y="216" font-size="16">entry / eT1</text>
+<text x="694" y="238" font-size="16">exit / xT1</text>
+<line x1="330" y1="214" x2="678" y2="214" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="500" y="204" text-anchor="middle" font-size="18" font-weight="700">e / a</text>
+<circle cx="110.0" cy="330" r="15" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="110.0" y="336" text-anchor="middle" font-size="16" font-weight="700">1</text>
+<text x="110.0" y="370" text-anchor="middle" font-size="17" font-weight="700">xS1</text>
+<text x="110.0" y="392" text-anchor="middle" font-size="15">exit S1</text>
+<line x1="127.0" y1="330" x2="286.0" y2="330" stroke="#1D6365" stroke-width="2" marker-end="url(#o)"/>
+<circle cx="305.0" cy="330" r="15" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="305.0" y="336" text-anchor="middle" font-size="16" font-weight="700">2</text>
+<text x="305.0" y="370" text-anchor="middle" font-size="17" font-weight="700">xS</text>
+<text x="305.0" y="392" text-anchor="middle" font-size="15">exit S</text>
+<line x1="322.0" y1="330" x2="481.0" y2="330" stroke="#1D6365" stroke-width="2" marker-end="url(#o)"/>
+<circle cx="500.0" cy="330" r="15" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="500.0" y="336" text-anchor="middle" font-size="16" font-weight="700">3</text>
+<text x="500.0" y="370" text-anchor="middle" font-size="17" font-weight="700">a</text>
+<text x="500.0" y="392" text-anchor="middle" font-size="15">effekt</text>
+<line x1="517.0" y1="330" x2="676.0" y2="330" stroke="#1D6365" stroke-width="2" marker-end="url(#o)"/>
+<circle cx="695.0" cy="330" r="15" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="695.0" y="336" text-anchor="middle" font-size="16" font-weight="700">4</text>
+<text x="695.0" y="370" text-anchor="middle" font-size="17" font-weight="700">eT</text>
+<text x="695.0" y="392" text-anchor="middle" font-size="15">entry T</text>
+<line x1="712.0" y1="330" x2="871.0" y2="330" stroke="#1D6365" stroke-width="2" marker-end="url(#o)"/>
+<circle cx="890.0" cy="330" r="15" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="890.0" y="336" text-anchor="middle" font-size="16" font-weight="700">5</text>
+<text x="890.0" y="370" text-anchor="middle" font-size="17" font-weight="700">eT1</text>
+<text x="890.0" y="392" text-anchor="middle" font-size="15">entry T1</text>
+<line x1="40" y1="430" x2="960" y2="430" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="40" y="466" font-size="17" font-weight="700" fill="#1D6365">A kurzus példája: kilépési és belépési ponttal</text>
+<rect x="40" y="480" width="680" height="330" rx="24" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="380" y="504" text-anchor="middle" font-size="18" font-weight="700">S</text>
+<line x1="40" y1="516" x2="720" y2="516" stroke="#1F3146" stroke-width="2"/>
+<rect x="64" y="560" width="232" height="230" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="180.0" y="583" text-anchor="middle" font-size="18" font-weight="700">S1</text>
+<line x1="64" y1="594" x2="296" y2="594" stroke="#1F3146" stroke-width="2"/>
+<text x="78" y="616" font-size="16">exit / xS1</text>
+<line x1="64" y1="626" x2="296" y2="626" stroke="#1F3146" stroke-width="2"/>
+<rect x="86" y="654" width="150" height="80" rx="12" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="161" y="676" text-anchor="middle" font-size="17" font-weight="700">S11</text>
+<line x1="86" y1="686" x2="236" y2="686" stroke="#1F3146" stroke-width="2"/>
+<text x="100" y="712" font-size="16">exit / xS11</text>
+<circle cx="296" cy="700" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="288" y1="692" x2="304" y2="708" stroke="#1F3146" stroke-width="2"/>
+<line x1="288" y1="708" x2="304" y2="692" stroke="#1F3146" stroke-width="2"/>
+<line x1="236" y1="700" x2="283" y2="700" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="268" y="684" text-anchor="middle" font-size="15">sig / t1</text>
+<rect x="376" y="536" width="324" height="264" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="538.0" y="559" text-anchor="middle" font-size="18" font-weight="700">T1</text>
+<line x1="376" y1="570" x2="700" y2="570" stroke="#1F3146" stroke-width="2"/>
+<text x="390" y="592" font-size="16">entry / eT1</text>
+<line x1="376" y1="602" x2="700" y2="602" stroke="#1F3146" stroke-width="2"/>
+<rect x="408" y="620" width="272" height="166" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="544.0" y="643" text-anchor="middle" font-size="18" font-weight="700">T11</text>
+<line x1="408" y1="654" x2="680" y2="654" stroke="#1F3146" stroke-width="2"/>
+<text x="422" y="676" font-size="16">entry / eT11</text>
+<line x1="408" y1="686" x2="680" y2="686" stroke="#1F3146" stroke-width="2"/>
+<rect x="526" y="706" width="140" height="66" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="596" y="728" text-anchor="middle" font-size="17" font-weight="700">T111</text>
+<line x1="526" y1="738" x2="666" y2="738" stroke="#1F3146" stroke-width="2"/>
+<text x="538" y="762" font-size="15">entry / eT111</text>
+<circle cx="408" cy="722" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M307,700 H340 Q352,700 356,710 Q360,722 372,722 H395" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="340" y="690" text-anchor="middle" font-size="15">/ t2</text>
+<line x1="419" y1="722" x2="524" y2="722" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="470" y="712" text-anchor="middle" font-size="15">/ t3</text>
+<path d="M754,536 H938 L958,556 V640 H754 Z M938,536 V556 H958" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<text x="766" y="562" font-size="15">The Region of State S</text>
+<text x="766" y="584" font-size="15">is the least common</text>
+<text x="766" y="606" font-size="15">ancestor of S11 and T111</text>
+<line x1="760" y1="640" x2="722" y2="690" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="40" y="846" font-size="16">Konfiguráció: {S, S1, S11}</text>
+<text x="300" y="846" font-size="16">Esemény: sig</text>
+<text x="40" y="874" font-size="16" font-weight="700">Sorrend:</text>
+<text x="120" y="874" font-size="16">1. xS11</text>
+<text x="224" y="874" font-size="16">2. t1</text>
+<text x="328" y="874" font-size="16">3. xS1</text>
+<text x="432" y="874" font-size="16">4. t2</text>
+<text x="536" y="874" font-size="16">5. eT1</text>
+<text x="640" y="874" font-size="16">6. eT11</text>
+<text x="744" y="874" font-size="16">7. t3</text>
+<text x="848" y="874" font-size="16">8. eT111</text>
+<text x="40" y="910" font-size="15" fill="#1D6365">Szakaszonként: t1 az S11 után, t2 az S1 és a T1 között, t3 a T11-be lépés után fut; S-t nem hagyjuk el.</text>
+</g>
+</svg>

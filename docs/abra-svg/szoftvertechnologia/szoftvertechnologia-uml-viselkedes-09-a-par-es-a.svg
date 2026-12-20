@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="454" viewBox="0 0 940 454">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+</defs>
+<rect width="940" height="454" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<!-- par ref D, ref E -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="24" width="290" height="176" fill="none"/>
+<path d="M24,54 H68 L80,42 V24" fill="#fff"/>
+<rect x="56" y="62" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,88 H92 L102,78 V62" fill="#fff"/>
+<line x1="24" y1="124" x2="314" y2="124" stroke-dasharray="7 5"/>
+<rect x="56" y="138" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,164 H92 L102,154 V138" fill="#fff"/>
+</g>
+<text x="48" y="45" text-anchor="middle" font-weight="700">par</text>
+<g font-size="15" font-weight="700"><text x="74" y="81" text-anchor="middle">ref</text><text x="74" y="157" text-anchor="middle">ref</text></g>
+<text x="190" y="92" text-anchor="middle">D</text><text x="190" y="168" text-anchor="middle">E</text>
+<g text-anchor="middle"><text x="390" y="92">SND(a)</text><text x="566" y="92">RCV(a)</text><text x="390" y="168">SND(b)</text><text x="566" y="168">RCV(b)</text></g>
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)"><line x1="426" y1="86" x2="528" y2="86"/><line x1="426" y1="162" x2="528" y2="162"/></g>
+<g font-size="16">
+<text x="640" y="62">SND(a) RCV(a) SND(b) RCV(b)</text>
+<text x="640" y="84">SND(a) SND(b) RCV(a) RCV(b)</text>
+<text x="640" y="106">SND(a) SND(b) RCV(b) RCV(a)</text>
+<text x="640" y="128">SND(b) SND(a) RCV(a) RCV(b)</text>
+<text x="640" y="150">SND(b) SND(a) RCV(b) RCV(a)</text>
+<text x="640" y="172">SND(b) RCV(b) SND(a) RCV(a)</text>
+</g>
+<!-- par ref D, region(ref E) -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="236" width="290" height="194" fill="none"/>
+<path d="M24,266 H68 L80,254 V236" fill="#fff"/>
+<rect x="56" y="274" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,300 H92 L102,290 V274" fill="#fff"/>
+<line x1="24" y1="336" x2="314" y2="336" stroke-dasharray="7 5"/>
+<rect x="56" y="348" width="226" height="68" fill="#fff"/>
+<path d="M56,376 H118 L130,364 V348" fill="#fff"/>
+<rect x="148" y="364" width="120" height="42" fill="#F3F5FA"/>
+<path d="M148,388 H182 L192,378 V364" fill="#fff"/>
+</g>
+<text x="48" y="257" text-anchor="middle" font-weight="700">par</text>
+<g font-size="15" font-weight="700"><text x="74" y="293" text-anchor="middle">ref</text><text x="88" y="368" text-anchor="middle">region</text><text x="166" y="382" text-anchor="middle">ref</text></g>
+<text x="190" y="304" text-anchor="middle">D</text><text x="226" y="392" text-anchor="middle">E</text>
+<g font-size="16">
+<text x="640" y="314">SND(a) RCV(a) <tspan fill="#1D6365" font-weight="700">SND(b) RCV(b)</tspan></text>
+<text x="640" y="336">SND(a) <tspan fill="#1D6365" font-weight="700">SND(b) RCV(b)</tspan> RCV(a)</text>
+<text x="640" y="358"><tspan fill="#1D6365" font-weight="700">SND(b) RCV(b)</tspan> SND(a) RCV(a)</text>
+</g>
+</g>
+</svg>

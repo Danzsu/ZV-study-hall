@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="600" viewBox="0 0 940 600">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="940" height="600" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="440" y="40" width="60" height="60" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="77" font-size="20" font-weight="700" text-anchor="middle">C1</text>
+<rect x="440" y="180" width="60" height="60" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="217" font-size="20" font-weight="700" text-anchor="middle">C2</text>
+<rect x="340" y="310" width="60" height="60" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="347" font-size="20" font-weight="700" text-anchor="middle">B1</text>
+<rect x="550" y="350" width="60" height="60" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="580" y="387" font-size="20" font-weight="700" text-anchor="middle">C3</text>
+<line x1="470" y1="100" x2="470" y2="178" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="446" y1="240" x2="392" y2="308" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="492" y1="240" x2="560" y2="348" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="382" y1="370" x2="440" y2="486" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<line x1="566" y1="410" x2="504" y2="486" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="472" y="524" font-size="22" font-weight="700" text-anchor="middle" fill="#B23B3B">Konfliktus [conflict]</text>
+<path d="M616,500 L604,518 H613 L606,536 L622,512 H613 L620,500 Z" fill="#FFF3D9" stroke="#B23B3B" stroke-width="1.5"/>
+<path d="M660,30 H864 L880,46 V124 H660 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="680" y="68" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>x = 1;</tspan></text>
+<text x="680" y="102" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>y = 0;</tspan></text>
+<path d="M660,168 H864 L880,184 V262 H660 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="680" y="206" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>x = 1;</tspan></text>
+<text x="680" y="240" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>y = </tspan><tspan font-weight="700" fill="#B23B3B">1</tspan><tspan>;</tspan></text>
+<path d="M660,334 H864 L880,350 V428 H660 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="680" y="372" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>x = </tspan><tspan font-weight="700" fill="#B23B3B">0</tspan><tspan>;</tspan></text>
+<text x="680" y="406" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>y = 1;</tspan></text>
+<path d="M60,280 H264 L280,296 V408 H60 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="80" y="318" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>x = </tspan><tspan font-weight="700" fill="#B23B3B">-1</tspan><tspan>;</tspan></text>
+<text x="80" y="352" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan>y = 1;</tspan></text>
+<text x="80" y="386" font-size="20" font-family="Consolas, 'Courier New', monospace" xml:space="preserve"><tspan font-weight="700" fill="#B23B3B">z = 0;</tspan></text>
+<text x="60" y="586" font-size="15" fill="#B23B3B">piros: az előző commithoz képest változott rész</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="404" viewBox="0 0 780 404">
+<rect width="780" height="404" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M24,40 L36,28 H356 L344,40 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M344,40 L356,28 V368 L344,380 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="24" y="40" width="320" height="340" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="184.0" y="62" font-size="15" text-anchor="middle">«device»</text>
+<text x="184.0" y="82" font-size="16" font-weight="700" text-anchor="middle">Szerver</text>
+<path d="M60,112 L70,102 H302 L292,112 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M292,112 L302,102 V346 L292,356 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="60" y="112" width="232" height="244" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="176.0" y="134" font-size="15" text-anchor="middle">«executionEnvironment»</text>
+<text x="176.0" y="154" font-size="16" font-weight="700" text-anchor="middle">Alkalmazásszerver</text>
+<rect x="96" y="184" width="160" height="64" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="108" y="210" font-size="15" font-weight="700" text-anchor="start">Személyiakta</text>
+<path d="M230,194 H240 L246,200 V214 H230 Z M240,194 V200 H246" fill="none" stroke="#1F3146" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="96" y="268" width="160" height="64" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="176.0" y="293" font-size="15" text-anchor="middle">«Artifact»</text>
+<text x="176.0" y="314" font-size="15" font-weight="700" text-anchor="middle">Személyiakta</text>
+<path d="M416,40 L428,28 H748 L736,40 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M736,40 L748,28 V368 L736,380 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="416" y="40" width="320" height="340" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="576.0" y="62" font-size="15" text-anchor="middle">«device»</text>
+<text x="576.0" y="82" font-size="16" font-weight="700" text-anchor="middle">Szerver</text>
+<path d="M452,112 L462,102 H694 L684,112 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M684,112 L694,102 V346 L684,356 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="452" y="112" width="232" height="244" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="568.0" y="134" font-size="15" text-anchor="middle">«executionEnvironment»</text>
+<text x="568.0" y="154" font-size="16" font-weight="700" text-anchor="middle">Alkalmazásszerver</text>
+<text x="476" y="214" font-size="15" text-anchor="start">Személyiakta</text>
+<text x="476" y="254" font-size="15" text-anchor="start">Személyiakta</text>
+</g>
+</svg>

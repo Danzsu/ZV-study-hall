@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="831" height="474" viewBox="0 0 831 474">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="831" height="474" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="302.9" height="83" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="175.5" y="73.2" font-size="22" text-anchor="middle">invertált állomány 1</text>
+<rect x="504.8" y="24" width="302.6" height="83" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="656.1" y="73.2" font-size="22" text-anchor="middle">invertált állomány <tspan font-style="italic">n</tspan></text>
+<text x="428.6" y="85.4" font-size="22" text-anchor="middle">. . .</text>
+<rect x="267.1" y="216.1" width="343.7" height="82.6" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="439" y="247.3" font-size="22" text-anchor="middle">index állomány elsődleges</text>
+<text x="439" y="280.6" font-size="22" text-anchor="middle">kulcs alapján</text>
+<rect x="198.4" y="353.1" width="494.7" height="96.6" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="445.8" y="409.1" font-size="22" text-anchor="middle">adatállomány</text>
+<line x1="47.1" y1="107" x2="299.7" y2="216.1" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="199.4" y1="107" x2="423.2" y2="216.1" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="301.1" y1="107" x2="551.7" y2="216.1" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="528.9" y1="107" x2="318.8" y2="216.1" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="653.7" y1="107" x2="445.3" y2="216.1" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="760.4" y1="107" x2="585.7" y2="216.1" stroke="#1F3146" stroke-width="2" marker-end="url(#ob)"/>
+<line x1="291.2" y1="298.7" x2="236.5" y2="353.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="364.3" y1="298.7" x2="335.4" y2="353.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="435.4" y1="298.7" x2="435.4" y2="353.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="513.9" y1="298.7" x2="537.1" y2="353.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="579.6" y1="298.7" x2="651.3" y2="353.1" stroke="#1F3146" stroke-width="2"/>
+</g>
+</svg>

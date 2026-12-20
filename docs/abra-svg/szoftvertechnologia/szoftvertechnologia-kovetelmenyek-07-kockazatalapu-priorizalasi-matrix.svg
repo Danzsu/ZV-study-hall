@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="616" viewBox="0 0 920 616">
+<rect width="920" height="616" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="150" y="30" width="720" height="480" fill="#F3F5FA"/>
+<path d="M150,30 C210.0,42.8 222.0,86.0 246.0,126.0 C270.0,158.0 330.0,174.0 390.0,190.0 C450.0,202.8 462.0,246.0 486.0,286.0 C510.0,318.0 570.0,334.0 630.0,350.0 C690.0,362.8 702.0,406.0 726.0,446.0 C750.0,478.0 810.0,494.0 870.0,510.0 L870,30 Z" fill="#FFF3D9"/>
+<g stroke="#1F3146" stroke-width="2" fill="none"><line x1="390" y1="30" x2="390" y2="510"/><line x1="150" y1="190" x2="870" y2="190"/><line x1="630" y1="30" x2="630" y2="510"/><line x1="150" y1="350" x2="870" y2="350"/><rect x="150" y="30" width="720" height="480"/><path d="M150,30 C210.0,42.8 222.0,86.0 246.0,126.0 C270.0,158.0 330.0,174.0 390.0,190.0 C450.0,202.8 462.0,246.0 486.0,286.0 C510.0,318.0 570.0,334.0 630.0,350.0 C690.0,362.8 702.0,406.0 726.0,446.0 C750.0,478.0 810.0,494.0 870.0,510.0" stroke-width="2.5"/></g>
+<text x="750.0" y="80" text-anchor="middle" font-size="18" font-weight="700">Critical:</text>
+<text x="750.0" y="104" text-anchor="middle" font-size="16">Deserves high effort</text>
+<text x="750.0" y="136" text-anchor="middle" font-size="16" font-weight="700">Kritikus: nagy</text>
+<text x="750.0" y="158" text-anchor="middle" font-size="16">erőfeszítést érdemel</text>
+<text x="270.0" y="400" text-anchor="middle" font-size="18" font-weight="700">Uncritical:</text>
+<text x="270.0" y="424" text-anchor="middle" font-size="16">Deserves little effort</text>
+<text x="270.0" y="456" text-anchor="middle" font-size="16" font-weight="700">Nem kritikus: kevés</text>
+<text x="270.0" y="478" text-anchor="middle" font-size="16">erőfeszítést érdemel</text>
+<text x="270.0" y="538" text-anchor="middle" font-size="17">Minor</text>
+<text x="510.0" y="538" text-anchor="middle" font-size="17">Major</text>
+<text x="750.0" y="538" text-anchor="middle" font-size="17">Critical</text>
+<text x="510.0" y="572" text-anchor="middle" font-size="19">Importance of stakeholder(s)</text>
+<text x="510.0" y="596" text-anchor="middle" font-size="16">(az érintett fontossága)</text>
+<text transform="translate(136 110.0) rotate(-90)" text-anchor="middle" font-size="17">High</text>
+<text transform="translate(136 270.0) rotate(-90)" text-anchor="middle" font-size="17">Medium</text>
+<text transform="translate(136 430.0) rotate(-90)" text-anchor="middle" font-size="17">Low</text>
+<text transform="translate(78 270.0) rotate(-90)" text-anchor="middle" font-size="19">Impact of missing the requirement</text>
+<text transform="translate(104 270.0) rotate(-90)" text-anchor="middle" font-size="16">(a kimaradás hatása)</text>
+</g></svg>

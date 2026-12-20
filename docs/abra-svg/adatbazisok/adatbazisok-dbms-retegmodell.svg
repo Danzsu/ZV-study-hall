@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="598" height="1210" viewBox="0 0 598 1210">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="598" height="1210" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M93.5,269.9L413.9,269.9L413.9,367.3L93.5,367.3Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M93.5,432.3L413.9,432.3L413.9,529.7L93.5,529.7Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M93.5,595.1L413.9,595.1L413.9,692.4L93.5,692.4Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M92.5,107.5L412.9,107.5L412.9,204.9L92.5,204.9Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M93.5,919.5L413.9,919.5L413.9,1016.9L93.5,1016.9Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M93.5,757.2L413.9,757.2L413.9,854.5L93.5,854.5Z" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M331.5,886.7L551.5,886.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M253,1016.9L252.1,1080.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M258.2,1027.7L253,1016.9L247.5,1027.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M246.9,1069.4L252.1,1080.2L257.6,1069.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M252.7,68.5L252.7,107.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247.4,96.8L252.7,107.6L258.1,96.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M253,204.9L253.4,269.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M258.5,215.6L253,204.9L247.8,215.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M248,259.3L253.4,269.9L258.7,259.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M253.7,367.3L253.7,432.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M259.1,378L253.7,367.3L248.4,378" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M248.4,421.6L253.7,432.4L259.1,421.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M253.7,529.7L253.7,595" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M259.1,540.4L253.7,529.7L248.4,540.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M248.4,584.3L253.7,595L259.1,584.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M253.7,692.4L253.7,757.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M259.1,703.1L253.7,692.4L248.4,703.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M248.4,746.4L253.7,757.1L259.1,746.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M253.7,854.5L253.7,919.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M259.1,865.2L253.7,854.5L248.4,865.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M248.4,908.8L253.7,919.5L259.1,908.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M189.4,1095.9L189.4,1164.1C189.4,1172.7 217.4,1179.7 252.1,1179.7C286.7,1179.7 314.8,1172.7 314.8,1164.1L314.8,1095.9C314.8,1087.2 286.7,1080.2 252.1,1080.2C217.4,1080.2 189.4,1087.2 189.4,1095.9" fill="#fff"/>
+<path d="M189.4,1095.9L189.4,1164.1C189.4,1172.7 217.4,1179.7 252.1,1179.7C286.7,1179.7 314.8,1172.7 314.8,1164.1L314.8,1095.9C314.8,1087.2 286.7,1080.2 252.1,1080.2C217.4,1080.2 189.4,1087.2 189.4,1095.9C189.4,1104.5 217.4,1111.5 252.1,1111.5C286.7,1111.5 314.8,1104.5 314.8,1095.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="254.4" y="325.9" font-size="23.3" text-anchor="middle" xml:space="preserve">Fordítás, optimalizálás</text>
+<text x="254.6" y="488.6" font-size="23.3" text-anchor="middle" xml:space="preserve">Logikai keresés</text>
+<text x="254.2" y="651.5" font-size="23.2" text-anchor="middle" xml:space="preserve">Rekord menedzsment</text>
+<text x="253.8" y="163.4" font-size="23.3" text-anchor="middle" xml:space="preserve">Adatbázis alkalmazás</text>
+<text x="254.1" y="976.3" font-size="23.3" text-anchor="middle" xml:space="preserve">Háttértár kezelés</text>
+<text x="254.3" y="813.7" font-size="23.3" text-anchor="middle" xml:space="preserve">Buffer kezelés</text>
+<text x="508.7" y="63.2" font-size="23.3" text-anchor="middle" xml:space="preserve">réteg</text>
+<text x="508.9" y="849.4" font-size="23.3" text-anchor="middle" xml:space="preserve">DBMS</text>
+<text x="509" y="942" font-size="23.2" text-anchor="middle" xml:space="preserve">OS</text>
+<text x="508.9" y="1141.2" font-size="23.3" text-anchor="middle" xml:space="preserve">1.</text>
+<text x="508.9" y="977.5" font-size="23.3" text-anchor="middle" xml:space="preserve">2.</text>
+<text x="508.9" y="813.8" font-size="23.2" text-anchor="middle" xml:space="preserve">3.</text>
+<text x="508.9" y="650" font-size="23.2" text-anchor="middle" xml:space="preserve">4.</text>
+<text x="508.9" y="486.3" font-size="23.3" text-anchor="middle" xml:space="preserve">5.</text>
+<text x="508.9" y="322.5" font-size="23.3" text-anchor="middle" xml:space="preserve">6.</text>
+<text x="508.9" y="158.8" font-size="23.2" text-anchor="middle" xml:space="preserve">7.</text>
+<text x="253.5" y="63.3" font-size="23.2" text-anchor="middle" xml:space="preserve">működtető parancsok</text>
+<text x="108.2" y="232.5" font-size="18.9" text-anchor="middle" xml:space="preserve">halmazorientált</text>
+<text x="75.8" y="255.7" font-size="18.9" text-anchor="middle" xml:space="preserve">interfész</text>
+<text x="111.2" y="395" font-size="18.9" text-anchor="middle" xml:space="preserve">rekordorientált</text>
+<text x="81.1" y="418.2" font-size="18.9" text-anchor="middle" xml:space="preserve">interfész</text>
+<text x="101.7" y="557.7" font-size="18.9" text-anchor="middle" xml:space="preserve">belső rekord-</text>
+<text x="81.1" y="581" font-size="18.9" text-anchor="middle" xml:space="preserve">interfész</text>
+<text x="95.9" y="720.4" font-size="18.9" text-anchor="middle" xml:space="preserve">laporientált</text>
+<text x="110.6" y="743.7" font-size="18.9" text-anchor="middle" xml:space="preserve">buffer-interfész</text>
+<text x="105.4" y="883.2" font-size="18.9" text-anchor="middle" xml:space="preserve">blokkorientált</text>
+<text x="98" y="906.4" font-size="18.9" text-anchor="middle" xml:space="preserve">fájl-interfész</text>
+<text x="86.5" y="1034.9" font-size="18.9" text-anchor="middle" xml:space="preserve">háttértár-</text>
+<text x="81.1" y="1058.2" font-size="18.9" text-anchor="middle" xml:space="preserve">interfész</text>
+<text x="252.8" y="1146.2" font-size="23.2" text-anchor="middle" xml:space="preserve">DB</text>
+</g>
+</svg>

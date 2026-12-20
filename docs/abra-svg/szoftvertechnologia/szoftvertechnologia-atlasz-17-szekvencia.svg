@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="664" viewBox="0 0 1000 664">
+<defs>
+<marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="664" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<!-- sd keret -->
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<rect x="24" y="24" width="952" height="616"/>
+<path d="M24,56 H206 L222,40 V24"/>
+</g>
+<text x="34" y="46"><tspan font-weight="700">sd</tspan> Felvételi kérés</text>
+<!-- aktor -->
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<circle cx="130" cy="84" r="11"/>
+<line x1="130" y1="95" x2="130" y2="124"/>
+<line x1="112" y1="105" x2="148" y2="105"/>
+<line x1="130" y1="124" x2="116" y2="144"/>
+<line x1="130" y1="124" x2="144" y2="144"/>
+</g>
+<text x="130" y="166" text-anchor="middle">Hallgató</text>
+<!-- életvonalfejek -->
+<g stroke="#1F3146" stroke-width="2" fill="#EDF6F6">
+<rect x="230" y="76" width="140" height="46" rx="3"/>
+<rect x="505" y="76" width="170" height="46" rx="3"/>
+<rect x="800" y="76" width="120" height="46" rx="3"/>
+</g>
+<g text-anchor="middle" font-weight="700" font-size="18"><text x="300" y="105">k : Kioszk</text><text x="590" y="105">s : Szolgáltatás</text><text x="860" y="105">t : Tár</text></g>
+<!-- életvonalak -->
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5">
+<line x1="130" y1="176" x2="130" y2="616"/>
+<line x1="300" y1="122" x2="300" y2="616"/>
+<line x1="590" y1="122" x2="590" y2="616"/>
+<line x1="860" y1="122" x2="860" y2="616"/>
+</g>
+<!-- alt kombinált fragmentum -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="44" y="372" width="906" height="218" fill="none"/>
+<path d="M44,400 H88 L100,388 V372" fill="#fff"/>
+<line x1="44" y1="482" x2="950" y2="482" stroke-dasharray="7 5"/>
+</g>
+<text x="66" y="393" text-anchor="middle" font-weight="700" font-size="16">alt</text>
+<g font-size="16"><text x="142" y="394">[mentve]</text><text x="142" y="504">[ütközés]</text></g>
+<!-- futási specifikációk -->
+<g stroke="#1F3146" stroke-width="2" fill="#FFF3D9">
+<rect x="293" y="200" width="14" height="380"/>
+<rect x="583" y="245" width="14" height="295"/>
+<rect x="853" y="290" width="14" height="45"/>
+</g>
+<!-- üzenetek -->
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<line x1="130" y1="200" x2="292" y2="200" marker-end="url(#o)"/>
+<line x1="307" y1="245" x2="582" y2="245" marker-end="url(#f)"/>
+<line x1="597" y1="290" x2="852" y2="290" marker-end="url(#f)"/>
+<g stroke-dasharray="7 5" marker-end="url(#o)">
+<line x1="853" y1="335" x2="598" y2="335"/>
+<line x1="583" y1="430" x2="308" y2="430"/>
+<line x1="583" y1="530" x2="308" y2="530"/>
+</g>
+<line x1="293" y1="460" x2="131" y2="460" marker-end="url(#o)"/>
+<line x1="293" y1="565" x2="131" y2="565" marker-end="url(#o)"/>
+</g>
+<g text-anchor="middle">
+<text x="212" y="190">felvétel kérése</text>
+<text x="445" y="235">felvétel(kérés)</text>
+<text x="725" y="280">atomiMentés(kérés)</text>
+<text x="725" y="325">eredmény</text>
+<text x="445" y="420">foglalásId</text>
+<text x="212" y="450">visszaigazolás</text>
+<text x="445" y="520">elutasítás</text>
+<text x="212" y="555">hibaüzenet</text>
+</g>
+</g>
+</svg>

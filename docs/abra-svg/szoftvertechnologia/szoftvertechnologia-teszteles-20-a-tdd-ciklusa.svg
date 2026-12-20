@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="584" viewBox="0 0 720 584">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="720" height="584" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<defs><marker id="g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="36" markerHeight="36" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#C9D3DE"/></marker></defs>
+<path d="M360,292 L360.0,92.0 A200,200 0 0 1 533.2,392.0 Z" fill="#B23B3B" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M376.5,56.6 A236,236 0 0 1 584.4,364.9" fill="none" stroke="#C9D3DE" stroke-width="16" marker-end="url(#g)"/>
+<path d="M360,292 L533.2,392.0 A200,200 0 0 1 186.8,392.0 Z" fill="#1D6365" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M555.7,424.0 A236,236 0 0 1 184.6,449.9" fill="none" stroke="#C9D3DE" stroke-width="16" marker-end="url(#g)"/>
+<path d="M360,292 L186.8,392.0 A200,200 0 0 1 360.0,92.0 Z" fill="#1F3146" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M147.9,395.5 A236,236 0 0 1 310.9,61.2" fill="none" stroke="#C9D3DE" stroke-width="16" marker-end="url(#g)"/>
+<text x="461.5389731787766" y="230.8" text-anchor="middle" font-size="28" fill="#fff">Teszt</text><text x="461.5389731787766" y="264.8" text-anchor="middle" font-size="28" fill="#fff">írása</text>
+<text x="360.0" y="419.8" text-anchor="middle" font-size="28" fill="#fff">Kód írása</text>
+<text x="261.10986959980016" y="249.2" text-anchor="middle" font-size="28" fill="#fff">Refactor</text>
+</g>
+</svg>

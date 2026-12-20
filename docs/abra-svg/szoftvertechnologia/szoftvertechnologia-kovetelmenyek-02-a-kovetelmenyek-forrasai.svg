@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="940" height="500" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" text-anchor="middle">
+<rect x="250" y="36" width="200" height="110" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="350" y="85" font-size="22" font-weight="700">Korábbi</text>
+<text x="350" y="113" font-size="22" font-weight="700">rendszer</text>
+<rect x="490" y="36" width="200" height="110" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="590" y="99" font-size="22" font-weight="700">Kényszerek</text>
+<rect x="40" y="300" width="250" height="110" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="165" y="363" font-size="22" font-weight="700">Érintettek</text>
+<rect x="650" y="300" width="250" height="110" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="775" y="352" font-size="28" font-weight="700">…</text>
+<text x="775" y="382" font-size="15">(szabványok, dokumentumok)</text>
+<circle cx="470" cy="355" r="100" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="363" font-size="22" font-weight="700">Követelmény</text>
+<g stroke="#1F3146" stroke-width="3" fill="none">
+<line x1="350" y1="148" x2="418" y2="266" marker-end="url(#a)"/>
+<line x1="590" y1="148" x2="522" y2="266" marker-end="url(#a)"/>
+<line x1="292" y1="355" x2="368" y2="355" marker-end="url(#a)"/>
+<line x1="648" y1="355" x2="572" y2="355" marker-end="url(#a)"/>
+</g>
+</g>
+</svg>

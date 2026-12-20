@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="612" viewBox="0 0 1040 612">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="1040" height="612" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="120" y="68" width="60" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="108" y="96" font-size="16" text-anchor="end">0</text>
+<rect x="120" y="112" width="60" height="44" rx="0" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="108" y="140" font-size="16" text-anchor="end">1</text>
+<rect x="120" y="156" width="60" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="108" y="184" font-size="16" text-anchor="end">2</text>
+<rect x="120" y="200" width="60" height="44" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="108" y="228" font-size="16" text-anchor="end">B−1 = 3</text>
+<text x="150" y="270" font-size="16" text-anchor="middle" font-weight="700">vödörkatalógus</text>
+<text x="150" y="292" font-size="15" text-anchor="middle">(a memóriában)</text>
+<text x="150" y="320" font-size="16" text-anchor="middle">h(K) = K mod 4</text>
+<text x="150" y="342" font-size="15" text-anchor="middle">B = 4 vödör</text>
+<rect x="316" y="70" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="350" y="70" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="414" y="70" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<circle cx="333.0" cy="90" r="4" fill="#1F3146"/>
+<path d="M333.0,90 C333.0,30 533.0,30 533.0,70" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="397.0" y="132" font-size="15" text-anchor="middle">b1</text>
+<rect x="516" y="70" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="550" y="70" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="614" y="70" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="522" y1="104" x2="544" y2="76" stroke="#1F3146" stroke-width="2"/>
+<text x="597.0" y="132" font-size="15" text-anchor="middle">b2</text>
+<text x="902" y="96" font-size="16">vödör 0</text>
+<rect x="316" y="182" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="350" y="182" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="382.0" y="208" font-size="17" text-anchor="middle">9</text>
+<rect x="414" y="182" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="446.0" y="208" font-size="17" text-anchor="middle">13</text>
+<circle cx="333.0" cy="202" r="4" fill="#1F3146"/>
+<path d="M333.0,202 C333.0,142 533.0,142 533.0,182" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="397.0" y="244" font-size="15" text-anchor="middle">b3 · első blokk</text>
+<rect x="516" y="182" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="550" y="182" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="582.0" y="208" font-size="17" text-anchor="middle">17</text>
+<rect x="614" y="182" width="64" height="40" rx="0" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="646.0" y="208" font-size="17" text-anchor="middle" font-weight="700">21</text>
+<line x1="522" y1="216" x2="544" y2="188" stroke="#1F3146" stroke-width="2"/>
+<text x="597.0" y="244" font-size="15" text-anchor="middle">b4 · túlcsordulási blokk</text>
+<text x="902" y="208" font-size="16">vödör 1</text>
+<rect x="316" y="294" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="350" y="294" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="414" y="294" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="322" y1="328" x2="344" y2="300" stroke="#1F3146" stroke-width="2"/>
+<text x="397.0" y="356" font-size="15" text-anchor="middle">b5</text>
+<text x="902" y="320" font-size="16">vödör 2</text>
+<rect x="316" y="406" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="350" y="406" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="414" y="406" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<circle cx="333.0" cy="426" r="4" fill="#1F3146"/>
+<path d="M333.0,426 C333.0,366 533.0,366 533.0,406" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="397.0" y="468" font-size="15" text-anchor="middle">b6</text>
+<rect x="516" y="406" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="550" y="406" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="614" y="406" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<circle cx="533.0" cy="426" r="4" fill="#1F3146"/>
+<path d="M533.0,426 C533.0,366 733.0,366 733.0,406" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="597.0" y="468" font-size="15" text-anchor="middle">b7</text>
+<rect x="716" y="406" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="750" y="406" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="814" y="406" width="64" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="722" y1="440" x2="744" y2="412" stroke="#1F3146" stroke-width="2"/>
+<text x="797.0" y="468" font-size="15" text-anchor="middle">b8</text>
+<text x="902" y="432" font-size="16">vödör B−1</text>
+<text x="646" y="174" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">21: találat</text>
+<text x="597" y="264" font-size="15" text-anchor="middle" fill="#1D6365">üres fejlécmutató: a lánc vége</text>
+<circle cx="150.0" cy="90" r="4" fill="#1F3146"/>
+<line x1="150.0" y1="90" x2="316" y2="90" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="150.0" cy="134" r="4" fill="#1F3146"/>
+<path d="M150.0,134 H272 Q280,134 280,142 V194 Q280,202 288,202 H316" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="150.0" cy="178" r="4" fill="#1F3146"/>
+<path d="M150.0,178 H250 Q258,178 258,186 V306 Q258,314 266,314 H316" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="150.0" cy="222" r="4" fill="#1F3146"/>
+<path d="M150.0,222 H228 Q236,222 236,230 V418 Q236,426 244,426 H316" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="506" y1="314" x2="481" y2="314" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="514" y="319" font-size="15">blokk: fejléc a mutatóval + rekordhelyek</text>
+<text x="597" y="498" font-size="16" text-anchor="middle" font-weight="700">adatállomány</text>
+<rect x="24" y="516" width="992" height="76" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="44" y="547" font-size="16">21 keresése: h(21) = 1 → b3 (9, 13: nincs) → b4: 21 megvan. 2 blokkolvasás.</text>
+<text x="44" y="576" font-size="16">25 keresése: h(25) = 1 → b3 → b4: nincs, a lánc véget ér, tehát 25 biztosan hiányzik. 2 blokkolvasás.</text>
+</g>
+</svg>

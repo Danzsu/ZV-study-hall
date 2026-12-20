@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="1000" height="600" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="460" height="50" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="254" y="56" font-size="20" font-weight="700" text-anchor="middle">központosított [centralized]</text>
+<text x="254" y="98" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">pl. Subversion, Perforce</text>
+<rect x="516" y="24" width="460" height="50" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="746" y="56" font-size="20" font-weight="700" text-anchor="middle">elosztott [distributed]</text>
+<text x="746" y="98" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">pl. Git, Mercurial</text>
+<path d="M82.0,136.0 V147.33333333333334 A28.0,8 0 0 0 138.0,147.33333333333334 V136.0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M82.0,157.33333333333334 V168.66666666666669 A28.0,8 0 0 0 138.0,168.66666666666669 V157.33333333333334" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M82.0,178.66666666666666 V190.0 A28.0,8 0 0 0 138.0,190.0 V178.66666666666666" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="110" cy="136" rx="28.0" ry="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="160" y="120" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M172,137 H181 L184,134 H198 V154 H172 Z M172,140 H198" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M174,164 H187 L194,171 V190 H174 Z M187,164 V171 H194" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="238" y="190" font-size="17" text-anchor="end">v1</text>
+<rect x="262" y="120" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M274,137 H283 L286,134 H300 V154 H274 Z M274,140 H300" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M314,130 H327 L334,137 V156 H314 Z M327,130 V137 H334" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M276,164 H289 L296,171 V190 H276 Z M289,164 V171 H296" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="340" y="190" font-size="17" text-anchor="end">v2</text>
+<text x="230" y="226" font-size="15" text-anchor="middle">központi szerver: teljes történet</text>
+<rect x="40" y="330" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M52,347 H61 L64,344 H78 V364 H52 Z M52,350 H78" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M54,374 H67 L74,381 V400 H54 Z M67,374 V381 H74" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="118" y="400" font-size="17" text-anchor="end">v1</text>
+<circle cx="160" cy="362" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M138,406 Q138,378 160,378 Q182,378 182,406" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="143" y="390" width="34" height="22" rx="3" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="160" y="406" font-size="14" font-weight="700" text-anchor="middle">&lt;/&gt;</text>
+<rect x="270" y="330" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M282,347 H291 L294,344 H308 V364 H282 Z M282,350 H308" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M322,340 H335 L342,347 V366 H322 Z M335,340 V347 H342" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M284,374 H297 L304,381 V400 H284 Z M297,374 V381 H304" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="348" y="400" font-size="17" text-anchor="end">v2</text>
+<circle cx="390" cy="362" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M368,406 Q368,378 390,378 Q412,378 412,406" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="373" y="390" width="34" height="22" rx="3" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="390" y="406" font-size="14" font-weight="700" text-anchor="middle">&lt;/&gt;</text>
+<line x1="150" y1="244" x2="108" y2="322" stroke="#1F3146" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="300" y1="244" x2="330" y2="322" stroke="#1F3146" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="254" y="446" font-size="15" text-anchor="middle">a fejlesztőknél csak egy verzió fájljai</text>
+<rect x="24" y="470" width="460" height="84" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="254" y="507.1" font-size="17" font-weight="700" text-anchor="middle">Teljes történet csak a központi szerveren!</text>
+<text x="254" y="528.8" font-size="17" text-anchor="middle">Ütközések kezelése: pl. zárolás [locking]</text>
+<rect x="600" y="150" width="52" height="36" rx="3" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="626" y1="186" x2="626" y2="194" stroke="#1F3146" stroke-width="3"/>
+<line x1="614" y1="195" x2="638" y2="195" stroke="#1F3146" stroke-width="3"/>
+<rect x="658" y="150" width="18" height="46" rx="2" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="662" y1="159" x2="672" y2="159" stroke="#1F3146" stroke-width="2"/>
+<circle cx="667" cy="184" r="2.5" fill="#1F3146"/>
+<rect x="702" y="128" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="696" y="134" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="690" y="140" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M702,157 H711 L714,154 H728 V174 H702 Z M702,160 H728" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M742,150 H755 L762,157 V176 H742 Z M755,150 V157 H762" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M704,184 H717 L724,191 V210 H704 Z M717,184 V191 H724" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M742,184 H755 L762,191 V210 H742 Z M755,184 V191 H762" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="530" y="350" width="52" height="36" rx="3" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="556" y1="386" x2="556" y2="394" stroke="#1F3146" stroke-width="3"/>
+<line x1="544" y1="395" x2="568" y2="395" stroke="#1F3146" stroke-width="3"/>
+<rect x="588" y="350" width="18" height="46" rx="2" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="592" y1="359" x2="602" y2="359" stroke="#1F3146" stroke-width="2"/>
+<circle cx="597" cy="384" r="2.5" fill="#1F3146"/>
+<rect x="630" y="328" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="624" y="334" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="618" y="340" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M630,357 H639 L642,354 H656 V374 H630 Z M630,360 H656" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M670,350 H683 L690,357 V376 H670 Z M683,350 V357 H690" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M632,384 H645 L652,391 V410 H632 Z M645,384 V391 H652" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M670,384 H683 L690,391 V410 H670 Z M683,384 V391 H690" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="780" y="350" width="52" height="36" rx="3" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="806" y1="386" x2="806" y2="394" stroke="#1F3146" stroke-width="3"/>
+<line x1="794" y1="395" x2="818" y2="395" stroke="#1F3146" stroke-width="3"/>
+<rect x="838" y="350" width="18" height="46" rx="2" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<line x1="842" y1="359" x2="852" y2="359" stroke="#1F3146" stroke-width="2"/>
+<circle cx="847" cy="384" r="2.5" fill="#1F3146"/>
+<rect x="880" y="328" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="874" y="334" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="868" y="340" width="86" height="80" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M880,357 H889 L892,354 H906 V374 H880 Z M880,360 H906" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M920,350 H933 L940,357 V376 H920 Z M933,350 V357 H940" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M882,384 H895 L902,391 V410 H882 Z M895,384 V391 H902" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M920,384 H933 L940,391 V410 H920 Z M933,384 V391 H940" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<line x1="690" y1="236" x2="640" y2="322" stroke="#1F3146" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="800" y1="236" x2="860" y2="322" stroke="#1F3146" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="716" y1="390" x2="774" y2="390" stroke="#1F3146" stroke-width="3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="746" y="446" font-size="15" text-anchor="middle">mindenkinél a teljes tárhely</text>
+<rect x="516" y="470" width="460" height="108" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="746" y="508.2" font-size="17" font-weight="700" text-anchor="middle">Teljes történet és metaadat mindenkinél.</text>
+<text x="746" y="530" font-size="17" text-anchor="middle">Lokálisan gyorsan bármit módosíthatunk.</text>
+<text x="746" y="551.7" font-size="17" text-anchor="middle">Ütközések kezelése csak ha kialakul.</text>
+</g>
+</svg>

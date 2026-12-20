@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="945" height="448" viewBox="0 0 945 448">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="945" height="448" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="214.3" y="58.5" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(rendezzük, hogy a</text>
+<text x="214.3" y="83.3" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">másodpéldányokat kiejtsük)</text>
+<text x="523.1" y="65.4" font-size="24" text-anchor="middle"><tspan font-style="italic">π</tspan><tspan dy="6" font-size="17">ügyfél_név</tspan></text>
+<line x1="523.1" y1="78.6" x2="523.1" y2="98.4" stroke="#1F3146" stroke-width="2"/>
+<path d="M508.1,99.8 V131.8 L538.1,99.8 V131.8 Z" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+<text x="778.5" y="128.6" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(hash join)</text>
+<line x1="504.5" y1="140.6" x2="461.1" y2="163.5" stroke="#1F3146" stroke-width="2"/>
+<line x1="549.8" y1="140.6" x2="587" y2="163.5" stroke="#1F3146" stroke-width="2"/>
+<path d="M417,161.1 V193.1 L447,161.1 V193.1 Z" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+<text x="609.9" y="190" font-size="24" text-anchor="middle">betétes</text>
+<text x="170.9" y="187.5" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(merge join)</text>
+<line x1="413.4" y1="199.5" x2="323.5" y2="278.2" stroke="#1F3146" stroke-width="2"/>
+<line x1="453.7" y1="199.5" x2="543.6" y2="278.2" stroke="#1F3146" stroke-width="2"/>
+<text x="278.2" y="244.5" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(csővezeték)</text>
+<text x="589.4" y="244.5" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(csővezeték)</text>
+<text x="299.9" y="304.7" font-size="24" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="6" font-size="17">fiók_település</tspan><tspan dy="-6"> = „Bázel”</tspan></text>
+<text x="565.9" y="304.7" font-size="24" text-anchor="middle"><tspan font-style="italic">σ</tspan><tspan dy="6" font-size="17">egyenleg</tspan><tspan dy="-6"> &lt; 1000</tspan></text>
+<line x1="299.9" y1="320.4" x2="299.9" y2="399.1" stroke="#1F3146" stroke-width="2"/>
+<line x1="566.5" y1="320.4" x2="566.5" y2="399.1" stroke="#1F3146" stroke-width="2"/>
+<text x="151.1" y="368.5" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(1. index használatával)</text>
+<text x="752.5" y="368.5" font-size="20" text-anchor="middle" font-style="italic" fill="#5B6878">(lineáris olvasás használatával)</text>
+<text x="299.9" y="425.6" font-size="24" text-anchor="middle">fiók</text>
+<text x="566.5" y="425.6" font-size="24" text-anchor="middle">számla</text>
+</g>
+</svg>

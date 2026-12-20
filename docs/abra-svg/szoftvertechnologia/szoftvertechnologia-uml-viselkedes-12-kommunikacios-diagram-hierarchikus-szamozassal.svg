@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+</defs>
+<rect width="1000" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<!-- keret -->
+<rect x="150" y="40" width="820" height="494" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M150,74 H396 L410,60 V40" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="164" y="63" font-size="17"><tspan font-weight="700">sd</tspan> Monster kills Pacman</text>
+<!-- linkek -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="440" y1="175" x2="680" y2="175"/>
+<line x1="365" y1="200" x2="365" y2="420"/>
+<line x1="420" y1="200" x2="700" y2="420"/>
+<line x1="745" y1="200" x2="745" y2="420"/>
+<line x1="430" y1="445" x2="680" y2="445"/>
+</g>
+<!-- szereplők -->
+<g stroke="#1F3146" stroke-width="2" fill="#EDF6F6">
+<rect x="290" y="150" width="150" height="50" rx="4"/><rect x="680" y="150" width="130" height="50" rx="4"/>
+<rect x="300" y="420" width="130" height="50" rx="4"/><rect x="680" y="420" width="130" height="50" rx="4"/>
+</g>
+<g font-size="17" text-anchor="middle"><text x="365" y="181">m : Monster</text><text x="745" y="181">p : Pacman</text><text x="365" y="451">f1 : Field</text><text x="745" y="451">f2 : Field</text></g>
+<!-- üzenetek -->
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)">
+<line x1="600" y1="157" x2="520" y2="157"/>
+<line x1="520" y1="194" x2="600" y2="194"/>
+<line x1="350" y1="248" x2="350" y2="292"/>
+<line x1="350" y1="330" x2="350" y2="374"/>
+<line x1="532" y1="260" x2="574" y2="293"/>
+<line x1="762" y1="336" x2="762" y2="286"/>
+</g>
+<line x1="381" y1="300" x2="381" y2="256" stroke="#1F3146" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#o)"/>
+<g>
+<text x="560" y="143" text-anchor="middle">4.1.1: HitBy(p)</text>
+<text x="560" y="220" text-anchor="middle">4.1.1.1: Die()</text>
+<text x="340" y="276" text-anchor="end">1: GetNeighbor(d)</text>
+<text x="391" y="284">2: f2</text>
+<text x="340" y="358" text-anchor="end">3: Remove(m)</text>
+<text x="588" y="268">4: Accept(m)</text>
+<text x="774" y="317">4.1: CollideWith(m)</text>
+</g>
+<!-- magyarázó címkék -->
+<g fill="#1D6365" font-size="15">
+<text x="172" y="112">Interakció</text>
+<text x="270" y="110">Interakció neve</text>
+<text x="508" y="96">Sorszám</text>
+<text x="830" y="236">Szinkron</text><text x="830" y="254">üzenet</text>
+<text x="404" y="336">Válasz-</text><text x="404" y="354">üzenet</text>
+<text x="840" y="396">Lifeline</text>
+<text x="700" y="518">Név</text><text x="770" y="518">Típus</text>
+<text x="24" y="300">Keret</text><text x="24" y="318">(frame,</text><text x="24" y="336">fragment)</text>
+</g>
+<g stroke="#1D6365" stroke-width="2" marker-end="url(#t)">
+<line x1="185" y1="96" x2="172" y2="78"/>
+<line x1="300" y1="94" x2="286" y2="78"/>
+<line x1="530" y1="102" x2="520" y2="126"/>
+<line x1="838" y1="260" x2="822" y2="300"/>
+<line x1="410" y1="322" x2="392" y2="300"/>
+<line x1="840" y1="402" x2="814" y2="422"/>
+<line x1="714" y1="500" x2="720" y2="472"/>
+<line x1="788" y1="500" x2="772" y2="472"/>
+<line x1="100" y1="292" x2="146" y2="262"/>
+</g>
+</g>
+</svg>

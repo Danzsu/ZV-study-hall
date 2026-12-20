@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="456" viewBox="0 0 940 456">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="940" height="456" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g stroke="#1F3146" stroke-width="2" fill="#EDF6F6">
+<rect x="24" y="24" width="480" height="56" rx="9"/>
+<rect x="64" y="112" width="480" height="56" rx="9"/>
+<rect x="104" y="200" width="480" height="56" rx="9"/>
+<rect x="144" y="288" width="480" height="56" rx="9"/>
+<rect x="184" y="376" width="480" height="56" rx="9"/>
+</g>
+<g font-size="22">
+<text x="44" y="60">Üzleti követelmény</text>
+<text x="84" y="148">Rendszerterv</text>
+<text x="124" y="236">Architektúra</text>
+<text x="164" y="324">Részletes modulterv</text>
+<text x="204" y="412">Programkód</text>
+</g>
+<g stroke="#1F3146" stroke-width="2">
+<line x1="476" y1="80" x2="476" y2="110" marker-end="url(#a)"/>
+<line x1="516" y1="168" x2="516" y2="198" marker-end="url(#a)"/>
+<line x1="556" y1="256" x2="556" y2="286" marker-end="url(#a)"/>
+<line x1="596" y1="344" x2="596" y2="374" marker-end="url(#a)"/>
+</g>
+<path d="M690,110 H898 Q916,110 916,128 V272 Q916,290 898,290 H800 L636,336 L738,290 H690 Q672,290 672,272 V128 Q672,110 690,110 Z" fill="#FFF3D9" stroke="#B23B3B" stroke-width="2"/>
+<g font-size="18" text-anchor="middle">
+<text x="794" y="156">Nem jó, ha ugyanazon</text>
+<text x="794" y="182">az absztrakciós szinten</text>
+<text x="794" y="208">vannak, mert akkor</text>
+<text x="794" y="234">nincs tervezés, csak</text>
+<text x="794" y="260">átfordítás</text>
+</g>
+</g>
+</svg>

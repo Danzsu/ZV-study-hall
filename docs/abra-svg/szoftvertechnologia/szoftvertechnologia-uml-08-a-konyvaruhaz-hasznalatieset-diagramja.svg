@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="520" viewBox="0 0 1040 520">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="dc" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker><marker id="da" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#fff" stroke="#1F3146" stroke-width="1"/></marker></defs>
+<rect width="1040" height="520" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="992" height="472" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M24,54 H62 L74,42 V24" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="34" y="46" font-size="16" font-weight="700">uc</text>
+<rect x="210" y="48" width="642" height="434" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="450" y="74" font-size="18" text-anchor="middle" font-weight="700">Könyváruház</text>
+<ellipse cx="330" cy="136" rx="83.2" ry="34" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="142" font-size="16" text-anchor="middle">Könyv rendelése</text>
+<ellipse cx="330" cy="286" rx="100.2" ry="34" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="292" font-size="16" text-anchor="middle">Szerkesztő felkérése</text>
+<ellipse cx="330" cy="420" rx="88" ry="42" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="416" font-size="16" text-anchor="middle">Eladási statisztika</text>
+<text x="330" y="436" font-size="16" text-anchor="middle">megtekintése</text>
+<ellipse cx="596" cy="216" rx="82" ry="34" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="596" y="222" font-size="16" text-anchor="middle" font-style="italic">Fizetés</text>
+<ellipse cx="498" cy="380" rx="94.8" ry="42" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="498" y="376" font-size="16" text-anchor="middle">Fizetés</text>
+<text x="498" y="396" font-size="16" text-anchor="middle">ajándékutalvánnyal</text>
+<ellipse cx="730" cy="380" rx="104.5" ry="34" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="730" y="386" font-size="16" text-anchor="middle">Fizetés bankkártyával</text>
+<circle cx="118" cy="111" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="118" y1="122" x2="118" y2="152" stroke="#1F3146" stroke-width="2"/>
+<line x1="98" y1="134" x2="138" y2="134" stroke="#1F3146" stroke-width="2"/>
+<line x1="118" y1="152" x2="101" y2="178" stroke="#1F3146" stroke-width="2"/>
+<line x1="118" y1="152" x2="135" y2="178" stroke="#1F3146" stroke-width="2"/>
+<text x="118" y="200" font-size="16" text-anchor="middle">Olvasó</text>
+<circle cx="118" cy="341" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="118" y1="352" x2="118" y2="382" stroke="#1F3146" stroke-width="2"/>
+<line x1="98" y1="364" x2="138" y2="364" stroke="#1F3146" stroke-width="2"/>
+<line x1="118" y1="382" x2="101" y2="408" stroke="#1F3146" stroke-width="2"/>
+<line x1="118" y1="382" x2="135" y2="408" stroke="#1F3146" stroke-width="2"/>
+<text x="118" y="430" font-size="16" text-anchor="middle">Szerző</text>
+<circle cx="944" cy="211" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="944" y1="222" x2="944" y2="252" stroke="#1F3146" stroke-width="2"/>
+<line x1="924" y1="234" x2="964" y2="234" stroke="#1F3146" stroke-width="2"/>
+<line x1="944" y1="252" x2="927" y2="278" stroke="#1F3146" stroke-width="2"/>
+<line x1="944" y1="252" x2="961" y2="278" stroke="#1F3146" stroke-width="2"/>
+<text x="944" y="300" font-size="16" text-anchor="middle">Bankkártya</text>
+<text x="944" y="320" font-size="16" text-anchor="middle">társaság API</text>
+<line x1="118" y1="330" x2="118" y2="212" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<line x1="140" y1="150" x2="248.1" y2="142" stroke="#1F3146" stroke-width="2"/>
+<line x1="140" y1="380" x2="273.3" y2="314" stroke="#1F3146" stroke-width="2"/>
+<line x1="140" y1="392" x2="245.9" y2="407.6" stroke="#1F3146" stroke-width="2"/>
+<line x1="922" y1="252" x2="775.8" y2="349.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="397" y1="156.1" x2="529.6" y2="196" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="470" y="162" font-size="15" text-anchor="middle">«include»</text>
+<line x1="409.2" y1="265.2" x2="526.8" y2="234.2" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="506" y="284" font-size="15" text-anchor="middle">«include»</text>
+<line x1="522.3" y1="339.4" x2="576.3" y2="249" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<line x1="703.2" y1="347.1" x2="622.3" y2="248.2" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<path d="M560,88 H806 L820,102 V142 H560 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M806,88 V102 H820" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="690" y="111" font-size="15" text-anchor="middle">Nem kell jelölje, hogy absztrakt,</text>
+<text x="690" y="131" font-size="15" text-anchor="middle">de pontlevonás sem jár érte</text>
+<line x1="680" y1="142" x2="630.9" y2="185.2" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+</g>
+</svg>

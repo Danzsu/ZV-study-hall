@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="376" viewBox="0 0 940 376">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="940" height="376" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" text-anchor="middle">
+<g fill="#EDF6F6" stroke="#1F3146" stroke-width="2">
+<rect x="57" y="24" width="355" height="76" rx="9"/>
+<rect x="24" y="150" width="356" height="76" rx="9"/>
+<rect x="413" y="150" width="308" height="76" rx="9"/>
+<rect x="258" y="276" width="308" height="76" rx="9"/>
+<rect x="592" y="276" width="309" height="76" rx="9"/>
+</g>
+<text x="234" y="58" font-size="20" font-weight="700">Stakeholder requirement</text>
+<text x="234" y="82" font-size="16">(érintetti követelmény)</text>
+<text x="202" y="184" font-size="20" font-weight="700">System requirement</text>
+<text x="202" y="208" font-size="16">(rendszerkövetelmény)</text>
+<text x="567" y="184" font-size="20" font-weight="700">System requirement</text>
+<text x="567" y="208" font-size="16">(rendszerkövetelmény)</text>
+<text x="412" y="310" font-size="20" font-weight="700">Software requirement</text>
+<text x="412" y="334" font-size="16">(szoftverkövetelmény)</text>
+<text x="746" y="310" font-size="20" font-weight="700">Hardware requirement</text>
+<text x="746" y="334" font-size="16">(hardverkövetelmény)</text>
+<g stroke="#1F3146" stroke-width="2.5" fill="none">
+<line x1="234" y1="101" x2="203" y2="148" marker-end="url(#a)"/>
+<line x1="370" y1="101" x2="565" y2="148" marker-end="url(#a)"/>
+<line x1="468" y1="227" x2="437" y2="274" marker-end="url(#a)"/>
+<line x1="646" y1="227" x2="689" y2="274" marker-end="url(#a)"/>
+</g>
+</g>
+</svg>

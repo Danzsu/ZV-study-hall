@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="790" viewBox="0 0 1000 790">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="790" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- initial node and preparation -->
+<circle cx="500" cy="40" r="11" fill="#1F3146"/>
+<rect x="250" y="72" width="500" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="102" text-anchor="middle" font-size="19" font-weight="700">Azonosítás</text>
+<text x="500" y="128" text-anchor="middle" font-size="17">V4 csomag · S5 séma · konfiguráció revíziója</text>
+<text x="500" y="152" text-anchor="middle" font-size="17">a kiadás óta létrejött új adatok típusai</text>
+<rect x="250" y="204" width="500" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="234" text-anchor="middle" font-size="19" font-weight="700">Kompatibilitási próba</text>
+<text x="500" y="260" text-anchor="middle" font-size="17">V4 olvasás és írás S5 sémával</text>
+<text x="500" y="284" text-anchor="middle" font-size="17">elkülönített, szintetikus mintán</text>
+<path d="M500,334 L526,360 L500,386 L474,360 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<!-- note on the S4 backup -->
+<path d="M782,212 H944 L960,228 V292 H782 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M944,212 V228 H960" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="798" y="248" font-size="16">S4 mentés megléte</text>
+<text x="798" y="272" font-size="16">önmagában kevés</text>
+<line x1="750" y1="252" x2="782" y2="252" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- success branch -->
+<rect x="70" y="430" width="300" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="220" y="464" text-anchor="middle" font-size="17">Jóváhagyás</text>
+<rect x="70" y="522" width="300" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="220" y="556" text-anchor="middle" font-size="17">V4 telepítése</text>
+<rect x="70" y="614" width="300" height="76" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="220" y="645" text-anchor="middle" font-size="19" font-weight="700">Füstteszt</text>
+<text x="220" y="671" text-anchor="middle" font-size="17">foglalás és lemondás</text>
+<!-- failure branch -->
+<rect x="630" y="430" width="300" height="100" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="780" y="461" text-anchor="middle" font-size="17">Javító kiadás vagy</text>
+<text x="780" y="486" text-anchor="middle" font-size="17">jóváhagyott séma-visszaállítás</text>
+<text x="780" y="511" text-anchor="middle" font-size="17">mérlegelése</text>
+<!-- data-preservation note, attached to both paths -->
+<path d="M410,478 H572 L588,494 V562 H410 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<path d="M572,478 V494 H588" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="499" y="508" text-anchor="middle" font-size="16" font-weight="700">Új adatok</text>
+<text x="499" y="530" text-anchor="middle" font-size="16">megőrzése</text>
+<text x="499" y="552" text-anchor="middle" font-size="16">mindkét úton</text>
+<line x1="410" y1="550" x2="370" y2="550" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="588" y1="510" x2="630" y2="510" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- activity final nodes -->
+<circle cx="220" cy="742" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="220" cy="742" r="8" fill="#1F3146"/>
+<circle cx="780" cy="742" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="780" cy="742" r="8" fill="#1F3146"/>
+<!-- control flows -->
+<g stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#open)">
+<line x1="500" y1="51" x2="500" y2="71"/>
+<line x1="500" y1="168" x2="500" y2="203"/>
+<line x1="500" y1="300" x2="500" y2="333"/>
+<path d="M474,360 H220 V429"/>
+<path d="M526,360 H780 V429"/>
+<line x1="220" y1="486" x2="220" y2="521"/>
+<line x1="220" y1="578" x2="220" y2="613"/>
+<line x1="220" y1="690" x2="220" y2="726"/>
+<line x1="780" y1="530" x2="780" y2="726"/>
+</g>
+<!-- guards -->
+<text x="347" y="350" text-anchor="middle" font-size="16">[sikeres]</text>
+<text x="653" y="350" text-anchor="middle" font-size="16">[sikertelen]</text>
+</g>
+</svg>

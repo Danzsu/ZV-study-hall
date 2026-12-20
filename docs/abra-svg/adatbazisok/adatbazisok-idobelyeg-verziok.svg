@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="790" viewBox="0 0 1100 790">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><pattern id="free" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C9D3DE" stroke-width="3"/></pattern></defs>
+<rect width="1100" height="790" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="24" y="92" font-size="16" font-weight="700"><tspan>írás</tspan></text>
+<text x="24" y="318" font-size="16" font-weight="700"><tspan>olvasás</tspan></text>
+<rect x="150" y="40" width="180" height="100" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="240" y="68" font-size="18" font-weight="700" text-anchor="middle"><tspan>X</tspan><tspan font-size="13" dy="5">2</tspan><tspan dy="-5"> = 8</tspan></text>
+<text x="240" y="96" font-size="16" text-anchor="middle"><tspan>W(X</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">) = 2</tspan></text>
+<text x="240" y="122" font-size="16" text-anchor="middle"><tspan>R(X</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">) = 5</tspan></text>
+<rect x="700" y="40" width="160" height="100" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="780" y="68" font-size="18" font-weight="700" text-anchor="middle"><tspan>X</tspan><tspan font-size="13" dy="5">9</tspan><tspan dy="-5"> = 11</tspan></text>
+<text x="780" y="96" font-size="16" text-anchor="middle"><tspan>W(X</tspan><tspan font-size="13" dy="4">9</tspan><tspan dy="-4">) = 9</tspan></text>
+<text x="780" y="122" font-size="16" text-anchor="middle"><tspan>R(X</tspan><tspan font-size="13" dy="4">9</tspan><tspan dy="-4">) = 11</tspan></text>
+<rect x="350" y="40" width="330" height="100" rx="9" fill="#fff" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="515" y="68" font-size="17" font-weight="700" text-anchor="middle"><tspan>T</tspan><tspan font-size="13" dy="5">4</tspan><tspan dy="-5"> írna: t(T</tspan><tspan font-size="13" dy="5">4</tspan><tspan dy="-5">) = 4</tspan></text>
+<text x="515" y="96" font-size="16" text-anchor="middle"><tspan>W(X</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">) = 2 &lt; t(T</tspan><tspan font-size="13" dy="4">4</tspan><tspan dy="-4">) = 4 &lt; R(X</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">) = 5</tspan></text>
+<text x="515" y="122" font-size="16" font-weight="700" text-anchor="middle" fill="#B23B3B"><tspan>→ abort, az írást elutasítjuk</tspan></text>
+<rect x="400" y="268" width="200" height="100" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="296" font-size="18" font-weight="700" text-anchor="middle"><tspan>T</tspan><tspan font-size="13" dy="5">5</tspan><tspan dy="-5"> olvas</tspan></text>
+<text x="500" y="324" font-size="16" text-anchor="middle"><tspan>t(T</tspan><tspan font-size="13" dy="4">5</tspan><tspan dy="-4">) = 5</tspan></text>
+<text x="500" y="350" font-size="16" text-anchor="middle"><tspan>X</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">-t kapja: 8</tspan></text>
+<rect x="884" y="268" width="192" height="100" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="980" y="296" font-size="18" font-weight="700" text-anchor="middle"><tspan>T</tspan><tspan font-size="13" dy="5">11</tspan><tspan dy="-5"> olvas</tspan></text>
+<text x="980" y="324" font-size="16" text-anchor="middle"><tspan>t(T</tspan><tspan font-size="13" dy="4">11</tspan><tspan dy="-4">) = 11</tspan></text>
+<text x="980" y="350" font-size="16" text-anchor="middle"><tspan>X</tspan><tspan font-size="13" dy="4">9</tspan><tspan dy="-4">-et kapja: 11</tspan></text>
+<line x1="90" y1="204" x2="1074" y2="204" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="1076" y="238" font-size="15" text-anchor="end"><tspan>időbélyeg</tspan></text>
+<line x1="260" y1="140" x2="260" y2="186" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="820" y1="140" x2="820" y2="186" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="420" y1="140" x2="420" y2="186" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#e)"/>
+<line x1="500" y1="268" x2="500" y2="222" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="980" y1="268" x2="980" y2="222" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="260" cy="204" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="210" font-size="16" font-weight="700" text-anchor="middle" fill="#1F3146"><tspan>2</tspan></text>
+<circle cx="420" cy="204" r="16" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<text x="420" y="210" font-size="16" font-weight="700" text-anchor="middle" fill="#B23B3B"><tspan>4</tspan></text>
+<circle cx="500" cy="204" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="210" font-size="16" font-weight="700" text-anchor="middle" fill="#1F3146"><tspan>5</tspan></text>
+<circle cx="820" cy="204" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="820" y="210" font-size="16" font-weight="700" text-anchor="middle" fill="#1F3146"><tspan>9</tspan></text>
+<circle cx="980" cy="204" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="980" y="210" font-size="16" font-weight="700" text-anchor="middle" fill="#1F3146"><tspan>11</tspan></text>
+<path d="M400,318 H310 Q300,318 300,308 V142" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="292" y="262" font-size="15" font-weight="700" text-anchor="end" fill="#1D6365"><tspan>olvassa</tspan></text>
+<path d="M884,318 H860 Q850,318 850,308 V142" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="842" y="262" font-size="15" font-weight="700" text-anchor="end" fill="#1D6365"><tspan>olvassa</tspan></text>
+<text x="24" y="404" font-size="16"><tspan font-weight="700">Olvasás:</tspan><tspan> T azt az A</tspan><tspan font-size="13" dy="4">i</tspan><tspan dy="-4"> verziót kapja, amelyre t(T) &gt; W(A</tspan><tspan font-size="13" dy="4">i</tspan><tspan dy="-4">), és ez a legkésőbbi ilyen.</tspan></text>
+<text x="24" y="430" font-size="16"><tspan font-weight="700">Írás:</tspan><tspan> abort, ha van olyan A</tspan><tspan font-size="13" dy="4">i</tspan><tspan dy="-4">, amelyre W(A</tspan><tspan font-size="13" dy="4">i</tspan><tspan dy="-4">) &lt; t(T) &lt; R(A</tspan><tspan font-size="13" dy="4">i</tspan><tspan dy="-4">).</tspan></text>
+<line x1="24" y1="456" x2="1076" y2="456" stroke="#C9D3DE" stroke-width="2"/>
+<text x="24" y="490" font-size="17" font-weight="700"><tspan>A forrás példája (10.9.4): t(T</tspan><tspan font-size="13" dy="5">1</tspan><tspan dy="-5">) = 10, t(T</tspan><tspan font-size="13" dy="5">2</tspan><tspan dy="-5">) = 20, a táblázat kitöltése lépésenként</tspan></text>
+<rect x="24" y="506" width="1052" height="236" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="506" width="1052" height="56" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="124" y1="506" x2="124" y2="742" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="224" y1="506" x2="224" y2="742" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="328" y1="506" x2="328" y2="742" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="432" y1="506" x2="432" y2="742" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="536" y1="506" x2="536" y2="742" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="640" y1="506" x2="640" y2="742" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="224" y1="534" x2="640" y2="534" stroke="#1F3146" stroke-width="1"/>
+<text x="74" y="540" font-size="16" font-weight="700" text-anchor="middle"><tspan>T</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="174" y="540" font-size="16" font-weight="700" text-anchor="middle"><tspan>T</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="276" y="526" font-size="16" font-weight="700" text-anchor="middle"><tspan>A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="250" y="554" font-size="14" text-anchor="middle"><tspan>R(A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">)</tspan></text>
+<text x="302" y="554" font-size="14" text-anchor="middle"><tspan>W(A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">)</tspan></text>
+<text x="380" y="526" font-size="16" font-weight="700" text-anchor="middle"><tspan>A</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="354" y="554" font-size="14" text-anchor="middle"><tspan>R(A</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">)</tspan></text>
+<text x="406" y="554" font-size="14" text-anchor="middle"><tspan>W(A</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">)</tspan></text>
+<text x="484" y="526" font-size="16" font-weight="700" text-anchor="middle"><tspan>B</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="458" y="554" font-size="14" text-anchor="middle"><tspan>R(B</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">)</tspan></text>
+<text x="510" y="554" font-size="14" text-anchor="middle"><tspan>W(B</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">)</tspan></text>
+<text x="588" y="526" font-size="16" font-weight="700" text-anchor="middle"><tspan>B</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">&#8203;</tspan></text>
+<text x="562" y="554" font-size="14" text-anchor="middle"><tspan>R(B</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">)</tspan></text>
+<text x="614" y="554" font-size="14" text-anchor="middle"><tspan>W(B</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">)</tspan></text>
+<text x="858" y="540" font-size="16" font-weight="700" text-anchor="middle"><tspan>kitöltés: feltétel és döntés</tspan></text>
+<text x="74" y="583" font-size="15" text-anchor="middle"><tspan>t(T</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">) = 10</tspan></text>
+<text x="174" y="583" font-size="15" text-anchor="middle"><tspan>t(T</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">) = 20</tspan></text>
+<text x="250.0" y="583" font-size="15" text-anchor="middle"><tspan>0</tspan></text>
+<text x="302.0" y="583" font-size="15" text-anchor="middle"><tspan>0</tspan></text>
+<text x="458.0" y="583" font-size="15" text-anchor="middle"><tspan>0</tspan></text>
+<text x="510.0" y="583" font-size="15" text-anchor="middle"><tspan>0</tspan></text>
+<text x="652" y="583" font-size="15"><tspan>kezdetben A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4"> és B</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4"> időbélyegei 0</tspan></text>
+<text x="74" y="613" font-size="15" text-anchor="middle"><tspan>READ A</tspan></text>
+<text x="250.0" y="613" font-size="15" text-anchor="middle"><tspan>10</tspan></text>
+<text x="652" y="613" font-size="15"><tspan>A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">: W(A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">) = 0 &lt; 10, legkésőbbi → R(A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">) = 10</tspan></text>
+<text x="174" y="643" font-size="15" text-anchor="middle"><tspan>READ A (3)</tspan></text>
+<text x="250.0" y="643" font-size="15" text-anchor="middle"><tspan>20</tspan></text>
+<text x="652" y="643" font-size="15"><tspan>A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">: W(A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">) = 0 &lt; 20, legkésőbbi → R(A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">) = 20</tspan></text>
+<text x="174" y="673" font-size="15" text-anchor="middle"><tspan>WRITE B</tspan></text>
+<text x="614.0" y="673" font-size="15" text-anchor="middle"><tspan>20</tspan></text>
+<text x="652" y="673" font-size="15"><tspan>új verzió: B</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">, W(B</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">) = t(T</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4">) = 20</tspan></text>
+<text x="74" y="703" font-size="15" text-anchor="middle"><tspan>READ B (1)</tspan></text>
+<text x="458.0" y="703" font-size="15" text-anchor="middle"><tspan>10</tspan></text>
+<text x="652" y="703" font-size="15"><tspan>(1) W(B</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">) = 20 &gt; 10, ezért B</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4"> → R(B</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">) = 10</tspan></text>
+<text x="74" y="733" font-size="15" text-anchor="middle"><tspan>WRITE A (2)</tspan></text>
+<text x="406.0" y="733" font-size="15" text-anchor="middle"><tspan font-weight="700" fill="#B23B3B">10</tspan></text>
+<text x="652" y="733" font-size="15"><tspan font-weight="700" fill="#B23B3B">(2) W(A</tspan><tspan font-weight="700" fill="#B23B3B" font-size="13" dy="4">0</tspan><tspan font-weight="700" fill="#B23B3B" dy="-4">) = 0 &lt; t(T</tspan><tspan font-weight="700" fill="#B23B3B" font-size="13" dy="4">1</tspan><tspan font-weight="700" fill="#B23B3B" dy="-4">) = 10 &lt; R(A</tspan><tspan font-weight="700" fill="#B23B3B" font-size="13" dy="4">0</tspan><tspan font-weight="700" fill="#B23B3B" dy="-4">) = 20 → abort</tspan></text>
+<line x1="24" y1="622" x2="1076" y2="622" stroke="#1F3146" stroke-width="1"/>
+<line x1="24" y1="682" x2="1076" y2="682" stroke="#1F3146" stroke-width="1"/>
+<text x="24" y="772" font-size="15"><tspan>(1) verziók nélkül T</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4">-nek itt abortálnia kellene. (2) T</tspan><tspan font-size="13" dy="4">2</tspan><tspan dy="-4"> (3) alatt már olvasta A</tspan><tspan font-size="13" dy="4">0</tspan><tspan dy="-4">-t, ezért T</tspan><tspan font-size="13" dy="4">1</tspan><tspan dy="-4"> írása abortra kényszerül.</tspan></text>
+</g>
+</svg>

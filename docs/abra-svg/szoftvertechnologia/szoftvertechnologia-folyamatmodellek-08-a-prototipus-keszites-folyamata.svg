@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="230" viewBox="0 0 980 230">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="980" height="230" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="24" width="196" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="138.0" y="51.0" text-anchor="middle" font-size="17" font-weight="700">Célok</text>
+<text x="138.0" y="73.0" text-anchor="middle" font-size="17" font-weight="700">rögzítése</text>
+<rect x="54" y="148" width="168" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="138.0" y="182.6" text-anchor="middle" font-size="16">Prototípus-terv</text>
+<path d="M138,88 V146" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M236,56 H274" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="276" y="24" width="196" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="374.0" y="51.0" text-anchor="middle" font-size="17" font-weight="700">Funkcionalitás</text>
+<text x="374.0" y="73.0" text-anchor="middle" font-size="17" font-weight="700">meghatározása</text>
+<rect x="290" y="148" width="168" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="374.0" y="172.1" text-anchor="middle" font-size="16">Körvonalas</text>
+<text x="374.0" y="193.1" text-anchor="middle" font-size="16">definíció</text>
+<path d="M374,88 V146" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M472,56 H510" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="512" y="24" width="196" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="610.0" y="51.0" text-anchor="middle" font-size="17" font-weight="700">Prototípus</text>
+<text x="610.0" y="73.0" text-anchor="middle" font-size="17" font-weight="700">fejlesztése</text>
+<rect x="526" y="148" width="168" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="610.0" y="172.1" text-anchor="middle" font-size="16">Végrehajtható</text>
+<text x="610.0" y="193.1" text-anchor="middle" font-size="16">prototípus</text>
+<path d="M610,88 V146" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M708,56 H746" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="748" y="24" width="196" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="846.0" y="51.0" text-anchor="middle" font-size="17" font-weight="700">Prototípus</text>
+<text x="846.0" y="73.0" text-anchor="middle" font-size="17" font-weight="700">kiértékelése</text>
+<rect x="762" y="148" width="168" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="846.0" y="172.1" text-anchor="middle" font-size="16">Értékelő</text>
+<text x="846.0" y="193.1" text-anchor="middle" font-size="16">jelentés</text>
+<path d="M846,88 V146" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+</g>
+</svg>

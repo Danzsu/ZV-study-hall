@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="or" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B23B3B" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="580" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="40" width="920" height="500" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M40,72 H252 L262,62 V40" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="50" y="63" font-size="17"><tspan font-weight="700">sd</tspan> Monster kills Pacman</text>
+<rect x="200" y="150" width="140" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="270" y="181" text-anchor="middle" font-size="17">m : Monster</text>
+<rect x="640" y="150" width="140" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="710" y="181" text-anchor="middle" font-size="17">p : Pacman</text>
+<rect x="200" y="420" width="140" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="270" y="451" text-anchor="middle" font-size="17">f1 : Field</text>
+<rect x="640" y="420" width="140" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="710" y="451" text-anchor="middle" font-size="17">f2 : Field</text>
+<line x1="340" y1="175" x2="640" y2="175" stroke="#1F3146" stroke-width="2"/>
+<line x1="270" y1="200" x2="270" y2="420" stroke="#1F3146" stroke-width="2"/>
+<line x1="340" y1="445" x2="640" y2="445" stroke="#1F3146" stroke-width="2"/>
+<line x1="710" y1="200" x2="710" y2="420" stroke="#1F3146" stroke-width="2"/>
+<line x1="325" y1="200" x2="665" y2="420" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="138" text-anchor="middle" font-size="17">4.1.1: HitBy(p)</text>
+<line x1="540" y1="152" x2="442" y2="152" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="440" y1="198" x2="538" y2="198" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="490" y="224" text-anchor="middle" font-size="17">4.1.1.1: Die()</text>
+<line x1="252" y1="250" x2="252" y2="300" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="242" y="281" text-anchor="end" font-size="17">1: GetNeighbor(d)</text>
+<line x1="288" y1="300" x2="288" y2="250" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="298" y="281" font-size="17">2: f2</text>
+<line x1="252" y1="350" x2="252" y2="400" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="242" y="381" text-anchor="end" font-size="17">3: Remove(m)</text>
+<line x1="480" y1="273" x2="531" y2="306" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="548" y="290" font-size="17">4: Accept(m)</text>
+<line x1="728" y1="360" x2="728" y2="310" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="742" y="342" font-size="17">4.1: CollideWith(m)</text>
+<text x="66" y="112" font-size="15" fill="#1D6365">Interakció</text>
+<line x1="80" y1="98" x2="60" y2="69" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="170" y="112" font-size="15" fill="#1D6365">Interakció neve</text>
+<line x1="200" y1="98" x2="190" y2="69" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="400" y="96" font-size="15" fill="#1D6365">Sorszám</text>
+<line x1="430" y1="101" x2="440" y2="120" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="326" y="334" font-size="15" fill="#1D6365">Válaszüzenet</text>
+<line x1="330" y1="320" x2="296" y2="292" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="776" y="270" font-size="15" fill="#1D6365">Szinkron üzenet</text>
+<line x1="780" y1="276" x2="736" y2="306" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="810" y="412" font-size="15" fill="#1D6365">Lifeline</text>
+<line x1="806" y1="410" x2="784" y2="422" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="640" y="512" font-size="15" fill="#1D6365">Név</text>
+<line x1="656" y1="497" x2="670" y2="474" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="740" y="512" font-size="15" fill="#1D6365">Típus</text>
+<line x1="752" y1="497" x2="738" y2="474" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="62" y="506" font-size="15" fill="#1D6365">Keret (frame)</text>
+<line x1="70" y1="490" x2="44" y2="470" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+</g>
+</svg>

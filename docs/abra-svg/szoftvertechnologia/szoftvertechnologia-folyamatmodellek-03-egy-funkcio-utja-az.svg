@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="596" viewBox="0 0 1040 596">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<g id="ok"><circle r="12" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/><path d="M-6,0 L-2,5 L6,-5" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="br" fill="none" stroke="#1F3146" stroke-width="2"><line x1="0" y1="3" x2="0" y2="21"/><path d="M16,9 C16,16 0,14 0,19"/><circle cx="0" cy="0" r="3.5" fill="#fff"/><circle cx="0" cy="24" r="3.5" fill="#fff"/><circle cx="16" cy="6" r="3.5" fill="#fff"/></g>
+</defs>
+<rect width="1040" height="596" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<!-- input: function, checklist, plan -->
+<rect x="40" y="24" width="320" height="64" rx="9" fill="none" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="56" y="36" width="120" height="40" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="116" y="61" text-anchor="middle">Funkció</text>
+<g stroke="#1F3146" stroke-width="2" fill="none" stroke-linecap="round"><path d="M188,46 L191,50 L197,42"/><line x1="202" y1="46" x2="214" y2="46"/><line x1="188" y1="57" x2="214" y2="57"/><line x1="188" y1="68" x2="214" y2="68"/></g>
+<rect x="224" y="36" width="120" height="40" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="284" y="61" text-anchor="middle">Terv</text>
+<!-- developer -->
+<rect x="110" y="180" width="180" height="46" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="200" y="208" text-anchor="middle" font-weight="700" font-size="18">Fejlesztő</text>
+<line x1="186" y1="90" x2="186" y2="178" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="214" y1="180" x2="214" y2="92" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<use href="#ok" x="244" y="134"/>
+<!-- local practices -->
+<rect x="40" y="266" width="400" height="86" rx="9" fill="none" stroke="#1F3146" stroke-width="2"/>
+<rect x="54" y="282" width="118" height="54" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="113" y="304" text-anchor="middle">Kódolási</text><text x="113" y="324" text-anchor="middle">szabályok</text>
+<rect x="182" y="282" width="118" height="54" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="241" y="304" text-anchor="middle">Statikus</text><text x="241" y="324" text-anchor="middle">analízis</text>
+<rect x="310" y="282" width="118" height="54" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="369" y="314" text-anchor="middle">Egységteszt</text>
+<!-- version control -->
+<rect x="470" y="120" width="180" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="560" y="143" text-anchor="middle" font-weight="700" font-size="17">Verziókezelő</text>
+<text x="560" y="165" text-anchor="middle" font-weight="700" font-size="17">rendszer</text>
+<line x1="468" y1="138" x2="292" y2="192" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="292" y1="216" x2="468" y2="162" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<use href="#br" x="352" y="128"/>
+<use href="#ok" x="420" y="206"/>
+<!-- reviewer -->
+<rect x="770" y="40" width="150" height="46" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="845" y="68" text-anchor="middle" font-weight="700" font-size="17">Felülvizsgáló</text>
+<path d="M940,44 H978 Q984,44 984,50 V66 Q984,72 978,72 H958 L948,82 L950,72 H940 Q934,72 934,66 V50 Q934,44 940,44 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="652" y1="126" x2="768" y2="62" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="768" y1="80" x2="652" y2="144" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<use href="#ok" x="716" y="142"/>
+<g transform="translate(770 118) scale(-1 1)"><use href="#br"/></g>
+<!-- CI server -->
+<rect x="560" y="300" width="220" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="670" y="323" text-anchor="middle" font-weight="700" font-size="17">Folytonos integráció</text>
+<text x="670" y="345" text-anchor="middle" font-weight="700" font-size="17">kiszolgáló</text>
+<line x1="612" y1="178" x2="671" y2="297" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="650" y1="300" x2="591" y2="181" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<use href="#ok" x="590" y="250"/>
+<!-- tests -->
+<rect x="456" y="456" width="368" height="72" rx="9" fill="none" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="470" y="470" width="160" height="44" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="550" y="497" text-anchor="middle">Rendszerteszt</text>
+<rect x="650" y="470" width="160" height="44" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="730" y="497" text-anchor="middle">E2E teszt</text>
+<line x1="682" y1="358" x2="682" y2="454" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="656" y1="456" x2="656" y2="360" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<use href="#ok" x="626" y="408"/>
+<!-- production and monitoring -->
+<rect x="866" y="296" width="150" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="941" y="323" text-anchor="middle" font-weight="700">Éles környezet</text>
+<rect x="866" y="384" width="150" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="941" y="411" text-anchor="middle" font-weight="700">Felügyelet</text>
+<line x1="780" y1="310" x2="864" y2="310" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="866" y1="328" x2="782" y2="328" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<!-- feedback -->
+<path d="M941,428 V566 H26 V203 H108" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="250" y="556" text-anchor="middle" font-size="16" font-weight="700" fill="#1D6365">visszajelzés az üzemeltetésből</text>
+</g>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="446" viewBox="0 0 1100 446">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1100" height="446" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="41" y="24" width="100" height="50" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="91.0" y="44.2" text-anchor="middle" font-size="15">New</text>
+<text x="91.0" y="64.2" text-anchor="middle" font-size="15">project</text>
+<path d="M91,74 V126" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M24,128 H158 V190 Q124.5,174 91,190 Q57.5,206 24,190 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="91" y="163" text-anchor="middle" font-size="15">Product Backlog</text>
+<text x="281" y="96" text-anchor="middle" font-size="15" font-weight="700">Sprint Planning</text>
+<text x="281" y="114" text-anchor="middle" font-size="15" font-weight="700">Meeting</text>
+<rect x="178" y="124" width="206" height="108" rx="9" fill="none" stroke="#1F3146" stroke-width="2"/>
+<rect x="190" y="150" width="84" height="56" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="232.0" y="173.2" text-anchor="middle" font-size="15">Backlog</text>
+<text x="232.0" y="193.2" text-anchor="middle" font-size="15">(4 hours)</text>
+<rect x="288" y="150" width="84" height="56" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="330.0" y="173.2" text-anchor="middle" font-size="15">Planning</text>
+<text x="330.0" y="193.2" text-anchor="middle" font-size="15">(4 hours)</text>
+<path d="M274,178 H286" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M158,160 H176" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="542" y="96" text-anchor="middle" font-size="15" font-weight="700">Sprint</text>
+<text x="542" y="114" text-anchor="middle" font-size="15" font-weight="700">(30 days)</text>
+<rect x="412" y="124" width="262" height="150" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="424" y="148" text-anchor="start" font-size="15">- Daily Meeting (15 minutes)</text>
+<text x="438" y="170" text-anchor="start" font-size="15">* What was completed yesterday</text>
+<text x="438" y="192" text-anchor="start" font-size="15">* Work planned for today</text>
+<text x="438" y="214" text-anchor="start" font-size="15">* Impediments</text>
+<text x="424" y="236" text-anchor="start" font-size="15">- Do work</text>
+<text x="424" y="258" text-anchor="start" font-size="15">- Update Hours Remaining</text>
+<path d="M384,178 H410" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M640,276 C640,336 476,336 476,280" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="558" y="348" text-anchor="middle" font-size="15">Iteration</text>
+<text x="760" y="114" text-anchor="middle" font-size="15" font-weight="700">Sprint Review</text>
+<rect x="702" y="124" width="116" height="108" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="760.0" y="153.2" text-anchor="middle" font-size="15">Demonstrate</text>
+<text x="760.0" y="173.2" text-anchor="middle" font-size="15">shippable</text>
+<text x="760.0" y="193.2" text-anchor="middle" font-size="15">product</text>
+<text x="760.0" y="213.2" text-anchor="middle" font-size="15">(4 hours)</text>
+<path d="M674,178 H700" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M905,136 L962,178 L905,220 L848,178 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="905" y="183" text-anchor="middle" font-size="15">Deploy?</text>
+<path d="M818,178 H846" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="1008" y="150" width="68" height="56" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="1042.0" y="173.2" text-anchor="middle" font-size="15">Deploy</text>
+<text x="1042.0" y="193.2" text-anchor="middle" font-size="15">Sprint</text>
+<path d="M962,178 H1006" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="984" y="170" text-anchor="middle" font-size="15" fill="#1D6365">Yes</text>
+<path d="M905,220 V302" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="915" y="242" text-anchor="start" font-size="15" fill="#1D6365">No</text>
+<path d="M1042,206 V262 H905" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M905,304 L985,346 L905,388 L825,346 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="905" y="351" text-anchor="middle" font-size="15">Project „Done”</text>
+<rect x="1012" y="326" width="64" height="40" rx="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="1044" y="351" text-anchor="middle" font-size="15">Stop</text>
+<path d="M985,346 H1010" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="995" y="338" text-anchor="middle" font-size="15" fill="#1D6365">Yes</text>
+<path d="M905,388 V420 H91 V196" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<text x="500" y="412" text-anchor="middle" font-size="15" fill="#1D6365">No</text>
+</g>
+</svg>

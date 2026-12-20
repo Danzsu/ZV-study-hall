@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="344" viewBox="0 0 1000 344">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="344" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="300" y="40" width="470" height="232" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="535" y="67.4" font-size="20" text-anchor="middle" font-weight="700">Számla</text>
+<line x1="300" y1="82" x2="770" y2="82" stroke="#1F3146" stroke-width="2"/>
+<text x="310" y="104" font-size="16">- sorszám : String</text>
+<text x="310" y="126" font-size="16">- végösszeg : Integer = 0</text>
+<text x="310" y="148" font-size="16">+ email : String [1..*]</text>
+<text x="310" y="170" font-size="16"># tételek : Tétel [0..*] {ordered}</text>
+<text x="310" y="192" font-size="16">/ áfa : Integer {readOnly}</text>
+<line x1="300" y1="206" x2="770" y2="206" stroke="#1F3146" stroke-width="2"/>
+<text x="310" y="228" font-size="16">+ keres(kulcs : String) : Tétel [0..1] {query}</text>
+<text x="310" y="250" font-size="16">+ terhel(in összeg : Integer, out maradék : Integer) : Boolean</text>
+<line x1="800" y1="99" x2="441.36" y2="99" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="806" y="104" font-size="15" fill="#1D6365">típus (type)</text>
+<line x1="800" y1="121" x2="492.544" y2="121" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="806" y="126" font-size="15" fill="#1D6365">alapérték (default)</text>
+<line x1="800" y1="143" x2="460.512" y2="143" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="806" y="148" font-size="15" fill="#1D6365">multiplicitás (multiplicity)</text>
+<line x1="800" y1="165" x2="533.024" y2="165" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="806" y="170" font-size="15" fill="#1D6365">tulajdonság {…}</text>
+<line x1="800" y1="245" x2="744.224" y2="245" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="806" y="250" font-size="15" fill="#1D6365">visszatérési típus</text>
+<path d="M192,105 H260 L305,99" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="186" y="110" font-size="15" text-anchor="end" fill="#1D6365">láthatóság (+ - # ~)</text>
+<path d="M192,197 H260 L305,187" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="186" y="202" font-size="15" text-anchor="end" fill="#1D6365">származtatott (/)</text>
+<line x1="375.36" y1="302" x2="375.36" y2="255" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<line x1="519.888" y1="302" x2="519.888" y2="255" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="450.072" y="320" font-size="15" text-anchor="middle" fill="#1D6365">paraméterirány (in, out, inout, return)</text>
+<text x="40" y="63" font-size="16" font-weight="700">név</text>
+<text x="40" y="82" font-size="14">(name)</text>
+<text x="40" y="144" font-size="16" font-weight="700">attribútumok</text>
+<text x="40" y="163" font-size="14">(attributes)</text>
+<text x="40" y="241" font-size="16" font-weight="700">műveletek</text>
+<text x="40" y="260" font-size="14">(operations)</text>
+<path d="M282,44 h-8 V78 h8" fill="none" stroke="#C9D3DE" stroke-width="2"/>
+<path d="M282,86 h-8 V202 h8" fill="none" stroke="#C9D3DE" stroke-width="2"/>
+<path d="M282,210 h-8 V268 h8" fill="none" stroke="#C9D3DE" stroke-width="2"/>
+</g>
+</svg>

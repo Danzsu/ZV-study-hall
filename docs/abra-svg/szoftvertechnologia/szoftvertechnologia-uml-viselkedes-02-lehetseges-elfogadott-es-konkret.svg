@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="690" viewBox="0 0 1064 690">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+</defs>
+<rect width="1064" height="690" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="18">
+<!-- lehetséges végrehajtások teljes halmaza -->
+<ellipse cx="590" cy="400" rx="430" ry="270" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<!-- elfogadott végrehajtások -->
+<ellipse cx="480" cy="420" rx="280" ry="220" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<!-- konkrét lefutás -->
+<polyline points="444,240 444,332 394,400 357,477 316,552" fill="none" stroke="#1D6365" stroke-width="4" stroke-linejoin="round"/>
+<!-- definiált végrehajtások gráfja -->
+<line x1="458" y1="262" x2="458" y2="320" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="451" y1="342" x2="415" y2="390" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="465" y1="341" x2="504" y2="391" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="403" y1="411" x2="376" y2="466" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="365" y1="488" x2="336" y2="541" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="377" y1="487" x2="409" y2="542" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="507" y1="411" x2="493" y2="461" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="518" y1="410" x2="559" y2="462" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="522" y1="406" x2="639" y2="466" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="481" y1="481" x2="423" y2="543" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="566" y1="484" x2="566" y2="538" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="458" cy="250" r="10"/><circle cx="458" cy="332" r="10"/><circle cx="408" cy="400" r="10"/><circle cx="511" cy="400" r="10"/>
+<circle cx="371" cy="477" r="10"/><circle cx="489" cy="472" r="10"/><circle cx="566" cy="472" r="10"/><circle cx="650" cy="472" r="10"/>
+<circle cx="330" cy="552" r="10"/><circle cx="415" cy="552" r="10"/><circle cx="566" cy="550" r="10"/>
+<!-- szövegbuborékok -->
+<path d="M38,30 H230 Q244,30 244,44 V140 Q244,154 230,154 H190 L240,310 L150,154 H38 Q24,154 24,140 V44 Q24,30 38,30 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text text-anchor="middle"><tspan x="134" y="60">Viselkedési modell</tspan><tspan x="134" y="84">által definiált /</tspan><tspan x="134" y="108">elfogadott</tspan><tspan x="134" y="132">végrehajtások</tspan></text>
+<path d="M604,60 H826 Q840,60 840,74 V170 Q840,184 826,184 H604 Q590,184 590,170 V160 L478,296 L590,130 V74 Q590,60 604,60 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text text-anchor="middle"><tspan x="715" y="90">Definiált végre-</tspan><tspan x="715" y="114">hajtások lefolyása</tspan><tspan x="715" y="138">(állapottér, lefutások</tspan><tspan x="715" y="162">sorozata…)</tspan></text>
+<path d="M864,24 H1026 Q1040,24 1040,38 V134 Q1040,148 1026,148 H915 L898,218 L880,148 H864 Q850,148 850,134 V38 Q850,24 864,24 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text text-anchor="middle"><tspan x="945" y="54">Lehetséges</tspan><tspan x="945" y="78">végrehajtások /</tspan><tspan x="945" y="102">lefutások teljes</tspan><tspan x="945" y="126">halmaza</tspan></text>
+<path d="M38,470 H190 L377,436 L230,470 H254 Q268,470 268,484 V626 Q268,640 254,640 H38 Q24,640 24,626 V484 Q24,470 38,470 Z" fill="#FFF3D9" stroke="#1D6365" stroke-width="2" stroke-linejoin="round"/>
+<text text-anchor="middle" font-size="17"><tspan x="146" y="498">Egy konkrét</tspan><tspan x="146" y="522">végrehajtás (vagy</tspan><tspan x="146" y="546">lefutás [trace]): adott</tspan><tspan x="146" y="570">eseményekre adott</tspan><tspan x="146" y="594">válaszokat produkált a</tspan><tspan x="146" y="618">modellezett „rendszer”</tspan></text>
+<rect x="760" y="548" width="280" height="118" rx="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text text-anchor="middle"><tspan x="900" y="578">Modellezés, szimuláció,</tspan><tspan x="900" y="602">ellenőrzés ezeket a</tspan><tspan x="900" y="626">végrehajtásokat vizsgálja</tspan><tspan x="900" y="650">(lásd későbbi előadás)</tspan></text>
+</g>
+</svg>

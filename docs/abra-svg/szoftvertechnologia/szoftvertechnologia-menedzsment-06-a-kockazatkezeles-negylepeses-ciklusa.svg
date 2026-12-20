@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="420" viewBox="0 0 820 420">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="820" height="420" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="40" width="300" height="120" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="190" y="72" font-size="20" font-weight="700" text-anchor="middle">1. Azonosítás</text>
+<text x="190" y="98" font-size="15" text-anchor="middle">lehetséges kockázatok gyűjtése</text>
+<path d="M40,114 H340 V151 Q340,160 331,160 H49 Q40,160 40,151 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="190" y="143" font-size="16" text-anchor="middle"><tspan>kimenet: </tspan><tspan font-weight="700">kockázati lista</tspan></text>
+<rect x="480" y="40" width="300" height="120" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="630" y="72" font-size="20" font-weight="700" text-anchor="middle">2. Elemzés</text>
+<text x="630" y="98" font-size="15" text-anchor="middle">valószínűség és hatás becslése</text>
+<path d="M480,114 H780 V151 Q780,160 771,160 H489 Q480,160 480,151 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="630" y="143" font-size="16" text-anchor="middle"><tspan>kimenet: </tspan><tspan font-weight="700">rangsorolt lista</tspan></text>
+<rect x="480" y="260" width="300" height="120" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="630" y="292" font-size="20" font-weight="700" text-anchor="middle">3. Tervezés</text>
+<text x="630" y="318" font-size="15" text-anchor="middle">kezelési stratégia és felelős</text>
+<path d="M480,334 H780 V371 Q780,380 771,380 H489 Q480,380 480,371 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="630" y="363" font-size="16" text-anchor="middle"><tspan>kimenet: </tspan><tspan font-weight="700">kezelési terv</tspan></text>
+<rect x="40" y="260" width="300" height="120" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="190" y="292" font-size="20" font-weight="700" text-anchor="middle">4. Figyelés</text>
+<text x="190" y="318" font-size="15" text-anchor="middle">újraértékelés, jelzők követése</text>
+<path d="M40,334 H340 V371 Q340,380 331,380 H49 Q40,380 40,371 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="190" y="363" font-size="16" text-anchor="middle"><tspan>kimenet: </tspan><tspan font-weight="700">felülvizsgált lista</tspan></text>
+<line x1="340" y1="100" x2="478" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="630" y1="160" x2="630" y2="258" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="480" y1="320" x2="342" y2="320" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="190" y1="260" x2="190" y2="162" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="410" y="205.4" font-size="16" text-anchor="middle" fill="#1D6365">a projekt során</text>
+<text x="410" y="225.8" font-size="16" text-anchor="middle" fill="#1D6365">folyamatosan ismétlődik</text>
+</g>
+</svg>

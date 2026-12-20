@@ -23,19 +23,11 @@ A szoftvernél az analógia csak részben érvényes. A szoftvert nem gyártjuk,
 
 A folyamatfejlesztés tehát fontos, de nem kizárólagos eszköz. A tesztelés sem pótolja: a jó minőséghez hibamegelőzés és hibaelkerülés is kell, és a kódoláson kívül a követelménykezelés, a tervezés, a konfigurációmenedzsment és a projektirányítás is befolyásolja a végeredményt.
 
-<Callout kind="figure" title="Ábra helye: A termékminőség négy tényezője">
-
-Középen a „Termékminőség” ellipszis, köré négy doboz (fejlesztési technológia, folyamatminőség, emberek minősége, költség–idő–ütemezés), mindegyikből nyíl mutat a középre; alatta egy skála, amely jelzi, hogy kis projektnél az emberek, nagy projektnél a folyamat súlya nagyobb.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-01-a-termekminoseg-negy-tenyezoje" caption="1. ábra. A termékminőség négy tényezője és súlyuk a projektmérettől függően. Saját ábra." />
 
 A jó folyamat a környezettől függ. Egy startup új szolgáltatásánál a gyors kísérletezés, kevés dokumentáció és egyszerű folyamat az ésszerű. Egy autó fékrendszerénél biztonsági szabványoknak kell megfelelni, többszintű ellenőrzéssel. Egy bank beszállítójától minősítést (ISO, CMMI) és jól definiált folyamatok követését várják. Nincs általánosan legjobb módszertan vagy gyakorlat: a fejlesztés célja a szervezet saját üzleti céljaihoz igazított folyamat.
 
-<Callout kind="figure" title="Ábra helye: Különböző környezet, különböző folyamatcélok">
-
-Három oszlop: startup új szolgáltatása („move fast”, kevés dokumentáció), autó fékrendszere (biztonsági szabvány, többszintű ellenőrzés), banki beszállító (ISO- és CMMI-minősítés, definiált folyamatok); alattuk kérdőjeles gyakorlatok (Kanban, Scrum/SAFe, HiL-teszt, elfogadási teszt), amelyek környezetenként mást jelentenek.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-02-kulonbozo-kornyezet-kulonbozo-folyamatcelok" caption="2. ábra. Különböző környezet, különböző folyamatcélok. Saját ábra." />
 
 ## A folyamatfejlesztési ciklus
 
@@ -47,11 +39,7 @@ A folyamatfejlesztés három, ciklikusan ismétlődő szakaszból áll:
 
 A mérés nem öncél: a fejlesztést a szervezet üzleti céljai vezérlik, a mérés csak a döntéshez ad bizonyítékot.
 
-<Callout kind="figure" title="Ábra helye: A folyamatfejlesztési ciklus és a PDCA">
-
-Bal oldalon háromelemű kör: Mérés → Elemzés → Módosítás → vissza a Méréshez; jobb oldalon a PDCA négy negyede (Plan, Do, Check, Act) körben, és szaggatott vonal köti össze a megfelelő lépéseket (Mérés–Check, Elemzés–Plan, Módosítás–Do/Act).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-03-a-folyamatfejlesztesi-ciklus-es" caption="3. ábra. A folyamatfejlesztési ciklus és a PDCA-ciklus megfeleltetése. Saját ábra." />
 
 ### A folyamatmódosítás lépései
 
@@ -158,11 +146,7 @@ Az elemzés eredménye egy **folyamatmodell**: az aktuális folyamat absztrakt, 
 
 Egy jól leírt folyamatnak minden esetben tartalmaznia kell a **célját**, **bemeneteit és kimeneteit**, **tevékenységeit**, a **felelősségeket, hatásköröket és szükséges kompetenciákat**, az **ellenőrzési pontokat**, valamint a **mértékeket, metrikákat és teljesítményelvárásokat**. A végrehajtás konkrét ideje és költsége viszont nem a folyamatleírás része: az projektenként a tervezéskor dől el.
 
-<Callout kind="figure" title="Ábra helye: Folyamatmodell-részlet szerepekkel és kivétellel">
-
-Egyszerűsített folyamatábra a „változtatási kérelem kezelése” folyamatról: szerepek sávokban (bejelentő, változtatási bizottság, fejlesztő), tevékenységek lekerekített téglalapban, termékek dokumentum-ikonnal, egy előfeltétel a döntés előtt, és egy kivételág („sürgős biztonsági javítás”), amely megkerüli a bizottságot.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-04-folyamatmodell-reszlet-szerepekkel-es" caption="4. ábra. Folyamatmodell-részlet: változtatási kérelem kezelése szerepekkel és kivételággal. Saját ábra." />
 
 ### Folyamatkivételek
 
@@ -216,11 +200,7 @@ A GQM fentről lefelé **definiál**, a kiértékelés lentről felfelé **érte
 | Q3. Romlik-e a javítások minősége? | M4: újranyitott hibajegyek aránya; M5: javításhoz köthető regressziós hibák száma kiadásonként |
 | Q4. Javul-e a helyzet a változtatás után? | M1 és M4 összevetése az alapméréssel, azonos definícióval |
 
-<Callout kind="figure" title="Ábra helye: GQM-fa a hibajavítási átfutási időre">
-
-Háromszintű fa: felül egy cél-doboz, alatta négy kérdés-doboz (Q1–Q4), legalul öt metrika-ovális (M1–M5); a vonalak megmutatják, hogy M1 és M4 két kérdéshez is tartozik; bal oldalon lefelé mutató nyíl „definiálás”, jobb oldalon felfelé mutató nyíl „értelmezés” felirattal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-05-gqm-fa-a-hibajavitasi" caption="5. ábra. GQM-fa a hibajavítási átfutási idő csökkentésére. Saját ábra." />
 
 A GQM ajánlott módszer, de egyetlen modell sem írja elő kötelezően. A CMMI a mérés és elemzés folyamatterületén azt várja el, hogy a mérési célok az információigényekből és a szervezeti célokból származzanak; hogy ezt GQM-mel vagy más módszerrel érjük el, a szervezet döntése.
 
@@ -254,11 +234,7 @@ A mérési skála meghatározza, milyen műveletek értelmesek az adaton. Névle
 - **Minőségértékelésre.** Hol lehet hiba a szoftverben, melyik részét érdemes átalakítani, mennyire lesz karbantartható. A metrika relatív összehasonlításra való, nem abszolút mérce.
 - **Célzott ellenőrzésre.** Az automatikusan számolt értékek kijelölik, hova érdemes a code review vagy a tesztelés figyelmét fordítani.
 
-<Callout kind="figure" title="Ábra helye: Metrikák a becslés támogatásában">
-
-Bal oldalon három adatforrás-doboz (korábbi projektek specifikációjának mérhető elemei, eredményeinek mérhető értékei, mérhető ráfordítása), nyíl a középső „Becslő módszer: paraméterezés, tanítás” dobozba, onnan a „Becslő modell” dobozba; felülről az új feladat specifikációja érkezik a modellbe, alul a kimenet: „Becslés”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-06-metrikak-a-becsles-tamogatasaban" caption="6. ábra. Metrikák a becslés támogatásában. A tárgy előadásdiája alapján." />
 
 ## Konkrét termékmetrikák kiszámítása
 
@@ -302,11 +278,7 @@ ahol $E$ az élek, $N$ a csomópontok száma, $P$ az összefüggő komponensek s
 
 A példa gráfjában a kezdő- és végpontot is csomópontnak véve $N = 9$ csomópont (kezdőpont, ciklus-összefutás, ciklusfeltétel, elágazás, két értékadás, elágazás-összefutás, return, végpont) és $E = 10$ él van, így $M = 10 - 9 + 2 = 3$. A döntési pontok száma 2 (while, if), tehát $M = 2 + 1 = 3$ is adódik.
 
-<Callout kind="figure" title="Ábra helye: Vezérlési folyamgráf és ciklomatikus komplexitás">
-
-A fenti euklideszi algoritmus UML-aktivitásszerű vezérlési gráfja: kezdőpont, összefutó rombusz, a [a == b] ág a return a csomópontra, a [a != b] ág egy újabb döntésre, ahonnan [a > b] és [a ≤ b] vezet a két értékadáshoz, majd összefutás és visszaél a ciklus elejére; mellette szövegbuborék: M = E − N + 2.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-07-vezerlesi-folyamgraf-es-ciklomatikus" caption="7. ábra. Az euklideszi algoritmus vezérlési folyamgráfja és a ciklomatikus komplexitás. A tárgy előadásdiája alapján." />
 
 Értelmezés:
 
@@ -382,19 +354,11 @@ Példa: a $\lbrace 3, 4, 4, 5, 5, 6, 10, 20\rbrace$ halmazban a 25. percentilis 
 
 A **boxplot** (doboz-bajusz ábra) öt jellemzővel írja le az eloszlást. A doboz $Q_1$-től $Q_3$-ig tart, benne a medián vonala, és a megfigyelések felét tartalmazza. A bajuszok a $Q_1 - 1{,}5 \cdot IQR$ és $Q_3 + 1{,}5 \cdot IQR$ határig (vagy a legkisebb, illetve legnagyobb megfigyelésig) nyúlnak; az ezeken kívüli pontok a kiugró értékek (outlierek). Normális eloszlásnál a ±1,5 IQR-es határ nagyjából ±3σ-nak felel meg. A boxplot absztrakció: két eltérő alakú eloszlásnak (például kétcsúcsúnak és egycsúcsúnak) lehet azonos boxplotja, ezért érdemes hisztogrammal együtt nézni.
 
-<Callout kind="figure" title="Ábra helye: A boxplot részei">
-
-Egy függőleges boxplot feliratokkal: medián vonala a dobozban, Q1 a doboz alja, Q3 a teteje, felső bajusz végén „Q3 + 1,5·IQR (vagy max.)”, alsó végén „Q1 − 1,5·IQR (vagy min.)”, a bajuszon kívül pontokként a kiugró értékek; mellette ugyanazon adatok hisztogramja.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-08-a-boxplot-reszei" caption="8. ábra. A boxplot részei két feladat pontszámain, marginális hisztogramokkal. A tárgy előadásdiája alapján." />
 
 A medián **robusztus**, az átlag nem. Vegyünk 1000 válaszidő-mérést, egyenletes eloszlással 1 és 5 ms között: az átlag és a medián is kb. 3 ms. Egyetlen hibás, 20 s-os mérési pont hozzáadása után a medián kb. 3,02 ms marad, az átlag viszont $(20\,000 + 1000 \cdot 3) / 1001 \approx 23$ ms-ra ugrik. Ezért a válaszidőt és az átfutási időt mediánnal és percentilisekkel jellemezzük.
 
-<Callout kind="figure" title="Ábra helye: Medián és átlag egy kiugró érték után">
-
-Három párhuzamos számegyenes: a válaszidők sávja 3 ± 2 ms-nál és egy távoli, 20 s-os hibás pont; alatta a medián pontja, amely alig mozdul (3,02 ms, „robusztus”), és az átlag pontja, amely kb. 23 ms-ra ugrik („nem robusztus”).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-09-median-es-atlag-egy" caption="9. ábra. Medián és átlag egy 20 s-os hibás mérés után. A tárgy előadásdiája alapján." />
 
 ### Korreláció és összefüggés
 
@@ -408,19 +372,11 @@ $$
 
 Az **Anscombe-négyes** négy adathalmaza azonos átlagú ($x$ átlaga 9, $y$ átlaga kb. 7,5), azonos szóródású, korrelációja kb. 0,816, és ugyanaz rájuk illesztett regressziós egyenes is. Ábrázolva mégis teljesen eltérnek: az egyik valóban lineáris, a másik görbe, a harmadikat egy kiugró pont torzítja, a negyediket egyetlen távoli pont „hozza létre”. Tanulság: azonos összegző statisztika nem jelent azonos eloszlást, ezért az adatot mindig ábrázolni kell. A „same stats, different graphs” kísérletek ugyanezt mutatják akár egy dinoszaurusz alakú ponthalmazzal. A vizualizáció okot is feltárhat: John Snow 1854-ben a londoni kolerás esetek térképre rajzolásával azonosította a fertőzött kutat.
 
-<Callout kind="figure" title="Ábra helye: Anscombe-négyes">
-
-Négy kis szórásdiagram 2×2 rácsban, mindegyiken ugyanaz a ráillesztett egyenes; mellettük a közös statisztikák (átlagok, korreláció kb. 0,816), és felirat: „azonos statisztika, eltérő eloszlás”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-10-anscombe-negyes" caption="10. ábra. Anscombe-négyes: azonos statisztika, eltérő eloszlás. A tárgy előadásdiája alapján." />
 
 **Példa: terhelés és kihasználtság.** Egy szerver CPU-kihasználtságát a terhelés (kérések száma) függvényében mérve kis és közepes terhelésnél nagyjából lineáris kapcsolat látszik. A nagy kihasználtságú kiugró pontok háttérműveletekre utalhatnak, és a lineáris trendtől is vannak eltérések. Nagy terhelésnél a működés már nem jósolható: a boxplotok szétszélesednek. A teljes tartományra számolt egyetlen korrelációs érték vagy lineáris modell ezt elrejtené, és a kis terhelésen kapott modellt nem szabad a nagy terhelésre extrapolálni. A kérdés az is, hogy a megfigyelt változók közül melyik melyikre hat, és van-e rejtett közös ok.
 
-<Callout kind="figure" title="Ábra helye: Terhelés és kihasználtság">
-
-Szórásdiagram és terhelésszintenkénti boxplotok: vízszintes tengelyen a terhelés, függőlegesen a CPU-kihasználtság; zöld szaggatott vonal a lineáris szakaszon, sárga keret a kiugró pontokon („háttérműveletek?”), piros keret a nagy terhelésű, szétszóródó tartományon („nem jósolható működés”).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-11-terheles-es-kihasznaltsag" caption="11. ábra. Terhelés és CPU-kihasználtság terhelésszintenkénti boxplotokkal. A tárgy előadásdiája alapján." />
 
 ## Mérési buktatók
 
@@ -516,11 +472,7 @@ A **szakaszos ábrázolás** (staged representation) a szervezet egészét egy �
 | 4 | Kvantitatívan menedzselt (Quantitatively Managed) | A szervezet és a projektek mennyiségi célokat tűznek ki a minőségre és a folyamatteljesítményre, és statisztikai módszerekkel irányítják a kiválasztott alfolyamatokat. A folyamatteljesítmény előre jelezhető; a variabilitás különleges okait felismerik és kezelik. |
 | 5 | Optimalizáló (Optimizing) | A szervezet a teljesítmény mennyiségi megértése alapján folyamatosan fejleszti a folyamatait, inkrementális és innovatív változtatásokkal. Megértik a hibák és a variabilitás közönséges okait, és célzottan szüntetik meg őket. |
 
-<Callout kind="figure" title="Ábra helye: A CMMI szakaszos ábrázolásának lépcsője">
-
-Ötfokú lépcső alulról felfelé (1 Kezdeti, 2 Menedzselt, 3 Definiált, 4 Kvantitatívan menedzselt, 5 Optimalizáló), minden foknál a kulcsszó (ad hoc, projektfegyelem, szervezeti szabvány, statisztikai irányítás, folyamatos fejlesztés) és a szint új folyamatterületeinek rövidítései; a lépcső mellett felfelé mutató nyíl „csökkenő kockázat, növekvő előrejelezhetőség” felirattal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-12-a-cmmi-szakaszos-abrazolasanak" caption="12. ábra. A CMMI-DEV 1.3 szakaszos ábrázolásának öt érettségi szintje. Saját ábra." />
 
 A szintneveket a modell verziójával együtt kell használni. A régebbi **SW-CMM** öt szintje Initial, Repeatable, Defined, Managed és Optimizing volt; a „Managed” ott a 4., a CMMI-DEV 1.3-ban a 2. szint neve.
 
@@ -539,11 +491,7 @@ A korábbi (1.1 és 1.2) verziókban volt CL4 (kvantitatívan menedzselt) és CL
 
 Az értékelés eredménye **képességprofil**: folyamatterületenként egy oszlop a megállapított szinttel. A szervezet **célprofilt** is meghatározhat, és a két profil különbsége mutatja a fejlesztendő területeket. A folytonos ábrázolás előnye, hogy a szervezet a saját üzleti igényeinek megfelelő folyamatokat választhatja ki és fejlesztheti.
 
-<Callout kind="figure" title="Ábra helye: Képességprofil és célprofil">
-
-Oszlopdiagram: vízszintes tengelyen hét folyamatterület (REQM, PP, PMC, SAM, MA, PPQA, CM), függőlegesen a 0–3 képességi szint; teli oszlopok a megállapított profil, szaggatott vonal a célprofil (mindenhol CL2), és a CM oszlop kiemelve, mert csak CL1.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-folyamatfejlesztes-13-kepessegprofil-es-celprofil" caption="13. ábra. Képességprofil és CL2-es célprofil az ML2 folyamatterületein. Saját ábra." />
 
 ### A két ábrázolás kapcsolata
 
