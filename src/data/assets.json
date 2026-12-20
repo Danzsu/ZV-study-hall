@@ -920,5 +920,12 @@
   "mime": "image/png",
   "width": 980,
   "height": 520
+ },
+ "szoftvertechnikak-diagramok-12-kompozicio-pelda": {
+  "src": "media/szoftvertechnikak-diagramok-12-kompozicio-pelda.png",
+  "alt": "Bal oldalt a Hitelkártya és a Bónuszkártya egy-egy folytonos vonallal kapcsolódik a Néző osztályhoz, a Néző-végen teli rombusz, a kártyák végén 0..1. A Néző név attribútuma Név típusú, {composite} jelöléssel, a Név osztály külön dobozban áll. Jobb oldalt ugyanez beágyazva: a Néző dobozán belül a Név, a Hitelkártya és a Bónuszkártya.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 470
  }
 }

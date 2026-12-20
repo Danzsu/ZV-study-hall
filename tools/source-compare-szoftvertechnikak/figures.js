@@ -183,6 +183,21 @@ window.FIGURES = [
   "topicTitle": "01. Diagramok olvasása: osztály- és szekvenciadiagram"
  },
  {
+  "assetId": "szoftvertechnikak-diagramok-12-kompozicio-pelda",
+  "topic": "diagramok",
+  "section": "Kompozíció",
+  "title": "Kompozíció több résszel: a Néző és a kártyái",
+  "sources": [
+   {
+    "label": "Szofttech_uml_diagramok_tananyagfejlesztes.pdf (Tarczali), 41. o. (6.5. ábra: Kompozíciós kapcsolat jelölései)",
+    "capture": "docs/abra-forrasok/szoftvertechnikak/tarczali-p041.png"
+   }
+  ],
+  "fidelity": "hű",
+  "notes": "A 6.5. ábra hű újrarajzolása: mindkét kompozíció teli rombusszal a Néző oldalán, 0..1 a kártyák oldalán, a {composite} attribútum és a beágyazott jelölés. A két panel rövid címet kapott (rombuszos, illetve beágyazott jelölés). Az egész oldali multiplicitás a forrásban sincs kiírva; kompozíciónál ez legfeljebb 1. A 49. oldal kompozíció-hierarchiáját (6.16. ábra) nem választottam, mert nincs rajta multiplicitás.",
+  "topicTitle": "01. Diagramok olvasása: osztály- és szekvenciadiagram"
+ },
+ {
   "assetId": "szoftvertechnikak-dotnet-01-koztes-kod",
   "topic": "dotnet",
   "section": "Miért kell futtatókörnyezet?",

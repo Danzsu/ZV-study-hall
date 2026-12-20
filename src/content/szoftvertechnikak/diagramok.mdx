@@ -276,6 +276,8 @@ Tipikus hiba a rombuszt a rész oldalára rajzolni. Kódból az aggregáció és
 
 A kompozíciós kapcsolatot teli (fekete) rombusz jelöli, szintén az **egész** oldalán. Az egész oldali multiplicitás legfeljebb 1 lehet (`1` vagy `0..1`), mert egy rész egyszerre csak egy egészhez tartozhat. Ritkábban a részt az egész dobozába rajzolják bele.
 
+<Figure assetId="szoftvertechnikak-diagramok-12-kompozicio-pelda" caption="Kompozíció több résszel: a Néző és a kártyái" alt="Bal oldalt a Hitelkártya és a Bónuszkártya egy-egy folytonos vonallal kapcsolódik a Néző osztályhoz, a Néző-végen teli rombusz, a kártyák végén 0..1. A Néző név attribútuma Név típusú, {composite} jelöléssel, a Név osztály külön dobozban áll. Jobb oldalt ugyanez beágyazva: a Néző dobozán belül a Név, a Hitelkártya és a Bónuszkártya." />
+
 A jelentése erős, kizárólagos tartalmazás közös életciklussal. Az egész hozza létre (vagy veszi át) a részt, más nem birtokolhatja, és ha az egész megszűnik, a rész is megszűnik vele. Kimondva: „a számla tételekből áll”. A különbség az aggregációhoz képest egy kérdéssel eldönthető: túléli-e a rész az egész megszűnését? Ha nem, kompozíció; ha igen, aggregáció.
 
 C#-ban a szemétgyűjtő miatt nincs kifejezett törlés. A kompozíciót az mutatja, hogy az egész a saját kódjában hozza létre a részeket, és nem adja ki rájuk a hivatkozást, így rajta kívül senki nem tartja életben őket. Ha a rész `IDisposable`, az egész `Dispose` metódusa szabadítja fel.
@@ -472,6 +474,8 @@ A szekvenciadiagram és a kód között néhány egyszerű szabály teremt kapcs
 4. A hívónak el kell érnie a hívottat. Az osztálydiagramon ezért ebben az irányban asszociációnak kell lennie közöttük, vagy a hívó paraméterként kapja meg a hívottat. A két ábrát érdemes egymáshoz mérni.
 5. A szekvenciadiagram objektumokat mutat, és nem fejezi ki, milyen típusú hivatkozáson keresztül hívják egymást. Hogy a dokumentum csak az absztrakt nézettípust ismeri, az csak az osztálydiagramról derül ki. Ezt az Observer diája külön meg is jegyzi.
 
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-02-memento-szekvencia" caption="Példa: a Memento minta szekvenciadiagramja" alt="Mentés: a Caretaker meghívja az Originator CreateMemento műveletét (1), az Originator létrehozza az m Mementót (2) és beállítja az állapotát (3). Visszavonás: a Caretaker átadja m-et a SetMemento műveletnek (4), az Originator GetState-tel kiolvassa az állapotot (5)." />
+
 A Memento diáján a mentés és a visszaállítás öt üzenete pontosan a lenti kódnak felel meg. A diák osztálydiagramja a CareTaker és az Originator között nem rajzol vonalat, a szekvenciadiagramon a CareTaker mégis hívja az Originatort, tehát valahonnan ismernie kell. Az egyszerűsített ábrák ilyen hiányait a kód pótolja.
 
 ```csharp
@@ -523,6 +527,8 @@ A `1 : CreateMemento()` hívással az Originatoron sáv nyílik. Ezen belül ind
 <ExamExample title="Olvasd ki a hívási sorrendet">
 
 Az Observer minta szekvenciadiagramján három életvonal áll: `cs : ConcreteSubject`, `ob1 : ConcreteObserver`, `ob2 : ConcreteObserver`. Az üzenetek fentről lefelé: ob1 → cs `Attach()`, ob2 → cs `Attach()`, ob1 → cs `SetState()`, cs → cs `Notify()`, cs → ob1 `Update()`, ob1 → cs `GetState()`, cs → ob2 `Update()`, ob2 → cs `GetState()`.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-06-observer-szekvencia" caption="Példa: az Observer minta szekvenciadiagramja" alt="Az ob1 és az ob2 megfigyelő Attach-csal regisztrál a cs alanynál (1–2), majd ob1 meghívja a SetState műveletet (3). A cs Notify önhívása (4) sorban Update-et küld ob1-nek (5) és ob2-nek (7), és mindkettő GetState-tel lekérdezi az állapotot (6, 8)." />
 
 1. Melyik osztálynak melyik művelete szerepel a diagramon?
 2. Ki indítja az értesítést, és kapja-e értesítést a változtató ob1?
