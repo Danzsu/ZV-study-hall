@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="740" viewBox="0 0 940 740">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="740" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- rule note attached to the first action -->
+<path d="M560,34 H846 L866,54 V118 H560 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M846,34 V54 H866" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="576" y="68" font-size="18" font-weight="700">D = A ∨ (B ∧ C)</text>
+<text x="576" y="98" font-size="16">rövidzár: balról jobbra, A → B → C</text>
+<line x1="560" y1="90" x2="422" y2="100" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- initial node and the three evaluations -->
+<circle cx="260" cy="40" r="11" fill="#1F3146"/>
+<rect x="100" y="72" width="320" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="106" text-anchor="middle" font-size="17"><tspan font-weight="700">A</tspan>: felülbírálás vizsgálata</text>
+<path d="M260,154 L286,180 L260,206 L234,180 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="100" y="262" width="320" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="296" text-anchor="middle" font-size="17"><tspan font-weight="700">B</tspan>: aktív fiók vizsgálata</text>
+<path d="M260,344 L286,370 L260,396 L234,370 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="100" y="452" width="320" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="486" text-anchor="middle" font-size="17"><tspan font-weight="700">C</tspan>: érvényes oktatás vizsgálata</text>
+<path d="M260,534 L286,560 L260,586 L234,560 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<!-- results -->
+<rect x="560" y="152" width="200" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="660" y="186" text-anchor="middle" font-size="18" font-weight="700">engedélyez</text>
+<rect x="560" y="342" width="200" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="660" y="376" text-anchor="middle" font-size="18" font-weight="700">elutasít</text>
+<rect x="560" y="532" width="200" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="660" y="566" text-anchor="middle" font-size="18" font-weight="700">engedélyez</text>
+<rect x="560" y="652" width="200" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="660" y="686" text-anchor="middle" font-size="18" font-weight="700">elutasít</text>
+<!-- activity final nodes -->
+<g>
+<circle cx="866" cy="180" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="866" cy="180" r="8" fill="#1F3146"/>
+<circle cx="866" cy="370" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="866" cy="370" r="8" fill="#1F3146"/>
+<circle cx="866" cy="560" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="866" cy="560" r="8" fill="#1F3146"/>
+<circle cx="866" cy="680" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="866" cy="680" r="8" fill="#1F3146"/>
+</g>
+<!-- control flows -->
+<g stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#open)">
+<line x1="260" y1="51" x2="260" y2="71"/>
+<line x1="260" y1="128" x2="260" y2="153"/>
+<line x1="286" y1="180" x2="559" y2="180"/>
+<line x1="260" y1="206" x2="260" y2="261"/>
+<line x1="260" y1="318" x2="260" y2="343"/>
+<line x1="286" y1="370" x2="559" y2="370"/>
+<line x1="260" y1="396" x2="260" y2="451"/>
+<line x1="260" y1="508" x2="260" y2="533"/>
+<line x1="286" y1="560" x2="559" y2="560"/>
+<path d="M260,586 V680 H559"/>
+<line x1="760" y1="180" x2="850" y2="180"/>
+<line x1="760" y1="370" x2="850" y2="370"/>
+<line x1="760" y1="560" x2="850" y2="560"/>
+<line x1="760" y1="680" x2="850" y2="680"/>
+</g>
+<!-- guards -->
+<g font-size="16">
+<text x="420" y="170" text-anchor="middle">[A igaz]</text>
+<text x="272" y="240">[A hamis]</text>
+<text x="420" y="360" text-anchor="middle">[B hamis]</text>
+<text x="272" y="430">[B igaz]</text>
+<text x="420" y="550" text-anchor="middle">[C igaz]</text>
+<text x="420" y="670" text-anchor="middle">[C hamis]</text>
+</g>
+<!-- skipped-evaluation notes -->
+<path d="M570,232 H734 L750,248 V276 H570 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M734,232 V248 H750" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="586" y="260" font-size="16">B és C kimarad</text>
+<line x1="660" y1="208" x2="660" y2="232" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M590,422 H714 L730,438 V466 H590 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M714,422 V438 H730" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="606" y="450" font-size="16">C kimarad</text>
+<line x1="660" y1="398" x2="660" y2="422" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+</g>
+</svg>
