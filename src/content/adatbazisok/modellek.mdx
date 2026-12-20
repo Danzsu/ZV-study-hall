@@ -27,7 +27,9 @@ A számolós példáknál figyeld a köztes állapotokat és a mértékegységet
 
 <Block id="adatbazisok-adatbazis-kezelok-bekezdes-02">
 
-A tankönyv három szintet különít el. Az **adat** a világ egy értelmezhető, de még nem értelmezett része, például „38”. Az **információ** értelmezett adat: 38-as cipőméret. A **tudás** kontextusba helyezett információ: a vevőnek 38-as a lába. Az **adatbázis** a valós világ egy részhalmazának leírásához használt adatok összefüggő, rendszerezett halmaza. Az **adatbázis-kezelő rendszer** (DBMS) az a hardver–szoftver rendszer, amely az adatok magas szintű kezelését (olvasását és módosítását) teszi lehetővé. Jellemzői a nagy adatmennyiség, a gazdag adatstruktúra és a hosszú életciklus. Az **adatbázis-alkalmazás** a DBMS szolgáltatásait használó program.
+A tankönyv három szintet különít el. Az **adat** a világ egy értelmezhető, de még nem értelmezett része, például „38”. Az **információ** értelmezett adat: 38-as cipőméret. A **tudás** kontextusba helyezett információ: a vevőnek 38-as a lába. Az **adatbázis** a valós világ egy részhalmazának leírásához használt adatok összefüggő, rendszerezett halmaza. Az **adatbázis-kezelő rendszer** (DBMS) az a hardver–szoftver rendszer, amely az adatok magas szintű kezelését (olvasását és módosítását) teszi lehetővé. Jellemzői a nagy adatmennyiség, a gazdag adatstruktúra és a hosszú életciklus. A **gazdag struktúra** azt jelenti, hogy a tárolt rekordok között változatos logikai kapcsolatok hozhatók létre, és ezek bizonyos műveleteket meggyorsítanak. A **hosszú életciklus** azt, hogy az adatbázisnak sok technológiai váltást kell túlélnie (népességi adatbázis). A **magas szintű kezelés** azt, hogy a felhasználó úgy írja elő a teendőket, hogy nem kell ismernie a DBMS algoritmusait és az adatok fizikai tárolási elvét. Az **adatbázis-alkalmazás** a DBMS szolgáltatásait használó program. Adatbázis (DB) alatt általában csak a **fizikai adatbázist** értjük: a tárolóeszközön elhelyezett adatokat a kiegészítő adataikkal (indexek) és metaadataikkal együtt.
+
+Az adatokat szerkezetük szerint is megkülönböztetjük. A **strukturált adat** előre meghatározott adatszerkezethez kötött, szerkezete megfelel az értelmezésének, és a leíró strukturális metaadat mennyisége elenyésző. A **szemistrukturált adat** szerkezete kevésbé kötött és nem kapcsolódik szorosan az értelmezéséhez (például XML, JSON), a metaadat mennyisége összemérhető az adatéval. A **nem strukturált adat** nem illeszkedik előre rögzített szerkezethez, a szemantika és a tárolás módja teljesen elválik (például egy videóállomány).
 
 Az **adatbázis-séma** az adatbázis szerkezetének leírása: milyen adatokat, milyen formában tárolunk. A **DDL** (adatdefiníciós nyelv) a szerkezet, a **DML** (adatlekérdező és -manipulációs nyelv) az adatok lekérdezésére, beszúrására, módosítására és törlésére szolgál. A **metaadat** adat az adatról: strukturális (például a séma), üzemeltetési (például a legutóbbi mentés ideje) vagy szemantikai. A metaadatok tára az **adatszótár**. Az **adatbázis-adminisztrátor** kiemelt jogosultságú szakember, aki a létrehozást, a jogosultságokat, a mentést és a visszaállítást felügyeli.
 
@@ -35,15 +37,17 @@ Az **adatbázis-séma** az adatbázis szerkezetének leírása: milyen adatokat,
 
 <Block id="adatbazisok-adatbazis-kezelok-bekezdes-03">
 
-A tankönyv 1.1. ábrája szerint a használat két fázisra válik. Előbb a **sémafordító** lefordítja a DDL-ben megadott fogalmi sémát. Ennek a lefordított sémának a használat teljes ideje alatt rendelkezésre kell állnia, ahogy egy program deklarációs részének. Ezután a felhasználói lekérdezéseket és az alkalmazások kéréseit a **lekérdezésfeldolgozó** alakítja az adatbázis-menedzser számára értelmezhető formára, és közben optimalizál is. A központi rész az **adatbázis-menedzser**: a lefordított séma alapján kiszolgálja a kéréseket, és ellátja a járulékos feladatokat. Az **állománykezelő** biztosítja a hozzáférést a fizikai adatbázishoz, többnyire az operációs rendszer szolgáltatásaira építve.
+A tankönyv 1.1. ábrája szerint a használat két fázisra válik. Előbb a **sémafordító** lefordítja a DDL-ben megadott fogalmi sémát (1. fázis). Ezek a technikai metaadatok az adatbázis különösen védett részébe kerülnek, mert elvesztésükkel a teljes tartalom hozzáférhetetlenné válna. A lefordított sémának a használat (2. fázis, DML) teljes ideje alatt rendelkezésre kell állnia, ahogy egy program deklarációs részének. A DDL és a DML a korai rendszerekben élesen elvált, ma gyakran egy nyelvet alkotnak, ilyen az SQL. Ezután a felhasználói lekérdezéseket és az alkalmazások kéréseit a **lekérdezésfeldolgozó** alakítja az adatbázis-menedzser számára értelmezhető formára, és közben optimalizál is. A központi rész az **adatbázis-menedzser**: a lefordított séma alapján kiszolgálja a kéréseket, és ellátja a járulékos feladatokat. Az **állománykezelő** biztosítja a hozzáférést a fizikai adatbázishoz, többnyire az operációs rendszer szolgáltatásaira építve.
 
 </Block>
+
+<Figure assetId="adatbazisok-dbms-kornyezet" caption="1a. ábra. A DBMS és környezete. Az Adatbázisok 2019-es jegyzete alapján." />
 
 ### A három sémaszint
 
 <Callout kind="tip" title="Mire figyelj a feladatban?">
 
-<Term name="Külső séma" variant="highlight">Külső séma</Term>. A rekordlap cseréjét a belső szinthez rendeld. A megváltozott nézet és a minden nézet alapjául szolgáló szerkezet másik két szint.
+<Term name="Külső séma" variant="highlight">Külső séma</Term>. A rekordlap cseréjét a fizikai adatbázishoz rendeld. A megváltozott nézet és a minden nézet alapjául szolgáló szerkezet másik két szint.
 
 </Callout>
 
@@ -51,19 +55,19 @@ A tankönyv 1.1. ábrája szerint a használat két fázisra válik. Előbb a **
 
 A tankönyv háromrétegű modellje alulról felfelé a következő. A **fizikai adatbázis** az adatok elhelyezése a fizikai tárolókon, a tárolás adatstruktúráival együtt (kötet, állomány, blokk, vödrös hash). A **fogalmi (logikai) adatbázis** a valós világ egy darabjának modellje, a hozzá tartozó séma a fogalmi séma. A **nézet** az, amit és ahogyan a felhasználó az adatbázisból lát. Minden felhasználási módhoz külön nézet tartozhat, a nézetek sémáit külső sémának is nevezik.
 
-A rétegezés célja, hogy a rétegek egymástól függetlenül változtathatók legyenek, amíg a köztük levő interfész változatlan. Ez az **adatfüggetlenség** elve. A háromrétegű modell mellett a tankönyv egy hétrétegű modellt is bemutat, ez vizsgán csak felismerendő.
+A **rétegmodell** a problémát egymásra épülő részekre bontja, amelyek egymással csak minél kisebb felületen (interfészen) érintkeznek, ismert példa a hálózatok ISO-OSI modellje. A rétegezés célja, hogy a rétegek egymástól függetlenül változtathatók legyenek, amíg a köztük levő interfész változatlan. Ez az **adatfüggetlenség** elve. A nézet a felhasználó jogosítványaihoz is köthető. A háromrétegű modell mellett a tankönyv egy hétrétegű modellt is bemutat, ez vizsgán csak felismerendő.
 
 </Block>
 
 <Callout kind="definition" title="Mi változik, ha lecseréljük az indexet?">
 
-A <Term name="Fizikai adatfüggetlenség" variant="highlight">fizikai adatfüggetlenség</Term> a tárolást és a logikai sémát választja szét. Tippeld meg, melyik rétegben cserélnéd le az indexet, majd keresd meg az ábrán, melyik két réteg között van a fizikai adatfüggetlenség.
+A <Term name="Fizikai adatfüggetlenség" variant="highlight">fizikai adatfüggetlenség</Term> a tárolást és a logikai sémát választja szét. Tippeld meg, melyik rétegben cserélnéd le az indexet, majd keresd meg az ábrán azt a két réteget, amelyek között a fizikai adatfüggetlenséget értelmezzük.
 
 </Callout>
 
-<Figure assetId="adatbazisok-haromretegu-modell" caption="1a. ábra. Az adatbázis-kezelők háromrétegű architektúrája, a logikai és a fizikai adatfüggetlenség helyével. Az Adatbázisok 2019-es jegyzete alapján." />
+<Figure assetId="adatbazisok-haromretegu-modell" caption="1b. ábra. Adatbázis-kezelők 3 rétegű architektúrája. Az Adatbázisok 2019-es jegyzete alapján." />
 
-<Figure assetId="adatbazisok-dbms-retegmodell" caption="1b. ábra. Az adatbázis-kezelő (és környezete) statikus 7 rétegű modellje. Az Adatbázisok 2019-es jegyzete alapján." />
+<Figure assetId="adatbazisok-dbms-retegmodell" caption="1c. ábra. Az adatbázis-kezelő (és környezete) statikus 7 rétegű modellje. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-adatbazis-kezelok-bekezdes-06">
 
@@ -106,7 +110,7 @@ A szabály szerint egy terembe egy napon legfeljebb egy foglalás kerülhet. A f
 
 <Block id="adatbazisok-adatbazis-kezelok-bovites-01">
 
-Kövesd egy szintetikus foglalás útját. A hallgatói nézet csak az azonosítót, a napot és a terem nevét adja ki. A fogalmi sémában a Foglalás a Terem táblára hivatkozik. A fizikai tárolásnál a rendszer indexlapokat és adatlapokat kezel. Ha a foglalásokhoz később (terem_id, nap) indexet hozunk létre, a logikai sorok és a hallgatói nézet szerződése változatlanul érvényes. Fizikai adatfüggetlenséget használunk. Ha a terem címét külön épülettáblába visszük, a külső nézetet úgy definiálhatjuk újra, hogy ugyanazokat az oszlopokat adja vissza. Ez a logikai adatfüggetlenség példája.
+Kövesd egy szintetikus foglalás útját. A hallgatói nézet csak az azonosítót, a napot és a terem nevét adja ki. A fogalmi sémában a Foglalás a Terem táblára hivatkozik. A fizikai tárolásnál a rendszer indexlapokat és adatlapokat kezel. Ha a foglalásokhoz később (terem_id, nap) indexet hozunk létre, a logikai sorok és a hallgatói nézet szerződése változatlanul érvényes. Fizikai adatfüggetlenséget használunk. Ha a terem címét külön épülettáblába visszük, a külső nézetet úgy definiálhatjuk újra, hogy ugyanazokat az oszlopokat adja vissza. Ez a logikai adatfüggetlenség példája. A logikai adatfüggetlenség a tankönyv szerint nem teljesül minden esetben: van olyan fogalmi változás, amely mellett a régi nézet már nem tartható fenn.
 
 </Block>
 
@@ -118,7 +122,7 @@ Kövesd egy szintetikus foglalás útját. A hallgatói nézet csak az azonosít
 
 <Block id="adatbazisok-adatbazis-kezelok-bovites-03">
 
-**Négy rövid ellenpróba.** A hiányzó teremsor idegenkulcs-sértés. Az értéktartományon kívüli értékelés CHECK-sértés. A jogosulatlan módosítás hozzáférési kérdés. A félbemaradt foglalás utáni állapot helyreállítási kérdés. Vizsgán nevezd meg a konkrét hibát, és mondd ki, melyik rendszermechanizmus kezeli. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 11–18. o.</SourceLink>
+**Négy rövid ellenpróba.** A hiányzó teremsor idegenkulcs-sértés. Az értéktartományon kívüli értékelés CHECK-sértés. A jogosulatlan módosítás hozzáférési kérdés. A félbemaradt foglalás utáni állapot helyreállítási kérdés. Vizsgán nevezd meg a konkrét hibát, és mondd ki, melyik rendszermechanizmus kezeli.
 
 </Block>
 
@@ -132,7 +136,7 @@ A három sémaszintet összekeverni a felület, üzleti logika és adatbázissze
 
 <Summary>
 
-A DBMS a tárolás, lekérdezés és módosítás mellett integritást, konkurenciavezérlést és helyreállítást biztosít. A nézetek, a fogalmi és a fizikai adatbázis szétválasztása kétféle adatfüggetlenséget tesz lehetővé.
+A DBMS a tárolás, lekérdezés és módosítás mellett négy járulékos feladatot lát el: adatvédelem, adatbiztonság, integritás és szinkronitás. A nézetek, a fogalmi és a fizikai adatbázis szétválasztása kétféle adatfüggetlenséget tesz lehetővé.
 
 </Summary>
 
@@ -144,7 +148,7 @@ Az index törlése után azonos eredményt ad a lekérdezés, de lassabban. Mely
 
 <Reveal title="Megoldás">
 
-A belső szint változott. A lekérdezés fogalmi jelentése megmarad, a végrehajtó más elérési utat használ. Rendezettséget csak kifejezett ORDER BY ígér.
+A fizikai adatbázis változott. A lekérdezés fogalmi jelentése megmarad, a végrehajtó más elérési utat használ. Rendezettséget csak kifejezett ORDER BY ígér.
 
 </Reveal>
 
@@ -154,15 +158,19 @@ A belső szint változott. A lekérdezés fogalmi jelentése megmarad, a végreh
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-01">
 
-A tankönyv mágneslemezes, diszkrezidens adatbázist (DRDB) feltételez, és négy műveletet vizsgál: keresés, beszúrás, törlés, módosítás. Az állományok azonos méretű **blokkokból** állnak, egy blokk egyetlen I/O-művelettel érhető el. Egyszerűsítésként egyszerre csak egy blokk van a memóriában. Mivel a lemezművelet (~ms) nagyságrendekkel lassabb a memóriabeli keresésnél (~µs), a költséget a **blokkműveletek** (blokkírás vagy -olvasás) száma adja.
+A tankönyv mágneslemezes, diszkrezidens adatbázist (**DRDB**) feltételez, és négy műveletet vizsgál: keresés, beszúrás, törlés, módosítás. Ezzel szemben a memóriarezidens adatbázis (**IMDB**) a teljes adatbázist az operatív tárban tartja. **Soros hozzáférésnél** az adatok csak a tárolási sorrendben, egymás után érhetők el (mágnesszalag), **közvetlen (direkt) hozzáférésnél** a keresett adategység a címe vagy számított helye alapján közvetlenül elérhető (mágneslemez). Az operációs rendszer az adatokat **állományokban** (fájlokban) tárolja, és nyilvántartja, mely blokkok tartoznak egy állományhoz. Az állományok azonos méretű **blokkokból** állnak (általában 0,5–32 kB), minden blokknak abszolút címe van, és egyetlen I/O-művelettel érhető el. Egyszerűsítésként egyszerre csak egy blokk van a memóriában. Mivel a lemezművelet (~ms) nagyságrendekkel lassabb a memóriabeli keresésnél (~µs), a költséget a **blokkműveletek** (blokkírás vagy -olvasás) száma adja.
 
-A blokk egy fejlécből (mutatók, foglalt/szabad bitek), a rekordokból és a maradék helyből áll. A rekordok **nem lépnek át blokkhatárt**, ezért a blokk általában nincs teljesen kihasználva. A rekord is fejlécből (törölt bit) és mezőkből áll. Egy rekord **kötött**, ha mutató mutat rá: ekkor nem mozgatható el a mutató módosítása nélkül. Ha nem mutat rá mutató, **szabad**. A rekord címezhető fizikailag (blokkcím + ofszet) vagy logikailag (kulcsértékkel).
+A blokk egy fejlécből (mutatók, foglalt/szabad bitek), a rekordokból és a maradék helyből áll. A rekordok **nem lépnek át blokkhatárt**, ezért a blokk általában nincs teljesen kihasználva. A rekord is fejlécből (törölt bit) és mezőkből áll. Egy rekord **kötött**, ha mutató mutat rá: ekkor nem mozgatható el a mutató módosítása nélkül. Ha nem mutat rá mutató, **szabad**. A rekord címezhető fizikailag (abszolút cím, vagy gyakrabban blokkcím + ofszet) vagy logikailag (kulcsértékkel). A tankönyv további feltételezése, hogy a rekordok fix hosszúak, a mezők minden rekordban azonos sorrendben állnak, és a blokkméret legalább egy rekordnyi. A rekordtípusok felépítését az adatszótár írja le, az élő rekordok számát például a blokkfejléc számlálója jelzi. A **rekordelérési idő** egy rekord megtalálásához és beolvasásához szükséges idő (minimális, maximális és átlagos értéke szerint vizsgáljuk). A **fizikai segédstruktúra** (index, hash-katalógus) a tárolás mellett létrehozott kiegészítő adatszerkezet, amely a rekordelérést gyorsítja.
 
 Jelölések: $b$ a hasznos (fejléc nélküli) blokkméret, $s_r$ a rekordméret, $n_r$ a rekordok száma. A **blocking factor** az egy blokkba férő rekordok száma, és ebből adódik az állomány blokkszáma:
 
 $$f_r=\left\lfloor\frac{b}{s_r}\right\rfloor,\qquad b_r=\left\lceil\frac{n_r}{f_r}\right\rceil.$$
 
+Töredezett állománynál a valóságban ennél több blokk is kellhet.
+
 </Block>
+
+<Figure assetId="adatbazisok-blokk-rekord-szerkezet" caption="2a. ábra. Egy blokk szerkezete és egy adatrekord szerkezete. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-03">
 
@@ -231,17 +239,19 @@ Mindhárom slot foglalt. E-hez új, 4 bájtos slot kell, így 9 + 4 = 13 bájtot
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-07">
 
-**Heap szervezésnél** a rekordokat a szükséges számú blokkban tároljuk, kiegészítő struktúra nélkül. Kereséskor a blokkokat egymás után beolvassuk (lineáris keresés). Egyedi kulccsal azonosított rekordhoz átlagosan $(b_r+1)/2$, legrosszabb esetben $b_r$ blokkművelet kell. Törléskor a rekord fejlécében jelezzük, hogy a hely felszabadult, a blokkot visszaírjuk. Beszúráskor előbb a felszabadult helyeken, aztán az állomány végén próbálkozunk, és ellenőrizni kell az egyediséget. Kulcsot nem érintő módosítás: keresés, felülírás, visszaírás.
+**Heap szervezésnél** a rekordokat a szükséges számú blokkban tároljuk, kiegészítő struktúra nélkül. Kereséskor a blokkokat egymás után beolvassuk (lineáris keresés). Egyedi kulccsal azonosított rekordhoz átlagosan $(b_r+1)/2$, legrosszabb esetben $b_r$ blokkművelet kell. Törléskor a rekord fejlécében jelezzük, hogy a hely felszabadult, a blokkot visszaírjuk. Beszúráskor előbb a felszabadult helyeken, aztán az állomány végén próbálkozunk, és ellenőrizni kell az egyediséget. Ha ott sincs hely, az operációs rendszert vagy az adatbázis-adminisztrátort kell megkérni az állomány bővítésére. A gyakori törlések miatt szétszóródott szabad területeket időnként a **szemétgyűjtő** (garbage collector) gyűjti össze a törölt bitek alapján. Kulcsot nem érintő módosítás: keresés, felülírás, visszaírás.
 
 </Block>
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-08">
 
-**Vödrös hash** (bucket hashing): az állományt $B$ vödörre osztjuk, mindegyik legalább egy blokk. A $B$ mutatóból álló **vödörkatalógus** minden bejegyzése egy vödör első blokkjára mutat, és általában feltételezzük, hogy a memóriában van. A $h$ hash-függvény a kulcsok értékkészletét lehetőleg egyenletesen képezi le a $[0, B-1]$ tartományra, a K kulcsú rekordot mindig a $h(K)$-adik vödörben tároljuk. Gyakori választás $h(K)=(c\cdot K)\bmod B$.
+**Hash-címzés** (csonkolásos címzés): a nevét onnan kapta, hogy a cím elvileg a kulcs bitmintájának csonkolásával is előállítható. A legegyszerűbb változatban a hash-függvény minden rekordhoz egyértelmű címet rendel egy olyan intervallumból, amely legalább akkora, mint a szóba jöhető rekordok maximális száma. Így a rekord egyetlen blokkművelettel elérhető, de a háttértár kihasználtsága nagyon rossz, ezért ez a forma a gyakorlatban alig használható.
+
+**Vödrös hash** (bucket hashing): az állományt $B$ vödörre osztjuk, mindegyik legalább egy blokk. A $B$ mutatóból álló **vödörkatalógus** minden bejegyzése egy vödör első blokkjára mutat, és általában feltételezzük, hogy a memóriában van. A $h$ hash-függvény a kulcsok értékkészletét lehetőleg egyenletesen képezi le a $[0, B-1]$ tartományra, a K kulcsú rekordot mindig a $h(K)$-adik vödörben tároljuk. Gyakori választás $h(K)=(c\cdot K)\bmod B$, ahol $c$ alkalmasan választott állandó. A hatékonyság a hash-függvény megválasztásán és azon múlik, hogy az állomány mérete jól becsülhető, illetve közel állandó-e.
 
 Kereséskor kiszámítjuk $h(K)$-t, a katalógusból kiolvassuk a vödör címét, és a vödör blokkjait (a túlcsordulási blokkokat is) lineárisan végigolvassuk. Ha a rekord egyik blokkban sincs, akkor biztosan nincs az állományban. Egyforma hosszú vödrök és sikeres keresés esetén átlagosan az állomány $1/(2B)$-ed részét olvassuk. Beszúráskor előbb végigkeressük a vödröt (egyediség), majd az első szabad helyre írunk, vagy új blokkot fűzünk a vödörhöz. Kulcsot érintő módosítás törlés és beszúrás, mert a rekord másik vödörbe kerülhet.
 
-Sok rövid vödör gyors elérést, de rossz tárkihasználást ad. Kevés hosszú vödör jobb tárkihasználást, de több blokkolvasást. A hash az **intervallumkeresést nem támogatja**, ehhez indexelt szervezés kell.
+Sok rövid vödör gyors elérést, de rossz tárkihasználást ad. Szélső esetben, ha minden vödör egyetlen blokk és a katalógus a memóriában van, minden rekord egy blokkművelettel elérhető. Kevés hosszú vödör jobb tárkihasználást, de több blokkolvasást. Mivel a lemezterület olcsó, a tankönyv szerint gyorsításnál nem érdemes vele takarékoskodni. A hash az **intervallumkeresést nem támogatja**, ehhez indexelt szervezés kell.
 
 </Block>
 
@@ -271,8 +281,6 @@ Egy vödör 22 rekordot tartalmaz, egy lapra legfeljebb 8 fér, egymás után t�
 
 Külön jegyezd fel, van-e plusz adatlap, amikor indexből jutsz a rekordhoz. A **laponkénti bejegyzésszám** és a **belső csomópont elágazási tényezője** eltérhet. Ha egy belső lap $p$ gyerekmutatót és $p-1$ elválasztó kulcsot tárol, feltételezett fejlécterület nélkül $p\,s_{\text{mutató}}+(p-1)\,s_{\text{kulcs}}\le B$. A legnagyobb egész $p$ a felső korlát. Egy levél külön rekordmutatókat és akár a következő levél mutatóját tárolhatja, így eltér a képlete. Költségből magasságot számolva csak azokat az olvasásokat tulajdonítsd az indexnek, amelyek valóban a fa indexlapjain történnek.
 
-<SourceLink id="adatbazisok-gajdos-2019">Gajdos, Adatbázisok, fizikai szervezés</SourceLink>
-
 </Block>
 
 #### Rendezett állományban az első egyezéstől az utolsóig
@@ -281,35 +289,45 @@ Külön jegyezd fel, van-e plusz adatlap, amikor indexből jutsz a rekordhoz. A 
 
 **Saját példa.** Egy rendezett állomány 4 096 lapos, minden lapon 16 rekord van. Egy vizsgált, nem egyedi keresőkulcs 128 rekordja egymás mellett és lapra igazítva fekszik. Index nincs, az első érintett lapot bináris kereséssel keressük meg. A döntéshez vizsgáljuk a lap határkulcsait, egyezéskor az első találati lap felé keressünk tovább. A találati tartomány nyolc lapos. A tankönyvi költségbecslés a belépéshez $\log_2(4096)=12$ lapolvasással számol, majd ha az azonosított első lap már memóriában van, további hét olvasást ad hozzá. Az így kapott becslés 19 olvasás. A konkrét bináris keresési változat és a megállási feltétel befolyásolja a pontos felső korlátot. Lapra nem igazított tartomány két szélső részlapot érinthet, és ezért akár kilenc lapra is átnyúlhat.
 
-<SourceLink id="adatbazisok-gajdos-2019">Gajdos, Adatbázisok, állományszervezés</SourceLink>
-
 </Block>
 
 ### Ritka, sűrű és invertált index
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-09">
 
-**Indexelt szervezésnél** a keresési kulcsot egy rendezett indexállományban megismételjük, és mellé mutatót teszünk a tárolt rekord helyére. A kulcs hossza $k$, a mutatóé $p$, az indexállomány blocking factora $f_i=\lfloor b/(k+p)\rfloor$. Itt (keresési) kulcs minden, ami szerint indexet építünk, nem kell egyedinek lennie. Az indexrekordok szabadok, az adatrekordok kötötté válnak.
+**Indexelt szervezésnél** a keresési kulcsot egy rendezett indexállományban megismételjük, és mellé mutatót teszünk a tárolt rekord helyére. A kulcs hossza $k$, a mutatóé $p$, az indexállomány blocking factora $f_i=\lfloor b/(k+p)\rfloor$. Itt (keresési) kulcs minden, ami szerint indexet építünk, nem kell egyedinek lennie. Az indexrekordok szabadok, az adatrekordok kötötté válnak. Az indexállományt mindig rendezve tartjuk: numerikus kulcsnál ez triviális, szövegesnél lexikografikus. **Összetett kulcsnál** (több mezőből álló kulcs) meg kell adni, a kulcsmezők milyen sorrendje szerint rendezünk, és ez a választás erősen befolyásolja az index hatékonyságát. Egy adatállományhoz több indexállomány is készülhet. Az **elsődleges index** szerint a rekordok a fizikai tárolási sorrendjükben érhetők el, minden más index **másodlagos**.
 
-**Ritka index**: indexrekord adatrekordok egy csoportjához, tipikusan egy blokkhoz tartozik, a blokk címével és a benne levő legkisebb kulccsal. Ehhez az adatállományt is rendezetten kell tárolni, a blokkon belül viszont a rekordok szabadok. Az index blokkszáma $b_{ri}=\lceil n_{ri}/f_{ri}\rceil$, ahol $n_{ri}=b_r$. Kereséskor (például binárisan) megkeressük azt az indexrekordot, amelynek kulcsa a legnagyobb a $k_1$-nél kisebb vagy vele egyenlők közül, és a mutatott blokkot olvassuk. Beszúráskor, ha a blokk tele van, új blokkot kérünk, a rekordokat megfelezzük, és az új blokk legkisebb kulcsával új indexrekord keletkezik. Ha egy blokk legkisebb kulcsát töröljük, az indexrekordot is javítani kell.
+<Figure assetId="adatbazisok-indexelt-szervezes" caption="2b. ábra. Indexelt szervezés. Az Adatbázisok 2019-es jegyzete alapján." />
 
-**Sűrű index**: minden adatrekordhoz tartozik indexrekord, így $n_{si}=n_r$ és $b_{si}=\lceil n_r/f_{si}\rceil$. A tankönyv kiemeli, hogy a sűrű index **önmagában nem állományszervezési módszer**: mindig ráépül egy másik elérési mód, ritka index vagy hash. Hátránya a plusz hely, az eggyel több indirekció és a karbantartás. Előnye, hogy az adatállományt nem kell rendezetten tárolni, támogatja a több kulcs szerinti keresést, és az adatrekordok (csaknem) szabaddá tehetők.
+**Ritka index**: indexrekord adatrekordok egy csoportjához, tipikusan egy blokkhoz tartozik, a blokk címével és a benne levő legkisebb (vagy a legnagyobb) kulccsal. Ehhez az adatállományt is rendezetten kell tárolni, legalábbis abban az értelemben, hogy egy adott kulcsintervallum minden rekordja ugyanabban a blokkban legyen. A blokkon belül viszont a rekordok szabadok. Az index blokkszáma $b_{ri}=\lceil n_{ri}/f_{ri}\rceil$, ahol $n_{ri}=b_r$. Kereséskor (például binárisan) megkeressük azt az indexrekordot, amelynek kulcsa a legnagyobb a $k_1$-nél kisebb vagy vele egyenlők közül, és a mutatott blokkot olvassuk. Beszúráskor, ha a blokk tele van, új blokkot kérünk, a rekordokat megfelezzük, és az új blokk legkisebb kulcsával új indexrekord keletkezik. Ha egy blokk legkisebb kulcsát töröljük, az indexrekordot is javítani kell. Ha a blokk egyetlen rekordját töröljük, a blokkra mutató indexrekordot is törölni kell, az üres blokkot pedig felszabadítjuk. Kulcsot érintő módosítás törlés, majd beszúrás. Az egyszintű ritka indexben bináris kereséssel $\log_2 b_{ri}$-vel arányos a keresési idő. Ez sokkal kevesebb a heap $b_r$-rel arányos költségénél, de több a hash akár 1 blokkműveleténél. Cserébe a háttértár kihasználtsága változó méretű állománynál is kézben tartható.
+
+**Sűrű index**: minden adatrekordhoz tartozik indexrekord, így $n_{si}=n_r$ és $b_{si}=\lceil n_r/f_{si}\rceil$. A mutató általában a rekordot tartalmazó blokkra, néha közvetlenül a rekordra mutat. Az utóbbi a blokkelérések számát nem csökkenti, legfeljebb a blokkon belüli keresést rövidíti. A tankönyv kiemeli, hogy a sűrű index **önmagában nem állományszervezési módszer**: mindig ráépül egy másik elérési mód, ritka index vagy hash. Hátránya a plusz hely, az eggyel több indirekció és a karbantartás. Előnye, hogy az adatállományt nem kell rendezetten tárolni (az új rekord bármely szabad helyre kerülhet), a ráépített ritka index jóval kisebb lehet, támogatja a több kulcs szerinti keresést, és az adatrekordok (csaknem) szabaddá tehetők, ha minden hivatkozás a sűrű indexen át történik.
+
+Műveletek sűrű indexnél. **Keresés**: az indexben (például binárisan) megkeressük a kulcsot, a mutatóval elérjük a rekordot. **Törlés**: a rekord törölt bitjét szabadra állítjuk, a kulcsot kivesszük az indexből, az indexet csak időnként tömörítjük. **Beszúrás**: üres helyet keresünk, ha nincs, az állomány végére írunk, majd a kulcsot és a mutatót a kulcs szerinti helyre rendezzük be az indexben. **Módosítás**: a blokkot módosítva visszaírjuk, kulcsváltozásnál az indexet is újrarendezzük.
 
 </Block>
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-10">
 
-**B*-fa** (többszintű ritka index): az indexállományhoz is ritka indexet készítünk, egészen addig, amíg a legfelső index egyetlen blokkba nem fér. A tankönyvi változatban minden csomópont pontosan blokkméretű, és a gyökértől minden levélig ugyanolyan hosszú az út (kiegyensúlyozott fa). Egy csomópontban $l$ mutatóhoz csak $l-1$ kulcsot tárolnak, mert a kulcs a kijelölt részfa legkisebb kulcsa, így az első bejegyzés kulcsa nem hordozna információt. Ebből adódik az **elágazási tényező** és a **fa magassága**:
+**B*-fa** (többszintű ritka index): az indexállományhoz is ritka indexet készítünk, egészen addig, amíg a legfelső index egyetlen blokkba nem fér. Az $i-1$. index egyszerre ritka indexe az $i$. indexnek és adatállománya az $i-2$. indexnek. A legalsó szint mutatói az adatállomány blokkjaira, a fölötte levőké az indexállomány részfáira mutatnak. Így az egyszintű index $\log_2$-vel arányos keresési ideje $\log_k$-val arányosra csökken ($k$ ágú fa), cserébe a fát karban kell tartani, és az index valamivel nagyobb. A tankönyvi változatban minden csomópont pontosan blokkméretű, és a gyökértől minden levélig ugyanolyan hosszú az út (kiegyensúlyozott fa). Egy csomópontban $l$ mutatóhoz csak $l-1$ kulcsot tárolnak, mert a kulcs a kijelölt részfa legkisebb kulcsa, így az első bejegyzés kulcsa nem hordozna információt. Ebből adódik az **elágazási tényező** és a **fa magassága**:
 
 $$f_i=\left\lfloor\frac{b+k}{k+p}\right\rfloor,\qquad HT_i=\left\lceil\log_{f_i} b_r\right\rceil.$$
 
-Egy kulcs szerinti keresés költsége $HT_i+1$ blokkművelet: a fa minden szintjén egy indexblokk, majd egy adatblokk. A költség tehát **lineáris a fa magasságában** és **logaritmikus a rekordok számában**. A leveleket gyakran összeláncolják, ez az intervallumkeresést gyorsítja. Beszúráskor a kiegyensúlyozottságot meg kell tartani, ez a hierarchia minden szintjén igényelheti néhány blokk módosítását.
+Egy kulcs szerinti keresés költsége $HT_i+1$ blokkművelet: a fa minden szintjén egy indexblokk, majd egy adatblokk. A költség tehát **lineáris a fa magasságában** és **logaritmikus a rekordok számában**. A leveleket gyakran összeláncolják, ez az intervallumkeresést gyorsítja. Beszúráskor a kiegyensúlyozottságot meg kell tartani, ez a hierarchia minden szintjén igényelheti néhány blokk módosítását. Törléskor az adatblokkokat lehetőség szerint összevonjuk. Ha egy adatblokk megszűnik (összevonás vagy az utolsó rekord törlése miatt), a hozzá tartozó kulcsot ki kell venni az index érintett részfájából, ez is igényelheti a fa minden szintjén néhány blokk módosítását.
 
 A nemzetközi irodalom ugyanezt többnyire B+-fának hívja, a B* név ott egy testvérlapok között újraelosztó változatot jelöl. Vizsgán a tankönyvi jelentés és képlet érvényes.
 
 </Block>
 
-<Figure assetId="adatbazisok-bcsillag-fa-beszuras" caption="2. ábra. B*-fa a 32 kulcsú rekord beszúrása előtt és után, kiemelve a módosult és az új blokkok. Az Adatbázisok 2019-es jegyzete alapján." />
+<Figure assetId="adatbazisok-fa-index-szintek" caption="2c. ábra. Fa szervezésű indexelés. Az Adatbázisok 2019-es jegyzete alapján." />
+
+<Block id="adatbazisok-fizikai-szervezes-bcsillag-pelda">
+
+A tankönyvi példában az adatrekordoknak egyetlen mezőjük van, ez a kulcs. Egy adatblokkba 3 rekord, egy indexblokkba 3 mutató és 2 kulcs fér. A 32 a B7 = [25, 36, 49] blokkba tartozna, amely tele van, ezért B7 kettéválik: B7 = [25, 32] és az új B12 = [36, 49]. A B3 indexblokknak így négy gyereke lenne, ezért ő is kettéválik: B3 (36) és az új B13 (100), a középső 64 feljebb kerül. A gyökér (B1) ugyanígy B1 (25) és B14 (144) blokkra válik, az új gyökér a B15 (64). A fa eggyel magasabb lett, minden levél ugyanolyan mélyen maradt.
+
+</Block>
+
+<Figure assetId="adatbazisok-bcsillag-fa-beszuras" caption="2d. ábra. Egy adatstruktúra B*-fa szervezés esetén, és a B*-fa a 32 kulcsú rekord beszúrása után. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bekezdes-11">
 
@@ -318,7 +336,13 @@ A nemzetközi irodalom ugyanezt többnyire B+-fának hívja, a B* név ott egy t
 1. fizikai mutatók, amelyek a) közvetlenül az adatállomány blokkjára (vagy rekordjára) mutatnak: ekkor az adatrekordok kötöttek, és csak egy invertált állomány használható; vagy b) az elsődleges kulcs szerinti sűrű index rekordjára mutatnak: eggyel több indirekció, de módosításkor csak az érintett invertált állományokat és az indexet kell frissíteni;
 2. logikai mutatók, amelyek egy kulcs értékét tartalmazzák: az adatrekordok szabadok lehetnek, de a rekord címét még meg kell keresni, például hash-sel vagy indexszel.
 
-Példa két feltétel együttes keresésére: állapot = aktív ↦ \{2, 8, 11\}, terem = 4 ↦ \{3, 8, 11\}. A metszet \{8, 11\}. **Részleges információ alapján** (több nem kulcs mező ismert értékével) particionált hash-sel is kereshetünk: $h(m_1,\dots,m_k)=h_1(m_1)*\dots*h_k(m_k)$, ahol * a bitminták összefűzése. Az ismert mezők a cím megfelelő darabjait rögzítik, a többi darab tetszőleges, és minden illeszkedő sorszámú vödröt végig kell nézni.
+A tankönyv két ábrán mutatja a több kulcs szerinti elérést. Az 1.b) esetben (2e. ábra) minden keresési kulcshoz külön **sűrű index** épül közvetlenül az adatállományra, és mindegyik sűrű indexre egy **ritka index**. A sűrű index kulcs szerint rendezett, ezért ritka index építhető rá, maga az adatállomány pedig rendezetlen maradhat. Így egy állományhoz tetszőleges számú ritka index rendelhető. Ritka indexet közvetlenül az adatállományra csak egy kulcs szerint tehetünk, mert az állomány csak egy szempont szerint lehet rendezett. A 2. esetben (2f. ábra) az invertált állományok logikai mutatót, a rekord elsődleges kulcsának értékét tárolják, a rekordot pedig az elsődleges kulcs szerinti indexállományon át érjük el.
+
+<Figure assetId="adatbazisok-tobb-index" caption="2e. ábra. Adatállomány elérése több indexen keresztül, sűrű index. Az Adatbázisok 2019-es jegyzete alapján." />
+
+<Figure assetId="adatbazisok-invertalt-allomany" caption="2f. ábra. Adatállomány elérése, ha az invertált állomány logikai mutatókat tartalmaz. Az Adatbázisok 2019-es jegyzete alapján." />
+
+Példa két feltétel együttes keresésére: állapot = aktív ↦ \{2, 8, 11\}, terem = 4 ↦ \{3, 8, 11\}. A metszet \{8, 11\}. **Részleges információ alapján** (több nem kulcs mező ismert értékével) keresve ez az indexenkénti találathalmazok metszése, ami a tankönyv szerint nem igazán praktikus. Másik lehetőség a particionált hash: $h(m_1,\dots,m_k)=h_1(m_1)*\dots*h_k(m_k)$, ahol * a bitminták összefűzése. Ha $h_i(m_i)$ hossza $x_i$, akkor $x_1+\dots+x_k=N$, a teljes vödörcím hossza. Az ismert mezők a cím megfelelő darabjait rögzítik, a többi darab tetszőleges, és minden illeszkedő sorszámú vödröt végig kell nézni.
 
 </Block>
 
@@ -362,8 +386,6 @@ A hideg keresés során négy, egyenként 0,4 ms-os blokkolvasást mérünk. A g
 
 Az első elrendezésben három fabeli indexlap és egy adatlap olvasása adja a négy műveletet. A gyökér a nulladik mélység, így a legalsó fabeli indexszint mélysége kettő, kapacitása $6^2=36$ indexlap. A második elrendezésben két fabeli indexlap, egy sűrű indexlap és egy adatlap adja a négy műveletet. A legalsó **fabeli** szint mélysége egy, legfeljebb hat indexlappal. A külön sűrű index kapacitása más kérdés. A fa oldalankénti elágazása az egyik, a sűrű indexoldal rekordmutatóinak kapacitása a másik adat.
 
-<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 3.4.3. Többszintű index, valamint a sűrű indexre épített fa példája a 12. fejezetben</SourceLink>
-
 <SourceLink id="adatbazisok-helyi-fizikai-2026">Fizikai adatszervezés, 2026, PDF 27–40. oldal. A két keresési út és a számpélda saját kidolgozás.</SourceLink>
 
 </Reveal>
@@ -372,9 +394,21 @@ Az első elrendezésben három fabeli indexlap és egy adatlap olvasása adja a 
 
 <Callout kind="warning" title="Mitől függ a kulcsméret hatása?">
 
-Egy fix méretű vödörkatalógusban vödrönként egy mutató van. Ha viszont a kulcs a tárolt rekord része, a kulcs növekedése csökkentheti a laponkénti rekordszámot. Faindexben külön a kulcs és a mutató bájtjából kapsz elágazási tényezőt. Mindig írd oda, hogy a kérdés katalógusméretet, adatblokkot, indexlapot vagy rekord-összehasonlítást számol.
+A vödörkatalógus (hash tábla) vödrönként egyetlen mutatót tárol, kulcsot nem, ezért mérete $B\cdot p$, és **a kulcs méretétől nem függ**. Minden más mennyiség függ tőle. A B*-fa elágazási tényezője $\lfloor(b+k)/(k+p)\rfloor$, így a magassága is. A kulcs a rekord része, ezért hosszabb kulccsal $s_r$ nő, $f_r$ csökken, $b_r$ nő. Ettől nő a heap keresési költsége és a nested loop illesztés blokkműveleteinek száma is.
 
 </Callout>
+
+<ExamExample title="Mit nem befolyásol a keresési kulcs mérete? (kérdésbank)">
+
+Az alábbiak közül melyiket NEM befolyásolja a keresési kulcs mérete? (a) keresés költsége heap szervezés esetén; (b) a nested loop join algoritmus lépésszáma; (c) B*-fa magassága; (d) vödrös hash tábla mérete.
+
+<Reveal title="Megoldás">
+
+A (d). A vödörkatalógus $B$ darab mutatóból áll, mérete $B\cdot p$, a kulcs nem szerepel benne. (c) függ a kulcstól, mert $k$ az elágazási tényező képletében van. (a) és (b) a rekordméreten át függ: a kulcs a rekord része, így hosszabb kulccsal kevesebb rekord fér egy blokkba, és több blokkot kell olvasni.
+
+</Reveal>
+
+</ExamExample>
 
 <ExamExample title="Hosszabb kulcs, négy eltérő költség">
 
@@ -392,23 +426,11 @@ Egy fix méretű vödörkatalógusban vödrönként egy mutató van. Ha viszont 
 | Memóriában tárolt vödörkatalógus | 32 B | 32 B |
 | Blokkonkénti ciklikus illesztés olvasásai | 384 | 576 |
 
-A fa elágazása $\lfloor (b+k)/(p+k)\rfloor$, mert az első mutató elé nem kell elválasztó. A katalógus mérete $B\cdot p$, itt nyolcszor négy bájt. A teljes adatállomány méretétől eltérő mennyiség. A feladatban a rekordhossz a kulccsal együtt nőtt. Olyan költségmodellben, amelyben a rekordhossz, lapszám és a kulcs-összehasonlítás műveletegysége rögzített, ugyanakkor a heap lapolvasásai és a nested loop műveletszáma is változatlan lehet.
-
-<SourceLink id="adatbazisok-gajdos-2019">Gajdos, 3.4.3. és 6.2. fejezet, valamint a vödörkatalógus kapacitásának példája, 243–244. oldal.</SourceLink>
+A fa elágazása $\lfloor (b+k)/(p+k)\rfloor$, mert az első mutató elé nem kell elválasztó. A katalógus mérete $B\cdot p$, itt nyolcszor négy bájt, és ez az egyetlen sor, amely nem változott. Minden más sor azért változott, mert a kulcs a rekord része, így a rekordhossz a kulccsal együtt nőtt, vagy mert a kulcshossz közvetlenül szerepel a fa elágazási tényezőjében.
 
 </Reveal>
 
 </ExamExample>
-
-<Callout kind="exam" title="Vizsgán: a hash tábla mérete">
-
-Ha a kérdésben a hash tábla alatt a vödörkatalógust értik, akkor annak bájtmérete a vödrök számából és a mutatók hosszából adódik. A korábbi írásbeli javítása ezt az értelmezést vette. Ha a vödrök száma a rekordméret változásakor újraszámolandó, akkor a katalógus mérete is változhat.
-
-</Callout>
-
-#### Kulcshossz és lapigény
-
-A vizsgán rögzített katalógussal számoltak. A próba során a kulcs a rekord része, így a hossza a rekordonként elfoglalt helyet is befolyásolja. Rögzített rekordhosszal a teljes beolvasás költsége változatlan maradna.
 
 ### Kidolgozott példa: kosár és index
 
@@ -535,7 +557,7 @@ Két kulcs szerinti keresést szeretnénk megvalósítani úgy, hogy az adatáll
 
 <Reveal title="Megoldás">
 
-A helyes a (b). Ritka index csak rendezett állományra építhető, ezért az adatállományra közvetlenül nem tehetünk ritka indexet: (a) és (c) kiesik. Egy sűrű index csak egy kulcs szerint rendezett, ezért két ritka indexet nem hordozhat: (d) kiesik. Kulcsonként kell egy-egy sűrű index, és mindegyikre egy ritka index.
+A helyes a (b). Ritka index csak rendezett állományra építhető, ezért az adatállományra közvetlenül nem tehetünk ritka indexet: (a) és (c) kiesik. Egy sűrű index csak egy kulcs szerint rendezett, ezért két ritka indexet nem hordozhat: (d) kiesik. Kulcsonként kell egy-egy sűrű index, és mindegyikre egy ritka index. Ez a 2e. ábra szerkezete.
 
 </Reveal>
 
@@ -545,7 +567,7 @@ A helyes a (b). Ritka index csak rendezett állományra építhető, ezért az a
 
 <Block id="adatbazisok-fizikai-szervezes-bovites-01">
 
-Egy tárolási feladatban először írd le, mi van a háttértáron, mi van már a pufferben, és melyik műveletért kell egy I/O-t számolni. A következő példák egy háttértári lap olvasását vagy írását tekintik egy blokkműveletnek. A lap beolvasása után a lapon belüli összehasonlítás, másolás és bináris keresés memóriaművelet. A számok mind saját, szintetikus példák. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 22–38. o.</SourceLink>
+Egy tárolási feladatban először írd le, mi van a háttértáron, mi van már a pufferben, és melyik műveletért kell egy I/O-t számolni. A következő példák egy háttértári lap olvasását vagy írását tekintik egy blokkműveletnek. A lap beolvasása után a lapon belüli összehasonlítás, másolás és bináris keresés memóriaművelet. A számok mind saját, szintetikus példák.
 
 </Block>
 
@@ -745,7 +767,7 @@ Egy lapra $\left\lfloor\frac{4000}{84}\right\rfloor=47$ rekord fér. Száz lap 4
 
 Az **adatmodell** két részből áll: formalizált jelölésrendszerből az adatok és kapcsolataik leírására, és az adatokon értelmezett műveletekből. Az adatmodelleket aszerint osztályozzuk, hogy a rekordtípusok között milyen kapcsolatok megengedettek (hálós, relációs, objektumorientált). Az **egyed-kapcsolat (ER) modell** a tankönyv szerint csak „majdnem-adatmodell”, mert nincsenek benne adatműveletek.
 
-Elemei az egyedtípusok, az attribútumtípusok és a kapcsolattípusok. Az **egyed** (entitás) a valós világban létező, logikai vagy fizikai szempontból saját léttel rendelkező dolog, amelyről adatokat tárolunk, ezért az egyedeknek megkülönböztethetőnek kell lenniük. A **tulajdonság** (attribútum) az egyedeket jellemzi, ezen keresztül különböztethetők meg. Az **egyedhalmaz** az azonos attribútumtípusokkal jellemzett egyedek összessége, jelölése például EMBER(név, szül_dátum, anyja_neve, személyi_szám). A modellezés a típusok szintjén folyik, a konkrét egyedek a típusok példányai.
+Elemei az egyedtípusok, az attribútumtípusok és a kapcsolattípusok. Az **egyed** (entitás) a valós világban létező, logikai vagy fizikai szempontból saját léttel rendelkező dolog, amelyről adatokat tárolunk, ezért az egyedeknek megkülönböztethetőnek kell lenniük. A **tulajdonság** (attribútum) az egyedeket jellemzi, ezen keresztül különböztethetők meg. Az **egyedhalmaz** az azonos attribútumtípusokkal jellemzett egyedek összessége, jelölése például EMBER(név, szül_dátum, anyja_neve, szeme_színe, személyi_szám). A modellezés a típusok szintjén folyik, a konkrét egyedek a típusok példányai.
 
 Az ER-modellben **kulcs** az attribútumoknak az a halmaza, amely az egyedhalmaz példányait egyértelműen azonosítja. Egy egyedhalmaznak több kulcsa is lehet (EMBER: a személyi szám, illetve a név, születési dátum, anyja neve hármas). Legalább egy kulcs mindig van, mert az összes attribútum együtt mindig kulcs. A kulcs attribútumait aláhúzással jelöljük.
 
@@ -761,19 +783,36 @@ A **kapcsolat funkcionalitása** (kardinalitása) a kapcsolattípusra vonatkozik
 - **több-egy**: K: E1, E2 esetén E1 példányaihoz legfeljebb egy E2-beli példány tartozik, E2 példányaihoz tetszőleges számú E1-beli (TANUL: DIÁK, OSZTÁLY);
 - **több-több**: mindkét irányban tetszőleges számú példány tartozhat (TAN: DIÁK, TANÁR).
 
-Egy kapcsolatpéldány mindig pontosan egy-egy egyedet köt össze minden résztvevő egyedhalmazból, és egy kapcsolathalmaz egy egyedpárt legfeljebb egyszer tartalmaz. A funkcionalitás meghatározása modellezési döntés. A tankönyv az ER-diagramon a funkcionalitást az élekre írt (1), (N), (M) jelekkel ábrázolja, a kötelező részvétel (minimum) ott külön nem jelenik meg.
+Egy kapcsolatpéldány mindig pontosan egy-egy egyedet köt össze minden résztvevő egyedhalmazból, és egy kapcsolathalmaz egy egyedpárt legfeljebb egyszer tartalmaz. A funkcionalitás meghatározása modellezési döntés: a HÁZASSÁG Magyarországon egy-egy, de egy többnejűséget megengedő országban nem az. A több-egy (egy-több) kapcsolatok kitüntetett jelentőségűek, mert egyszerűen ábrázolhatók, mégis elég kifejezők.
 
-A kapcsolatnak is lehet attribútuma. A tankönyvi példában a DOLGOZIK: KIRENDELTSÉG, ALKALMAZOTT kapcsolathoz tartozik a dátum, mert az sem a kirendeltséghez, sem az alkalmazotthoz nem tartozik egyedül.
+**Jelölés a diagramon** (3a. ábra). Az egyedhalmaz téglalap, az attribútum ellipszis, a kapcsolattípus rombusz, a kulcs attribútumai aláhúzottak. A funkcionalitást az élekre írt (1), (N), (M) jel és a nyílhegy együtt mutatja: **a nyíl abba az egyedhalmazba mutat, amelyből a másik oldal egy példányához legfeljebb egy példány tartozik**, vagyis az (1) oldal felé.
+
+- FŐNÖK: OSZTÁLY, EMBER egy-egy, ezért mindkét él nyílban végződik.
+- DOLGOZIK: EMBER, OSZTÁLY több-egy, ezért csak az OSZTÁLY felé mutat nyíl: egy ember legfeljebb egy osztályon dolgozik.
+- TAN: TANÁR, DIÁK több-több, ezért egyik élen sincs nyíl.
+- A gyenge egyedhalmaz determináló kapcsolata (INDUL) a tulajdonos (TÁRGY) felé mutat, mert több-egy.
+
+A kapcsolatoknál az is kérdés lehet, hogy egy példányhoz mindig tartozik-e másik példány (kötelező részvétel), és hány a kapcsolódók minimális és maximális száma. A FŐNÖK kapcsolatban minden osztálynak pontosan egy főnöke van, de nem minden ember főnök. A HÁZASSÁG-ban egyik irányban sem kötelező a részvétel. Ezt a tankönyvi diagram nem jelöli, a funkcionalitás csak a „legfeljebb egy” vagy „több” felső korlátot mutatja.
+
+A kapcsolatnak is lehet attribútuma. A tankönyvi példában a Nekeresdi Általános Biztosító kirendeltségeit és alkalmazottait modellezzük. Egy alkalmazott egy évben csak egy kirendeltségnél dolgozik, és csak január 1-jével vált munkahelyet. Az ER-modell:
+
+- KIRENDELTSÉG(<u>k_kód</u>, hely)
+- ALKALMAZOTT(<u>a_kód</u>, név, beosztás, fizetés)
+- DOLGOZIK: KIRENDELTSÉG, ALKALMAZOTT; dátum
+
+A dátum (évszám) sem a kirendeltséghez, sem az alkalmazotthoz nem tartozik egyedül, csak a kettőhöz együtt. Az eredeti ER-modell ilyen attribútumot nem engedett meg. A tankönyv szerint ilyenkor a dátumot elképzelhetjük egyetlen attribútumú egyedhalmaznak, és ezt egyszerűsítve a kapcsolathoz rajzolt attribútumként ábrázoljuk (3b. ábra). A diagramot az ER-modell alapján rajzoltuk, ezért nem látszik rajta, hogy a DOLGOZIK 1:N funkcionalitású (egy kirendeltséghez több alkalmazott). Pontosabb diagramon ezt nyíllal jelölhetnénk.
 
 </Block>
 
 <Figure assetId="adatbazisok-er-jeloles" caption="3a. ábra. Az ER-diagram jelölései: egyedhalmaz, attribútum, kulcs, kapcsolat, funkcionalitás, isa kapcsolat, gyenge egyedhalmaz determináló kapcsolattal. Az Adatbázisok 2019-es jegyzete alapján." />
 
+<Figure assetId="adatbazisok-er-diagram-pelda" caption="3b. ábra. ER-diagram a KIRENDELTSÉG – DOLGOZIK – ALKALMAZOTT ER-modell alapján. Az Adatbázisok 2019-es jegyzete alapján." />
+
 ### Gyenge egyed és specializáció
 
 <Block id="adatbazisok-er-modell-bekezdes-03">
 
-Ha egy egyedhalmaznak nem tudunk kulcsot meghatározni, mert az azonosításhoz kapcsolódó egyed(ek) is kellenek, **gyenge egyedhalmazról** beszélünk. Identitását egy (ritkán több) **tulajdonos egyedhalmaz** biztosítja, amellyel több-egy kapcsolatban áll. Ez a kapcsolat a **determináló kapcsolat**. A tankönyvi példában a KURZUS(félév, előadó) gyenge egyedhalmaz, a TÁRGY(tárgykód, név, kredit) a tulajdonosa, az INDUL a determináló kapcsolat. Egy kurzus csak a tárgykóddal együtt azonosítható. A gyenge egyedeket a tulajdonos kulcsával együtt megkülönböztető attribútumokat is aláhúzással jelöljük. A diagramon a gyenge egyedhalmaz és a determináló kapcsolat kettős vonallal rajzolódik.
+Ha egy egyedhalmaznak nem tudunk kulcsot meghatározni, mert az azonosításhoz kapcsolódó egyed(ek) is kellenek, **gyenge egyedhalmazról** beszélünk. Identitását egy (ritkán több) **tulajdonos egyedhalmaz** biztosítja, amellyel több-egy kapcsolatban áll. Ez a kapcsolat a **determináló kapcsolat**. A tankönyvi példában a KURZUS(félév, előadó) gyenge egyedhalmaz, a TÁRGY(tárgykód, név, kredit) a tulajdonosa, az INDUL a determináló kapcsolat. A KURZUS-nak nincs kulcsa, mert például a 2012/2013/1. félévben Gipsz Jakab több kurzust is vezethet, így a (félév, előadó) pár nem azonosít. Egy kurzus csak a tárgykóddal együtt azonosítható. A gyenge egyedeket a tulajdonos kulcsával együtt megkülönböztető attribútumokat is aláhúzással jelöljük. A diagramon a gyenge egyedhalmaz kettős téglalap, a determináló kapcsolat kettős rombusz, és nyíl mutat a tulajdonos felé (3a. ábra).
 
 Az ER-modellben **nincs idegen kulcs**: a gyenge egyedhalmaz attribútumai közé nem vesszük fel a tulajdonos kulcsát, az azonosítást a determináló kapcsolat adja. Az idegen kulcs csak a relációs sémákra való leképezéskor jelenik meg.
 
@@ -781,13 +820,15 @@ Az ER-modellben **nincs idegen kulcs**: a gyenge egyedhalmaz attribútumai köz�
 
 <Block id="adatbazisok-er-modell-bekezdes-04">
 
-**Specializáció**: egy egyedhalmaz minden eleme rendelkezik egy másik, általánosabb egyedhalmaz attribútumaival, és ezeken kívül továbbiakkal is. Ezt a viszonyt az **isa** („is a”) kapcsolat írja le. A tankönyvi példában a PILÓTA isa SZEMÉLYZET: a pilóta örökli a kódszámot, a beosztást, a fizetést és a végzettséget, saját attribútuma a repülési engedély száma (rep_eng_száma). Ez a kiterjesztett (EER) jelölés része. Az isa kapcsolat az objektumorientált modellekben kap kitüntetett szerepet.
+**Specializáció**: egy egyedhalmaz minden eleme rendelkezik egy másik, általánosabb egyedhalmaz attribútumaival, és ezeken kívül továbbiakkal is. Ezt a viszonyt az **isa** („is a”) kapcsolat írja le. A tankönyvi példában a PILÓTA isa SZEMÉLYZET: a pilóta örökli a kódszámot, a beosztást, a fizetést és a végzettséget, saját attribútuma a repülési engedély száma (rep_eng_száma). A diagramon az isa háromszög, nyila az általánosabb egyedhalmaz (SZEMÉLYZET) felé mutat. Az isa kapcsolat az objektumorientált modellekben kap kitüntetett szerepet.
+
+A specializáció és a gyenge egyedhalmaz a determináló kapcsolattal együtt a **kiterjesztett ER-modell** (EER, Extended ER) elemkészletébe tartozik. Az EER-diagramok azért jöttek létre, hogy a gyakorlatban felmerülő, különböző jelentésű kapcsolatokat meg lehessen különböztetni.
 
 **Kitekintés.** A nemzetközi EER-irodalom a specializációt két szempontból is jellemzi: a lefedés teljes vagy részleges (minden általános egyed tartozik-e altípusba), illetve diszjunkt vagy átfedő (egy egyed legfeljebb egy vagy több altípusba tartozhat). Ugyanez az isa viszony alulról is felépíthető: <Term name="Általánosítás" variant="highlight">általánosításkor</Term> közös tulajdonságú egyedhalmazokból emeljük ki a szupertípust. A tankönyv ezeket nem tárgyalja.
 
 </Block>
 
-<ExamExample title="Általánosítás két külön kiinduló egyedtípusból">
+<ExamExample title="Kitekintés: általánosítás két külön kiinduló egyedtípusból">
 
 Egy kölcsönzőnél a Laptop és a Projektor típushoz azonos leltári azonosító, gyártó és beszerzési év tartozik. A laptopnak akkumulátorkapacitása, a projektornak fényereje van. Később egyéb eszközfajták is szerepelnek a rendszerben. Milyen közös egyedtípust alakítanál ki, milyen tulajdonságokat emelnél oda, és milyen a lefedés?
 
@@ -799,25 +840,45 @@ Az Eszköz szupertípushoz tartozik a leltári azonosító, gyártó és beszerz
 
 </ExamExample>
 
-<Callout kind="definition" title="Mikor elég a szék sorszáma?">
+<Callout kind="definition" title="Mikor elég a félév és az előadó?">
 
-A szék sorszáma <Term name="Parciális kulcs" variant="underline">parciális kulcs</Term>. Tippeld meg, hogy két külön teremben létezhet-e egyaránt 7-es szék. A válaszhoz az ábrán keresd meg, melyik egyedtípus egyetlen példányához tartozik egy szék.
+A KURZUS félév és előadó attribútuma aláhúzott, mégsem kulcs. Tippeld meg, vezethet-e Gipsz Jakab ugyanabban a félévben két kurzust. A válaszhoz a 3a. ábrán keresd meg, melyik egyedhalmaz kulcsa egészíti ki a kurzus azonosítását.
 
 </Callout>
 
-<Figure assetId="adatbazisok-er-specializacio-gyenge-egyed" caption="3b. ábra. Specializáció (SZEMÉLY – HALLGATÓ, OKTATÓ) és a SZÉK gyenge egyedhalmaz a TEREM-hez tartozó determináló kapcsolattal. A specializáció részleges, egy személy egyszerre lehet hallgató és oktató. Saját ábra." />
+<Block id="adatbazisok-er-modell-jolformaltsag">
+
+**Mikor hibás egy ER-diagram?** A tankönyvi jelölésből a következő szabályok adódnak.
+
+1. Egy kapcsolattípus egyedtípusok névvel ellátott sorozata, ezért a rombusz élei csak egyedhalmazokhoz (téglalapokhoz) futnak. Két egyedhalmazt nem köt össze közvetlen él (az isa háromszögön kívül), és kapcsolatot nem köthetünk kapcsolathoz.
+2. Ugyanaz az egyedhalmaz többször is részt vehet egy kapcsolatban (TESTVÉRE: EMBER, EMBER).
+3. Az attribútum (ellipszis) egyetlen egyedhalmazhoz vagy egyetlen kapcsolathoz tartozik.
+4. Minden (nem gyenge) egyedhalmaznak van kulcsa, a kulcsattribútumok aláhúzottak.
+5. A gyenge egyedhalmazhoz (kettős téglalap) mindig tartozik determináló kapcsolat (kettős rombusz). Ez több-egy, a nyíl a tulajdonos felé mutat. Több-több determináló kapcsolat hibás.
+6. Az isa háromszög nyila a specializált egyedhalmazból az általánosabb felé mutat.
+
+</Block>
 
 ### Kidolgozott példa
 
 <Block id="adatbazisok-er-modell-bekezdes-06">
 
-Egy terembe több foglalás kerülhet, de minden foglalás pontosan egy teremre és egy tagra vonatkozik. A tag terem nélkül is létezhet. Adott terem és nap csak egyszer foglalható. Ha a foglalás saját azonosítót és állapotot kap, érdemes egyedként modellezni. A foglalás → terem és foglalás → tag irányban pontosan egy cél kötelező. A terem → foglalás és tag → foglalás irányban 0..N. A (terem, nap) összetett egyediség további üzleti szabály, amelyet külön feljegyzünk. Ha a foglalást egyszerű tag–terem kapcsolatként vennénk fel csak egy nappal mint kapcsolat-attribútummal, ugyanaz a tag–terem pár több külön napon is szerepelhetne, amit a szokásos bináris kapcsolathalmaz egy párra adott egy kapcsolatelőfordulása nem fejez ki.
+Olvassuk ki a Nekeresd-példa leírásából a modell elemeit.
+
+1. **Egyedhalmazok és kulcsok.** A kirendeltséget a kódszáma, a dolgozót a kódja egyértelműen azonosítja, ezért KIRENDELTSÉG kulcsa a k_kód, ALKALMAZOTT kulcsa az a_kód.
+2. **Kapcsolat és funkcionalitás.** Egy kirendeltségen többen dolgoznak, egy alkalmazott egy évben egyetlen kirendeltségnél. A DOLGOZIK tehát egy évre nézve több-egy az ALKALMAZOTT → KIRENDELTSÉG irányban, a pontosabb diagramon a nyíl a KIRENDELTSÉG felé mutatna.
+3. **Kapcsolat attribútuma.** A dátum (év) a kirendeltség–alkalmazott párhoz tartozik, ezért a DOLGOZIK attribútuma.
+
+Ugyanígy a 3a. ábra két EER-példája:
+
+- A PILÓTA isa SZEMÉLYZET: a pilóta a kódszám, beosztás, fizetés, végzettség attribútumokat örökli, csak a rep_eng_száma a sajátja. A kulcs (kódszám) is öröklődik.
+- A KURZUS gyenge egyedhalmaz: a TÁRGY a tulajdonosa, az INDUL a determináló kapcsolata. Egy kurzust a tárgykód, a félév és az előadó együtt azonosít.
 
 </Block>
 
 <Block id="adatbazisok-er-modell-bekezdes-07">
 
-Háromszereplős példában az (oktató, tárgy, félév) hármas egyetlen oktatási hozzárendelés lehet. Ha három bináris kapcsolatra bontjuk a hármasokat, visszaillesztéskor előállhat olyan kombináció is, amelyet senki nem rögzített. A tárolási döntéshez vizsgáld, hogy a szabály magára a teljes hármasra vonatkozik-e.
+**Kitekintés.** A tankönyv ternáris kapcsolata az ALÁÍR: EMBER, CÉG, SZERZŐDÉS. Azt, hogy egy ternáris kapcsolat felbontható-e binárisokra, a tankönyv nem tárgyalja. Háromszereplős példában az (oktató, tárgy, félév) hármas egyetlen oktatási hozzárendelés lehet. Ha három bináris kapcsolatra bontjuk a hármasokat, visszaillesztéskor előállhat olyan kombináció is, amelyet senki nem rögzített. A tárolási döntéshez vizsgáld, hogy a szabály magára a teljes hármasra vonatkozik-e.
 
 </Block>
 
@@ -831,19 +892,23 @@ A téves bináris felbontás konkrét ellenpéldája. Jelöljük az oktatókat O
 
 <Block id="adatbazisok-er-modell-bovites-01">
 
-Példa. Egy karbantartási esemény pontosan egy géphez tartozik, és egy géphez 0 vagy több esemény tartozhat. Egy eseményt legalább egy szerelő végez, egy szerelőnek lehet nulla eseménye. Az első kapcsolat gép felől (0,N), esemény felől (1,1). A második kapcsolat szerelő felől (0,N), esemény felől (1,N). A második kapcsolat külön tulajdonsága az adott szerelő ráfordított ideje. Az idő egy szerelő és egy esemény párosához tartozik.
+Példa. Egy karbantartási esemény pontosan egy géphez tartozik, egy géphez több esemény tartozhat. Egy eseményt több szerelő is végezhet, egy szerelő több eseményen dolgozhat. Tankönyvi jelöléssel az ESEMÉNY–GÉP kapcsolat több-egy, nyíl a GÉP felé, (N) az esemény, (1) a gép oldalán. A SZERELŐ–ESEMÉNY kapcsolat több-több, nyíl nélkül, (N) és (M) jellel. A második kapcsolat attribútuma az adott szerelő ráfordított ideje, mert az idő egy szerelő és egy esemény párosához tartozik.
+
+**Kitekintés.** Más jegyzetek (min,max) párral a kötelező részvételt is jelölik: ott a gép felől (0,N), az esemény felől (1,1) állna, mert egy géphez nulla esemény is tartozhat, egy eseményhez pontosan egy gép. A tankönyvi diagram a minimumot nem jelöli.
 
 </Block>
 
 <Block id="adatbazisok-er-modell-bovites-02">
 
-A gépet a gépazonosító, az eseményt a gépazonosító és a gépen belüli eseménysorszám együtt különbözteti meg. Ez gyenge egyed. Ha ugyanaz az eseménysorszám két külön gépen szerepel, a két esemény külön egyed. A gép helyadata összetett tulajdonság lehet épület, emelet, helyiség részekkel. A kapcsolattartói telefonszám többértékű lehet, a nyitott események száma levezetett.
+A gépet a gépazonosító, az eseményt a gépazonosító és a gépen belüli eseménysorszám együtt különbözteti meg. Ez gyenge egyed. Ha ugyanaz az eseménysorszám két külön gépen szerepel, a két esemény külön egyed. A GÉP a tulajdonos, az ESEMÉNY–GÉP kapcsolat a determináló kapcsolat, a diagramon kettős téglalappal és kettős rombusszal.
+
+**Kitekintés.** Más EER-jelölések további tulajdonságfajtákat is megkülönböztetnek, ezeket a tankönyv nem tárgyalja. Az összetett tulajdonság részekből áll (a gép helye: épület, emelet, helyiség). A többértékű tulajdonságnak egy egyednél több értéke lehet (több telefonszám). A levezetett tulajdonság más adatokból számítható (a nyitott események száma).
 
 </Block>
 
 <Block id="adatbazisok-er-modell-bovites-03">
 
-**Specializációs ellenpróba.** Ha minden szerelő vagy belső, vagy külső, és egyszerre csak az egyik lehet, a specializáció teljes és diszjunkt. Ha gyakornokok egyik altípusba sem tartoznak, a lefedés részleges. Ha a szerepkör ugyanazon szerelőnél egyszerre többször is érvényes lehet, az átfedést külön modellezd. <SourceLink id="adatbazisok-gajdos-2019">Gajdos, 2019, 39–47. o.</SourceLink>
+**Kitekintés: specializációs ellenpróba.** Ha minden szerelő vagy belső, vagy külső, és egyszerre csak az egyik lehet, a specializáció teljes és diszjunkt. Ha gyakornokok egyik altípusba sem tartoznak, a lefedés részleges. Ha a szerepkör ugyanazon szerelőnél egyszerre többször is érvényes lehet, az átfedést külön modellezd.
 
 </Block>
 
@@ -899,7 +964,7 @@ Csak (a) igaz: a gyenge egyedhalmaz identitását a determináló kapcsolat adja
 
 <Callout kind="warning" title="Gyakori hiba">
 
-Az 1:N jelölésből kötelező részvételt következtetni. A minimumot külön add meg, és olvasd el a kardinalitást mindkét irányban.
+Az 1:N jelölésből kötelező részvételt következtetni. A tankönyvi funkcionalitás csak a felső korlátot (legfeljebb egy vagy több) adja meg. Olvasd el a kardinalitást mindkét irányban, és figyeld, merre mutat a nyíl.
 
 </Callout>
 
@@ -907,11 +972,11 @@ Az 1:N jelölésből kötelező részvételt következtetni. A minimumot külön
 
 <Summary>
 
-Az ER egyedeket, attribútumokat és kapcsolati szabályokat ír le. A gyenge egyed azonosításához tulajdonosi kulcs kell, az altípusok pedig a szupertípus azonosítóját öröklik.
+Az ER egyedeket, attribútumokat és kapcsolattípusokat ír le, műveleteket nem, ezért csak „majdnem-adatmodell”. A funkcionalitást a nyíl az (1) oldal felé mutatja. A gyenge egyed azonosításához a tulajdonos kulcsa kell, a specializált egyedhalmaz az általánosabb attribútumait (a kulcsát is) örökli.
 
 </Summary>
 
-<ExamExample title="Önellenőrzés">
+<ExamExample title="Önellenőrzés (kitekintés)">
 
 Egy dolgozó lehet oktató és kutató is. Lehet egyik sem. Milyen az altípusok lefedése és átfedése?
 
@@ -933,7 +998,7 @@ A lefedés részleges, mert a két altípuson kívüli dolgozó megengedett. A s
 
 <Block id="adatbazisok-er-modell-ternaris-meghatarozas">
 
-Legyen három egyedhalmaz Telephely, Terméktípus és SzállításiMód. Ha egy adott telephely egy adott terméktípushoz legfeljebb egy módot jelölhet ki, a megszorítás két attribútum együtteséből következtet a harmadikra. A telephely és a terméktípus együtt határozza meg a módot. Ehhez a szokásos nyílkonvencióban a nyíl a SzállításiMód felé mutat. Másik irányba rajzolt nyíl másik pár egyediségét kényszeríti ki.
+**Kitekintés.** A tankönyv a nyilat csak bináris kapcsolatokon mutatja be, a ternáris kapcsolat nyila más jegyzetek konvenciója. Legyen három egyedhalmaz Telephely, Terméktípus és SzállításiMód. Ha egy adott telephely egy adott terméktípushoz legfeljebb egy módot jelölhet ki, a megszorítás két egyedhalmaz együtteséből következtet a harmadikra. A telephely és a terméktípus együtt határozza meg a módot. Ehhez ebben a konvencióban a nyíl a SzállításiMód felé mutat, összhangban azzal, hogy a nyíl a „legfeljebb egy” oldal felé mutat. Másik irányba rajzolt nyíl másik pár egyediségét kényszeríti ki.
 
 Egy relációs megvalósításban a `Kijelölés(telephely_id, típus_id, mód_id)` első két oszlopa együtt kulcs, a három oszlop rendre idegen kulcs. A választott párból legfeljebb egy sor lehet. Ha **minden** megengedett párhoz kötelező a kijelölés, ezt külön lefedettségi feltételként kell érvényesíteni. Három külön bináris kapcsolat az összetartozó hármasokat általában nem tudja visszaállítani.
 
@@ -991,7 +1056,7 @@ P igaz (egyblokkos vödrök és memóriában tartott katalógus mellett), Q hami
 
 <ExamExample title="ER-kulcs">
 
-Az EMBER(név, szül_dátum, anyja_neve, személyi_szám) egyedhalmaznak hány kulcsa van a tankönyvi példa szerint, és miért van minden egyedhalmaznak legalább egy kulcsa?
+Az EMBER(név, szül_dátum, anyja_neve, szeme_színe, személyi_szám) egyedhalmaznak hány kulcsa van a tankönyvi példa szerint, és miért van minden egyedhalmaznak legalább egy kulcsa?
 
 <Reveal title="Megoldás">
 
