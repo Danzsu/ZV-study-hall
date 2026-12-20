@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="833" height="334" viewBox="0 0 833 334">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="833" height="334" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24.6" y="24" width="274.9" height="48.8" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="162.1" y="55.8" font-size="21" text-anchor="middle">ritka index 1</text>
+<rect x="24.6" y="135.4" width="274.9" height="48.6" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="162.1" y="167" font-size="21" text-anchor="middle">sűrű index 1</text>
+<rect x="533.8" y="24" width="274.9" height="48.8" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="671.2" y="55.8" font-size="21" text-anchor="middle">ritka index <tspan font-style="italic">n</tspan></text>
+<rect x="533.8" y="135.4" width="274.9" height="48.6" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="671.2" y="167" font-size="21" text-anchor="middle">sűrű index <tspan font-style="italic">n</tspan></text>
+<rect x="267.2" y="260.8" width="274.6" height="49" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="404.5" y="292.6" font-size="21" text-anchor="middle">adatállomány</text>
+<text x="417.3" y="63" font-size="21" text-anchor="middle">. . .</text>
+<text x="417.3" y="175" font-size="21" text-anchor="middle">. . .</text>
+<line x1="85.8" y1="72.8" x2="52.8" y2="135.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="158.1" y1="72.8" x2="151.4" y2="135.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="229.1" y1="72.8" x2="254.1" y2="135.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="585.3" y1="72.8" x2="573.4" y2="135.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="669.4" y1="72.8" x2="667.8" y2="135.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="752" y1="72.8" x2="767.7" y2="135.4" stroke="#1F3146" stroke-width="2"/>
+<line x1="54.4" y1="184" x2="285.8" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="139.5" y1="184" x2="350.1" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="229.1" y1="184" x2="470.7" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="285.4" y1="184" x2="527.4" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="554.9" y1="184" x2="289.6" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="623.4" y1="184" x2="364.5" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="729.6" y1="184" x2="465.6" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+<line x1="788.8" y1="184" x2="524.8" y2="260.8" stroke="#1F3146" stroke-width="2"/>
+</g>
+</svg>

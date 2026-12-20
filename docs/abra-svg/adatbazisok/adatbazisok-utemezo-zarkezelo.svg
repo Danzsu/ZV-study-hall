@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="905" height="476" viewBox="0 0 905 476">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="905" height="476" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M108.2,52 V118 A71.2,15 0 0 0 250.8,118 V52" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="179.5" cy="52" rx="71.2" ry="15" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="178" y="161.6" font-size="23" text-anchor="middle">zártáblázat</text>
+<line x1="263.5" y1="85.8" x2="355.8" y2="85.8" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<rect x="368.5" y="38.5" width="229.5" height="94.5" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="483.2" y="93.3" font-size="23" text-anchor="middle">zármenedzser</text>
+<line x1="473.5" y1="149.5" x2="473.5" y2="239.5" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" marker-start="url(#o)"/>
+<text x="509.5" y="179.6" font-size="23">zárkérések</text>
+<text x="509.5" y="226.1" font-size="23">zárelhelyezés v. zárelutasítás</text>
+<rect x="368.5" y="254.5" width="229.5" height="105" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="483.2" y="314.6" font-size="23" text-anchor="middle">ütemező</text>
+<line x1="277" y1="252.2" x2="358" y2="275.5" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="269.5" y1="308.5" x2="358" y2="308.5" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="277" y1="352" x2="358" y2="340.8" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="175.8" y="316.8" font-size="23" text-anchor="middle">kérések</text>
+<line x1="610.8" y1="307" x2="682" y2="307" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="781" y="298.1" font-size="23" text-anchor="middle">engedélyezett</text>
+<text x="781" y="335.6" font-size="23" text-anchor="middle">műveletek</text>
+<path d="M477.2,385.8 L477.2,427 L316.8,427" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="153.2" y="403.1" font-size="23" text-anchor="middle">várakoztatás vagy</text>
+<text x="153.2" y="440.6" font-size="23" text-anchor="middle">abort</text>
+</g>
+</svg>

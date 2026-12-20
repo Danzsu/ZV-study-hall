@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1041" height="444" viewBox="0 0 1041 444">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="1041" height="444" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M247,69.7L247,34.5" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M31.5,70.3L402.9,70.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,105L247,69.7" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,140.2L247,105" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,175.4L247,140.2" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,210.6L247,175.4" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,245.9L247,210.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,281.1L247,245.9" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,316.3L247,281.1" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,351.6L247,316.3" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,386.8L247,351.6" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<path d="M247,422L247,386.8" fill="none" stroke="#1F3146" stroke-width="2.0" stroke-linejoin="miter"/>
+<text x="139" y="59.2" font-size="28.4" text-anchor="middle" xml:space="preserve">tranzakció</text>
+<text x="325.2" y="59.2" font-size="28.4" text-anchor="middle" xml:space="preserve">napló</text>
+<text x="263" y="94.4" font-size="28.4" xml:space="preserve">(<tspan font-style="italic">T</tspan>, begin)</text>
+<text x="501.6" y="129.6" font-size="28.4" xml:space="preserve">Ha itt jön a rendszerhiba, akkor a</text>
+<text x="501.6" y="164.9" font-size="28.4" xml:space="preserve">helyreállítás során<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan> és<tspan font-style="italic"> </tspan><tspan font-style="italic">B</tspan> értéke</text>
+<text x="501.6" y="200.1" font-size="28.4" xml:space="preserve">változatlan marad.</text>
+<text x="47" y="129.6" font-size="28.4" xml:space="preserve">LOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<text x="47" y="164.9" font-size="28.4" xml:space="preserve">LOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">B</tspan></text>
+<text x="263" y="200.1" font-size="28.4" xml:space="preserve">(<tspan font-style="italic">T</tspan>,<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan>,<tspan font-style="italic"> </tspan><tspan font-style="italic">v</tspan>)</text>
+<text x="263" y="235.3" font-size="28.4" xml:space="preserve">(<tspan font-style="italic">T</tspan>,<tspan font-style="italic"> </tspan><tspan font-style="italic">B</tspan>,<tspan font-style="italic"> </tspan><tspan font-style="italic">w</tspan>)</text>
+<text x="263" y="270.5" font-size="28.4" xml:space="preserve">(<tspan font-style="italic">T</tspan>, commit)</text>
+<text x="442.1" y="270.5" font-size="28.4" xml:space="preserve"><tspan font-style="italic">←</tspan></text>
+<text x="501.6" y="270.5" font-size="28.4" xml:space="preserve">Ezen a ponton a napló stabil tárba</text>
+<text x="501.6" y="305.8" font-size="28.4" xml:space="preserve">írandó. Ha ezután jön a rendszerhiba,</text>
+<text x="501.6" y="341" font-size="28.4" xml:space="preserve">akkor később a tranzakció már bármikor</text>
+<text x="501.6" y="376.2" font-size="28.4" xml:space="preserve">helyreállítható.</text>
+<text x="47" y="305.8" font-size="28.4" xml:space="preserve">WRITE<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<text x="47" y="341" font-size="28.4" xml:space="preserve">WRITE<tspan font-style="italic"> </tspan><tspan font-style="italic">B</tspan></text>
+<text x="47" y="376.2" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">A</tspan></text>
+<text x="47" y="411.4" font-size="28.4" xml:space="preserve">UNLOCK<tspan font-style="italic"> </tspan><tspan font-style="italic">B</tspan></text>
+<path d="M443.9,65.6 Q451.7,65.6 451.7,73.6 V145.3 Q451.7,153.3 459.5,153.3 Q451.7,153.3 451.7,161.3 V233.1 Q451.7,241.1 443.9,241.1" fill="none" stroke="#1F3146" stroke-width="2.2"/>
+</g>
+</svg>

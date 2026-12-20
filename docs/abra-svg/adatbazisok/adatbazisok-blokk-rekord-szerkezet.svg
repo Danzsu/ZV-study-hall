@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="570" viewBox="0 0 984 570">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ob" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.4,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="oB" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="26" markerHeight="26" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.6 L9.4,5 L1,8.4" fill="none" stroke="#1F3146" stroke-width="0.95"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="984" height="570" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="80.2" y="24" width="42.5" height="98.9" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="122.6" y="24" width="98.6" height="98.9" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="172" y="80.8" font-size="21" text-anchor="middle">rec 1</text>
+<rect x="221.3" y="24" width="98.9" height="98.9" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="270.7" y="80.8" font-size="21" text-anchor="middle">rec 2</text>
+<rect x="320.2" y="24" width="395.3" height="98.9" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="482" y="80.8" font-size="21" text-anchor="middle">.</text>
+<text x="517.8" y="80.8" font-size="21" text-anchor="middle">.</text>
+<text x="553.6" y="80.8" font-size="21" text-anchor="middle">.</text>
+<rect x="715.4" y="24" width="98.6" height="98.9" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="764.8" y="80.8" font-size="21" text-anchor="middle">rec N</text>
+<rect x="814.1" y="24" width="42.5" height="98.9" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="101.4" y="73.4" font-size="21" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 101.4 73.4)">header</text>
+<path d="M129.1,165.4 L102.7,165.4 L102.7,122.9" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<path d="M799,162.5 L836.6,162.5 L836.6,122.9" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="137.3" y="172.7" font-size="21">pointerek,</text>
+<text x="137.3" y="201.6" font-size="21">foglalt/szabad bitek</text>
+<text x="137.3" y="230.5" font-size="21">stb.</text>
+<text x="782.4" y="172.2" font-size="21" text-anchor="end">maradék hely</text>
+<text x="468.4" y="282.1" font-size="21" text-anchor="middle">3.1. ábra. Egy blokk szerkezete</text>
+<rect x="24" y="334.8" width="42.7" height="99.4" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="66.7" y="334.8" width="99.4" height="99.4" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="116.4" y="391.8" font-size="21" text-anchor="middle">mező 1</text>
+<rect x="166.1" y="334.8" width="137" height="99.4" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="234.6" y="391.8" font-size="21" text-anchor="middle">mező 2</text>
+<rect x="303.1" y="334.8" width="99.6" height="99.4" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="352.9" y="391.8" font-size="21" text-anchor="middle">mező 3</text>
+<rect x="402.7" y="334.8" width="397.9" height="99.4" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="565.7" y="391.8" font-size="21" text-anchor="middle">.</text>
+<text x="601.7" y="391.8" font-size="21" text-anchor="middle">.</text>
+<text x="637.7" y="391.8" font-size="21" text-anchor="middle">.</text>
+<rect x="800.6" y="334.8" width="159.8" height="99.4" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="880.6" y="391.8" font-size="21" text-anchor="middle">mező M</text>
+<text x="45.4" y="384.5" font-size="21" text-anchor="middle" dominant-baseline="central" transform="rotate(-90 45.4 384.5)">header</text>
+<path d="M73.4,475.4 L46.8,475.4 L46.8,434.2" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="81.6" y="482.8" font-size="21">törölt bit stb.</text>
+<text x="492.2" y="541.8" font-size="21" text-anchor="middle">3.2. ábra. Egy adatrekord szerkezete</text>
+</g>
+</svg>
