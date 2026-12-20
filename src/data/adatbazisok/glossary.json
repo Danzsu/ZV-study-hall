@@ -590,16 +590,6 @@
   "also": []
  },
  {
-  "id": "parcialis-kulcs",
-  "term": "Parciális kulcs",
-  "definition": "A gyenge egyedeket azonos tulajdonoson belül megkülönböztető attribútum vagy attribútumhalmaz.",
-  "topic": "modellek",
-  "n": "01",
-  "topicTitle": "Adatmodell, tárolás és fogalmi tervezés",
-  "anchor": "gyenge-egyed-és-specializáció",
-  "also": []
- },
- {
   "id": "patt",
   "term": "Patt",
   "definition": "Holtpont: tranzakciók kölcsönösen olyan adategységre várnak, amelyen a másik tart zárat.",
@@ -1002,11 +992,11 @@
  {
   "id": "osszetett-kulcs",
   "term": "Összetett kulcs",
-  "definition": "Több attribútumból álló kulcs.",
+  "definition": "Több attribútumból álló kulcs. Az egyetlen attribútumból álló kulcs egyszerű kulcs.",
   "topic": "relaciok",
   "n": "02",
   "topicTitle": "Relációk, sématervezés és normálformák",
-  "anchor": "kidolgozott-példa-1",
+  "anchor": "függések-és-anomáliák",
   "also": []
  },
  {

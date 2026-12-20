@@ -14,16 +14,21 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 
 | Fogalom | Definíció |
 | --- | --- |
-| Adat, információ, tudás | Az adat tények, fogalmak formalizált ábrázolása. Az információ az adat értelmezése, a tudás az információk összefüggő rendszere. |
-| Adatbázis | Valamely jól meghatározott tárgykörre vonatkozó, egymással összefüggő adatok összessége. |
-| Adatbázis-kezelő rendszer (DBMS) | Az adatbázist kezelő szoftver. Fő feladatai az adatok tárolása, lekérdezése és módosítása, valamint a járulékos feladatok. |
+| Adat, információ, tudás | Az adat a világ értelmezhető, de nem értelmezett része (például „38”). Az információ értelmezett adat (38-as cipőméret). A tudás kontextusba helyezett információ (a vevőnek 38-as a lába). |
+| Adatbázis | A valós világ egy részhalmazának leírásához használt adatok összefüggő, rendszerezett halmaza. Adatbázis (DB) alatt általában csak a fizikai adatbázist értjük. |
+| Adatbázis-kezelő rendszer (DBMS) | Az a hardver–szoftver rendszer, amely egy vagy több személy számára magas szinten teszi lehetővé az adatbázis adatainak olvasását vagy módosítását. Jellemzői: nagy adatmennyiség, gazdag struktúra, hosszú életciklus. |
 | Séma | Az adatbázis szerkezetének leírása. A DDL-lel (adatdefiníciós nyelv) adjuk meg, a DML-lel (adatmanipulációs nyelv) kezeljük az adatokat. |
 | Adatszótár | A metaadatokat (sémák, kényszerek, jogosultságok) tároló katalógus. |
 | Háromrétegű architektúra | Nézetek (külső sémák), fogalmi adatbázis és fizikai adatbázis. |
 | Fizikai adatfüggetlenség | A fizikai adatbázis megváltoztatható a fogalmi adatbázis és az alkalmazások módosítása nélkül. |
 | Logikai adatfüggetlenség | A fogalmi adatbázis megváltoztatható a nézetek és az alkalmazások módosítása nélkül. Nem teljesül minden esetben. |
 | Járulékos feladatok | Adatvédelem (jogosultságok, illetéktelen hozzáférés ellen), adatbiztonság (naplózás, mentés, kettőzés), integritás (formai, referenciális, strukturális kényszerek), szinkronitás (tranzakciókezelés). |
-| Adatbázis-adminisztrátor (DBA) | Az adatbázis tervezéséért, üzemeltetéséért, a jogosultságok és a mentések kezeléséért felelős szerep. |
+| Adatbázis-adminisztrátor (DBA) | Az adatbázis felett gyakorlatilag korlátlan jogú szakember. Kitüntetett, csak általa végezhető tevékenységei például: generálás, jogosultságok karbantartása, szerkezetmódosítás, mentés-visszaállítás. A mentést bárki elvégezheti, a visszaállítás viszont nagy körültekintést igényel. |
+| Adatbázis-alkalmazás | A DBMS szolgáltatásait használó program. |
+| Metaadat | Adat az adatról. Fajtái: strukturális (például a séma), üzemeltetési (például a legutóbbi mentés ideje) és szemantikai (üzleti értelmezés). |
+| Strukturált, szemistrukturált, nem strukturált adat | Strukturált: előre meghatározott szerkezethez kötött, a szerkezet megfelel az értelmezésnek. Szemistrukturált: kevésbé kötött szerkezetű, a szerkezet nem kapcsolódik szorosan az értelmezéshez (XML, JSON). Nem strukturált: nincs rögzített szerkezete, a szemantika és a tárolás teljesen elválik (videó). |
+| Rétegmodell | A problémát egymásra épülő, egymással csak minél kisebb felületen (interfészen) érintkező rétegekre bontó felépítési elv. Az adatbázis-kezelőknél 3 és 7 rétegű modell is létezik. |
+| Sémafordító, lekérdezésfeldolgozó, adatbázis-menedzser, állománykezelő | A DBMS részei (1.1. ábra). A sémafordító a DDL-ben megadott sémát fordítja le. A lekérdezésfeldolgozó a lekérdezéseket alakítja az adatbázis-menedzser számára értelmezhető formára, és optimalizál. Az adatbázis-menedzser a lefordított séma alapján kiszolgálja a kéréseket, és ellátja a járulékos feladatokat. Az állománykezelő a fizikai adatbázishoz biztosít hozzáférést. |
 
 ## 2. Fizikai adatszervezés
 
@@ -35,23 +40,32 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Heap | Rendezetlen állomány. Kulcs szerinti keresés átlagosan $(b_r+1)/2$, sikertelen keresés $b_r$ blokkművelet. |
 | Vödrös hash | A $h(K)$ érték a B vödör egyikét jelöli ki. Egyenletes eloszlásnál átlagosan az állomány $1/(2B)$-ed részét olvassuk. Intervallumkeresést nem támogat. |
 | Vödörkatalógus | A B vödör első blokkjára mutató B mutató, mérete $B\cdot p$ bájt. |
-| Ritka index | Rendezett adatállomány minden blokkjához egy (kulcs, blokkcím) bejegyzés. Az indexblokkok száma $b_{ri}=\lceil b_r/f_{ri}\rceil$. |
+| Ritka index | Adatrekordok egy csoportjához (tipikusan egy blokkhoz) tartozik indexrekord, a blokk címével és a legkisebb (vagy a legnagyobb) kulcsával. Az adatállomány rendezett (egy kulcsintervallum rekordjai egy blokkban vannak), blokkon belül a rekordok szabadok. Az indexblokkok száma $b_{ri}=\lceil b_r/f_{ri}\rceil$. |
 | Sűrű index | Minden adatrekordhoz egy indexbejegyzés. Önmagában nem állományszervezési módszer, ritka indexszel vagy más szervezéssel együtt használjuk. |
 | B*-fa | Többszintű ritka index, amelynek minden levele azonos mélységű. Elágazás $f_i=\lfloor(b+k)/(k+p)\rfloor$, magasság $HT=\lceil\log_{f_i}b_r\rceil$, egyenlőségi keresés $HT+1$ blokkművelet. |
-| Invertálás | Nem kulcs attribútumra épített index, egy értékhez az összes rekord címét adja. A mutató lehet fizikai vagy logikai (kulcsérték). |
+| Invertált állomány | Nem kulcsmezőre (egyediséget nem biztosító mezőre) épített indexállomány. Mutatói fizikaiak (adatblokkra, illetve a sűrű index rekordjára) vagy logikaiak (kulcsérték). |
 | Particionált hash | Több attribútum hash-értékeinek összefűzéséből képzett vödörcím, többkulcsos kereséshez. |
+| DRDB, IMDB | Diszkrezidens adatbázis: az adatok háttértáron (mágneslemezen) vannak, a költséget a blokkműveletek adják. Memóriarezidens adatbázis: a teljes adatbázis az operatív tárban van. |
+| Soros és közvetlen hozzáférés | Soros hozzáférésnél az adatok csak a tárolási sorrendben, egymás után érhetők el (mágnesszalag). Közvetlen (direkt) hozzáférésnél a keresett adategység a címe vagy számított helye alapján közvetlenül elérhető (mágneslemez). |
+| Rekordelérési idő | Egy rekord megtalálásához és operatív tárba olvasásához szükséges idő, minimális, maximális és átlagos értékkel. |
+| Fizikai segédstruktúra | A tárolás mellett létrehozott kiegészítő adatszerkezet (index, hash-katalógus), amely a rekordelérést gyorsítja. |
+| Elsődleges és másodlagos index | Az elsődleges index szerint a rekordok a fizikai tárolási sorrendjükben érhetők el, minden más index másodlagos. |
 
 ## 3. ER-modell
 
 | Fogalom | Definíció |
 | --- | --- |
-| Adatmodell | Az adatok szerkezetének, a rajtuk értelmezett műveleteknek és a kényszereknek a leírása. Az ER a tankönyv szerint „majdnem adatmodell”, mert műveleteket nem definiál. |
+| Adatmodell | Két részből áll: formalizált jelölésrendszer az adatok és kapcsolataik leírására, valamint az adatokon értelmezett műveletek. Az ER a tankönyv szerint „majdnem-adatmodell”, mert műveleteket nem definiál. |
 | Egyed, egyedhalmaz | Az egyed a valóság megkülönböztethető dolga, az egyedhalmaz azonos tulajdonságtípusú egyedek összessége. |
 | Tulajdonság (attribútum) | Az egyed jellemzője. A kulcs az egyedet egyértelműen azonosító tulajdonság(halmaz), aláhúzással jelöljük. |
-| Kapcsolat, kapcsolathalmaz | Egyedek közötti viszony. A kapcsolathalmaz egyedhalmazonként pontosan egy egyedet köt össze egy kapcsolatban. A kapcsolatnak is lehet tulajdonsága. |
+| Kapcsolat, kapcsolattípus | A kapcsolat entitások névvel ellátott viszonya. A kapcsolattípus entitástípusok névvel ellátott sorozata (DOLGOZIK: EMBER, CÉG). Egy kapcsolat(példány) minden résztvevő egyedhalmazból pontosan egy egyedet köt össze. A kapcsolatnak is lehet attribútuma. |
 | Funkcionalitás | Bináris kapcsolatnál 1:1, N:1 vagy N:M. Több-több kapcsolat A és B között legfeljebb $|A|\cdot|B|$ elemű. |
 | Gyenge egyedhalmaz | Saját tulajdonságai nem azonosítják, csak a determináló kapcsolaton át elért tulajdonos egyedhalmaz kulcsával együtt. Dupla téglalap, a determináló kapcsolat dupla rombusz. |
 | Specializáció (isa) | Az egyedhalmaz minden eleme az általánosabb egyedhalmaz tulajdonságaival és továbbiakkal rendelkezik. |
+| Kapcsolat fokszáma | A kapcsolatban részt vevő egyedhalmazok száma (bináris, ternáris). |
+| Funkcionalitás jelölése | Az ER-diagramon az élekre írt (1), (N), (M) jel mellett a nyíl abba az egyedhalmazba mutat, amelyből a másik oldal egy példányához legfeljebb egy tartozik. Egy-egy: mindkét oldalon nyíl, több-egy: csak az „egy” oldalon, több-több: nincs nyíl. |
+| Kiterjesztett ER (EER) | Az ER-diagram kiterjesztései, amelyek a különböző jelentésű kapcsolatokat megkülönböztetik. Ilyen az isa (specializáció) és a gyenge egyedhalmaz a determináló kapcsolattal. |
+| Determináló kapcsolat | A gyenge egyedhalmazt a tulajdonos egyedhalmazához kötő több-egy kapcsolat. Kettős rombusz, nyíl a tulajdonos felé. |
 
 ## 4. Relációs modell és relációalgebra
 
@@ -61,12 +75,13 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Relációs séma | $R(A_1,\dots,A_n)$: a reláció neve és attribútumai. Az adatbázisséma a relációs sémák összessége. |
 | Szuperkulcs, kulcs | Szuperkulcs, amelytől minden attribútum funkcionálisan függ. A kulcs minimális szuperkulcs. |
 | Elsődleges kulcs, kulcsjelölt | A kiválasztott kulcs az elsődleges, a tankönyvben a többi kulcs a kulcsjelölt. A nemzetközi irodalomban minden kulcs kulcsjelölt. |
-| Idegen kulcs | Másik reláció kulcsára hivatkozó attribútum(halmaz). |
+| Idegen kulcs | Ha $D\subseteq R\cap R'$ az $R'\ne R$ séma kulcsa, D az R sémában idegen kulcs. A tankönyv kétszeres aláhúzással jelöli, ha az adott sémában nem kulcsattribútum. |
 | Alapműveletek | Unió, különbség, Descartes-szorzat, vetítés, szelekció. A metszet, az illesztések és a hányados ezekből származtatható. |
 | Természetes illesztés | Az azonos nevű attribútumok egyezése szerinti illesztés, a közös attribútumok egyszer szerepelnek. |
 | Θ-illesztés | $r\bowtie_\Theta s=\sigma_\Theta(r\times s)$. |
 | Hányados | $r\div s$ a legnagyobb olyan reláció, amelyre $(r\div s)\times s\subseteq r$. |
-| Relációs teljesség | Egy nyelv relációsan teljes, ha minden relációalgebrai lekérdezés kifejezhető benne. |
+| Relációs teljesség | Egy nyelv relációsan teljes, ha mindaz lekérdezhető vele, ami a relációs algebrával, illetve a vele egyenlő kifejezőerejű biztonságos sor- és oszlopkalkulussal. |
+| Külső illesztés | A pár nélküli sorokat is megtartja NULL-kiegészítéssel: a bal oldali a bal, a jobb oldali a jobb, a teljes mindkét reláció pár nélküli sorait. |
 
 ## 5. Sématervezés ER-diagramból
 
@@ -76,6 +91,7 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Kapcsolat leképezése | A kapcsolatból reláció lesz, attribútumai a résztvevő egyedhalmazok kulcsai és a kapcsolat saját tulajdonságai. |
 | N:1 kapcsolat összevonása | Az „N” oldali egyedhalmaz relációjába tehető a másik oldal kulcsa idegen kulcsként, így külön kapcsolatreláció nem kell. |
 | Gyenge egyedhalmaz leképezése | A reláció kulcsa a tulajdonos kulcsa és a gyenge egyedhalmaz saját azonosító tulajdonságai együtt. |
+| Specializáció leképezése | Az általános és a specializált egyedhalmaz is saját sémát kap, a specializált séma az általános egyedhalmaz attribútumait is tartalmazza. |
 
 ## 6. Funkcionális függések és normálformák
 
@@ -85,24 +101,33 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Érdemi és eseti függés | Az érdemi a séma minden megengedett relációjában, az eseti csak egy adott relációban teljesül. |
 | Triviális függés | $X\to Y$, ahol $Y\subseteq X$. |
 | Teljes és részleges függés | Teljes, ha X egyetlen valódi részhalmazától sem függ Y. |
-| Tranzitív függés | $X\to Z$ tranzitív, ha $X\to Y$, $Y\to Z$, de $Y\to X$ nem teljesül. |
+| Tranzitív függés | Az A attribútum tranzitívan függ X-től, ha van olyan $Y\subset R$, hogy $X\to Y$, $Y\not\to X$, $Y\to A$ és $A\notin Y$. |
 | Elsődleges és másodlagos attribútum | Elsődleges, ha legalább egy kulcsnak eleme, egyébként másodlagos. |
-| Armstrong-axiómák | Reflexivitás, bővíthetőség, tranzitivitás. Belőlük az egyesítési, a felbontási és a pszeudotranzitivitási szabály is levezethető. |
+| Armstrong-axiómák | Reflexivitás, tranzitivitás, bővíthetőség. Belőlük az egyesítési, a pszeudotranzitivitási és a dekompozíciós (felbontási) szabály is levezethető. |
 | Lezárt | $X^+$ az X-től F szerint függő attribútumok halmaza, $F^+$ az F-ből levezethető függések halmaza. |
 | Anomáliák | Redundancia miatt módosítási, beszúrási és törlési anomália léphet fel. |
 | 1NF | Az attribútumok értéke elemi. |
 | 2NF | 1NF, és minden másodlagos attribútum teljesen függ minden kulcstól. Ha minden kulcs egyszerű, a séma 2NF. |
 | 3NF | 1NF, és nincs kulcstól tranzitívan függő másodlagos attribútum. Ekvivalensen: minden nemtriviális $X\to A$ esetén X szuperkulcs vagy A elsődleges. |
 | BCNF | Minden nemtriviális $X\to A$ esetén X szuperkulcs. Minden BCNF séma 3NF. |
+| Univerzális séma | Egyetlen séma, amely a rendszer összes attribútumát tartalmazza. Kényelmes, de redundáns. |
+| Redundáns reláció | Valamely attribútum értéke a reláció más attribútumainak értékéből ismert következtetési szabállyal kikövetkeztethető. |
+| Implikáció | $A\to B = \neg A\vee B$. A funkcionális függés definíciója ilyen implikáció a sorpárokra. |
+| Egyszerű és összetett kulcs | Az egyszerű kulcs egyetlen, az összetett kulcs több attribútumból áll. |
+| Igaz és levezethető függés | Igaz ($F\models X\to Y$): minden olyan relációban fennáll, amelyben F összes függése. Levezethető ($F\vdash X\to Y$): az Armstrong-axiómák véges számú alkalmazásával F-ből megkapható. Az axiómák igazak és teljesek, ezért a kettő egybeesik. |
 
 ## 7. SQL
 
 | Fogalom | Definíció |
 | --- | --- |
 | DDL, DML, DCL | Sémadefiníció (CREATE, ALTER, DROP), adatkezelés (SELECT, INSERT, UPDATE, DELETE), jogosultságkezelés (GRANT, REVOKE). |
-| Nézet | Tárolt lekérdezés, amely táblaként használható. |
+| Nézet | Virtuális tábla, tárolt lekérdezés, amely táblaként használható. A lekérdezése nem tartalmazhat rendezést. A tankönyv szerint általában csak olvasható, módosítható, ha egy táblából keletkezett és nincs számított értéke. |
 | Háromértékű logika | A NULL-t tartalmazó összehasonlítás ismeretlen. A WHERE és a HAVING csak az igaz sorokat tartja meg. |
 | Külső illesztés | A LEFT, RIGHT, FULL JOIN a párosíthatatlan sorokat is megtartja NULL-kiegészítéssel. |
+| DQL | Adatlekérdező nyelv: egyes források a SELECT-et a DML-től külön résznyelvként kezelik. |
+| Index (SQL) | `CREATE [UNIQUE] INDEX <név> ON <tábla> (<oszlop>, ...)`. A rendszer minden módosításkor frissíti, a lekérdezésben nem látszik, csak gyorsít. |
+| WITH GRANT OPTION | A GRANT kiegészítése: az így kapott jogot a felhasználó tovább is adhatja. PUBLIC megadásával a jog mindenkire vonatkozik. |
+| COMMIT, ROLLBACK | A COMMIT a legutóbbi COMMIT óta végzett módosításokat véglegesíti, a ROLLBACK visszaáll az előző COMMIT utáni állapotra. A tankönyv szerint az ALTER, CREATE, DROP, GRANT és EXIT AUTOCOMMIT OFF mellett is véglegesít. |
 
 ## 8. Lekérdezés-optimalizálás
 
@@ -118,6 +143,15 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Merge join | $b_r+b_s$ plusz a rendezések költsége. |
 | Költségalapú optimalizálás | Az ekvivalens kifejezésekhez tartozó tervek költségét becsüljük, és a legolcsóbbat választjuk. n reláció illesztésének $(2(n-1))!/(n-1)!$ alakja van. |
 | Heurisztikus optimalizálás | A kanonikus alakból: szelekciók szétbontása, süllyesztése, a fa leveleinek átrendezése, Descartes-szorzat és szelekció helyett illesztés, a vetítések süllyesztése, csővezetékek keresése. |
+| Szintaktikai elemzés | A fordítást megelőző ellenőrzés: léteznek-e a hivatkozott relációk, van-e hozzájuk jogosultság. |
+| Relációs algebrai fa | A lekérdezés műveleteinek fája: leveleiben a relációk, belső csomópontjaiban a relációs algebrai műveletek. |
+| Attribútum kardinalitása | $V(A,r)=\lvert\pi_A(r)\rvert$, az A különböző értékeinek száma. Kulcsra $n_r$. |
+| Kiválasztási kardinalitás | $SC(A,r)$: az A-ra vonatkozó egyenlőségi feltételt kielégítő rekordok várható száma (nem arány), feltéve, hogy van ilyen. Egyedi A-ra 1, egyenletes eloszlásnál $n_r/V(A,r)$. |
+| Hash join | Az egyik relációt hash-táblán keresztül érjük el: a belső ciklust a hash-állománybeli keresés váltja fel. |
+| Materializáció | Egyszerre egy műveletet értékelünk ki, a köztes eredményt a háttértárra írjuk. Költség: a műveletek költsége plusz a közbülső relációk írása és visszaolvasása. |
+| Pipelining | A művelet eredményét köztes tárolás nélkül azonnal megkapja a következő. Igényirányított vagy termelőirányított. Közbülső reláció nélkül nem lehet rendezni. |
+| Kanonikus alak | $\pi_L(\sigma_F(R_1\times\dots\times R_n))$: Descartes-szorzatok, szelekciók, projekciók ebben a végrehajtási sorrendben. Ebből indul a heurisztikus optimalizálás. |
+| Szabály alapú optimalizálás | A heurisztikus optimalizálás másik neve: rögzített szabályokkal (szelekciók és vetítések süllyesztése, levelek átrendezése, join bevezetése, csővezetékek) választja ki a kifejezést. |
 
 ## 9. Tranzakciókezelés
 
@@ -140,7 +174,15 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Redo helyreállítás | Zárak felszabadítása; napló visszafelé, a commitált tranzakciók feljegyzése; visszamenni egy konzisztens állapotig; a feljegyzett tranzakciók értékeinek beírása. Idempotens. |
 | Ellenőrzési pont | Új tranzakció tiltása a futók befejezéséig, a módosult blokkok kiírása, a checkpoint naplózása és a napló kiírása. |
 | Időbélyeges R/W szabály | Olvasás, ha $t(T)\ge W(A)$; írás, ha $t(T)\ge R(A)$ és $t(T)\ge W(A)$; egyébként abort. A soros ekvivalens az időbélyegek sorrendje. |
-| MVCC | A régi verziók is megmaradnak. Olvasáskor a legkésőbbi $W(A_i)<t(T)$ verzió, íráskor abort, ha van $W(A_i)<t(T)<R(A_i)$ verzió. |
+| MVCC | A régi verziók is megmaradnak, a verzió írási időbélyegével. Olvasáskor a legkésőbbi $W(A_i)<t(T)$ verzió, íráskor abort, ha van $W(A_i)<t(T)<R(A_i)$ verzió. Alapvetően konzervatív (pesszimista) módszer: kevesebb abort, de nagyobb tárigény. |
+| Granularitás | Az adathozzáférés (zárolás) egységeinek megválasztása, például adatbázis, reláció, blokk vagy rekord. Kritikus rendszertechnikai kérdés. |
+| Zár mint szinkronizációs primitív | Ha egy tranzakció olyan adategységet akar zárolni, amelyen más tranzakció zárat tart, addig nem mehet tovább, amíg a zár fel nem szabadul. |
+| Tranzakciós teljesítmény | Adott idő alatt minél több tranzakció fusson le sikeresen. |
+| Undo | Egy tranzakció adatbázisba már beírt hatásának visszavonása a módosított adatok régi értékével. |
+| Redo | Egy tranzakció műveleteinek megismétlése, például a napló alapján. |
+| Agresszív és konzervatív protokoll | Agresszív (optimista): a lehető leggyorsabban fut, keveset foglalkozik a zárakkal, vállalja az abortot. Konzervatív (pesszimista): elkerüli a nem biztosan sikeres tranzakciók futtatását, sokat fordít a zárkezelésre. |
+| Szigorú időbélyeges protokoll | Módosítás csak munkaterületen, az időbélyeg ellenőrzése a készpont előtt, az írás véglegesítése a készpont után. A tényleges írásig az adategység zárolt; abortnál a zár felszabadul és W(A) korábbi értéke visszaáll. |
+| Zárkompatibilitási mátrix | Megadja, hogy egy adategységen lévő zár mellett milyen új zárkérés teljesíthető. RLOCK–WLOCK: csak RLOCK–RLOCK igen; INCR csak önmagával kompatibilis; WARN–LOCK: csak WARN–WARN igen. |
 
 ## Gyakori csapdák
 
