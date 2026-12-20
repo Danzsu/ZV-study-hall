@@ -1,0 +1,1136 @@
+---
+title: "UML-ábratár: elemek és jelölések"
+n: "04"
+order: 5
+minutes: 75
+objectives: ["Felismerni minden UML-elem alakját, és megmondani, mit jelent.", "Kiolvasni egy ábráról a nyilak irányát, a multiplicitást és az őrfeltételeket.", "Egy szöveges leírásból hibátlan jelöléssel megrajzolni a megfelelő diagramot."]
+---
+
+## Hogyan olvass egy UML-ábrát?
+
+Az UML (Unified Modeling Language) szabványos, vizuális, általános célú modellezési nyelv szoftverrendszerek leírására. Az Object Management Group (OMG) gondozza, a jelenlegi változat az UML 2.5.1. A nyelv meghatározza, milyen elemekből építhető modell, ezek hogyan kapcsolhatók össze (szintaxis), és mit jelent az elkészült modell (szemantika). Fejlesztési módszertant nem ír elő: nem mondja meg, melyik diagramot mikor és milyen sorrendben kell elkészíteni.
+
+### Modell és diagram
+
+A modell és a diagram nem ugyanaz. A modell a rendszer elemeit és kapcsolatait tartalmazza (például a `Person` osztályt és a `name` tulajdonságát). A diagram ennek a modellnek egy nézete: a modellelemeknek csak egy részét mutatja meg. Ugyanaz az osztály több diagramon is szerepelhet, és egy diagramról hiányozhatnak a modellben meglévő elemek.
+
+Ebből két olvasási szabály következik. Ami nem látszik a diagramon, arról a diagram alapján nem lehet állítást tenni: ha egy asszociáció végén nincs multiplicitás, a szabvány szerint a modellbeli multiplicitásról semmi nem következik. Ha két diagram ugyanazt az elemet mutatja, a jelentésük nem mondhat ellent egymásnak, mert mindkettő ugyanabból a modellből készül.
+
+<Callout kind="figure" title="Ábra helye: Egy modell, két diagram">
+
+Bal oldalon a modell elemei listaként (Person, Address, Country és tulajdonságaik), jobb oldalon két diagram, amelyek ennek csak egy-egy részét rajzolják ki.
+
+</Callout>
+
+### A diagramfajták térképe
+
+Az UML diagramfajtái két nagy csoportba sorolhatók. A szerkezeti (strukturális) diagramok azt írják le, miből áll a rendszer. A viselkedési diagramok azt, hogyan működik az időben. A viselkedési diagramokon belül az interakciós diagramok külön alcsoportot alkotnak: mindegyik ugyanazt a modellelemet, az interakciót (Interaction) jeleníti meg.
+
+| Csoport | Diagram | Mit mutat? | Fő elemei |
+| --- | --- | --- | --- |
+| Szerkezeti | Osztálydiagram (class) | Fogalmak, tulajdonságaik, kapcsolataik | Osztály, asszociáció, általánosítás |
+| Szerkezeti | Objektumdiagram (object) | Egy pillanatkép konkrét példányokról | Példányspecifikáció, link |
+| Szerkezeti | Komponensdiagram (component) | Cserélhető részek és interfészeik | Komponens, port, interfész |
+| Szerkezeti | Összetett szerkezeti diagram (composite structure) | Belső felépítés szerepekből | Rész, port, összeköttetés |
+| Szerkezeti | Csomag-, telepítési és profildiagram | Csoportosítás, futtatókörnyezet, nyelvkiterjesztés | Csomag, csomópont, sztereotípia |
+| Viselkedési | Használatieset-diagram (use case) | A rendszer funkciói a szereplők szemszögéből | Szereplő, használati eset |
+| Viselkedési | Aktivitásdiagram (activity) | Folyamat: lépések vezérlési és adatfüggőségei | Akció, döntés, fork/join |
+| Viselkedési | Állapotgép-diagram (state machine) | Állapotok és eseményre adott válaszok | Állapot, átmenet |
+| Interakciós | Szekvenciadiagram (sequence) | Üzenetek időrendje életvonalak között | Életvonal, üzenet, fragmentum |
+| Interakciós | Kommunikációs diagram (communication) | Ugyanaz a lefutás a kapcsolatok mentén | Objektum, link, sorszámozott üzenet |
+| Interakciós | Időzítési diagram (timing) | Állapotváltozások egy időtengelyen | Életvonal, állapotsáv |
+| Interakciós | Interakciós áttekintő (interaction overview) | Interakciók közötti vezérlési folyam | Interakcióhasználat, döntés |
+
+Az állapotgép és az aktivitás egy viselkedés összes megengedett lefutását írja le. Egy interakció ezzel szemben csak egy forgatókönyvet vagy néhány fontos példát mutat be, nem a teljes viselkedést.
+
+<Callout kind="figure" title="Ábra helye: Az UML diagramfajták fája">
+
+Fa szerkezet: a gyökér a Diagram, alatta a szerkezeti és a viselkedési ág, a viselkedési ágon belül külön csoportként az interakciós diagramok.
+
+</Callout>
+
+### Közös jelölési elemek
+
+Néhány jelölés minden diagramfajtán ugyanazt jelenti.
+
+| Jelölés | Alak | Jelentés |
+| --- | --- | --- |
+| Sztereotípia | Név francia idézőjelek között: «interface», «actor», «use» | Az elem egy speciális fajtája. Beépített (például «component») vagy egy profilban saját magunk definiálta. |
+| Kényszer (constraint) | Kapcsos zárójelben szöveg, például `{size >= 0}`, `{ordered}` | Olyan feltétel, amelyet minden érvényes modellnek teljesítenie kell. |
+| Megjegyzés (comment) | Téglalap behajtott jobb felső sarokkal, szaggatott vonallal az elemhez kötve | Magyarázó szöveg. A modell jelentését nem változtatja meg. |
+| Keret (frame) | Téglalap, bal felső sarkában ötszög alakú fül: `sd Név`, `act Név`, `stm Név` | Az egész diagram határa és neve. A fül rövidítése jelzi a diagramfajtát. |
+| Csomag (package) | Téglalap kis füllel a bal felső sarkában | Modellelemek csoportosítása, a programozási nyelvek névteréhez hasonlóan. |
+
+### Olvasási sorrend
+
+Egy ismeretlen ábrát érdemes mindig ugyanabban a sorrendben feldolgozni.
+
+1. Diagramfajta. A keret fülének rövidítéséből vagy a jellegzetes elemekből (ellipszis, életvonal, lekerekített állapot, sávok) állapítsd meg, mit látsz.
+2. Csomópontok. Sorold fel a dobozokat és a nevüket. Figyeld meg a betűstílust: dőlt név absztrakt elemet, aláhúzott név példányt jelöl.
+3. Élek. Minden vonalnál nézd meg a vonal típusát (folytonos vagy szaggatott), a két végjelet (nincs, nyitott nyíl, teli nyíl, üres háromszög, rombusz, x) és a feliratot.
+4. Számok és feltételek. Olvasd le a multiplicitásokat, az őrfeltételeket szögletes zárójelben és a sorszámokat.
+5. Mondatba fordítás. Minden élből készíts egy mondatot („A örököl B-től”, „egy A-hoz pontosan egy B tartozik”). Ha a mondat nem értelmes, valószínűleg rossz irányban olvasod.
+
+### Tipikus kérdések egy ábráról
+
+Az ábrás feladatok néhány visszatérő típusba sorolhatók. Szövegből kell kiegészíteni egy félkész diagramot nevekkel, kapcsolatokkal és multiplicitásokkal. Egy osztálydiagramhoz kell olyan példánymodellt adni, amely megfelel a diagramnak, de megsért egy új követelményt. Egy állapotgépen vagy aktivitáson adott bemenetsorra kell végigkövetni a lefutást. Egy szekvenciadiagramot kell kommunikációs diagrammá alakítani, vagy fordítva. Az összetett feladatokban több diagram ugyanazt a modellt mutatja, ezért a nevek és típusok egyezését is ellenőrizni kell.
+
+## Vonalak és nyílhegyek egy táblázatban
+
+Az UML-ábrák jelentésének nagy részét a vonalak hordozzák. Egy vonal jelentését négy dolog határozza meg: a vonal típusa (folytonos vagy szaggatott), a végjelek alakja, a felirat és az, hogy melyik diagramon szerepel. A nyílhegyeknek négy alapformája van. A nyitott nyílhegy két szárból áll, a teli nyílhegy kitöltött háromszög, az üres háromszög kitöltetlen, zárt háromszög, a rombusz pedig üres vagy teli lehet.
+
+| Kapcsolat | Vonal | Végjel | Honnan → hová | Egy mondatos olvasat |
+| --- | --- | --- | --- | --- |
+| Asszociáció | Folytonos | Nincs | Nincs iránya | „A és B példányai tartósan kapcsolatban állhatnak.” |
+| Navigálható asszociáció | Folytonos | Nyitott nyíl a navigálható végen | A → B | „A példányai hatékonyan elérik a hozzájuk tartozó B példányokat.” |
+| Nem navigálható vég | Folytonos | Kis x a vonal végén | Az x a nem elérhető oldalon | „B felől A nem érhető el hatékonyan.” |
+| Megosztott aggregáció | Folytonos | Üres rombusz az egész oldalán | Rész → egész (rombusz) | „A csoportosítja a B példányokat; egy B több csoportban is lehet.” |
+| Kompozíció | Folytonos | Teli rombusz az egész oldalán | Rész → egész (rombusz) | „B A része; A törlésekor B is törlődik.” |
+| Általánosítás | Folytonos | Üres háromszög az általános elemen | Speciális → általános | „A örököl B-től; A egy B.” |
+| Interfészrealizáció | Szaggatott | Üres háromszög az interfészen | Megvalósító → interfész | „A megvalósítja a B interfészt.” |
+| Függőség, használat | Szaggatott | Nyitott nyíl, felirat például «use» | Kliens → szállító | „A használja B-t; B változása kihathat A-ra.” |
+| «include» | Szaggatott | Nyitott nyíl, felirat «include» | Alapeset → beillesztett eset | „A mindig végrehajtja B-t a saját lefutása részeként.” |
+| «extend» | Szaggatott | Nyitott nyíl, felirat «extend» | Kiterjesztő eset → alapeset | „A feltételesen kibővíti B-t.” |
+| Szereplő és eset kapcsolata | Folytonos | Nincs | Nincs iránya | „Az A szereplő részt vesz a B használati esetben.” |
+| Szinkron üzenet | Folytonos | Teli nyílhegy | Küldő → fogadó életvonal | „A meghívja B műveletét, és megvárja a végét.” |
+| Aszinkron üzenet | Folytonos | Nyitott nyílhegy | Küldő → fogadó életvonal | „A jelet küld B-nek, és nem vár.” |
+| Válaszüzenet | Szaggatott | Nyitott (ritkán teli) nyílhegy | Hívott → hívó | „B visszatér A hívására.” |
+| Létrehozó üzenet | Szaggatott | Nyitott nyílhegy az új életvonal fejére | Létrehozó → létrejövő | „A létrehozza B-t.” |
+| Törlő üzenet | Üzenetvonal | Nagy X az életvonal végén | Küldő → megszűnő | „A megszünteti B-t; B életvonala véget ér.” |
+| Állapotátmenet | Folytonos | Nyitott nyílhegy | Forrásállapot → célállapot | „A-ban az esemény hatására B lesz az aktív állapot.” |
+| Vezérlési folyam | Folytonos (egyes eszközökben szaggatott) | Nyitott nyílhegy | Előző → következő csomópont | „B csak A befejezése után kezdődhet.” |
+| Objektumfolyam | Folytonos | Nyitott nyílhegy, végein pin vagy objektumcsomópont | Termelő → fogyasztó | „A előállítja az adatot, B felhasználja.” |
+| Assembly-összeköttetés | Folytonos | Nyalóka a foglalatban | Elvárt → biztosított interfész | „A a B által nyújtott interfészen kapcsolódik.” |
+| Delegáció | Folytonos | Nyitott nyílhegy | Külső port → belső rész | „A külső porton érkező kérést a belső rész kezeli.” |
+
+A táblázatból három általános szabály olvasható ki. A szaggatott vonal mindig valamilyen gyengébb, nem szerkezeti viszonyt jelöl: függőséget, realizációt, use case-kapcsolatot vagy választ. Az üres háromszög mindig a „nagyobb”, általánosabb vagy szerződést adó elemre mutat. A rombusz mindig az egész oldalán van, sosem a részén.
+
+<Callout kind="figure" title="Ábra helye: Minden vonalvég egy lapon">
+
+Táblázatszerű ábra: minden sorban egy vonal két dobozzal (A és B), a vonal típusa és végjele, mellette a kapcsolat neve és a „honnan → hová” nyíl.
+
+</Callout>
+
+<ExamExample title="Melyik irányba mutat?">
+
+Egy osztálydiagramon a `Kör` és az `Alakzat` között folytonos vonal fut, az `Alakzat` végén üres háromszöggel. A `Rajzoló` felől szaggatott nyitott nyíl mutat a `Vászon` felé, «use» felirattal. Fogalmazd meg mindkét kapcsolatot egy-egy mondatban!
+
+<Reveal title="Megoldás">
+
+Az első általánosítás: a háromszög az általános elemen van, tehát „a Kör egy Alakzat, a Kör örököl az Alakzattól”. Minden Kör példány használható ott, ahol Alakzatot várnak. A második használati függőség: „a Rajzoló használja a Vásznat”. A nyíl a szállítóra (Vászon) mutat, mert annak változása hathat ki a kliensre (Rajzoló).
+
+</Reveal>
+
+</ExamExample>
+
+## Használatieset-diagram
+
+A használatieset-diagram (use case diagram) a rendszer és a külső szereplők közötti tipikus interakciókat foglalja össze: kik használják a rendszert, és milyen funkciókra. A rendszer kívülről látható viselkedését mutatja, a belső felépítést elrejti. A részleteket a használati esetek szöveges leírása (előfeltétel, utófeltétel, fő és alternatív lefutás) vagy egy aktivitás- és szekvenciadiagram adja meg.
+
+### Elemkészlet
+
+| Elem | Alak | Jelentés |
+| --- | --- | --- |
+| Szereplő (actor) | Pálcikaember, vagy téglalap «actor» sztereotípiával | A rendszeren kívüli szerep, amely a rendszerrel kapcsolatba lép |
+| Használati eset (use case) | Ellipszis, benne a név | A rendszer egy hasznos, kívülről látható funkciója |
+| Rendszerhatár (subject) | Téglalap, bal felső sarkában a rendszer neve | Melyik rendszer nyújtja a benne lévő eseteket |
+| Asszociáció | Folytonos vonal szereplő és eset között | A szereplő részt vesz az esetben (kommunikációs út) |
+| «include», «extend» | Szaggatott nyitott nyíl felirattal | Két használati eset viszonya |
+| Általánosítás | Folytonos vonal üres háromszöggel | Szereplők vagy esetek közötti specializáció |
+
+### Szereplő
+
+A szereplő szerepet jelöl, nem konkrét személyt. Egy ember több szerepet is betölthet (aki ma légiutas-kísérő, holnap utas lehet egy másik járaton), és egy szerepet sok különböző ember is betölthet. A szereplő mindig a rendszerhatáron kívül áll.
+
+A szereplő nem csak ember lehet. Külső rendszer, szolgáltatás, eszköz vagy időzítő is lehet szereplő, ha a modellezett rendszer kommunikál vele. Nem emberi szereplőt gyakran téglalappal és «actor» sztereotípiával rajzolnak, de a pálcikaember is helyes.
+
+Az elsődleges szereplő (primary actor) a rendszer szolgáltatását használja, és tipikusan kezdeményezi az esetet. Szokás szerint a diagram bal oldalára kerül. A másodlagos szereplőre (secondary actor) a rendszer támaszkodik egy szolgáltatás nyújtása közben, például egy bankkártya-társaság API-ja. Ez a jobb oldalra kerül. Ugyanaz a szereplő az egyik esetben elsődleges, egy másikban másodlagos lehet.
+
+### Használati eset és rendszerhatár
+
+A használati eset nevét ige és főnév alkotja: angolul *Order book*, magyarul „Könyv rendelése”. Egy puszta főnév (például „Bankkártya”) nem jó név, mert nem derül ki belőle, mi történik. Egy használati eset forgatókönyvek halmaza, amelyeket egy közös felhasználói cél köt össze: a sikeres vásárlás és a kártyahiba miatt megszakadó vásárlás ugyanannak az esetnek két lefutása.
+
+A rendszerhatár (subject, system boundary) téglalap, amelynek bal felső sarkában a rendszer neve áll, a használati esetek ellipszisei pedig benne vannak. Használata nem kötelező, de segít eldönteni, mi tartozik a rendszerhez és mi nem.
+
+<Callout kind="figure" title="Ábra helye: A használatieset-diagram elemei">
+
+Rendszerhatár téglalap „Online könyváruház” névvel, benne ellipszisek. Bal oldalon pálcikaember Olvasó (elsődleges), jobb oldalon «actor» téglalap Bankkártya-társaság API (másodlagos), mindkettő sima vonallal kötve az esetekhez.
+
+</Callout>
+
+### Asszociáció szereplő és eset között
+
+A szereplőt és a használati esetet folytonos vonal köti össze, általában nyílhegy nélkül. Ez azt jelenti, hogy a szereplő részt vesz az esetben. Az asszociáció végeire multiplicitás is írható. A szereplő oldali érték azt adja meg, hány szereplőpéldány vesz részt egy esetpéldányban. Az eset oldali érték azt, hogy egy szereplő hány példányában vehet részt egyszerre az esetnek. Ha egy „Sakkjátszma lejátszása” esetnél a Játékos végén `2` áll, akkor egy játszmában pontosan két játékos vesz részt.
+
+Asszociáció csak szereplő és használati eset között húzható. Két szereplő közé sem asszociáció, sem «include» vagy «extend» nem kerülhet, és két használati esetet sem köt össze sima vonal.
+
+| Kapcsolat | Szereplő–szereplő | Szereplő–eset | Eset–eset |
+| --- | --- | --- | --- |
+| Asszociáció | nem | igen | nem |
+| Általánosítás | igen | nem | igen |
+| «include» | nem | nem | igen |
+| «extend» | nem | nem | igen |
+
+<Callout kind="figure" title="Ábra helye: Engedett és tiltott use case-kapcsolatok">
+
+Fent a kapcsolatfajták és elemtípusok táblázata, alatta áthúzva a tiltott minták: «include» két szereplő között, «include» szereplőből esetbe, sima vonallal összekötött esetek láncolata.
+
+</Callout>
+
+### «include» és «extend»
+
+A két kapcsolat jelölése azonos: szaggatott vonal nyitott nyílheggyel és a megfelelő felirattal. Az irányuk és a jelentésük különbözik.
+
+| Szempont | «include» (beillesztés) | «extend» (kiterjesztés) |
+| --- | --- | --- |
+| Nyíl iránya | Alapeset → beillesztett eset | Kiterjesztő eset → alapeset (kiterjesztett eset) |
+| Végrehajtás | Mindig, kötelezően | Feltételesen, csak bizonyos esetekben |
+| Önállóság | Az alapeset a beillesztett nélkül nem írható le teljesen | Az alapeset önmagában is teljes és értelmes |
+| Hol hajtódik végre | Az alapeset egy pontján, teljes egészében, majd az alapeset folytatódik | Az alapeset kiterjesztési pontjánál |
+| Tipikus cél | Közös rész újrafelhasználása, bonyolult eset felbontása | Kivételes eset, hibakezelés, opcionális többletfunkció |
+
+Az «include» olvasata: „az alapeset a saját lefutásában végrehajtja a beillesztett esetet”. A nyíl annál indul, aki a másikat felhasználja, ez tipikusan a nagyobb viselkedés. Ha a „Könyv rendelése” és a „Szerkesztő felkérése” egyaránt fizetéssel jár, mindkettőből egy-egy «include» nyíl mutat a „Fizetés” esetre.
+
+Az «extend» olvasata: „a kiterjesztő eset bizonyos feltétel mellett kibővíti az alapesetet”. A nyíl a kiegészítő esettől indul, és a nagyobb, önállóan is teljes eset felé mutat. Az alapeset ellipszisében külön rekeszben, `extension points` cím alatt sorolhatók fel a kiterjesztési pontok (extension point), vagyis azok a helyek, ahová a kiterjesztés beilleszthető. A feltétel (condition) és a használt kiterjesztési pont a kapcsolathoz kötött megjegyzésben adható meg, például `Condition: {a tétel védett}`, `extension point: Azonosítás`.
+
+<Callout kind="figure" title="Ábra helye: Az include és az extend iránya">
+
+Bal oldalon a „Könyv rendelése” felől «include» nyíl a „Fizetés” felé. Jobb oldalon a „Biometrikus azonosítás” felől «extend» nyíl a „Katalógus megtekintése” felé, az alapeset ellipszisében „extension points: Védett tétel” rekesz, a nyílhoz kötött megjegyzésben a feltétel.
+
+</Callout>
+
+### Szereplők és esetek általánosítása
+
+Szereplők között általánosítás akkor húzható, ha a speciális szereplő mindenre képes, amire az általános, és ezen felül másra is. Az üres háromszög az általános szereplőre mutat: a Szerző → Olvasó általánosítás azt jelenti, hogy a Szerző egy Olvasó, így minden olvasói esetet elérhet. Az általánosításból következő asszociációt nem kell újra behúzni.
+
+Használati esetek között az általánosítás azt jelenti, hogy a speciális eset az általános egy változata, és teljesen helyettesítheti azt. A „Fizetés ajándékutalvánnyal” és a „Fizetés bankkártyával” a „Fizetés” két specializációja.
+
+### Tipikus hibák a use case-ábrán
+
+- Folyamatábra rajzolása: az esetek sorrendjét nyilakkal láncolni („Belépés → Keresés → Vásárlás”). A use case-diagram nem ír le sorrendet, arra az aktivitásdiagram való.
+- Az «include» irányának megfordítása, vagyis a beillesztett esetből az alapeset felé húzott nyíl.
+- Az «extend» összekeverése az «include»-dal: ami mindig megtörténik, az «include», ami csak néha, az «extend».
+- Belső komponens (adatbázis, saját modul) szereplőként rajzolva. Szereplő csak a rendszerhatáron kívüli elem lehet.
+- Főnévi esetnevek, például „Számla” a „Számla nyomtatása” helyett.
+- Asszociáció két szereplő között, vagy «include» szereplő és eset között.
+- „Includes” vagy „extends” felirat a helyes «include» és «extend» helyett.
+
+## Osztály és objektum
+
+Az osztálydiagram az UML leggyakrabban használt diagramja. Az osztály a modellezett rendszer egy fogalmát írja le: azoknak a dolgoknak a közös állapotát, viselkedését és kényszereit, amelyek ebbe a fogalomba tartoznak. Az osztály nem feltétlenül programozási nyelvi osztály: lehet üzleti fogalom (Vásárló, Kosár) vagy implementációs elem (TransactionProcessor) is. Ugyanaz a jelölés használható fogalmi modelltől a részletes implementációs modellig, csak a megadott részletek száma nő.
+
+### Az osztály három rekesze
+
+Az osztály téglalap, amelyet vízszintes vonalak rekeszekre osztanak. A felső rekeszben áll a név, középen az attribútumok, alul a műveletek. A név egyes számú főnév, nagy kezdőbetűvel, rövidítés nélkül. Az attribútum- és a műveletrekesz elhagyható, ha a diagram szempontjából nincs jelentősége. Ilyenkor a hiányzó rekeszből nem következik, hogy az osztálynak nincsenek attribútumai.
+
+A névrekeszben a név fölött sztereotípia állhat («interface», «enumeration», «abstract»), alatta vagy mellette tulajdonság, például `{abstract}`. Egy tervezési modell további rekeszeket is felvehet (például a kapcsolódó használati esetek vagy kényszerek számára).
+
+<Callout kind="figure" title="Ábra helye: Az osztály anatómiája">
+
+Egy Számla osztály három rekesszel. A rekeszekre mutató feliratok: név, attribútumok, műveletek; az egyes attribútumokon és műveleteken nyíllal jelölve a láthatóság, a típus, a multiplicitás, az alapérték, a paraméterirány és a visszatérési típus.
+
+</Callout>
+
+### Attribútum szintaxisa
+
+Az attribútum (attribute) az osztályhoz tartozó tulajdonság (property), amely minden példányhoz értéket vagy értékeket rendel. A teljes alak a következő, ahol a szögletes zárójeles részek elhagyhatók:
+
+```text
+[láthatóság] [/] név [: típus] [[multiplicitás]] [= alapérték] [{tulajdonság, ...}]
+
+- egyenleg : Integer = 0
++ email : String [1..*]
+/ életkor : Integer {readOnly}
+# tételek : Tétel [0..*] {ordered}
+```
+
+A multiplicitás azt adja meg, hány érték tartozhat az attribútumhoz egy példányban. A `[1..*]` e-mail cím legalább egy, felülről nem korlátos számú értéket jelent. Ha nincs megadva, az alapértelmezés `[1]`. A gyakori tulajdonságmódosítók: `{readOnly}` (kezdeti értékadás után nem módosítható), `{ordered}` (az értékek sorrendje számít), `{unique}` és `{nonunique}` (lehet-e ismétlődés), `{id}` (azonosító), `{redefines a}` (felüldefiniál egy örökölt tulajdonságot), `{subsets a}` (egy másik tulajdonság részhalmaza). Ezek asszociációvégekre is írhatók.
+
+Az UML beépített primitív típusai az `Integer`, a `Real`, a `Boolean`, a `String` és az `UnlimitedNatural`. Ezek matematikai fogalmak, nincs bitméretük. Fogalmi modellben nem kell implementációs típust (int, ArrayList) írni.
+
+### Művelet szintaxisa
+
+A művelet (operation) az osztály egy meghívható viselkedési jellemzője. A szintaxis:
+
+```text
+[láthatóság] név ([paraméterlista]) [: visszatérési típus [[multiplicitás]]] [{tulajdonság, ...}]
+paraméter ::= [irány] név : típus [[multiplicitás]] [= alapérték]
+
++ terhel(in összeg : Integer, out maradék : Integer) : Boolean
++ keres(kulcs : String) : Termék [0..1] {query}
+```
+
+A paraméter iránya `in` (alapértelmezés: a hívó ad értéket), `out` (a hívott ad vissza értéket), `inout` (mindkettő) vagy `return` (visszatérési érték). A `[0..1]` visszatérési multiplicitás azt jelenti, hogy a művelet nem mindig ad eredményt. A `{query}` tulajdonság mellékhatás nélküli műveletet jelöl. A művelet aszinkron is meghívható. Aszinkron kommunikációra a jelzés (signal) szolgál: az osztály egy fogadással (reception) deklarálja, hogy adott jelzésre reagálni tud.
+
+### Láthatóság, statikus, absztrakt és származtatott elemek
+
+| Jelölés | Alak | Jelentés |
+| --- | --- | --- |
+| Nyilvános (public) | `+` a név előtt | Mindenki eléri, aki az osztályt eléri |
+| Privát (private) | `-` a név előtt | Csak az osztály saját tagjai érik el |
+| Védett (protected) | `#` a név előtt | Az osztály és leszármazottai érik el |
+| Csomagszintű (package) | `~` a név előtt | Az azonos csomagban lévő elemek érik el |
+| Statikus tag | Aláhúzott név | Az osztályhoz tartozik, nem az egyes példányokhoz |
+| Absztrakt osztály vagy művelet | Dőlt név, vagy `{abstract}` | Osztálynál: nem példányosítható. Műveletnél: nincs saját megvalósítása |
+| Származtatott tulajdonság | `/` a név előtt | Az értéke más adatokból számítható (például az oldalszám az első és az utolsó oldalból) |
+
+A láthatóság jelentése eltérhet egy-egy programozási nyelvétől. Fogalmi modellben a láthatóságot általában nem adják meg. Kézzel rajzolt ábrán a dőlt betű nehezen olvasható, ezért vizsgaábrán az `{abstract}` vagy az «abstract» jelölés biztosabb.
+
+### Sztereotípiák, felsorolás és adattípus
+
+A felsorolás (enumeration) olyan adattípus, amelynek értékei előre megadott literálok. Téglalap «enumeration» sztereotípiával, a literálok egy-egy sorban a középső rekeszben állnak (például `Nyelv`: `magyar`, `angol`, `német`). Az adattípus (data type) példányait csak az értékük különbözteti meg, nincs saját identitásuk, jele «dataType». A gyakori osztálysztereotípiák még: «interface», «signal», «utility» (csak statikus tagok), «entity», «control» és «boundary» (elemzési osztályok).
+
+### Interfész: doboz és nyalóka-foglalat
+
+Az interfész (interface) nyilvános műveletek és kötelezettségek összetartozó készlete, vagyis szerződés. Kétféle jelölése van, és a kettő ugyanazt a modellt írja le.
+
+- Doboz alak: téglalap «interface» sztereotípiával és a műveletek listájával. A megvalósító osztály felől szaggatott vonal mutat rá üres háromszöggel (interfészrealizáció). Az interfészt használó osztály felől szaggatott nyitott nyíl mutat rá «use» felirattal.
+- Nyalóka-foglalat (ball-and-socket) alak: a biztosított interfész (provided interface) egy vonalon ülő teli kör, a „nyalóka”. Az elvárt interfész (required interface) egy vonalon ülő félkör, a „foglalat”. Ha a foglalat körülöleli a nyalókát, a két elem ezen az interfészen kapcsolódik (assembly).
+
+Az olvasat mindkét alaknál ugyanaz: „a Radar megvalósítja az ISensor interfészt”, illetve „a Navigátor elvárja az ISensor interfészt”.
+
+<Callout kind="figure" title="Ábra helye: Az interfész két jelölése">
+
+Felül: «interface» ISensor doboz, a Radar felől szaggatott vonal üres háromszöggel, a Navigátor felől szaggatott nyitott nyíl «use» felirattal. Alul ugyanez nyalóka-foglalat alakban: Radar nyalókával, Navigátor foglalattal, a kettő összeillesztve.
+
+</Callout>
+
+### Objektumdiagram
+
+Az objektumdiagram egy pillanatkép: konkrét példányokat és közöttük fennálló kapcsolatokat mutat egy adott időpontban. Az UML-ben példányspecifikáció (InstanceSpecification) a neve. Lehet létező vagy lehetséges példány, és lehet részleges is: csak azt tartalmazza, ami az adott helyzet szempontjából fontos.
+
+- Fejléc: aláhúzott `név : Osztály`, például `explorer : Rover`. A név elhagyható (`: Rover`), a típus is, de legalább az egyik kell.
+- Slotok: a második rekeszben `attribútum = érték` sorok, például `power = 100`. Típus és multiplicitás itt nem szerepel, mert konkrét érték áll.
+- Link: két példányt összekötő folytonos vonal, az asszociáció példánya. Nincs rajta multiplicitás és rombusz. Ha egy példányhoz három másik tartozik, három külön link kell.
+
+Egy példánymodell akkor felel meg az osztálydiagramnak, ha minden példány egy létező osztályé, minden örökölt és saját attribútumhoz van slot (az érték elhagyható), link csak olyan példányok között van, amelyek osztályai között asszociáció van, és az asszociációk multiplicitása be van tartva.
+
+| Szempont | Osztály | Objektum (példányspecifikáció) |
+| --- | --- | --- |
+| Fejléc | `Rover` | aláhúzva `explorer : Rover` |
+| Középső rekesz | `power : Integer` (név és típus) | `power = 100` (név és érték) |
+| Kapcsolat | Asszociáció multiplicitással | Link multiplicitás nélkül |
+| Mit ír le | Minden lehetséges példány közös szerkezetét | Egy konkrét állapotot egy időpontban |
+
+<Callout kind="figure" title="Ábra helye: Holdjáró osztály- és példánymodellje">
+
+Bal oldalon a Rover, Engine, Wheel, Camera osztályok asszociációkkal és multiplicitásokkal. Jobb oldalon az Explorer példánymodell: aláhúzott fejlécű példányok, slotokban a 100 W-os teljesítmény, linkek az egyes motorok és a kerekek között.
+
+</Callout>
+
+## Asszociáció, multiplicitás és navigálhatóság
+
+Az asszociáció (association) két (vagy több) osztály példányai közötti tartós szemantikai kapcsolat. Nem egy metódushívás idejére szól, hanem a példányok életének egy szakaszán át fennáll. Jele a két osztályt összekötő folytonos vonal. Az asszociáció végei (association end) maguk is tulajdonságok: az `Ügyfél` és a `Rendelés` közötti asszociáció `Rendelés` oldali vége az ügyfél `rendelések` tulajdonsága.
+
+### Név, olvasási irány és szerepnév
+
+Az asszociáció a vonal közepére írt nevet kaphat. A név mellé tett kis teli háromszög (▸) az olvasási irányt mutatja: az `Ügyfél ——ad le▸—— Rendelés` olvasata „az ügyfél leadja a rendelést”. Ez a háromszög csak dokumentációs jel, nem jelent navigálhatóságot.
+
+A szerepnév (role name) az asszociáció végére, az adott osztály mellé írt név. Azt mondja meg, milyen szerepben vesz részt ott az osztály. Alapértelmezésben az osztály nevének kisbetűs változata, ezért csak akkor érdemes kiírni, ha többlet-információt hordoz. Ez különösen akkor fontos, ha két osztály között több asszociáció is van: a `Professzor` és a `Könyv` között a `szerző` és a `lektor` szerep két külön kapcsolat.
+
+### Multiplicitás olvasása
+
+A multiplicitás (multiplicity) egy `alsó..felső` intervallum az asszociáció végén. Az olvasási szabály: a végen álló szám azt adja meg, hogy a másik végen álló osztály EGY példányához hány példány tartozhat ebből az osztályból. Másképp: egy osztálytól távolabbi végen lévő érték mondja meg, hány partnere lehet az osztály egy példányának.
+
+| Érték | Jelentés | Olvasat |
+| --- | --- | --- |
+| `1` | Pontosan egy | Kötelező, egyetlen partner |
+| `0..1` | Legfeljebb egy | Opcionális, egyetlen partner |
+| `0..*` vagy `*` | Tetszőleges számú, akár nulla | Opcionális, sok partner |
+| `1..*` | Legalább egy | Kötelező, sok partner |
+| `n..m`, például `2..4` | Legalább n, legfeljebb m | Korlátos tartomány |
+| `n`, például `2` | Pontosan n | Rögzített szám |
+
+Négy kis példa, mindegyik két mondatban:
+
+- `Ügyfél 1 ——— 0..* Rendelés`. Egy ügyfélhez nulla vagy több rendelés tartozik. Egy rendeléshez pontosan egy ügyfél tartozik.
+- `Rendelés 0..* ——— 1..* Termék`. Egy rendelésben legalább egy termék szerepel. Egy termék tetszőleges számú rendelésben szerepelhet, akár egyben sem.
+- `Ló 0..1 ——— 1 Box`. Minden lónak pontosan egy boxa van (a Box végén álló `1`). Egy box üres is lehet, de legfeljebb egy ló áll benne (a Ló végén álló `0..1`).
+- `Holdjáró 1 ——— 4..8 Kerék`. Egy holdjárónak négy–nyolc kereke van, egy kerék pontosan egy holdjáróhoz tartozik. Ha csak a négy vagy a nyolc megengedett, azt a multiplicitás nem tudja kifejezni: kényszer vagy külön alosztályok kellenek.
+
+Ha az egyik végen nincs szám, a diagram arról nem mond semmit. Ez nem jelenti azt, hogy az érték `1`.
+
+<Callout kind="figure" title="Ábra helye: Multiplicitás olvasása az Ügyfél–Rendelés–Termék láncon">
+
+Három osztály egy sorban, a végeken 1, 0..*, 0..*, 1..* értékekkel. Színes ívek mutatják, melyik szám melyik osztály egy példányára vonatkozik („egy Ügyfélhez → 0..* Rendelés”).
+
+</Callout>
+
+### Kétirányú, reflexív és n-áris asszociáció
+
+Alapesetben az asszociáció kétirányú: mindkét végéről olvasható, és mindkét végén lehet multiplicitás. Az irányt csak a navigálhatóság szűkíti.
+
+A reflexív asszociáció egy osztályt önmagával köt össze. Ilyenkor a szerepnevek kötelezően kellenek, különben nem derül ki, melyik vég mit jelent. Példa: a `Box` `bal 0..1` és `jobb 0..1` végű önasszociációja a szomszédságot modellezi. Egy box bal oldalán legfeljebb egy box áll, és ugyanígy a jobb oldalán is.
+
+Az n-áris (többes) asszociáció három vagy több osztályt köt össze. Jele egy nagy üres rombusz, amelyből minden résztvevő osztályhoz egy vonal fut. Ez a rombusz nem aggregáció. Egy végen álló multiplicitás azt adja meg, hány példány tartozhat ebből az osztályból a többi végen álló példányok egy rögzített kombinációjához. A `Játékos`–`Csapat`–`Év` kapcsolatban az `Év` melletti `0..*` olvasata: egy adott játékoshoz és csapathoz tetszőleges számú év tartozhat.
+
+### Navigálhatóság
+
+A navigálhatóság (navigability) azt jelzi, hogy egy asszociációvég példányai hatékonyan elérhetők a másik végről, tipikusan azért, mert az implementációban ott referencia vagy kollekció tárolja őket. A modell csak a szándékot rögzíti, a megvalósítás módját nem.
+
+| Rajz | Jelentés |
+| --- | --- |
+| Nyitott nyílhegy a B végen | A felől B navigálható |
+| Kis x a vonal A végén | B felől A nem navigálható |
+| Nyíl mindkét végen | Mindkét irányban navigálható |
+| x mindkét végen | Egyik irányban sem navigálható |
+| Se nyíl, se x | Nem specifikált: lehet navigálható, lehet nem |
+| Csak nyíl az egyik végen, x nélkül | Gyakori rövidítés: a nyíl iránya navigálható, a másik irányról az olvashatóság kedvéért elhagyták az x-et |
+
+A `Labirintus 1 ——> 0..* Mező` olvasata: egy labirintus eléri a mezőit (a Labirintusban lesz egy kollekció). Ha a Mező felől is nyíl lenne, a Mező egy Labirintus típusú referenciát is tárolna. Az asszociációvég birtoklását (melyik osztály tárolja a végét) egy kis teli pont jelölheti a vonal végén, de ritkán használják.
+
+<Callout kind="figure" title="Ábra helye: A navigálhatóság öt változata">
+
+Öt egymás alatti A–B osztálypár: nyíl mindkét végen; x mindkét végen; jelölés nélkül; x az egyik, nyíl a másik végen; csak nyíl az egyik végen. Mellettük egy-egy mondatos olvasat.
+
+</Callout>
+
+### Asszociációs osztály és minősített asszociáció
+
+Az asszociációs osztály (association class) olyan osztály, amelynek példányai magukhoz a kapcsolatokhoz tartoznak. Jele egy osztálydoboz, amelyet szaggatott vonal köt az asszociáció vonalához. Akkor kell, ha egy adat sem az egyik, sem a másik osztályhoz nem tartozik, hanem a kettő kapcsolatához. A `Személy 0..* ——— 0..* Cég` „dolgozik” kapcsolathoz kötött `Munkaviszony` osztály tárolja a fizetést: ha valaki két cégnél dolgozik, két fizetése van, és mindkettő egy-egy kapcsolathoz tartozik.
+
+A minősített asszociáció (qualified association) egyik végén az osztály oldalához tapadó kis téglalap, a minősítő (qualifier) áll, benne egy kulcs attribútummal. A minősítő a túloldali példányokat a kulcs szerint részhalmazokra bontja, így a multiplicitás jellemzően `0..1`-re vagy `1`-re csökken. A `Bank [számlaszám] ——— 0..1 Számla` olvasata: egy bankban egy adott számlaszámhoz legfeljebb egy számla tartozik.
+
+### Asszociáció vagy attribútum?
+
+Egy asszociáció és egy azonos típusú attribútum ugyanazt az információt írja le, csak mást hangsúlyoz. Az `Ügyfél ——— 0..* Rendelés` asszociáció mellé nem kell `rendelések : List` attribútumot is felvenni: ez kétszer rögzítené ugyanazt, és implementációs döntést (List) vinne a modellbe. Fogalmi modellben a más osztályra mutató kapcsolat asszociáció legyen, a primitív típusú adat (név, dátum) attribútum.
+
+## Aggregáció és kompozíció
+
+Az aggregáció az asszociáció speciális fajtája: azt fejezi ki, hogy az egyik vég példánya csoportosítja, magában foglalja a másik vég példányait. Az UML két fajtáját ismeri. A megosztott aggregáció (shared aggregation) jele üres rombusz, a kompozíció (composite aggregation, composition) jele teli rombusz.
+
+### Rombusz az egész oldalán
+
+A rombusz mindig az egész (a tartalmazó, a csoportosító) oldalán áll, a vonal másik vége a rész. A `Számla ◆——— 1..* Tétel` olvasata: a tétel a számla része. A szabvány szerint aggregációt csak bináris asszociáció kaphat, abból is csak az egyik vég, és a tartalmazás nem lehet körkörös.
+
+### A rész élettartama
+
+| Szempont | Megosztott aggregáció (üres rombusz) | Kompozíció (teli rombusz) |
+| --- | --- | --- |
+| Jelentés | Laza csoportosítás | Erős rész–egész kapcsolat |
+| Hány egészben lehet egy rész | Több csoportosításban is | Egyszerre legfeljebb egy kompozitban |
+| Multiplicitás az egész végén | Bármi lehet | `1` vagy `0..1` |
+| Az egész törlésekor | A részek megmaradnak | A részek is törlődnek (kivéve, ha előtte kivették őket) |
+| Szabvány szerinti szemantika | Pontosan nem rögzített, alkalmazásfüggő | Az egész felel a részek létezéséért és tárolásáért |
+
+A kompozit végén álló `1` azt jelenti, hogy a rész nem létezhet az egész nélkül. A `0..1` megengedi, hogy a rész egy ideig egész nélkül létezzen (például kivehető alkatrész), de egyszerre akkor is legfeljebb egy egészhez tartozik.
+
+Példák a gyakorlati feladatokból:
+
+- Az istálló sorokból, a sor boxokból áll, a boxok az istálló szerves részei: `Istálló ◆—— 1..2 Sor`, `Sor ◆—— 1..* Box`.
+- Egy műholdnak 1–2 kommunikációs alrendszere és tetszőleges számú szenzora van. A műhold törlésekor a kommunikációs alrendszerek törlődnek, a szenzorok megmaradnak: `Műhold 1 ◆—— 1..2 KommAlrendszer`, a szenzorok felé pedig sima asszociáció vagy üres rombusz.
+- Egy vasúti körzet törlésekor az útvonalai is törlődnek, a pályaelemek és a szenzorok megmaradnak: az útvonal felé teli rombusz, a többi felé nem.
+
+<Callout kind="figure" title="Ábra helye: Megosztott aggregáció és kompozíció">
+
+Két kapcsolat egymás alatt: Csapat ◇—— 0..* Játékos (egy játékos több csapatban is lehet), illetve Számla 1 ◆—— 1..* Tétel. A rombuszok az egész oldalán, mellettük az élettartamra vonatkozó szabály.
+
+</Callout>
+
+### Mikor elég sima asszociáció?
+
+Az aggregáció és a sima asszociáció közötti különbség sokszor ízlés kérdése, ezt a szabvány is elismeri. A megosztott aggregációnak nincs pontos szemantikája, ezért ha a szöveg nem mond semmit a tartalmazásról vagy az élettartamról, a sima asszociáció a pontosabb választás. Kompozíciót akkor érdemes rajzolni, ha a szöveg kifejezetten rész–egész kapcsolatról szól, vagy azt mondja, hogy az egész törlésekor a rész is törlődik.
+
+A példánymodellen (objektumdiagramon) a kompozíciót nem kell jelölni: a link sima vonal.
+
+### A kapcsolatok erőssége
+
+A példányok közötti kapcsolatok erősség szerint sorba rendezhetők. A függőség gyengébb, mint az asszociáció, az asszociáció gyengébb, mint a megosztott aggregáció, az pedig gyengébb, mint a kompozíció. A függőség csak azt mondja, hogy az egyik elem változása hathat a másikra. Az asszociáció tartós kapcsolatot ír le a példányok között. Az aggregáció ehhez csoportosítást, a kompozíció kizárólagos tulajdont és közös élettartamot ad.
+
+Az általánosítás és a realizáció nem illeszkedik ebbe a sorba. Ezek típusszintű kapcsolatok: nem azt mondják, hogy két példány kapcsolatban áll, hanem azt, hogy az egyik típus a másik speciális esete, illetve hogy egy típus teljesíti egy interfész szerződését. Egy általánosításhoz ezért nem tartozik link a példánymodellben, és nincs multiplicitása.
+
+### Tipikus hibák rombuszokkal
+
+- A rombusz a rész oldalára rajzolva. A rombusz mindig az egészhez tapad.
+- Kompozíció `0..*` vagy `1..*` multiplicitással a kompozit végén. Egy rész egyszerre csak egy kompozitban lehet.
+- Kompozíció két irányban, vagy körben (A tartalmazza B-t, B tartalmazza A-t).
+- Teli rombusz olyan kapcsolatra, ahol a rész túléli az egészet.
+
+## Általánosítás, interfész és függőség
+
+### Általánosítás: ki örököl kitől?
+
+Az általánosítás (generalization) irányított kapcsolat egy speciális és egy általános elem között. Jele folytonos vonal, amelynek az általános elem felőli végén üres háromszög áll. A háromszög tehát a szülőre (az általánosra) mutat, a vonal a gyerektől (a speciálistól) indul. Olvasata: „a VIP ügyfél egy Ügyfél”, „a VIP ügyfél örököl az Ügyféltől”.
+
+Az UML szándékosan nem öröklődésnek (inheritance) nevezi, mert ennek jelentése programozási nyelvenként eltér. A speciális elem megkapja az általános elem tagjait, kibővítheti azokat (új attribútum, például `kedvezmény`), és nem ellentmondó módon felüldefiniálhatja őket (például `email [1..2]` szűkebb multiplicitással, `{redefines email}`). Egy elemnek több általánosítása is lehet (többszörös öröklés), akkor is, ha a később használt programozási nyelv ezt nem támogatja.
+
+Több gyerek általánosítása rajzolható külön vonalakkal vagy egyetlen közös, üres háromszögbe futó, fésűszerű vonallal. A kettő jelentése azonos.
+
+### Helyettesíthetőség és absztrakt osztály
+
+Az általánosítás fő következménye a helyettesíthetőség (substitutability): a speciális elem minden példánya egyben az általános elem (közvetett) példánya is, ezért ott is használható, ahol az általánost várják. Ha ez nem igaz, általánosítás helyett asszociáció kell.
+
+Az absztrakt osztálynak nem lehet közvetlen példánya, csak a leszármazottainak. Jele dőlt név vagy `{abstract}`. Tipikusan egy hierarchia gyökere: a `Szenzor` absztrakt, a `Kamera` és a `Radar` konkrét.
+
+### Általánosításhalmaz
+
+Az általánosításhalmaz (generalization set) ugyanazon szülő több általánosítását fogja össze egy szempont szerint. Jele a közös vonalra vagy a vonalakat átszelő szaggatott vonalra írt kapcsos zárójeles tulajdonság.
+
+| Tulajdonság | Jelentés |
+| --- | --- |
+| `{complete}` | Az ősosztály minden példánya valamelyik felsorolt alosztály példánya |
+| `{incomplete}` | Lehet olyan példány, amely egyik felsorolt alosztályba sem tartozik |
+| `{disjoint}` | Egy példány legfeljebb egy alosztályba tartozik |
+| `{overlapping}` | Egy példány több alosztályba is tartozhat |
+
+A szabványban az alapértelmezés `{incomplete, disjoint}`. Ha a `Jármű` alosztályai `{complete, disjoint}` halmazban a `Kamion` és a `Vonat`, akkor minden jármű pontosan az egyik a kettő közül, és a `Jármű` lényegében absztrakt.
+
+<Callout kind="figure" title="Ábra helye: Általánosítás és általánosításhalmaz">
+
+Bal oldalon Ügyfél ← VIP ügyfél üres háromszöggel, a VIP ügyfélben új és felüldefiniált attribútum. Jobb oldalon az absztrakt Kártya és három alosztálya közös háromszöggel, a vonalon `{complete, disjoint}` felirat.
+
+</Callout>
+
+### Interfészrealizáció
+
+Az interfészrealizáció (interface realization) szerződéses kapcsolat egy osztály (vagy komponens) és egy interfész között. Jele szaggatott vonal üres háromszöggel, amely az interfészre mutat. Olvasata: „a Radar megvalósítja az ISensor interfészt”, vagyis biztosítja az interfész minden műveletét. Az általánosítástól a vonal szaggatottsága különbözteti meg: az általánosítás folytonos, a realizáció szaggatott, a háromszög mindkettőnél a „felső” elemre mutat.
+
+### Függőség és fajtái
+
+A függőség (dependency) a leggyengébb kapcsolat. Azt jelenti, hogy a szállító (supplier) változása kihathat a kliensre (client), és a kliens jelentése a szállító nélkül nem teljes. Jele szaggatott vonal nyitott nyílheggyel, amely a kliensből indul és a szállítóra mutat. Az olvasat: „a Rendeléskezelő függ a Naplózótól”. A pontos fajtát sztereotípia jelzi.
+
+| Sztereotípia | Jelentés | Példa olvasat |
+| --- | --- | --- |
+| «use» | Használati függőség: a kliens működéséhez szükséges a szállító | „A Navigátor használja az ISensor interfészt.” |
+| «create» | A kliens példányokat hoz létre a szállítóból | „A Gyár létrehoz Termék példányokat.” |
+| «call» | A kliens művelete meghívja a szállító műveletét | „A fizet() hívja a terhel() műveletet.” |
+| «instantiate» | A kliens műveletei a szállító példányait hozzák létre | „A Konfigurációbetöltő példányosítja a Beállítás osztályt.” |
+| «derive», «refine», «trace» | Absztrakciós függőségek: származtatható, finomít, nyomon követ | „A tervezési osztály finomítja az elemzési osztályt.” |
+
+A komponensdiagramon a sima függőség jelzi, hogy egy komponens a másikra épül, de a pontos interfészt még nem rögzítették. Ha később interfész is kerül közéjük, a függőség realizációra és «use»-ra bomlik, vagy nyalóka-foglalat összekapcsolássá alakul.
+
+<Callout kind="figure" title="Ábra helye: Függőség komponensek között">
+
+OrderService komponens felől szaggatott nyitott nyíl az EmailNotifier felé. Alatta ugyanez interfésszel: az EmailNotifier nyalókával biztosítja a Notifier interfészt, az OrderService foglalattal elvárja.
+
+</Callout>
+
+### Tipikus hibák a hierarchiában
+
+- Fordított háromszög: a háromszög a gyereken van. Ilyenkor a diagram azt állítja, hogy a szülő egy gyerek.
+- Öröklés ott, ahol asszociáció kellene („a Motor egy Holdjáró” helyett „a Holdjárónak van Motorja”). Ha a helyettesíthetőség nem igaz, nem általánosítás.
+- Asszociáció ott, ahol öröklés kellene: a Kamera és a Szenzor sima vonallal összekötve.
+- Teli háromszög vagy nyitott nyílhegy általánosításként. Az általánosítás jele mindig üres, zárt háromszög.
+- Realizáció folytonos vonallal, vagy általánosítás szaggatottal.
+- Asszociáció behúzása az absztrakt ősosztályhoz, amikor az alosztályokra eltérő multiplicitás vonatkozik. Ilyenkor az asszociáció az alosztályokhoz kerül.
+
+## Szekvenciadiagram
+
+A szekvenciadiagram (sequence diagram) egy forgatókönyvet mutat be: szereplők közötti üzenetek időrendjét. Az idő fentről lefelé telik, a szereplők vízszintesen egymás mellett állnak. Az üzenetek közötti függőleges távolság nem arányos az eltelt idővel. A diagramot keret veszi körül, a fülben `sd` és az interakció neve áll.
+
+### Életvonal és végrehajtási előfordulás
+
+Az életvonal (lifeline) egy szereplő az interakcióban. Feje egy téglalap `név : Típus` felirattal (például `c : Client` vagy `: Server`), alatta szaggatott függőleges vonal fut. A fej nincs aláhúzva, mert az életvonal szerepet jelöl, nem konkrét objektumot. A név és a típus közül legalább az egyiket meg kell adni. Szereplőként pálcikaember is állhat egy életvonal tetején.
+
+A végrehajtási előfordulás (execution specification, aktivációs sáv) az életvonalon ülő keskeny függőleges téglalap. Azt jelzi, hogy a szereplő épp dolgozik, vagy egy hívás válaszára vár. Nem kötelező, de sok eszköz automatikusan rajzolja. Egymásba ágyazott hívásnál a sávok egymásra rétegződnek. Egyszálú hívásláncnál hasznos, több független, aktív szereplőnél félrevezető lehet.
+
+### Üzenetfajták
+
+| Üzenet | Jelölés | Jelentés |
+| --- | --- | --- |
+| Szinkron hívás | Folytonos vonal, teli nyílhegy, felirat `művelet(arg)` | A hívó blokkol, amíg a hívott művelet véget nem ér |
+| Aszinkron üzenet | Folytonos vonal, nyitott nyílhegy | Jel vagy aszinkron hívás; a küldő nem vár |
+| Válaszüzenet | Szaggatott vonal, nyitott nyílhegy, felirat a visszatérési érték | Visszatérés egy szinkron hívásból a hívóhoz |
+| Létrehozó üzenet | Szaggatott vonal nyitott nyílheggyel, amely az új életvonal fejére mutat | A küldő létrehozza a fogadót; az új életvonal feje lejjebb kezdődik |
+| Törlő üzenet | Üzenet, amely a fogadó életvonalán egy nagy X-ben végződik | A fogadó megszűnik; az X alatt nincs életvonal |
+| Önüzenet | Ugyanarra az életvonalra visszakanyarodó nyíl, egymásra rétegzett sávval | A szereplő saját műveletét hívja |
+
+Az üzenet argumentumai a név utáni zárójelben állnak. A kötőjel (`-`) tetszőleges értéket jelöl. Az argumentumok elhagyhatók, ha nem az adat a lényeg.
+
+### Talált és elveszett üzenet
+
+A talált üzenet (found message) küldője ismeretlen vagy a leírás hatókörén kívül esik. Jele egy kis teli körből induló nyíl. Az elveszett üzenet (lost message) fogadója ismeretlen. Jele egy kis teli körben végződő nyíl. A talált üzenet tipikusan egy diagram kezdő eseménye, amelynek a forrását nem akarjuk részletezni.
+
+<Callout kind="figure" title="Ábra helye: A szekvenciadiagram üzenetfajtái">
+
+Két életvonal (: Client, : Socket). Szinkron hívás teli nyílheggyel, szaggatott válasz, létrehozó üzenet a Socket fejére, a Socket életvonalán aktivációs sáv, talált és elveszett üzenet teli körrel, végül törlő üzenet X-szel.
+
+</Callout>
+
+### Kombinált fragmentumok
+
+A kombinált fragmentum (combined fragment) a szekvenciadiagram egy bekeretezett része. Bal felső sarkában ötszög alakú fülben áll az operátor neve. A keretet szaggatott vízszintes vonalak operandusokra osztják. Minden operandus tetején, annak az életvonalnak a magasságában, amelyen a feltétel kiértékelődik, szögletes zárójeles őrfeltétel (guard) állhat, például `[operation pending]` vagy `[else]`.
+
+| Operátor | Jelentés | Tipikus őrfeltétel |
+| --- | --- | --- |
+| `alt` | Alternatívák: az operandusok közül legfeljebb egy fut, amelyiknek az őrfeltétele igaz; ha több igaz, a választás nemdeterminisztikus | `[x > 0]`, `[else]` |
+| `opt` | Opcionális: az egyetlen operandus vagy lefut, vagy nem (egyágú `alt`) | `[van csomag]` |
+| `loop` | Ciklus alsó és felső korláttal: `loop(min, max)`; korlát nélkül 0 és végtelen között, `loop(n)` pontosan n-szer | `[i < n]` |
+| `break` | Ha az őrfeltétel igaz, az operandus fut, és a körülvevő interakció hátralévő része kimarad | `[hiba]` |
+| `par` | Az operandusok párhuzamosak: eseményeik tetszőlegesen keveredhetnek, az operanduson belüli sorrend megmarad | nincs |
+| `critical` | Kritikus szakasz: az eseményei nem keveredhetnek más eseményekkel | nincs |
+| `seq` | Gyenge sorrendezés (az alapértelmezés): csak ugyanazon az életvonalon kötött a sorrend | nincs |
+| `strict` | Szigorú sorrendezés: az operandusok teljes egészükben egymás után következnek, életvonaltól függetlenül | nincs |
+| `neg` | Tiltott lefutást ír le | nincs |
+| `assert` | Kötelező lefutást ír le: minden más lefutás érvénytelen | nincs |
+| `ignore`, `consider` | Mely üzeneteket hagyunk figyelmen kívül, illetve csak melyeket vesszük figyelembe | nincs |
+| `ref` | Interakcióhasználat: egy másik, máshol kifejtett interakció beillesztése | nincs |
+
+<Callout kind="figure" title="Ábra helye: Alt, opt és loop fragmentum egy ábrán">
+
+Kliens és szerver életvonal. Egy `alt` keret két operandussal (`[operation pending]` és `[else]`), alatta egy `loop(1,3)` keret egy újrapróbálkozó hívással, mellette egy `opt` keret. Minden fülön az operátor neve, az operandusok között szaggatott elválasztó.
+
+</Callout>
+
+### Interakcióhasználat és kapu
+
+Az interakcióhasználat (interaction use) olyan keret, amelynek fülében `ref` áll, közepén egy másik interakció neve (például `Establish Connection`). Azt jelenti, hogy ezen a ponton a hivatkozott interakció teljes egészében lefut. A keret átfedi azokat az életvonalakat, amelyek részt vesznek benne. Bonyolult diagram felbontására és ismétlődő rész újrafelhasználására szolgál.
+
+A kapu (gate) a keret szélén lévő pont, amelyen egy üzenet belép a hivatkozott interakcióba vagy kilép onnan. Elrejti, hogy belül pontosan melyik életvonalhoz fut tovább az üzenet.
+
+### Az időrend olvasása
+
+A szekvenciadiagram csak részleges rendezést (partial order) ír elő az események között. Minden üzenetnek két eseménye van: a küldés (`!m`) és a fogadás (`?m`). Két szabály köti a sorrendet:
+
+1. Egy üzenet fogadása a küldése után történik.
+2. Ugyanazon az életvonalon az események a rajzolt sorrendben, fentről lefelé követik egymást.
+
+Különböző életvonalak eseményei között más sorrendi kötés nincs. Ha A előbb `x`-et, majd `y`-t küldi B-nek, akkor `!x` megelőzi `!y`-t és `?x` megelőzi `?y`-t, de `?x` és `!y` sorrendje nem kötött. Ezért egy aszinkron üzeneteket tartalmazó diagram több lefutást is megenged. A diagramon látott vízszintes magasság különböző életvonalak között nem jelent időbeli sorrendet. Ugyanezért a szekvenciadiagram üzeneteinek sorszámozása aszinkron kommunikációnál félrevezető lehet.
+
+A szabvány szerint a diagram a lefutásokat érvényes (valid), érvénytelen (invalid) és nem eldöntött (inconclusive) csoportba sorolja. Érvénytelen lefutást a `neg` és az `assert` fragmentum hoz létre, minden más, a diagramon nem szereplő lefutás nem eldöntött.
+
+Az állapotinvariáns (state invariant) egy életvonalra helyezett feltétel, amelynek az adott ponton teljesülnie kell. Jele kapcsos zárójeles kifejezés az életvonalon (például `{egyenleg >= 0}`) vagy egy lekerekített állapotszimbólum az állapot nevével.
+
+<ExamExample title="Melyik fragmentum kell?">
+
+Egy beléptetőrendszerben a néző több jegyet is beolvastathat egymás után, de legalább egyet. Ha van csomagja, leadja a megőrzőben. Ha bármikor kiveszi a kártyáját, a folyamat azonnal véget ér. Melyik fragmentummal modellezed a három szabályt?
+
+<Reveal title="Megoldás">
+
+A jegyek beolvasása `loop(1,*)`, mert legalább egyszer, felülről korlát nélkül ismétlődik. A csomag leadása `opt` `[van csomag]` őrfeltétellel, mert egyetlen feltételes ág. A kártya kivétele `break` `[kártya kivéve]` őrfeltétellel, mert teljesülése esetén a körülvevő interakció hátralévő része kimarad. Az `alt` itt nem jó választás, mert nincs két egyenrangú alternatíva.
+
+</Reveal>
+
+</ExamExample>
+
+## Kommunikációs diagram
+
+A kommunikációs diagram (communication diagram) ugyanazt az interakciót mutatja, mint a szekvenciadiagram, de nem az időrendet helyezi előtérbe, hanem azt, hogy a szereplők között milyen kapcsolatok mentén haladnak az üzenetek. Egy konkrét, többnyire szinkron hívásokból álló lefutás bemutatására alkalmas.
+
+### Objektumok, linkek és üzenetek
+
+- Szereplő: téglalap `név : Típus` felirattal, ugyanúgy, mint az életvonal feje (például `m : Monster`). Életvonal-vonal nincs.
+- Link: két szereplőt összekötő folytonos vonal. Csak olyan szereplők között lehet üzenet, amelyek között link van.
+- Üzenet: a link mellé írt sorszámozott felirat és egy kis nyíl, amely a fogadó felé mutat, például `1.2: terhel(kártya, összeg)`. A nyíl alakja ugyanaz, mint a szekvenciadiagramon: teli hegy szinkron, nyitott hegy aszinkron hívás, szaggatott vonal válasz.
+
+Egy linken több üzenet is haladhat, mindkét irányban. Ilyenkor minden üzenet külön sorszámot és külön kis nyilat kap.
+
+### Sorszámozás
+
+A sorszám adja meg a sorrendet, mert a kommunikációs diagramon nincs időtengely. A számozás decimális és hierarchikus.
+
+| Sorszám | Jelentés |
+| --- | --- |
+| `1`, `2`, `3` | Egymást követő, legfelső szintű üzenetek |
+| `1.1`, `1.2` | Az `1` üzenet által elindított végrehajtáson belül küldött első és második üzenet |
+| `1.2.1` | Az `1.2` üzenet feldolgozása közben küldött első üzenet |
+| `1.1a`, `1.1b` | Azonos szinten párhuzamosan futó szálak üzenetei |
+
+A beágyazott számozás tehát a hívási hierarchiát mutatja: a `4.1.1` üzenetet az a szereplő küldi, amelyik a `4.1`-et kapta, és még a `4.1` feldolgozása közben. A tárgy példatára a válaszüzeneteket is felrajzolja. Ilyenkor a válasz a hívással azonos szintű következő sorszámot kapja: az `1.1` hívás válasza `1.2`, a következő hívás `1.3`.
+
+### Iteráció és feltétel
+
+Az ismétlődő üzenet sorszáma után csillag áll, mögötte szögletes zárójelben az iteráció leírása, például `1.1 *[i := 1..n]: frissít()` vagy `1 *[minden jármű]: takarításEsetén(v)`. A feltételes üzenet sorszáma után szögletes zárójelben az őrfeltétel áll, például `2 [egyenleg < 0]: értesít()`.
+
+<Callout kind="figure" title="Ábra helye: Kommunikációs diagram hierarchikus számozással">
+
+Négy szereplő (m : Monster, p : Pacman, f1 : Field, f2 : Field) linkekkel. A linkek mellett sorszámozott üzenetek (1: GetNeighbor(d), 2: f2 válaszként szaggatott nyíllal, 3: Remove(m), 4: Accept(m), 4.1: CollideWith(m), 4.1.1: HitBy(p), 4.1.1.1: Die()), kiemelve a keret, a sorszám, a szinkron és a válaszüzenet.
+
+</Callout>
+
+### Átalakítás szekvenciadiagramból és vissza
+
+Szekvenciadiagramból kommunikációs diagramot így lehet készíteni:
+
+1. Minden életvonalból egy szereplődoboz lesz, ugyanazzal a `név : Típus` felirattal.
+2. Ha két életvonal között van üzenet, a két doboz közé link kerül.
+3. Az üzeneteket fentről lefelé haladva sorszámozod. Egy legfelső szintű, kívülről érkező üzenet egész számot kap. Ha egy üzenet egy aktivációs sávon belül indul, a sávot elindító üzenet sorszámához fűzöd a következő alszámot.
+4. Az üzenetfeliratot (név, argumentumok) és a nyíl fajtáját változatlanul átveszed.
+5. A kombinált fragmentumokat iterációs (`*`) vagy feltételes (`[...]`) jelöléssé alakítod. Bonyolultabb fragmentumok (`par`, `neg`) nem fejezhetők ki hűen.
+
+Visszafelé a sorszámok rendezése adja meg a függőleges sorrendet, a beágyazás pedig azt, hogy melyik üzenet melyik aktivációs sávon belül indul.
+
+### Mikor melyik?
+
+| Szempont | Szekvenciadiagram | Kommunikációs diagram |
+| --- | --- | --- |
+| Hangsúly | Időrend | Szerkezet: ki kivel van kapcsolatban |
+| Előny | Sok üzenet kevés szereplő között jól követhető | Sok szereplő hálózatos kapcsolata jól látszik |
+| Elágazás, ciklus | Kombinált fragmentumokkal teljes értékűen | Csak egyszerű iterációval és feltétellel |
+| Hátrány | Sok szereplőnél széles és nehezen olvasható | Sok üzenetnél a számozás nehezen követhető |
+| Tipikus használat | Protokoll, alternatív lefutások, elosztott rendszer | Egyszálú hívási lánc, tervezési minta működése |
+
+## Állapotgép-diagram
+
+Az állapotgép (state machine) egy reaktív, eseményvezérelt elem viselkedését írja le: milyen kívülről megkülönböztethető állapotai vannak, és melyik eseményre hogyan reagál. Két állapot akkor különbözik, ha ugyanarra az eseményre másként kell reagálni bennük. Az UML-állapotgép a véges automatát bővíti hierarchiával, párhuzamos régiókkal és történeti emlékezettel.
+
+### Állapot és belső viselkedések
+
+Az állapot (state) lekerekített sarkú téglalap. Felső rekeszében a név áll. Az állapot neve helyzetet ír le (Nyitva, Várakozik), nem cselekvést. Az alsó rekeszben belső viselkedések lehetnek:
+
+| Felirat | Mikor fut |
+| --- | --- |
+| `entry / művelet` | Minden belépéskor, amikor egy átmenet kívülről belép az állapotba |
+| `do / tevékenység` | Az entry után indul, és addig fut, amíg véget nem ér vagy ki nem lépünk az állapotból |
+| `exit / művelet` | Minden kilépéskor, az állapot elhagyásakor |
+| `esemény [őr] / akció` | Belső átmenet: az esemény hatására lefut az akció, de az állapot nem változik |
+
+Az entry és az exit akkor hasznos, ha egy állapotba több átmenet vezet be vagy ki, és mindegyiknél ugyanazt kell végrehajtani: így a művelet egy helyen szerepel.
+
+### Átmenet címkéje
+
+Az átmenet (transition) folytonos vonal nyitott nyílheggyel a forrásállapotból a célállapotba. A forrás és a cél lehet ugyanaz. A címke szerkezete:
+
+```text
+trigger [őrfeltétel] / effekt
+
+receive [invalid] / sendError()
+after(10 s) / zár()
+when(hőmérséklet > 80) / riaszt()
+```
+
+Az átmenet jelentése: ha a forrásállapotban vagyunk, megérkezik a trigger eseménye, és az őrfeltétel igaz, akkor végrehajtódik az effekt, és a célállapot lesz az aktív. Mindhárom rész elhagyható. A trigger nélküli átmenet befejeződési átmenet (completion transition): akkor tüzel, amikor a forrásállapot befejeződött (lefutott az entry és a do, összetett állapotnál minden régió végállapotba ért). Ha egy állapotban olyan esemény érkezik, amelyre nincs átmenet, az esemény elvész, az állapot nem változik.
+
+<Callout kind="figure" title="Ábra helye: Állapot és átmenet elemei">
+
+Waiting és Closing állapot, köztük `receive [invalid] / sendError` címkéjű átmenet, a címke részeire mutató feliratokkal (trigger, őrfeltétel, effekt). A Waiting állapot alsó rekeszében entry, do és exit sor, a kezdőállapotból nyíl a Waitingbe.
+
+</Callout>
+
+### Pszeudoállapotok
+
+A pszeudoállapot (pseudostate) átmeneti csomópont: a vezérlés nem marad benne, csak áthalad rajta.
+
+| Elem | Alak | Jelentés |
+| --- | --- | --- |
+| Kezdő pszeudoállapot (initial) | Kis teli kör | A régió alapértelmezett belépési pontja; egy kimenő átmenete van, trigger és őr nélkül |
+| Végállapot (final state) | Kör, benne kisebb teli kör (céltábla) | A régió befejeződött. Valódi állapot, nem pszeudoállapot |
+| Választás (choice) | Üres rombusz | Dinamikus elágazás: az őrfeltételek akkor értékelődnek ki, amikor a vezérlés odaér, az előző szakasz effektjei után; legyen `[else]` ág |
+| Csomópont (junction) | Kis teli kör | Statikus elágazás vagy összevonás: több átmenetszakaszt fűz össze; az őrök a teljes lánc tüzelése előtt értékelődnek ki |
+| Párhuzamosítás és szinkronizáció (fork, join) | Vastag vonal | Fork: egy átmenet több ortogonális régió állapotába lép egyszerre. Join: több régióból érkező átmenet egyesül |
+| Sekély történet (shallow history) | Körben `H` | Visszatéréskor a régió legutóbb aktív közvetlen alállapotába lép |
+| Mély történet (deep history) | Körben `H*` | Visszatéréskor a régió teljes legutóbbi állapotkonfigurációját állítja vissza, minden szinten |
+| Belépési pont (entry point) | Üres kis kör az összetett állapot határán | Elnevezett belépés: a külső átmenet ide fut, a belső felépítés rejtve marad |
+| Kilépési pont (exit point) | Kis kör X-szel az összetett állapot határán | Elnevezett kilépés az összetett állapotból |
+| Lezárás (terminate) | Nagy X | Az állapotgép futása azonnal véget ér, exit viselkedések nélkül |
+
+Ha a történeti pszeudoállapotba először lépünk, és még nem volt aktív alállapot, akkor a belőle kimenő átmenet célja lesz az aktív. Ha ilyen átmenet nincs, a régió kezdőállapota szerinti alapértelmezett belépés történik.
+
+<Callout kind="figure" title="Ábra helye: Pszeudoállapotok egy összetett állapoton">
+
+Egy Üzemben összetett állapot: a régióban kezdőállapot, két alállapot, a jobb felső sarokban H és H* kör, a határon belépési pont (üres kör) és kilépési pont (X-es kör), mellette választás rombusza `[else]` ággal és egy végállapot.
+
+</Callout>
+
+### Belső átmenet és önátmenet
+
+A belső átmenet (internal transition) az állapot alsó rekeszébe írt `esemény / akció` sor. Lefutásakor csak az akció hajtódik végre, az állapotból nem lépünk ki, ezért sem az exit, sem az entry nem fut le.
+
+Az önátmenet (self-transition) az állapotból kiinduló és ugyanoda visszatérő hurokvonal. Ez külső átmenet: az állapotot elhagyjuk, majd újra belépünk. A sorrend: exit, effekt, entry. Összetett állapotnál ráadásul az alállapotok is elhagyódnak, és a visszatéréskor a kezdőállapot szerint lépünk be újra. Ezért egy Zárva (Nyitott, Bezárt alállapotokkal) összetett állapotra rajzolt önátmenet visszaállíthatja a belső állapotot Nyitottra, ami gyakran nem szándékos.
+
+### Összetett állapot és ortogonális régiók
+
+Az összetett állapot (composite state) legalább egy régiót (region) tartalmaz, amelyben alállapotok és átmenetek vannak.
+
+- Egy régió (OR-finomítás, hierarchia): a régióban egyszerre pontosan egy alállapot aktív.
+- Több régió (AND-finomítás, párhuzamosság): az állapotot szaggatott vonalak osztják ortogonális régiókra. Mindegyik régióban egyszerre egy-egy alállapot aktív, és a régiók egymástól függetlenül váltanak.
+
+Összetett állapotoknál a rendszer nem egyetlen állapotban, hanem egy állapotkonfigurációban (state configuration) van: a legfelső szinttől a levélállapotokig az aktív állapotok halmazában. Egy GPS-óra kijelzőjénél például `{On, SoundOn, Show, Clock}`. Minden régióban legyen kezdőállapot, mert az alapértelmezett belépés innen indul. Egy átmenet mehet az összetett állapot határára (alapértelmezett belépés) vagy közvetlenül egy alállapotba (explicit belépés).
+
+Ha az összetett állapot belseje nem fér el a diagramon, a név mellé kis ikont (két összekötött lekerekített téglalap) rajzolnak, és a belsőt külön diagramon fejtik ki.
+
+<Callout kind="figure" title="Ábra helye: OR- és AND-finomítás a GPS-óra kijelzőjén">
+
+Off állapot Standby és Disconnected alállapottal; On állapot szaggatott vonallal két ortogonális régióra osztva (Sound: SoundOn, SoundOff; Image: Show, Coordinates, a Show-n belül Clock, NoClock). Minden régióban kezdőállapot.
+
+</Callout>
+
+### Eseménytípusok
+
+| Eseménytípus | Jelölés a triggerben | Mikor következik be |
+| --- | --- | --- |
+| Hívásesemény (call event) | A művelet neve, például `push(x)` | Az objektum egy műveletét meghívják |
+| Jelzésesemény (signal event) | A jelzés neve, például `motorStopped` | Aszinkron jelzés érkezik |
+| Időesemény (time event) | `after(5 s)` relatív, `at(12:00)` abszolút időpont | Az állapotba lépés után letelik az idő, vagy elérkezik az időpont |
+| Változási esemény (change event) | `when(feltétel)`, például `when(szint > 80)` | A logikai kifejezés hamisról igazra vált |
+| Befejeződési esemény (completion) | Nincs trigger | A forrásállapot belső viselkedése és régiói befejeződtek |
+
+A változási esemény nem őrfeltétel. A `when(x > 0)` egyszer váltódik ki, abban a pillanatban, amikor a kifejezés igazzá válik. Az `[x > 0]` őrfeltétel viszont csak egy másik esemény érkezésekor ellenőrződik.
+
+### Végrehajtási sorrend egy átmenetnél
+
+Az állapotgép egyszerre egy eseményt dolgoz fel, és a következőt csak akkor veszi elő, ha az előző feldolgozása teljesen véget ért (run-to-completion). Egy átmenet tüzelésekor a viselkedések ebben a sorrendben futnak:
+
+1. Exit viselkedések a forrás oldalán, belülről kifelé: először a legbelső aktív állapoté, majd sorra a tartalmazóké, egészen az átmenet által elhagyott legkülső állapotig.
+2. Az átmenet effektje.
+3. Entry viselkedések a cél oldalán, kívülről befelé: először a legkülső belépett állapoté, végül a célállapoté.
+
+Példa: az S összetett állapotban vagyunk, azon belül S1-ben (konfiguráció `{S, S1}`). Egy `e / a` átmenet S1-ből közvetlenül a T összetett állapot T1 alállapotába vezet. A lefutás: `exit S1`, `exit S`, `a`, `entry T`, `entry T1`. A közös tartalmazó állapotot (ha van) nem hagyjuk el, ezért annak exit és entry viselkedése sem fut le.
+
+Ha több átmenet is engedélyezett ugyanarra az eseményre, a belsőbb (alállapotból induló) átmenet prioritása nagyobb, mint a tartalmazó állapotból indulóé. A különböző ortogonális régiók átmenetei egy lépésen belül együtt is tüzelhetnek.
+
+<Callout kind="figure" title="Ábra helye: Exit és entry sorrend összetett átmenetnél">
+
+S állapot benne S1, T állapot benne T1, mindegyiken entry és exit felirat. Az S1 → T1 átmenet `e / a` címkével; alatta számozott idővonal: exit S1, exit S, a, entry T, entry T1.
+
+</Callout>
+
+<ExamExample title="Belső átmenet vagy önátmenet?">
+
+A Várakozik állapot feliratai: `entry / lámpaBe()`, `exit / lámpaKi()`, valamint egy `tick / számol()` belső átmenet. Ugyanerről az állapotról egy hurok is indul `reset / nulláz()` címkével. Milyen sorrendben futnak a viselkedések a `tick`, majd a `reset` esemény hatására?
+
+<Reveal title="Megoldás">
+
+A `tick` belső átmenet, ezért csak `számol()` fut le, az állapotot nem hagyjuk el. A `reset` önátmenet, vagyis külső átmenet: `lámpaKi()`, `nulláz()`, `lámpaBe()`. A két esemény után a teljes sorrend: `számol()`, `lámpaKi()`, `nulláz()`, `lámpaBe()`.
+
+</Reveal>
+
+</ExamExample>
+
+## Aktivitásdiagram
+
+Az aktivitásdiagram (activity diagram) folyamatot ír le: lépéseket (csomópontokat) és a közöttük lévő vezérlési és adatfüggőségeket (éleket). Üzleti folyamat, használati eset lefutása vagy egy algoritmus egyaránt modellezhető vele. A szemantikája a Petri-hálókon alapuló tokenjáték.
+
+### Akció és vezérlési csomópontok
+
+| Elem | Alak | Jelentés |
+| --- | --- | --- |
+| Akció (action) | Lekerekített sarkú téglalap, benne igei név | Elemi lépés, amelyet nem bontunk tovább |
+| Hívó akció (call behavior action) | Akció jobb alsó sarkában kis villa (gereblye) jellel | Egy másik, külön kifejtett aktivitást hív meg |
+| Kezdőcsomópont (initial node) | Kis teli kör | Itt keletkezik a vezérlési token az aktivitás indulásakor |
+| Aktivitás vége (activity final) | Kör, benne kisebb teli kör | Az egész aktivitás véget ér, minden futó folyam leáll |
+| Folyam vége (flow final) | Kör X-szel | Csak az ide érkező szál ér véget, a többi folyam fut tovább |
+| Döntés (decision) | Üres rombusz, egy bemenet, több kimenet | A kimenő élek közül legfeljebb egy kapja meg a tokent az őrfeltételek szerint |
+| Egyesítés (merge) | Üres rombusz, több bemenet, egy kimenet | Bármelyik bemenetre érkező tokent várakozás nélkül továbbadja |
+| Párhuzamosítás (fork) | Vastag vonal, egy bemenet, több kimenet | A bejövő tokent minden kimenetre lemásolja |
+| Szinkronizáció (join) | Vastag vonal, több bemenet, egy kimenet | Megvárja, amíg minden bemenetén van token, és egyet ad tovább |
+| Vezérlési folyam (control flow) | Folytonos vonal nyitott nyílheggyel | A cél csak a forrás befejezése után indulhat |
+| Élösszekötő (connector) | Kis kör betűvel a két végén | Hosszú vagy keresztező él rövidítése; a modellt nem változtatja |
+
+Kezdő- és végcsomópont használata nem kötelező, és egy aktivitásnak több kezdőcsomópontja is lehet: ilyenkor indításkor mindegyikből egy-egy párhuzamos folyam indul.
+
+<Callout kind="figure" title="Ábra helye: Az aktivitásdiagram vezérlési elemei">
+
+Szerkesztés–fordítás–linkelés folyamat: kezdőcsomópont, akciók, döntés `[modified]` és `[unmodified]` ágakkal, egyesítés, fork két fordítási ággal, join, az egyik ágon folyam vége, a végén aktivitás vége. A Compile akción hívó akció villajel.
+
+</Callout>
+
+### Döntés és egyesítés
+
+A döntés és az egyesítés jele ugyanaz a rombusz, a be- és kimenő élek száma különbözteti meg őket. A döntésből kimenő éleken szögletes zárójeles őrfeltétel áll, például `[syntax errors]` és `[no syntax errors]`. Az őrfeltételek fedjék le a teljes tartományt, és ne fedjék át egymást. Egy ág kaphat `[else]` őrt. Ha egyszerre több őr igaz, a választás nemdeterminisztikus. A döntési szempont a rombusz mellé írt «decisionInput» megjegyzésben is megadható.
+
+Egy döntés után általában egyesítés kell ott, ahol az ágak újra találkoznak. Ciklus is így modellezhető: a ciklus elején egy egyesítés, a végén egy döntés, amelynek egyik ága visszavezet az egyesítésbe.
+
+### Párhuzamosítás és szinkronizáció
+
+A fork után a kimenő ágak egymástól függetlenül, tetszőleges sorrendben vagy akár egyszerre futhatnak. A join akkor ad tovább tokent, amikor minden bejövő ágán érkezett egy. A join viselkedése feltétellel módosítható: a join mellé írt `{joinSpec = ...}` kifejezés megadhatja, mely bemenetek elegendők.
+
+Egy akcióba befutó több vezérlési él implicit join: az akció csak akkor indul, ha minden bejövő élén van token. Egy akcióból kimenő több él implicit fork. Ezért ha két döntési ág egyesítés nélkül fut be ugyanabba az akcióba, az akció sosem indul el, mert mindig csak az egyik ágon érkezik token.
+
+### Tokenjáték
+
+A végrehajtás állapotát tokenek jelzik, amelyek az éleken haladnak. Egy csomópont felajánlja (offer) a tokent, a következő elfogadja (accept), ha kész rá. A vezérlési token csak azt jelzi, hogy a vezérlés ott tart. Az adattoken (objektumtoken) egy értéket vagy objektumot is hordoz.
+
+| Csomópont | Mit tesz a tokenekkel |
+| --- | --- |
+| Kezdőcsomópont | Indításkor egy vezérlési tokent ad ki |
+| Akció | Akkor indul, ha minden bemenetén (vezérlési élen és bemeneti pinen) van token; befejezéskor minden kimenetére tokent ad |
+| Döntés | A bejövő tokent egyetlen kimenetre továbbítja, amelynek az őrfeltétele igaz |
+| Egyesítés | Minden beérkező tokent továbbad, szinkronizáció nélkül; két érkező token két továbbhaladást jelent |
+| Fork | A bejövő tokenből minden kimenetre egy-egy példányt ad |
+| Join | Minden bemenetén megvár egy-egy tokent, utána egyet ad tovább |
+| Folyam vége | Az ide érkező tokent megsemmisíti; a többi tokenre nincs hatása |
+| Aktivitás vége | Az első ide érkező token az egész aktivitást leállítja, minden más tokent megsemmisít |
+
+### Objektumcsomópont, pin és objektumfolyam
+
+Az aktivitások adatot is termelnek és fogyasztanak. Az adatot objektumcsomópont (object node) jelöli: szögletes téglalap a típus nevével, szükség esetén az állapotával szögletes zárójelben (például `Rendelés [kifizetve]`). Ha az adat egy akció be- vagy kimenete, kis négyzet alakú pint (input pin, output pin) rajzolnak az akció szélére, mellé a nevét és típusát (`exe : Executable`).
+
+Az objektumfolyam (object flow) a termelőtől a fogyasztóig tart, és ugyanolyan folytonos nyíl, mint a vezérlési folyam. A két éltípust az különbözteti meg, hogy az objektumfolyam végein pin vagy objektumcsomópont van. Néhány eszköz (és a SysML) a vezérlési folyamot szaggatott vonallal rajzolja, hogy jobban elkülönüljön. Objektumfolyam nem futhat közvetlenül egy akcióba, csak annak bemeneti pinjére (vagy egy vezérlési csomópontba). Ha két összekötött pin neve és típusa azonos, rövidítésként egyetlen, az élre tett objektumcsomópont is rajzolható.
+
+Egy kimeneti pin egy tokent termel. Ha ugyanarra a kimenetre két fogyasztó kapcsolódik, versengenek érte, és csak az egyik kapja meg. Ha mindkettőnek meg kell kapnia, a megosztást fork végzi. Az adattár («datastore») minden bejövő adatot megőriz, és kiolvasáskor nem törli. A puffer («centralBuffer») ideiglenes tároló. Az aktivitás paramétereit a keret határára rakott téglalapok jelölik.
+
+<Callout kind="figure" title="Ábra helye: Objektumfolyam pinekkel és a token megosztása">
+
+Bal oldalon a Link akció `objs : ObjectFile[*]` bemeneti és `exe : Executable` kimeneti pinnel. Jobb oldalon a Produce akció kimenete két fogyasztóba kötve (verseny), alatta ugyanez forkkal (mindkettő megkapja).
+
+</Callout>
+
+### Partíciók
+
+Az aktivitáspartíció (activity partition, sáv, swimlane) a csomópontokat aszerint csoportosítja, hogy ki felel értük: szereplő, szervezeti egység, rendszerkomponens. Jele függőleges vagy vízszintes sáv, fejlécében a felelős nevével. Az él átléphet egyik sávból a másikba. Egy sáv a felelőst jelöli, a végrehajtás sorrendjét nem befolyásolja.
+
+### Jelek, időesemény és hívó akció
+
+| Elem | Alak | Jelentés |
+| --- | --- | --- |
+| Jelküldés (send signal action) | Ötszög, jobb oldalán kifelé mutató csúccsal | Jelzést küld egy célnak, és nem vár válaszra |
+| Eseményfogadás (accept event action) | Ötszög, bal oldalán befelé mutató bevágással | Addig vár, amíg a megadott esemény be nem következik |
+| Időesemény (accept time event) | Homokóra, alatta az időkifejezés (`after(1 h)`, `minden hétfő`) | A megadott idő elteltével vagy időpontban ad tokent |
+| Hívó akció | Akció villajellel | Egy másik aktivitás végrehajtása |
+
+Az eseményfogadó és az időesemény akciónak nem kell bejövő éle. Ilyenkor az aktivitás indulásától kezdve várakozik, és minden bekövetkezéskor új tokent ad.
+
+<Callout kind="figure" title="Ábra helye: Partíciók, jelküldés, eseményfogadás és időesemény">
+
+Három sáv (Foglaltságérzékelő, Kamera, Pozicionáló rendszer), bennük akciók. Az egyik sávban jelküldés ötszöge, egy másikban eseményfogadás bevágott ötszöge és egy homokóra `after(5 s)` felirattal, valamint egy villajeles hívó akció.
+
+</Callout>
+
+### Kivételkezelő és megszakítható régió
+
+A kivételkezelő (exception handler) egy védett csomópontból villám alakú nyíllal mutat a kezelő csomópontra, amelynek bemeneti pinje a kivétel típusa. Ha a védett akció ilyen típusú kivételt dob, a végrehajtás a kezelőben folytatódik.
+
+A megszakítható régió (interruptible activity region) szaggatott vonalú, lekerekített keret néhány csomópont körül. Ha a régióból kivezető, villám alakú megszakító élen token halad át (például egy „Megszakítás” esemény fogadása után), a régió összes többi tokenje megsemmisül, és a régióban futó akciók leállnak. A régión kívüli folyamokra a megszakításnak nincs hatása.
+
+## Tipikus hibák és gyors ellenőrzőlista
+
+### Hibák diagramonként
+
+Használatieset-diagram:
+
+1. Az esetek sorrendjének ábrázolása nyilakkal, folyamatábraként.
+2. Megfordított «include» (a beillesztett esetből indul) vagy megfordított «extend» (az alapesetből indul).
+3. Belső komponens vagy adatbázis szereplőként.
+4. Asszociáció vagy «include» két szereplő között, «include» szereplő és eset között.
+5. Főnévi esetnév ige nélkül.
+
+Osztály- és objektumdiagram:
+
+1. Rombusz a rész oldalán, vagy kompozíció `*` multiplicitással a kompozit végén.
+2. Megfordított általánosítási háromszög, vagy általánosítás teli háromszöggel.
+3. Multiplicitás a rossz végen: az „egy A-hoz hány B” számot a B végére kell írni.
+4. Az asszociáció mellé felvett tároló attribútum (`rendelések : List`).
+5. Implementációs típusok fogalmi modellben.
+6. Példánymodellben aláhúzás és kettőspont nélküli fejléc, típus a slotokban, multiplicitás vagy rombusz a linkeken, egy link több példány helyett.
+
+Szekvencia- és kommunikációs diagram:
+
+1. Aláhúzott életvonal-fejléc (az UML 2-ben szerepet jelöl, nem aláhúzott).
+2. Szinkron hívás nyitott nyílheggyel, vagy válasz folytonos vonallal.
+3. Az üzenetek egymáshoz viszonyított magasságából időbeli sorrendre következtetni különböző életvonalakon.
+4. `alt` használata egyágú feltételre `opt` helyett, vagy hiányzó őrfeltétel.
+5. Kommunikációs diagramon üzenet két olyan szereplő között, akik között nincs link, vagy lapos (1, 2, 3) számozás beágyazott hívásokra.
+
+Állapotgép-diagram:
+
+1. Cselekvést jelölő állapotnév (Nyitás) helyzet (Nyitva) helyett.
+2. Hiányzó kezdőállapot egy régióban.
+3. Átfedő őrfeltételek ugyanarra az eseményre (nemdeterminizmus), vagy nem kezelt állapot–esemény párok, amikor teljességet várnak.
+4. Önátmenet összetett állapotra, ami akaratlanul visszaállítja a belső állapotot.
+5. Változási esemény (`when`) és őrfeltétel összekeverése.
+
+Aktivitásdiagram:
+
+1. Döntés után hiányzó egyesítés, így az ágak közvetlenül ugyanabba az akcióba futnak: holtpont, mert az akció minden bejövő élre tokent vár.
+2. Döntés után join: holtpont, mert a join mindkét ágra vár, de csak egy kap tokent.
+3. Fork után hiányzó join, ezért a szinkronizáció elmarad, és a következő lépés többször is lefut.
+4. Aktivitás vége ott, ahol csak egy szálat kellene lezárni (folyam vége kellene): korai terminálás.
+5. Adat neve akcióként (főnév egy lekerekített téglalapban), vagy objektumfolyam közvetlenül akcióba pin nélkül.
+
+<Callout kind="figure" title="Ábra helye: Döntés join-nal, a tipikus holtpont">
+
+Fizetési mód döntése Bankkártya és Készpénz ággal, a két ág egy join-ba fut, utána Készletcsökkentés. Pirossal jelölve, hogy a join a sosem érkező második tokenre vár. Mellette a javított változat egyesítéssel.
+
+</Callout>
+
+### Gyors ellenőrzőlista vizsgaábrához
+
+1. A diagramfajta egyértelmű, és csak az ahhoz tartozó elemeket használja.
+2. Minden név a szövegből származik: osztály és szereplő főnév, használati eset és akció igei, állapot helyzetet leíró.
+3. Minden vonal típusa és végjele a jelentésnek megfelelő: folytonos vagy szaggatott, nyitott vagy teli nyíl, üres háromszög, üres vagy teli rombusz.
+4. Minden irányított kapcsolat jó irányba mutat: háromszög a szülőn és az interfészen, rombusz az egészen, «include» az alapesetből, «extend» a kiterjesztő esetből, függőség a kliensből.
+5. Minden multiplicitás a megfelelő végen áll, és a szöveg minden számszerű állítása megjelenik (ahol nem fejezhető ki, ott kényszer).
+6. Nincs fölösleges elem: tároló attribútum az asszociáció mellett, implementációs típus fogalmi modellben, kétszer rajzolt öröklött kapcsolat.
+7. Viselkedési diagramon minden régióban, illetve aktivitásban van kezdőpont, az őrfeltételek lefedik a tartományt és nem fedik át egymást, minden döntés után van egyesítés és minden fork után join.
+8. Szekvencia- és kommunikációs diagramon az életvonalak, illetve szereplők neve és típusa egyezik az osztálydiagrammal, és csak létező műveletek szerepelnek üzenetként.
+9. Példánymodellben a fejlécek aláhúzottak, kettősponttal; minden attribútumnak van slotja; a linkek száma kielégíti a multiplicitásokat.
+10. Ha több diagram ugyanazt a modellt mutatja, az elnevezések mindenhol azonosak.
+
+<Summary>
+
+- A modell az elemek összessége, a diagram ennek egy nézete; ami a diagramon nem szerepel, arról a diagram nem állít semmit.
+- A szaggatott vonal gyenge kapcsolat (függőség, realizáció, «include», «extend», válasz); az üres háromszög a szülőre vagy az interfészre, a rombusz az egészre mutat.
+- A multiplicitás a másik végen álló osztály egy példányára vonatkozik: az „egy A-hoz hány B” szám a B oldalán áll.
+- Az «include» az alapesetből mutat a mindig végrehajtott esetre, az «extend» a feltételes kiterjesztő esetből az alapesetre.
+- A szekvenciadiagram részleges sorrendet ad; a kommunikációs diagram ugyanezt hierarchikus sorszámokkal fejezi ki.
+- Állapotváltáskor az exit belülről kifelé, utána az effekt, végül az entry kívülről befelé fut; az aktivitásban a döntés egy, a fork minden kimenetre ad tokent, a join mindre vár.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Ábraolvasás szöveges leírásból">
+
+Egy osztálydiagram vonalai szövegesen:
+
+1. `Számla` és `Tétel` között folytonos vonal, a `Számla` végén teli rombusz és `1`, a `Tétel` végén `1..*`.
+2. `PrémiumÜgyfél` és `Ügyfél` között folytonos vonal, az `Ügyfél` végén üres háromszög.
+3. `KártyásFizetés` és az «interface» `Fizetés` között szaggatott vonal, a `Fizetés` végén üres háromszög.
+4. `Rendeléskezelő` felől szaggatott vonal nyitott nyílheggyel a `Naplózó` felé, «use» felirattal.
+5. `Csapat` és `Játékos` között folytonos vonal, a `Csapat` végén üres rombusz, a `Játékos` végén `0..*`.
+
+Fogalmazd meg mindegyiket egy mondatban, és add meg, melyik elem felé mutat a kapcsolat!
+
+<Reveal title="Megoldás">
+
+1. Kompozíció: a tétel a számla része, egy számlának legalább egy tétele van, egy tétel pontosan egy számlához tartozik, és a számla törlésekor a tételei is törlődnek. A rombusz az egészen, a Számlán van.
+2. Általánosítás: a PrémiumÜgyfél egy Ügyfél, örököl tőle. A háromszög az általános Ügyfélre mutat.
+3. Interfészrealizáció: a KártyásFizetés megvalósítja a Fizetés interfészt. A háromszög az interfészre mutat, a vonal szaggatott, ezért nem általánosítás.
+4. Használati függőség: a Rendeléskezelő használja a Naplózót. A nyíl a szállítóra mutat, a Naplózó változása kihathat a Rendeléskezelőre.
+5. Megosztott aggregáció: a csapat csoportosítja a játékosokat. A rombusz a Csapaton van. Mivel a rombusz üres, egy játékos több csapatnak is tagja lehet, és a csapat megszűnése nem szünteti meg a játékost.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Multiplicitás olvasása és példánymodell ellenőrzése">
+
+Adott: `Ügyfél 1 ——— 0..* Rendelés` és `Rendelés 0..* ——— 1..* Termék`. Válaszolj: (a) Lehet-e rendelés ügyfél nélkül? (b) Hány termék lehet egy rendelésben? (c) Lehet-e olyan termék, amelyet soha senki nem rendelt meg? (d) Egy példánymodellben `r1 : Rendelés` az `u1 : Ügyfél`-hez kapcsolódik, termékhez nem. Megfelel-e a modell az osztálydiagramnak?
+
+<Reveal title="Megoldás">
+
+(a) Nem. A Rendelés egy példányához az Ügyfél végén álló `1` szerint pontosan egy ügyfél tartozik. (b) Legalább egy, felülről nem korlátozva, a Termék végén álló `1..*` szerint. (c) Igen. Egy termékhez a Rendelés végén álló `0..*` szerint nulla rendelés is tartozhat. (d) Nem felel meg. Az `r1`-hez legalább egy Termék példánynak linkkel kell kapcsolódnia, ezt a `1..*` alsó korlátja előírja. A javításhoz fel kell venni egy `: Termék` példányt és egy linket.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="include vagy extend?">
+
+Egy ügyviteli rendszerben az üzletvezető leveheti a lopásgátlót és kinyomtathatja a számlát. A lopásgátló levétele mindig engedélyezést igényel, a számla nyomtatása csak bizonyos esetekben. Milyen kapcsolat kell az „Engedélyezés” és a két másik eset közé, és merre mutat a nyíl?
+
+<Reveal title="Megoldás">
+
+A „Lopásgátló levétele” és az „Engedélyezés” között «include» van, mert az engedélyezés mindig, kötelezően része a levételnek. A nyíl az alapesettől (Lopásgátló levétele) a beillesztett esetre mutat. Az „Engedélyezés” és a „Számla nyomtatása” között «extend» van, mert az engedélyezés csak feltételesen bővíti a nyomtatást. A nyíl a kiterjesztő esettől (Engedélyezés) mutat az alapeset (Számla nyomtatása) felé. A feltétel (például „nagy összegű számla”) megjegyzésben adható meg, a nyomtatás ellipszisében kiterjesztési ponttal.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kompozíció vagy aggregáció?">
+
+Egy vasúti körzet egy vagy több pályaelemet, nulla vagy több útvonalat és nulla vagy több szenzort tartalmaz. A körzet törlésekor az útvonalak is törlődnek, de a pályaelemek és a szenzorok megmaradnak. Egy pályaelem több körzethez is tartozhat. Írd le szövegesen a három kapcsolatot multiplicitásokkal!
+
+<Reveal title="Megoldás">
+
+`Körzet 1 ◆——— 0..* Útvonal`: kompozíció, mert az útvonal a körzettel együtt törlődik. A teli rombusz a Körzeten van, a kompozit végén `1` áll, mert egy útvonal pontosan egy körzethez tartozik. `Körzet 0..* ◇——— 1..* Pályaelem`: a pályaelem túléli a körzetet, és több körzethez is tartozhat, ezért nem lehet kompozíció. Üres rombusz vagy sima asszociáció a helyes. `Körzet ——— 0..* Szenzor`: a szenzor megmarad, ezért nem kompozíció. Itt sima asszociáció a legpontosabb, mert a szöveg a csoportosításról nem mond többet. A Körzet felőli multiplicitást a szöveg nem adja meg, ezért üresen hagyható.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Szekvenciadiagramból kommunikációs diagram">
+
+Egy szekvenciadiagram üzenetei fentről lefelé (mind szinkron): a `k : Kezelő` hívja `p : Pénztár`-on a `fizet(összeg)` műveletet. Ezen belül a Pénztár hívja `o : Kártyaolvasó`-n az `olvas()`-t, majd `b : Bank`-on a `terhel(kártya, összeg)`-et. A Bank a `terhel` feldolgozása közben hívja `n : Napló`-n a `rögzít()`-et. Ezután a Pénztár még a `fizet` feldolgozása közben saját magán hívja a `nyugtaNyomtat()`-ot. A `fizet` visszatérése után a Kezelő hívja a Pénztáron a `zár()`-t. Add meg a kommunikációs diagram linkjeit és sorszámozott üzeneteit!
+
+<Reveal title="Megoldás">
+
+Linkek: Kezelő–Pénztár, Pénztár–Kártyaolvasó, Pénztár–Bank, Bank–Napló, valamint a Pénztáron egy önmagára visszahajló link az önüzenethez. Üzenetek: `1: fizet(összeg)` (Kezelő → Pénztár), `1.1: olvas()` (Pénztár → Kártyaolvasó), `1.2: terhel(kártya, összeg)` (Pénztár → Bank), `1.2.1: rögzít()` (Bank → Napló), `1.3: nyugtaNyomtat()` (Pénztár → Pénztár), `2: zár()` (Kezelő → Pénztár). A `rögzít` azért `1.2.1`, mert a Bank a `1.2` feldolgozása közben küldi. A `zár` azért `2`, mert már nem a `fizet` végrehajtásán belül indul. Ha a válaszokat is rajzolod a példatár szokása szerint, a sorszámok eltolódnak: `1.1` olvas, `1.2` az olvas válasza, `1.3` terhel, `1.3.1` rögzít, `1.3.2` a rögzít válasza, `1.4` a terhel válasza, és így tovább.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Akciósorrend egy állapotgépen">
+
+Az A összetett állapot feliratai: `entry / eA`, `exit / xA`. Benne az A1 alállapot: `entry / eA1`, `exit / xA1`, és egy `ping / p` belső átmenet. A B összetett állapot: `entry / eB`, `exit / xB`, benne a B1 alállapot: `entry / eB1`. Átmenetek: A1 → B1 `go / t`, és a B állapot határáról A határára `back / r`, amely A-ban alapértelmezett belépést okoz (A kezdőállapota A1). A kezdeti konfiguráció `{A, A1}`. Milyen viselkedések futnak le a `ping`, `go`, `back` eseménysorra, és mi a végső konfiguráció?
+
+<Reveal title="Megoldás">
+
+`ping`: csak `p`, mert belső átmenet, az A1 állapotot nem hagyjuk el. `go`: `xA1`, `xA` (exit belülről kifelé), `t` (effekt), `eB`, `eB1` (entry kívülről befelé), a konfiguráció `{B, B1}`. `back`: a B1-nek nincs exit viselkedése, ezért `xB`, utána `r`, majd `eA` és a kezdőállapot szerint `eA1`. A teljes sorrend: `p`, `xA1`, `xA`, `t`, `eB`, `eB1`, `xB`, `r`, `eA`, `eA1`. A végső konfiguráció `{A, A1}`.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Tokenek fork és join körül">
+
+Egy aktivitás: kezdőcsomópont → A → fork → (B ág és C ág) → join → D → aktivitás vége. (a) Hány token van a fork után? (b) Mikor indulhat D? (c) Mi történik, ha a forkot döntésre cseréljük `[x > 0]` és `[else]` ágakkal, a joint pedig megtartjuk? (d) Mi változik, ha a C ág a join helyett egy folyam vége csomópontba fut, és a join is megszűnik (B után közvetlenül D jön)?
+
+<Reveal title="Megoldás">
+
+(a) Kettő: a fork a bejövő tokent mindkét kimenetre lemásolja, B és C párhuzamosan, tetszőleges sorrendben futhat. (b) Csak ha B és C is befejeződött, mert a join mindkét bemenetére vár. Ekkor egyetlen tokent ad D-nek. (c) Holtpont: a döntés csak az egyik ágra ad tokent, a join pedig örökké várja a másikat, így D sosem indul. A helyes elem a join helyett egyesítés (merge). (d) A C ág tokenje a folyam végén megsemmisül, ez a B–D ágra nincs hatással. D a B befejezése után indul, függetlenül attól, hogy C kész-e. Ha a C ág aktivitás vége csomópontba futna, és előbb érne oda, az egész aktivitás leállna, és D esetleg le sem futna.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Hibakeresés egy használatieset-diagramon">
+
+Egy hallgatói rendszer ábrájának leírása: az Oktató és a Hallgató pálcikaember között általánosítás van, az üres háromszög az Oktatón. Az „Azonosítás” esetből «include» nyíl mutat a „Jegy beírása” felé. Az „Adatbázis” pálcikaemberként áll a rendszerhatáron kívül, asszociációval a „Jegy beírása” esethez kötve. A „Hírek” ellipszis a Hallgatóhoz kapcsolódik. A szöveg szerint az oktató mindenre képes, amire a hallgató, és ezen felül jegyet is írhat be. Keresd meg a hibákat!
+
+<Reveal title="Megoldás">
+
+Az általánosítás fordított: az oktató a speciális szereplő, ezért a háromszögnek az általános Hallgatón kell lennie. Az «include» iránya is fordított: a „Jegy beírása” (alapeset) felől kell mutatnia az „Azonosítás” felé. A rendszer saját adatbázisa belső komponens, nem szereplő. Ha egy külső címtárszolgáltatásra gondoltak, az lehet másodlagos szereplő, de akkor a neve ezt tükrözze. A „Hírek” főnév, nem esetnév: helyesen „Hírek megtekintése”.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? (kvízállítások)">
+
+Döntsd el, igaz vagy hamis, és indokold!
+
+1. A szoftverfolyamatot leíró modellek sosem a teljes valóságot tükrözik, hanem annak csak az érdekelt felek számára fontos részét.
+2. A követelmények modellezését alapvetően három nézőpontból végezhetjük: adat, funkcionalitás, viselkedés.
+3. A CMMI előírja, hogy a követelményeket UML-diagramok segítségével kell dokumentálni.
+4. A tervezés során az objektummodell és a szekvenciadiagram használata kötelező.
+5. Az UML-diagramok alkalmazása az egyedüli lehetőség arra, hogy a tervezés során a rendszer viselkedését modellezzük.
+6. Az UML-diagramok alkalmazása agilis projektek esetében fölösleges, mert a user storyk sokkal egyszerűbben írják le ugyanazokat az elemeket.
+7. A tervezés (design) során alapvetően a rendszer statikus és dinamikus nézetét írjuk le.
+
+<Reveal title="Megoldás">
+
+1. Igaz. A modell a rendszer egy részének egyszerűsített képe, amely egy adott célra, adott szempontból helyettesíti a rendszert.
+2. Igaz. Az adatnézetet osztálymodell, a funkcionalitást használati eset, a viselkedést állapotgép, aktivitás és interakció írja le.
+3. Hamis. A CMMI azt írja elő, mit kell elérni, a dokumentálás formáját nem rögzíti.
+4. Hamis. Az UML nem ír elő módszertant, és egyetlen diagram sem kötelező: a helyzet dönti el, melyik ad hozzáadott értéket.
+5. Hamis. Viselkedés más eszközzel is modellezhető, például állapottáblával, Petri-hálóval, BPMN-nel, formális nyelvvel (TLA+) vagy pszeudokóddal.
+6. Hamis. A user story egy igényt fogalmaz meg, a szerkezetet és a viselkedést nem írja le pontosan. Agilis környezetben is hasznos egy-egy use case- vagy osztálydiagram.
+7. Igaz. A statikus nézet a szerkezet (osztály-, komponensdiagram), a dinamikus nézet a működés (állapotgép, aktivitás, interakciók).
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? (jelölések)">
+
+1. Az «extend» nyíl az alapesetből mutat a kiterjesztő esetre.
+2. Kompozíció esetén a kompozit végén `0..*` multiplicitás is állhat.
+3. Az asszociáció végén lévő nyílhegy navigálhatóságot jelöl, a név melletti teli háromszög csak az olvasási irányt.
+4. A szekvenciadiagram életvonalának feje aláhúzott, mert objektumot jelöl.
+5. Az önátmenet lefutásakor az állapot exit és entry viselkedése is végrehajtódik.
+6. Az aktivitás vége csomópont csak az odaérkező szálat állítja le.
+
+<Reveal title="Megoldás">
+
+1. Hamis. Az «extend» a kiterjesztő esetből mutat az alapesetre. Az alapesetből az «include» indul.
+2. Hamis. Egy rész egyszerre legfeljebb egy kompozitban lehet, ezért a kompozit végén csak `1` vagy `0..1` állhat.
+3. Igaz. A nyitott nyílhegy a navigálhatóság jele, a ▸ jel dokumentációs célú, modellbeli jelentése nincs.
+4. Hamis. Az életvonal szerepet jelöl, a fejléce nincs aláhúzva. Aláhúzott fejléc az objektumdiagram példányspecifikációján van.
+5. Igaz. Az önátmenet külső átmenet: exit, effekt, entry. A belső átmenetnél egyik sem fut le.
+6. Hamis. Az aktivitás vége az egész aktivitást leállítja. Az egyetlen szálat a folyam vége (X-es kör) zárja le.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="szt-softeng-09" />
+- <SourceLink id="szt-softeng-10" />
+- <SourceLink id="szt-softeng-11" />
+- <SourceLink id="szt-softeng-12" />
+- <SourceLink id="szt-softeng-13" />
+- <SourceLink id="szt-softeng-14" />
+- <SourceLink id="szt-softeng-15" />
+- <SourceLink id="szt-gyak-uml" />
+- <SourceLink id="szt-peldatar" />
+- <SourceLink id="szt-tarczali" />
+- <SourceLink id="szt-kviz" />
+- <SourceLink id="szoftvertechnologia-s1" />
+
+</Sources>

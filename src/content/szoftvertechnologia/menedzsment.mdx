@@ -1,131 +1,1151 @@
 ---
 title: "Projekt-, minőség- és konfigurációmenedzsment"
-n: "06"
-order: 7
-minutes: 25
-objectives: ["Kritikus utat számolni és egy kiadás bizonyítékait összerendelni."]
+n: "08"
+order: 9
+minutes: 90
+objectives: ["Kritikus utat, tartalékot és earned value mutatókat kiszámítani és értelmezni.", "Megkülönböztetni a minőségbiztosítást, a minőségellenőrzést és a tesztelést, és elhelyezni az ISO 9001 szerepét.", "Egy változtatást a változáskéréstől a verziókezelésen át a kiadásig végigvezetni."]
 ---
 
 import { CriticalPathLab } from '@/components/critical-path-lab'
 
-## 6.1 Tervezés, ütemezés és kockázat
+A szoftverfejlesztés három menedzsmentterülete ugyanazt a kérdést különböző oldalról teszi fel. A projektmenedzsment azt kérdezi, hogy a munka időben, kereten belül és a vállalt tartalommal elkészül-e. A minőségmenedzsment azt, hogy az eredmény és az előállítás módja megfelel-e a kitűzött minőségi céloknak. A konfigurációmenedzsment azt, hogy a folyamatosan változó munkatermékek közül pontosan tudjuk-e, mi került egy kiadásba, és ki, miért, mikor változtatta meg. Mindhárom támogató folyamat: nem állít elő közvetlenül kódot, de nélkülük egy többszereplős, hosszú életű fejlesztés nem tartható kézben.
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-01">
+## A projekt és a projektmenedzsment
 
-A projektterv az elérendő eredményt, a terjedelmet, a feladatokat, a becslést, a függőségeket, a felelőst és az ellenőrzési mérföldkövet rögzíti. A munkalebontási struktúra kisebb, becsülhető és felelőshöz rendelhető munkacsomagokra bont. A ráfordítás munkaidő, az időtartam naptári hossz. A párhuzamos munkákhoz rendelkezésre álló kapacitást külön kell modellezni.
+A projekt (project) egymáshoz kapcsolódó tevékenységek és erőforrások menedzselt halmaza, amely embereket is magában foglal, és egy vagy több terméket vagy szolgáltatást ad át egy megrendelőnek vagy végfelhasználónak. Egy projektnek van definiált kezdete, vége, célja, felelőse és csapata. A projekt korlátos tevékenységsorozat: korlátos az idő, a költség, az erőforrások és az elvárt minőség tekintetében. Nem a projekt korlátja viszont a tesztelésben talált hibák száma, a kódsorok száma, a szoftver válaszideje vagy a nemfunkcionális követelmények száma: ezek a termék jellemzői, nem a projekté.
 
-</Block>
+A szoftverprojekt vezetése több okból nehezebb, mint egy hagyományos mérnöki projekté:
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-02">
+- A termék nem kézzelfogható. A készültséget nem lehet ránézésre megállapítani, a vezető a dokumentumokra és a mérésekre hagyatkozik.
+- A nagy szoftverprojektek gyakran egyediek. A korábbi tapasztalat csak részben vihető át, a becslés bizonytalan.
+- A fejlesztési folyamat szervezetenként és projektenként változik, nincs mindenhol azonos, szabványos folyamat.
+- A követelmények és a technológia a projekt alatt is változnak.
 
-A befejezés–kezdés kapcsolatban a követő tevékenység kezdete függ az előd befejezésétől. A minimum várakozást eltérésként kell hozzáadni. Példa. A specifikáció EF-je 2. A B fejlesztés egy nap jóváhagyási várakozással indulhat, ezért ES(B) = 2 + 1 = 3. Négy nap időtartammal EF(B) = 7. A leghamarabbi kezdést ebben a példában az előd befejezése és az előírt várakozás együtt határozza meg.
+### A projektháromszög
 
-</Block>
+A projektháromszög (project management triangle, „vasháromszög”) a hatókör (scope), az idő és a költség kölcsönös függését fejezi ki. A háromszög közepén a minőség áll: ha egy csúcsot rögzítünk, a másik kettő vagy a minőség enged. Nagyobb hatókör több időt vagy több pénzt igényel. Szorosabb határidőhöz vagy több erőforrás, vagy kisebb hatókör kell. Ha egyiket sem engedjük, a minőség romlik.
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-03">
+<Callout kind="figure" title="Ábra helye: a projektháromszög">
 
-A kritikus út az olyan leghosszabb, függőségek menti út, amely meghatározza a projekt legkorábbi befejezését adott időtartamok és korlátlan erőforrás mellett. Előreszámoláskor ES a megelőző EF értékek maximuma, EF = ES + d. Hátraszámoláskor LF a követő LS értékek minimuma, LS = LF − d. Teljes tartalék = LS − ES. A kritikus tevékenység teljes tartaléka 0. Az ES a legkorábbi kezdés, az EF a legkorábbi befejezés, az LS a legkésőbbi kezdés, d az időtartam.
-
-</Block>
-
-$$
-\mathrm{ES}_i = \max_{j\in\mathrm{pred}(i)} \mathrm{EF}_j,\quad
-\mathrm{EF}_i = \mathrm{ES}_i+d_i,\quad
-\text{tartalék}_i = \mathrm{LS}_i-\mathrm{ES}_i
-$$
-
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-04">
-
-A kockázat egy bizonytalan esemény és hatás együttes leírása. Érdemes kijelölni a felelőst, a megfigyelhető jelzést, a megelőző intézkedést és a tartalék tervet. Egy állítólagos 0,25 valószínűségű, 8 munkanapos többlet várható terhe 0,25 × 8 = 2 munkanap az egyszerű modellben. Azonos várható érték mellett eltérhet a veszteség nagysága és az elfogadható kockázat.
-
-</Block>
-
-## Megoldott vizsgafeladat – kritikus út
-
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-05">
-
-Az A specifikáció 2 nap. Az utána párhuzamos B üzleti szabály 4 nap és C adapter 3 nap. A D integrációs teszt 2 nap, és B-t, C-t is igényli. Határozd meg a befejezést és a tartalékot!
-
-</Block>
-
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-06">
-
-**Megoldás.** A EF-je 2. B EF = 2 + 4 = 6, C EF = 2 + 3 = 5, D EF = max(6,5) + 2 = 8. Hátrafelé D LS = 6, így B és C LF = 6. B LS = 2, C LS = 3. C <Term name="Teljes tartalék">teljes tartaléka</Term> 3 − 2 = 1 nap. A <Term name="Kritikus út">kritikus út</Term> A–B–D, hossza 8 nap. Ha B és C ugyanazon személy kizárólagos munkája, a párhuzamosság feltevése megszűnik, így az így számolt 8 nap nem érhető el.
-
-</Block>
-
-<Callout kind="theorem" title="Mi történik, ha elfogy a tartalék?">
-
-A <Term name="Teljes tartalék" variant="highlight">teljes tartalék</Term> az adott tevékenység legkésőbbi és legkorábbi kezdésének különbsége, $LS-ES$. A példa rögzített függőségei mellett az adapter alapból 3 napos. Állítsd 4 napra, és nézd meg, megváltozik-e a teljes idő, illetve melyik két út lesz kritikus.
+Egyenlő oldalú háromszög, csúcsain „Hatókör”, „Idő” és „Költség” felirat, a közepén „Minőség”. Kétirányú nyilak jelzik, hogy egy csúcs megváltoztatása a másik kettőre hat.
 
 </Callout>
+
+| Változás | Tipikus következmény, ha a minőséget tartani akarjuk |
+| --- | --- |
+| A megrendelő új funkciót kér (nő a hatókör) | Későbbi befejezés vagy több fejlesztő, azaz nagyobb költség |
+| A határidőt két héttel előrehozzák | Hatókörcsökkentés (kevesebb funkció az első kiadásban) vagy több erőforrás |
+| A költségkeretet csökkentik | Kisebb hatókör vagy hosszabb átfutás kevesebb emberrel |
+
+A projekt akkor sikeres, ha a vállalt határidőn és költségkereten belül, a megrendelő elvárásainak megfelelő terméket ad át, és közben a csapat működőképes, összetartó marad.
+
+### Vezetői tevékenységek
+
+A szoftverprojekt vezetőjének munkája nem írható le egyetlen feladattal. A jellemző vezetői tevékenységek:
+
+- **Projektjavaslat írása:** a célok, a megvalósítás módja, a költség- és ütemterv vázlata, amely alapján a megrendelő vagy a szervezet dönt a projekt indításáról.
+- **Projekttervezés és ütemezés:** a tevékenységek, mérföldkövek és eredménytermékek azonosítása, ütemezése.
+- **Költségbecslés:** a szükséges erőforrások és ráfordítás becslése.
+- **Projektfelügyelet és felülvizsgálat:** a tényleges előrehaladás folyamatos összevetése a tervvel, formális és informális áttekintések.
+- **Személyzet kiválasztása és értékelése:** a megfelelő tudású emberek megszerzése, sokszor kompromisszummal (a költségkeret, az elérhetőség és a tapasztalat ütközik).
+- **Jelentések és prezentációk:** beszámolás a megrendelőnek és a szervezet vezetésének.
+
+### Szerepek és testületek
+
+| Szerep | Felelőssége |
+| --- | --- |
+| Szponzor | A projekt sikerének magas szintű felelőse: stratégiai tervezés, erőforrások biztosítása, a céges döntések támogatása, a sikerkritériumok meghatározása vagy jóváhagyása |
+| Projektmenedzser | A projekt végrehajtásáért felel: a tevékenységek szervezése és követése, a terv karbantartása |
+| Érintett (stakeholder) | Nem feltétlenül vesz részt aktívan, de a projekt függ tőle: befektető, ügyfél, partner, szabályozó hatóság |
+| Csapattagok | A munkacsomagok elvégzése és a saját feladatukról szóló visszajelzés |
+
+Nagyobb projektben a döntéshozatal testületekben történik: egy irányítóbizottság (steering committee) hozza a stratégiai döntéseket, alatta koordinátorok vezetik a részterületeket. Agilis projektben a projektvezetői feladatok megoszlanak: a Scrum Master a folyamatot és az akadályok elhárítását, a Product Owner a hatókört és a prioritásokat, az önszerveződő fejlesztőcsapat a feladatok vállalását és becslését viszi. A projektvezetőnek értenie kell a szakmai munkához is: a szakmai megértés nem vonja el a figyelmet az irányítástól, hanem a reális becslés és a kockázatok felismerésének feltétele.
+
+### Projektmenedzsment-keretrendszerek
+
+A PMI PMBOK útmutatója (Project Management Body of Knowledge) a projektmenedzsment tudásterületeit és folyamatait foglalja össze. A PRINCE2 (PRojects IN Controlled Environments) eredetileg az Egyesült Királyság kormányzata számára kidolgozott módszertan (1996, nagyobb frissítés 2017). A teljesítménycélokat kategóriákba sorolja, és menedzsmentszinteket különít el. Elemei: üzleti eset, szerepek, kommunikációs „protokoll”, minőségmenedzsment (termékleírás, minőségbiztosítás konkrét esetek követésével), többszintű projektterv (csoportok, fázisok, kivételkezelés), változáskövetés, kockázatkezelés kockázati regiszterrel, előrehaladás-követés és riportok. A PRINCE2 önálló módszertan, nem a RUP továbbfejlesztése, és projektirányítást ír le, nem fejlesztési életciklust.
+
+A tipikus projektdokumentumok:
+
+| Dokumentum | Tartalma |
+| --- | --- |
+| Projektalapító dokumentum (Project Charter, 2–3 oldal) | Célok, elvégzendő feladat (scope), prioritások és kockázatok, érintettek és szponzorok |
+| Részletes projektterv | Megvalósítási terv: feladatok, határidők, felelősök, eredmények, az eredmények ellenőrzésének módja |
+| Projekt-kézikönyv (Project Handbook) | Projektszótár, a fejlesztésen túli szempontok (kommunikáció, megjelenés) |
+| Minőségbiztosítási kézikönyv (Quality Assurance Handbook) | Milyen eredményt hogyan mérünk, ki mit fogadhat el (például négy szem elve), milyen ellenőrzési és javítási módszerek vannak |
+| Projektzáró jelentés (Final Project Report) | Mit értünk el és mit nem, „post-mortem” elemzés a tanulságokkal |
+
+## Projekttervezés és munkalebontás
+
+A projektterv a projekt elején készül, de nem egyszeri dokumentum: a projekt során újra és újra felülvizsgálják, ahogy pontosabb információ válik elérhetővé. A terv tipikus felépítése:
+
+1. **Bevezetés:** a projekt céljai és a korlátok (költségkeret, határidő).
+2. **Projektszervezet:** a csapat felépítése, a szerepek.
+3. **Kockázatelemzés:** a lehetséges kockázatok, valószínűségük és a kezelési stratégia.
+4. **Hardver- és szoftvererőforrás-igény:** mit kell beszerezni, mikorra.
+5. **Munkalebontás:** a munka tevékenységekre bontása, a mérföldkövek és eredménytermékek megadásával.
+6. **Ütemterv:** a tevékenységek függőségei, időtartama, az emberek hozzárendelése.
+7. **Felügyeleti és jelentési mechanizmusok:** milyen jelentés készül mikor, és hogyan ellenőrzik az előrehaladást.
+
+A projektterv tehát jóval több, mint egy Gantt-diagram: tartalmazza az erőforrásokat, az alkalmazandó eljárásokat és szabványokat, az előrehaladás ellenőrzésének módját, a tesztelési tevékenységeket és a támogató tevékenységeket (konfigurációkezelés, mérés) is, mert ezekre is időt és embert kell tervezni. A projekttervet semmilyen szabvány nem köti egy adott eszközhöz (például MS Projecthez).
+
+A fő tervet kiegészítő tervek egészítik ki:
+
+| Kiegészítő terv | Mit ír le |
+| --- | --- |
+| Minőségterv | A projektben alkalmazott minőségi eljárásokat és szabványokat |
+| Validációs terv | A rendszer validálásának megközelítését, erőforrásait és ütemezését |
+| Konfigurációmenedzsment-terv | A konfigurációs elemeket, a változáskezelési eljárást és az eszközöket |
+| Karbantartási terv | A várható karbantartási igényeket, költségeket és ráfordítást |
+| Személyzetfejlesztési terv | A csapattagok tudásának és tapasztalatának fejlesztését |
+
+A tervezés iteratív ciklus. Először azonosítjuk a korlátokat (határidő, létszám, költségkeret), elvégezzük az első kockázatbecslést, meghatározzuk a projekt paramétereit, majd kijelöljük a mérföldköveket és az eredménytermékeket, és elkészítjük az ütemtervet. Ezután a projekt végrehajtása közben ismétlődik a következő kör: a tevékenységek végrehajtása, az előrehaladás figyelése, eltérés esetén a terv felülvizsgálata és a kockázatok újraértékelése.
+
+### Munkalebontási struktúra, munkacsomag, mérföldkő
+
+A munkalebontási struktúra (Work Breakdown Structure, WBS) a projekt teljes munkájának hierarchikus felbontása egyre kisebb, becsülhető és felelőshöz rendelhető egységekre. A hierarchikus felbontás minden projektben szükséges. A felbontásnak a teljes munkát le kell fednie (a gyerekelemek együtt pontosan a szülő munkáját adják ki), és a legalsó szinten olyan egységeknek kell állniuk, amelyekhez már reális ráfordítás és felelős rendelhető.
+
+A munkacsomag (work package) összetartozó feladatok és tevékenységek csoportja, amelynek együttesen számonkérhető eredménye és költsége, valamint felelőse és erőforrása van. A fogalmat jellemzően hosszabb, többszereplős projekteknél használják. Egy munkacsomag kimenete kétféle lehet:
+
+- **Eredménytermék (deliverable):** konkrét, átadható kimenet, például rendszerterv, szoftver és telepítési dokumentáció, kutatási jelentés vagy tesztkiértékelés. Az eredménytermék a projekt kiértékelésének és elfogadásának alapja, ezért határideje és felelőse van. Példa: „hallgatói adatokat kezelő szoftver”.
+- **Mérföldkő (milestone):** a projekt egy ellenőrizhető állapota, egy időpont, amikor egy tevékenységcsoport lezárul, és erről döntés születhet. Példa: „a hallgatói adatokat kezelő szoftver kísérleti verziója kipróbálásra elérhető”.
+
+Minden eredménytermék átadása mérföldkő, de nem minden mérföldkőhöz tartozik a megrendelőnek átadott eredménytermék: a belső mérföldkövek (például „a tervezési review lezárult”) a vezetésnek szóló ellenőrzési pontok. A mérföldkőnek egyértelműen eldönthetőnek kell lennie: a „90%-ban kész a modul” nem mérföldkő, a „a modul elfogadási tesztjei lefutottak” igen.
+
+<Callout kind="figure" title="Ábra helye: munkalebontási struktúra egy webáruház-projektre">
+
+Fa szerkezet: a gyökér a „Webáruház 1.0”, alatta a „Követelmények”, „Tervezés”, „Megvalósítás”, „Tesztelés” és „Projektmenedzsment” ágak, a levelekben munkacsomagok (például „Kosár modul”, „Fizetési adapter”) a ráfordítással és a felelőssel, a mérföldkövek rombusszal jelölve.
+
+</Callout>
+
+A ráfordítás (effort) és az időtartam (duration) különböző mennyiség. A ráfordítás az elvégzendő munka mennyisége emberórában, emberhónapban. Az időtartam a naptári hossz. Egy 20 emberes ráfordítású munkacsomag két emberrel optimális esetben 10 nap, de a ráfordítás nem osztható tetszőlegesen szét: a kommunikáció és a betanulás miatt több ember nem csökkenti arányosan az időtartamot.
+
+## Becslés
+
+A becslés a ráfordítás, az időtartam és a költség előrejelzése a projekt korai szakaszában, amikor a követelmények még nem teljesek. A korai becslés hibája akár többszörös is lehet, a bizonytalanság a projekt előrehaladtával csökken (ezt szokás bizonytalansági tölcsérként ábrázolni). Ezért a becslést a projekt során rendszeresen frissítik.
+
+A becslési technikák fő csoportjai:
+
+| Technika | Lényege | Mikor jó |
+| --- | --- | --- |
+| Szakértői becslés | Tapasztalt szakemberek adnak becslést, több szakértő eltérését megbeszéléssel közelítik (például Delphi-módszer) | Új terület, kevés adat |
+| Analógia alapú becslés | Egy hasonló, lezárt projekt tényleges adataiból indul ki, és a különbségekkel korrigál | Ha van hasonló korábbi projekt |
+| Felülről lefelé (top-down) | A rendszer egészének jellemzőiből becsül, majd szétosztja | Korai fázis, kevés részlet |
+| Alulról felfelé (bottom-up) | A munkalebontás leveleit becsli, majd összegzi | Ha a WBS már részletes |
+| Algoritmikus (paraméteres) modell | Mért korábbi adatokra illesztett képlet a méretből és költségtényezőkből | Ha van kalibrációs adat |
+
+Parkinson törvénye („a munka kitölti a rendelkezésre álló időt”) és az „ár a nyeréshez” (pricing to win) a becslés torzulásai: az első a rendelkezésre álló időből, a második a megrendelő keretéből indul ki, nem a feladatból.
+
+### Metrikák és regresszió a becslésben
+
+Az algoritmikus becslés alapelve a regresszió. A korábbi projektek mérhető jellemzőiből (a specifikáció elemei, például követelmények és funkciók száma; az eredmények mérhető értékei, például bonyolultság és minőség; a tényleges ráfordítás) egy becslő modellt paraméterezünk és tanítunk. Az új feladat specifikációjára alkalmazva ez adja a becslést. A becsült mennyiség a bemeneti változók függvénye és egy hibatag: Y = f(X₁, …, Xₙ) + hiba. A modell jóságát a mért és becsült értékek eltéréséből, például az átlagos hibából (mean error) ítéljük meg. A modell lehet „irodalmi” (publikált), a saját adatokra kalibrált vagy teljesen saját.
+
+### COCOMO és CoSysMo
+
+A COCOMO (Constructive Cost Model, Boehm, 1981) a forráskód becsült méretére épülő regressziós modell. Két kimenete a ráfordítás (effort, emberhónapban) és a fejlesztési idő (az átfutás optimális esetben). Az alapformája:
+
+$$
+\text{Ráfordítás} = A \cdot \text{Méret}^{B} \cdot \text{EAF}, \qquad \text{Idő} = C \cdot \text{Ráfordítás}^{D}
+$$
+
+A méret ezer kódsorban (KLOC) adott, az A, B, C, D paramétereket mérések alapján határozták meg, az EAF (effort adjustment factor) a költségszorzók szorzata. A költségtényezőket szakértői becslés és mérhető információk alapján kvalitatív skálán sorolják be (nagyon alacsony, alacsony, névleges, magas, nagyon magas), és mindegyik besoroláshoz egy szorzó tartozik. A ráfordítás függ a feladat bonyolultságától, a hardvertől (az eredeti modell hardverközeli, űripari fejlesztések adataiból készült) és a csapat felkészültségétől. A projektet három típusba sorolja:
+
+| Projekttípus | Jellemzője |
+| --- | --- |
+| Organikus (organic) | Kicsi, jól megértett feladat, a csapatnak van tapasztalata hasonló feladatokban |
+| Félig kötött (semi-detached) | Vannak ismeretlen részek, kreativitást igénylő, összetettebb feladat |
+| Beágyazott (embedded) | Nagy tapasztalatot igénylő projekt, szigorú hardver- és környezeti korlátok (eredetileg beágyazott rendszerek) |
+
+A B kitevő 1-nél nagyobb, ezért a ráfordítás a mérettel gyorsabban nő, mint lineárisan (méretgazdaságtalanság). A modellnek több utódja van (a COCOMO család, például a COCOMO II).
+
+A CoSysMo (Valerdi, 2002) a rendszerfejlesztés költségének becslésére készült, mert a COCOMO tényezői nem fejezik ki jól a rendszerfejlesztés szempontjait, és a kódsorszám nem jó méretmérték. A méretet ezért négy méretmeghajtó (size driver) súlyozott összegéből képzi, nehézségi fokozatonként eltérő súllyal, és az életciklus fázisait fedi le. A méretmeghajtók a „mit oldunk meg” kérdésre felelnek, a költségtényezők (szintén nagyon alacsonytól nagyon magasig pontozva) a „hogyan oldjuk meg” kérdésre.
+
+| Méretmeghajtó | Könnyű | Névleges | Nehéz |
+| --- | --- | --- | --- |
+| Követelmények száma | 0,5 | 1,0 | 5,0 |
+| Interfészek száma | 1,1 | 2,8 | 6,3 |
+| Algoritmusok száma | 2,2 | 4,1 | 11,5 |
+| Működési forgatókönyvek száma | 6,2 | 14,4 | 30,0 |
+
+### Funkciópont-elemzés
+
+A funkciópont (function point) a szoftver funkcionális méretét a felhasználó szemszögéből méri, a kódtól függetlenül, ezért már a specifikációból számolható. Öt komponenstípust számol, mindegyiket bonyolultsága szerint (alacsony, átlagos, magas) súlyozza:
+
+- **Külső bemenet (External Input, EI):** adat a rendszerbe, például új könyv felvétele.
+- **Külső kimenet (External Output, EO):** számított, feldolgozott kimenet, például lejárt kölcsönzések listája.
+- **Külső lekérdezés (External Inquiry, EQ):** egyszerű visszakeresés feldolgozás nélkül, például keresés cím szerint.
+- **Belső logikai állomány (Internal Logical File, ILF):** a rendszer által karbantartott adatcsoport, például a könyvek adatbázisa.
+- **Külső interfészállomány (External Interface File, EIF):** más rendszer által karbantartott, csak olvasott adat, például közös katalógus.
+
+Egy könyvtári rendszerben három átlagos EI (4 pont), két átlagos EO (5 pont), két alacsony EQ (3 pont), két magas ILF (10 pont) és egy átlagos EIF (7 pont) összesen 3·4 + 2·5 + 2·3 + 2·10 + 7 = 55 funkciópontot ad. A funkciópontszámból a szervezet saját adataiból vett termelékenységgel (funkciópont per emberhónap) kapható ráfordítás. A COSMIC hasonló elven működő, szabványosított funkcionálisméret-mérési módszer. A funkciópont-számolást semmilyen érettségi modell nem írja elő kötelezően.
+
+### Becslés agilis projektben
+
+Agilis projektben is becsülnek, csak másképp: nem a teljes rendszert a projekt elején, hanem a backlog elemeit iterációnként. A felhasználói történetek relatív méretét story pointban adják meg, jellemzően Fibonacci-szerű skálán (1, 2, 3, 5, 8, 13, 20, 40, 100). A story point a komplexitást, a kockázatot és a hasonló, már elvégzett feladathoz (referenciához) való viszonyt tükrözi, ezért nem időarányos. A planning poker csoportos becslési technika: mindenki egyszerre mutatja fel a becslését, a szélső értékek gazdái megindokolják, majd újra becsülnek, amíg a vélemények közelednek. A csapat sebessége (velocity) az egy sprintben ténylegesen elkészült story pointok száma, ebből tervezhető a következő sprint és a kiadás. A haladást burndown chart (a hátralévő munka az idő függvényében) vagy burn-up chart (az elkészült munka és a teljes hatókör) mutatja.
+
+## Ütemezés: tevékenységháló, kritikus út, Gantt-diagram
+
+Az ütemezés során a munkalebontás tevékenységeihez időtartamot, függőségeket és erőforrást rendelünk, és meghatározzuk, ki mikor mit csinál. A tevékenységek közötti függőség négyféle lehet:
+
+| Függőség | Jelentése |
+| --- | --- |
+| Befejezés–kezdés (Finish–Start, FS) | B csak akkor kezdődhet, ha A befejeződött. Ez a leggyakoribb. |
+| Kezdés–kezdés (Start–Start, SS) | B csak akkor kezdődhet, ha A elkezdődött |
+| Befejezés–befejezés (Finish–Finish, FF) | B csak akkor fejeződhet be, ha A befejeződött |
+| Kezdés–befejezés (Start–Finish, SF) | B csak akkor fejeződhet be, ha A elkezdődött |
+
+A függőséghez késleltetés (lag) is tartozhat. Ha a B fejlesztés egy nap jóváhagyási várakozással indulhat az A specifikáció befejezése után, és A 2-kor végez, akkor B legkorábban 2 + 1 = 3-kor kezdődhet.
+
+<Callout kind="figure" title="Ábra helye: a négy függőségtípus">
+
+Négy kis sávpár egymás alatt (A felül, B alul). FS: nyíl A végéből B elejébe; SS: A elejéből B elejébe; FF: A végéből B végébe; SF: A elejéből B végébe. Mindegyik mellett a rövid szöveges szabály.
+
+</Callout>
+
+### Tevékenységháló
+
+A tevékenységháló (activity network) a tevékenységek és függőségeik irányított, körmentes gráfja. Két jelölési mód terjedt el. A tevékenység a csúcson (activity-on-node, precedenciadiagram) változatban a csúcsok a tevékenységek, az élek a függőségek. A PERT-háló (Program Evaluation and Review Technique, US Navy, 1958) eredeti, tevékenység az élen (activity-on-arrow) változatában a csúcsok események, helyesebben projektállapotok, mérföldkövek, az élek a tevékenységek a címkéjükkel és az idejükkel: „a 10-es állapotból a B elvégzésével a 20-as állapotba jutunk”. Mindkét esetben a feladat a leghosszabb út keresése a körmentes gráfban, ebből adódnak a kritikus utak, a tartalékok és az ütemezés.
+
+<Callout kind="figure" title="Ábra helye: PERT-háló eseményekkel és tevékenységélekkel">
+
+Öt körcsúcs (10, 20, 30, 40, 50) és hat címkézett él: A (10→30, 3 hónap), B (10→20, 4), C (20→50, 3), D (30→40, 1), E (30→50, 3), F (40→50, 3). A két kritikus út (B–C és A–D–F) vastag vonallal kiemelve.
+
+</Callout>
+
+### Előre- és hátraszámolás
+
+Minden tevékenységhez négy időpontot számolunk. Az ES (earliest start) a legkorábbi kezdés, az EF (earliest finish) a legkorábbi befejezés, az LS (latest start) a legkésőbbi kezdés, az LF (latest finish) a legkésőbbi befejezés, amely még nem késlelteti a projekt befejezését. A d a tevékenység időtartama.
+
+Az előreszámolás (forward pass) a kezdő tevékenységektől halad. Egy tevékenység ES-e az elődei EF-jeinek maximuma (kezdő tevékenységnél 0), és EF = ES + d. A projekt legkorábbi befejezése a záró tevékenységek EF-jeinek maximuma.
+
+$$
+\mathrm{ES}_i = \max_{j \in \mathrm{pred}(i)} \mathrm{EF}_j, \qquad \mathrm{EF}_i = \mathrm{ES}_i + d_i
+$$
+
+A hátraszámolás (backward pass) a projekt befejezésétől visszafelé halad. A záró tevékenységek LF-je a projekt befejezési ideje, minden más tevékenység LF-je a követői LS-einek minimuma, és LS = LF − d.
+
+$$
+\mathrm{LF}_i = \min_{k \in \mathrm{succ}(i)} \mathrm{LS}_k, \qquad \mathrm{LS}_i = \mathrm{LF}_i - d_i
+$$
+
+A teljes tartalék (total float, total slack) az, amennyivel egy tevékenység a projekt befejezésének késése nélkül csúszhat: TF = LS − ES = LF − EF. A szabad tartalék (free float) az, amennyivel úgy csúszhat, hogy egyik követőjének ES-ét se tolja el: FF = min(követők ES-e) − EF. A szabad tartalék sosem nagyobb a teljes tartaléknál.
+
+A kritikus út (critical path) a kezdéstől a befejezésig vezető olyan út, amelynek minden tevékenysége nulla teljes tartalékú. Ez a háló leghosszabb útja, hossza a projekt legkorábbi befejezési ideje adott időtartamok és korlátlan erőforrás mellett. A kritikus út bármely tevékenységének késése a teljes projekt késését vonja maga után, ezért a kritikus tevékenységek hossza nem változtatható meg az átfutás befolyásolása nélkül. A kritikus út nem a legtöbb tevékenységet tartalmazó út, és nem a legköltségesebb tevékenységekből áll: kizárólag az időtartamok és a függőségek határozzák meg. Egy hálóban több kritikus út is lehet. Agilis projektben is számolható kritikus út, ha a feladatok függőségei ismertek.
+
+Számpélda. Az A specifikáció 2 nap. Utána párhuzamosan futhat a B üzleti szabály (4 nap) és a C adapter (3 nap). A D integrációs teszt 2 nap, és B-t és C-t is igényli. Előreszámolással A: 0–2, B: 2–6, C: 2–5, D: max(6, 5) = 6-tól 8-ig, tehát a projekt 8 nap. Hátraszámolással D: LF = 8, LS = 6, így B és C LF-je 6. B LS-e 6 − 4 = 2, C LS-e 6 − 3 = 3. C teljes tartaléka 3 − 2 = 1 nap, a kritikus út A–B–D. Ha B és C ugyanannak az egy embernek a kizárólagos munkája, a párhuzamosság feltevése megszűnik, és a 8 nap nem tartható: a kritikus út számítása korlátlan erőforrást feltételez. Ha C 3 helyett 5 napos, akkor C EF-je 7 lesz, D 7-kor indul és 9-kor ér véget, A–C–D válik kritikussá, B pedig 1 nap tartalékot kap. Az alábbi laborban lépésenként követhető az előre- és hátraszámolás, és C időtartamát változtatva megfigyelhető, mikor vált kritikus utat a háló.
 
 <CriticalPathLab client:visible durations={{"specification":2,"rules":4,"adapter":3,"integration":2}} />
 
-## 6.2 Minőségmenedzsment
+A PERT eredetileg valószínűségi becslést is használt: minden tevékenységre optimista (o), legvalószínűbb (m) és pesszimista (p) időt adnak, a várható időtartam (o + 4m + p) / 6. A tervezésnél ráadásul érdemes tartalékot hagyni az előre nem látható problémákra, mert a tevékenységháló időtartamai azt feltételezik, hogy semmi sem csúszik.
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-07">
+### Gantt-diagram
 
-Minőségtervezéskor mérhető célokat és felelőst rendelünk a munkához. Minőségbiztosításkor a folyamatot és a gyakorlatok követését ellenőrizzük, például a review és a tesztstratégia megfelelését. Minőségellenőrzéskor a munkatermékről gyűjtünk bizonyítékot, például futtatjuk a rendszertesztet vagy átvizsgáljuk a specifikációt. A kiadási kapu előfeltevések és ellenőrzések együttese. A jegyzőkönyv megmutatja, melyik verziót, milyen adatokon milyen eredménnyel vizsgáltuk, és ki döntött a feloldásról.
+A Gantt-diagram (Henry Gantt, 1910-es évek) oszlopdiagram, amely a tevékenységeket időtengely mentén vízszintes sávokként ábrázolja. A sorokban az elemi tevékenységek és munkacsomagok állnak, a sáv hossza a becsült időtartam, a sávba rajzolt kitöltés az aktuális készültség, a sávokat összekötő nyilak a függőségek. A mérföldkövek nulla hosszúságú rombuszok. A tervezőeszközök (például MS Project) a kritikus utat kiemelt színnel, a tartalékot a sáv utáni vonallal jelölik. A Gantt-diagram az ütemterv áttekintő megjelenítése, a projektterv csak egy része.
 
-</Block>
+<Callout kind="figure" title="Ábra helye: Gantt-diagram kritikus úttal és tartalékkal">
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-08">
-
-Példa. R2-hez két valódi egyidejű, ugyanarra az eszközre irányuló kérést futtatunk. A megbízható orákulum egyetlen aktív rekordot, egy sikeres és egy üzleti elutasítással végződő választ vár. R4-hez a megadott terhelési profil szerint mérünk. Az átvizsgálási szabály ellenőrzése és a két teszt végrehajtása külön adatokkal támasztja alá a kiadási döntést.
-
-</Block>
-
-## 6.3 Konfigurációmenedzsment
-
-<Callout kind="tip" title="Mire figyelj a feladatban?">
-
-<Term name="Konfigurációs baseline" variant="highlight">Konfigurációs baseline</Term>. Visszaállítási feladatban a commit mellé sorold fel a build, az adatbázisséma és a konfiguráció revízióját. Csak a kódverzió megnevezése nem ad futtatható kiadást.
+Táblázat (azonosító, név, előd, időtartam) és mellette naptári időtengely. A kritikus tevékenységek piros sávjai összefüggő láncot alkotnak, a nem kritikus kék sávok után vékony fekete vonal jelzi a tartalékot, a Start és a Finish fekete rombusz.
 
 </Callout>
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-09">
+### Erőforrás-tervezés
 
-Konfigurációs elem lehet forrás, követelmény, teszt, függőség, build-szkript, migráció vagy kiadási csomag. A baseline közösen elfogadott referenciaállapot, amelyet kontrollált változtatási folyamat mozdíthat el. A verziókezelés a változatokat követi. A változáskontroll rögzíti az igényt, hatáselemzést és döntést. A státusznyilvántartás összerendeli a változatokat és a változások állapotát. A konfigurációaudit ellenőrzi, hogy a kiadás tényleges tartalma megegyezik az elfogadott összeállítással.
+A kritikus út számítása korlátlan erőforrást feltételez, a valóságban viszont egy ember egyszerre egy feladaton dolgozik. Az erőforrás-tervezés a tevékenységekhez embereket és eszközöket rendel. Az eredményt személyzetbeosztási diagram (staff allocation chart) mutatja: soronként egy ember, sávonként a rá osztott tevékenységek. Ha egy erőforrás túlterhelt, az erőforrás-kiegyenlítés (resource leveling) a tartalékkal rendelkező tevékenységeket eltolja, ami a projekt befejezését is kitolhatja. Késésben lévő projekthez új emberek hozzáadása gyakran tovább növeli a késést (Brooks törvénye), mert az új tagok betanítása és a megnövekedett kommunikáció a meglévő csapat idejét is viszi.
 
-</Block>
+<ExamExample title="Kritikus út és tartalékok tevékenységtáblából">
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-10">
+Egy projekt tevékenységei (időtartam napban, közvetlen elődök): A 3 (–), B 4 (A), C 2 (A), D 5 (B), E 3 (B, C), F 2 (D, E), G 4 (C), H 1 (F, G). Minden függőség befejezés–kezdés típusú. Számítsd ki az ES, EF, LS, LF értékeket, a teljes és a szabad tartalékot, add meg a kritikus utat és a projekt hosszát!
 
-A Git commit az állapotot azonosítja, a branch változó mutató, a tag egy adott állapotra mutat, a release pedig telepíthető csomagot és kiadási adatot is tartalmazhat. Reprodukálható kiadáshoz a commit mellett a függőségrögzítés, a build környezet és a csomagazonosító is lényeges. Példa. R2 javításánál a követelményazonosító, a migráció, a teszt, a módosítás és a kiadott csomag nyoma egy visszakereshető láncot alkot.
+<Reveal title="Megoldás">
 
-</Block>
+Előreszámolás: A 0–3. B 3–7, C 3–5. D 7–12. E elődei B (EF 7) és C (EF 5), ezért ES = 7, EF = 10. G 5–9. F elődei D (12) és E (10), ezért 12–14. H elődei F (14) és G (9), ezért 14–15. A projekt hossza 15 nap.
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-11">
+Hátraszámolás: H LF = 15, LS = 14. F LF = 14, LS = 12. G LF = 14, LS = 10. D LF = 12, LS = 7. E LF = 12, LS = 9. C követői E (LS 9) és G (LS 10), így LF = 9, LS = 7. B követői D (LS 7) és E (LS 9), így LF = 7, LS = 3. A követői B (3) és C (7), így LF = 3, LS = 0.
 
-**Gyakori hiba.** A kritikus utat a legtöbb tevékenységet tartalmazó útnak tekinteni. A „legfrissebb ág” megnevezése nem azonosít visszaállítható kiadást, mert az ág új commitra kerülhet.
+| Tevékenység | d | ES | EF | LS | LF | Teljes tartalék | Szabad tartalék |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A | 3 | 0 | 3 | 0 | 3 | 0 | 0 |
+| B | 4 | 3 | 7 | 3 | 7 | 0 | 0 |
+| C | 2 | 3 | 5 | 7 | 9 | 4 | 0 |
+| D | 5 | 7 | 12 | 7 | 12 | 0 | 0 |
+| E | 3 | 7 | 10 | 9 | 12 | 2 | 2 |
+| F | 2 | 12 | 14 | 12 | 14 | 0 | 0 |
+| G | 4 | 5 | 9 | 10 | 14 | 5 | 5 |
+| H | 1 | 14 | 15 | 14 | 15 | 0 | 0 |
 
-</Block>
+A kritikus út A–B–D–F–H, hossza 3 + 4 + 5 + 2 + 1 = 15 nap. C-nek 4 nap teljes tartaléka van, de a szabad tartaléka 0: ha C csúszik, G azonnal később indulhat csak, bár a projekt vége 4 nap csúszásig nem mozdul. Ez mutatja, miért kell a két tartalékot megkülönböztetni.
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-12">
+</Reveal>
 
-**Rövid vizsgaválasz.** A projektmenedzsment a munka és kockázatok irányítását szolgálja, a minőségmenedzsment ellenőrizhető minőségi célokat érvényesít, a konfigurációmenedzsment a munkaelemek és kiadások kontrollált változását biztosítja.
+</ExamExample>
 
-</Block>
+## Kockázatkezelés
 
-<Block id="szoftvertechnologia-menedzsment-jegyzet-bekezdes-13">
+A kockázat (risk) egy bizonytalan esemény vagy körülmény, amely bekövetkezése esetén negatívan hat a projektre, a termékre vagy a szervezetre. Két jellemzője a bekövetkezés valószínűsége és a hatás súlyossága. A kockázatkezelés (risk management) során számba vesszük, mi okozhat gondot a későbbiekben, és felkészülünk az esetleg bekövetkező problémák hatásának minimalizálására. A kockázatkezelés nem azt jelenti, hogy minden lehetséges kockázatot felismerünk és megszüntetünk, és nem is azt, hogy az előfordulásuk valószínűségét vagy a hatásukat nullára csökkentjük: ez sem lehetséges, sem gazdaságos. A cél a kockázatok tudatos, arányos kezelése. Agilis projektben is van kockázatkezelés: maga az a megközelítés, hogy a bonyolult szoftvert kisebb részekre bontjuk és rövid iterációkban fejlesztjük, kockázatkezelési eljárás a pontatlanul ismert követelmények kockázata ellen.
 
-**Önellenőrzés.** C időtartama 3 helyett 5 nap. Mi változik? Megoldás. C EF-je 7 lesz, D 7-kor indul és 9-kor ér véget. A–C–D válik kritikussá, B egy nap tartalékot kap.
+### Kockázattípusok
 
-</Block>
+A kockázatokat aszerint is csoportosítjuk, hogy mire hatnak:
+
+| Típus | Mire hat | Példa |
+| --- | --- | --- |
+| Projektkockázat | Az ütemtervre vagy az erőforrásokra | Tapasztalt fejlesztő kilép; a szükséges hardver nem érkezik meg időben |
+| Termékkockázat | A fejlesztett szoftver minőségére vagy teljesítményére | Egy megvásárolt komponens nem a várt módon működik; a választott keretrendszer nem bírja a terhelést |
+| Üzleti kockázat | A szoftvert fejlesztő vagy beszerző szervezetre | Egy versenytárs előbb jelenik meg hasonló termékkel; a cég stratégiát vált |
+
+Egy kockázat több típusba is tartozhat: ha egy kulcsfejlesztő távozik, az ütemterv csúszik (projektkockázat), és a tudás elvesztése a termék minőségét is ronthatja (termékkockázat).
+
+### A kockázatkezelés folyamata
+
+A kockázatkezelés négy lépésből álló, a projekt során folyamatosan ismétlődő ciklus.
+
+1. **Kockázatazonosítás:** a lehetséges kockázatok összegyűjtése, például ötletrohammal, ellenőrzőlistával vagy korábbi projektek tapasztalata alapján. A források szerinti csoportok: technológiai (az adatbázis nem tud elég tranzakciót feldolgozni), emberi (a kulcsemberek betegek, nem érhetők el), szervezeti (átszervezés, pénzügyi gondok), eszközökkel kapcsolatos (a kódgeneráló eszköz nem hatékony), követelményekkel kapcsolatos (sok, jelentős követelményváltozás), becslési (alulbecsült méret vagy ráfordítás).
+2. **Kockázatelemzés:** minden kockázat valószínűségének és hatásának becslése. A valószínűséget sávosan adják meg: nagyon alacsony (10% alatt), alacsony (10–25%), közepes (25–50%), magas (50–75%), nagyon magas (75% fölött). A hatást kategóriákkal: katasztrofális, súlyos, elviselhető, jelentéktelen. Ebből rangsor készül, és a legfontosabbakat kezelik.
+3. **Kockázattervezés:** minden kiemelt kockázathoz kezelési stratégia és felelős rendelése.
+4. **Kockázatfigyelés:** a kockázatok rendszeres újraértékelése. Minden kockázathoz megfigyelhető jelzőt (risk indicator) rendelünk: technológiai kockázatnál a hardver vagy a támogató szoftver késése, emberinél a romló morál, szervezetinél a pletykák és a vezetés tétlensége, eszköznél a csapat vonakodása az eszköz használatától, követelményinél a sok változáskérés, becslésinél a vállalt határidők elmulasztása.
+
+<Callout kind="figure" title="Ábra helye: a kockázatkezelés négylépéses ciklusa">
+
+Négy doboz körbe rendezve, nyilakkal összekötve: „Azonosítás” → „Elemzés” → „Tervezés” → „Figyelés” → vissza az „Azonosítás”-hoz. Mindegyik alatt a kimenete: kockázati lista, rangsorolt lista, kezelési terv, felülvizsgált lista.
+
+</Callout>
+
+A kockázati kitettség (risk exposure) a valószínűség és a veszteség szorzata, a kockázat várható terhe. Egy 0,25 valószínűségű, 8 munkanapos többletmunkával járó kockázat kitettsége 0,25 × 8 = 2 munkanap. Azonos kitettség mellett is különbözhet két kockázat: egy ritka, de katasztrofális esemény (0,02 × 100 nap) mást igényel, mint egy gyakori, kis hatású (0,5 × 4 nap), ezért a rangsorolásnál a hatás súlyosságát külön is figyelembe kell venni.
+
+### Kezelési stratégiák
+
+| Stratégia | Lényege | Példa |
+| --- | --- | --- |
+| Elkerülés (avoidance) | A kockázat okát szüntetjük meg, így a valószínűség csökken | Bizonytalan új keretrendszer helyett a csapat által ismertet választjuk |
+| Csökkentés, minimalizálás (mitigation, minimization) | A valószínűséget vagy a hatást csökkentjük | Kulcsember kilépésének hatása ellen páros programozás és tudásmegosztás |
+| Vészhelyzeti terv (contingency plan) | Felkészülünk arra, mi a teendő, ha bekövetkezik | Pénzügyi gondok esetére előkészített rövid jelentés a vezetésnek a projekt üzleti értékéről |
+| Áthárítás (transfer) | A hatást más viseli | Biztosítás, fix áras alvállalkozói szerződés |
+| Elfogadás (acceptance) | Tudatosan vállaljuk, tartalékot képzünk | Kis hatású kockázatnál költséges lenne bármit tenni |
+
+Egyik stratégia sem csökkenti a kockázatot garantáltan nullára: az elkerülés, csökkentés, kompenzálás és megegyezés is csak mérsékli.
+
+### Kockázati lista
+
+A kockázati lista vagy kockázati regiszter (risk register) a projekt kockázatainak élő nyilvántartása. Egy sor egy kockázat. Tipikus oszlopai: azonosító, leírás, típus, valószínűség, hatás, kitettség, kezelési stratégia, felelős, jelző és állapot.
+
+| Azonosító | Kockázat | Valószínűség | Hatás | Stratégia | Felelős | Jelző |
+| --- | --- | --- | --- | --- | --- | --- |
+| K1 | A fizetési szolgáltató API-ja változik | Közepes | Súlyos | Csökkentés: adapterréteg, szerződéses tesztek | Integrációs vezető | Szolgáltatói változásértesítő |
+| K2 | A vezető fejlesztő kilép | Alacsony | Súlyos | Csökkentés: páros programozás, dokumentált architektúra | Projektmenedzser | Romló morál, szabadságkérések |
+| K3 | A követelmények jelentősen változnak | Magas | Elviselhető | Csökkentés: rövid iterációk, prioritásos backlog | Product Owner | Sok változáskérés |
+
+<Callout kind="figure" title="Ábra helye: kockázati mátrix">
+
+5 × 4-es rács: függőleges tengelyen a valószínűség (nagyon alacsonytól nagyon magasig), vízszintesen a hatás (jelentéktelentől katasztrofálisig). A cellák zöldtől pirosig színezettek, a K1–K3 kockázatok azonosítójukkal elhelyezve.
+
+</Callout>
+
+<ExamExample title="Kockázati mátrix és kitettség">
+
+Egy projekt négy kockázata: R1 – a felhőszolgáltató ára 30%-kal nő (valószínűség 0,2; veszteség 10 egység). R2 – a kulcsfejlesztő kilép (0,1; 40 egység). R3 – a teljesítménykövetelmény nem teljesül (0,4; 25 egység). R4 – a megrendelő késve adja át a tesztadatokat (0,6; 5 egység). Számold ki a kitettségeket, rangsorold a kockázatokat, és rendelj mindegyikhez kezelési stratégiát! Melyik kockázat típusa termékkockázat?
+
+<Reveal title="Megoldás">
+
+A kitettség valószínűség × veszteség: R1 = 2, R2 = 4, R3 = 10, R4 = 3. A rangsor: R3 (10), R2 (4), R4 (3), R1 (2).
+
+- R3 termékkockázat (a szoftver teljesítményét érinti). Csökkentés: korai teljesítményprototípus és terheléses mérés minden iterációban, a mérési eredmény a jelző.
+- R2 projektkockázat, kis valószínűségű, de nagy hatású, ezért a kitettségnél súlyosabbnak kezeljük. Csökkentés: tudásmegosztás, páros programozás, dokumentált architektúra.
+- R4 projektkockázat. Vészhelyzeti terv: szintetikus tesztadat előkészítése, és a tesztadat átadása mérföldkőként a szerződésben.
+- R1 üzleti kockázat. Elfogadás vagy áthárítás (rögzített árú szerződés a szolgáltatóval).
+
+Egyik intézkedés sem szünteti meg teljesen a kockázatot, ezért a listát a projekt során rendszeresen újra kell értékelni.
+
+</Reveal>
+
+</ExamExample>
+
+## Projektkövetés és earned value
+
+A projektkövetés (project monitoring) a tényleges állapot rendszeres összevetése a tervvel, és eltérés esetén beavatkozás. Nem azt jelenti, hogy naponta jelentést kell írni: a követés formája és gyakorisága a projekttől függ. Eszközei:
+
+- **Mérföldkövek:** elérésük a legfontosabb objektív ellenőrzési pont.
+- **Státuszjelentés és áttekintő megbeszélés:** az elvégzett munka, a következő lépések, a problémák és a kockázatok változása.
+- **Mérések:** a ráfordítás, a költség, a készülő kód mérete, a hibák száma. A kód méretének követése is a projektvezető feladata, mert ez a becslés ellenőrzésének alapja.
+- **Agilis eszközök:** sprint- és release-burndown chart, a csapat sebessége, a napi stand-up, a Kanban-tábla. Agilis projektben is dokumentálni kell a fontos elemeket, de a dokumentáció lehet könnyűsúlyú, például egy fénykép a Kanban-tábláról.
+
+### Az earned value módszer
+
+Az earned value (megvalósult érték) módszer (Earned Value Management, EVM) az ütemezési és a költségeltérést egységesen, pénzben (vagy munkaórában) méri. A puszta költségösszevetés félrevezető: ha a tervezettnél kevesebbet költöttünk, az jelentheti a hatékony munkát és a lemaradást is. Az EVM ezért három görbét vet össze a vizsgált időpontban:
+
+| Mennyiség | Régi elnevezés | Jelentése |
+| --- | --- | --- |
+| PV (Planned Value) | BCWS (Budgeted Cost of Work Scheduled) | A vizsgált időpontig tervezett munka tervezett költsége |
+| EV (Earned Value) | BCWP (Budgeted Cost of Work Performed) | A ténylegesen elvégzett munka tervezett költsége |
+| AC (Actual Cost) | ACWP (Actual Cost of Work Performed) | Az elvégzett munka tényleges költsége |
+| BAC (Budget at Completion) | | A teljes projekt tervezett költsége |
+
+Ezekből a mutatók:
+
+| Mutató | Képlet | Értelmezés |
+| --- | --- | --- |
+| Ütemezési eltérés, SV (Schedule Variance) | EV − PV | Negatív: lemaradás, pozitív: előny |
+| Költségeltérés, CV (Cost Variance) | EV − AC | Negatív: túlköltés, pozitív: megtakarítás |
+| Ütemezési teljesítményindex, SPI | EV / PV | 1 alatt lassabbak vagyunk a tervnél |
+| Költségteljesítmény-index, CPI | EV / AC | 1 alatt egységnyi munka többe kerül a tervezettnél |
+| Becsült teljes költség, EAC | lásd lent | A projekt várható végső költsége |
+
+Az SV pénzben fejezi ki a csúszást. Az időben kifejezett csúszás, SV(t) az, amennyivel korábban kellett volna a tervezett görbének elérnie a jelenlegi EV-t.
+
+<Callout kind="figure" title="Ábra helye: earned value görbék">
+
+Költség–idő diagram három görbével: a tervezett BCWS (PV) S-görbe a teljes időtartamra, a tényleges ACWP (AC) és a teljesített BCWP (EV) a vizsgált időpontig. Függőleges vonal a vizsgált időpontnál, kapcsos zárójellel a CV (EV és AC között) és az SV (EV és PV között).
+
+</Callout>
+
+A teljes költség előrejelzésére három feltevés szerinti becslés használatos. Az előadás példájában BAC = 1000, és a vizsgált időpontban PV = 500, EV = 400, AC = 600. Ekkor CV = 400 − 600 = −200, SV = 400 − 500 = −100, CPI = 400 / 600 ≈ 0,66, SPI = 400 / 500 = 0,8.
+
+| Feltevés | Képlet | A példában |
+| --- | --- | --- |
+| „Mostantól tartjuk a tervet” (a hátralévő munka a tervezett költségen készül) | EAC = AC + (BAC − EV) | 600 + 600 = 1200 |
+| „Továbbra is a jelenlegi teljesítménnyel dolgozunk” | EAC = BAC / CPI | 1000 / 0,66 ≈ 1500 |
+| Az időtényező figyelembevételével („egyre több idő alatt költünk egyre többet”) | EAC = AC + (BAC − EV) / (CPI · SPI) | 600 + 600 / (0,66 · 0,8) ≈ 1725 |
+
+A végső eltérés (Variance at Completion) VAC = BAC − EAC: a második feltevés szerint −500, vagyis a projekt várhatóan 50%-kal drágább lesz a tervezettnél.
+
+<ExamExample title="EVM-mutatók számítása és értelmezése">
+
+Egy 10 hetes projekt teljes költségkerete BAC = 800 ezer Ft. A 4. hét végén a tervezett érték PV = 320, a teljesített érték EV = 280, a tényleges költség AC = 350 (ezer Ft). Számítsd ki az SV, CV, SPI, CPI értékét, a jelenlegi teljesítményen alapuló EAC-t és a VAC-t! Mit jelentenek az eredmények?
+
+<Reveal title="Megoldás">
+
+- SV = EV − PV = 280 − 320 = −40. Negatív: a projekt le van maradva, 40 ezer Ft értékű tervezett munka nem készült el.
+- CV = EV − AC = 280 − 350 = −70. Negatív: a projekt túlköltekezik.
+- SPI = 280 / 320 = 0,875. A tervezett ütem 87,5%-ával haladunk.
+- CPI = 280 / 350 = 0,8. Minden elköltött 1 Ft-ért csak 0,8 Ft értékű munka készül.
+- EAC = BAC / CPI = 800 / 0,8 = 1000 ezer Ft, ha a hatékonyság nem javul.
+- VAC = BAC − EAC = 800 − 1000 = −200 ezer Ft várható túllépés.
+
+A projekt egyszerre késik és drágább. Ha a hátralévő munka a tervezett költségen készülne, EAC = 350 + (800 − 280) = 870 lenne, de ehhez a hatékonyság okát (például alulbecsült munkacsomagok vagy betanulás) meg kell szüntetni.
+
+</Reveal>
+
+</ExamExample>
+
+A fejlesztési teljesítmény szervezeti szintű mérésére a DORA-kutatás (State of DevOps) négy mutatója terjedt el: a telepítési gyakoriság, a változtatás átfutási ideje (a committól az éles üzemig), a változtatások hibaaránya és a helyreállítási idő. A kutatások szerint a jól teljesítő szervezetek kis lépésekben, gyakran integrálnak és adnak ki.
+
+## Csapat és kommunikáció
+
+A projekt sikerét gyakran nem a technikai problémák, hanem a csapat működése dönti el. A jó vezetés négy alapelve a következetesség (a csapattagokat azonos mércével kezeljük), a tisztelet (a különböző képességeket elismerjük), a bevonás (mindenki véleménye számít) és az őszinteség (a jó és a rossz hírt is kimondjuk).
+
+A csapat összetétele kiegyensúlyozott legyen: kellenek feladatorientált, a munkát hajtó tagok, a közösségért felelős, kapcsolatorientált tagok és az önmegvalósításra törekvő szakértők is. Az összetartó csapat (group cohesiveness) közös minőségi normákat alakít ki, a tagok tanulnak egymástól, és a tudás nem egy emberhez kötődik. A nagy tech cégeknél kevesebb a formális folyamat és nagyobb a csapatok autonómiája, de a tervezés és a dokumentáció ott sem tűnik el. Az egyéni képességek közül az önálló, fókuszált, akadályokat elhárító munkavégzés („get things done”) a legfontosabb.
+
+A kommunikáció hatékonyságát a csoport mérete, szerkezete, összetétele és a fizikai környezet befolyásolja. n fős csapatban a lehetséges kétszereplős kommunikációs csatornák száma n(n − 1) / 2: 4 főnél 6, 8 főnél már 28. Ezért a nagy csapatokat kisebb, önálló csoportokra bontják. Az agilis csapatok kis létszámúak, keresztfunkcionálisak (a különböző tudású tagok a projekt teljes időtartama alatt együtt dolgoznak, a tesztelők nem különülnek el), önszerveződők, és rendszeres, rövid megbeszélésekkel (napi stand-up) tartják fenn az információáramlást. Nem agilis a működés, ha a csapat nevében a csapatvezető vállalja a feladatokat, vagy ha a megrendelővel csak havonta egyszer egyeztetnek.
+
+## Szoftverminőség
+
+A szoftver minőségét nehéz meghatározni, mert:
+
+- a szoftvernek nincs hagyományos módon mérhető, fizikai léte;
+- a minőség a minőséget értékelő személyétől függ (a felhasználó, a fejlesztő és a karbantartó mást tart fontosnak);
+- a minőség egyazon termék esetén sem állandó, mert a környezet, például a hardver és a felhasználói igények folyamatosan változnak;
+- a minőség függ a szoftver típusától: egy játékprogramnál és egy fékvezérlőnél mást jelent.
+
+Ebből következik, hogy a minőségi attribútumokat nem lehet általánosan meghatározni: projektenként, felhasználónként, üzleti területenként változnak. A rövid válaszidő, a folyamatos rendelkezésre állás vagy a könnyű módosíthatóság nem minden szoftvernél alapkövetelmény. A minőség formális értelemben a specifikációnak való megfelelés, de ez szoftvernél nem elég: a specifikáció lehet hiányos, és sok minőségi jellemző (például a karbantarthatóság) nehezen írható elő pontosan.
+
+### Folyamatminőség és termékminőség
+
+A termékminőség a kész szoftver tulajdonságait jelenti, a folyamatminőség az előállítás módjáét. A gyártóiparban a kettő között szoros a kapcsolat: egy jól beállított folyamat egyenletesen jó terméket ad. A szoftverfejlesztésben a kapcsolat lazább, mert a fejlesztés tervezési, nem gyártási folyamat, és a termékminőséget az emberek tudása, az alkalmazott technológia, a folyamat minősége, valamint a költség- és időkorlátok együtt határozzák meg. A folyamatalapú minőségszemlélet mégis bevált: a folyamatot definiálják, a terméket elkészítik, értékelik a minőségét, és ha nem megfelelő, a folyamatot javítják. Ha megfelelő, a folyamatot szabványosítják. A minőségre minden fejlesztési folyamat hat, nem csak a kódolás.
+
+<Callout kind="figure" title="Ábra helye: folyamatalapú minőség">
+
+Folyamatábra: „Folyamat definiálása” → „Termék fejlesztése” → „Termékminőség értékelése” → döntés „Megfelelő?”. Nem ág: „Folyamat javítása” vissza a fejlesztéshez. Igen ág: „Folyamat szabványosítása”.
+
+</Callout>
+
+### Minőségi jellemzők és minőségi profil
+
+A minőségi modellek a minőséget mérhetőbb jellemzőkre bontják. Az ISO/IEC 9126 modell hat fő jellemzőt és alattuk aljellemzőket ad meg, mindegyikhez a szabványoknak, előírásoknak való megfelelés (compliance) is tartozik:
+
+| Jellemző | Aljellemzők |
+| --- | --- |
+| Funkcionalitás (functionality) | Alkalmasság, pontosság, együttműködési képesség, biztonság, előírásszerűség |
+| Megbízhatóság (reliability) | Érettség, hibatűrés, helyreállíthatóság |
+| Használhatóság (usability) | Érthetőség, tanulhatóság, kezelhetőség, vonzerő |
+| Hatékonyság (efficiency) | Időbeli viselkedés, erőforrás-kihasználás |
+| Karbantarthatóság (maintainability) | Elemezhetőség, változtathatóság, stabilitás, tesztelhetőség |
+| Hordozhatóság (portability) | Adaptálhatóság, telepíthetőség, együttélési képesség, cserélhetőség |
+
+Az utódja, az ISO/IEC 25010 (a SQuaRE, ISO 25000 szabványcsalád része) nyolc termékminőségi jellemzőt ad meg: funkcionális megfelelőség, teljesítményhatékonyság, kompatibilitás, használhatóság, megbízhatóság, biztonság (security), karbantarthatóság és hordozhatóság. Az ISO 25000 középpontjában a szoftvertermék áll, szemben az ISO 9001-gyel, a CMMI-vel és az ISO 15504-gyel, amelyek a folyamatokat vizsgálják.
+
+<Callout kind="figure" title="Ábra helye: az ISO 9126 minőségi modell">
+
+Kör alakú elrendezés: középen „ISO 9126”, körülötte hat kör a fő jellemzőkkel (Functionality, Reliability, Usability, Efficiency, Maintainability, Portability), mindegyik mellett az aljellemzők listája, középen lent „+ Compliance”.
+
+</Callout>
+
+A minőségi profil (quality profile) egy adott szoftverre kiválasztott, súlyozott minőségi jellemzők halmaza, mindegyikhez mérhető célértékkel. Minőségi profilt minden szoftvernél ki kell alakítani, ha a jó minőségét pontosan meg akarjuk határozni, hiszen általános minőségdefiníció nincs. Példa:
+
+| Jellemző | Netbank | Mobiljáték |
+| --- | --- | --- |
+| Biztonság | Kritikus: kétfaktoros hitelesítés, évente külső behatolásteszt | Közepes: fiókvédelem |
+| Megbízhatóság | Kritikus: 99,95% rendelkezésre állás, tranzakció nem veszhet el | Közepes: összeomlás után a mentett állás visszatölthető |
+| Használhatóság | Magas: az alapfunkciók 10 perc alatt elsajátíthatók | Kritikus: oktatóanyag nélkül indítható |
+| Teljesítmény | Magas: a kérések 95%-a 2 másodperc alatt | Kritikus: legalább 60 képkocka másodpercenként |
+| Hordozhatóság | Közepes: két mobilplatform és web | Magas: több platform és képernyőméret |
+
+## Minőségmenedzsment
+
+A minőségmenedzsment a szervezet és a projekt szintjén gondoskodik arról, hogy a termék elérje a kívánt minőséget. Három fő tevékenysége a minőségbiztosítás, a minőségtervezés és a minőségellenőrzés. A minőségmenedzsmentet érdemes a fejlesztéstől független csapatra bízni, hogy a minőségről szóló jelentés ne a határidő- és költségnyomás alatt álló fejlesztőktől függjön.
+
+- **Minőségbiztosítás (Quality Assurance, QA):** a szervezeti eljárások és szabványok kerete, amely jó minőségű szoftverhez vezet. Folyamatközpontú és megelőző: a hibák bevitelét igyekszik megakadályozni, például szabványokkal, folyamatleírásokkal, képzéssel, auditokkal.
+- **Minőségtervezés (quality planning):** egy adott projekt számára a releváns eljárások és szabványok kiválasztása és testreszabása, a minőségi célok rögzítése a minőségtervben.
+- **Minőségellenőrzés (Quality Control, QC):** annak ellenőrzése, hogy a projektben a szabványokat és eljárásokat betartották, és a munkatermékek megfelelnek a céloknak. Termékközpontú és feltáró: a már bevitt hibákat keresi, például review-val, inspekcióval, teszteléssel, méréssel.
+
+A tesztelés tehát a minőségellenőrzés egyik eszköze. A minőségbiztosítás nem azonos a jó teszteléssel, és a minőségmenedzsment nem a tesztelés része, hanem fordítva. A jó minőséget nem lehet csakis teszteléssel biztosítani, és teszteléssel teljes körűen sem lehet biztosítani: hibaelkerülési és hibamegelőzési technikák is kellenek, a minőségi jellemzők jelentős része pedig review-val, statikus elemzéssel és méréssel is vizsgálható.
+
+| Szempont | Minőségbiztosítás (QA) | Minőségellenőrzés (QC) | Tesztelés |
+| --- | --- | --- | --- |
+| Tárgya | A folyamat | A munkatermék és a folyamat betartása | A futó szoftver |
+| Jellege | Megelőző | Feltáró | Feltáró, a QC része |
+| Mikor | A teljes életciklusban, a projekt előtt is | A munkatermékek elkészülésekor | A futtatható változatok elkészülésekor |
+| Példa | Kódolási szabvány bevezetése, folyamataudit | Tervezési review, a kiadási kapu ellenőrzése | Rendszerteszt futtatása |
+
+### Minőségtervezés
+
+A minőségterv a projekt elején készül, és megadja a kívánt termékminőséget, annak mérési módját, és a projektben alkalmazandó szabványokat. Tipikus felépítése:
+
+1. **Termékbemutatás:** a termék, a célpiac és a minőségi elvárások.
+2. **Terméktervek:** a kiadási dátumok, a termékért viselt felelősség, a terjesztés és a szervizelés tervei.
+3. **Folyamatleírások:** a fejlesztési és szolgáltatási folyamatok és szabványok, amelyeket a termék fejlesztéséhez és üzemeltetéséhez használni kell.
+4. **Minőségi célok:** a termék kiemelt minőségi jellemzői mérhető célértékekkel, vagyis a minőségi profil.
+5. **Kockázatok és kockázatkezelés:** a termék minőségét veszélyeztető fő kockázatok és a kezelésük.
+
+A minőségterv legyen rövid: ha túl hosszú, senki sem olvassa el, és a célját nem éri el.
+
+### Szabványok
+
+A szabványok a minőségbiztosítás alapjai. Előnyük, hogy a bevált gyakorlatot rögzítik (a korábbi hibák tanulságait), keretet adnak a minőségellenőrzéshez (a szabvány betartása ellenőrizhető), és biztosítják a folytonosságot (az új csapattag ugyanazt a gyakorlatot követi). Két fajtájuk van:
+
+| Termékszabványok | Folyamatszabványok |
+| --- | --- |
+| Tervezési review űrlap | A tervezési review lebonyolítása |
+| A követelménydokumentum felépítése | Az új kód beküldése a buildbe |
+| A metódusfejléc formátuma | A verziókiadás folyamata |
+| Java programozási stílus, kódolási irányelvek | A projektterv jóváhagyásának folyamata |
+| A projektterv formátuma | A változáskezelés folyamata |
+| A változáskérés űrlapja | A tesztek eredményének rögzítése |
+
+A szabványok gyakori problémája, hogy a fejlesztők nem látják relevánsnak, túl bürokratikusnak tartják, vagy sok kézi papírmunkát igényelnek. Ezért a szabványokat a fejlesztők bevonásával kell kialakítani és rendszeresen felülvizsgálni, a betartásukat pedig eszközökkel (formázó, linter, sablonok) támogatni.
+
+A dokumentációs szabványok három szintet fednek le. A dokumentációs folyamatszabványok a dokumentumok készítésének, átvizsgálásának, javításának és kiadásának módját írják le. A dokumentumszabványok a dokumentumok azonosítását, szerkezetét, megjelenítését és frissítésük jelölését szabályozzák. A dokumentumcsere-szabványok azt, hogy a dokumentumok milyen formátumban, eszközzel cserélhetők és archiválhatók. A dokumentumok, köztük a tervezési dokumentumok is, verziókezelés alá tartoznak: nem elég, hogy a legvégső változat meglegyen.
+
+### ISO 9000 és ISO 9001
+
+Az ISO 9000 szabványcsalád a minőségirányítási rendszerekre (Quality Management System, QMS) vonatkozik. Az ISO 9000 az alapelveket és a szótárt adja, az ISO 9001 a tanúsítható követelményeket, az ISO 9004 a továbbfejlesztés útmutatóját. Az ISO 9001 általános, bármely termelő vagy szolgáltató szervezetre alkalmazható, nem csak szoftverfejlesztő cégekre, és nem csak szekvenciális fejlesztésre: agilisan dolgozó szervezet is lehet ISO 9001 tanúsított.
+
+Az ISO 9001 a folyamatokra és a minőségirányítási rendszerre irányul, nem a termékre. Nem határozza meg a szoftvertermék minőségét, nem minősít szoftverterméket, és az ISO 9001 alapú audit nem a kód minőségét vizsgálja. Azt követeli meg, hogy a szervezet definiálja a minőségi folyamatait egy minőségügyi kézikönyvben, és bizonyítsa, hogy ezeket követi. A tanúsítás azt igazolja, hogy a definiált folyamatokat betartják, nem azt, hogy a folyamatok a lehető legjobbak. Kiemelten hangsúlyozza a vevői elégedettséget. Alapelvei közé tartozik a vevőközpontúság, a vezetés elkötelezettsége, a munkatársak bevonása, a folyamatszemlélet, a folyamatos fejlesztés (PDCA-ciklus: tervezés, végrehajtás, ellenőrzés, beavatkozás), a tényekre alapozott döntéshozatal és a kapcsolatok menedzsmentje.
+
+Az ISO 9001 együtt alkalmazható a CMMI modellel, de a két audit nem egyenértékű: más a követelményrendszerük, a vizsgált területük és a mélységük, annak ellenére, hogy mindkettő folyamatokat vizsgál. A folyamatérettségi modelleket a folyamatfejlesztési témakör tárgyalja.
+
+### Review-k és inspekciók
+
+A review (átvizsgálás, szemle) a minőségellenőrzés legelterjedtebb módszere: egy csapat a munkaterméket (követelményt, tervet, kódot, tesztet, dokumentációt) futtatás nélkül vizsgálja meg, tehát statikus technika. A kódolás előtt és után is alkalmazható. A review fajtái:
+
+| Fajta | Jellemzője |
+| --- | --- |
+| Informális átnézés, páros szemle (peer review) | Egy kolléga átnézi a munkát, kötött forma nélkül |
+| Átvezetés (walkthrough) | A szerző végigvezeti a résztvevőket a munkaterméken, a cél a megértés és a hibák felvetése |
+| Technikai review | Szakértők vizsgálják a technikai megfelelést, döntés születik a továbblépésről |
+| Inspekció (inspection, például Fagan-féle) | Formális, szerepekkel (moderátor, szerző, felolvasó, inspektor, jegyzőkönyvvezető), belépési és kilépési feltételekkel és ellenőrzőlistával |
+| Előrehaladási review | A projekt menedzsmentjének szól: a költség, az ütemterv és a kockázatok áttekintése |
+
+A review folyamata három fázisból áll. Az előkészítésben a review-csapat megkapja a dokumentumot, és egyénileg átnézi. A review-megbeszélésen a szerző vagy a felolvasó végigmegy rajta, a csapat jegyzőkönyvezi a problémákat, és döntést hoz. A review utáni fázisban a szerző javít, és a moderátor ellenőrzi a javítást.
+
+A programinspekció ellenőrzőlistái a gyakori hibaosztályokra kérdeznek rá: adathibák (inicializált-e minden változó, helyesek-e a tömbhatárok), vezérlési hibák (minden ciklus terminál-e, helyesek-e a feltételek), bemeneti és kimeneti hibák, interfészhibák (a paraméterek száma, típusa, sorrendje), tárkezelési hibák és kivételkezelési hibák. Az inspekció a teszteléssel szemben egy átvizsgálásban sok hibát talál, nem csak az elsőt, és nem futtatható részeket (követelményt, tervet) is vizsgálhat. A modern fejlesztésben a pull requesthez kötött kódreview (code review) a review legelterjedtebb formája.
+
+### Minőségi kapuk
+
+A minőségi kapu (quality gate) egy fázisátmenetnél vagy a kiadás előtt elhelyezett ellenőrzési pont, ahol előre rögzített, mérhető feltételek teljesülését vizsgálják, és csak akkor engedik tovább a munkát, ha mindegyik teljesül. Klasszikus folyamatban a fázisok belépési és kilépési feltételei (például a követelményspecifikáció review-ja lezárult, nincs nyitott kritikus megállapítás). A CI-folyamatban automatikus kapuk: lefordul a kód, minden teszt sikeres, a lefedettség eléri a küszöböt, a statikus elemzés nem talál blokkoló hibát, a kódreview jóváhagyott. Agilis csapatban a Definition of Done ellenőrzőlistája tölti be ugyanezt a szerepet: megmondja, mikor „kész” egy elem (kód, tesztek, tesztfuttatás, próbatelepítés), és segít az átadási-átvételi feltételek megfogalmazásában.
+
+A kiadási kapu döntését bizonyítékokkal kell alátámasztani. A jegyzőkönyvből kiderül, melyik verziót, milyen adatokon, milyen eredménnyel vizsgálták, és ki döntött a kiadásról. Példa: egy foglalási rendszer kiadása előtt két valódi, egyidejű, ugyanarra az eszközre irányuló kérést futtatnak, és az elvárt eredmény egyetlen aktív foglalás, egy sikeres és egy üzleti elutasítással végződő válasz. A terhelési követelményt a megadott terhelési profil szerint mérik. A review-szabály ellenőrzése és a két teszt végrehajtása külön bizonyítékkal támasztja alá a kiadási döntést.
+
+### A minőség költsége
+
+A minőség költsége (Cost of Quality) két részből áll. A megfelelőség költsége (cost of conformance) a megelőzés (képzés, szabványok, folyamatfejlesztés, tervezési review) és az értékelés (tesztelés, inspekció, audit) költsége. A nemmegfelelőség költsége (cost of non-conformance) a hibák költsége: a belső hibáké (a kiadás előtt talált hibák javítása, újratesztelés) és a külső hibáké (a felhasználónál jelentkező hibák javítása, ügyfélszolgálat, kártérítés, presztízsveszteség). Egy hiba javítása annál drágább, minél később derül ki. A megfelelőség költsége hosszú távon alacsonyabb, mint a nemmegfelelőségé, ezért érdemes minőségügyi rendszerek kidolgozásába, szabványok és módszertanok alkalmazásába befektetni. A rossz minőségű szoftver becsült ára csak az Egyesült Államokban 2020-ban évi kb. 2000 milliárd dollár volt.
+
+<Callout kind="figure" title="Ábra helye: a minőség költségének összetevői">
+
+Fa: „Minőség költsége” két ágra bomlik: „Megfelelőség költsége” (alatta „Megelőzés”, „Értékelés”) és „Nemmegfelelőség költsége” (alatta „Belső hiba”, „Külső hiba”), mindegyik levélnél két példával.
+
+</Callout>
+
+### Szoftvermérés és metrikák
+
+A metrika (metric) objektíven mérhető, számszerű mennyiség meghatározott skálával és mértékegységgel, mérési módszerrel és értelmezéssel. A szoftverfejlesztésben mérhető a szoftvertermék, a terméket előállító folyamat és a folyamatokat végrehajtó erőforrások jellemzője is. Példák: a kódhoz tartozó mérőszám a funkciópontok száma, a projektirányítási folyamaté a tervezéssel töltött idő, a fejlesztési folyamaté a tesztelésben talált súlyos hibák száma, az erőforrásoké az adott programnyelvben szerzett tapasztalat. A metrikák szintjei: forráskód-, tesztelési, futásidejű, a fejlesztési folyamatra és a teljes működésre vonatkozó metrikák.
+
+A vezérlő metrikák (control metrics) a folyamatot támogatják, például egy hiba javításának átlagos ráfordítása. Az előrejelző metrikák (predictor metrics) a termék valamely, közvetlenül nem mérhető jellemzőjét (például a karbantarthatóságot) becsülik egy mérhetőből. A termékmetrikák lehetnek dinamikusak (a futó rendszeren mérve, például válaszidő, meghibásodások száma) vagy statikusak (a forráskódon és a dokumentáción mérve).
+
+| Statikus metrika | Mit mér |
+| --- | --- |
+| Kódsorok száma (LOC) | A program mérete, egyszerű, de nyelvfüggő |
+| Ciklomatikus komplexitás | A vezérlési gráf független útjainak száma, M = E − N + 2 (élek, csomópontok). A tesztelhetőséggel és a hibasűrűséggel függ össze |
+| Legmélyebb beágyazás (max nesting) | A vezérlési szerkezetek beágyazási mélysége, a struktúra, nem a végrehajtás jellemzője |
+| Komment–kód arány | A dokumentáltság, gyakran minimumot írnak elő |
+| Fan-in és fan-out | Hány modul hívja az adott modult, és az hányat hív. A nagy fan-out bonyolultságra utal |
+| Objektumorientált metrikák | Például az öröklési fa mélysége, a gyerekosztályok száma, az osztályok közti csatolás, a metódusok kohéziójának hiánya |
+
+A metrikák felhasználása: a becslés támogatása korábbi projektek adataival, a minőség értékelése (hol lehet hiba, melyik részt érdemes átalakítani, mennyire lesz karbantartható), és a célzott ellenőrzés (az automatikusan számolt értékek alapján a kódreview a kockázatos részekre fókuszál). A metrika relatív összehasonlításra való, nem abszolút mérce. A szubjektív metrikák is hasznosak lehetnek, ha korlátaikat ismerve alkalmazzuk őket, és nincs objektív alternatíva. A mérési program felépítését (GQM) és a mérési adatok statisztikai elemzését a folyamatfejlesztési témakör tárgyalja.
+
+<ExamExample title="Minőségbiztosítás vagy minőségellenőrzés?">
+
+Sorold be a tevékenységeket minőségbiztosításba (QA) vagy minőségellenőrzésbe (QC)! (a) Kódolási irányelv és kötelező kódreview-szabály bevezetése a szervezetben. (b) Egy modul Fagan-inspekciója. (c) A rendszerteszt lefuttatása a kiadásjelölten. (d) A review-eljárás és a változáskezelési eljárás leírása a szervezet minőségügyi kézikönyvében. (e) A fejlesztők képzése tesztvezérelt fejlesztésből.
+
+<Reveal title="Megoldás">
+
+- (a) QA: szervezeti szabvány és eljárás, a hibák megelőzését szolgálja.
+- (b) QC: egy konkrét munkatermék vizsgálata, a már bevitt hibákat keresi.
+- (c) QC: a futó termék vizsgálata, a tesztelés a minőségellenőrzés eszköze.
+- (d) QA: szervezeti eljárás rögzítése, amely keretet ad a későbbi ellenőrzésekhez. Az, hogy egy konkrét projektben ezt az eljárást betartották-e, már minőségellenőrzési kérdés.
+- (e) QA: megelőző, a folyamat és az emberek képességét fejleszti.
+
+A közös gondolat: a QA a folyamatra irányul és megelőz, a QC a munkatermékre irányul és feltár.
+
+</Reveal>
+
+</ExamExample>
+
+## Konfigurációmenedzsment alapfogalmai
+
+A konfigurációmenedzsment (Configuration Management, CM) a változó szoftverrendszerek kezelésének szabályrendszere, folyamatai és eszközei. Célja, hogy mindig tudjuk, milyen változtatások történtek, melyik komponensverzió melyik rendszerváltozatba került, és bármelyik korábbi változat előállítható legyen. Támogató folyamat, mint a mérés. A konfigurációmenedzsment agilis környezetben is szükséges: a napi megbeszélés nem helyettesíti a változások nyilvántartását.
+
+Négy fő tevékenysége:
+
+| Tevékenység | Lényege |
+| --- | --- |
+| Változáskezelés (change management) | A változtatási igények nyilvántartása, hatáselemzése, költségbecslése és a döntés arról, hogy melyik valósul meg és mikor |
+| Verziókezelés (version management) | A komponensek verzióinak nyilvántartása, a párhuzamos munka összehangolása |
+| Rendszerépítés (system building) | A komponensek, adatok és könyvtárak összeállítása futtatható rendszerré |
+| Kiadáskezelés (release management) | A kiadások előkészítése, azonosítása, nyilvántartása és eljuttatása a felhasználókhoz |
+
+A szabványos (IEEE) felosztás ugyanezt négy funkcióként írja le: konfigurációazonosítás, konfigurációkontroll (változáskontroll), konfigurációs státusznyilvántartás (a változatok és a változások állapotának összerendelése) és konfigurációaudit (annak ellenőrzése, hogy a kiadás tényleges tartalma megegyezik az elfogadott összeállítással).
+
+### Alapfogalmak
+
+| Fogalom | Jelentése |
+| --- | --- |
+| Konfigurációs elem (configuration item, software configuration item) | Bármi, ami a konfigurációmenedzsment ellenőrzése alá kerül: forráskód, követelmény, terv, teszteset, build-szkript, migráció, konfigurációs fájl, dokumentáció, függőség. Több verziója lehet. |
+| Verzió (version) | Egy konfigurációs elem egy állapota, egyedi azonosítóval |
+| Revízió (revision) | Olyan verzió, amely az előzőjét felváltja (hibajavítás, bővítés), az idő mentén fejlődik |
+| Variáns (variant) | Egymás mellett, függetlenül létező verziók, például különböző platformokra vagy alternatív megvalósítások |
+| Baseline (alapverzió) | A rendszert alkotó komponensverziók elfogadott, rögzített gyűjteménye, amely csak formális változáskezeléssel módosítható |
+| Codeline | Egy komponens verzióinak sorozata |
+| Mainline | Baseline-ból kiinduló verziósorozat, amelyet a közös, fő állapotnak tekintünk |
+| Kiadás (release) | A rendszer egy verziója, amelyet a felhasználóknak vagy egy adott célra elérhetővé tesznek |
+| Munkaterület (workspace) | Privát terület, ahol a fejlesztő a többiektől függetlenül módosíthat |
+| Elágaztatás és összefésülés (branching, merging) | Új codeline létrehozása egy meglévőből, illetve két codeline változtatásainak egyesítése |
+
+Konfigurációs elemként nemcsak a kódot, hanem a szoftverfejlesztés minden tevékenységének munkatermékét azonosítani kell, indokolt esetben hardverelemeket és tervrajzokat is. Hogy a fejlesztés során azonosítják a konfigurációs elemeket, az nem jellemző kizárólag egyik munkavégzési módra sem: klasszikus és agilis projektben is szükséges.
+
+A baseline (konfigurációs alapverzió) formálisan átvizsgált és elfogadott referenciaállapot, amely a további fejlesztés alapja. Tipikus baseline-ok: a követelmény-baseline (az elfogadott specifikáció), a tervezési baseline és a termék-baseline (egy kiadás). A baseline-okat is a konfigurációmenedzsment-rendszerben kell tárolni, különben nem állítható elő újra a korábbi állapot. Egy kiadás akkor reprodukálható, ha a commit mellett a függőségek rögzített verziói, a build környezet, az adatbázisséma-migráció, a konfiguráció és a csomagazonosító is ismert. A „legfrissebb ág” megnevezése nem azonosít kiadást, mert az ág bármikor új commitra kerülhet.
+
+### Konfigurációmenedzsment-tervezés
+
+A CM-terv a projekt elején rögzíti a konfigurációkezelés szabályait:
+
+- mely munkatermékek konfigurációs elemek, és milyen azonosítási sémát használunk (elnevezési és verziószámozási konvenció);
+- ki felel a konfigurációkezelési eljárásokért és a baseline-ok kiadásáért;
+- a változáskezelés és a verziókezelés szabályait, például ki hagyhat jóvá változást, milyen ágakat használunk;
+- milyen nyilvántartásokat kell vezetni a változásokról;
+- milyen eszközöket használunk, és hogyan;
+- a konfigurációs adatbázist (vagy a verziókezelő rendszert), amely az elemeket, kapcsolataikat és a változások történetét tárolja.
+
+## Változáskezelés
+
+A változáskezelés célja, hogy a változtatási igényeket ellenőrzötten, a költségek és hasznok mérlegelésével fogadjuk be, és a baseline-t csak döntés alapján módosítsuk. A folyamat lépései:
+
+1. **Változáskérés benyújtása (change request, CR):** a felhasználó, a megrendelő, a fejlesztő vagy a tesztelő változtatási igényt (hibajelentést vagy új igényt) nyújt be egy változáskérő űrlapon.
+2. **Érvényesség ellenőrzése:** valódi igény-e, nem duplikátum, nem félreértés. Az érvénytelen kérést indoklással lezárják.
+3. **Hatáselemzés és költségbecslés:** mely komponenseket érinti a változás (a követelmények követhetősége itt sokat segít), mekkora a ráfordítása és a kockázata.
+4. **Döntés:** a változtatásvezérlő bizottság (Change Control Board, CCB) elfogadja, elutasítja vagy elhalasztja a kérést. Mérlegeli, mi a következménye, ha nem változtatunk, mi a haszna, hány felhasználót érint, mennyibe kerül, és hogyan illeszkedik a kiadási ciklusba.
+5. **Megvalósítás és tesztelés:** a fejlesztő elvégzi a változtatást, a regressziós tesztek igazolják, hogy más nem romlott el.
+6. **Lezárás:** a változtatás bekerül egy új baseline-ba vagy kiadásba, a változáskérés állapota lezárt lesz.
+
+A változáskérő űrlap tipikus mezői: azonosító, benyújtó, dátum, a kért változtatás leírása és indoklása, prioritás, az elemzést végző, az érintett komponensek, a becsült költség, a CCB döntése és dátuma, a megvalósító, a megvalósítás dátuma és a kapcsolódó verziók. Az egyes komponensek levezetési története (derivation history) rögzíti, melyik változás milyen módosítást okozott, gyakran a forrásfájl fejkommentjében vagy a commitüzenetben a változáskérés azonosítójával.
+
+Agilis fejlesztésben a változáskezelés könnyűsúlyú: a változási igény a backlogba kerül, a prioritásról a Product Owner dönt a megrendelő képviseletében, a belső átalakítás (refaktorálás) pedig nem igényel külön jóváhagyást. A követhetőség itt is megmarad: a commit és a pull request a feladat azonosítójára hivatkozik.
+
+<Callout kind="figure" title="Ábra helye: a változáskezelési folyamat">
+
+Aktivitásdiagram-szerű folyamat: „Változáskérés benyújtása” → „Érvényesség ellenőrzése” (érvénytelen: „Lezárás indoklással”) → „Hatáselemzés és költségbecslés” → „CCB döntés” (elutasítva: „Lezárás”) → „Megvalósítás” → „Tesztelés” → „Új baseline / kiadás”. A tevékenységek alatt az érintett szerepek (benyújtó, elemző, CCB, fejlesztő, tesztelő).
+
+</Callout>
+
+<ExamExample title="Változáskérés egy elfogadott baseline után">
+
+Egy kórházi betegfelvételi rendszer követelményspecifikációját a megrendelő aláírásával elfogadták, ez a követelmény-baseline. A tervezés közben a főorvos kéri, hogy a felvételi képernyőn a beteg allergiáit is rögzíteni lehessen. Írd le, mi történik a kéréssel a konfigurációmenedzsment szerint, és mi változik a baseline-ban!
+
+<Reveal title="Megoldás">
+
+A baseline-t nem lehet közvetlenül átírni, ezért a kérés formális változáskérésként (CR) indul azonosítóval, benyújtóval, indoklással és prioritással. Az érvényesség ellenőrzése után hatáselemzés következik: a követhetőségi kapcsolatok alapján érintett az adatmodell (új tábla vagy mező), a felvételi képernyő, a kapcsolódó tesztesetek és a felhasználói dokumentáció. A becslés megadja a ráfordítást és a határidőre gyakorolt hatást. A CCB (a megrendelő és a projekt képviselőivel) dönt: a betegbiztonsági haszon miatt valószínűleg elfogadja, esetleg a hatókör vagy a határidő módosításával. Elfogadás után a specifikáció új verziója készül, amely átvizsgálás után az új követelmény-baseline lesz, a régi baseline megmarad a történetben. A megvalósítás commitjai és tesztjei a CR azonosítójára hivatkoznak, így a változás a követelménytől a kiadásig visszakereshető.
+
+</Reveal>
+
+</ExamExample>
+
+## Verziókezelés
+
+A verziókezelő rendszer (Version Control System, VCS) fájlhalmazok azonosított állapotait, a verziók sorrendjét és a hozzájuk tartozó metaadatokat tárolja egy tárhelyben (repository). Fő funkciói: a verziók és kiadások azonosítása, a tárhelykezelés (a verziókat különbségként, delta-alapon vagy teljes állapotképként, snapshot-alapon tárolja), a változtatások történetének rögzítése, a független, párhuzamos fejlesztés támogatása és a projektszintű műveletek. A modern verziókezelőkben a módosítás egysége a fájlok csoportja (change list): egy több fájlt érintő módosítás (például egy osztály átnevezése minden felhasználási helyén) atomi, vagy mindegyik változtatás érvényre jut, vagy egyik sem.
+
+A verziókezelő önmagában nem oldja meg az integrációt: egyeztetett folyamat is kell arról, ki mikor milyen ágon dolgozik és mikor fésül össze.
+
+<Callout kind="figure" title="Ábra helye: revíziók és variánsok a verziógráfban">
+
+Verziógráf: v0 → v1 → v2a és v1 → v2b elágazás, majd v2a → v3. A v0 → v1 él felirata „új revízió (javítás, fejlesztés), a régi megmarad”, a v2a és v2b mellett „variánsok: függetlenül létező verziók”.
+
+</Callout>
+
+### Centralizált és elosztott verziókezelés
+
+| Szempont | Centralizált (például Subversion) | Elosztott (például Git) |
+| --- | --- | --- |
+| A teljes történet | Csak a központi szerveren | Minden fejlesztőnél megvan, az összes metaadattal |
+| A fejlesztő gépén | Tipikusan egy verzió fájljai | A teljes tárhely klónja |
+| Korábbi verzió keresése, összehasonlítás | A szerverhez kell fordulni | Helyben, gyorsan |
+| Ütközéskezelés | Gyakran zárolással (pesszimista stratégia) | Csak akkor kell kezelni, ha kialakul (optimista stratégia) |
+| Hiteles változat | A szerveren lévő | Nincs kitüntetett, a gyakorlatban kijelölnek egy közös tárhelyet (például GitHub, GitLab) |
+
+A zárolás biztosan elkerüli az ütközést, de akár indokolatlanul sokáig blokkolhatja mások munkáját, ezért a modern centralizált rendszerek is ritkán használják. Elosztott verziókezelőnél mindig több párhuzamos ág létezik: a kijelölt közös tárhely main ága és minden fejlesztő helyi main ága is, ezért a helyi módosítást mindenképp integrálni kell, hogy mások lássák.
+
+<Callout kind="figure" title="Ábra helye: centralizált és elosztott verziókezelő">
+
+Bal oldalon egy központi szerver a teljes történettel (v1, v2) és körülötte fejlesztői gépek csak az aktuális fájlokkal. Jobb oldalon három egyenrangú gép, mindegyiken a teljes történet, közöttük kétirányú nyilak.
+
+</Callout>
+
+### Commit, branch, merge és konfliktus
+
+A verziókezelés alapfogalmai (az angol kifejezéseket használjuk, mert a parancsok is ezeket használják, és mindegyik verziókezelő kicsit mást ért rajtuk):
+
+- **Commit:** összetartozó változtatások egysége metaadatokkal (szerző, időpont, üzenet), egyedi azonosítóval és a szülő (vagy szülők) megadásával. A commit művelet új revíziót hoz létre a verziótörténetben.
+- **Codeline:** commitok rendezett sorozata a szülő–gyerek kapcsolatok alapján.
+- **Branch (ág):** a verziótörténet elágaztatásával létrejövő új codeline, amely a másiktól függetlenül változtatható. Akkor használjuk, ha a munkánk nem befolyásolhatja a másik codeline-t (kísérlet, új funkció).
+- **Trunk, mainline:** a kezdőállapotból induló codeline, amelyet a közös, fő állapotnak tekintünk. Legutolsó commitja a head vagy tip.
+- **Integráció, merge:** több ág változtatásainak összefésülése.
+- **Konfliktus (conflict):** ha két ág ugyanazt a részt változtatta meg, és a változtatások automatikusan nem egyesíthetők. A szemantikai ütközés (semantic conflict) fájlszinten nem látszik: ha az egyik fejlesztő átnevezi az A osztály m1() metódusát m2()-re, a másik pedig új B osztályt ír, amely még m1()-et hívja, a merge sikeres, de a kód nem fordul. Ezt a verziókezelő nem veszi észre, csak a build vagy a tesztek.
+
+Példa. A fájl a C1 commitban x = 1 és y = 0. C2-ben y értéke 1 lesz, C3-ban x értéke 0. A C2-ből elágaztatott ágon a B1 commit x értékét −1-re írja, és új sort ad hozzá (z = 0). C3 és B1 összefésülése nem végezhető el automatikusan, mert mindkettő módosította az x sort: valakinek el kell döntenie, mennyi legyen x, és hogy a döntés után is kell-e a z sor.
+
+<Callout kind="figure" title="Ábra helye: elágazás és konfliktus">
+
+Commitgráf: C1 → C2, majd C2-ből két él B1-be és C3-ba. Mellettük a fájl tartalma (C1: x = 1, y = 0; C2: x = 1, y = 1; C3: x = 0, y = 1; B1: x = −1, y = 1, z = 0), a változott sorok kiemelve. B1 és C3 szaggatott nyíllal egy „Konfliktus” feliratba fut.
+
+</Callout>
+
+## A Git verziókezelő
+
+A Git elosztott verziókezelő, amelyet 2005-ben a Linux kernel fejlesztéséhez hoztak létre. Tervezési céljai az elosztott működés, az olcsó és kényelmes ágkezelés, a gyors működés nagy tárhelyen is, valamint az adat- és integritásvédelem. A Git minden commitban a teljes állapotot (snapshotot) tárolja, de a nem változott fájlokat nem duplikálja, csak hivatkozik rájuk.
+
+A helyi tárhely három része a munkakönyvtár (working directory, az aktuális állapot, amelyen dolgozunk), az érkeztető terület (staging area, a következő commitba szánt változtatások) és a .git könyvtár (a teljes történet speciális adatszerkezetekben). Egy fájl állapota lehet nem követett (untracked), nem módosított (unmodified), módosított (modified) vagy előkészített (staged). Az add a módosítást az érkeztető területre teszi, a commit az érkeztető terület tartalmából új commitot készít, a checkout vagy switch a munkakönyvtárat egy commit állapotára állítja.
+
+<Callout kind="figure" title="Ábra helye: a Git helyi tárhelyének részei és a fájlállapotok">
+
+Felül három oszlop: „Munkakönyvtár”, „Érkeztető terület”, „.git tárhely”, köztük add, commit, illetve checkout/switch feliratú nyilak. Alul a négy fájlállapot (untracked, unmodified, modified, staged) idővonalai a köztük lévő átmenetekkel (add, edit, stage, commit, remove).
+
+</Callout>
+
+Egy commit azonosítója a tartalmából számolt SHA-1 hash, és tartalmazza a szülő commit(ok) azonosítóját. A branch a Gitben egyszerűen egy mozgatható mutató egy commitra, amely új commit készítésekor előrelép. A HEAD speciális mutató, amely azt jelzi, hol áll éppen a helyi munkaterület (általában egy branchre mutat). Az init által létrehozott első branch neve hagyományosan master, ez átállítható (például main). Branch váltásakor a Git a munkakönyvtárat az adott commit snapshotjára állítja, ezért ha nem commitolt változtatás van, figyelmeztet, és nem hajtja végre a váltást.
+
+<Callout kind="figure" title="Ábra helye: branch és HEAD mint mutatók">
+
+Három commit láncban (98ca9 ← 34ac2 ← f30ab). A legutolsóra mutat a „main” címke, a „main”-re pedig a „HEAD” címke. Egy második, „testing” címke ugyanarra a commitra mutat; új commit után a HEAD-del jelölt ág mutatója előrelép.
+
+</Callout>
+
+A leggyakoribb Git-parancsok egy helyi tárhely létrehozásától a commitolásig. A clone a teljes távoli tárhelyet lemásolja, a status a munkakönyvtár állapotát, a log a commitok történetét mutatja.
+
+```bash
+git init                      # üres tárhely létrehozása
+git clone https://example.com/projekt.git   # távoli tárhely teljes klónozása
+git status                    # nem követett és módosított fájlok
+git add src/Kosar.java        # módosítás az érkeztető területre
+git commit -m "Kosár: kedvezmény számítása tételszinten"
+git log --oneline --graph     # commitok története gráfként
+```
+
+Az ágak létrehozása, a váltás közöttük és az összefésülés. A merge a megadott ágat fésüli be az aktuálisba. Konfliktus esetén a Git jelöli az ütköző részeket a fájlban, a fejlesztő kézzel feloldja, majd az add és a commit zárja le az összefésülést.
+
+```bash
+git switch -c feature/kedvezmeny   # új ág létrehozása és átváltás rá
+# ... módosítások, commitok ...
+git switch main                     # vissza a fő ágra
+git merge feature/kedvezmeny        # a feature ág befésülése
+# konfliktus esetén: a fájl javítása, majd
+git add src/Kosar.java
+git commit                          # a merge commit lezárása
+```
+
+A távoli tárhelyekkel való együttműködés. A fetch letölti a távoli változásokat, de nem fésüli be őket, a pull letölt és be is fésül, a push a helyi commitokat küldi a távoli tárhelybe.
+
+```bash
+git remote -v                       # távoli tárhelyek listája
+git remote add origin https://example.com/projekt.git
+git fetch origin                    # távoli változások letöltése
+git pull origin main                # letöltés és összefésülés
+git push origin feature/kedvezmeny  # helyi ág feltöltése
+```
+
+A tag egy commit megjelölése címkével, például egy kiadásé. A könnyűsúlyú tag csak egy név, az annotált tag saját objektum névvel, e-mail-címmel, üzenettel és saját hash-sel. A Git hook egy adott eseménykor lefutó szkript: a pre-commit hook például teszteket vagy kódstílus-ellenőrzést futtat, és sikertelen ellenőrzés esetén nem engedi a commitot.
+
+```bash
+git tag -a v1.0.0 -m "Első éles kiadás"   # annotált tag a kiadásra
+git push origin v1.0.0                    # a tag feltöltése
+git cherry-pick 3f2c1ab                   # egy commit átemelése az aktuális ágra
+```
+
+Egy commit összetartozó változáshalmaz legyen, ezért inkább sok kisebb commit, mint kevés nagy. Rövid, tárgyszerű, felszólító módú összefoglaló sor és szükség esetén indoklás a jó commitüzenet. A gyakori, kis commitok segítenek végiggondolni, mit csináltunk és mit fogunk, a többieknek megérteni a munkánkat, a hibakeresésnél pedig behatárolni, melyik változtatással jelent meg a hiba.
+
+### Merge és rebase
+
+Két ág integrálására a Gitben két mód van. A fast-forward merge akkor lehetséges, ha a cél ág azóta nem változott: a Git egyszerűen előrelépteti a mutatót, új commit nem keletkezik. Ha mindkét ág fejlődött, a háromutas merge (three-way merge) a két ág csúcsát és közös ősét veti össze, és egy új merge commitot hoz létre, amelynek két szülője van. A történet így megőrzi, hogy párhuzamos fejlesztés folyt, de nemlineáris lesz.
+
+A rebase a feature ág commitjait „átülteti” a cél ág csúcsára: mindegyiket újra alkalmazza, ezért új commitok jönnek létre új azonosítóval. Az eredmény lineáris történet, utána a cél ágra fast-forward merge-dzsel kerül. Mivel a rebase átírja a történetet, már megosztott (mások által letöltött) commitokat nem szabad rebase-elni, mert a többiek régi commitjai és az új commitok összekeverednek.
+
+```bash
+# merge: új, kétszülős merge commit a main ágon
+git switch main
+git merge feature/kereses
+
+# rebase: a feature commitjai a main csúcsára kerülnek, majd fast-forward
+git switch feature/kereses
+git rebase main
+git switch main
+git merge --ff-only feature/kereses
+```
+
+<Callout kind="figure" title="Ábra helye: merge és rebase eredménye">
+
+Két sor egymás alatt. Kiindulás: main C1–C2–C3, a feature ág C2-ből F1–F2. Merge után: új M commit C3 és F2 szülőkkel, a main M-re mutat. Rebase után: C1–C2–C3–F1′–F2′ lineáris lánc, az F1′ és F2′ új azonosítóval, a régi F1, F2 halványan áthúzva.
+
+</Callout>
+
+<ExamExample title="Merge vagy rebase eredménye">
+
+A main ág commitjai C1 → C2 → C3. A feature ágat C2-ből ágaztatták, commitjai F1 → F2. (a) Mi lesz a történet, ha a main ágon kiadjuk a git merge feature parancsot? (b) Mi lesz, ha a feature ágon git rebase main, majd a main ágon git merge feature következik? (c) Mi történt volna az (a) esetben, ha a main a leágaztatás óta nem kapott volna új commitot? (d) Miért veszélyes a (b) változat, ha F1 és F2 már a közös tárhelyen van?
+
+<Reveal title="Megoldás">
+
+(a) Mindkét ág fejlődött, ezért háromutas merge történik: új M merge commit jön létre, amelynek két szülője C3 és F2. A main M-re mutat, a történet nemlineáris, F1 és F2 azonosítója nem változik. Ha F és C3 ugyanazt a sort módosította, konfliktust kell feloldani.
+
+(b) A rebase F1 és F2 változtatásait újra alkalmazza C3 tetején, így új F1′ és F2′ commitok jönnek létre új hash-sel: C1 → C2 → C3 → F1′ → F2′. A main ezután fast-forwarddal F2′-re lép, merge commit nem keletkezik, a történet lineáris. Konfliktus itt is lehet, ekkor commitonként kell feloldani.
+
+(c) A main csúcsa (C2) a feature ősében van, ezért fast-forward merge történik: a main mutató egyszerűen F2-re lép, új commit nem keletkezik.
+
+(d) A rebase átírja a történetet: az F1, F2 commitok helyett újak keletkeznek. Akik a régieket már letöltötték, azok a következő pullnál a régi és az új commitokat is megkapják, ami duplikált változtatásokhoz és nehezen feloldható konfliktusokhoz vezet. Megosztott commitokat ezért nem rebase-elünk.
+
+</Reveal>
+
+</ExamExample>
+
+## Elágazási és integrációs stratégiák
+
+Minél ritkább az integráció, annál nehezebb, mert a konfliktusok később derülnek ki és bonyolultabbak („ha fáj, csináld gyakrabban”). A hosszú életű feature- vagy fejlesztési ágaknál az ütközés későn derül ki, az összefésülés bonyolult. A gyakori mainline-integrációnál az ütközés hamar kiderül, és látszik, min dolgozik a másik.
+
+Martin Fowler a forráskód-kezelés bevált megoldásait mintákba rendezte:
+
+| Csoport | Minta | Lényege |
+| --- | --- | --- |
+| Alapminták | Mainline | Egy megosztott ág, amely a termék aktuális állapota („single source of truth”): ebből indul mindenki, ide kerül a jóváhagyott változás |
+| | Healthy Branch | Minden commit után automatikus ellenőrzés (build, teszt), hiba esetén az ágat azonnal javítják. Kompromisszum: több ellenőrzés több hibát fog meg, de lassabb a visszajelzés |
+| Integrációs minták | Mainline Integration | A fejlesztő letölti és befésüli a mainline változásait, és ha a kód egészséges, a sajátját visszaintegrálja |
+| | Feature Branching | Minden új funkció (vagy hibajavítás) munkája külön ágon folyik, és csak a funkció elkészültekor kerül vissza |
+| | Continuous Integration | A fejlesztők mainline-integrációt végeznek, amint van megosztható, egészséges commitjuk, jellemzően kevesebb mint egynapi munka után |
+| Kiadási minták | Release Branch | Ág, amely csak a kiadásra szánt verzió stabilizálását szolgáló commitokat fogadja: új funkció nincs, csak szükséges javítás |
+| | Release-Ready Mainline | A mainline-t annyira jó állapotban tartják, hogy a csúcsa bármikor élesbe telepíthető |
+
+A release branch-en a javítást végezhetik a mainline-on és onnan átemelhetik (például cherry-pickkel), vagy a release branch-en és onnan visszaintegrálhatják. Ha több párhuzamos verziót kell támogatni (ügyfélnél telepített változatok, mobilalkalmazások), több release branch él egyszerre, és a fontos javításokat mindegyikre át kell vinni, ami költséges karbantartást jelent. Hogy hány kiadást támogatnak, az üzleti döntés.
+
+<Callout kind="figure" title="Ábra helye: feature branch és release branch">
+
+Két idővonal-ábra. Felül: a mainline-ból feature ágak indulnak, és a funkció elkészültekor visszafutnak. Alul: a mainline-ból leágazó release branch, rajta csak „F” (fix) commitok és egy kiadási tag, a javítások szaggatott nyíllal visszakerülnek a mainline-ra.
+
+</Callout>
+
+### Munkafolyamatok: GitHub Flow, GitFlow, trunk-based development
+
+A mintákból teljes munkafolyamatok épülnek.
+
+- **GitHub Flow:** feature branch és release-ready main. Minden fejlesztés rövid életű feature ágon folyik, a fejlesztő pull requestet nyit, a változtatást megvitatják és átvizsgálják, a CI lefut, majd a main ágba fésülik és telepítik. Nyílt forráskódú fejlesztéshez, független hozzájárulásokhoz különösen alkalmas.
+- **GitFlow:** a GitHub Flow-val nem keverendő, összetettebb modell (Vincent Driessen, 2010). Két hosszú életű ága van: a main csak a kiadott verziókat tartalmazza taggel jelölve, a develop az integrációs ág. A feature ágak a developból indulnak és oda térnek vissza, a release ágak a developból ágaznak le stabilizálásra, majd a mainbe és a developba is befésülik őket, a hotfix ágak a mainből indulnak a sürgős éles javításokhoz. Ütemezett, verziózott kiadásokhoz és több támogatott verzióhoz illik, de a hosszú életű ágak miatt ritkább az integráció.
+- **Trunk-based development:** mainline-integráció és folyamatos integráció. A fejlesztők (gyakran párban) kis commitokban közvetlenül a közös trunkba dolgoznak, az integráció előtt a buildnek sikeresen le kell futnia. Nagyobb csapatnál legfeljebb 1–2 napos feature ágak megengedettek. A release ágakra a fejlesztők nem commitolnak. Szorosan együttdolgozó csapatoknak való, és a kutatások szerint a jól teljesítő szervezetekre jellemző.
+
+| Szempont | Feature branch, GitHub Flow | GitFlow | Trunk-based development |
+| --- | --- | --- | --- |
+| Hosszú életű ágak | Csak a main | main és develop | Csak a trunk |
+| Ágak élettartama | Napok | Napok–hetek, a release ágak is | Órák, legfeljebb 1–2 nap |
+| Integráció gyakorisága | Közepes | Ritkább | Folyamatos, legalább naponta |
+| Kiadás | A main bármikor kiadható | Release ágból, tagelve a mainen | A trunkból vagy rövid release ágból |
+| Tipikus felhasználás | Nyílt forrás, webes szolgáltatás | Verziózott termék több támogatott kiadással | Szoros csapat, folyamatos szállítás |
+
+<Callout kind="figure" title="Ábra helye: GitHub Flow, GitFlow és trunk-based development">
+
+Három sávos ábra egymás alatt. GitHub Flow: main vonal, egy feature ág commitokkal, pull request ikon, review buborékok, deploy és merge vissza. GitFlow: main, hotfix, release, develop és feature sávok a köztük futó merge-ekkel és a mainen tagekkel. Trunk-based: egyetlen vastag trunk, rövid nyilakkal érkező kis commitok, fölötte leágazó release 12.1 és 12.2 ágak, amelyekre áthúzott nyíl jelzi, hogy a fejlesztők nem commitolnak rájuk.
+
+</Callout>
+
+### Pull request és kódreview
+
+A pull request (merge request) a GitHub és hasonló platformok funkciója, amely az integrációt és a review-t kombinálja: a fejlesztő jelzi, hogy egy ág változtatásait a fő ágba szeretné befésülni, és ellenőrzést kér. A tipikus menet: a CI automatikusan buildel és tesztel, egy vagy több kolléga átnézi a kódot (kódreview), megjegyzéseket fűz hozzá, a szerző javít, majd jóváhagyás után befésülik. A befésülés módja lehet merge commit, squash (az ág commitjai egyetlen commitba vonva) vagy rebase. A kódreview célja a hibák korai megtalálása, a tudás megosztása, a kódolási szabályok betartatása és a közös kódtulajdon. Az ágvédelmi szabályok (például nem lehet közvetlenül a mainre pusholni, kötelező a sikeres CI és legalább egy jóváhagyás) minőségi kapuként működnek.
+
+## Rendszerépítés, folyamatos integráció és kiadáskezelés
+
+### Build és függőségkezelés
+
+A build a szoftvertermékek létrehozása a forrásból, amelynek a fordítás csak egy részlépése. Kis programnál elég a fordítót kézzel hívni, de a több száz forrásfájl, a többféle változat (architektúra, debug és release) és a külső könyvtárak miatt nagyobb projektben a fordítási lépések sorrendjének meghatározása sem triviális. Egy általános build lépései:
+
+1. **Előkészítés:** előfeldolgozás, kódgenerálás, a függőségek beszerzése.
+2. **Fordítás:** különböző változatokra, inkrementálisan (csak a megváltozott részek újrafordítása).
+3. **Tesztelés:** tesztfuttatás, lefedettségmérés, jelentések.
+4. **Csomagolás:** telepíthető változat előállítása, verziózás.
+5. **Telepítés:** a helyi gépre vagy távoli tárhelyre.
+
+A build-keretrendszerek (Make, Maven, Gradle, CMake, MSBuild, Bazel) konfigurálható lépéseket és célokat adnak. A Make-ben a célokat és a köztük lévő függőségeket kell megadni, sok visszatérő lépést újra és újra. A Maven elve a „convention over configuration”: ha a projekt követi a konvenciót (a forrás az src/main/java, a teszt az src/test/java alatt, a build eredménye a target könyvtárba kerül), azt nem kell külön konfigurálni. A build konfigurációja (pom.xml) verziókezelés alá kerül, a build eredménye (target) nem.
+
+A függőségkezelés (dependency management) megoldja, hogy pontosan definiáljuk, mi kell, beszerezzük a megfelelő verziót, és elérhetővé tegyük a fordító számára. A függőséget egyedileg azonosítja a csoport, a termék és a verzió hármasa. A függőségek központi tárhelyről (Maven Central, npm registry, NuGet Gallery) vagy saját szerverről töltődnek le, a tranzitív függőségekkel együtt. Reprodukálható buildhez a függőségek verzióját rögzíteni kell.
+
+```xml
+<project>
+  <groupId>hu.bme.pelda</groupId>
+  <artifactId>webaruhaz</artifactId>
+  <version>1.4.0</version>
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>
+```
+
+A rendszerépítő eszközök tipikus szolgáltatásai: a build-szkript generálása a függőségekből, integráció a verziókezelővel (a megfelelő verziók kivétele), minimális újrafordítás, futtatható rendszer előállítása, tesztautomatizálás, jelentéskészítés és dokumentációgenerálás. A rendszerépítésnek három platformja van: a fejlesztői gép, a közös build-szerver és a célkörnyezet. A tipikus buildhibák forrása, hogy a build-utasítás nem tartalmaz minden komponenst, nem a megfelelő verziót használja, hiányzik egy adatfájl, egy fájlhivatkozás csak a fejlesztő gépén érvényes, vagy eltér a fordító és az eszközök verziója.
+
+### Folyamatos integráció
+
+A folyamatos integráció (Continuous Integration, CI) olyan szoftverfejlesztési gyakorlat, amelyben a csapattagok gyakran, jellemzően legalább naponta integrálják a munkájukat, és minden integrációt automatikus build ellenőriz (tesztekkel együtt), hogy az integrációs hibák minél előbb kiderüljenek. A CI-szerver vagy -szolgáltatás minden változtatás után letölti a friss állapotot, lefordítja a kódot, lefuttatja a (unit) teszteket, és szinte azonnal visszajelez. A CI a fejlesztői géptől eltérő környezetben fut, ezért kiderül, ha kimaradt egy fájl, vagy beégetett beállítás, útvonal van a kódban, és akár több platformon is ellenőrizhet.
+
+A CI gyakorlat, nem eszköz: attól, hogy van CI-szerverünk, még nem biztos, hogy folyamatosan integrálunk. Ha havonta egyszer fut a build, az továbbra is ritka integráció. A gyakorlat szabályai: a fejlesztő a mainline legfrissebb állapotára építve dolgozik, beküldés előtt helyben buildel és tesztel, a sikertelen buildet („törött build”) azonnal javítják, és senki sem épít törött buildre.
+
+<Callout kind="figure" title="Ábra helye: a fejlesztési munkafolyamat CI-jal">
+
+Balról jobbra: fejlesztő (kódolási szabályok, statikus elemzés, egységteszt) → verziókezelő rendszer → CI-kiszolgáló (build, teszt) → kódreview → rendszer- és E2E teszt → éles környezet → felügyelet, a felügyelettől visszacsatoló nyíl a tervezéshez.
+
+</Callout>
+
+### Folyamatos szállítás és telepítés
+
+A folyamatos szállítás (Continuous Delivery, CD) azt jelenti, hogy a szoftvert úgy építjük, hogy bármikor éles üzembe állítható állapotban legyen: minden változtatás egy automatizált szállítási csővezetéken (delivery pipeline) halad végig, és a kiadás üzleti döntés, egy gombnyomás. A folyamatos telepítés (Continuous Deployment) egy lépéssel tovább megy: minden, a csővezetéken sikeresen átjutott változtatás emberi jóváhagyás nélkül élesbe kerül. A telepítés módja a kézi, telepítési útmutató szerinti telepítéstől az automatizált telepítőcsomagon és szkripteken át az infrastruktúra kódként (Infrastructure as Code) való kezeléséig terjed.
+
+A feature flag olyan konfigurációs kapcsoló, amely futásidőben dönti el, hogy egy funkció elérhető-e. Így a még fejlesztés alatt álló kód is a mainline-ba kerülhet láthatatlanul, a tesztidőszakban csak egy csoport látja, élesben pedig fokozatosan állítható be (a felhasználók egy százalékának, egy régiónak). A telepítés után az üzemeltetés és a monitorozás következik: a hardver-, szoftver- és üzleti metrikák figyelése és riasztás, amiért sok cégnél a funkciót fejlesztő csapat felel.
+
+### Kiadáskezelés
+
+A kiadás (release) egy konfigurációs elem meghatározott verziója, amelyet egy adott cél érdekében elérhetővé teszünk (IEEE 828-2012). Ügyfélnek átadható vagy éles környezetbe telepíthető, egyedi verzióazonosítóval rendelkezik, és minden szükséges állományt tartalmaz: a végrehajtható kódot, a konfigurációs fájlokat (hálózati és naplózási beállítások, jogosultságok), az adatfájlokat és adatbázis-migrációkat, a telepítőprogramot, valamint a felhasználói és telepítési dokumentációt. Gyakori hiba, hogy a kiadásból kimarad a konfiguráció, amely nélkül a rendszer el sem indul.
+
+A kiadások lehetnek fő kiadások (major release, jelentős új funkciókkal) és kisebb kiadások (minor release, hibajavításokkal és kisebb bővítésekkel). A kiadás időzítését befolyásolja a rendszer technikai minősége (súlyos hibák javítása nem várhat), a platformváltozások (új operációsrendszer-verzió), a versenytársak és a marketing szempontjai, valamint a megrendelő változtatási igényei. Túl gyakori kiadás terheli a felhasználót, túl ritka esetén sok változás halmozódik fel egyetlen kockázatos kiadásban.
+
+A kiadás reprodukálhatóságához rögzíteni kell minden komponens forrásverzióját, az operációs rendszer, a könyvtárak, a fordító és a build-eszközök verzióját és a build-konfigurációt, a verziókezelőben pedig taggel kell megjelölni a kiadott állapotot.
+
+### Szemantikus verziózás
+
+A szemantikus verziózás (Semantic Versioning 2.0.0) a verziószámot MAJOR.MINOR.PATCH alakban adja meg, és a számok változása a felhasználónak szóló üzenet:
+
+| Növelt rész | Mikor | Példa |
+| --- | --- | --- |
+| MAJOR | Visszafelé nem kompatibilis API-változás | 2.4.1 → 3.0.0 |
+| MINOR | Új, visszafelé kompatibilis funkció | 2.4.1 → 2.5.0 |
+| PATCH | Visszafelé kompatibilis hibajavítás | 2.4.1 → 2.4.2 |
+
+Magasabb rész növelésekor az alacsonyabbak nullázódnak. Az előzetes kiadásokat kötőjeles címke jelöli (1.0.0-alpha, 1.0.0-rc.1), ezek alacsonyabb rendűek a végleges 1.0.0-nál. A build-metaadat pluszjellel csatolható (1.0.0+20261220), és nem befolyásolja a sorrendet. A 0.y.z verziók a kezdeti fejlesztés jelölésére szolgálnak, ekkor az API bármikor változhat. A szabályok betartása a felhasználóknak jelzi a teendőjüket: új MAJOR verziónál a saját megoldásukat alaposan tesztelniük és valószínűleg módosítaniuk is kell. Súlyos hiba, ha egy visszafelé nem kompatibilis változtatás csak MINOR vagy PATCH növelést kap.
+
+<ExamExample title="Szemantikus verziószám meghatározása">
+
+Egy könyvtár aktuális verziója 2.4.1. Milyen verziószámot kap a következő kiadás, ha (a) egy kerekítési hibát javítanak az API változtatása nélkül; (b) új, opcionális paramétert kap egy függvény, a régi hívások működnek; (c) egy nyilvános metódust eltávolítanak; (d) a (c) változat első kiadásjelöltjét teszik közzé? Rendezd növekvő sorrendbe: 3.0.0, 3.0.0-rc.1, 2.10.0, 2.9.3!
+
+<Reveal title="Megoldás">
+
+(a) 2.4.2: visszafelé kompatibilis hibajavítás, a PATCH nő. (b) 2.5.0: kompatibilis új funkció, a MINOR nő, a PATCH nullázódik. (c) 3.0.0: nem kompatibilis API-változás, a MAJOR nő, a többi nullázódik. (d) 3.0.0-rc.1: előzetes kiadás, a végleges 3.0.0 előtt.
+
+Sorrend: 2.9.3, 2.10.0, 3.0.0-rc.1, 3.0.0. A részek számként hasonlítandók (a 10 nagyobb, mint a 9), és az előzetes kiadás a végleges előtt áll.
+
+</Reveal>
+
+</ExamExample>
+
+### Hibakövetés és CASE-eszközök a konfigurációkezeléshez
+
+Az issue-kezelő (hibajegykezelő) rendszer a feladatokat, hibákat és igényeket rövid, strukturált leírással és tulajdonságokkal (állapot, felelős, érintett rész, prioritás, kapcsolódó kód) tartja nyilván, ilyen például a GitHub Issues vagy a Jira. Kritikus rendszereknél a feladat bemenete formálisabb modulspecifikáció. A jó hibajelentés (bug report) tartalmazza a pontos hibajelenséget, a környezetet (operációs rendszer, nyelv, programverzió), a reprodukálás lépéseit, valamint képernyőképeket és mintaadatokat. A hibajavítás menete a reprodukálás, a hiba helyének megkeresése, a javítás, majd annak ellenőrzése, hogy a javítás megoldotta-e az eredeti hibát, és nem rontott-e el korábban működő funkciót. Ha a commit és a pull request a jegy azonosítójára hivatkozik, a követelménytől vagy hibajelentéstől a kódváltozáson és a teszten át a kiadásig visszakereshető lánc jön létre.
+
+A konfigurációkezelés CASE-eszközei a négy tevékenységet támogatják. Lehetnek nyílt munkapadok (open workbench: külön eszközök az egyes feladatokra, egymással integrálva) vagy integrált környezetek (egy eszköz minden funkcióval).
+
+| Tevékenység | Eszközök feladata | Példák |
+| --- | --- | --- |
+| Változáskezelés | Változáskérések, hibajegyek nyilvántartása és munkafolyamata | Jira, GitHub Issues, Bugzilla |
+| Verziókezelés | Verziók tárolása, ágak, összefésülés, történet | Git, Subversion |
+| Rendszerépítés | Build, függőségkezelés, automatikus tesztfuttatás | Maven, Gradle, Make, Bazel |
+| Integráció és kiadás | CI/CD-csővezeték, artefaktumtár | Jenkins, GitHub Actions, GitLab CI, Nexus, Artifactory |
 
 <Summary>
 
-- A kritikus út az adott időtartamokkal és függőségekkel a projekt legkorábbi befejezését meghatározó út. A kritikus tevékenység teljes tartaléka nulla.
-- A minőségbiztosítás a folyamatot, a minőségellenőrzés a létrejött terméket vizsgálja.
-- A baseline az elfogadott referenciaállapot. Egy kiadás legyen a forrás, a függőségek, a migrációk és a tesztbizonyíték alapján azonosítható.
+- A kritikus út a nulla teljes tartalékú tevékenységek lánca, a háló leghosszabb útja: ES az elődök EF-jeinek maximuma, LF a követők LS-einek minimuma, a teljes tartalék LS − ES. Korlátlan erőforrást feltételez.
+- Az earned value módszer a tervezett értéket (PV), a teljesített értéket (EV) és a tényleges költséget (AC) veti össze: SV = EV − PV, CV = EV − AC, SPI = EV / PV, CPI = EV / AC; az 1 alatti index lemaradást, illetve túlköltést jelez.
+- A kockázatkezelés azonosítás, elemzés (valószínűség és hatás), tervezés (elkerülés, csökkentés, vészhelyzeti terv) és figyelés ciklusa; a kockázatokat nem megszünteti, hanem tudatosan kezeli.
+- A minőségbiztosítás folyamatközpontú és megelőző, a minőségellenőrzés termékközpontú és feltáró, a tesztelés a minőségellenőrzés eszköze; az ISO 9001 a minőségirányítási rendszert, nem a szoftverterméket tanúsítja.
+- A baseline elfogadott referenciaállapot, amely csak változáskérésen, hatáselemzésen és CCB-döntésen át módosul; a konfigurációs elem minden munkatermék lehet, nem csak a kód.
+- A merge megőrzi a párhuzamos történetet (kétszülős merge commit), a rebase új commitokkal lineárissá teszi; a szemantikus verziószám MAJOR.MINOR.PATCH része a kompatibilitásról üzen.
 
 </Summary>
 
-<ExamExample title="Vizsgakérdés">
-  Mennyi C tartaléka az eredeti A–B–D kritikus út mellett?
-</ExamExample>
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Igaz vagy hamis? – projektmenedzsment">
+
+Döntsd el az állításokról, hogy igazak vagy hamisak, és indokold!
+
+1. A projekt olyan tevékenységsorozat, amely korlátos a minőségre vonatkozóan.
+2. A projekt olyan tevékenységsorozat, amely korlátos a készülő szoftver válaszidejére vonatkozóan.
+3. A projekttervben a kritikus út a 0 tartalékkal rendelkező feladatok sorozata.
+4. A kritikus úton lévő tevékenységek hossza megváltoztatható anélkül, hogy ez a projekt teljes átfutását befolyásolná.
+5. A projektben a kritikus úton mindig a legköltségesebb tevékenységek állnak.
+6. A projektterv pontosan a tevékenységek Gantt-diagramját jelenti.
+7. A projekttervben nem kell leírni a támogató tevékenységeket (konfigurációkezelés, mérés).
+8. A projektkövetéskor figyelni kell a mérföldkövek elérésére is.
+9. A kockázatkezelés lényege, hogy az előre nem tervezett események előfordulását megakadályozzuk, és hatásukat nullára csökkentsük.
+10. Agilis projektben nem lehet kritikus utat számolni.
 
 <Reveal title="Megoldás">
-  1 nap. C legkorábbi kezdete 2, legkésőbbi kezdete 3.
+
+1. Igaz. Az idő, a költség, az erőforrás és a minőség a projekt korlátai.
+2. Hamis. A válaszidő a termék nemfunkcionális követelménye, nem a projekt korlátja.
+3. Igaz. A kritikus tevékenységek teljes tartaléka nulla.
+4. Hamis. Bármely kritikus tevékenység változása közvetlenül a projekt befejezését tolja.
+5. Hamis. A kritikus utat csak az időtartamok és a függőségek határozzák meg, a költség nem.
+6. Hamis. A Gantt-diagram az ütemterv megjelenítése, a projektterv ennél jóval több (szervezet, kockázatok, erőforrások, eljárások, követés).
+7. Hamis. Ezekre is időt és erőforrást kell tervezni, ezért a tervben szerepelnek.
+8. Igaz. A mérföldkő az előrehaladás objektív ellenőrzési pontja.
+9. Hamis. A kockázatot nem lehet nullára csökkenteni, a cél a hatás minimalizálása és a felkészülés.
+10. Hamis. Ha a feladatok függőségei ismertek, agilis projektben is számolható.
+
 </Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? – minőségmenedzsment">
+
+1. A szoftver minőségét nehéz meghatározni, mert a minőség még egyazon termék esetében sem állandó.
+2. A szoftver minőségét nehéz meghatározni, mert a szoftver minősége nem függ a szoftver típusától.
+3. Minőségi profilt kell kialakítani minden szoftver esetében, ha annak jó minőségét pontosan meg szeretnénk határozni.
+4. A folyamatok közül csak a kódolás befolyásolja a szoftver minőségét.
+5. A minőségmenedzsment a tesztelés része.
+6. A minőségbiztosítás a hibák megelőzésére fókuszál, míg a tesztelés a már bevitt hibák megtalálására.
+7. Az ISO 9001 alapú audit a kód minőségét vizsgálja.
+8. Az ISO 9001 alapú szabvány a vevői elégedettség fontosságát kiemelten hangsúlyozza.
+9. Az ISO 9001 alapú audit csak szoftverfejlesztő cégekben alkalmazható.
+10. A szoftver minőségének költségében a megfelelőség költsége hosszú távon alacsonyabb, mint a nemmegfelelőség költsége.
+11. Az ISO 25000 központi eleme a szoftvertermék.
+
+<Reveal title="Megoldás">
+
+1. Igaz. A környezet és az igények változásával ugyanannak a terméknek a megítélése is változik.
+2. Hamis. Éppen azért nehéz, mert függ a típustól: egy játéknál és egy fékvezérlőnél mást jelent.
+3. Igaz. Általános minőségdefiníció nincs, a profil adja meg a releváns jellemzőket és célértékeiket.
+4. Hamis. A követelménykezelés, a tervezés, a tesztelés és a támogató folyamatok is hatnak a minőségre.
+5. Hamis. Fordítva: a tesztelés a minőségellenőrzés, azon keresztül a minőségmenedzsment része.
+6. Igaz. A QA megelőző és folyamatközpontú, a tesztelés feltáró.
+7. Hamis. A minőségirányítási rendszert és a folyamatok betartását vizsgálja.
+8. Igaz. A vevőközpontúság az alapelvei egyike.
+9. Hamis. Általános szabvány, bármely szervezetre alkalmazható.
+10. Igaz. Ezért érdemes minőségügyi rendszerbe, szabványokba és módszertanokba befektetni.
+11. Igaz. A SQuaRE család a termékminőséget modellezi, szemben az ISO 9001-gyel és a folyamatmodellekkel.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? – konfigurációmenedzsment">
+
+1. A konfigurációmenedzsment során csak a kódot kell kezelni.
+2. Ha indokolt, hardverelemeket és tervrajzokat is azonosítani kell konfigurációs elemként a szoftverfejlesztési projektben.
+3. Az alapverziókat (baseline-okat) nem kell hozzáadni a konfigurációmenedzsment-rendszerhez.
+4. A rendszertervezés során készülő dokumentumokat nem kell verziókövetésnek alávetni, a fontos az, hogy a legvégső verzió rendelkezésre álljon.
+5. A konfigurációmenedzsment agilis környezetben nem fontos, mert a csapat a napi megbeszélésen egyezteti, ki milyen elemekkel dolgozik.
+6. Elosztott verziókezelőben a teljes történet minden fejlesztőnél megvan.
+7. A rebase nem változtatja meg a commitok azonosítóját.
+
+<Reveal title="Megoldás">
+
+1. Hamis. Minden munkatermék (követelmény, terv, teszt, dokumentáció, konfiguráció) konfigurációs elem lehet.
+2. Igaz. Ha a rendszer reprodukálásához szükségesek, ezek is konfigurációs elemek.
+3. Hamis. A baseline-ok nélkül a korábbi elfogadott állapot nem állítható elő újra.
+4. Hamis. A tervezési dokumentumok is konfigurációs elemek, változásaik története kell a követhetőséghez.
+5. Hamis. A szóbeli egyeztetés nem helyettesíti a változások nyilvántartását és a reprodukálható kiadást.
+6. Igaz. Minden klón a teljes tárhelyet tartalmazza a metaadatokkal.
+7. Hamis. A rebase újra alkalmazza a commitokat, ezért új commitok jönnek létre új hash-sel.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="PERT-háló két kritikus úttal">
+
+Egy PERT-hálóban az események 10, 20, 30, 40 és 50, a tevékenységek (hónapban): A 10→30 (3), B 10→20 (4), C 20→50 (3), D 30→40 (1), E 30→50 (3), F 40→50 (3). Mennyi a projekt legrövidebb átfutási ideje? Melyek a kritikus utak, és mennyi E tartaléka?
+
+<Reveal title="Megoldás">
+
+Az események legkorábbi időpontjai: 10: 0. 30: 3 (A). 20: 4 (B). 40: 3 + 1 = 4 (D). 50: max(4 + 3 a C-n, 3 + 3 az E-n, 4 + 3 az F-en) = 7. Az átfutás 7 hónap.
+
+A legkésőbbi időpontok visszafelé: 50: 7. 40: 7 − 3 = 4. 20: 7 − 3 = 4. 30: min(4 − 1, 7 − 3) = 3. 10: min(3 − 3, 4 − 4) = 0.
+
+Két kritikus út van: B–C (4 + 3 = 7) és A–D–F (3 + 1 + 3 = 7), mindkettőn nulla a tartalék. E tartaléka a 50-es esemény legkésőbbi időpontja, mínusz a 30-as legkorábbi időpontja, mínusz E időtartama: 7 − 3 − 3 = 1 hónap. Bármelyik kritikus út csúszása a projektet késlelteti, ezért két láncot kell egyszerre figyelni.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kiadás azonosítása és visszaállítása">
+
+Egy éles hibát egy hónappal ezelőtti kiadásra kell visszaállítani. A csapat azt mondja: „a main ág akkori állapotát telepítjük”. Miért nem elég ez, és milyen konfigurációmenedzsment-adatok kellenek a reprodukálható visszaállításhoz?
+
+<Reveal title="Megoldás">
+
+A main ág mozgó mutató, az „akkori állapot” nem azonosít egyértelmű commitot, ezért a kiadást taggel (például v2.3.1) vagy commit-hash-sel kell azonosítani. A commit önmagában sem elég: kell a függőségek rögzített verziója, a build környezet (fordító, eszközök), a build-konfiguráció, az adatbázisséma migrációjának verziója, a környezeti konfiguráció és a kiadott csomag azonosítója. Ezek együtt alkotják a termék-baseline-t. A konfigurációaudit ellenőrzi, hogy a telepített csomag tartalma megegyezik ezzel az összeállítással. A visszaállítást ezután változáskérésként kezelik, hogy a döntés és a lépések visszakereshetők legyenek.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="EVM-mutatók előjelének értelmezése">
+
+Két projekt adatai a félidőben: P1: PV = 100, EV = 120, AC = 140. P2: PV = 100, EV = 80, AC = 70. Melyik projekt van előnyben az ütemtervhez képest, és melyik költséghatékony? Mit mutat a P2 példája arról, miért nem elég a tervezett és a tényleges költséget összevetni?
+
+<Reveal title="Megoldás">
+
+P1: SV = 120 − 100 = 20, SPI = 1,2, tehát előnyben van az ütemhez képest. CV = 120 − 140 = −20, CPI ≈ 0,86, tehát túlköltekezik. P2: SV = 80 − 100 = −20, SPI = 0,8, lemaradásban van. CV = 80 − 70 = 10, CPI ≈ 1,14, költséghatékony.
+
+P2-nél a tényleges költség (70) kisebb a tervezettnél (100), ami első ránézésre jó hírnek tűnik. Az EV azonban megmutatja, hogy ennek oka a lemaradás: kevesebb munka készült el, mint kellett volna. A PV és az AC közvetlen összevetése ezért félrevezető, az elvégzett munka értéke (EV) nélkül nem dönthető el, hogy megtakarítás vagy késés történt.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="szt-2024-projekt" />
+- <SourceLink id="szt-softeng-03" />
+- <SourceLink id="szt-softeng-02" />
+- <SourceLink id="szt-softeng-01" />
+- <SourceLink id="szt-2024-metrikak" />
+- <SourceLink id="szt-2024-agilis" />
+- <SourceLink id="szt-kviz" />
+- <SourceLink id="szt-sommerville" />
+- <SourceLink id="szoftvertechnologia-iso-9001" />
+- <SourceLink id="szoftvertechnologia-d1" />
+
+</Sources>

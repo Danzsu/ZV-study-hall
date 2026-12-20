@@ -172,5 +172,135 @@
   "title": "ISO 9001 – Quality management systems",
   "author": "ISO",
   "url": "https://www.iso.org/iso-9001-quality-management.html"
+ },
+ {
+  "id": "szt-softeng-01",
+  "title": "SOFTENG 01 – Bevezetés a szoftvertechnológiába (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-02",
+  "title": "SOFTENG 02 – Fejlesztői munkafolyamat (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-03",
+  "title": "SOFTENG 03 – Verziókezelés és együttműködés (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-04",
+  "title": "SOFTENG 04 – Követelmények kezelése (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-05",
+  "title": "SOFTENG 05 – Tervezés és architektúra (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-06",
+  "title": "SOFTENG 06 – Jó minőségű forráskód (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-07",
+  "title": "SOFTENG 07 – A szoftvertesztelés áttekintése (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-08",
+  "title": "SOFTENG 08 – Teszttervezési technikák (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-09",
+  "title": "SOFTENG 09 – Szoftvermodellezés és az UML (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-10",
+  "title": "SOFTENG 10 – UML használati esetek (diasor és jegyzetváltozat, 2025)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-11",
+  "title": "SOFTENG 11 – UML struktúramodellek (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-12",
+  "title": "SOFTENG 12 – UML viselkedési modellek (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-13",
+  "title": "SOFTENG 13 – UML aktivitások (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-14",
+  "title": "SOFTENG 14 – UML állapotgépek (diasor és jegyzetváltozat, 2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-softeng-15",
+  "title": "SOFTENG 15 – UML interakciók (diasor és jegyzetváltozat, 2025)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-2024-modellek",
+  "title": "Modellek és modellezési nyelvek felhasználása (diasor, 2024)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-2024-eletciklus",
+  "title": "Szoftver életciklus modellek (diasor, 2024)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-2024-agilis",
+  "title": "Agilis fejlesztési módszerek (diasor, 2024)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-2024-projekt",
+  "title": "Projektek menedzsmentje és mérése (diasor, 2024)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-2024-metrikak",
+  "title": "Metrikák a szoftverfejlesztésben (diasor, 2024)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-gyak-teszt",
+  "title": "Teszttervezési technikák – gyakorlat (2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-gyak-uml",
+  "title": "UML-modellezés gyakorlat: osztály- és komponensdiagram (2026)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-peldatar",
+  "title": "UML-modellezési példatár (2026. október 28.)",
+  "author": "BME MIT, Szoftvertechnológia (VIMIAB04)"
+ },
+ {
+  "id": "szt-kviz",
+  "title": "Szoftvertechnológia igaz–hamis kérdésgyűjtemény (Quizlet-export)",
+  "author": "Hallgatói kvízgyűjtemény"
+ },
+ {
+  "id": "szt-sommerville",
+  "title": "Ian Sommerville: Szoftverrendszerek fejlesztése – Software Engineering, 2. kiadás. Panem, 2007.",
+  "author": "Ian Sommerville"
+ },
+ {
+  "id": "szt-tarczali",
+  "title": "Tarczali Tünde: UML diagramok a gyakorlatban. Typotex, 2011.",
+  "author": "Tarczali Tünde"
  }
 ]

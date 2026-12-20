@@ -2,100 +2,1060 @@
 title: "Architekturális és részletes tervezés"
 n: "03"
 order: 4
-minutes: 20
-objectives: ["Modulhatárt, szerződést és minőségi kompromisszumot indokolni."]
+minutes: 60
+objectives: ["Architekturális stílust választani és indokolni adott minőségi követelményekhez.", "Egy terv kohézióját, csatolását és műveleti szerződéseit értékelni.", "Code smellt felismerni, és viselkedésmegőrző refaktorálással javítani."]
 ---
 
-## 3.1 A döntések szintje
+A tervezés köti össze a követelményeket a megvalósítással. Az architektúra a rendszer nagy részeit, kapcsolataikat és a nehezen visszafordítható döntéseket rögzíti. A részletes terv az egyes komponensek belsejét: felelősségeket, interfészeket, szerződéseket, adatszerkezeteket. A tervezés eredménye végül forráskódban ölt testet, ezért ez az oldal a jó minőségű forráskód ismérveivel és ellenőrzési módszereivel zárul.
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+## A tervezés célja és szintjei
 
-<Term name="Architekturális döntés" variant="highlight">Architekturális döntés</Term>. Minden alternatíva mellé írj mérhető következményt. Egy rajz bemutatja a szerkezetet, az értékeléshez az érintett minőségi jellemző is kell.
+Az IEEE meghatározása szerint a tervezés (design) az a folyamat, amely meghatározza a rendszer architektúráját, elemeit, interfészeit és egyéb jellemzőit. Az angol *design* ige és főnév is: jelenti a tervezési tevékenységet és annak eredményét, a tervet. A tervezés fő célja egy mondatban: a rendszer részekre bontása és pontosítása úgy, hogy közben a követelményeknek megfeleljünk.
 
-</Callout>
+A tervezés iteratív, sok lépésből álló folyamat, három visszatérő tevékenységgel:
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-01">
+- **Alternatívák kiértékelése.** Fel kell deríteni a lehetséges megoldásokat, és felmérni az előnyeiket és hátrányaikat. Ehhez néha prototípus vagy mérés kell. Alternatíva lehet magas szintű (natív mobilalkalmazás vagy mobilon is jól működő webalkalmazás) és részletes (milyen adatszerkezet hatékony az adott funkcióhoz és terheléshez).
+- **Döntéshozás.** A jó tervező több alternatívát is megvizsgál, és megalapozottan választ közülük.
+- **A döntések dokumentálása.** Hosszabb életű projektben nemcsak az eredményt, hanem az indoklást is rögzíteni kell. Egy későbbi módosításnál így nem kell mindent újra végiggondolni.
 
-Az architektúra a rendszer szempontjából meghatározó elemeket, kapcsolataikat, környezetüket és alapvető döntéseiket rögzíti. A részletes tervezés az egyes elemek belső adatstruktúráit, algoritmusait, műveleti szerződéseit és hibajelzéseit határozza meg. Ugyanazt a rendszert több nézetből lehet leírni. Egy logikai nézetben komponensfelelősségek szerepelnek. Egy futási nézetben együttműködő folyamatok, hívások és várakozások látszanak. Egy telepítési nézet a futó elemeket infrastruktúrához rendeli.
+A tervezés több absztrakciós szinten halad. Az Új Pályázati Rendszer (ÚPR) példájában a követelményekből (regisztráció e-mail-címmel, pályázati nyilatkozat generálása, hitelesen aláírt dokumentum feltöltése) először rendszerterv készül: használati esetek és folyamatok. Ebben a fázisban még nem a technológiai megoldást keressük (melyik JavaScript-keretrendszer, hány szerver), hanem a funkciókat gondoljuk végig részletesebben. Ezután jön az architektúra: a webes felület mellett két nagy komponens, adatbázis, üzenetsor és dokumentumtár. Végül az egyes komponensek, például a felhasználókezelő modul részletes terve: interfészei (Regisztráció, FelhasználóLekérdezés) és adatai.
 
-</Block>
+<Callout kind="figure" title="Ábra helye: a tervezési folyamat szintjei az ÚPR példáján">
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-02">
-
-Az absztrakció a döntéshez szükséges tulajdonságokat emeli ki. Az információelrejtés a változékony döntést egy stabil interfész mögé teszi. A nagy kohézió összetartozó felelősségeket egyesít. A laza csatolás csökkenti, hány részletet kell a komponenseknek egymásról ismerniük. A függőség iránya látszódjon a terven, és legyen oka. A minőségi tulajdonságot jelenetben érdemes megadni: kiváltó inger és környezet, érintett elem, válasz és mérhető eredmény.
-
-</Block>
-
-## 3.2 Foglalási komponensek és szerződés
-
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-03">
-
-A felület kezeli a bemenetformátumot és az eredmény megjelenítését. A FoglalásiSzolgáltatás egyetlen műveletként koordinálja az üzleti ellenőrzést és a mentést. A JogosultságSzabály ellenőrzi az R3 feltételeit és az EszközTároló atomi foglalási műveletet biztosít. A mentés a foglalható állapot ellenőrzését és az aktív foglalás létrehozását egy egységben kezeli. Két sikeres párhuzamos kérés ellen adatbázis-kényszer vagy tranzakciós zárolási protokoll védi az R2 invariánst.
-
-</Block>
-
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-04">
-
-Műveleti szerződés. A foglal(hallgató, eszköz, napok) bemenete azonosítható hallgató és eszköz, valamint egész napok. Sikerben a művelet egy tárolt aktív foglalás azonosítóját adja. Szabályhiba vagy ütközés esetén a művelet eredménye típusos elutasítás, és aktív foglalás nem jön létre. A részletes tervnek a hívók számára értelmezhető hibajelzéseket és a mentés részleges hibáinak kezelését is rögzítenie kell.
-
-</Block>
-
-<Callout kind="definition" title="Milyen állapot marad egy elutasítás után?">
-
-A <Term name="Műveleti szerződés">műveleti szerződés</Term> szerint ütközéskor a kérés típusos elutasítást ad. Ha egy eszközt már sikerült lefoglalni, mi maradhat a tárolóban a versengő kérés elutasítása után?
+Négy egymásra csúsztatott lap (Követelmény, Rendszerterv, Architektúra, Komponens), bal oldalon lefelé mutató nyilakkal; az architektúralapon Web UI, Felhasználókezelő, Adatbázis, Üzenetsor és Dokumentumtár, a komponenslapon a Felhasználókezelő két nyújtott interfésze és a Felhasználó osztály.
 
 </Callout>
 
-<Reveal title="Ellenőrizd a tárolt állapotot">
+Egy komponens részletes terve a bonyolultságtól függ. Egyszerű esetben elég az interfészt és az adatformátumot megadni, amely a többi komponenssel való együttműködéshez kell. Bonyolultabb esetben a belső működés kitalálása is komoly mérnöki munka, például ha a komponensnek több ezer tranzakciót kell feldolgoznia, vagy hardverhiba esetén sem veszhet el feldolgozott tranzakció.
 
-A korábban sikeres foglalás marad aktív. Az elutasított kéréshez nem jön létre második aktív foglalás.
+A szomszédos lépések között absztrakciós különbségnek kell lennie: üzleti követelmény, rendszerterv, architektúra, részletes modulterv, programkód. Ha két lépés ugyanazon a szinten van, akkor nincs tervezés, csak átfordítás.
+
+<Callout kind="figure" title="Ábra helye: absztrakciós szintek a fejlesztés során">
+
+Öt egymás alatti doboz (Üzleti követelmény, Rendszerterv, Architektúra, Részletes modulterv, Programkód), lefelé haladva egyre részletesebb, mellette figyelmeztetés: ha két szint egybeesik, a lépés csak átfordítás.
+
+</Callout>
+
+### Architektúra és részletes terv
+
+A két tervezési szint ugyanazokra a kérdésekre más léptékben válaszol.
+
+| Szempont | Architekturális tervezés | Részletes tervezés |
+| --- | --- | --- |
+| Tárgya | A rendszer egésze: fő komponensek, kapcsolataik, környezetük | Egy komponens vagy modul belseje |
+| Tipikus kérdés | Milyen részekre bontjuk? Hogyan kommunikálnak? Hol futnak? | Milyen osztályok, adatszerkezetek, algoritmusok kellenek? |
+| Eredménye | Stílus, komponensek és interfészeik, telepítési elrendezés, döntések indoklása | Osztályok felelőssége, műveleti szerződések, belső működés, hibakezelés |
+| Fő mozgatója | Nemfunkcionális követelmények (teljesítmény, rendelkezésre állás, karbantarthatóság) | Funkcionális részletek, helyesség, olvashatóság |
+| Változtatás költsége | Nagy: sok más döntés épül rá | Kisebb: az interfész mögött maradhat |
+
+Az architekturális tervezés a követelménytervezés és a részletes tervezés közötti első lépés. Két léptéke van: a kis léptékű architektúra egy program komponensekre bontása, a nagy léptékű több programból, rendszerből és komponensből álló vállalati rendszereké. Az explicit, leírt architektúra három előnnyel jár: segíti az érintettekkel való kommunikációt, lehetővé teszi a rendszer elemzését (teljesíti-e a nemfunkcionális követelményeket), és támogatja a nagy léptékű újrafelhasználást.
+
+## Tervezési elvek
+
+Egy jó architektúrának két dolgot kell támogatnia: a komplexitás kezelését, vagyis az érthetőséget, valamint a könnyű változtathatóságot és kiterjeszthetőséget. Az ezt szolgáló általános elvek az absztrakció, a dekompozíció és modularizáció, valamint a laza csatolás.
+
+### Absztrakció
+
+Az IEEE szerint az absztrakció (abstraction) egy dolog olyan nézete, amely az adott cél szempontjából fontos információra összpontosít, a többit elhanyagolja. A modellezés alapelve, és a kulcskérdés mindig a problémához illő absztrakciós szint megtalálása. Valami attól lesz absztraktabb, hogy bizonyos információkat elhagy: az üzleti követelmények megfogalmazásakor még nem fontos, pontosan hogyan néz ki a felhasználói felület, és az architektúraterv sem foglalkozik az osztályok belső adatszerkezetével.
+
+Eszközeink is absztrakciós szintekre épülnek: gépi kód, assembly, alacsonyabb szintű nyelv (C), magasabb szintű nyelv (C++), végrehajtható modell (például állapotgép). Felfelé haladva absztraktabb fogalmakkal dolgozunk, lefelé haladva a működés egyre részletesebben befolyásolható.
+
+A generatív MI-eszközök újfajta absztrakciót hoznak. Nem determinisztikusak: ugyanaz a prompt ugyanazon a modellen más eredményt adhat, míg egy fordítóprogram ugyanabból a kódból ugyanazt a binárist állítja elő. Különböző absztrakciós szintekre generálhatnak (teljes alkalmazás vagy egyetlen függvény), és a bemeneti nyelvük nem kötött szintaxisú, hanem természetes nyelv. Nyitott kérdés, hogyan lehet így a folyamatot reprodukálni, és mit kell a verziókezelőben tárolni.
+
+### Dekompozíció, modularizáció és információrejtés
+
+A moduláris dekompozíció (modular decomposition) az IEEE szerint a rendszer komponensekre bontásának folyamata, amely a tervezést és a fejlesztést segíti. Az elv Parnas 1972-es cikkéig nyúlik vissza: a modularizáció javítja a rendszer rugalmasságát és érthetőségét, és rövidítheti a fejlesztési időt. Két feltétele a jól definiált interfész (például API, Application Programming Interface) és az információrejtés.
+
+Az információrejtés (information hiding) azt jelenti, hogy egy modul belső felépítése és működése rejtve marad a többi modul elől, csak az interfésze nyilvános. Az interfész a lehető legkevesebbet árulja el a belső működésről, és a többi modul nem használhat olyan információt, amely nincs benne az interfész specifikációjában. Egy rendeléseket tároló modul interfészén keresztül rendelést lehet hozzáadni, törölni és keresni, de a belső adatszerkezet nem látszik. Ezt az adatszerkezetet így bármikor le lehet cserélni anélkül, hogy a modult használó többi modult módosítani kellene. Az objektumorientált programozásban az egységbezárás (encapsulation) valósítja meg ugyanezt: az adat és a rajta dolgozó műveletek egy osztályba kerülnek, a belső állapot csak a nyilvános műveleteken át érhető el.
+
+A modularizációt sok szinten használjuk: a rendszer hardver- és szoftverkomponensekre (akár több számítógépen), a program osztályokra bomlik. Példák a modulhatárra:
+
+- procedurális függvények,
+- objektumorientált osztályok vagy interfészek,
+- könyvtár stabil API-val (például a Java osztálykönyvtár egy osztályának nyilvános műveletei),
+- hálózati API (például egy HTTP-kérésekkel lekérdezhető REST-es időjárás-szolgáltatás).
+
+### Kohézió és csatolás
+
+A két fogalom IEEE-meghatározása:
+
+- **Csatolás (coupling):** a szoftvermodulok közötti függőség módja és mértéke.
+- **Kohézió (cohesion):** annak módja és mértéke, hogy egy modul által elvégzett feladatok mennyire kapcsolódnak egymáshoz.
+
+A karbantarthatóságot a laza (alacsony) csatolás és az erős (magas) kohézió támogatja. Ha egy modul egy jól körülhatárolt feladatot lát el, és keveset tud a többiről, egy változás kevés helyen érezteti a hatását. A két tulajdonság összefügg: ha az összetartozó felelősségek egy modulba kerülnek, a modulok között kevesebb kapcsolat marad. Túlzásba vinni is ártalmas: ha a rendszert túl kis darabokra bontjuk, és mindenhova interfészt építünk, az sem lesz jól karbantartható. Vannak csatolási és kohéziós metrikák (például a modul be- és kimeneti paraméterei vagy az átadott adatok felhasználása alapján), de általános esetben nehéz jó határértéket mondani.
+
+| | Laza csatolás | Szoros csatolás |
+| --- | --- | --- |
+| **Erős kohézió** | Ideális: összetartozó elemek egy modulban, kevés kapcsolat a modulok között | Isteni objektum (god object): minden egy helyen, minden mindentől függ |
+| **Gyenge kohézió** | Romboló szétcsatolás (destructive decoupling): az összetartozó elemek szét vannak szórva, a modulok önmagukban értelmetlenek | Rosszul megválasztott határok: a modulok vegyes felelősségűek, és sűrűn hivatkoznak egymásra |
+
+<Callout kind="figure" title="Ábra helye: a kohézió és a csatolás négy kombinációja">
+
+Kétdimenziós rács (vízszintesen kohézió, függőlegesen csatolás) négy gráffal: rosszul megválasztott határok, isteni objektum, romboló szétcsatolás és az ideális eset, ahol a színes csomópontcsoportok belül sűrűn, egymással csak egy-két nyíllal kapcsolódnak.
+
+</Callout>
+
+A klasszikus strukturált tervezés fokozatokat is megkülönböztet. A csatolás a legszorosabbtól a leglazábbig: tartalmi (egy modul a másik belső adataiba nyúl), közös (globális adatokon osztoznak), külső (közös külső formátumon vagy eszközön osztoznak), vezérlési (egy jelzőparaméter irányítja a másik modul működését), adatszerkezet szerinti (egy egész rekordot adnak át, amelynek csak egy része kell) és adatcsatolás (csak a szükséges egyszerű adatokat adják át). A kohézió a leggyengébbtől a legerősebbig: véletlenszerű, logikai (hasonló jellegű, de független műveletek), időbeli (egy időben végrehajtott műveletek, például inicializálás), procedurális, kommunikációs (ugyanazon az adaton dolgoznak), szekvenciális (az egyik kimenete a másik bemenete) és funkcionális (minden elem egyetlen jól definiált feladatot szolgál).
+
+<ExamExample title="Kohézió és csatolás egy leírt terven">
+
+Egy webáruház terve szerint a `RendelesKezelo` osztály végzi a kosár tartalmának ellenőrzését, a végösszeg és az áfa kiszámítását, a rendelés SQL-utasításokkal való mentését, a számla PDF-be generálását és a visszaigazoló e-mail elküldését. A `Raktar` osztály közvetlenül olvassa a `RendelesKezelo` nyilvános `List` típusú mezőjét, a `Szamlazo` pedig egy `int mod` paraméterrel kapja meg, hogy „1 = normál, 2 = sztornó, 3 = előleg” számlát készítsen. Értékeld a tervet kohézió és csatolás szempontjából, és javasolj jobbat!
+
+<Reveal title="Megoldás">
+
+**Kohézió.** A `RendelesKezelo` gyenge kohéziójú: üzleti szabályt (ellenőrzés, árazás), adattárolást, dokumentumgenerálást és értesítést kever. Mindegyik más okból változik (új áfakulcs, új adatbázis, új számlasablon, új levelezőszolgáltató), ezért az osztály az egyetlen felelősség elvét is sérti.
+
+**Csatolás.** A `Raktar` a `RendelesKezelo` belső adatszerkezetéhez fér hozzá. Ez tartalmi jellegű, szoros csatolás, és megsérti az információrejtést: a lista cseréje a `Raktar` módosítását is kikényszeríti. A `Szamlazo` `mod` paramétere vezérlési csatolás: a hívó irányítja a hívott belső működését.
+
+**Javítás.** Bontsuk szét a felelősségeket: `Kosar` (ellenőrzés), `Arazas` (végösszeg, áfa), `RendelesTarolo` interfész és SQL-es megvalósítása, `SzamlaGenerator`, `Ertesito`. Egy vékony `RendelesSzolgaltatas` koordinálja őket, és csak az interfészeiket ismeri. A `Raktar` egy művelettel (például `foglaltTetelek()`) kérdezze le a szükséges adatot. A számlatípusokat külön műveletek vagy külön osztályok kezeljék jelzőparaméter helyett. Az eredmény: erős kohéziójú, interfészeken keresztül lazán csatolt modulok.
 
 </Reveal>
 
-## Megoldott vizsgafeladat
+</ExamExample>
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-05">
+### Felelősségek szétválasztása, SOLID, DRY, KISS, YAGNI
 
-Két hallgató egyszerre lát egy eszközt szabadnak. Mindkét kliens külön „szabad?” kérést küld, és mindkettő „igen” választ kap. Mutasd meg, mi történhet, és adj javított tervet.
+A felelősségek szétválasztása (separation of concerns) szerint a különböző szempontokat kezelő kód külön részekbe kerüljön. A forráskód szintjén ez azt is jelenti, hogy egy részen belül ne keveredjen az üzleti funkció és az alacsony szintű technológiai megvalósítás: ha ugyanabban a metódusban történik az adatok beolvasása adatbázisból vagy fájlból és az adatok későbbi elemzése, a kód nehezen érthető és nehezen cserélhető.
 
-</Block>
+Robert C. Martin SOLID-elvei azt foglalják össze, hogyan lehet karbantartható és újrafelhasználható objektumorientált kódot tervezni:
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-06">
+| Elv | Angol megfogalmazás | Jelentése |
+| --- | --- | --- |
+| Egyetlen felelősség (Single Responsibility) | A class should have one, and only one, reason to change | Egy osztálynak egyetlen oka legyen a változásra. |
+| Nyitott–zárt (Open–Closed) | Open for extension, closed for modification | Új viselkedés a meglévő kód módosítása nélkül, kiterjesztéssel legyen hozzáadható. |
+| Liskov-féle helyettesítés (Liskov Substitution) | Derived classes must be substitutable for their base classes | A leszármazott mindenhol használható legyen, ahol az ős: előfeltételt nem szigoríthat, utófeltételt nem gyengíthet. |
+| Interfészek szétválasztása (Interface Segregation) | Make fine grained interfaces that are client specific | Inkább több kicsi, kliensspecifikus interfész, mint egy nagy, amelynek a kliens csak egy részét használja. |
+| Függőségek megfordítása (Dependency Inversion) | Depend on abstractions, not on concretions | A magas szintű modul absztrakciótól (interfésztől) függjön, ne konkrét megvalósítástól. |
 
-**Megoldás.** Az A olvas, a B olvas, majd A és B külön-külön ment. Ha a két mentés között nincs közös védelem, egyidejűleg két aktív bejegyzés keletkezhet. A szerveroldali tárolási műveletben csak az egyik tranzakció foglalhatja le az eszközt. Az elutasított kérés üzleti ütközést kap. A plusz szinkronizáció késleltetést okozhat ütközésnél, ezért az R4 terhelési tesztben azonos eszközre irányuló kéréseket is mérünk.
+Három rövid, általános ökölszabály egészíti ki ezeket:
 
-</Block>
+- **DRY (Don't Repeat Yourself):** minden tudásdarabnak egyetlen, egyértelmű helye legyen a rendszerben. A duplikált logikát egy változásnál több helyen kell módosítani, és könnyű egyet kihagyni.
+- **KISS (Keep It Simple, Stupid):** a legegyszerűbb megoldás, amely teljesíti a követelményeket. A fölösleges bonyolultság a hibák és a nehéz megértés forrása.
+- **YAGNI (You Aren't Gonna Need It):** ne építsünk be funkciót vagy általánosítást arra az esetre, ha egyszer majd kellene. Ami nem kell most, azt nem kell karbantartani sem.
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-07">
+## Az architektúra és a minőségi követelmények
 
-**Gyakori hiba.** A böngésző gombjának letiltását rendszerinvariánsnak tekinteni. A logikai rétegek száma és a telepített gépek száma két külön tervezési döntés.
+Az IEEE szerint az architektúra (architecture) a rendszer alapvető fogalmai vagy tulajdonságai a környezetében, amelyek az elemeiben, ezek kapcsolataiban, valamint a tervezés és a továbbfejlesztés elveiben testesülnek meg. Ralph Johnson és Martin Fowler tömörebben fogalmaz: azok a döntések, amelyeket bárcsak már a projekt elején jól eltalálnánk.
 
-</Block>
+Ebből két tulajdonság következik. Az architektúrát nehéz később megváltoztatni (nehéz, de nem lehetetlen), és meghatározza a rendszer sok minőségi képességét (az angol *-ility* végű tulajdonságokat: scalability, availability, maintainability). Hosszú életű rendszereknél, ahol jelentősen változik a környezet vagy a terhelés, az architektúra alakítása folyamatos feladat. A legtöbb nagy webes rendszer (például az Amazon vagy a Netflix) egyetlen nagy komponensként indult, és a növekvő terhelés miatt fokozatosan alakult át kisebb, egymástól függetlenül skálázható és változtatható komponensekké.
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-08">
+### Architekturális döntések
 
-**Rövid vizsgaválasz.** Add meg a felelősséget, interfészt, függőséget és a választás minőségi hatását. A részletes tervben állíts ellenőrizhető szerződést a kritikus művelethez.
+Az architekturális tervezés kreatív folyamat, amelyet a rendszer típusa, a tervező tapasztalata és a követelmények határoznak meg. A tervezőnek többek között ezekre a kérdésekre kell válaszolnia:
 
-</Block>
+- Van-e olyan általános alkalmazásarchitektúra, amely mintaként szolgálhat?
+- Hogyan oszlik el a rendszer a hardveren (processzorokon, gépeken)?
+- Milyen architekturális stílus vagy minta használható?
+- Mi az alapvető megközelítés a rendszer strukturálására?
+- Hogyan bontjuk a strukturális egységeket modulokra?
+- Milyen stratégiával vezéreljük az egységek működését?
+- Hogyan értékeljük a tervet, és hogyan dokumentáljuk az architektúrát?
 
-<Block id="szoftvertechnologia-tervezes-jegyzet-bekezdes-09">
+Az architekturális döntés (architectural decision) tehát a rendszer fő részeinek felelősségét, kapcsolatát vagy együttműködését meghatározó döntés, amely sok későbbi részletmegoldásra kihat. A rendszertervezés során mindig meg kell vizsgálni, milyen architekturális stílusok és minták alkalmazhatók.
 
-**Önellenőrzés.** A jogosultsági szabály heti gyakorisággal változik. Mi legyen a modulhatár? Megoldás. A szabály legyen külön, tesztelhető komponensben. A foglalási szolgáltatás stabil bemenetet és eredményt használhat akkor is, ha a szabály belső feltételei változnak.
+### Architektúra és nemfunkcionális követelmények
 
-</Block>
+A választott szerkezet nagymértékben a nemfunkcionális követelményektől függ, mert az architektúra határozza meg a teljesítményt, a hibatűrést, a rendelkezésre állást és a robusztusságot. Öt követelménytípushoz adható általános tervezési irány:
+
+| Kritikus követelmény | Architekturális irány |
+| --- | --- |
+| Teljesítmény (performance) | A kritikus műveletek kevés, nagyobb komponensbe kerüljenek, és ezek ugyanazon a gépen fussanak. Így csökken a komponensek közötti kommunikáció. |
+| Védettség (security) | Rétegzett szerkezet, ahol a legértékesebb erőforrások a legbelső rétegben vannak, és ott a legszigorúbb a hozzáférés-ellenőrzés. |
+| Biztonságosság (safety) | A biztonságkritikus műveletek egyetlen vagy kevés komponensben legyenek. Így egyszerűbb az ellenőrzésük, és olcsóbb a védelmi rendszer. |
+| Rendelkezésre állás (availability) | Redundáns komponensek, amelyek a rendszer leállítása nélkül cserélhetők és frissíthetők. |
+| Karbantarthatóság (maintainability) | Finom szemcsés, önálló, könnyen cserélhető komponensek. Az adatot előállító és felhasználó komponens legyen külön, a megosztott adatszerkezetek kerülendők. |
+
+A követelmények ütközhetnek. A teljesítmény nagy komponenseket kíván, a karbantarthatóság kicsiket. A biztonságosság kevés kritikus komponenst kíván, a rendelkezésre állás redundánsakat. Ilyenkor kompromisszum kell: például a rendszer egyes részei más stílust követnek, vagy a kritikus útvonalat optimalizálják, a többit a karbantarthatóságra tervezik. A minőségi követelményt mérhető alakban érdemes megfogalmazni: kiváltó esemény és környezet, érintett elem, elvárt válasz és mérhető eredmény (például „csúcsterhelésnél, 500 egyidejű felhasználónál a foglalási kérések 95%-a 1 másodpercen belül választ kap”).
+
+### Nézetek és dokumentálás
+
+Egyetlen ábra nem tudja a teljes architektúrát megmutatni. A tervezés során alapvetően a rendszer statikus (szerkezeti) és dinamikus (viselkedési) nézetét írjuk le. Elterjedt keret Kruchten 4+1 nézetmodellje:
+
+| Nézet | Mit mutat | Tipikus UML-ábra |
+| --- | --- | --- |
+| Logikai nézet | A rendszer fő absztrakciói objektumokként vagy osztályokként | Osztály-, csomagdiagram |
+| Folyamatnézet | A futás közben együttműködő folyamatok, a párhuzamosság és a kommunikáció | Szekvencia-, aktivitásdiagram |
+| Fejlesztési nézet | A szoftver bontása fejlesztési egységekre (komponensek, csomagok), ahogyan a csapatok dolgoznak rajta | Komponens-, csomagdiagram |
+| Fizikai nézet | A hardver és a szoftverkomponensek elosztása a csomópontokon | Telepítési (kihelyezési) diagram |
+| +1: forgatókönyvek | Használati esetek, amelyek összekötik és ellenőrzik a négy nézetet | Használatieset-diagram |
+
+<Callout kind="figure" title="Ábra helye: a 4+1 nézetmodell">
+
+Négy doboz egy négyzet sarkaiban (logikai, fejlesztési, folyamat-, fizikai nézet), középen a forgatókönyveket jelölő ötödik doboz, amely mind a négyhez kapcsolódik; minden doboz alatt a hozzá tartozó UML-ábratípus.
+
+</Callout>
+
+Az ISO/IEC/IEEE 15289 szabvány szerint a rendszerarchitektúra leírásának:
+
+- követhetőségi információt kell tartalmaznia a rendszerkövetelményekig,
+- rögzítenie kell, milyen elvek szerint bontottuk a rendszert elemekre (hardver, szoftver, működtetés), vagyis miért így bontottuk fel,
+- le kell írnia az elemek fontos tulajdonságait és kapcsolataikat,
+- igazolnia kell, hogy az architektúra szempontjából jelentős követelmények teljesülnek és elemekhez vannak rendelve.
+
+A döntések indoklásának egy elterjedt, könnyű formája az architektúra-döntési rekord (Architecture Decision Record, ADR). Egy ADR egyetlen döntést ír le néhány bekezdésben: cím, állapot (javasolt, elfogadott, felváltott), kontextus (milyen erők és követelmények hatottak), maga a döntés és a következmények (mit nyertünk, mit adtunk fel). Az ADR-ek a kóddal együtt a verziókezelőben élnek. A rendszertervezés dokumentumai is verziókövetés alá tartoznak, nem elég a legutolsó változatot megőrizni.
+
+### Tervezési nézetek UML-diagramokkal
+
+A rendszer architektúráját és komponenseit strukturális nézőpontból több UML-ábra írja le. A jelölések részletei az UML-ábratárban vannak, itt az ábrák tervezési szerepe a lényeg.
+
+| Ábra | Mit mutat | Tervezési kérdés |
+| --- | --- | --- |
+| Kontextusdiagram | A rendszert, a szomszédos rendszereket és a vele kapcsolatban álló szereplőket | Hol a rendszer határa, kivel kommunikál? |
+| Szakarchitektúra-diagram | A rendszer alrendszereit és azt, melyik szereplő melyik alrendszerrel áll közvetlen kapcsolatban | Milyen nagy szakmai egységekre bomlik a rendszer? |
+| Montázsdiagram (összetett struktúra) | Futás idejű részek konfigurációját csatlakozókkal (portokkal) és összekötőkkel | Hogyan kapcsolódnak a részek egy összetett elemen belül? |
+| Csomagdiagram | Elemek csoportosítását névterekbe, az importkapcsolatokat | Hogyan szervezzük a modellt és a kódot? |
+| Komponensdiagram | Cserélhető komponenseket nyújtott és igényelt interfészekkel | Mik a komponenshatárok és a szerződések? |
+| Telepítési (kihelyezési) diagram | Csomópontokat («device», «executionEnvironment») és a rájuk helyezett termékeket («artifact») | Melyik szoftverelem melyik hardveren vagy futási környezetben fut? |
+
+A kontextusdiagram a rendszert és környezetét strukturális oldalról mutatja meg. Rajta a rendszerek téglalapok, a személyek és csoportok pálcikafigurák, és látszik, mi tartozik a projekt hatókörébe.
+
+<Callout kind="figure" title="Ábra helye: a TicketFirst rendszer kontextusdiagramja">
+
+A középen álló TicketFirst rendszer téglalapja, körülötte a BestParts partneradatbázis-rendszer és a szereplők (Személyzet, Partner szervezőiroda, Néző/Vásárló, Bónuszpartner), mindegyik vonallal kötve a rendszerhez.
+
+</Callout>
+
+Az UML-ben a komponens egységbezárt, önálló, teljes és ezért cserélhető egység, amely függetlenül működtethető, telepíthető és más komponensekkel összekapcsolható. Ahhoz, hogy cserélhető legyen, a kontextusát és az interakcióit teljesen meg kell határozni. Két egyenrangú komponenst a montázsösszekötő köt össze: egy nyújtott és egy igényelt interfész gömbcsukló-jelöléssel. A komponens és a saját részei közötti kapcsolat a delegáló összekötő, amely a külső hívásokat a feldolgozó részhez továbbítja.
+
+<Callout kind="figure" title="Ábra helye: egyenrangú komponensek összekötése nyújtott és igényelt interfésszel">
+
+Két komponens egymás mellett, a bal oldaliból egy félkör (igényelt interfész) indul, a jobb oldaliból egy kör (nyújtott interfész), köztük szaggatott «call» nyíl; alatta egy komponens belső részével és két «delegate» összekötővel.
+
+</Callout>
+
+A telepítési diagram a szoftver és a hardver összerendelését írja le. Ez a szoftver szerkezetét is meghatározza, hiszen egy adatbázis-kiszolgáló és egy alkalmazáskiszolgáló külön gépen is futhat, ami más kapcsolatokat kíván. A csomópontok (node) egymásba ágyazhatók: egy «device» csomópontban «executionEnvironment» futási környezet, abban «artifact» termékek, például fájlok, állományok vagy adatbázistáblák.
+
+<Callout kind="figure" title="Ábra helye: termékek elhelyezése egy csomóponton">
+
+Egy «device» Szerver csomópont, benne «executionEnvironment» Alkalmazásszerver, abban két «artifact» Személyiakta termék; mellette ugyanez listás jelöléssel, ahol a termékek nevei a futási környezet dobozába vannak írva.
+
+</Callout>
+
+## Architekturális stílusok
+
+Az architekturális stílus (architectural style) elem- és kapcsolattípusok specializációja, azokkal a kényszerekkel együtt, amelyek megmondják, hogyan használhatók. Bevált, gyakran alkalmazott szerkezet, amelyet az adott platformra és környezetre szabva valósítunk meg. Az architekturális minta a tervezési mintához hasonlóan épül fel, de nem osztályok és objektumok, hanem részek, csatlakozók és összekötők működnek benne együtt. A stílusok három nagy csoportja:
+
+- **általános struktúrák:** rétegek, csővezetékek és szűrők,
+- **elosztott rendszerek:** kliens–szerver, háromrétegű, mikroszolgáltatás,
+- **interaktív rendszerek:** Model–View–Controller (MVC).
+
+A döntések három kérdés köré szerveződnek: hogyan strukturáljuk a rendszert (rendszerstrukturálás), hogyan vezéreljük az alrendszereket (vezérlési modellek), és hogyan bontjuk az alrendszereket modulokra (moduláris felbontás).
+
+### Rendszerstrukturálás: tároló, kliens–szerver, rétegek
+
+**Tároló modell (repository).** Az alrendszerek egy közös, központi adattárban osztoznak, és egymással is ezen keresztül cserélnek adatot. Akkor előnyös, ha nagy mennyiségű adatot kell megosztani és hosszú ideig tárolni, például fejlesztőkörnyezetekben, CAD-rendszerekben vagy egy fordító szimbólumtáblájánál. Előnyei: az adat egy helyen van, a mentés, a biztonsági és a hozzáférés-kezelés központosítható, az új alrendszerek könnyen beköthetők, ha követik az adatmodellt. Hátrányai: minden alrendszernek ugyanazt az adatmodellt kell elfogadnia, ami kompromisszum; az adatmodell változtatása drága; a tároló szűk keresztmetszet és egyetlen hibapont lehet, elosztása nehéz.
+
+**Kliens–szerver modell.** A funkciók szolgáltatásokba szerveződnek, ezeket független szerverek nyújtják, a kliensek hálózaton keresztül veszik igénybe. A kliensnek ismernie kell a szerverek nevét és szolgáltatásait, a szervernek nem kell ismernie a klienseket. Előnyei: természetesen elosztott, az új szerver könnyen hozzáadható, a szerver frissítése a klienseket nem érinti, ha az interfész megmarad. Hátrányai: minden szerver egyetlen hibapont lehet, a teljesítmény a hálózattól függ, és ha a szerverek különböző adatmodellt használnak, az adatcsere nehézkes.
+
+A kliens lehet mobilalkalmazás (natív Android vagy iOS), webes frontend (HTML, CSS, JavaScript) vagy vastagkliens (natív asztali vagy többplatformos alkalmazás). A szerveroldal webkiszolgálóból, alkalmazáskiszolgálóból, adatbázisból és fájl- vagy objektumtárból állhat. A kliens és a szerver között internet vagy vállalati hálózat van. A felelősségek tipikusan három logikai rétegre oszlanak: megjelenítés, üzleti logika, adat. Ez a háromrétegű architektúra.
+
+<Callout kind="figure" title="Ábra helye: a kliens–szerver rendszerek alapelemei">
+
+Bal oldalon a kliensek (mobilalkalmazás, webes frontend, vastagkliens), középen a hálózat (internet, vállalati hálózat), jobb oldalon a szerveroldal (webkiszolgáló, alkalmazáskiszolgáló, adatbázis, fájl- és objektumtár), alul a megjelenítés, üzleti logika és adat réteg sávjai.
+
+</Callout>
+
+**Rétegzett modell (absztrakt gép modell).** A rendszer egymásra épülő rétegekből áll, mindegyik réteg szolgáltatásokat nyújt a felette lévőnek, és csak az alatta lévőt használja. Tipikus példa egy információs rendszer megjelenítési, üzleti logikai és adatelérési rétege, vagy a hálózati protokollkészletek. Előnyei: inkrementális fejlesztést tesz lehetővé, egy réteg lecserélhető, amíg az interfésze megmarad, és a védettség rétegenként szervezhető. Hátrányai: a szerkezet néha mesterkélt (egy felső rétegnek közvetlenül alacsonyabb szintű szolgáltatás kellene), és a rétegeken átmenő hívások rontják a teljesítményt. A logikai rétegek száma és a telepített gépek száma két külön döntés: háromrétegű logikai szerkezet futhat egyetlen gépen is.
+
+<Callout kind="figure" title="Ábra helye: tároló, kliens–szerver és rétegzett szerkezet egymás mellett">
+
+Három kis ábra: középen egy közös adattár körül elhelyezett alrendszerek, kliensek nyilakkal hálózaton át szerverek felé, és egymásra rakott rétegek lefelé mutató függőségi nyilakkal.
+
+</Callout>
+
+### Vezérlési modellek
+
+A strukturális modellek nem mondják meg, hogyan irányítjuk az alrendszereket. Két alapvető vezérlési modell különböztethető meg:
+
+- **Centralizált vezérlés:** egy alrendszer felelős a többi indításáért és leállításáért.
+  - *Hívás–visszatérés modell:* felülről lefelé haladó alprogramhívások, a vezérlés a hívási hierarchia tetejéről indul. Szekvenciális rendszerekre alkalmas.
+  - *Menedzsermodell:* egy kitüntetett rendszerkomponens indítja, leállítja és koordinálja a többi folyamatot. Párhuzamos rendszerekre is alkalmas.
+- **Eseményvezérelt vezérlés:** a vezérlést külső események irányítják, nincs kitüntetett vezérlő.
+  - *Szórásos (broadcast) modell:* az esemény elvben minden alrendszerhez eljut; az alrendszerek feliratkoznak az őket érdeklő eseményekre, és egy eseménykezelő továbbítja azokat. A küldő nem tudja, ki kezeli az eseményt.
+  - *Megszakításvezérelt modell:* valós idejű rendszerekben a külső megszakításokat egy megszakításkezelő fogadja és továbbítja a feldolgozó komponensnek. Gyors válaszidőt ad, de bonyolult programozni és ellenőrizni.
+
+### Moduláris felbontás
+
+Az alrendszerek modulokra bontásának két fő módja:
+
+- **Objektumorientált felbontás:** lazán csatolt objektumok jól definiált interfészekkel, amelyek egymás szolgáltatásait hívják. Az objektumok laza csatolása miatt a megvalósítás könnyen módosítható, és az objektumok gyakran a valós világ entitásait képezik le. Hátránya, hogy a szolgáltatás használójának ismernie kell a hívott objektum nevét és interfészét, és az összetett entitások objektumként nehezen ábrázolhatók.
+- **Funkcióorientált csővezeték (pipeline, adatfolyam-modell):** a bemenetet funkcionális transzformációk (szűrők) sorban alakítják kimenetté, az adat csöveken áramlik az egyikből a másikba. Jól illik kötegelt feldolgozáshoz és adatfeldolgozó rendszerekhez (például a fordítóprogram lexikális elemzés, szintaktikus elemzés, kódgenerálás lépései). Előnyei: a transzformációk újrafelhasználhatók, a működés könnyen érthető, új transzformáció könnyen hozzáadható, és párhuzamosan is futtatható. Hátrányai: a transzformációknak közös adatformátumban kell megegyezniük, és az interaktív, eseményvezérelt rendszerekhez rosszul illik.
+
+<Callout kind="figure" title="Ábra helye: csővezeték és szűrők">
+
+Balról jobbra négy szűrődoboz (beolvasás, ellenőrzés, átalakítás, kiírás), köztük csöveket jelölő nyilak, amelyeken az adat egyik szűrőből a következőbe áramlik.
+
+</Callout>
+
+### Stílusok összevetése
+
+A Szoftvertechnikák tárgy részletesen kidolgozza a Dokumentum–Nézet és a csővezeték stílus megvalósítását. Itt a stílusok döntési szempontként szerepelnek: mikor érdemes melyiket választani, és mibe kerül.
+
+| Stílus | Elemek és kapcsolatok | Mikor előnyös | Fő ára, kockázata |
+| --- | --- | --- | --- |
+| Rétegzett | Egymásra épülő rétegek, mindegyik csak az alatta lévőt hívja | Elkülöníthető absztrakciós szintek, cserélhető rétegek, rétegenkénti védelem | Rétegeken átmenő hívások költsége, mesterkélt határok |
+| Kliens–szerver | Szolgáltatást nyújtó szerverek, igénybe vevő kliensek, hálózat | Központi adat és logika sok, különféle klienssel | A szerver szűk keresztmetszet és hibapont, hálózati függés |
+| Tároló (repository) | Közös központi adattár, köré szervezett alrendszerek | Nagy, hosszan élő, megosztott adatmennyiség | Közös adatmodell kényszere, nehéz elosztás, szűk keresztmetszet |
+| Csővezeték és szűrő | Egymás után kötött transzformációk, adatfolyam | Kötegelt adatfeldolgozás, átalakítási lánc, párhuzamos szűrők | Közös adatformátum, interaktív működéshez rossz |
+| MVC | Modell (adat és üzleti logika), nézet (megjelenítés), vezérlő (felhasználói bemenet) | Interaktív rendszerek, ugyanannak az adatnak több nézete | Több osztály, egyszerű felületen túlzott |
+| Eseményvezérelt | Eseményforrások, eseménykezelők, közvetítő | Laza csatolás, aszinkron reakció, új feldolgozó könnyen beköthető | Nehezen követhető vezérlési folyam, nehéz tesztelni |
+| Mikroszolgáltatás | Önálló, külön telepíthető szolgáltatások saját adattal, hálózati API | Független skálázás, független csapatok és kiadások | Elosztott rendszer bonyolultsága, adatkonzisztencia, üzemeltetési költség |
+
+A monolit és a mikroszolgáltatás-architektúra jól mutatja, hogy a választás helyzetfüggő, mindkettőnek van előnye és hátránya. Monolit esetben egy nagy alkalmazás van, és a különböző funkciók egy nagy, megosztott adatbázist használnak. Mikroszolgáltatás esetén az egyes üzleti funkciókat (rendelés, kedvezményszámítás, felhasználókezelés) külön, autonóm szolgáltatások valósítják meg, amelyek egymástól függetlenül fejleszthetők, telepíthetők és működtethetők. Hálózaton kommunikálnak, és jól definiált interfészük van (például OpenAPI-leírással). A rendszert ezért rendszeresen újra kell értékelni: ami egy kis csapatnak és kis terhelésnek megfelel, az a növekedéssel szűk keresztmetszetté válhat, és fordítva.
+
+<Callout kind="figure" title="Ábra helye: monolit és mikroszolgáltatás-architektúra">
+
+Bal oldalon egyetlen alkalmazásdoboz három funkcióval és alatta egy közös adatbázis három táblacsoporttal; jobb oldalon négy külön szolgáltatásdoboz, többségük saját adatbázissal, egy közös felületen át kiszolgálva a felhasználókat.
+
+</Callout>
+
+### Szakterület-specifikus architektúrák
+
+Egy alkalmazási területen gyakran visszatérő architektúrák alakulnak ki. Két fajtájuk van:
+
+- **Általános (generikus) modellek:** meglévő, valós rendszerekből alulról felfelé absztrahált szerkezetek, amelyek közvetlenül újrafelhasználhatók. Példa a fordítóprogramok modellje, amely csővezetéket (lexikális, szintaktikus, szemantikus elemzés, kódgenerálás) kombinál egy közös szimbólumtáblával és szintaxisfával mint tárolóval.
+- **Referenciamodellek:** felülről lefelé levezetett, idealizált architektúrák, amelyek egy terület fogalmait és kapcsolatait írják le. Nem közvetlenül megvalósítandók, hanem összehasonlítási alapként szolgálnak. Klasszikus példa az ISO OSI hétrétegű hálózati referenciamodellje.
+
+Gyakori alkalmazástípusok saját tipikus architektúrával: tranzakciófeldolgozó rendszerek (például banki vagy foglalási rendszerek), információs és erőforrás-kezelő rendszerek (rétegzett felépítés), eseményfeldolgozó rendszerek, nyelvfeldolgozó rendszerek (fordítók, értelmezők).
+
+<ExamExample title="Stílusválasztás minőségi követelményekhez">
+
+Válassz architekturális stílust a következő három rendszerhez, és indokold a minőségi követelmények alapján!
+
+1. Egy egyetemi tanulmányi rendszer: sok ezer hallgató böngészőből és mobilról éri el, az adatok központiak, a karbantarthatóság és a hozzáférés-védelem kiemelt.
+2. Egy éjszakai számlázó modul: nyers forgalmi rekordokat olvas fájlból, ellenőrzi, díjazza, összesíti és PDF-számlát készít. Gyakran kell új díjazási lépést beiktatni.
+3. Egy webáruház, ahol a termékkereső terhelése karácsonykor a tízszeresére nő, míg a többi funkcióé alig változik, és a keresőt külön csapat fejleszti hetente többször.
+
+<Reveal title="Megoldás">
+
+1. **Kliens–szerver, a szerveroldalon háromrétegű (rétegzett) szerkezet.** A központi adat és a sokféle kliens a kliens–szerver modellt indokolja. A megjelenítés, az üzleti logika és az adatelérés rétegekre bontása a karbantarthatóságot szolgálja (a réteg az interfésze mögött cserélhető), a védelmet pedig rétegenként, a legszigorúbban az adatrétegnél lehet érvényesíteni. Ára a rétegeken átmenő hívások többletköltsége.
+2. **Csővezeték és szűrő.** A feldolgozás kötegelt, lépések sorozata, az adat egy irányba áramlik. Új díjazási lépés új szűrőként illeszthető be a láncba a többi módosítása nélkül, a szűrők külön tesztelhetők. Ára, hogy a szűrőknek közös rekordformátumban kell megegyezniük.
+3. **Mikroszolgáltatások (legalább a kereső leválasztása).** A kereső külön szolgáltatásként a többitől függetlenül skálázható oldalra (több példány terheléselosztó mögött), és a csapata önállóan telepíthet. Ára az elosztott működés bonyolultsága: hálózati hibák, adatszinkronizáció a termékadatok és a keresőindex között, üzemeltetési költség. Egy kisebb rendszerben a jól modularizált monolit is jó válasz lehet, ha a skálázási igény nem különbözik ennyire.
+
+</Reveal>
+
+</ExamExample>
+
+## Elosztott rendszerek tervezési kihívásai
+
+Maarten van Steen meghatározása szerint az elosztott rendszer (distributed system) olyan hálózatba kapcsolt számítógépes rendszer, amelyben a folyamatok és az erőforrások kellő mértékben több számítógép között oszlanak meg. Leslie Lamport ironikus megfogalmazásában ez az a rendszer, amelyben egy olyan gép hibája, amelynek a létezéséről sem tudtunk, használhatatlanná teheti a saját gépünket. Az ilyen rendszer tervezése három okból nehéz: a működés konkurens, nincs globális kép (egyik csomópont sem látja egyszerre a teljes állapotot), és a komplexitás nagy.
+
+**Skálázhatóság.** Ha több erőforrást adunk a rendszerhez, arányosan nő-e a teljesítménye? A szűk keresztmetszet (bottleneck) az az elem, amely először telítődik. Két irány van:
+
+- **felfelé skálázás (scale up):** a meglévő kiszolgáló kap több erőforrást (memóriát, processzort),
+- **oldalra skálázás (scale out):** több párhuzamos kiszolgáló osztozik a feladaton, előttük terheléselosztó (load balancer) osztja szét a kéréseket.
+
+Oldalra skálázásnál kérdés, hol tároljuk az állapotot: ha a webkiszolgálók állapotmentesek, bármelyikük kiszolgálhat bármely kérést.
+
+<Callout kind="figure" title="Ábra helye: oldalra skálázás terheléselosztóval">
+
+Bal oldalon kliensek, középen egy terheléselosztó, amely több párhuzamos webkiszolgálóhoz továbbítja a kéréseket, jobb oldalon egy közös adatbázis, kérdőjellel az állapot tárolásánál.
+
+</Callout>
+
+**Hibatűrés.** Képes-e a rendszer szolgáltatást nyújtani hardver- vagy szoftverhiba esetén? Egy klasszikus megoldás az adatbázis replikálása: az adatokból több példány van, ezeket szinkronban tartjuk. Ha az elsődleges példány meghibásodik, ezt észlelni kell (hibadetektálás), majd át kell állni a másodlagos példányra. Jó esetben nem vész el adat, a kliensek csak annyit látnak, hogy egy kérés tovább tart, vagy újra kell próbálkozniuk.
+
+<Callout kind="figure" title="Ábra helye: hibatűrés replikált adatbázissal">
+
+Kliensek egy webkiszolgálóhoz kapcsolódnak, az egy elsődleges adatbázist használ, amelyből replikációs nyíl mutat a másodlagos adatbázisra; az elsődleges kiesésekor a webkiszolgáló a másodlagosra vált.
+
+</Callout>
+
+Egy összetett példa a pastebin.com-hoz hasonló szolgáltatás. A fő használati eset: a felhasználó megad egy hosszú szöveget, és kap hozzá egy generált linket. Az architektúra a fenti megoldásokat kombinálja: DNS és tartalomkézbesítő hálózat (CDN), terheléselosztó, több webkiszolgáló, külön író- és olvasó-API (az olvasás sokkal gyakoribb, ezért külön skálázható), memóriabeli gyorsítótár (cache) a gyakran olvasott szövegekhez, replikált SQL-adatbázisok (egy író főpéldány és olvasó replikák), objektumtár a szövegeknek, és külön analitikai komponens.
+
+<Callout kind="figure" title="Ábra helye: pastebin-szerű szolgáltatás architektúrája">
+
+Felülről lefelé: kliens, DNS és CDN, terheléselosztó, webkiszolgálók, majd Write API, Read API és Analytics, alattuk memóriagyorsítótár, végül író főadatbázis, olvasó replikák, analitikai adatbázis és objektumtár; kiemelve a terheléselosztó, a gyorsítótár és a replikált adatbázisok.
+
+</Callout>
+
+Jó architektúra tervezéséhez ezeken az alapokon túl elméleti ismeretek (teljesítményelemzés, hibatűrésre tervezés, konzisztenciamodellek), platformismeret (relációs, NoSQL- és gráfadatbázisok, felhőinfrastruktúra, üzenetsorok, konténerizáció) és sok év tapasztalat kell jó és rossz rendszerekről.
+
+## Komponens, interfész és szerződés
+
+A komponens a rendszer cserélhető építőeleme, amely szolgáltatásait interfészeken keresztül nyújtja. Az interfész (interface) azoknak a műveleteknek a nyilvános leírása, amelyeket egy komponens vagy osztály nyújt (nyújtott interfész), illetve amelyeket a működéséhez másoktól igényel (igényelt interfész). Az interfész a modulhatár: ami mögötte van, az információrejtés szerint szabadon változhat.
+
+Egy interfész szignatúrája (név, paraméterek, típusok) még nem mondja meg, mit csinál a művelet. Ezt a szerződés (contract) rögzíti, Bertrand Meyer szerződésalapú tervezése (Design by Contract) szerint három elemmel:
+
+- **Előfeltétel (precondition):** a hívás előtt teljesülő feltétel, amelynek biztosítása a hívó kötelessége. Ha nem teljesül, a hívó hibázott, a hívott semmit nem garantál.
+- **Utófeltétel (postcondition):** a művelet befejezése után teljesülő feltétel, amelyet a hívott garantál, ha az előfeltétel teljesült.
+- **Invariáns (invariant):** az objektum vagy rendszer minden érvényes, külső hívó által megfigyelhető állapotában igaz feltétel. Minden művelet előtt és után is teljesül.
+
+A szerződés a felelősséget is kiosztja. Ami előfeltétel, azt a hívott nem ellenőrzi újra kötelezően, ami utófeltétel, arra a hívó építhet. A Liskov-féle helyettesítési elv ebben a nyelvben fogalmazható meg pontosan: a leszármazott előfeltételt nem szigoríthat, utófeltételt nem gyengíthet, és az ős invariánsát meg kell őriznie.
+
+A .NET keretrendszer tervezési irányelvei a szerződésszegés jelzésére konkrét szabályokat adnak: a végrehajtási hibát kivétel dobásával kell jelezni; rossz argumentumra `ArgumentException` vagy annak egy leszármazottja a megfelelő kivétel; a kivétel ne a normál vezérlési folyam része legyen, ezért érdemes a hívónak módot adni arra, hogy a hívás előtt ellenőrizhesse az előfeltételt.
+
+### Műveleti szerződés: a foglalási példa
+
+Egy eszközkölcsönző rendszerben a hallgatók eszközöket foglalhatnak. Két üzleti szabály adja a példa magját: egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozhat, és a foglalási idő egész nap (1–3 nap bárkinek, 4–7 nap csak hosszabbítási jogosultsággal, 7 nap fölött soha). A komponensek felelőssége:
+
+- A **felület** kezeli a bemenet formátumát és az eredmény megjelenítését.
+- A **FoglalásiSzolgáltatás** egyetlen műveletként koordinálja az üzleti ellenőrzést és a mentést.
+- A **JogosultságSzabály** ellenőrzi a foglalási időre és a fiók állapotára vonatkozó feltételeket.
+- Az **EszközTároló** atomi foglalási műveletet biztosít: a foglalható állapot ellenőrzése és az aktív foglalás létrehozása egy egységben történik.
+
+A `foglal(hallgató, eszköz, napok)` művelet szerződése:
+
+| Elem | Tartalom |
+| --- | --- |
+| Előfeltétel | A hallgató és az eszköz azonosítható (létező azonosító), a napok száma egész. |
+| Utófeltétel, siker | Pontosan egy új, tárolt aktív foglalás jön létre, a művelet ennek azonosítóját adja vissza. |
+| Utófeltétel, elutasítás | Szabályhiba (például 8 nap, inaktív fiók) vagy ütközés esetén típusos elutasítás jön vissza, és nem jön létre aktív foglalás. |
+| Invariáns | Egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozik. |
+
+Tervezési döntés, mi kerül az előfeltételbe és mi a kezelt elutasításba. A létező azonosító előfeltétel: megsértése programozási hiba a hívó oldalán. A túl hosszú foglalás vagy a foglalt eszköz viszont várható üzleti helyzet, ezért az utófeltétel része, a hívók számára értelmezhető, típusos eredménnyel. A részletes tervnek a mentés részleges hibáinak kezelését is rögzítenie kell.
+
+A szerződés Java-interfészként, dokumentációs megjegyzésben is rögzíthető. Az elutasítás külön kivételtípus, amely megmondja az okát:
+
+```java
+public interface FoglalasiSzolgaltatas {
+
+    /**
+     * Aktív foglalást hoz létre az eszközre.
+     *
+     * Előfeltétel: hallgato és eszkoz létező azonosító.
+     * Utófeltétel (siker): pontosan egy új aktív foglalás jött létre,
+     *   a visszaadott azonosító erre mutat.
+     * Utófeltétel (elutasítás): FoglalasElutasitva kivétel az okkal
+     *   (SZABALYSERTES, UTKOZES); a tároló állapota nem változott.
+     * Invariáns: eszközönként legfeljebb egy aktív foglalás létezik.
+     */
+    FoglalasId foglal(HallgatoId hallgato, EszkozId eszkoz, int napok)
+            throws FoglalasElutasitva;
+}
+```
+
+<ExamExample title="Két hallgató egyszerre foglal">
+
+Két hallgató egyszerre lát egy eszközt szabadnak. Mindkét kliens külön „szabad-e?” kérést küld, mindkettő „igen” választ kap, majd mindkettő elküldi a foglalást. Mutasd meg, mi történhet, és adj javított tervet!
+
+<Reveal title="Megoldás">
+
+A sorrend: A olvas, B olvas, majd A és B külön-külön ment. Ha a két mentés között nincs közös védelem, két aktív foglalás keletkezik ugyanarra az eszközre, és sérül az invariáns. A külön „szabad-e?” lekérdezés és a mentés között bármi történhet, ezért a lekérdezés eredménye csak tájékoztató.
+
+Javítás: az invariánst a szerveroldali tárolási művelet védje. Az ellenőrzés és a létrehozás egy atomi lépés legyen (tranzakció megfelelő zárolással, vagy adatbázis-kényszer, például egyedi index az eszköz aktív foglalásaira). A két tranzakció közül csak az egyik foglalhatja le az eszközt, a másik üzleti ütközést kap típusos elutasításként. A plusz szinkronizáció ütközéskor késleltetést okozhat, ezért a terheléses tesztben azonos eszközre irányuló párhuzamos kéréseket is mérni kell.
+
+Gyakori hiba a böngészőben letiltott gombot vagy a kliensoldali ellenőrzést rendszerinvariánsnak tekinteni: a kliens megkerülhető, és két kliens egymásról nem tud.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Állapot egy elutasítás után">
+
+A műveleti szerződés szerint ütközéskor a kérés típusos elutasítást kap. Ha egy eszközt már sikerült lefoglalni, mi marad a tárolóban a versengő kérés elutasítása után?
+
+<Reveal title="Megoldás">
+
+A korábban sikeres foglalás aktív marad, az elutasított kéréshez nem jön létre második aktív foglalás. Az elutasítási utófeltétel éppen azt garantálja, hogy a tároló állapota nem változik, így az invariáns a hiba után is fennáll.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Modulhatár egy gyakran változó szabályhoz">
+
+A foglalási jogosultsági szabály (hány napra, milyen fióknak) szinte hetente változik. Hol legyen a modulhatár, és miért?
+
+<Reveal title="Megoldás">
+
+A szabály kerüljön külön, önállóan tesztelhető komponensbe (JogosultságSzabály) egy stabil interfész mögé, például „engedélyezett-e ez a kérés, és ha nem, miért”. A FoglalásiSzolgáltatás csak ezt az interfészt ismeri, így stabil bemenettel és eredménnyel dolgozhat akkor is, ha a szabály belső feltételei változnak. Ez az információrejtés: a változékony döntés egy modulba kerül, és a változás nem terjed tovább. A szabály egységtesztjei a határértékeken (3, 4, 7, 8 nap) ellenőrzik az új változatot.
+
+</Reveal>
+
+</ExamExample>
+
+## Részletes tervezés
+
+A részletes (modul- vagy unitszintű) terv egy komponens belsejét írja le: az osztályok felelősségét és együttműködését, az adatszerkezeteket és algoritmusokat, a műveletek szerződéseit, a belső működést (például állapotgéppel vagy adatfolyammal), valamint a hibakezelést. A részletesség a környezettől függ:
+
+- **Nagyvállalati vagy kritikus rendszerek:** minden fontosabb komponenshez, modulhoz terv készül; kiemelten az interfészek és az adatok definíciója, a belső működés megadása (állapotgép, adatfolyam).
+- **Agilis fejlesztés:** kevesebb előzetes tervezés, gyakran kollaboratív folyamat (közös ötletelés), a mindennapos munka része. A tervezési dokumentumokkal azonban agilis projektben is foglalkozni kell, a szoftvertervezés és a projekttervezés pedig nem válik élesen el egymástól.
+- **Ágensalapú fejlesztés:** az MI-ágensekkel végzett fejlesztésben a tervezési dokumentumok várhatóan hangsúlyosabbak lesznek, az emberi hozzáadott érték a tervben és a céges vagy projektszintű jó gyakorlatokban jelenik meg.
+
+Az ISO/IEC/IEEE 15289 szerint a szoftverterv leírása a rendszerek, alrendszerek, szoftverelemek jellemzőit és interfészeit tartalmazza:
+
+- a külső interfészek, szoftverkomponensek és -egységek azonosítását,
+- a szoftverkövetelmények komponensekhez rendelését,
+- az egymással adatot, utasítást vagy információt cserélő elemek leírását,
+- a végrehajtás koncepcióját, az adat- és vezérlési folyammal együtt,
+- a biztonsági szempontokat, az újrafelhasznált elemeket és a hibakezelést,
+- valamint követhetőségi információt az architektúra-komponensekig és a szoftverkövetelményekig, a protokollok specifikációját és a szoftver tervezési egységekre bontását.
+
+Az osztályszintű felelősségkiosztás vezérelve az egyetlen felelősség elve és az erős kohézió: minden osztálynak legyen egy jól megnevezhető feladata, és azok az adatok kerüljenek bele, amelyeken ez a feladat dolgozik. A tervezés során sem az osztálymodell, sem a szekvenciadiagram nem kötelező, és az UML sem az egyetlen lehetőség a viselkedés modellezésére: az eszközt a cél és a közönség határozza meg.
+
+A tervezési minta (design pattern) gyakori megoldás egy gyakori problémára egy adott helyzetben. Példa a gyártófüggvény (Factory Method) létrehozási minta: ha a leszármazottaknak kell eldönteniük, milyen objektumot hozzanak létre, erre egy külön, felüldefiniálható metódus szolgál. A megfigyelő (Observer) minta egy alanyhoz több megfigyelőt kapcsol, és az alany állapotváltozásáról mindegyiket értesíti, így nem kell páronként kapcsolatot kiépíteni. A minták részletes tárgyalása a Szoftvertechnikák tárgyhoz tartozik.
+
+## Jó minőségű forráskód
+
+A terv végül forráskódban valósul meg, ezért a kód minősége a tervezés folytatása. A jó forráskód négy, egymásra épülő tulajdonsága és ellenőrzésük módja:
+
+| Tulajdonság | Jelentése | Mi segíti, mi ellenőrzi |
+| --- | --- | --- |
+| Szintaktikailag helyes | Lefordul, értelmezhető | Fordítóprogram |
+| Jó minőségű | Olvasható, újrafelhasználható, karbantartható | Kódolási irányelvek |
+| Hibáktól mentes | Nincs benne futási hiba, erőforrás-szivárgás, null-hivatkozás | Statikus elemzés, tesztelés |
+| Specifikációnak megfelelő | Azt csinálja, amit a követelmény előír | Kódátvizsgálás, tesztelés |
+
+A kódot egyvalaki megírja, de később sokan olvassák. Egy szoftverprojektben nagyságrendekkel több idő megy el a kód olvasására és megértésére, mint a megírására, ezért a kód érthetőségére érdemes optimalizálni. Ez az MI-ágensekkel segített fejlesztésben is érvényes: az ágens is sok kódot „olvas”, mielőtt ír, a költséget a bemeneti tokenek uralják, és a jelenlegi modellek azokkal a kódbázisokkal dolgoznak hatékonyan, amelyekkel egy ember is tudna (jól modularizált, irányelveket betartó kód). Ha a minőségi szempontokat külső eszközzel ellenőriztetjük, és az eredményt visszacsatoljuk az ágensnek, fokozatosan jobb kódot generál. Incidens (leállás, biztonsági probléma) vagy külső audit esetén pedig a kódot továbbra is meg kell érteni.
+
+Mitől lesz egy forráskód jól érthető? Három szempontcsoport:
+
+- **Alapok:** egységes formázás, érthető nevek, hasznos megjegyzések, kezelhető méret és komplexitás.
+- **Illeszkedés:** a kód a programozási nyelv és platform bevett stílusát és mintáit követi. A Java és a C# hasonló nyelv, de Javában a metódusnév kisbetűvel kezdődik, C#-ban nagybetűvel, és C#-ban a kapcsos zárójel új sorba kerül. A másik nyelv konvencióival írt kód a nyelvet ismerőknek nehezen olvasható, és ez a nyelvi szerkezetekre (például a kivételkezelés módjára) is igaz.
+- **Szakterület:** a kód a szakterület üzleti fogalmait használja, és egy részen belül nem keveri a technológiai és az üzleti funkciókat.
+
+Az előadás motiváló példája egy rövid árazó metódus, amely szinte minden alapszabályt megsért. A nevek semmitmondók (`Calc`, `p`) vagy nem követik a konvenciót (a `FINALPRICE` lokális változó csupa nagybetűs, a metódusnév nagybetűvel kezdődik). A `customerType` egy mágikus egész szám, a kedvezmények és határok beégetett literálok, a formázás következetlen, és a metódus az árszámítás mellett a konzolra is ír.
+
+```java
+public double Calc (int customerType,double p,int items){
+double FINALPRICE=p*items;
+if(customerType==1){FINALPRICE=FINALPRICE*0.9;}
+else if(customerType==2){FINALPRICE=FINALPRICE*0.85;}
+if(items>10) FINALPRICE=FINALPRICE-25;
+if(FINALPRICE<0){FINALPRICE=0;}
+System.out.println("Customer type: "+customerType);
+System.out.println("FINAL PRICE = "+FINALPRICE+" EUR");
+return Math.round(FINALPRICE*100)/100.0;
+}
+```
+
+A javított változatban a vevőtípus felsorolt típus, amely a saját kedvezményét is tudja, így új típushoz nem kell elágazást bővíteni. A beégetett számok nevesített konstansok, a kerekítés külön, beszédes nevű metódus. A kiírás kikerült: a megjelenítés a hívó dolga, a metódus csak számol. Pénzösszegekhez éles rendszerben `double` helyett `BigDecimal` való, mert a bináris lebegőpontos ábrázolás kerekítési hibát okoz.
+
+```java
+enum CustomerType {
+    STANDARD(0.00), REGULAR(0.10), PREMIUM(0.15);
+
+    final double discountRate;
+
+    CustomerType(double discountRate) {
+        this.discountRate = discountRate;
+    }
+}
+
+private static final int BULK_ORDER_THRESHOLD = 10;
+private static final double BULK_DISCOUNT_EUR = 25.0;
+
+public double calculateFinalPrice(CustomerType customerType, double unitPrice, int quantity) {
+    double price = unitPrice * quantity * (1 - customerType.discountRate);
+    if (quantity > BULK_ORDER_THRESHOLD) {
+        price -= BULK_DISCOUNT_EUR;
+    }
+    return roundToCents(Math.max(price, 0));
+}
+
+private static double roundToCents(double amount) {
+    return Math.round(amount * 100) / 100.0;
+}
+```
+
+### Elnevezés és méret
+
+A név a legolcsóbb dokumentáció. A jó név kimondja a szándékot (mit jelent, mire való), a szakterület szókincsét használja, és követi a nyelv konvencióját (Javában `lowerCamelCase` a változó- és metódusnév, `UpperCamelCase` az osztálynév, csupa nagybetű a konstans). A rövidítés, az egybetűs név (a ciklusváltozón kívül) és a típusra utaló előtag nehezíti a megértést.
+
+A rossz változatban a nevekből semmi nem derül ki: mi a `d`, mit tartalmaz a lista, mit jelent a 4-es érték.
+
+```java
+int d;
+List<int[]> theList;
+
+List<int[]> getThem() {
+    List<int[]> list1 = new ArrayList<>();
+    for (int[] x : theList)
+        if (x[0] == 4) list1.add(x);
+    return list1;
+}
+```
+
+A javított változat ugyanazt csinálja, de a nevek elmondják, hogy egy aknakereső tábla megjelölt mezőit gyűjti. A tömb helyett saját típus és beszédes lekérdező metódus szerepel.
+
+```java
+int elapsedTimeInDays;
+List<Cell> gameBoard;
+
+List<Cell> getFlaggedCells() {
+    List<Cell> flaggedCells = new ArrayList<>();
+    for (Cell cell : gameBoard) {
+        if (cell.isFlagged()) {
+            flaggedCells.add(cell);
+        }
+    }
+    return flaggedCells;
+}
+```
+
+A függvény legyen rövid, és egyetlen dolgot csináljon, egy absztrakciós szinten. Ha egy metódus részeit megjegyzéssel kell elválasztani („adatok beolvasása”, „számítás”, „kiírás”), azok külön metódusok akarnak lenni. A paraméterek száma is legyen kevés: sok paraméter gyakran azt jelzi, hogy összetartozó adatok külön objektumba kívánkoznak. A méretet és a komplexitást (például a ciklomatikus számot) statikus elemző eszközök mérik és jelzik.
+
+### Megjegyzések
+
+A jó megjegyzés azt mondja el, amit a kód nem tud: miért döntöttünk így, milyen külső kényszer vagy nem nyilvánvaló következmény áll a háttérben. A kódot ismétlő megjegyzés fölösleges, és idővel elavul, mert a kódot módosítják, a megjegyzést nem. Ha egy kifejezést magyarázni kell, gyakran jobb beszédes nevű metódusba kiemelni.
+
+A rossz változatban az első megjegyzés a kódot ismétli, a második egy rejtélyes feltételt próbál menteni, a harmadik egy kikommentezett, halott kódrészlet.
+
+```java
+// i növelése eggyel
+i++;
+
+// ellenőrzi, hogy a felhasználó hosszabb kölcsönzésre jogosult-e
+if (u.t == 3 && u.a && !u.s) {
+    allowLongLoan();
+}
+
+// oldCalculate(u);
+```
+
+A javított változatban a feltétel neve önmagát magyarázza, a megmaradt megjegyzés pedig egy kódból ki nem olvasható okot rögzít. A halott kód törlődött: a verziókezelő úgyis megőrzi.
+
+```java
+i++;
+
+if (user.isEligibleForExtendedLoan()) {
+    allowLongLoan();
+}
+
+// A partner API 3 másodperc után bontja a kapcsolatot,
+// ezért 2,5 másodpercnél hamarabb újrapróbálkozunk.
+private static final Duration RETRY_TIMEOUT = Duration.ofMillis(2500);
+```
+
+A követelmények a kódban is visszakereshetők legyenek: ennek egyik módja, hogy a vonatkozó követelmény azonosítója megjegyzésként szerepel a kódrészletnél. Agilis környezetben is kell megjegyzés, csak a „miért”-re szorítkozik.
+
+### Hibakezelés
+
+A hibakezelés a szerződés folytatása: ha a művelet nem tudja teljesíteni az utófeltételét, ezt egyértelműen jeleznie kell. Alapszabályok: a hibát ne nyeljük el csendben; a lehető legszűkebb kivételtípust kapjuk el; az új kivételbe csomagoljuk az eredetit, hogy az ok ne vesszen el; a kivétel ne a normál vezérlés eszköze legyen; és a megnyitott erőforrást minden ágon zárjuk le.
+
+A rossz változat minden kivételt elkap és eldob, így egy hiányzó fájl és egy programozási hiba egyformán észrevétlen marad, a program pedig üres konfigurációval fut tovább.
+
+```java
+Config config = null;
+try {
+    config = loadConfig(path);
+} catch (Exception e) {
+    // nem történhet meg
+}
+startServer(config);
+```
+
+A javított változat csak a várt hibát kezeli, értelmes üzenettel, az eredeti kivételt megőrizve továbbítja, a többi kivétel pedig a hívóig jut.
+
+```java
+Config config;
+try {
+    config = loadConfig(path);
+} catch (NoSuchFileException e) {
+    throw new ConfigurationException("Hiányzik a konfigurációs fájl: " + path, e);
+}
+startServer(config);
+```
+
+## Kódolási irányelvek
+
+A kódolási irányelvek (coding guidelines) ajánlásokat adó szabályhalmazok. Két fő témájuk a stílus (formázás, elnevezés, szerkezet) és a programozási tanácsok (nyelvi szerkezetek használata, architektúra). Három fő kategóriájuk van:
+
+| Kategória | Példa | Jellemzők |
+| --- | --- | --- |
+| Szakterület-specifikus | MISRA C (autóipar), vasúti, orvostechnikai szabványok | Cél a biztonság, megbízhatóság, hordozhatóság. A MISRA C 16 direktívából és 143 szabályból áll, ellenőrzésük eszközzel (például SonarQube, Coverity) történik. |
+| Platformspecifikus | .NET Framework Design Guidelines (C#), nyelvi stílusútmutatók | Keretrendszer- és API-fejlesztéshez: elnevezés, típusok és tagok tervezése, kiterjeszthetőség, kivételek. Fokozatok: „Do”, „Consider”, „Avoid”, „Do not”. Eszköz: StyleCop. |
+| Szervezetspecifikus | Google Java Style Guide, CERN | Egyértelmű, betartható szabályok: forrásfájl felépítése, formázás, elnevezés, programozási ajánlások, Javadoc. A Google-nál több tízezer mérnök, naponta több tízezer commit és több milliárd sor évtizedekig használt kód indokolja. |
+
+MISRA C-példák: az `&&` és `||` jobb oldali operandusának nem lehet mellékhatása; nem logikai értéket kifejezetten nullával kell összehasonlítani; az `if`, `else`, `while`, `do`, `for` törzsét mindig kapcsos zárójelbe kell tenni. A Google Java-útmutatóból: a lokális változók neve `lowerCamelCase`; az osztály tagjainak sorrendje legyen logikus, és a karbantartója tudja megindokolni; a `switch` minden ága vagy kilép (`break`, `continue`, `return`, kivétel), vagy megjegyzés jelzi, hogy a végrehajtás továbbfolyik a következő ágba.
+
+Az utolsó MISRA-szabály súlyát az Apple „goto fail” hibája mutatja. Az SSL-tanúsítvány ellenőrzésében egy véletlenül megduplázott sor maradt. A második `goto fail` már nem tartozik az `if`-hez, ezért mindig végrehajtódik, és a következő ellenőrzések (köztük az aláírás ellenőrzése) kimaradnak, miközben `err` értéke 0, vagyis „sikeres”.
+
+```c
+if ((err = SSLHashSHA1.update(&hashCtx, &signedParams)) != 0)
+    goto fail;
+    goto fail;
+if ((err = SSLHashSHA1.final(&hashCtx, &hashOut)) != 0)
+    goto fail;
+```
+
+A kötelező kapcsos zárójellel a duplikált sor az `if` blokkján belül maradt volna, és nem okozott volna hibát; a megfelelő formázási szabály és a nem elérhető kódra figyelmeztető fordító vagy statikus elemző is kiszűrte volna.
+
+```c
+if ((err = SSLHashSHA1.update(&hashCtx, &signedParams)) != 0) {
+    goto fail;
+}
+if ((err = SSLHashSHA1.final(&hashCtx, &hashOut)) != 0) {
+    goto fail;
+}
+```
+
+Az irányelveket eszközök tartatják be: számos fejlesztőkörnyezetben (például a Visual Studio Code formázójában) alapfunkció, vannak külső eszközök, és a legjobb, ha a fejlesztési folyamatba szorosan integrálva futnak. A cél, hogy minél kevesebb szabályra kelljen külön emlékezni. Mindig legyen egy egységes, közös irányelv, legalább egységes formázási szabályok, fájlba mentve és a verziókezelőbe feltöltve. A Google indoklása szerint a konzisztencia teszi lehetővé, hogy bármelyik mérnök gyorsan munkához lásson a kódbázis egy ismeretlen részén.
+
+Hogy melyik irányelvet válasszuk, azt legtöbbször a szakterület, a platform, a szervezet vagy a meglévő kódbázis már eldöntötte. Ha nem, gyakran nincs egyetlen legjobb választás, az irányelvek akár egymásnak is ellentmondhatnak, és kombinálhatók is. Kisebb cégnél vagy projektben a jó választás egy bevett, népszerű irányelv: a saját kitalálása újrafeltalálja a kereket, és megnehezíti az új fejlesztők beilleszkedését. Az agilis módszerek, köztük a Scrum, nem ellenzik a kódolási szabványokat, az XP kifejezetten előírja a közös kódolási szabványt.
+
+## Kódátvizsgálás
+
+A kódátvizsgálás (code review, kódfelülvizsgálat) manuális, emberek által végzett statikus ellenőrzési módszer: a forráskód olvasása, átnézése és elemzése, általában strukturált ellenőrző lista alapján. Az ad hoc tanácskéréstől a formális inspekcióig bármilyen formában használható. A felülvizsgálatok szintjei az informálistól a formálisig:
+
+| Szint | Jellemzője |
+| --- | --- |
+| Informális felülvizsgálat (informal review) | Más csapattagok vagy a csapatvezető végzik, kötött folyamat nélkül. |
+| Átvizsgálás (walkthrough) | Többnyire informális, a szerző vezeti, ő mutatja be a munkaterméket. |
+| Technikai felülvizsgálat (technical review) | Előkészített, dokumentált folyamat, szakértők bevonásával. |
+| Inspekció (inspection) | Formális, előkészített, dokumentált folyamat, külső szakértőkkel és moderátorral (például a Fagan-féle inspekció). |
+
+A kódátvizsgálás két fő fajtája:
+
+- **Formális vizsgálat (inspekció):** hatásos a hibák megtalálásában, de időigényes, fáradságos munka.
+- **Modern, pehelysúlyú kódátvizsgálás:** kevésbé formális, erős eszköztámogatással, gyakori, kis méretű változtatásokra, gyors visszajelzéssel. Az iparban elterjedt (Microsoft, Google, Facebook). A hibák megtalálásán túl tudástranszfert, csapatszellemet és alternatív megoldások megismerését is hozza. Az emberi oldal is számít: konstruktív hangnem, empátia.
+
+A modern kódátvizsgálás folyamata két szakaszból áll. A tervezés és előkészítés során a szerző leírja a változtatást, kiválasztják és értesítik a bírálókat. Az átvizsgálás során a bírálók átnézik a kódot, megjegyzésekben visszajelzést adnak és megvitatják a változtatást, végül döntenek: elfogadják (a változás bekerül), elutasítják (eldobják), vagy átdolgozást kérnek (a szerző módosít, és a kör újraindul). Tipikusan kevés (1–3) bíráló dolgozik, a visszajelzés nyílt forráskódú projektben napok, céges csapatban jobb esetben órák alatt érkezik, és a részletes leírású változtatás nagyobb eséllyel kap gyors választ.
+
+<Callout kind="figure" title="Ábra helye: a modern kódátvizsgálás folyamata">
+
+Bal oldalon a megváltozott kód, amelyből nyíl vezet a hat számozott lépéshez (előkészítés, bírálók kiválasztása, értesítése; kódellenőrzés, bírálói interakció, döntés), alul a három kimenet (átdolgozás, elutasítás, elfogadás), az átdolgozásból visszanyíl a kiinduló kódhoz.
+
+</Callout>
+
+Az ellenőrző lista a szempontok strukturált felsorolása, a kódolási irányelvekhez hasonló kategóriákkal: olvashatóság és karbantarthatóság, biztonság és sebezhetőség, teljesítmény, bevett programozási minták és gyakorlatok. Sokféle kész lista érhető el, de ami automatizálható (például a formázás), azt eszköz ellenőrizze: olyan kódot érdemes átolvastatni, amelyből az alapvető hibákat az eszközök már kiszűrték. Az eszközök a megjegyzéseket és párbeszédeket kódrészletekhez csatolják, és a fejlesztési folyamatba integrálódnak, például a GitHub pull requestjeinek átvizsgálásánál (megjegyzés, elfogadás, változtatás kérése).
+
+<Callout kind="figure" title="Ábra helye: a minőségbiztosító lépések a fejlesztési munkafolyamatban">
+
+A fejlesztő a funkció és a terv alapján dolgozik, nála kiemelve a kódolási szabályok és a statikus analízis; a verziókezelő rendszer felé küldött változtatást a kiemelt felülvizsgáló nézi át, utána a folytonos integrációs kiszolgáló teszteket futtat, végül éles környezet és felügyelet következik.
+
+</Callout>
+
+Az MI-ágensek nagyságrendekkel több kódot írnak, ami új kérdéseket vet fel. Át tudják-e az emberek ezt olvasni, van-e értelme a generált kód átvizsgálásának, végezheti-e egy másik MI adott szempontok (biztonság, teljesítmény) szerint, és akkor ki a felelős? Ha a csapattagok nem vizsgálják át egymás kódját, elvész a kódátvizsgálás több mellékhatása is (a kódbázis megismerése, mentorálás, a jó gyakorlatok terjedése). Ezeket más tevékenységek is pótolhatják: páros programozás, a specifikációk átvizsgálása, közös tervezési megbeszélések.
+
+## Statikus elemzés
+
+Az ellenőrzési módszerek két csoportja:
+
+| | Statikus | Dinamikus |
+| --- | --- | --- |
+| Mit ellenőriz | Bármilyen terméket (dokumentáció, modell, kód) | Végrehajtható terméket (kód, modell) |
+| Hogyan | Végrehajtás nélkül | Végrehajtva, futtatva |
+| Példa | Felülvizsgálat, statikus elemzés | Szimuláció, tesztelés |
+
+A statikus elemzés (static analysis) a program elemzése végrehajtás nélkül, általában automatizált eszközökkel, de tágabb értelemben a kézi átvizsgálás is beletartozik. Két fő fajtája:
+
+- **Mintázatalapú:** nagyrészt egyszerű statikus tulajdonságok ismert hibaminták alapján, például nem használt változó vagy figyelmen kívül hagyott visszatérési érték. Eszközök: SpotBugs, ErrorProne, SonarQube, Coverity.
+- **Interpretációalapú:** dinamikus tulajdonságok közelítése a program szemantikája alapján, például null-hivatkozás vagy túlindexelés. Eszközök: Infer, Polyspace.
+
+A következő metódus jól formázott, a nevei beszédesek, és van benne hibakezelés is, futás közben mégis két hibát rejt. A `BufferedReader` sosem záródik be (erőforrás-szivárgás), a `discount` pedig `null`, ha a termékkód nincs a táblában, és a kifejezés kicsomagolásakor `NullPointerException` keletkezik. Egy statikus elemző mindkettőt jelzi.
+
+```java
+public static double calcOrderTotal(Path orderFile) throws IOException {
+    BufferedReader reader = Files.newBufferedReader(orderFile);
+    String line = reader.readLine();
+    if (line == null) throw new IllegalArgumentException("File is empty");
+    String[] orderData = line.split(",");
+    if (orderData.length < 3)
+        throw new IllegalArgumentException("Invalid order format");
+    try {
+        double unitPrice = Double.parseDouble(orderData[1]);
+        int quantity = Integer.parseInt(orderData[2]);
+        Double discount = Map.of("VIP-100", 0.20).get(orderData[0]);
+        return unitPrice * quantity * (1 - discount);
+    } catch (NumberFormatException exception) {
+        throw new IllegalArgumentException("Invalid price ", exception);
+    }
+}
+```
+
+A javított változatban a try-with-resources szerkezet minden ágon lezárja az olvasót, a hiányzó kedvezmény alapértéke 0, és a kedvezménytábla nevesített konstans lett.
+
+```java
+private static final Map<String, Double> DISCOUNTS = Map.of("VIP-100", 0.20);
+
+public static double calcOrderTotal(Path orderFile) throws IOException {
+    try (BufferedReader reader = Files.newBufferedReader(orderFile)) {
+        String line = reader.readLine();
+        if (line == null) {
+            throw new IllegalArgumentException("File is empty");
+        }
+        String[] orderData = line.split(",");
+        if (orderData.length < 3) {
+            throw new IllegalArgumentException("Invalid order format");
+        }
+        try {
+            double unitPrice = Double.parseDouble(orderData[1]);
+            int quantity = Integer.parseInt(orderData[2]);
+            double discount = DISCOUNTS.getOrDefault(orderData[0], 0.0);
+            return unitPrice * quantity * (1 - discount);
+        } catch (NumberFormatException exception) {
+            throw new IllegalArgumentException("Invalid price", exception);
+        }
+    }
+}
+```
+
+A mintázatalapú eszközök módszere az absztrakt szintaxisfa (Abstract Syntax Tree, AST) építése. A forráskódból egy elemző (parser) fát épít, amely a legfontosabb információkat tárolja (milyen utasítások vannak, hogyan kapcsolódnak), majd gráfbejáró algoritmusokkal hibamintákat keres benne. Példa a Sonar S4973 szabálya: sztringeket és becsomagolt típusokat `equals()`-szal kell összehasonlítani. A fában ez egy `==` operátorú bináris művelet, amelynek mindkét operandusa `String` típusú változóhivatkozás.
+
+<Callout kind="figure" title="Ábra helye: hibaminta keresése az absztrakt szintaxisfában">
+
+Bal oldalon egy rövid kód, amelyben két String paramétert `==` operátor hasonlít össze; jobb oldalon a hozzá tartozó fa: egy BinaryOperation csomópont (operátor ==, típus boolean), alatta két VariableReference levél (x és y, típus String).
+
+</Callout>
+
+Néhány jellegzetes eszköz:
+
+- **ErrorProne (Java):** a Google belső fejlesztése, kiegészíthető szabályhalmazzal, Gradle-, Maven-, Eclipse- és IntelliJ-integrációval. Példák a hibatípusaira: tömbök összehasonlítása referencia szerint; a ciklusfeltételt a ciklustörzs sosem módosítja; a „méret nagyobb-egyenlő 0” összehasonlítás mindig igaz.
+- **SonarQube IDE-bővítmény:** fejlesztőkörnyezeten belül jelzi a találatot, a szabály részletes leírásával és példákkal.
+- **SonarQube Cloud:** kódminőség-menedzsment platform több mint 20 nyelvre. Vizsgálja a kódolási irányelveket, a kódduplikációt, a tesztlefedettséget, a kód komplexitását, a lehetséges hibákat és sebezhetőségeket, és becsli a javítás költségét. A találatoknak típusa (bug, vulnerability, code smell), súlyossága és becsült javítási ideje van. Követi a technikai adósságot (technical debt), vagyis a rossz minőségű kód kijavításának jövőbeli költségét, és historikus adatokon mutatja a változást. A minőségi kapu (quality gate) az elvárt minimális minőségi jellemzőket rögzíti, testreszabható, és megakadályozhatja egy pull request beolvasztását.
+
+A statikus elemzés hatékony használatának szabályai:
+
+- Legyen integrálva a build folyamatba (ellenőrzés commit előtt vagy után, jelentések, értesítés).
+- A projekt kezdetétől használjuk, mert a később egyszerre jelentkező sok probléma elriasztja a fejlesztőket.
+- Konfiguráljuk az eszközt: szűrés kategória és súlyosság szerint, kiegészítés saját szabályokkal.
+- Az eredményeket óvatosan kezeljük, mert hamis pozitív és hamis negatív találat is előfordulhat.
+
+| | Az eszköz szerint hibátlan | Az eszköz szerint hibás |
+| --- | --- | --- |
+| **A valóságban hibátlan** | Valódi negatív (TN) | Hamis pozitív (FP) |
+| **A valóságban hibás** | Hamis negatív (FN) | Valódi pozitív (TP) |
+
+Hamis negatív (false negative), ha az eszköz nem talál hibát, pedig van: ezért a találat hiánya nem jelenti, hogy a szoftver helyes. Hamis pozitív (false positive), ha a megtalált „hiba” nem okoz valódi hatást. Ilyenkor a szabály vagy az egyetlen előfordulás elnyomható, de ezt mindig meg kell indokolni.
+
+A statikus elemzés előnyei összefoglalva: a szoftver már akkor elemezhető, amikor még nem futtatható, vagy nincs hozzá bemenet; elkerüli a néha költséges végrehajtást; a nehezen észrevehető hibákat is megtalálja, ami tapasztalt programozóknak is hasznos; és automatizálható, a fejlesztési folyamatba integrálható. Hibamentes kód elvben írható, de drága: a NASA Space Shuttle kb. 500 000 soros szoftvere kb. 10 év alatt készült, kiadás után 0,11 hiba jutott 1000 sorra, az első missziókban egy sem, és soronként kb. 1000 dollárba került (1980-as árakon).
+
+## Code smell és refaktorálás
+
+A code smell (kódszag) a kód olyan felszíni tünete, amely mélyebb tervezési problémára utal. Nem hiba: a kód működik, de nehezen érthető, módosítható vagy bővíthető, és a következő változtatásnál nagyobb eséllyel csúszik be hiba. A SonarQube külön találattípusként kezeli, és a technikai adósság egyik fő forrásának tekinti. A gyakori code smellek és a tipikus refaktorálás, amely megszünteti őket:
+
+| Code smell | Tünete | Tipikus refaktorálás |
+| --- | --- | --- |
+| Duplikált kód | Ugyanaz a logika több helyen, kis eltérésekkel | Metódus kiemelése (Extract Method), közös ősbe emelés |
+| Hosszú metódus | Sok sor, megjegyzésekkel elválasztott szakaszok, több absztrakciós szint | Metódus kiemelése |
+| Nagy osztály (isteni osztály) | Sok mező és felelősség, gyenge kohézió | Osztály kiemelése (Extract Class) |
+| Hosszú paraméterlista | Négy-öt vagy több paraméter, gyakran együtt utazó értékek | Paraméterobjektum bevezetése |
+| Adatcsomók (data clumps) | Ugyanaz a néhány mező mindig együtt jelenik meg | Osztály kiemelése, értékobjektum |
+| Primitív megszállottság | Szakterületi fogalmak egész számként vagy sztringként (például vevőtípus 1, 2) | Érték cseréje objektumra vagy felsorolt típusra |
+| Típuskódra épülő `switch` | Ugyanaz az elágazás több helyen ismétlődik a típus szerint | Feltétel cseréje polimorfizmusra |
+| Irigy metódus (feature envy) | Egy metódus többet használja egy másik osztály adatait, mint a sajátjait | Metódus áthelyezése (Move Method) |
+| Sörétes sebészet (shotgun surgery) | Egy változás sok osztályban apró módosítást igényel | Metódusok és mezők egy helyre költöztetése |
+| Divergens változás | Egy osztályt sokféle, egymástól független okból kell módosítani | Osztály kiemelése felelősségenként |
+| Mágikus szám | Magyarázat nélküli literál a kódban | Nevesített konstans bevezetése |
+| Halott kód | Sosem hívott metódus, kikommentezett kódrészlet | Törlés (a verziókezelő megőrzi) |
+| Dezodor-megjegyzés | A megjegyzés rossz kódot magyaráz | Átnevezés, metódus kiemelése |
+
+A refaktorálás (refactoring) Martin Fowler meghatározása szerint fegyelmezett technika a meglévő kód átstrukturálására: a belső szerkezetet a kívülről látható viselkedés megváltoztatása nélkül alakítja át. Célja a karbantarthatóság, az olvashatóság, néha a teljesítmény javítása és a későbbi kiterjeszthetőség előkészítése. Nem külön projektfázis, hanem a kódolás során folyamatosan végzett tevékenység: agilis fejlesztésben a kódminőség növelésének fő eszköze. A refaktorálás lépései:
+
+1. **Biztonsági háló:** legyenek automatikus tesztek, amelyek a refaktorálandó kód viselkedését rögzítik, és fussanak zölden.
+2. **Kis lépés:** egyetlen, megnevezett refaktorálási művelet (például metódus kiemelése, átnevezés), lehetőleg a fejlesztőkörnyezet automatikus refaktoráló funkciójával.
+3. **Ellenőrzés:** fordítás és a tesztek futtatása minden lépés után. Ha valami elromlott, az utolsó kis lépés visszavonható.
+4. **Rögzítés:** a sikeres lépés commitolása, majd a következő lépés.
+5. **Szétválasztás:** a refaktorálás és a funkcióváltoztatás ne keveredjen egy lépésben, mert akkor egy teszthiba okát nem lehet egyértelműen azonosítani.
+
+Fowler katalógusának egyik leggyakoribb lépése a metódus kiemelése. Az eredeti metódus egy számla nyomtatásán belül a fejléc kiírását, a tartozás kiszámítását és a részletek kiírását is elvégzi.
+
+```java
+void printOwing(Invoice invoice) {
+    System.out.println("***********************");
+    System.out.println("**** Vevői tartozás ****");
+    System.out.println("***********************");
+
+    double outstanding = 0;
+    for (Order order : invoice.getOrders()) {
+        outstanding += order.getAmount();
+    }
+
+    System.out.println("Név: " + invoice.getCustomer());
+    System.out.println("Összeg: " + outstanding);
+}
+```
+
+A kiemelés után minden rész egy beszédes nevű metódusba került, a fő metódus pedig egy absztrakciós szinten, olvasható lépéssorként írja le, mi történik. A kívülről látható viselkedés, vagyis a kimenet, nem változott.
+
+```java
+void printOwing(Invoice invoice) {
+    printBanner();
+    double outstanding = calculateOutstanding(invoice);
+    printDetails(invoice, outstanding);
+}
+
+private void printBanner() {
+    System.out.println("***********************");
+    System.out.println("**** Vevői tartozás ****");
+    System.out.println("***********************");
+}
+
+private double calculateOutstanding(Invoice invoice) {
+    double outstanding = 0;
+    for (Order order : invoice.getOrders()) {
+        outstanding += order.getAmount();
+    }
+    return outstanding;
+}
+
+private void printDetails(Invoice invoice, double outstanding) {
+    System.out.println("Név: " + invoice.getCustomer());
+    System.out.println("Összeg: " + outstanding);
+}
+```
 
 <Summary>
 
-- Az architektúra felelősségeket, kapcsolatokat és fontos döntéseket rögzít. A részletes terv a modulon belüli műveleteket és szerződéseket írja le.
-- A változékony döntést stabil interfész mögé lehet tenni. A szerződés tartalmazza a sikeres eredményt és a kezelendő hibák jelentését.
-- A párhuzamos foglalások invariánsát a szerver és az atomi tárolás védi. A tervezési döntés hatását a megfelelő terhelés mellett is mérni kell.
+- A tervezés a rendszert részekre bontja és pontosítja úgy, hogy a követelmények teljesüljenek. Az architektúra a nehezen visszafordítható, nagy léptékű döntéseket rögzíti, a részletes terv a komponensek belsejét.
+- A tervezési elvek az absztrakció, a modularizáció információrejtéssel, valamint az erős kohézió és a laza csatolás; a SOLID, a DRY, a KISS és a YAGNI ezek gyakorlati szabályai.
+- Az architekturális stílus (rétegzett, kliens–szerver, tároló, csővezeték és szűrő, MVC, eseményvezérelt, mikroszolgáltatás) választását a nemfunkcionális követelmények döntik el, és minden választásnak ára van.
+- A műveleti szerződés előfeltétellel, utófeltétellel és invariánssal rögzíti, mit kér a hívótól és mit garantál a művelet; egy rendszerinvariánst a szerveroldali atomi művelet véd, nem a kliens.
+- A forráskód minőségét kódolási irányelvek, kódátvizsgálás és statikus elemzés biztosítja; a code smellt viselkedésmegőrző, kis lépésekben, tesztekkel védett refaktorálás szünteti meg.
 
 </Summary>
 
-<ExamExample title="Vizsgakérdés">
-  Hol kell érvényesülnie az egyetlen aktív foglalás invariánsának?
-</ExamExample>
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Igaz vagy hamis? Tervezés és architektúra">
+
+Döntsd el az állításokról, igazak-e, és indokold!
+
+1. A jó szoftvertervező többféle alternatívát is megvizsgál egy rendszer tervezése során.
+2. A rendszertervezés (design) során mindig meg kell vizsgálni, milyen architekturális stílusokat, mintákat lehetne alkalmazni.
+3. A rendszer architektúrája befolyásolja a rendszer hibatűrését, rendelkezésre állását, robusztusságát, ezért a választott szerkezet nemfunkcionális követelményektől is függhet.
+4. A Model–View–Controller interaktív rendszerek tervezésekor használható architekturális stílus.
+5. A tervezés (design) során alapvetően a rendszer statikus és dinamikus nézetét írjuk le.
+6. A tervezés során az objektummodell és a szekvenciadiagram használata kötelező.
+7. Az UML-diagramok alkalmazása az egyetlen lehetőség arra, hogy a tervezés során a rendszer viselkedését modellezzük.
+8. A rendszertervezés során készülő dokumentumokat nem kell verziókövetésnek alávetni; az a fontos, hogy a legvégső verzió rendelkezésre álljon.
+9. A design dokumentumokkal egy agilis projektben nem kell foglalkozni, mert agilis esetben a kód működése az elsődleges.
+10. A COSMIC agilis architektúra-tervezési módszer.
 
 <Reveal title="Megoldás">
-  Az atomi szerveroldali tárolásnál. Az atomi művelet vagy adatbáziskényszer a párhuzamos kérésekre is vonatkozik.
+
+1. **Igaz.** Az alternatívák feltárása és kiértékelése a tervezés lényege, enélkül a döntés nem megalapozott.
+2. **Igaz.** A bevált stílusok és minták újrafelhasználják a tapasztalatot. A vizsgálat nem jelenti, hogy mindig alkalmazni is kell őket.
+3. **Igaz.** Ezért vezérlik az architektúrát elsősorban a nemfunkcionális követelmények (teljesítmény, védettség, biztonságosság, rendelkezésre állás, karbantarthatóság).
+4. **Igaz.** Az MVC az interaktív rendszerek stílusa: a modell, a nézet és a vezérlő szétválasztása lehetővé teszi ugyanannak az adatnak több nézetét.
+5. **Igaz.** A szerkezeti (statikus) és a viselkedési (dinamikus) nézet együtt írja le a rendszert, a 4+1 modell nézetei is erre bonthatók.
+6. **Hamis.** Egyik ábratípus sem kötelező: a modell célja és közönsége dönti el, milyen nézetekre van szükség.
+7. **Hamis.** A viselkedés leírható például állapottáblával, pszeudokóddal, formális specifikációval vagy szöveges forgatókönyvvel is.
+8. **Hamis.** A tervdokumentumok konfigurációs elemek, a változásaikat és az indoklásokat is követni kell, nem csak a végső változatot.
+9. **Hamis.** Agilis projektben kevesebb az előzetes tervezés, de a tervezés és a dokumentálás nem marad el, csak könnyebb formájú és folyamatos.
+10. **Hamis.** A COSMIC funkcionális méretmérési (funkciópont-jellegű) módszer, nem architektúra-tervezési módszer.
+
 </Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Forráskód és ellenőrzés">
+
+Döntsd el az állításokról, igazak-e, és indokold!
+
+1. Agilis fejlesztés esetén a kódminőséget a refaktorálás tevékenység hivatott növelni.
+2. Agilis környezetben nem kell kommentezni a kódot.
+3. Az agilis megközelítés kifejezetten ellenzi, hogy a csapat kódolási szabványokat használjon.
+4. A szoftver implementálása pontosan a kódolást jelenti.
+5. A páros szemle (peer review) statikus tesztelési technika.
+6. A Fagan-féle inspekció statikus tesztelési technika.
+7. A statikus tesztelés során nincs szükség a kód futtatására.
+8. A statikus tesztelés a kódolás előtt és azt követően is alkalmazható.
+9. A szoftver jó minőségét csakis teszteléssel lehet biztosítani.
+10. A követelményeket a kódban is be kell tudni azonosítani; ennek egyik módja, hogy a kódrészletekbe kommentként beírjuk a vonatkozó követelményeket.
+
+<Reveal title="Megoldás">
+
+1. **Igaz.** A refaktorálás a viselkedés megőrzésével javítja a belső szerkezetet, és agilis fejlesztésben folyamatosan, a kódolás részeként történik.
+2. **Hamis.** A megjegyzés agilis környezetben is kell, de a „miért”-re szorítkozik: a nem nyilvánvaló döntésekre és külső kényszerekre.
+3. **Hamis.** Az agilis módszerek nem ellenzik, az XP kifejezetten előírja a közös kódolási szabványt, mert a kód közös tulajdon.
+4. **Hamis.** Az implementáció a kódoláson túl például a részletes tervezést, az egységtesztelést, a kódátvizsgálást és az integrációt is magában foglalhatja.
+5. **Igaz.** A páros szemle a kód futtatása nélkül, olvasással vizsgálja a munkaterméket.
+6. **Igaz.** Az inspekció a legformálisabb felülvizsgálati szint, végrehajtás nélkül.
+7. **Igaz.** A statikus módszerek (felülvizsgálat, statikus elemzés) definíció szerint végrehajtás nélkül vizsgálnak.
+8. **Igaz.** Kódolás előtt a követelmények és tervek felülvizsgálata, utána a kód átvizsgálása és statikus elemzése is statikus módszer.
+9. **Hamis.** A minőséghez kódolási irányelvek, kódátvizsgálás, statikus elemzés, jó tervezés és folyamat is hozzájárul; a tesztelés csak a hibák jelenlétét tudja kimutatni.
+10. **Igaz.** A követelményazonosító megjegyzésként a követhetőség egyik eszköze, így egy követelmény változásakor megtalálható az érintett kód.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Code smell felismerése és refaktorálása">
+
+Nevezd meg a code smelleket a következő C#-metódusban, és írd le, milyen lépésekben refaktorálnád!
+
+```csharp
+public string CreateReport(List<Order> orders, string format, bool vat,
+    string customerName, string customerEmail, string customerCountry)
+{
+    double t = 0;
+    foreach (var o in orders)
+    {
+        if (o.Status == 2) t += o.Price * o.Qty;
+    }
+    if (vat) t = t * 1.27;
+
+    string body;
+    if (format == "pdf") body = PdfLib.Render(customerName, customerCountry, t);
+    else if (format == "csv") body = customerName + ";" + customerCountry + ";" + t;
+    else body = "<html>" + customerName + " " + t + "</html>";
+
+    var smtp = new SmtpClient("smtp.example.com");
+    smtp.Send("noreply@example.com", customerEmail, "Riport", body);
+    return body;
+}
+```
+
+<Reveal title="Megoldás">
+
+**Code smellek.**
+
+- *Hosszú metódus, gyenge kohézió:* összesítés, áfaszámítás, formázás és e-mail-küldés egy helyen. Négy különböző ok miatt kell módosítani (divergens változás), és sérti az egyetlen felelősség elvét.
+- *Hosszú paraméterlista és adatcsomó:* a `customerName`, `customerEmail`, `customerCountry` mindig együtt utazik.
+- *Mágikus számok és primitív megszállottság:* `Status == 2` (mit jelent a 2?), `1.27` (áfakulcs), a formátum sztringként.
+- *Típuskódra épülő elágazás:* az `if–else` lánc a formátum szerint; új formátumhoz ezt a metódust kell módosítani (sérül a nyitott–zárt elv).
+- *Jelzőparaméter:* a `bool vat` vezérlési csatolás.
+- *Semmitmondó nevek:* `t`, `o`.
+- *Beégetett technológiai függőség:* az `SmtpClient` közvetlen létrehozása miatt a metódus e-mail-küldés nélkül nem tesztelhető.
+
+**Refaktorálás lépésenként,** mindegyik után a tesztek futtatásával:
+
+1. Jellemzési tesztek írása, amelyek rögzítik a jelenlegi kimenetet.
+2. Átnevezés: `t` helyett `total`, `o` helyett `order`.
+3. Nevesített konstansok: `OrderStatus.Completed` felsorolt érték, `VatRate = 1.27m`; pénzhez `decimal`.
+4. Paraméterobjektum: `Customer` osztály a három vevőadattal.
+5. Metódus kiemelése: `CalculateTotal(orders, includeVat)`.
+6. Feltétel cseréje polimorfizmusra: `IReportFormatter` interfész `PdfFormatter`, `CsvFormatter`, `HtmlFormatter` megvalósításokkal, amelyeket a hívó ad át.
+7. Az e-mail-küldés kiemelése egy `IReportSender` interfész mögé, amelyet konstruktoron keresztül kap meg az osztály (függőségek megfordítása). A tesztben ez egy tesztpéldánnyal helyettesíthető.
+
+Az eredmény egy rövid koordináló metódus, amely összesít, formáz és küld, és minden rész külön tesztelhető. A kívülről látható viselkedés nem változik, ezt a lépésenként futtatott tesztek igazolják.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Minőségi kompromisszum">
+
+Egy kórházi betegmonitorozó rendszerben a riasztásnak 200 ms-on belül meg kell jelennie (teljesítmény), a rendszer nem állhat le a karbantartás alatt (rendelkezésre állás), és az algoritmusok gyakran frissülnek (karbantarthatóság). Melyik két követelmény húz ellentétes irányba az architektúrában, és hogyan oldanád fel?
+
+<Reveal title="Megoldás">
+
+A teljesítmény kevés, nagyobb, együtt futó komponenst kíván, hogy kevés legyen a komponensek közötti kommunikáció. A karbantarthatóság kicsi, önálló, cserélhető komponenseket. Feloldás: a riasztás kritikus útvonala (jelfogadás, küszöbvizsgálat, riasztás) kerüljön egy kompakt, ugyanazon a csomóponton futó komponensbe, a gyakran változó elemző algoritmusok pedig egy stabil interfész mögötti, külön cserélhető modulokba, amelyek nem állnak a kritikus úton. A rendelkezésre álláshoz a kritikus komponens redundáns példányban fusson, hogy frissítéskor az egyik példány mindig szolgáljon ki. A döntést és indoklását érdemes architektúra-döntési rekordban rögzíteni.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Statikus elemzés találatainak értékelése">
+
+Egy statikus elemző három találatot jelez: (a) `if (name == input)` két `String` között; (b) egy privát metódus „soha nem hívott”, pedig reflexióval egy keretrendszer hívja; (c) semmit nem jelez egy olyan metódusban, amely később éles üzemben túlindexelés miatt elszáll. Sorold be mindhármat a valódi és hamis pozitív, valamint negatív kategóriákba, és mondd meg, mit kell tenni!
+
+<Reveal title="Megoldás">
+
+(a) **Valódi pozitív:** Javában a `==` referenciát hasonlít, a tartalmi egyezéshez `equals()` kell (Sonar S4973). Javítani kell.
+
+(b) **Hamis pozitív:** a metódus valójában használt, csak az eszköz nem látja a reflexiós hívást. Az előfordulást indoklással el lehet nyomni (például annotációval vagy kizárással), nem a szabályt kell kikapcsolni.
+
+(c) **Hamis negatív:** a hiba létezett, de az eszköz nem jelezte. A mintázatalapú elemzők a túlindexelést általában nem ismerik fel, ehhez interpretációalapú eszköz vagy tesztelés kell. A tanulság: a találatok hiánya nem bizonyítja a helyességet.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="szt-softeng-05" />
+- <SourceLink id="szt-softeng-06" />
+- <SourceLink id="szt-softeng-04" />
+- <SourceLink id="szt-softeng-02" />
+- <SourceLink id="szt-sommerville" />
+- <SourceLink id="szt-tarczali" />
+- <SourceLink id="szt-kviz" />
+- <SourceLink id="szoftvertechnologia-s4" />
+
+</Sources>

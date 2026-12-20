@@ -2,140 +2,893 @@
 title: "Követelménykezelés és specifikáció"
 n: "02"
 order: 3
-minutes: 20
-objectives: ["Egyértelmű követelményt, tesztet és kétirányú nyomkövetést megadni."]
+minutes: 60
+objectives: ["Követelményeket szintek és fajták szerint besorolni, és mérhető, ellenőrizhető formára átírni.", "Kiválasztani a helyzethez illő feltárási, leírási és validációs technikát.", "Kétirányú nyomonkövethetőséget felépíteni, és egy változás hatását elemezni."]
 ---
 
-## 2.1 Az igénytől a tesztelhető állításig
+## A követelmény fogalma és szerepe
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-01">
+A követelménykezelés (requirements engineering, RE) a megrendelő problémája és a műszaki megoldás közti szakadékot hidalja át. A megrendelőnek üzleti vagy szervezeti problémája van, és úgy gondolja, hogy egy szoftver segíthet rajta. Az igényeit ritkán fogalmazza meg informatikai fogalmakkal: nem látja, mire képes a szoftver, és gyakran egy papíron vagy a fizikai világban működő folyamatot szeretne egy az egyben átültetni, holott létezne hatékonyabb szoftveres megoldás. Saját termék (például egy új piacot célzó startup) esetén sincsenek kész követelmények, csak elképzelések, amelyeket rendszerezni, priorizálni és adatokkal (prototípus, felhasználói felmérés) alátámasztani kell. A követelménykezelés célja, hogy az igényt és az eredeti problémát azonosítsa, megfogalmazza, és több iterációban olyan formára hozza, amelyre tervezni lehet.
 
-Gyűjtéskor az érintettek céljait és a rendszer környezetét ismerjük meg (interjú, megfigyelés, műhely, meglévő folyamat vagy dokumentum vizsgálata). Elemzéskor szétválasztjuk az igényeket, feloldjuk az ellentmondásokat, és megállapodunk a prioritásról. Specifikációkor az eredményt egyértelműen rögzítjük. Validáláskor az érintettekkel mintákat, modelleket és elfogadási eseteket nézünk végig. Kezeléskor a változás jóváhagyható, verziózható és visszakövethető.
+<Callout kind="figure" title="Ábra helye: a hinta-karikatúra">
 
-</Block>
-
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-02">
-
-Funkcionális követelmény írja le a nyújtott viselkedést. Minőségi követelményhez mérőszám, küszöb, mértékegység és mérési környezet tartozik. A megoldási korlát előírhat például adott külső interfészt. Az üzleti szabály több funkciót is megszoríthat. A jó követelmény egyértelmű, ellenőrizhető, megvalósítható és azonosítható. A követelménykészletben az egyedi követelmények egymással is legyenek összhangban.
-
-</Block>
-
-Ha a specifikáció alkalmazza a BCP 14 jelölését, a `MUST` és `SHALL` kötelező előírást, a `SHOULD` indokolt esetben felülbírálható ajánlást, a `MAY` megengedett lehetőséget jelöl. A külön jelentés a nagybetűs alakhoz tartozik. <SourceLink id="szoftvertechnologia-s5">RFC 2119 – követelményszintek</SourceLink> <SourceLink id="szoftvertechnologia-s6">RFC 8174 – a nagybetűs alak szerepe</SourceLink>
-
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-03">
-
-Az eszközkölcsönzőben az R2 szerint kötelező, hogy eszközönként egyszerre legfeljebb egy aktív foglalás legyen. Az e-mailes visszaigazolás választható, ha az alkalmazásban megjelenő azonosító már teljesíti a visszajelzési követelményt. Egy kötelező szabály megvalósításának ütemezése ettől külön döntés.
-
-</Block>
-
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-04">
-
-User story. Szerep, cél és érték röviden, például hallgatóként szeretném lemondani a foglalásomat, hogy más használhassa az eszközt. Az elfogadási kritérium konkretizálja a határt. Használati eset. Szereplő, előfeltétel, indító esemény, fő folyamat, alternatívák és utófeltétel. Szerződés. Az előfeltétel a hívó kötelessége, az utófeltétel a művelet garantált hatása, az invariáns az objektum érvényes állapotaiban megmaradó szabály.
-
-</Block>
-
-<Callout kind="definition" title="Mitől ellenőrizhető egy válaszidőcél?">
-
-Egy <Term name="Elfogadási kritérium" variant="underline">elfogadási kritérium</Term> azt is rögzíti, milyen körülmények között mérünk. A „foglalás válasza egy másodpercen belül érkezik” állításhoz milyen két adatot adnál meg, hogy két tesztelő megismételhesse ugyanazt a próbát?
+Képsor arról, hogyan értette meg ugyanazt a hintát a megrendelő, az elemző, a tervező, a programozó és az üzemeltető, és mire volt valójában szüksége a megrendelőnek; minden kocka más-más, egymástól eltérő hintát mutat.
 
 </Callout>
 
-<Reveal title="Ellenőrizd a feltételeidet">
+Az IEEE 24765 szótár két, egymást kiegészítő definíciót ad. A követelmény (requirement) egyrészt olyan feltétel vagy képesség, amelyre a felhasználónak egy probléma megoldásához vagy egy cél eléréséhez szüksége van. Másrészt olyan feltétel vagy képesség, amelyet a rendszernek, rendszerkomponensnek, terméknek vagy szolgáltatásnak teljesítenie kell vagy rendelkeznie kell vele, hogy megfeleljen egy megállapodásnak, szabványnak, specifikációnak vagy más formálisan előírt dokumentumnak. Az első a felhasználó céljából, a második a rendszer kötelezettségéből indul.
 
-Rögzítheted például a párhuzamos felhasználók számát és a használt tesztkörnyezetet. Azt is add meg, hogy minden válaszra vagy a mérések meghatározott hányadára vonatkozik a küszöb.
+A követelmény a MIÉRT-et és a MIT-et írja le, nem a HOGYAN-t: a problémát rögzíti, nem a megoldást. Az ügyféltől érdemes azt kérdezni, hogy „miért szeretnél egy ilyen rendszert”, nem azt, hogy „mit szeretnél”. A felhasználó valójában nem „egy webalkalmazást akar, amelynek kezdőképernyője a legfrissebb megrendeléseket mutatja”, hanem gyorsan értesülni szeretne az új megrendelésekről. Ha ezt a problémát azonosítjuk, jobb megoldást is javasolhatunk (például értesítést). Néhány egyszerű követelmény különféle fajtákból:
+
+- „Ingatlantulajdonosként hirdetést akarok feladni a rendszerben, hogy el tudjam adni a lakásom.” (felhasználói cél)
+- „A felügyeleti rendszernek a vészleállító gomb megnyomása után legfeljebb 3 másodpercen belül ki kell nyitnia az ajtót.” (mérhető rendszerviselkedés)
+- „Az új weboldalnak meg kell felelnie a GDPR-nak.” (külső, jogszabályi előírás)
+
+A pontos specifikáció szerepe a generatív MI terjedésével nő. A kódgeneráló ágensek szöveges leírásból dolgoznak, így a kimenet minősége a specifikáció pontosságán múlik. A specifikációvezérelt fejlesztés (spec-driven development) eszközei (például AWS Kiro, GitHub Spec Kit) a kód helyett sok dokumentumot írnak: követelményeket, architektúra-terveket, ágensutasításokat. A kihívás ugyanaz, mint emberi csapatnál: a közös tudás leírása, és annak eldöntése, mit kell átadni a megvalósítónak.
+
+A követelménykezelés elveit az IREB (International Requirements Engineering Board) kilenc pontban foglalja össze:
+
+| Elv | Tartalom |
+| --- | --- |
+| Értékorientáltság (value orientation) | A követelmény eszköz egy célhoz, nem öncél: akkor hasznos, ha jobb rendszert eredményez, és csökkenti az átdolgozás kockázatát. |
+| Érintettek (stakeholders) | Az RE célja az érintettek szükségleteinek és kívánságainak kielégítése; már az érintettek azonosítása sem triviális. |
+| Közös megértés (shared understanding) | Közös alap nélkül nincs sikeres fejlesztés; a kimondatlan, „magától értetődő” fogalmakat példákkal és fogalomtárral (glossary) kell tisztázni. |
+| Környezet (context) | A rendszer nem érthető meg a környezete nélkül; a rendszerhatár kijelölése külön feladat. |
+| Probléma, követelmény, megoldás | Elválaszthatatlan hármas: a megoldáson dolgozva a problémát is jobban értjük, és a követelmény finomodik. |
+| Validáció (validation) | A nem validált követelmény haszontalan; az ellenőrzést már az azonosítás után el kell kezdeni. |
+| Evolúció (evolution) | A követelmények változása nem baleset, hanem a normális eset; a stabilitás és a változás között egyensúlyt kell tartani. |
+| Innováció (innovation) | Nem elég a jelenlegi megoldást lemásolni; azt kell keresni, mi az érintett valódi igénye. |
+| Szisztematikus munka (systematic and disciplined work) | Módszeres, fegyelmezett munka nélkül nincs követelménykezelés. |
+
+## Érintettek, források és a rendszer környezete
+
+Érintett (stakeholder) az IEEE 24765 szerint az az egyén vagy szervezet, akinek joga, részesedése, igénye vagy érdeke fűződik a rendszerhez vagy annak olyan jellemzőihez, amelyek az igényeit szolgálják. A nyilvánvaló érintetteken (megrendelő, végfelhasználó) túl ide tartozik az üzemeltető, a karbantartó, a beszállító, a rendszert engedélyező hatóság, a kapcsolódó rendszerek gazdái, sőt a rendszer által közvetve érintett emberek is. A különböző érintettek más nézőpontból látják a rendszert, és igényeik ellentmondhatnak egymásnak; ezek feloldása az egyeztetés (negotiation) feladata.
+
+Egy elektromos autók töltését vezérlő szoftvermodul érintettjei például: az autó vezetője és tulajdonosa, a töltőállomás üzemeltetője, az áramszolgáltató és a hálózatüzemeltető, az autógyártó és az akkumulátor beszállítója, a fizetési szolgáltató, a műszaki engedélyező és a villamos biztonsági hatóság, a szervizes, valamint a modul fejlesztő- és tesztcsapata.
+
+A követelmény nem csak az érintettek elvárásaiból származik. Forrás lehet egy korábbi rendszer (hasonló funkció, együttműködés, adatimport), egy szabvány vagy jogszabály, egy meglévő dokumentáció, és lehetnek kényszerek (constraint) is: fizikai korlát térben, időben vagy működésben, illetve külső történés (egy Mars-misszió indítási ablaka attól függ, mikor van elég közel a bolygó).
+
+<Callout kind="figure" title="Ábra helye: a követelmények forrásai">
+
+Középen a „Követelmény” csomópont, amelybe az „Érintettek”, a „Korábbi rendszer”, a „Kényszerek” és egy „…” (szabványok, dokumentumok) jelű forrás felől mutat nyíl.
+
+</Callout>
+
+A rendszert környezetével együtt kell vizsgálni. Az IREB fogalmai szerint a kontextus (context) a rendszer környezetének az a része, amely a rendszer és követelményei megértéséhez szükséges. A rendszerhatár (system boundary) választja el a rendszert a kontextustól, a kontextushatár (context boundary) pedig a kontextust a környezet lényegtelen részétől. A hatókör (scope) azoknak a dolgoknak a köre, amelyeket a fejlesztés során alakíthatunk; ez nem feltétlenül esik egybe a rendszerhatárral, mert például egy szomszédos folyamatot is átszervezhetünk.
+
+<Callout kind="figure" title="Ábra helye: rendszer, kontextus és hatókör">
+
+Egymásba ágyazott ellipszisek: legbelül a „Rendszer” a rendszerhatárral, körülötte a vele részben átfedő „Hatókör”, majd a „Kontextus” a kontextushatárral, azon kívül az „Alkalmazási terület”, legkívül „A világ többi része”.
+
+</Callout>
+
+## Követelményszintek
+
+A követelmények különböző részletességgel és különböző olvasóknak szólnak. Három szintet szokás megkülönböztetni:
+
+| Szint | Mit rögzít | Kinek szól | Példa (eszközkölcsönző) |
+| --- | --- | --- | --- |
+| Üzleti követelmény (business requirement) | A szervezet célja: miért készül a rendszer, milyen üzleti eredményt vár tőle. | Vezetés, megrendelő | A tanszéki eszközök kihasználtsága egy félév alatt 20%-kal nőjön, a kölcsönzés adminisztrációja ne igényeljen személyes ügyintézést. |
+| Felhasználói követelmény (user requirement) | Mit kell a felhasználónak tudnia elvégezni a rendszerrel, és milyen megszorítások mellett. Természetes nyelven, ábrákkal, a felhasználó szóhasználatával. | Megrendelő, végfelhasználó, vezetés | A hallgató online lefoglalhat egy szabad eszközt, és lemondhatja a saját foglalását. |
+| Rendszerkövetelmény (system requirement) | A rendszer funkcióinak, szolgáltatásainak és működési megszorításainak részletes, pontos leírása; a felhasználói követelmény kifejtése, gyakran a szerződés alapja. | Fejlesztők, tesztelők, rendszertervezők | R1–R4 az alábbi futó példában. |
+
+A felhasználói és a rendszerkövetelmény megkülönböztetése központi: ugyanazt a szándékot két szinten írjuk le. A felhasználói követelmény elvont, olvasható és megszorításokat is tartalmazhat; a rendszerkövetelmény pontosan meghatározza, mit kell megvalósítani, de még nem azt, hogyan. Ha a felhasználói követelményben rendszerszintű részletek jelennek meg, a megrendelő nem tudja ellenőrizni; ha a rendszerkövetelmény elnagyolt, a megvalósító találgat.
+
+Összetett rendszerben a szintek hierarchiát alkotnak. Az érintetti követelményekből (stakeholder requirement) rendszerkövetelmények lesznek, amelyek a teljes rendszerre vonatkoznak; ezeket a rendszerelemekre bontjuk: szoftver-, hardver-, mechanikai és egyéb komponenskövetelményekre. A szintek száma és neve szabványtól és szakterülettől függ. A lebontás minden lépését dokumentálni kell, hogy a legalsó szintről is visszakövethető legyen, melyik magasabb szintű elvárásból származik egy követelmény.
+
+<Callout kind="figure" title="Ábra helye: a követelmények hierarchiája">
+
+Fastruktúra: felül egy érintetti követelmény, alatta két rendszerkövetelmény, az egyik alatt egy hardver- és egy szoftverkövetelmény; a nyilak a finomítás irányát (felülről lefelé) mutatják.
+
+</Callout>
+
+A hierarchia megszakadásának következménye lehet katasztrófa is. A NASA Mars Polar Lander (1999) szondája eljutott a Marsig, belépett a légkörbe, a fékezés egy ideig rendben zajlott, majd a kapcsolat megszakadt. A legvalószínűbb ok egy követelményfinomítási hiba: a rendszerkövetelmény kimondta, hogy a leszállásérzékelők (touchdown sensor) jelét csak 12 méteres magasság alatt szabad figyelembe venni, mert nagyobb magasságban, a lábak kinyitásakor hamis jelet adhatnak. Ez a megszorítás nem került át a repülésirányító szoftver követelményei közé. A szoftver a saját követelményeinek megfelelt, de az átmeneti hamis jel hatására idő előtt leállította a hajtóműveket.
+
+## Funkcionális és nemfunkcionális követelmények
+
+A funkcionális követelmény (functional requirement) azt rögzíti, milyen eredményt, viselkedést kell a rendszernek előállítania: milyen szolgáltatást nyújt, hogyan reagál bizonyos bemenetekre, hogyan viselkedik adott helyzetben, és esetenként azt is, mit nem tehet. Emiatt készítjük a rendszert. A nemfunkcionális (extrafunkcionális, nonfunctional) követelmény nem azt írja le, mit csinál a szoftver, hanem azt, hogyan, milyen minőségben: teljesítmény, megbízhatóság, használhatóság, biztonság, illetve a fejlesztésre és üzemeltetésre vonatkozó megszorítások.
+
+A határ nem mindig éles. Egy (adat)biztonsági igény, például „a rendszer csak jogosult felhasználót engedjen be”, nemfunkcionálisnak indul, de rendszerszinten funkcionális követelményeket szül (bejelentkezés, jogosultságkezelés). A nemfunkcionális követelmények gyakran a rendszer egészére vonatkoznak, nem egy funkcióra, ezért nehezebb őket egy modulhoz kötni; nem teljesülésük viszont az egész rendszert használhatatlanná teheti (egy repülésirányító rendszer, amely nem éri el az előírt megbízhatóságot, nem kap engedélyt). A követelményeket bármelyik fél megfogalmazhatja: a felhasználó, a megrendelő és a szoftvermérnök is írhat funkcionális és nemfunkcionális követelményt.
+
+### A nemfunkcionális követelmények csoportjai
+
+A nemfunkcionális követelmények eredetük szerint három fő csoportba sorolhatók:
+
+| Csoport | Honnan ered | Alcsoportok | Példa |
+| --- | --- | --- | --- |
+| Termékkövetelmény (product requirement) | A szoftver futás közbeni viselkedését szabja meg. | Használhatóság; hatékonyság (teljesítmény, tárigény); megbízhatóság (dependability); (adat)biztonság | A foglalási végpont válaszidejének 95. percentilise legfeljebb 300 ms. |
+| Szervezeti követelmény (organizational requirement) | A megrendelő és a fejlesztő szervezet szabályzataiból, eljárásaiból ered. | Környezeti (működési környezet); üzemeltetési (hogyan használják); fejlesztési (programozási nyelv, folyamat, fejlesztőkörnyezet) | A felhasználók az egyetemi egyszeri bejelentkezéssel (SSO) azonosítják magukat. |
+| Külső követelmény (external requirement) | A rendszeren és a fejlesztési folyamaton kívüli tényezőkből származik. | Szabályozási (hatósági); etikai; jogszabályi (például adatvédelmi, számviteli, biztonsági) | A személyes adatok kezelése megfelel a GDPR-nak. |
+
+### Minőségi jellemzők: FURPS³ és ISO/IEC 25010
+
+A termékkövetelmények rendszerezésére minőségi modelleket használunk. Az előadás példája a FURPS³ felosztás:
+
+| Betű | Jellemző | Jelentés |
+| --- | --- | --- |
+| F | Funkcionalitás (functionality) | A nyújtott funkciók köre. |
+| U | Használhatóság (usability) | Mennyire könnyű, kényelmes használni. |
+| R | Megbízhatóság (reliability) | A hibamentes működés valószínűsége. |
+| P | Teljesítmény (performance) | A rendszer sebessége és hatékonysága. |
+| S | Biztonságosság (safety) | Nem veszélyeztet embereket és környezetet. |
+| S | (Adat)biztonság (security) | Védelem a szándékos támadások ellen. |
+| S | Támogathatóság (supportability) | A teljes életciklusban mennyire javítható, karbantartható, továbbfejleszthető. |
+
+A szabványos termékminőségi modell az ISO/IEC 25010 (az ISO/IEC 9126 utódja, az ISO/IEC 25000 SQuaRE-sorozat része). A 2011-es változat nyolc jellemzője: funkcionális alkalmasság, teljesítményhatékonyság, kompatibilitás, használhatóság, megbízhatóság, (adat)biztonság, karbantarthatóság és hordozhatóság; a 2023-as kiadás a biztonságosságot (safety) is önálló jellemzőként veszi fel. Minden jellemző aljellemzőkre bomlik (a megbízhatóságé például az érettség, a rendelkezésre állás, a hibatűrés és a helyreállíthatóság). A modell nem kötelező sablon: egy szervezet a saját igényei szerint választhatja meg, milyen felosztásban írja le a nemfunkcionális követelményeit.
+
+### Szakterületi követelmények és kényszerek
+
+A szakterületi követelmény (domain requirement) a rendszer alkalmazási területéből ered, nem egy konkrét felhasználó kívánságából, és a terület fogalmait, szabályait tükrözi. Lehet új funkcionális követelmény, egy meglévő megszorítása vagy egy kiszámítási szabály. Példa egy vasúti vonatbefolyásoló rendszerből: a vonat fékezési görbéjét a pálya lejtése és a szerelvény jellemzői alapján, egy előírt képlettel kell számítani. Két tipikus nehézség: a szakterület nyelvén íródik, ezért a fejlesztő nem érti; a szakértőnek viszont annyira magától értetődő, hogy ki sem mondja, így a követelmény implicit marad.
+
+A kényszer (constraint) a megoldás terét szűkítő előírás: kötelező külső interfész, platform, programozási nyelv, szabvány vagy határidő. Az üzleti szabály (business rule) a szakterület olyan szabálya, amely több funkciót is megszoríthat (például hogy egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozhat).
+
+<ExamExample title="Funkcionális vagy nemfunkcionális?">
+
+Sorold be az alábbi követelményeket, és indokold!
+
+1. A bejelentkező képernyőn meg kell adni a felhasználó vezeték- és keresztnevét.
+2. Egy e-kereskedelmi alkalmazásban egyszerre legfeljebb 10 termék helyezhető a kosárba.
+3. A rendszernek egyszerre legfeljebb 10 000 felhasználót kell kezelnie.
+4. A rendszernek iOS és Android rendszerű okostelefonon, valamint Windows rendszerű laptopon is működnie kell.
+5. Bármelyik képernyőről vissza lehet térni az induló képernyőre a Home gomb megnyomásával.
+6. A rendszer alapfunkcióit egy képzett orvosi asszisztensnek legfeljebb 3 óra alatt el kell tudnia sajátítani.
+7. Fekvőbeteg felvételekor a rendszer egy megfelelő osztályon lévő ágyat rendel a beteghez.
+8. A rendszer hétfőről keddre virradó éjjel 2 és 3 óra között karbantartás miatt leáll.
+
+<Reveal title="Megoldás">
+
+| Sorszám | Fajta | Indoklás |
+| --- | --- | --- |
+| 1 | Funkcionális | Az adatbevitel tartalmát, a rendszer viselkedését írja elő. |
+| 2 | Funkcionális | Üzleti szabály, amely a kosár működését korlátozza; a felhasználó számára látható viselkedés. |
+| 3 | Nemfunkcionális | Kapacitás, teljesítmény (termékkövetelmény). |
+| 4 | Nemfunkcionális | Hordozhatóság, működési környezet. |
+| 5 | Funkcionális | Navigációs funkció: konkrét bemenetre (Home gomb) adott reakció. |
+| 6 | Nemfunkcionális | Használhatóság, mérhető betanulási idővel. |
+| 7 | Funkcionális | Szakterületi funkció (ágykiosztás). |
+| 8 | Nemfunkcionális | Rendelkezésre állás, üzemeltetési megszorítás. |
+
+A próba: ha a mondat azt mondja meg, mit tesz a rendszer egy adott bemenetre, funkcionális; ha azt, milyen jól, milyen feltételek közt, milyen környezetben teszi, nemfunkcionális.
 
 </Reveal>
 
-### Nyomon követés a követelménytől a tesztig
+</ExamExample>
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+## Futó példa: az eszközkölcsönző követelményei
 
-<Term name="Követelmény-nyomonkövethetőség" variant="highlight">Követelmény-nyomonkövethetőség</Term>. Egy követelmény változásakor nevezd meg a kódon túl azt a tesztet és az érintett döntést is, amelyet frissíteni kell.
+A tárgy több fejezete ugyanarra a rendszerre épül: a hallgatók egy tanszéki eszközkölcsönzőben foglalhatnak eszközöket. A rendszerkövetelmények:
+
+- **R1.** Az aktív hallgató olyan szabad eszközre foglalhat, amely megfelel a szabályoknak. A sikeres kérés aktív foglalást hoz létre. Ha a foglalás pillanatában az eszköz foglalt, a kérést el kell utasítani akkor is, ha a listázáskor szabadnak látszott.
+- **R2.** Egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozhat. A tulajdonos lemondhatja saját aktív foglalását, ekkor az inaktívvá válik. A határidőkor a még aktív foglalás lejár. A lemondott és a lejárt foglalás megmarad a történetben.
+- **R3.** A foglalási idő egész napban adható meg, legalább 1 nap. Aktív fióknál az 1–3 napos foglalás bármely hallgatói jogosultsággal engedélyezett, a 4–7 naposhoz hosszabbítási jogosultság kell, a 7 nap fölötti igényt minden esetben el kell utasítani. Inaktív fióknál minden kérést el kell utasítani.
+- **R4.** A foglalási végpont válaszidejének 95. percentilise legfeljebb 300 ms, 100 egyidejű virtuális kliens, az előírt terhelési profil és tízperces mérés mellett. A profil rögzíti a sikeres és az elutasított kérések arányát, a tesztkörnyezetet és az időmérés két pontját.
+
+R1–R3 funkcionális (R2 egyben üzleti szabály, R3 határértékeket ad), R4 nemfunkcionális termékkövetelmény (teljesítmény). Mindegyiknek stabil azonosítója van, így tervhez, kódhoz és teszthez köthető.
+
+Ugyanebben a rendszerben az e-mailes visszaigazolás lehet választható (MAY): ha az alkalmazásban megjelenő foglalási azonosító már teljesíti a visszajelzési követelményt, az e-mail hiánya nem sérti a specifikációt. Az R2 szabálya ezzel szemben kötelező (MUST). Az, hogy egy kötelező szabályt melyik kiadásban valósítunk meg, ettől független ütemezési döntés.
+
+## Mérhető követelmények
+
+Egy nemfunkcionális követelmény akkor ellenőrizhető, ha mérőszámot, küszöbértéket, mértékegységet és mérési környezetet rendelünk hozzá. Meg kell különböztetni a célt (goal) és az ellenőrizhető követelményt. A cél az érintett általános szándéka: „A rendszer legyen könnyen használható a gyakorlott kezelőszemélyzet számára, és a felhasználói hibák száma legyen minimális.” Ez hasznos kiindulópont, de nem dönthető el, hogy teljesül-e. Ellenőrizhető változata: „A gyakorlott kezelőszemélyzet négy óra betanítás után a rendszer összes funkcióját használni tudja. A betanítás után a gyakorlott felhasználók átlagos hibaszáma nem haladja meg az óránkénti kettőt.”
+
+A nemfunkcionális tulajdonságok tipikus mérőszámai:
+
+| Tulajdonság | Mérőszám |
+| --- | --- |
+| Sebesség | Feldolgozott tranzakció másodpercenként; válaszidő felhasználói vagy egyéb eseményre (átlag, percentilis); képernyőfrissítési idő |
+| Méret | Memória- és tárigény (MB); telepítőcsomag mérete |
+| Könnyű használat | Betanulási idő; óránkénti felhasználói hibaszám; súgóoldalak száma; egy feladat végrehajtásához szükséges lépések száma |
+| Megbízhatóság | Átlagos hibamentes működési idő (MTTF); meghibásodási ráta (ROCOF); elérhetetlenség valószínűsége; rendelkezésre állás (például 99,9%) |
+| Robusztusság | Újraindulási idő meghibásodás után; hibát okozó események aránya; adatsérülés valószínűsége meghibásodáskor |
+| Hordozhatóság | Platformfüggő utasítások aránya; támogatott célrendszerek száma |
+| Biztonság | Sikeres támadások száma adott tesztkészlettel; ismert kritikus sérülékenységek száma kiadáskor; jelszótörés ideje |
+
+Minden mérhető követelményhez a mérés körülményei is hozzátartoznak: terhelés, környezet, mintavétel, és hogy a küszöb minden mérésre vagy a mérések meghatározott hányadára vonatkozik-e. Az „egy másodpercen belül válaszol” állítás két tesztelő kezében csak akkor ad azonos eredményt, ha rögzítjük például a párhuzamos felhasználók számát, a tesztkörnyezetet és azt, hogy átlagról, maximumról vagy percentilisről van szó. Az R4 ezért nevesíti a percentilist, a terhelést, a mérés időtartamát és a mért időszakasz két végpontját.
+
+A számszerűsítésnek ára van. Az érintettek nehezen fordítják le céljaikat számokra, és egyes tulajdonságokra (például karbantarthatóság) nincs egyszerű, közvetlenül mérhető mérőszám. A célt ilyenkor is érdemes megtartani a dokumentumban, mert a fejlesztők látják belőle az érintett szándékát; mellé kerül a legjobb elérhető ellenőrizhető közelítés.
+
+<ExamExample title="Teljesül-e a percentilis követelmény?">
+
+Az R4 mérésekor 1 000 válaszidő-mintát gyűjtöttek. A minták közül 940 legfeljebb 300 ms. Teljesült-e az R4 a legközelebbi rang módszerével számolt 95. percentilisre?
+
+<Reveal title="Megoldás">
+
+Nem. A legközelebbi rang módszerével a 95. percentilis a növekvően rendezett minta 0,95 · 1 000 = 950. eleme. A 300 ms-ig terjedő tartományban csak 940 minta van, tehát a 941–1 000. elem, köztük a 950., 300 ms fölött van. A követelményhez legalább 950 mintának kellene 300 ms-on belül lennie. Gyakori tévedés a „95%-os lefedettséggel” összekeverni: az más mennyiség, nem a válaszidő eloszlásáról szól.
+
+</Reveal>
+
+</ExamExample>
+
+## A jó követelmény ismérvei
+
+Az ideális követelmény négy alapismérve:
+
+- **azonosítható:** egyedi azonosítója van, amellyel hivatkozni lehet rá;
+- **konzisztens:** nem mond ellent más követelménynek;
+- **egyértelmű:** csak egyféleképpen érthető;
+- **ellenőrizhető:** eldönthető, hogy a kész rendszer teljesíti-e. Teljesítményjellegű követelményhez meg kell adni, hogyan mérjük az átbocsátóképességet vagy a válaszidőt; használhatóságnál a „jól használható” vagy „tetszik a felhasználóknak” helyett konkrét, egzakt ellenőrzési módszert kell rendelni hozzá.
+
+Az ISO/IEC/IEEE 29148 részletesebb listája az egyedi követelményre:
+
+| Ismérv | Jelentés |
+| --- | --- |
+| Szükséges (necessary) | Ha elhagynánk, olyan hiány keletkezne, amelyet más képesség nem pótol. |
+| Megvalósításfüggetlen (implementation free) | Nem köti meg feleslegesen a tervezést; a mit-et írja le, nem a hogyan-t. |
+| Egyértelmű (unambiguous) | Csak egyféleképpen értelmezhető, egyszerű és érthető. |
+| Konzisztens (consistent) | Nem ütközik más követelménnyel. |
+| Teljes (complete) | Nem szorul további kiegészítésre: mérhető, és kellően leírja a képességet. |
+| Egyszeres (singular) | Egyetlen követelményt tartalmaz, kötőszavakkal összefűzött felsorolás nélkül. |
+| Megvalósítható (feasible) | Technikailag elérhető, belefér a rendszer kereteibe (költség, ütemterv, szabályozás). |
+| Nyomonkövethető (traceable) | Felfelé az érintetti igényig, lefelé a további dokumentumokig követhető. |
+| Ellenőrizhető (verifiable) | Van eszköz annak bizonyítására, hogy a rendszer teljesíti. |
+
+A követelmények halmazára további elvárások vonatkoznak: a készlet legyen teljes (minden szükséges funkciót és hivatkozást tartalmaz), belsőleg és külső dokumentumokkal is konzisztens, és a követelmények prioritása legyen rögzítve. A gyakorlatban egyetlen követelményre sem könnyű mindezt maradéktalanul teljesíteni; ez ideál, amelyhez közelíteni kell.
+
+### Kötelezőségi kulcsszavak és megfogalmazási tanácsok
+
+A kötelezettség fokát segédigékkel jelöljük. Az RFC 2119 kulcsszavai szabványos jelentést kapnak:
+
+| Kulcsszó | Jelentés |
+| --- | --- |
+| MUST, SHALL, REQUIRED | Abszolút kötelező; ha nem teljesül, a rendszer nem felel meg az előírásnak. |
+| MUST NOT, SHALL NOT | Abszolút tilalom. |
+| SHOULD, RECOMMENDED | Ajánlott; indokolt esetben eltérhetünk tőle, ha a következményeket megértettük és mérlegeltük. |
+| SHOULD NOT, NOT RECOMMENDED | Kerülendő; indokolt esetben megengedhető, a következmények mérlegelése után. |
+| MAY, OPTIONAL | Választható; elhagyása esetén is megfelelünk, de fel kell készülni arra, hogy más megvalósítás tartalmazza (például együttműködéskor). |
+
+Az RFC 8174 pontosítása szerint a különleges jelentés csak a csupa nagybetűs alakhoz tartozik; a kisbetűs „should” a köznapi értelmében olvasandó. A felhasználói követelményeknél hasonló konvenció szokásos: a „shall” kötelező, a „should” kívánatos követelményt jelöl, és ezt a dokumentumban következetesen kell alkalmazni.
+
+Az INCOSE Guide to Writing Requirements szerint a követelménymondat megállapodott kötelezettség (agreed-to obligation). Ajánlásai közül néhány: határozott névelő és meghatározott alany („a foglalási szolgáltatás”, nem „egy rendszer”), mértékegységek, mondatonként egy gondolat, aktív szerkezet, a pontatlan szavak („gyors”, „felhasználóbarát”, „megfelelő”, „stb.”, „lehetőleg”) kerülése.
+
+Tipikus rossz minták:
+
+| Rossz követelmény | Probléma |
+| --- | --- |
+| „A rendszer legyen biztonságos.” | Túl általános: nem derül ki, mi ellen és milyen mértékben. |
+| „A rendszer Fast Fourier Transformation algoritmust használjon a bejövő jelnél.” | A megoldást írja le, nem a problémát (megvalósításfüggő). |
+| „A rendszer folytassa a normál működést a hiba fellépése után nemsokkal.” | Nem elég precíz: mennyi a „nemsokkal”? |
+| „A szenzoradatokat időbélyeggel kell ellátni beérkezés után.” | Passzív szerkezet: nem derül ki, ki a felelős. |
+| „Unauthorized personnel could not access the system.” | A „could” nem kötelezőségi kulcsszó; „shall not” kellene. |
+
+<ExamExample title="Rossz követelmények átírása">
+
+Írd át ellenőrizhetővé az alábbi követelményeket! Ahol hiányzik adat, vegyél fel észszerű értéket, és jelöld, mit kell még tisztázni az érintettekkel.
+
+1. „A foglalási oldal legyen gyors.”
+2. „A rendszer folytassa a normál működést a hiba fellépése után nemsokkal.”
+3. „A szenzoradatokat időbélyeggel kell ellátni beérkezés után.”
+4. „A rendszer legyen könnyen használható és megbízható.”
+
+<Reveal title="Megoldás">
+
+1. „A foglalási végpont válaszidejének 95. percentilise legfeljebb 300 ms, 100 egyidejű virtuális kliens és tízperces mérés mellett, az előírt tesztkörnyezetben.” Tisztázandó: terhelési profil, a mért szakasz két végpontja.
+2. „Szoftverhiba miatti leállás után a vezérlő 30 másodpercen belül újraindul, és a leállás előtti utolsó mentett állapotból folytatja a működést.” Tisztázandó: mi a „normál működés”, mennyi adatvesztés megengedett.
+3. „Az adatgyűjtő modul minden beérkező szenzorüzenetet a beérkezéstől számított 10 ms-on belül UTC időbélyeggel lát el.” Az alany megnevezése megszünteti a passzív szerkezetet.
+4. Két követelményre kell bontani (egyszeresség). „Az új kezelő 2 óra betanítás után egy foglalást segítség nélkül, legfeljebb 1 perc alatt rögzít.” és „A foglalási szolgáltatás rendelkezésre állása havi szinten legalább 99,5%, a tervezett karbantartási ablakot nem számítva.”
+
+Mind a négy javított változat azonosítható alanyt, mérhető küszöböt és mérési feltételt tartalmaz.
+
+</Reveal>
+
+</ExamExample>
+
+## A követelménytervezési folyamat
+
+Az IREB szerint a követelménykezelés négy fő tevékenységből áll, amelyek nem egymás után, hanem iteratívan, egymásba fonódva zajlanak:
+
+| Tevékenység | Tartalom |
+| --- | --- |
+| Feltárás, felmérés (elicitation) | A követelmények összegyűjtése az érintettekkel együttműködve. Nem egyszeri lépés, hanem sok iterációból álló, folyamatos munka. |
+| Dokumentálás (documentation) | A követelmények rögzítése valamilyen formában (szöveg, user story, használati eset, modell). |
+| Validáció és egyeztetés (validation, negotiation) | A követelmények ellenőrzése (például megvalósítható-e), és egyeztetés az érintettekkel a nem egyértelmű vagy egymásnak ellentmondó követelményekről. |
+| Menedzsment (management) | A követelmények nyilvántartása, követése, a változások kezelése. |
+
+Ugyanezt a négy tevékenységet szokás az üzleti elemző (business analyst) fő feladataiként is felsorolni: felmérés, dokumentálás, egyeztetés, kezelés.
+
+<Callout kind="figure" title="Ábra helye: a követelménykezelés tevékenységei">
+
+Négy dobozból álló kör: Feltárás, Dokumentálás, Validáció és egyeztetés, Menedzsment; a nyilak körbe mutatnak, és bármely tevékenységből vissza lehet lépni a feltáráshoz, jelezve az iterativitást.
 
 </Callout>
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-nyomonkovetes">
+A folyamat a következő lépésekre bontható:
 
-Egy követelményhez adj stabil azonosítót, majd kösd össze a felelős tervrésszel, kóddal és az ellenőrző teszttel. Például a `R-14` a maximum egyszerre letölthető jelentések száma. Rögzítjük, hogy a jelentéskiszolgáló limitere érvényesíti, az integrációs teszt pedig a határon és fölötte ellenőrzi. Az azonosító kódkommentben is megjelenhet, a kapcsolatok nyilvántarthatók követelménykezelőben vagy követési táblában is. A követelmény teljes szövegét egyetlen irányadó helyen tartsd. Új limitnél az azonosító alapján megkereshető a megvalósítás és az érintett teszt.
+1. **Megvalósíthatósági tanulmány (feasibility study):** rövid vizsgálat arról, hogy a rendszer hozzájárul-e a szervezet céljaihoz, megvalósítható-e a jelenlegi technológiával és a kereten belül, és integrálható-e a meglévő rendszerekkel. Eredménye a döntés a folytatásról.
+2. **Feltárás és elemzés (elicitation and analysis):** spirálisan ismétlődő ciklus négy tevékenységgel: a követelmények felderítése (requirements discovery); osztályozása és szervezése (a kapcsolódó követelmények csoportosítása, gyakran az architektúra alrendszerei szerint); priorizálása és egyeztetése (a konfliktusok feloldása); dokumentálása. A spirál minden körében mélyül a megértés.
+3. **Specifikáció (specification):** a felhasználói és rendszerkövetelmények rögzítése a követelménydokumentumban.
+4. **Validáció (validation):** annak ellenőrzése, hogy a követelmények valóban azt a rendszert írják-e le, amelyet a megrendelő akar.
 
-</Block>
+Mindezt végigkíséri a követelménymenedzsment, mert a követelmények a fejlesztés alatt és után is változnak.
 
-## 2.2 Foglalási szabályok a fejezetek példáihoz
+<Callout kind="figure" title="Ábra helye: a feltárás és elemzés spirálja">
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-05">
+Spirál négy negyeddel: felderítés, osztályozás és szervezés, priorizálás és egyeztetés, dokumentálás; a spirál kifelé haladva az egyre részletesebb követelménydokumentum felé vezet.
 
-R1. Az aktív hallgató olyan szabad eszközre foglalhat, amely megfelel a szabályoknak. A sikeres kérés aktív foglalást hoz létre. Ha a foglalás pillanatában az eszköz foglalt, a kérés elutasítandó akkor is, ha a listázáskor szabadnak látszott.
+</Callout>
 
-</Block>
+### Priorizálás
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-06">
+Mindent nem lehet megvalósítani, ezért el kell dönteni, mire fókuszáljunk először. Az IREB kockázatalapú szemléletében két szempontot vetünk össze: mennyire fontos a követelmény az érintettnek (kisebb, jelentős, kritikus), és mekkora kár származik abból, ha kimarad (alacsony, közepes, magas). A két tengely által kijelölt mátrix „kritikus” sarkában lévő követelmények érdemelnek nagy erőfeszítést, a „nem kritikus” sarokban lévők keveset. A kategóriák jellemzően magas szintűek, nem pontos számértékek.
 
-R2. Egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozhat. A tulajdonos lemondhatja saját aktív foglalását, ekkor az inaktívvá válik. A határidőkor a még aktív foglalás lejár. A lemondott és a lejárt foglalás megmarad a történetben.
+<Callout kind="figure" title="Ábra helye: kockázatalapú priorizálási mátrix">
 
-</Block>
+3×3-as rács: vízszintes tengelyen az érintett szerinti fontosság (kisebb, jelentős, kritikus), függőlegesen a kimaradás hatása (alacsony, közepes, magas); a jobb felső, sötétített rész felirata „Kritikus: nagy erőfeszítést érdemel”, a bal alsóé „Nem kritikus: kevés erőfeszítést érdemel”.
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-07">
+</Callout>
 
-R3. A foglalási idő egész napban adható meg, minimum 1 nap. Aktív fióknál az 1–3 napos foglalás bármelyik hallgatói jogosultság esetén engedélyezett. A 4–7 naposhoz hosszabbítási jogosultság kell. A 7 nap fölötti igény minden esetben elutasítandó. Inaktív fióknál minden kérés elutasítandó.
+Elterjedt egyszerű módszer a MoSCoW-priorizálás, amelyet főleg agilis projektekben használnak: Must have (nélküle nincs kiadás), Should have (fontos, de átmenetileg megkerülhető), Could have (ha marad rá idő), Won't have this time (most biztosan nem, de rögzítjük). A prioritás nem kőbe vésett: piaci, jogszabályi vagy üzleti változás miatt újra kell egyeztetni. Priorizálni minden projektben kell, nemcsak agilisban, hiszen a kapacitás hagyományos projektben is véges.
 
-</Block>
+## Követelményfeltárás
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-08">
+A követelményfeltárás (requirements elicitation) tipikus nehézségei:
 
-R4. A foglalási végpont válaszidejének 95. percentilise legfeljebb 300 ms, 100 egyidejű virtuális kliens, az előírt terhelési profil és tízperces mérés mellett. A profilnak tartalmaznia kell a sikeres és elutasított esetek arányát, a tesztkörnyezetet és az időmérés két pontját.
+- az érintettek gyakran nem tudják pontosan, mit akarnak a rendszertől, vagy irreális igényeket fogalmaznak meg;
+- a saját szakterületük nyelvén, implicit tudásra építve beszélnek;
+- a különböző érintettek igényei ütköznek;
+- szervezeti és politikai tényezők befolyásolják az igényeket (egy vezető a saját befolyását növelő funkciót kér);
+- az elemzés közben változik a gazdasági és üzleti környezet, új érintettek jelennek meg.
 
-</Block>
+A feltárás technikái:
 
-## Megoldott vizsgafeladat
+| Technika | Lényege | Erőssége | Korlátja |
+| --- | --- | --- | --- |
+| Interjú (interview) | Kötött (előre megadott kérdések) vagy nyitott (kötetlen beszélgetés) kérdezés; a jó kérdező nyitott, nem előre kész megoldást keres, és egy indító kérdéssel vagy javaslattal (springboard) indítja a beszélgetést. | A rendszer egészéről és az érintettek munkájáról ad képet. | A szakterületi tudás implicit része, a „mindenki tudja” dolgok kimaradnak. |
+| Workshop (közös műhely) | Több érintett moderált, közös ülése, ahol egyszerre egyeztetnek és döntenek. | Gyorsan feltárja és feloldja a konfliktusokat, közös képet teremt. | Erős résztvevők elnyomhatják a többieket; szervezésigényes. |
+| Megfigyelés, etnográfia (ethnography) | Az elemző a felhasználók valódi munkakörnyezetében figyeli a munkát. | Feltárja a tényleges (nem a formálisan leírt) munkamódot, az implicit együttműködést. | Meglévő gyakorlatot mutat, új funkciók, innováció felfedezésére kevésbé alkalmas. |
+| Tanonckodás (apprenticing) | Az elemző „beáll tanulónak”, és a felhasználó betanítja a munkájára. | A rutinná vált, ki nem mondott tudást is átadja. | Időigényes. |
+| Kérdőív (questionnaire) | Sok érintett írásos megkérdezése. | Nagy, szétszórt felhasználói körnél olcsó, számszerűsíthető. | Nincs visszakérdezés; csak arra ad választ, amire kérdeztünk. |
+| Forgatókönyv (scenario) | Konkrét használati történet: kiinduló állapot, normál lefutás, mi romolhat el, párhuzamos tevékenységek, záróállapot. | Az emberek konkrét példához könnyebben kapcsolódnak, mint absztrakt leíráshoz. | Egy forgatókönyv csak egy esetet fed le. |
+| Használati eset (use case) | Szereplő és rendszer interakcióinak rendszerezett leírása (lásd lent). | Strukturált, a funkcionális követelmények leltárát adja. | Nemfunkcionális követelményeket kevésbé fed le. |
+| Prototípus (prototype) | A rendszer egy részének vázlata vagy kipróbálható modellje. | Az érintett „látja, mit kapna”, így pontosítja az igényét. | Félrevezető lehet, ha a prototípust kész terméknek hiszik. |
+| Dokumentumelemzés | Meglévő rendszer leírása, űrlapok, szabályzatok, jogszabályok, hibajegyek vizsgálata. | Az érintettektől függetlenül elérhető, szakterületi szabályokat tár fel. | Elavult lehet, és nem mutatja a tényleges gyakorlatot. |
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-09">
+A nézőpont-orientált feltárás (viewpoint-oriented elicitation) az érintetteket nézőpontokba szervezi: interaktor nézőpont (aki közvetlenül használja a rendszert), közvetett nézőpont (akinek érdeke fűződik hozzá, de nem használja, például vezetés, hatóság) és szakterületi nézőpont (a terület szabványai, szabályai). Így kisebb az esélye, hogy egy érintetti kör kimarad.
 
-A megrendelő minden diáknak automatikus egynapos hosszabbítást kér lejárat előtt. Mely artefaktumokra hat?
+### Interjútól a használatieset-leltárig
 
-</Block>
+A modellezés első lépésében a szakterület képviselőivel üzleti interjút készítünk. Az interjú lejegyzése szöveges folyamatleírás, amelyet hierarchikusan rendezve, táblázatos, strukturált szöveggé alakítunk: soronként ki (melyik szereplő), milyen gyakran, mit tesz, és megjegyzés. Egy koncertjegy-értékesítő rendszer (TicketFirst) interjújából például a „Koncertlátogatás” folyamat három szakasza (jegyvásárlás, koncert lebonyolítása, bónuszpontok jóváírása) és ezek lépései (bejelentkezés, koncert kiválasztása, hely kiválasztása, fizetés, jegyellenőrzés, beléptetés) rajzolódnak ki.
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-10">
+A strukturált szövegből azonosítjuk az üzleti folyamatokat és a használati eseteket. A kettő hasonló (UML-ben mindkettőt ellipszis jelöli), de lényegesen különbözik:
 
-**Megoldás.** A követelményhez külön változásazonosítót kell adni. Először tisztázandó az automatikus hosszabbítás engedélye, a maximális napok betartása és az ütközés foglalás-várólistával. R2 állapotgépének időeseményei és R3 küszöbei érintettek. A Foglalás objektum lejárati ideje, az ütemező és a konkurens ellenőrzés módosulhat. Az elfogadási tesztek határai (lejárat előtt/pontosan/után) és a regressziós esetek azonosíthatók. Döntés után az új baseline verziója köti össze a jóváhagyott igényt, tervet és tesztet.
+| Szempont | Üzleti folyamat | Használati eset |
+| --- | --- | --- |
+| Tartalom | Összetett szakterületi vagy technikai lefutás | Egyetlen szakterületi vagy technikai munkalépés |
+| Időtartam | Hosszú (napok, hetek, hónapok) | Rövid (másodpercek, percek) |
+| Megszakítás | Megszakítható | Automatikusan, megszakítás nélkül fut le |
+| Rendszerhatár | Átlépi a rendszerhatárokat, több rendszer és ember valósítja meg | Egyetlen rendszerre vonatkozik |
+| Lefutás | Esetleg csak részben automatikus | Egy rendszer teljesen automatikusan megvalósítja |
+| Nézőpont | Fehérdoboz: a szereplők és alkalmazások rendszerébe befelé néz | Feketedoboz: kívülről, egy rendszerre néz |
+| Célcsoport | Szakterületi szakemberek | Technikai személyzet, fejlesztők |
 
-</Block>
+Az üzleti folyamatok felsorolása, az üzletifolyamat-leltár (process inventory) kijelöli a rendszer határait: az ábrán a rendszer fő folyamatai és a hozzájuk kapcsolódó szereplők látszanak. A használatieset-leltár a használati eseteket alrendszerek szerint csoportosítja. A leltárak készítése közben kiderülnek az interjúból kimaradt részletek, ezért az érintettekkel többször kell egyeztetni, és a már véglegesnek hitt leírások is változhatnak. A használatieset-diagram jelölését és a «include», «extend» kapcsolatok szemantikáját az UML-ábratárban és a használati esetekről szóló fejezetben részletezzük.
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-11">
+<Callout kind="figure" title="Ábra helye: üzletifolyamat-leltár">
 
-Nyomkövetési példa. R2 → aktív foglalás adatbáziskényszere → T-ATOM, két egyidejű kérés. A visszirányú kapcsolatból látszik, mely követelmény miatt van T-ATOM. Egy követelményhez kapcsolódhat több teszt, egy teszthez több követelmény.
+A TicketFirst rendszerhatár-téglalapjában négy üzleti folyamat ellipszise (Jegyvásárlás, Koncert lebonyolítása, Bónuszpontok jóváírása, Bónuszpontok felhasználása), a határon kívül a szereplők (Néző, Személyzet, Terjesztőpartner, Partner jegyiroda, Bónuszpartner) pálcikaemberként, összekötő vonalakkal a folyamataikhoz, alul a kapcsolódó Partner-nyilvántartó rendszer.
 
-</Block>
+</Callout>
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-12">
+## Megfogalmazási formák
 
-**Gyakori hiba.** A „legyen gyors” konkrét mérési feltételek nélkül marad. A „95% lefedettség” más mennyiséget mér, mint a 95. percentilis.
+Egy triviálisnál bonyolultabb rendszerre szinte lehetetlen teljesen pontos, egyértelmű és teljes követelményhalmazt megadni: túl sok időbe és erőforrásba kerülne, vagy maga a leírás lenne kezelhetetlenül bonyolult. Az alapvető kompromisszum (trade-off) a precizitás (egyértelműség, kevesebb hiba, jobb minőség) és a költség (idő, erőforrás, érthetőség) között áll fenn. A helyes szint a kontextustól függ: egy új mobiljátéknál elég a fő irányokat és a célközönséget rögzíteni, és a valós visszajelzésekből pontosítani; egy atomerőmű vezérlőszoftverénél nem engedhető meg, hogy két év fejlesztés után derüljön ki valami lényeges kimaradása.
 
-</Block>
+| Forma | Precizitás | Tipikus terület |
+| --- | --- | --- |
+| Természetes nyelvű szöveg | Jobbára érthető, de nem túl precíz | Szerződés, műszaki leírás, issue, wiki |
+| Strukturált szöveg (sablon, űrlap) | Közepes, egységes szerkezet | Szabályozott és kritikus rendszerek |
+| User story és elfogadási kritérium | Beszélgetést indít, a kritérium pontosít | Agilis fejlesztés |
+| Használatieset-leírás | Lépésről lépésre rendezett interakció | Funkcionális követelmények rendszerezése |
+| Fél-formális modell (UML, SysML) | Definiált elemkészlet és kapcsolatok | Rendszertervezés, kritikus rendszerek |
+| Formális (matematikai, logikai) leírás | Egyértelmű, gépileg ellenőrizhető | Biztonságkritikus rendszerek |
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-13">
+### Természetes nyelv
 
-**Rövid vizsgaválasz.** A követelmény életciklusa a gyűjtéstől a kontrollált változtatásig tart. A specifikáció tételesen ellenőrizhető, a nyomkövetés pedig a változás hatásának elemzéséhez szükséges.
+A természetes nyelvű leírás hossza és formája a környezettől függ: egyoldalas leírástól a százoldalas dokumentumig, Word- vagy PDF-dokumentumtól az issue-kezelő bejegyzéséig. A természetes nyelvnek három tipikus problémája van: a pontosság hiánya (nehéz egyértelműen, ugyanakkor olvashatóan fogalmazni); a követelmények összekeveredése (funkcionális és nemfunkcionális követelmény, rendszercél és tervezési információ egy mondatban); és a követelmények összevonása (több követelmény egyetlen követelménynek álcázva). Ajánlott: egységes formátum minden követelményre, következetes nyelvhasználat (shall és should), a kulcsrészek kiemelése, a szakzsargon kerülése, és minden követelményhez az indoklás (rationale) rögzítése.
 
-</Block>
+### Strukturált szöveg és sablonok
 
-<Block id="szoftvertechnologia-kovetelmenyek-jegyzet-bekezdes-14">
+A strukturált szövegben minden követelményt egy minta szerint fogalmazunk. Angol nyelven elterjedt a Subject – Auxiliary – Verb – Object – Conditions sorrend: kire vonatkozik, mennyire kötelező, mit kell tenni, mivel, milyen feltételek mellett. Például: „The engine controller shall lower the vehicle speed if it is higher than the target speed.” Tanácsok: kerüljük a passzív szerkezetet, mert elrejti a felelőst, és használjunk mennyiségi jellemzőt („gyorsan válaszoljon” helyett „5 másodpercen belül válaszoljon”).
 
-**Önellenőrzés.** 1 000 mintából 940 válasz legfeljebb 300 ms. Teljesült R4 az empirikus legközelebbi ranggal? Megoldás. Nem. A rendezett mintában a 950. érték is 300 ms fölötti, mert a 300 ms-ig terjedő tartományban csak 940 minta van.
+Az űrlapalapú (form-based) specifikáció minden funkcióhoz ugyanazokat a mezőket tölti ki. Az R1 és R3 így:
 
-</Block>
+| Mező | Tartalom |
+| --- | --- |
+| Funkció | Foglalás létrehozása |
+| Leírás | A hallgató egy eszközt adott számú napra lefoglal. |
+| Bemenetek | Hallgatóazonosító, eszközazonosító, napok száma |
+| Forrás | A hallgató a webes felületen |
+| Kimenetek | Foglalási azonosító vagy elutasítás oka |
+| Cél | A hallgató felülete; a foglalási nyilvántartás |
+| Művelet | A rendszer ellenőrzi a fiók állapotát, a napok számát és a jogosultságot (R3), majd atomi lépésben ellenőrzi, hogy az eszköznek nincs aktív foglalása, és létrehozza a foglalást (R1, R2). |
+| Igényli | Hallgatói fiók, eszköznyilvántartás |
+| Előfeltétel | A hallgató bejelentkezett. |
+| Utófeltétel | Siker esetén az eszközhöz pontosan egy aktív foglalás tartozik, és az a kérelmezőé. |
+| Mellékhatás | Nincs (a visszaigazoló e-mail választható, MAY). |
+
+Az ETCS (European Train Control System) rendszerkövetelmény-specifikációja (SUBSET-026) valós példa erre a stílusra: kilenc dokumentumban, több mint 800 oldalon rögzíti a legfelső szintű követelményeket. Megfigyelhető, hogy minden követelménynek egyedi azonosítója van, a megfelelő segédigéket használják, és a már nem érvényes követelményt nem törlik, hanem a helyén „intentionally deleted” bejegyzést hagynak. Így nem csúsznak el az utána következő azonosítók, és a hivatkozások, korábbi verziók követhetők maradnak.
+
+### User story és elfogadási kritérium
+
+A user story (felhasználói történet) az agilis módszerek alapeleme: egy felhasználói igény rövid, a felhasználó nyelvén megfogalmazott leírása. A klasszikus sablon a szerep, a cél és az indíték hármasa: „Én, mint [felhasználótípus], azt szeretném, hogy [cél], azért, hogy [indíték].” (Angolul: As a [type of user], I want [some goal] so that [some reason].) Más sablonok is elterjedtek. Jellemzői: eredetileg fizikai kártya; nem végleges szerződés, hanem a megrendelővel, felhasználóval folytatott beszélgetés kiindulópontja; „éppen időben” (just-in-time), iteratívan pontosodik; üzleti, nem technikai nyelven íródik. Az úgynevezett 3C szerint a story három részből áll: kártya (card), beszélgetés (conversation) és megerősítés (confirmation), ez utóbbi az elfogadási kritérium. Példák:
+
+- „Én, mint lakossági ügyfél, azt szeretném, hogy időzíteni tudjak jövőbeli fizetéseket, azért, hogy időre befizessem a számlákat.”
+- „Én, mint étteremtulajdonos, azt szeretném, hogy valós időben frissítsem az étlapot, azért, hogy az ügyfelek friss információt lássanak.”
+- „Én, mint könyvtártag, azt szeretném, hogy online meghosszabbítsam a könyveket, azért, hogy ne kelljen ezért bemennem a könyvtárba.”
+
+A jó user story az INVEST ismérveknek felel meg:
+
+| Betű | Ismérv | Jelentés |
+| --- | --- | --- |
+| I | Független (independent) | Más storyktól függetlenül megvalósítható és ütemezhető. |
+| N | Megtárgyalható (negotiable) | Még nem szerződés; a részletek a beszélgetésben alakulnak. |
+| V | Értékes (valuable) | Értéket ad a felhasználónak vagy a megrendelőnek. |
+| E | Becsülhető (estimable) | A ráfordítás bizonyos közelítéssel becsülhető. |
+| S | Kicsi (small) | Belefér egy fejlesztési iterációba. |
+| T | Tesztelhető (testable) | Már a megvalósítás előtt megadható, hogyan ellenőrizzük. |
+
+Az elfogadási kritérium (acceptance criterion) azokat a feltételeket rögzíti, amelyek teljesülésekor a story késznek és elfogadottnak tekinthető; konkretizálja a story határait, és az elfogadási tesztek alapja. Elterjedt formája a Given–When–Then szerkezet: Given (milyen helyzetben), When (ki mit tesz), Then (mi legyen az eredmény).
+
+### Specifikáció példákon keresztül: Gherkin
+
+A specifikáció példákon keresztül (Specification by Example) abból indul ki, hogy az absztrakt követelményt könnyű félreérteni, a konkrét példák viszont közös megértést teremtenek, és közvetlenül összekapcsolják a követelményt a teszttel. Kollaboratív folyamat: az üzleti szakértő, a fejlesztő és a tesztelő együtt írja a példákat. Gyakori nyelve a Gherkin, amelyet több eszköz (például a Cucumber) végrehajtható tesztként futtat. Főbb elemei: Feature (a leírt funkció, gyakran user story formájában), Scenario (egy konkrét példa a funkció működésére; egy funkcióhoz több is tartozik), Given–When–Then lépések, és Background (több forgatókönyv közös Given része, például táblázatos példaadatok). Az R1 és R2 elfogadási kritériumai így:
+
+```gherkin
+Feature: Eszköz foglalása
+  Hallgatóként szeretnék szabad eszközt foglalni,
+  hogy a laborfeladathoz biztosan legyen eszközöm.
+
+  Background:
+    Given "Anna" és "Béla" aktív hallgatói fiókkal rendelkezik
+    And az "OSC-07" oszcilloszkópnak nincs aktív foglalása
+
+  Scenario: Sikeres foglalás szabad eszközre (R1)
+    When "Anna" 2 napra lefoglalja az "OSC-07" eszközt
+    Then a foglalás aktív állapotú
+    And az "OSC-07" eszközhöz pontosan egy aktív foglalás tartozik
+
+  Scenario: Közben lefoglalt eszköz elutasítása (R1, R2)
+    Given "Béla" a listában szabadnak látta az "OSC-07" eszközt
+    And "Anna" közben 2 napra lefoglalta
+    When "Béla" 1 napra lefoglalja az "OSC-07" eszközt
+    Then a kérést "Az eszköz foglalt" üzenettel elutasítja a rendszer
+    And az "OSC-07" eszközhöz továbbra is egy aktív foglalás tartozik
+```
+
+### Használatieset-leírás
+
+A használati eset szöveges leírása táblázatos sablont követ. Tipikus mezői: egyedi azonosító; név (a dokumentumban következetesen használva); rövid leírás; érintett szereplők (elsődleges szereplő az, aki a főszerepet játssza, jellemzően elindítja); kiváltó esemény; paraméterek; előfeltétel (a rendszer állapotára vonatkozó feltétel, amelynek teljesülnie kell a sikeres lefutáshoz); standard lefutás vagy elsődleges forgatókönyv (a leggyakoribb, sikeres eset lépései); kivételek és alternatívák (másodlagos forgatókönyvek); utófeltétel (a lefutás utáni állapot); eredmény (a szereplő számára érzékelhető kimenet); átlagos időtartam; utalások más dokumentumokra (például felhasználóifelület-terv); megjegyzések, nyitott kérdések. Az üzleti folyamat táblázata ugyanilyen, de időtartam helyett gyakoriságot rögzít, és az eredmény a szereplő célja, nem egy kimenet.
+
+| Mező | Foglalás lemondása |
+| --- | --- |
+| Azonosító | HE-04 |
+| Szereplők | 1. Hallgató (elsődleges), 2. Értesítési szolgáltatás |
+| Kiváltó esemény | A hallgató nem tudja használni a lefoglalt eszközt. |
+| Előfeltétel | A hallgató bejelentkezett, és van saját aktív foglalása. |
+| Standard lefutás | 1. A hallgató kiválasztja a foglalást. 2. A rendszer megerősítést kér. 3. A hallgató megerősít. 4. A rendszer inaktívvá teszi a foglalást. |
+| Alternatívák | 3a. A hallgató visszalép: a foglalás aktív marad. 4a. A foglalás időközben lejárt: a rendszer jelzi, hogy már nem aktív. |
+| Utófeltétel | A foglalás inaktív, a történetben megmarad, az eszköz újra foglalható (R2). |
+| Átlagos időtartam | 30 másodperc |
+
+### Fél-formális modellek
+
+A fél-formális leírás a természetes nyelvnél precízebb: definiált elemkészlete van (követelmény, szereplő, kontextus), ábrázolja az elemek közti kapcsolatokat, és paramétereket, kényszereket fogalmaz meg. Ilyen az UML (használatieset-, aktivitás-, állapotgép-diagram) és a SysML, amelynek külön követelménydiagramja van. A Thirty Meter Telescope (TMT) SysML-modelljében minden követelmény egy-egy doboz egyedi azonosítóval és szöveges leírással, a dobozokat finomítási (refine) és származtatási (derive) kapcsolatok kötik össze, és minden követelményhez metaadat (verzió, ellenőrző, utolsó módosító) tartozik; ez biztosítja a visszakövethetőséget. A rendszerszintű követelmények itt is a szakterület nyelvén szólnak (a tükörszegmensek mozgatásáról).
+
+A követelmények modellezése jellemzően három nézőpontból történik: adat- vagy szerkezeti nézőpont (milyen fogalmak és kapcsolataik vannak, például osztálydiagram), funkcionális nézőpont (milyen funkciók alakítják át a bemenetet kimenetté, például aktivitásdiagram) és viselkedési nézőpont (hogyan reagál a rendszer eseményekre, milyen állapotokon megy át, például állapotgép).
+
+### Formális leírás
+
+A természetes nyelv összetett logikai feltételeknél nem elég precíz. Az előadás példája: „Az automata tempomatot nem szabad bekapcsolni, ha a sebesség kevesebb mint 50 km/h vagy esik az eső és nem autópályán vagyunk.” A mondat kétféleképpen zárójelezhető, és a két olvasat eltérő rendszert ír elő:
+
+```text
+TILOS_1 = (SPEED < 50) OR (RAINING AND NOT HIGHWAY)
+TILOS_2 = ((SPEED < 50) OR RAINING) AND NOT HIGHWAY
+```
+
+Logikai alapú nyelven (például TLA+) megfogalmazott követelményekből és magas szintű rendszermodellekből a tervezés korai szakaszában automatikusan ellenőrizhető, hogy egy tulajdonság teljesül-e: az eszköz bizonyítást vagy ellenpéldát ad, és kimutatja az ellentmondásokat.
+
+<ExamExample title="A tempomat-követelmény két olvasata">
+
+Az előző kódrészlet két olvasata közül melyik tiltja és melyik engedi a bekapcsolást a következő helyzetekben? a) Autópályán, 40 km/h-val, száraz időben. b) Városban, 100 km/h-val, esőben. c) Városban, 100 km/h-val, száraz időben. Mit mutat az eredmény?
+
+<Reveal title="Megoldás">
+
+| Helyzet | TILOS_1 | TILOS_2 |
+| --- | --- | --- |
+| a) autópálya, 40 km/h, száraz | igaz (tilos) | hamis (szabad), mert HIGHWAY igaz |
+| b) város, 100 km/h, eső | igaz (tilos) | igaz (tilos) |
+| c) város, 100 km/h, száraz | hamis (szabad) | hamis (szabad) |
+
+Az a) eset megkülönbözteti a két olvasatot: a természetes nyelvű mondat nem egyértelmű, a formális alak kikényszeríti a döntést. A szokásos precedencia szerint (AND erősebb, mint OR) a dián szereplő kifejezés a TILOS_1-nek felel meg; hogy az érintett valóban ezt akarta-e, csak egyeztetéssel dönthető el.
+
+</Reveal>
+
+</ExamExample>
+
+## Interfészspecifikáció
+
+A legtöbb rendszer más rendszerekkel együtt működik, ezért a követelménydokumentumnak a meglévő és az új rendszerek közötti interfészeket is pontosan meg kell határoznia, a fejlesztés korai szakaszában. Háromféle interfész különböztethető meg:
+
+- **eljárásinterfész (procedural interface):** a meglévő rendszer vagy alrendszer szolgáltatásai, amelyeket műveletek hívásával érünk el (alkalmazásprogramozási felület, API);
+- **adatszerkezetek:** a rendszerek között átadott adatok szerkezete (például üzenetformátum, sémák);
+- **adatábrázolás:** a meglévő alrendszerben rögzített adatreprezentáció (bitsorrend, kódolás, mértékegység).
+
+Az interfészt formális vagy fél-formális jelöléssel, például programnyelvi interfész-leírással adjuk meg, a műveletek előfeltételével és utófeltételével kiegészítve. Ez szerződésként működik: az előfeltétel betartása a hívó kötelessége, az utófeltétel a művelet garantált hatása, az invariáns pedig az objektum minden érvényes állapotában fennálló szabály (itt: egy eszközhöz legfeljebb egy aktív foglalás tartozik). A foglalási szolgáltatás felülete:
+
+```java
+/** Az eszközkölcsönző foglalási szolgáltatása (R1–R3).
+ *  Invariáns: egy eszközhöz egyszerre legfeljebb egy aktív foglalás tartozik (R2). */
+public interface FoglalasiSzolgaltatas {
+
+    /**
+     * Előfeltétel: a hívó hitelesített hallgató; a paraméterek nem null értékűek.
+     * Utófeltétel: siker esetén létrejön egy aktív foglalás a megadott napokra,
+     *              és a visszaadott azonosító erre a foglalásra mutat.
+     * @throws EszkozFoglaltException  ha a kérés pillanatában már van aktív foglalás (R1)
+     * @throws ElutasitottKeresException ha a fiók inaktív, a napok száma 1-nél kisebb vagy 7-nél nagyobb,
+     *                                   vagy 4–7 naphoz nincs hosszabbítási jogosultság (R3)
+     */
+    FoglalasAzonosito foglal(HallgatoAzonosito hallgato, EszkozAzonosito eszkoz, int napok);
+
+    /**
+     * Előfeltétel: a foglalás aktív, és a hívó a tulajdonosa.
+     * Utófeltétel: a foglalás inaktív, a foglalástörténetben megmarad (R2).
+     */
+    void lemond(HallgatoAzonosito hallgato, FoglalasAzonosito foglalas);
+}
+```
+
+## A követelményspecifikációs dokumentum
+
+A szoftverkövetelmény-specifikáció (software requirements specification, SRS) a hivatalos dokumentum arról, mit kell a fejlesztőknek megvalósítaniuk; a felhasználói és a rendszerkövetelményeket egyaránt tartalmazza. Nem tervdokumentum: azt rögzíti, mit tegyen a rendszer, nem azt, hogyan. Olvasói és céljaik:
+
+| Olvasó | Mire használja |
+| --- | --- |
+| Megrendelők | Rögzítik és ellenőrzik, hogy a követelmények az igényeiket fedik-e; megadják a változtatásokat. |
+| Vezetők | Ajánlatot készítenek és a fejlesztési folyamatot tervezik belőle. |
+| Rendszermérnökök | Megértik belőle, milyen rendszert kell fejleszteni. |
+| Teszttervezők | Validációs teszteket terveznek belőle. |
+| Karbantartók | Megértik belőle a rendszert és részei kapcsolatát. |
+
+A dokumentum részletessége a rendszer típusától és a folyamattól függ. Kritikus, szerződéses vagy több szervezet által fejlesztett rendszernél (bankok, biztosítók, kórházak, államigazgatás) szabvány írja elő a szerkezetet; agilis fejlesztésben a követelmények zöme a backlogban él, és csak a rendszerszintű, nemfunkcionális vagy szabályozási követelmények kerülnek külön dokumentumba.
+
+Az ISO/IEC/IEEE 29148 rendszerkövetelmény-specifikációjának szerkezete:
+
+| Fejezet | Tartalom |
+| --- | --- |
+| 1. Bevezetés | Rendszer célja, hatóköre, áttekintése (rendszerkontextus, rendszerfunkciók, felhasználói jellemzők), definíciók |
+| 2. Hivatkozások | Kapcsolódó dokumentumok, szabványok |
+| 3. Rendszerkövetelmények | Funkcionális, használhatósági és teljesítménykövetelmények; külső és belső interfészkövetelmények; rendszerműveletek; üzemmódok és állapotok; fizikai jellemzők; környezeti feltételek; biztonsági, információkezelési, szabályozási és életciklus-fenntartási követelmények; csomagolás, szállítás |
+| 4. Ellenőrzés | A 3. fejezet alpontjaival párhuzamosan: hogyan ellenőrizzük az egyes követelményeket |
+| 5. Függelékek | Feltételezések és függőségek, rövidítések |
+
+<Callout kind="figure" title="Ábra helye: az ISO/IEC/IEEE 29148 szerinti dokumentumszerkezet">
+
+Fejezetvázlat két keretben: felül Bevezetés és Hivatkozások, alul a Rendszerkövetelmények tizenhárom alpontja, az Ellenőrzés (a 3. fejezettel párhuzamos) és a Függelékek.
+
+</Callout>
+
+Elterjedt az IEEE 830 szabványra épülő, a felhasználói és a rendszerkövetelményt elválasztó szerkezet: előszó (olvasók, verziótörténet); bevezetés (miért kell a rendszer, hogyan illeszkedik a szervezet céljaihoz); fogalomtár; felhasználói követelmények (szolgáltatások és nemfunkcionális követelmények közérthetően); rendszerarchitektúra (magas szintű áttekintés az alrendszerek elosztásáról); rendszerkövetelmény-specifikáció (részletes funkcionális és nemfunkcionális követelmények, interfészek); rendszermodellek; a rendszer evolúciója (az alapvető feltételezések és a várható változások); függelékek; tárgymutató.
+
+## Követelményvalidáció
+
+A követelményvalidáció (requirements validation) azt vizsgálja, hogy a követelmények valóban azt a rendszert írják-e le, amelyet a megrendelő akar. Azért kell korán elvégezni, mert a hiba javításának költsége a fejlesztés előrehaladtával meredeken nő. Ha egy követelményből kimarad egy speciális eset, és ez csak a kész rendszer tesztelésekor vagy a felhasználói visszajelzésből derül ki, meg kell keresni az okot, kitalálni a javítást, ellenőrizni, hogy az nem ront-e el mást, módosítani a dokumentációt, kiadni és telepíteni egy új verziót. A követelmény-átvizsgáláskor ugyanez a hiba szinte költség nélkül javítható.
+
+<Callout kind="figure" title="Ábra helye: a hibajavítás költsége az életciklus során">
+
+Görbe, amelynek vízszintes tengelyén a fejlesztés fázisai (koncepció, tervezés, fejlesztés, tesztelés, commit, integráció, éles üzem), függőlegesen a hibajavítás költsége áll; a görbe az elején lapos, az éles üzem felé meredeken emelkedik.
+
+</Callout>
+
+A validáció során vizsgált szempontok:
+
+| Szempont | Kérdés |
+| --- | --- |
+| Érvényesség (validity) | A rendszer azokat a funkciókat nyújtja-e, amelyek az érintettek igényeit a legjobban szolgálják? Új érintettek, új igények nem módosítják-e a képet? |
+| Konzisztencia (consistency) | Nincs-e ellentmondás a követelmények között, illetve más dokumentumokkal, termékekkel? |
+| Teljesség (completeness) | Minden szükséges funkció és megszorítás szerepel-e? Minden hivatkozás feloldható-e? |
+| Realitás, megvalósíthatóság (realism, feasibility) | Megvalósítható-e a meglévő technológiával, a keretből és határidőre? Mik a költség-, technikai és környezeti kockázatok, rendelkezésre állnak-e az erőforrások? |
+| Ellenőrizhetőség (verifiability) | Specifikus, egyértelmű, mérhető-e, írható-e rá teszt? |
+| Nyomonkövethetőség (traceability) | Megjelölt-e a forrása, követhető-e a terv és a teszt felé? |
+
+### Validációs technikák
+
+Négy gyakori ellenőrzési módszer:
+
+- **Felülvizsgálat (review):** emberek által végzett manuális módszer, a dokumentum olvasása, elemzése, általában strukturált ellenőrzőlista alapján, amely meghatározza, milyen típusú hibát keresünk. Újabban generatív MI is végezhet ilyen átnézést. A fejlesztő is felülvizsgálja a kapott feladatleírást a megvalósítás előtt: megvalósítható? ellentmondásos? hiányos? tesztelhető?
+- **Specifikáció példákon keresztül:** a követelmények jobb megértése konkrét példákon át; a követelmény, a példa és a teszt összekapcsolása. Alapvetően követelménymegadási módszer, de a példák kidolgozása közben kiderülnek a hiányok és ellentmondások.
+- **Prototípus:** „működő” megoldás bemutatása (modell, végrehajtható specifikáció, csak a sikeres útvonalat, happy path-t kezelő program) az érintetteknek, közös megértés és a megvalósíthatóság ellenőrzése céljából. Részletessége a rajztól a mock-upon át egy kis funkcióig terjedhet. A nagy nyelvi modellek drasztikusan csökkentik a költségét: hetek helyett napok vagy órák alatt készülhet eldobható prototípus, és nemcsak informatikus készíthet. A prototípus nem termék: hiányzik belőle a hibakezelés, a biztonság, a skálázódás és az integráció, és erről az érintetteket is meg kell győzni.
+- **Tesztesetek generálása:** ha egy követelményre nem lehet tesztet írni, akkor valószínűleg nem egyértelmű vagy nem megvalósítható. A tesztek előzetes megtervezése így a követelmény hibáit is feltárja; az elfogadási tesztek a követelményekből származnak.
+
+A felülvizsgálat szintjei az informálistól a formálisig:
+
+| Szint | Jellemzők |
+| --- | --- |
+| Informális felülvizsgálat (informal review) | Kötetlen; csapattagok, csapatvezető végzi. |
+| Átvizsgálás (walkthrough) | Többnyire informális; a szerző vezeti, aki végigvezeti a résztvevőket a dokumentumon. |
+| Technikai felülvizsgálat (technical review) | Előkészített, dokumentált folyamat, szakértők bevonásával. |
+| Inspekció (inspection) | Formális, előkészített, dokumentált folyamat, külső szakértőkkel és moderátorral (például Fagan-féle inspekció). |
+
+A formális felülvizsgálat lépései:
+
+1. **Tervezés:** a dokumentumok, résztvevők és kritériumok meghatározása, a feladatok elosztása.
+2. **Indítás (kick-off):** a folyamat ismertetése, a vizsgálandó termékek (terv, táblázat, kód) eljuttatása a felülvizsgálókhoz.
+3. **Előkészítés:** a termékek egyéni átvizsgálása, a problémák feljegyzése.
+4. **Megbeszélés:** a problémák egyeztetése és rögzítése, javaslatok.
+5. **Átdolgozás:** a javítások elvégzése, a módosítások rögzítése.
+6. **Követés:** a javítások ellenőrzése, a kilépési feltétel ellenőrzése.
+
+<Callout kind="figure" title="Ábra helye: a felülvizsgálat folyamata">
+
+Hat egymás után következő doboz balról jobbra: Tervezés, Indítás, Előkészítés, Megbeszélés, Átdolgozás, Követés; mindegyik alatt két-két kulcsszó a tevékenységeiből.
+
+</Callout>
+
+Az alapos átvizsgálás időigényes: tipikusan 5–10 oldal óránként, de lehet akár óránként 1 oldal is. Túl sok anyagban nehéz megtalálni a hibát, ezért gyakorlati korlát a legfeljebb kétórás megbeszélés és a legfeljebb 30–40 oldal. A ráfordítás megtérül: a NASA valós projektjeinek adatai szerint a javítások jelentős részét a funkcionális specifikáció és a terv felülvizsgálata során találták meg, a tervfelülvizsgálat egymaga több hibát szűrt ki, mint bármely későbbi tesztfázis.
+
+<Callout kind="figure" title="Ábra helye: fázisonként talált javítások">
+
+Oszlopdiagram fázisonként (funkcionális specifikáció, annak felülvizsgálata, terv, tervfelülvizsgálat, kód, kódfelülvizsgálat, egységteszt-tervezés és -futtatás, integrációs és rendszerteszt): világos oszlop a fázisban talált javítások száma (a tervfelülvizsgálatnál a legmagasabb, 332), sötét oszlop a halmozott összeg 1 095-ig.
+
+</Callout>
+
+Agilis környezetben a követelményminőség szempontjai részben eltérnek: a szakirodalmi összegzések az INVEST mellett az egyedi azonosítót, a követhetőséget, az elfogadási kritériumok meglétét és a storyk közti konzisztenciát emelik ki.
+
+## Követelménymenedzsment
+
+A követelménymenedzsment (requirements management) a változó követelmények megértésének és kezelésének folyamata a fejlesztés alatt és után. A követelmények azért változnak, mert az üzleti és technikai környezet változik, a megrendelő és a felhasználó nem ugyanaz a személy, és mert a rendszer használata maga is új igényeket szül. Vannak tartós követelmények (enduring requirement), amelyek a szervezet alaptevékenységéből fakadnak, és viszonylag stabilak (egy kórházban mindig lesznek betegek, orvosok, kezelések), és ingadozó követelmények (volatile requirement), amelyek valószínűleg változnak:
+
+| Ingadozó követelmény fajtája | Ok |
+| --- | --- |
+| Változékony (mutable) | A szervezet környezete változik (például új jogszabály). |
+| Felbukkanó (emergent) | A rendszer megértése a fejlesztés közben mélyül, és új igény bukkan fel. |
+| Következményes (consequential) | A rendszer bevezetése megváltoztatja a munkafolyamatokat, ami új követelményt szül. |
+| Kompatibilitási (compatibility) | Más rendszerektől vagy üzleti folyamatoktól függ, és azok változnak. |
+
+A követelménymenedzsment tervezése négy döntést igényel: a követelmények egyedi azonosítását; a változáskezelési folyamatot; a nyomonkövethetőségi szabályokat (mit és hogyan kötünk össze); és az eszköztámogatást. A CMMI 2-es érettségi szintjén a követelménymenedzsment (REQM) kötelező folyamatterület, amelynek eleme a kétirányú követhetőség; a modell nem írja elő a dokumentálás módját (például UML-t vagy egy adott módszertant), csak azt, hogy a követelmények kezelése szabályozott legyen.
+
+### Változáskezelés
+
+A követelményváltozás kezelésének lépései:
+
+1. **Problémaelemzés és a változás specifikálása:** egy azonosított probléma vagy változtatási kérelem (change request) elemzése, érvényességének ellenőrzése; az eredményt visszajelezzük a kérelmezőnek, aki pontosíthat vagy visszaléphet.
+2. **Változáselemzés és költségbecslés:** a nyomonkövethetőségi információ alapján felmérjük, mely követelményeket, terveket, kódrészeket és teszteket érint (változáshatás-elemzés), mennyibe kerül, majd döntés születik a változás elfogadásáról vagy elutasításáról.
+3. **A változás megvalósítása:** a követelménydokumentum, a terv, a kód és a tesztek módosítása, új jóváhagyott verzió (alapvonal, baseline) kiadása.
+
+Sürgős esetben csábító először a rendszert javítani, és utólag a dokumentumot. Ez a követelménydokumentum és a megvalósítás elcsúszásához vezet; a dokumentumot a megvalósítás előtt vagy azzal együtt kell frissíteni. A változáskérelmek döntéshozó testületéről és a konfigurációkezelésről a menedzsmentfejezet szól.
+
+<Callout kind="figure" title="Ábra helye: a követelményváltozás kezelésének folyamata">
+
+Balról jobbra három doboz: „Problémaelemzés és változásspecifikáció”, „Változáselemzés és költségbecslés”, „Változás megvalósítása”; bal oldalon a bemenő „Azonosított probléma”, jobb oldalon a kimenő „Módosított követelmények”, az első dobozból visszacsatoló nyíl a kérelmező felé.
+
+</Callout>
+
+### Nyomonkövethetőség
+
+A követelmény-nyomonkövethetőség (requirements traceability) azt jelenti, hogy egy követelmény kapcsolatai a forrásához és a belőle született munkatermékekhez (terv, kód, teszt) dokumentáltak és mindkét irányban bejárhatók. Kritikus rendszereknél kiemelten fontos, tanúsításkor (certification) alapvető elvárás: az autóipari, vasúti és repülőipari biztonsági szabványok előírják.
+
+- **Előre irányú (forward) követhetőség:** egy adott követelményről megmutatható, hol jelenik meg a részletes tervekben, mi valósítja meg a kódban, és mely tesztek ellenőrzik. Ha egy követelményhez nincs teszt, az ellenőrizetlen marad.
+- **Hátrafelé irányú (backward) követhetőség:** egy kiválasztott kódrészletről vagy tesztről megmutatható, milyen követelmény miatt került be. Ha nincs hozzá követelmény, valami kimaradt a specifikációból (és talán más is), vagy felesleges kód került a rendszerbe.
+
+A kettő együtt a kétirányú követhetőség (bidirectional traceability). Három kapcsolattípus különíthető el: forráskövetés (a követelmény és az azt javasló érintett, illetve az indoklás kapcsolata), követelmények közti követés (az egymástól függő követelmények kapcsolata) és tervkövetés (a követelmény és az azt megvalósító tervelemek kapcsolata).
+
+<Callout kind="figure" title="Ábra helye: előre és hátrafelé irányú követhetőség">
+
+Három oszlop: bal oldalon követelmények (R3.1 „Az ajtó nyitott állapotában nem lehet…”, R3.2), középen a megvalósító kódrészlet (az ajtóállapotot kezelő switch-szerkezet), jobb oldalon a TC101 tesztlépései; felül balról jobbra mutató „előre” nyíl, alul jobbról balra mutató „hátra” nyíl, és egy kérdőjeles, követelmény nélküli kódrészlet.
+
+</Callout>
+
+A gyakorlatban a követelményhez stabil azonosítót rendelünk, és összekötjük a felelős tervrésszel, a kóddal és az ellenőrző teszttel. Példa: az `R-14` szerint egyszerre legfeljebb meghatározott számú jelentés tölthető le. Rögzítjük, hogy a jelentéskiszolgáló korlátozója (limiter) érvényesíti, az integrációs teszt pedig a határon és fölötte ellenőrzi. Az azonosító kódkommentben is megjelenhet, a kapcsolatok követelménykezelő eszközben vagy követési táblában tarthatók nyilván, a követelmény teljes szövege viszont egyetlen irányadó helyen áll. Ha a korlát változik, az azonosító alapján megtalálható a megvalósítás és az érintett teszt. Egy követelményhez több teszt, egy teszthez több követelmény is kapcsolódhat.
+
+```java
+// R-14: egyidejű jelentésletöltések korlátja (egyetlen forrás: követelménytár, R-14)
+public final class JelentesLetoltesKorlatozo {
+    private final int maxEgyideju;   // értéke a konfigurációból, R-14 szerint
+    // ...
+}
+```
+
+A kapcsolatokat nyomonkövethetőségi mátrixban (traceability matrix) szokás összefoglalni: a sorok a követelmények, az oszlopok a tervelemek vagy tesztek, a cellák jelzik a kapcsolatot. Egy üres sor ellenőrizetlen követelményt, egy üres oszlop követelmény nélküli munkaterméket jelez. Az eszközkölcsönzőben például: R2 → az aktív foglalás adatbázis-szintű egyediségi kényszere → `T-ATOM` teszt (két egyidejű foglalási kérés, pontosan egynek kell sikerülnie). A visszirányú kapcsolatból látszik, melyik követelmény miatt létezik a `T-ATOM`.
+
+A változáshatás-elemzés (change impact analysis) a nyomonkövethetőségi kapcsolatokra épül: egy követelmény módosításakor a kapcsolatokat bejárva azonosítjuk az összes érintett követelményt, tervelemet, kódrészt és tesztet, és ebből becsüljük a változás költségét és kockázatát.
+
+Eszköztámogatás: kis projektben elég egy táblázat vagy az issue-kezelő (GitHub, Jira) hivatkozásai; nagy és kritikus rendszereknél dedikált követelménykezelő eszközök (például IBM DOORS, Polarion, Jama) tárolják a követelményeket attribútumokkal, verziókkal és kapcsolatokkal, és ezekből generálják a mátrixot. A követhetőség agilis környezetben is biztosítható és megkövetelhető: a storyk, commitok és tesztek az issue-kezelőben egymásra hivatkoznak.
+
+<ExamExample title="Nyomonkövethetőségi mátrix kitöltése">
+
+Az eszközkölcsönző munkatermékei:
+
+- tervelemek: `D1` foglalási szolgáltatás jogosultság-ellenőrzése, `D2` az aktív foglalás egyediségi kényszere az adatbázisban, `D3` lejárati ütemező, `D4` terheléskiegyenlítő és gyorsítótár;
+- tesztek: `T1` 1, 3, 4, 7, 8 napos kérés különböző jogosultságokkal, `T2` két egyidejű foglalási kérés ugyanarra az eszközre (`T-ATOM`), `T3` lemondás után az eszköz újra foglalható, `T4` határidő elérésekor a foglalás lejár, `T5` a profilnézet betöltése a hallgató fényképével.
+
+Töltsd ki a mátrixot R1–R4 és a munkatermékek között! Melyik követelmény ellenőrizetlen előre irányban, és melyik teszt nem követhető vissza?
+
+<Reveal title="Megoldás">
+
+| Követelmény | D1 | D2 | D3 | D4 | T1 | T2 | T3 | T4 | T5 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| R1 | X | X | | | | X | | | |
+| R2 | | X | X | | | X | X | X | |
+| R3 | X | | | | X | | | | |
+| R4 | | | | X | | | | | |
+
+Előre irányban az R4-hez van tervelem (`D4`), de nincs teszt: hiányzik a terhelési teszt (100 virtuális kliens, 10 perc, 95. percentilis). Hátrafelé a `T5` egyetlen követelményhez sem köthető: vagy hiányzik egy követelmény (profilkép megjelenítése), amelyet fel kell venni, vagy a teszt és a mögötte lévő funkció felesleges. Mindkét esetben egyeztetni kell az érintettekkel. Az R1 és R2 közös tesztje (`T2`) mutatja, hogy egy teszt több követelményt is igazolhat.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Változáshatás-elemzés: automatikus hosszabbítás">
+
+A megrendelő azt kéri, hogy minden hallgató foglalása lejárat előtt automatikusan egy nappal hosszabbodjon meg. Mely munkatermékekre hat a változás, és milyen kérdéseket kell előbb tisztázni?
+
+<Reveal title="Megoldás">
+
+A kérést változtatási kérelemként, saját azonosítóval kell nyilvántartani. Tisztázandó előbb: kell-e hozzá hosszabbítási jogosultság, sértheti-e a 7 napos felső korlátot (R3), és mi történik, ha az eszközre közben más várólistán van. A nyomonkövethetőségi kapcsolatok alapján érintett az R2 (az aktív foglalás lejárata, időesemények) és az R3 (napküszöbök); a tervben a lejárati ütemező (`D3`), a foglalás lejárati ideje és az egyidejűség-kezelés (`D2`); a tesztek közül a `T4` és a `T1` határesetei (lejárat előtt, pontosan lejáratkor, utána), valamint a regressziós tesztek. A döntés után új alapvonal köti össze a jóváhagyott követelményt, a tervet és a teszteket.
+
+</Reveal>
+
+</ExamExample>
+
+## Agilis követelménykezelés
+
+Agilis fejlesztésben a követelmények nem a projekt elején, egyetlen teljes specifikációban születnek, hanem folyamatosan, a megrendelő állandó visszajelzésével pontosodnak. Ez nem jelenti, hogy a követelményekkel nem kell foglalkozni: az agilis csapat is dokumentál, csak könnyebb formában (story, elfogadási teszt, akár egy Kanban-tábla fényképe), és a követelményeknek ott is azonosíthatónak, követhetőnek kell lenniük. A nemfunkcionális követelményeket agilis projektben sem lehet figyelmen kívül hagyni; gyakran a Definition of Done részeként vagy rendszerszintű, minden storyra érvényes kényszerként rögzítik.
+
+A követelmények tárolója a termékbacklog (product backlog): minden, ami a projekt céljaihoz kell (követelmények, hibák, feladatok). Tulajdonosa a termékgazda (Product Owner), aki priorizálja, de bárki javasolhat bele elemet. A backlogot a finomítási (Product Backlog Refinement) megbeszéléseken pontosítják: a felső, hamarosan sorra kerülő elemeket kisebb, INVEST-tulajdonságú storykra bontják, és becslik. A nagyobb, több iterációt átfogó storyt epic-nek nevezik. A sprint backlog az adott sprintre kiválasztott elemeket és a belőlük bontott fejlesztői feladatokat tartalmazza; tulajdonosa a fejlesztőcsapat, és a sprint indulása után nem változik.
+
+A storyk relatív méretét story pointban becsülik: a bonyolultság, a kockázat és a hasonló korábbi munkák alapján, jellemzően Fibonacci-jellegű skálán (1, 2, 3, 5, 8, 13, 20, 40, 100), például planning pokerrel. A story pont nem időegység: a kockázat miatt a ráfordítás nem időarányos.
+
+A story elfogadásának feltétele kétszintű. Az elfogadási kritériumok storyról storyra adják meg a konkrét viselkedést (elfogadási tesztek). A Definition of Done (a „kész” közös definíciója) minden storyra érvényes: elkészült a fejlesztés, lefutottak a tesztek, minden elfogadási kritérium teljesült, és teljesülnek az egyéb elvárások (tesztlefedettség, kódfelülvizsgálat). Az elfogadásról a sprint review-n a termékgazda dönt, a cél az, hogy a „kész” eredmény az ügyfélnek kiadható legyen.
+
+<ExamExample title="User story és elfogadási kritérium írása">
+
+Írj user storyt a következő igényre, és adj hozzá legalább három elfogadási kritériumot Given–When–Then formában: a hallgatók szeretnék lemondani saját foglalásukat, hogy az eszközt más használhassa. Ellenőrizd a storyt az INVEST szerint!
+
+<Reveal title="Megoldás">
+
+Story: „Én, mint hallgató, azt szeretném, hogy lemondhassam a saját aktív foglalásomat, azért, hogy az eszközt más hallgató használhassa.”
+
+Elfogadási kritériumok:
+
+```gherkin
+Scenario: Saját aktív foglalás lemondása
+  Given "Anna" aktív foglalással rendelkezik az "OSC-07" eszközre
+  When "Anna" lemondja a foglalását
+  Then a foglalás inaktív állapotú
+  And a foglalás megjelenik "Anna" foglalási történetében
+  And az "OSC-07" eszköz újra foglalható
+
+Scenario: Más foglalása nem mondható le
+  Given "Béla" aktív foglalással rendelkezik az "OSC-07" eszközre
+  When "Anna" megpróbálja lemondani "Béla" foglalását
+  Then a rendszer "Nincs jogosultságod" üzenettel elutasítja
+  And "Béla" foglalása aktív marad
+
+Scenario: Lejárt foglalás nem mondható le
+  Given "Anna" foglalása az "OSC-07" eszközre lejárt
+  When "Anna" megpróbálja lemondani
+  Then a rendszer jelzi, hogy a foglalás már nem aktív
+```
+
+INVEST: független (a foglalás létrehozása már kész, a lemondás önállóan szállítható), megtárgyalható (például hogy kell-e indoklás), értékes (felszabadul az eszköz), becsülhető és kicsi (egy sprintbe fér), tesztelhető (a három forgatókönyv elfogadási tesztként futtatható). A story a mit-et és a miért-et rögzíti, a felület kialakítását nem.
+
+</Reveal>
+
+</ExamExample>
 
 <Summary>
 
-- Egy ellenőrizhető követelmény megadja a helyzetet, az elvárt eredményt és az elfogadási feltételt.
-- A funkcionális elvárás a rendszer viselkedését, a minőségi elvárás annak mérhető tulajdonságait írja le.
-- A kétirányú nyomkövetés követelményből a tervhez és a teszthez vezet, tesztből pedig vissza ahhoz az elváráshoz, amelyet igazol.
+- A követelmény a felhasználó céljához szükséges, illetve a rendszer által teljesítendő feltétel vagy képesség; a problémát (miért, mit) rögzíti, nem a megoldást (hogyan).
+- A szintek (üzleti, felhasználói, rendszer, komponens) hierarchiát alkotnak; a funkcionális követelmény a viselkedést, a nemfunkcionális a minőséget és a megszorításokat írja le (termék-, szervezeti és külső csoport).
+- A jó követelmény azonosítható, egyértelmű, konzisztens, teljes, egyszeres, megvalósítható, nyomonkövethető és ellenőrizhető; a nemfunkcionálishoz mérőszám, küszöb és mérési környezet kell.
+- A követelménykezelés iteratív tevékenységei: feltárás, dokumentálás, validáció és egyeztetés, menedzsment; a leírás formája a precizitás és a költség közti kompromisszum (szöveg, sablon, user story, használati eset, modell, formális leírás).
+- A validáció (felülvizsgálat, példák, prototípus, tesztesetek) a hibát akkor találja meg, amikor a javítás még olcsó.
+- A kétirányú nyomonkövethetőség követelménytől a tervig, kódig és tesztig, illetve vissza vezet; erre épül a változáshatás-elemzés és a szabályozott változáskezelés.
 
 </Summary>
 
-<ExamExample title="Vizsgakérdés">
-  Melyik állítás alkalmas 95. percentilis ellenőrzésére 1 000 mintán?
-</ExamExample>
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Igaz vagy hamis? Követelményfajták és -kezelés">
+
+Döntsd el, igaz vagy hamis, és indokold!
+
+1. A követelmények funkcionális és nemfunkcionális csoportokra oszlanak.
+2. A megbízhatóság a szoftvertermékre vonatkozó nemfunkcionális követelmény.
+3. Nemfunkcionális követelmény, hogy más felhasználó jelszavát csak rendszergazdai jogosultságú felhasználó változtathatja meg.
+4. A szoftvermérnökök, a felhasználók és bármely más fél is megfogalmazhat funkcionális és nemfunkcionális követelményt.
+5. A követelmények priorizálása csak agilis projektben fontos, mert hagyományos projektben mindent meg kell valósítani, amit a felhasználó kér.
+6. A MoSCoW-módszer agilis projektekben jól használható a követelmények priorizálására.
+7. A követelmények prioritása nem változhat a piaci körülmények miatt; az egyeztetett prioritás mindig elsődleges.
+8. A követelményeket össze kell tudni rendelni a tervelemekkel, a kóddal és a tesztesetekkel is.
+9. A követelményeket a kódban is azonosítani kell tudni; ennek egyik módja, hogy a kódrészletekbe kommentként beírjuk a vonatkozó követelményt.
+10. A tanonckodás létező követelményfeltárási technika.
 
 <Reveal title="Megoldás">
-  A növekvően rendezett 950. adat legfeljebb 300 ms. A percentilishez a minták rangja szükséges.
+
+1. **Igaz.** Ez az alapvető felosztás; a nemfunkcionálisak tovább bonthatók termék-, szervezeti és külső követelményekre.
+2. **Igaz.** Minőségi jellemző (FURPS R betűje, ISO/IEC 25010 jellemzője).
+3. **Hamis.** Jogosultsági szabály, vagyis a rendszer viselkedését írja elő: funkcionális követelmény (még ha biztonsági igényből ered is).
+4. **Igaz.** A követelmény forrása bármely érintett lehet; a fejlesztő is felvethet követelményt, amelyet aztán az érintettekkel egyeztetnek.
+5. **Hamis.** A kapacitás mindig véges; a kockázatalapú priorizálás minden projektben kell.
+6. **Igaz.** Must, Should, Could, Won't kategóriákkal a backlog elemei gyorsan sorba rendezhetők.
+7. **Hamis.** A prioritást a környezet változásakor újra kell egyeztetni; a követelmények változása normális (IREB: evolúció).
+8. **Igaz.** Ez a kétirányú nyomonkövethetőség.
+9. **Igaz.** A kódkomment egyszerű módja a visszafelé követhetőségnek; a követelmény teljes szövege ettől még egyetlen helyen álljon.
+10. **Igaz.** Az elemző a felhasználó mellett tanulóként sajátítja el a munkát, így a kimondatlan tudás is felszínre kerül.
+
 </Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Agilis követelmények és követhetőség">
+
+1. Agilis projekt elején a követelmények teljes halmazát nagyon pontosan meghatározzák.
+2. Agilis projektben a követelményeket nem kell dokumentálni, mert a felhasználó végig jelen van.
+3. A követelmények kétirányú követhetőségét agilis környezetben nem lehet biztosítani, mert a követelmények folyamatosan változnak.
+4. A kétirányú követhetőség a CMMI 2-es érettségi szintjén lévő követelménymenedzsment (REQM) folyamatterület eleme.
+5. A CMMI előírja, hogy a követelményeket UML-diagramokkal kell dokumentálni.
+6. Nem agilis megközelítésben a projekt elején a nemfunkcionális követelmények teljes halmazát részletesen dokumentálják.
+7. Az UML-diagramok agilis projektben fölöslegesek, mert a user storyk egyszerűbben leírják ugyanazt.
+8. Ha egy bonyolult szoftvert kisebb részekre bontunk és rövid iterációkban fejlesztünk, azzal csökkentjük annak hatását, hogy a követelményeket nem ismerjük pontosan.
+
+<Reveal title="Megoldás">
+
+1. **Hamis.** Agilis módszerben a követelmények iteratívan, just-in-time pontosodnak; az elején csak a backlog felső része részletes.
+2. **Hamis.** Agilis csapat is dokumentál, csak könnyebb formában (story, elfogadási teszt, táblafotó).
+3. **Hamis.** A változás éppen a követhetőség miatt kezelhető; az issue-kezelőben a storyk, commitok és tesztek összeköthetők.
+4. **Igaz.** A REQM a 2-es szint kötelező folyamatterülete, és a kétirányú követhetőség része.
+5. **Hamis.** A CMMI azt írja elő, mit kell elérni, nem a jelölést; bármely megfelelő dokumentálási mód elfogadható.
+6. **Igaz.** A tervvezérelt folyamatban a teljes specifikáció a megvalósítás előtt készül el.
+7. **Hamis.** A story a felhasználói igényt rögzíti; a szerkezet, az állapotok, az interakciók modellezésére az UML agilis projektben is hasznos.
+8. **Igaz.** Az iteratív, inkrementális fejlesztés kockázatkezelési eljárás a bizonytalan követelményekkel szemben.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Az érintettek azonosítása">
+
+Egy elektromos autók töltését vezérlő új szoftvermodult fejlesztesz. Sorold fel az érintetteket legalább hat csoportban, és mutass példát két érintett egymásnak ellentmondó igényére! Milyen feltárási technikát választanál az egyes csoportokhoz?
+
+<Reveal title="Megoldás">
+
+Érintettek: a vezető és az autótulajdonos; a töltőállomás üzemeltetője; az áramszolgáltató és a hálózatüzemeltető; az autógyártó és az akkumulátor beszállítója; a fizetési szolgáltató; az engedélyező hatóság (villamos biztonság, adatvédelem); a szervizes és az üzemeltető; a fejlesztő- és tesztcsapat.
+
+Ellentmondó igény: a vezető minél gyorsabb töltést akar, az akkumulátor gyártója az élettartam védelmében korlátozná a töltőáramot, a hálózatüzemeltető pedig csúcsidőben csökkentené a terhelést. Az ellentmondást egyeztetéssel kell feloldani, és a döntést (például a töltőáram üzemmódonkénti felső korlátját) mérhető követelményként kell rögzíteni.
+
+Technikák: vezetőkkel kérdőív és megfigyelés a töltőállomáson; az üzemeltetővel és a szervizzel interjú; a hálózati és biztonsági előírásokhoz dokumentumelemzés (szabványok, jogszabályok); a gyártóval és az üzemeltetővel közös workshop a konfliktusok feloldására; a kezelőfelülethez prototípus.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Validáció vagy menedzsment?">
+
+Egy banki ügyfélszolgálati rendszer követelményspecifikációját kaptad meg 120 oldalon. a) Milyen szempontok szerint ellenőriznéd? b) Hogyan szerveznéd meg a felülvizsgálatot a gyakorlati korlátok figyelembevételével? c) Mit tennél, ha a felülvizsgálat után a megrendelő új szabályozás miatt módosítást kér?
+
+<Reveal title="Megoldás">
+
+a) Érvényesség, konzisztencia, teljesség, megvalósíthatóság (realitás), ellenőrizhetőség és nyomonkövethetőség, ellenőrzőlistával; egyedi követelményekre az ISO/IEC/IEEE 29148 ismérvei (szükséges, egyértelmű, egyszeres stb.).
+
+b) Formális felülvizsgálat (technikai felülvizsgálat vagy inspekció) a tervezés, indítás, előkészítés, megbeszélés, átdolgozás, követés lépéseivel. 5–10 oldal óránkénti tempóval az egyéni előkészítés 12–24 óra; a megbeszéléseket legfeljebb 30–40 oldalas részekre és legfeljebb kétórás ülésekre bontanám, tehát legalább négy ülésre. Kiegészítésként a kritikus részekhez elfogadási tesztek előzetes megírása (tesztesetek generálása).
+
+c) Ez már követelménymenedzsment: változtatási kérelem rögzítése, problémaelemzés, a nyomonkövethetőségi kapcsolatok alapján változáshatás-elemzés és költségbecslés, döntés, majd a dokumentum, a terv, a kód és a tesztek együttes módosítása és új alapvonal. Az új szabályozásból eredő követelmény változékony (mutable) követelmény.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="szt-softeng-04" />
+- <SourceLink id="szt-softeng-02" />
+- <SourceLink id="szt-sommerville" />
+- <SourceLink id="szt-tarczali" />
+- <SourceLink id="szt-2024-agilis" />
+- <SourceLink id="szt-kviz" />
+- <SourceLink id="szoftvertechnologia-s5" />
+- <SourceLink id="szoftvertechnologia-s6" />
+
+</Sources>
