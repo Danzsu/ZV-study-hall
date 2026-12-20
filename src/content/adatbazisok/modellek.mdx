@@ -453,7 +453,7 @@ A három választható ág. 24 B esetén D közvetlenül elfér a [76,100) résb
 
 </Block>
 
-<Figure assetId="adatbazisok-rekordlap-tomorites" caption="7. ábra. Ugyanazon a bájtskálán látható B törlése, C mozgatása és D beszúrása. Saját ábra a Hub rekordlap-példájához." />
+<Figure assetId="adatbazisok-rekordlap-tomorites" caption="7. ábra. Egy blokk header-része, B törlése, tömörítés (szemétgyűjtés) és D beszúrása ugyanazon a bájtskálán. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bovites-07">
 
@@ -475,7 +475,7 @@ A hash-állomány két külön lépést végez. A h(k) érték a kosarat azonos�
 
 </Block>
 
-<Figure assetId="adatbazisok-hash-kosarlanc" caption="8. ábra. A 21 és a 25 ugyanabba a kosárba jut. Az egyik keresés találattal, a másik a lánc végén igazolt hiánnyal áll meg. Saját ábra." />
+<Figure assetId="adatbazisok-hash-kosarlanc" caption="8. ábra. Vödrös hash-szervezés: a vödörkatalógus mutatói a vödrök első blokkjára mutatnak. A 21 a túlcsordulási blokkban van, a 25 hiánya a lánc végén igazolódik. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bovites-10">
 
@@ -490,6 +490,8 @@ A hash-állomány két külön lépést végez. A h(k) érték a kosarat azonos�
 A rendezett adatlapok legyenek P0=[10,18,24], P1=[30,39,47], P2=[55,64,70], P3=[81,90,98]. A ritka index a 10→P0, 30→P1, 55→P2, 81→P3 párokat tárolja. Ha a teljes index egy lapon van, a 42 keresése hideg pufferből egy indexlap- és egy adatlapolvasás. A 30 és 55 közti tartomány P1-hez tartozik, de P1-en belül a 42 nincs. A 10-nél kisebb kulcsot az index alapján rögtön kizárhatjuk, ha az első kulcs valóban az állomány minimuma.
 
 </Block>
+
+<Figure assetId="adatbazisok-ritka-index-szervezes" caption="9a. ábra. Ritka index szervezés: adatblokkonként egy indexrekord a blokk legkisebb kulcsával és címével. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bovites-12">
 
@@ -520,7 +522,7 @@ Legyen egy belső lapnak legfeljebb három gyermeke, így A, B, C adatlap fölö
 
 </Block>
 
-<Figure assetId="adatbazisok-ritka-index-hasitas" caption="9. ábra. A 42 beszúrása után a két részre oszló adatlap miatt az index gyökere is kettéválik. Saját ábra." />
+<Figure assetId="adatbazisok-ritka-index-hasitas" caption="9b. ábra. A B*-fa a 42 beszúrása előtt és után: a B adatblokk hasadása miatt a gyökér is két indexblokkra válik. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bovites-16">
 
@@ -536,7 +538,7 @@ Három rendezetlen adatlap. P0=[41,12,77], P1=[35,18,41], P2=[53,24,66]. Az inde
 
 </Block>
 
-<Figure assetId="adatbazisok-suru-index-mutatoi" caption="10. ábra. Két 41-es indexbejegyzés két külön adatlap rekordjára mutat. Saját ábra." />
+<Figure assetId="adatbazisok-suru-index-mutatoi" caption="10. ábra. Sűrű index: minden adatrekordhoz tartozik indexrekord, a két 41-es bejegyzés két külön blokk rekordjára mutat. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-fizikai-szervezes-bovites-18">
 
