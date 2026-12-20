@@ -54,4 +54,22 @@ function attach(element: HTMLElement) {
   update()
 }
 
+// Code sits beside its explanation only when it fits there; otherwise the text moves under the code.
+function layoutCodePairs() {
+  for (const pair of document.querySelectorAll<HTMLElement>('.code-pair')) {
+    const code = pair.querySelector<HTMLElement>('.code-pair-code pre')
+    if (!code) continue
+    pair.classList.remove('stacked')
+    if (code.scrollWidth > code.clientWidth + 2) pair.classList.add('stacked')
+  }
+}
+layoutCodePairs()
+let lastWidth = 0
+const sheet = document.querySelector('.prose')
+if (sheet) new ResizeObserver(([entry]) => {
+  if (Math.abs(entry.contentRect.width - lastWidth) < 1) return
+  lastWidth = entry.contentRect.width
+  layoutCodePairs()
+}).observe(sheet)
+
 document.querySelectorAll<HTMLElement>(SELECTOR).forEach(attach)

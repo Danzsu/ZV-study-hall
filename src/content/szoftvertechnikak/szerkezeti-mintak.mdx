@@ -1,0 +1,716 @@
+---
+title: "Szerkezeti minták: Illesztő, Összetett, Helyettes"
+n: "09"
+order: 9
+minutes: 35
+objectives: ["Rajzold fel az Adapter, a Composite és a Proxy szerkezetét, és indokold egy leírás alapján, melyik illik a feladathoz."]
+---
+
+## Szerkezeti minták
+
+A szerkezeti minták (strukturális minták) azt írják le, hogyan rakjunk össze osztályokat és objektumokat nagyobb egységekké úgy, hogy az összerakott egész is egyszerűen kezelhető maradjon. A GoF-katalógusban ebbe a csoportba tartozik többek között az Adapter, a Bridge, a Composite, a Decorator, a Facade, a Flyweight és a Proxy. Ez a fejezet hármat tárgyal részletesen: az Adaptert (Illesztő), a Compositeot (Összetett) és a Proxyt (Helyettes).
+
+A szerkezet kétféle eszközből épülhet. Az osztályszintű minták örökléssel kapcsolják össze a típusokat, ez a kapcsolat fordításkor rögzül. Az objektumszintű minták objektumkompozíciót használnak: egy objektum hivatkozást tart egy másikra, és a kéréseket neki továbbítja (delegálja), így a szerkezet futás közben is összeállítható vagy cserélhető. Az Adapternek mindkét változata létezik, a Composite és a Proxy objektumszintű.
+
+A három mintában közös, hogy egy objektum egy másikat (vagy többet) becsomagol, és a hívásokat továbbadja neki. A különbség az, mit tesz a csomagoló a felülettel. Az Adapter átalakítja, hogy egy idegen osztály a kliens által várt felületen legyen elérhető. A Proxy ugyanazt a felületet mutatja, mint a becsomagolt objektum, és közben szabályozza a hozzáférést. A Composite pedig egy egész részfát tesz elérhetővé ugyanazon a felületen, amelyen egyetlen elem is elérhető. Mindhárom mintát a katalógus szokásos szempontjai szerint nézzük végig: szándék, motiváció, szerkezet, résztvevők, együttműködés, alkalmazhatóság, következmények, megvalósítás és rokon minták.
+
+## Adapter (Illesztő)
+
+A minta lépésenként, egy másik példán kidolgozva: <LessonLink id="sztech-mintak-peldakon" anchor="adapter-illesztő">Tervezési minták példákon · Adapter</LessonLink>.
+
+### Szándék és motiváció
+
+Az Adapter (más néven Wrapper, csomagoló) egy osztály felületét olyan felületté alakítja, amilyet a kliens vár. Így együtt tudnak működni olyan osztályok, amelyek a felületük eltérése miatt egyébként nem tudnának.
+
+Az előadás példája egy grafikus szerkesztő. Az alakzatok (vonal, poligon, szöveg) a közös `Shape` ősből származnak, és mindegyik megadja a befoglaló téglalapját (`BoundingBox`) és a hozzá tartozó szerkesztőobjektumot (`CreateManipulator`). A szöveges alakzat megírása nehéz, a keretrendszerben viszont van egy sokoldalú `TextView` osztály, amely mindent tud, amit a `TextShape`-től várunk. Közvetlenül mégsem használható, mert nem a `Shape`-ből származik, így a szerkesztő nem tudja a többi alakzattal együtt kezelni. A megoldás egy `TextShape` illesztő: a `Shape` felületét valósítja meg, a munkát pedig a `TextView`-ra bízza, például a `BoundingBox` a szövegnézet `GetExtent` eredményét adja vissza.
+
+Egy hétköznapibb eset: a termosztát Celsius-fokban dolgozik, a beszállító érzékelője viszont Fahrenheitben mér, és a kódja nem módosítható. Az érzékelőt nem írjuk át, és a termosztátot sem tanítjuk meg Fahrenheitre. Közéjük teszünk egy kis osztályt, amely a termosztát felé Celsius-érzékelőnek látszik, belül pedig átszámolja az érzékelő értékét.
+
+A valós életből jó analógia a memóriakártya-olvasó. A laptopon USB-port van, a fényképezőgép kártyáján saját érintkezők. Az olvasó egyik oldala USB-dugó, a másik kártyafoglalat, így a laptop a kártyát ugyanúgy éri el, mint bármely más USB-eszközt. Sem a kártyán, sem a laptopon nem kellett változtatni, csak a kettő közé került egy illesztő.
+
+### Szerkezet és résztvevők
+
+A mintának két változata van. Az osztályadapter (class adapter) többszörös örökléssel illeszt: az Adapter a Targetből és az Adaptee-ből is származik, és a `Request` megvalósításában az örökölt `SpecificRequest` műveletet hívja. Az objektumadapter (object adapter) kompozícióval és delegálással illeszt: az Adapter csak a Targetből származik, és hivatkozást tart egy Adaptee objektumra. A szerkesztő példája objektumadapter, hiszen a `TextShape` egy `text` nevű hivatkozáson át éri el a `TextView`-t.
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-01-adapter-pelda" caption="A grafikus szerkesztő Adapter-példája" alt="Osztálydiagram: a DrawingEditor 0..* Shape-et kezel, az absztrakt Shape-ből a LineShape és a TextShape származik, a TextShape +text asszociációval a TextView-ra hivatkozik. A megjegyzések szerint a BoundingBox a text->GetExtent() eredményét adja, a CreateManipulator egy új TextManipulatort." />
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-02-osztalyadapter" caption="Az osztályadapter szerkezete" alt="A Client az absztrakt Targetet használja. Az Adapter a Targetből és implementációs örökléssel az Adaptee-ből is származik, a megjegyzés szerint a Request() az örökölt SpecificRequest() műveletet hívja." />
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-03-objektumadapter" caption="Az objektumadapter szerkezete" alt="A Client az absztrakt Targetet használja. Az Adapter csak a Targetből származik, +adaptee asszociációval hivatkozik az Adaptee-re, és a megjegyzés szerint a Request() az adaptee->SpecificRequest() hívásra delegál." />
+
+A résztvevők a két változatban azonosak:
+
+- **Target** (a példában `Shape`): a felület, amelyet a kliens használ.
+- **Client** (`DrawingEditor`): a Target felületén keresztül dolgozik az objektumokkal.
+- **Adaptee** (`TextView`): a meglévő osztály, amelynek a felületét illeszteni kell.
+- **Adapter** (`TextShape`): az Adaptee felületét a Target felületére alakítja.
+
+Az együttműködés egyirányú. A kliens a Target műveletét hívja egy Adapter példányon, és nem tud arról, hogy mögötte egy másik osztály dolgozik. Az Adapter a kérést az Adaptee egy vagy több műveletének hívásává alakítja, közben szükség szerint átszámolja a paramétereket és az eredményt. Az Adaptee nem tud az Adapterről, és nem hív vissza bele. Objektumadapterre igaz, hogy egy Adapter több Adaptee-t is becsomagolhat, és az Adaptee alosztályaival is működik.
+
+### Példa C#-ban
+
+A termosztátos példában az `ITemperatureSensor` a Target, a nem módosítható `FahrenheitProbe` az Adaptee, a `Thermostat` a kliens. A `FahrenheitSensorAdapter` objektumadapter: megvalósítja a Targetet, a konstruktorban kapott érzékelőt eltárolja, és a `ReadCelsius` hívást a `ReadFahrenheit` hívására és egy átszámításra vezeti vissza.
+
+Az átváltás képlete `C = (F − 32) · 5 / 9`. Lebegőpontos számítás kell, mert egész osztással a legtöbb hőmérsékletnél elveszne a tört rész.
+
+```csharp
+using System;
+
+public interface ITemperatureSensor            // Target
+{
+    double ReadCelsius();
+}
+
+public class FahrenheitProbe                   // Adaptee (beszállítói kód)
+{
+    public virtual double ReadFahrenheit() => 77.0;
+}
+
+public class FahrenheitSensorAdapter : ITemperatureSensor   // Adapter
+{
+    private readonly FahrenheitProbe probe;
+
+    public FahrenheitSensorAdapter(FahrenheitProbe probe) => this.probe = probe;
+
+    public double ReadCelsius() => (probe.ReadFahrenheit() - 32) * 5 / 9;
+}
+
+public class Thermostat                        // Client
+{
+    private readonly ITemperatureSensor sensor;
+
+    public Thermostat(ITemperatureSensor sensor) => this.sensor = sensor;
+
+    public bool HeatingNeeded() => sensor.ReadCelsius() < 21;
+}
+
+public static class Program
+{
+    public static void Main()
+    {
+        ITemperatureSensor sensor = new FahrenheitSensorAdapter(new FahrenheitProbe());
+        Console.WriteLine(sensor.ReadCelsius());
+        Console.WriteLine(new Thermostat(sensor).HeatingNeeded());
+    }
+}
+```
+
+<Reveal title="Kimenet és számolás">
+
+Az érzékelő 77 °F-ot ad. 77 − 32 = 45, 45 · 5 = 225, 225 / 9 = 25, így az első sor `25`. Mivel 25 nem kisebb 21-nél, a második sor `False`. A `Thermostat` kódja semmit nem tud a Fahrenheit-skáláról: egy másik érzékelőhöz elég egy újabb adaptert írni.
+
+</Reveal>
+
+C#-ban egy osztálynak csak egy ősosztálya lehet, de tetszőleges számú interfészt megvalósíthat. Osztályadaptert ezért akkor írhatunk, ha a Target interfész: az Adapter az Adaptee-ből származik, és mellette megvalósítja a Targetet.
+
+```csharp
+public class FahrenheitProbeClassAdapter : FahrenheitProbe, ITemperatureSensor
+{
+    public double ReadCelsius() => (ReadFahrenheit() - 32) * 5 / 9;
+}
+```
+
+<Reveal title="Mi a különbség az objektumadapterhez képest?">
+
+Nincs külön Adaptee objektum és nincs delegálás, a `ReadFahrenheit` örökölt művelet. Az adapter viszont egyetlen konkrét osztályhoz kötődik: a `FahrenheitProbe` egy alosztályát már nem illeszti. Cserébe felüldefiniálhatja az Adaptee virtuális műveleteit. C#-ban nincs privát öröklés, ezért a `ReadFahrenheit` az adapter publikus felületén is látszik.
+
+</Reveal>
+
+### Alkalmazhatóság és következmények
+
+Az Adapter akkor jó választás, ha egy meglévő osztályt szeretnénk használni, de a felülete nem illik a kódunkhoz. Tipikusan külső könyvtárról, régi (legacy) kódról vagy olyan osztályról van szó, amelyhez nem nyúlhatunk, mert nincs meg a forrása, vagy sok más kód függ tőle. Akkor is hasznos, ha több, egymástól független osztályt kell egyetlen közös felület mögé hozni, például több beszállító eltérő API-ját.
+
+Az előnyök: az átalakítás egy helyre kerül, külön az üzleti logikától (egyetlen felelősség elve), és a kliens a Target felületen keresztül dolgozik, így új adapter bevezetése nem érinti a kliens kódját (nyitva zárt elv). A hátrány, hogy új osztályok és interfészek jelennek meg. Ha az illesztendő osztály a sajátunk és könnyen módosítható, néha egyszerűbb őt magát átírni. Az átalakítás pontosságot is veszíthet, és az Adaptee hibajelzéseit is a Target szerződéséhez kell igazítani.
+
+A két változat máshol erős. Az osztályadapter nem vezet be külön objektumot, és felüldefiniálhatja az Adaptee viselkedését, de csak egyetlen konkrét Adaptee osztályt illeszt, az alosztályait nem. Az objektumadapter egyetlen osztállyal az Adaptee-t és minden alosztályát is kiszolgálja, akár többet egyszerre, viszont az Adaptee viselkedését csak úgy módosíthatja, ha az Adaptee-ből származtatunk, és az adapter azt a leszármazottat csomagolja be.
+
+### Megvalósítási kérdések
+
+C++-ban az osztályadaptert úgy írjuk, hogy az Adapter publikusan örököl a Targetből (interfészöröklés) és privát módon az Adaptee-ből (implementációöröklés), így az Adaptee műveletei kívülről nem látszanak. Java-ban és C#-ban egyszeres az osztályöröklés, ezért ott az objektumadapter a megszokott forma. Az Adaptee-t többnyire a konstruktorban kapja meg az adapter.
+
+Az illesztés mértéke a műveletek átnevezésétől a teljesen eltérő műveletkészlet megvalósításáig terjedhet. Ha az Adaptee kevesebbet tud, mint amit a Target ígér, a hiányzó részt az adapternek kell pótolnia. Ha két kliens két irányból is el akarja érni ugyanazt az objektumot, kétirányú adapter is írható, amely mindkét felületet megvalósítja. A .NET-ben a `StreamReader` jó példa: egy bájtfolyamot (`Stream`) a karakteralapú `TextReader` felületén tesz olvashatóvá.
+
+### Rokon minták
+
+A Proxy ugyanazt a felületet adja, mint a becsomagolt objektum, az Adapter egy másikat. A Decorator megtartja (esetleg bővíti) a felületet, és új felelősséget ad hozzá, ráadásul egymásba ágyazható. A Facade egy egész alrendszer elé tesz új, egyszerűbb felületet, az Adapter jellemzően egyetlen meglévő objektum felületét igazítja egy már adott elváráshoz. A Bridge szerkezete hasonló, de előre, tervezéskor választja szét az absztrakciót és a megvalósítást, míg az Adapter utólag illeszt össze már meglévő részeket.
+
+<ExamExample title="Rajzold fel az Adapter két változatát">
+
+Rajzold fel az Adapter minta osztály- és objektumadapter változatának osztálydiagramját! Nevezd meg a szereplőket, jelöld, melyik kapcsolat öröklés és melyik asszociáció, és írd a `Request` megvalósítását megjegyzésként a diagramra. Melyik változat valósítható meg C#-ban, ha a Target absztrakt osztály?
+
+<Reveal title="Megoldás">
+
+Mindkét diagramon szerepel a Client, amely a Targetre hivatkozik, és az absztrakt Target a `Request()` művelettel.
+
+- **Osztályadapter:** az Adapter két örökléssel kapcsolódik, a Targetből és az Adaptee-ből is származik. A `Request()` megjegyzése: `SpecificRequest();` (az örökölt műveletet hívja).
+- **Objektumadapter:** az Adapter csak a Targetből származik, az Adaptee-re irányított asszociációval (`adaptee` szerepnévvel) hivatkozik. A `Request()` megjegyzése: `adaptee.SpecificRequest();`.
+
+Ha a Target absztrakt osztály, C#-ban csak az objektumadapter működik, mert az osztályadapterhez két osztályból kellene örökölni. Interfész Target esetén mindkettő megoldható.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Állítások az Adapterről">
+
+Melyik állítás igaz az Adapter mintára?
+
+1. Az Adapter osztály a Target osztályból származik, vagy megvalósítja a Target interfészt.
+2. A Client osztálynak egy Target típusú hivatkozása van egy Adapter példányra.
+3. Az objektumadapter változatban az Adaptee valósítja meg a Target interfészt.
+4. Az Adaptee továbbítja a kéréseket az Adapternek.
+5. Az objektumadapter becsomagol egy objektumot (tagváltozóban tárolja), hogy a megvalósításban felhasználja a kódját.
+6. Az Adapter valójában idióma, mert csak a Java nyelvben használatos.
+
+<Reveal title="Megoldás">
+
+Igaz az 1., a 2. és az 5. A 3. hamis: ha az Adaptee megvalósítaná a Targetet, nem is kellene illeszteni. A 4. fordítva igaz, az Adapter delegál az Adaptee-nek. A 6. hamis: az Adapter nyelvfüggetlen tervezési minta, az idióma egy adott nyelvhez kötött, alacsony szintű megoldás.
+
+</Reveal>
+
+</ExamExample>
+
+## Composite (Összetett)
+
+A minta lépésenként, egy másik példán kidolgozva: <LessonLink id="sztech-mintak-peldakon" anchor="composite-összetett">Tervezési minták példákon · Composite</LessonLink>.
+
+### Szándék és motiváció
+
+A Composite a rész–egész viszonyban álló objektumokat fastruktúrába szervezi, és lehetővé teszi, hogy a kliens az egyszerű és az összetett objektumokat egységesen kezelje. A minta lényege nem maga a fa, hanem az, hogy bizonyos műveletek szempontjából ne kelljen megkülönböztetni az elemi és az összetett objektumokat.
+
+Az előadás példája egy grafikus alkalmazás, amelyben vonalakból, téglalapokból és szövegekből összetett ábrák rakhatók össze, és egy összetett ábra további összetett ábrákat is tartalmazhat. Ha a kliens mindenhol megvizsgálná, hogy egyszerű elemmel vagy csoporttal van-e dolga, a kód tele lenne típusvizsgálattal, és minden új elemfajta sok helyen módosítást okozna. Ehelyett a `Graphic` közös absztrakt ős kap egy `Draw` műveletet. A vonal és a téglalap kirajzolja magát, a `Picture` (az összetett ábra) pedig végigmegy a gyerekein, és mindegyiken meghívja a `Draw`-t.
+
+Egy árajánlat ugyanígy épül fel. Vannak benne önálló tételek (egy munkadíj, egy anyagköltség) és tételcsoportok (például „fürdőszoba”), amelyekben tételek és további alcsoportok lehetnek. Az ajánlat végösszegét úgy szeretnénk lekérni, hogy ne kelljen tudni, milyen mély a fa, és melyik csomópont milyen fajta.
+
+Hétköznapi analógia egy könyv terjedelme. A könyv részekből, a részek fejezetekből, a fejezetek alfejezetekből állnak, a legalsó szinten pedig a bekezdések. A „hány oldal?” kérdésre a bekezdés maga válaszol, minden magasabb szint pedig az alatta lévők válaszait adja össze. A kérdező mindegyik szintnek ugyanazt a kérdést teszi fel.
+
+### Szerkezet és résztvevők
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-04-composite-pelda" caption="A grafikus alkalmazás Composite-példája" alt="Osztálydiagram: a Client -graphics asszociációval az absztrakt Graphic elemeket (Draw, Add, Remove, GetChild) használja. A Graphic-ből a LineG, a RectG, a TextG és a Picture származik, a Picture -items aggregációval tetszőleges számú Graphicot tartalmaz, a Draw megjegyzése minden elemre meghívja a g.Draw() műveletet." />
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-05-composite-szerkezet" caption="A Composite minta szerkezete" alt="A Client az absztrakt Componentet használja (Operation, Add, Remove, GetChild). A Componentből a Leaf és a Composite származik, a Composite +children, 0..* multiplicitású aggregációval Component elemeket tartalmaz, és az Operation() minden gyereken meghívja az Operation() műveletet." />
+
+- **Component** (`Graphic`): a fa minden elemének közös absztrakt őse vagy interfésze. Deklarálja a közös műveletet (`Operation`), és a diák változatában a gyerekek kezelését is (`Add`, `Remove`, `GetChild`).
+- **Leaf** (`LineG`, `RectG`, `TextG`): elemi objektum, nincs gyereke, a műveletet maga végzi el.
+- **Composite** (`Picture`): gyerekeket tároló objektum. A gyerekeit Component típusú gyűjteményben tartja, így levelet és újabb Compositeot is tartalmazhat. A műveletet a gyerekeinek továbbítja, és szükség esetén az eredményeket összesíti.
+- **Client**: a fa elemeit kizárólag a Component felületén keresztül kezeli.
+
+Fontos részlet, hogy a gyerekek közös, heterogén gyűjteménye a Composite osztályban van, és a típusa Component. Nincs külön lista a levelekhez és külön az összetett elemekhez, és a Component vagy a Client sem tartja nyilván a fát.
+
+Az együttműködésben a kliens a Component felületén hívja a műveletet. Ha a címzett levél, közvetlenül válaszol. Ha Composite, a kérést továbbadja minden gyerekének, közben a továbbítás előtt vagy után saját munkát is végezhet (például keretet rajzol, vagy összead). A hívás így rekurzívan bejárja az egész részfát, és a válasz alulról felfelé áll össze.
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-06-composite-szekvencia" caption="Egy Operation hívás végigfutása a fán" alt="Szekvenciadiagram: a Client a root Composite Operation() műveletét hívja, az egy ciklusban meghívja a leaf1 levelet és az inner Compositeot, az inner pedig ciklusban a leaf2 és leaf3 levelet. A válaszok visszafelé összegződnek: r2 + r3, majd r1 + r2 + r3." />
+
+### Példa C#-ban
+
+Az árajánlat fájában az `IItem` a Component, az `Item` a levél, a `Group` az összetett elem. A `Group` a gyerekeit `List<IItem>`-ben tárolja, így tételt és újabb csoportot egyaránt felvehet. A `Subtotal` a levélben a saját árat adja, a csoportban a gyerekek részösszegeinek összegét.
+
+A gyerekkezelő `Add` és `Remove` csak a `Group`-ban van, a levélben nincs. Ez a „biztonságos” megoldás: levélhez fordítási hibát okoz gyereket adni (a lehetőségeket lásd a megvalósítási kérdéseknél).
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+interface IItem                                // Component
+{
+    decimal Subtotal();
+}
+
+sealed class Item : IItem                      // Leaf
+{
+    private readonly decimal price;
+    public Item(decimal price) => this.price = price;
+    public decimal Subtotal() => price;
+}
+
+sealed class Group : IItem                     // Composite
+{
+    private readonly List<IItem> children = new();
+
+    public Group(params IItem[] items) => children.AddRange(items);
+
+    public void Add(IItem item) => children.Add(item);
+    public void Remove(IItem item) => children.Remove(item);
+
+    public decimal Subtotal()
+    {
+        decimal sum = 0;
+        foreach (IItem child in children)
+            sum += child.Subtotal();
+        return sum;
+    }
+}
+
+static class Program
+{
+    static void Main()
+    {
+        var bathroom = new Group(new Item(2400m), new Item(2400m));
+        var quote = new Group(new Item(1200m), bathroom);
+        Console.WriteLine(bathroom.Subtotal());
+        Console.WriteLine(quote.Subtotal());
+
+        bathroom.Add(new Item(600m));
+        Console.WriteLine(quote.Subtotal());
+    }
+}
+```
+
+<Reveal title="Kimenet és bejárás">
+
+A belső csoport részösszege 2400 + 2400 = `4800`, a teljes ajánlaté 1200 + 4800 = `6000`. Az új tétel után a belső csoport 5400, az ajánlat `6600`, pedig a `quote` objektumhoz nem nyúltunk: a változás a következő lekérdezéskor a rekurzión keresztül látszik. Egy üres `Group` részösszege 0. Egy n csomópontú fa teljes bejárása O(n) idejű, a rekurzív hívások mélysége a fa magasságával arányos.
+
+</Reveal>
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-07-arajanlat-fa" caption="Az árajánlat objektumfája és a részösszegek" alt="Az árajánlat objektumfája: a gyökér Árajánlat csoport (1200 + 4800 = 6000) gyereke egy 1200-as tétel és a Fürdőszoba csoport (2400 + 2400 = 4800), amely két 2400-as tételből áll." />
+
+### Alkalmazhatóság és következmények
+
+A Compositeot akkor használjuk, ha objektumok rész–egész hierarchiáját kell ábrázolni, és a kliens elől el akarjuk rejteni, hogy egyedi vagy összetett objektummal dolgozik. Ilyen a fájlrendszer (fájlok és mappák), a felhasználói felület (vezérlők és vezérlőket tartalmazó panelek), egy szervezeti hierarchia (személyek és osztályok), egy aritmetikai kifejezés (számok és részkifejezések), vagy egy menürendszer (menüpontok és almenük).
+
+Az előnye, hogy a kliens kódja egyszerű marad: nem kell típusvizsgálat, a fa bejárását a polimorfizmus és a rekurzió elvégzi. Új levél- vagy összetett típus bevezetése a meglévő kliens kódot nem érinti. A hátránya, hogy a szerkezet túl általánossá válhat. Nehéz korlátozni, hogy egy adott Composite csak bizonyos fajta gyerekeket fogadjon el, ezt csak futásidejű ellenőrzéssel lehet. Ha az elemek nagyon különböző dolgokat tudnak, a közös felület erőltetett lesz.
+
+### Megvalósítási kérdések
+
+A legfontosabb döntés, hogy hol deklaráljuk a gyerekkezelő műveleteket (`Add`, `Remove`, `GetChild`), amelyeknek levélen nincs értelme.
+
+- **A Component osztályban** (a diák példája ezt követi). Előnye az átlátszóság: minden elem egyformán kezelhető, a kliensnek akkor sem kell tudnia, mivel dolgozik, amikor a fát építi. Hátránya, hogy nem biztonságos: levélre is meghívható egy értelmetlen `Add`. Erre szokásos válasz, hogy a levél kivételt dob.
+- **A Composite osztályban.** Ez a biztonságos megoldás: levélhez már fordításkor nem lehet gyereket adni. A hátránya fordított: a kliensnek meg kell különböztetnie a kétféle elemet, ha a fát módosítani akarja. Ehhez a Component kaphat egy virtuális `IsComposite` lekérdezést, amely a levelekben `false` értéket ad, C#-ban pedig a típusminta (`if (node is Group g)`) is használható.
+
+Az átlátszó változat C#-ban így nézhet ki. A gyerekkezelés alapértelmezett megvalósítása kivételt dob, a Composite felüldefiniálja.
+
+```csharp
+using System;
+using System.Collections.Generic;
+
+abstract class Graphic                         // Component
+{
+    public abstract void Draw();
+
+    public virtual bool IsComposite => false;
+
+    public virtual void Add(Graphic child) =>
+        throw new NotSupportedException("Levélelemhez nem adható gyerek.");
+}
+
+sealed class Picture : Graphic                 // Composite
+{
+    private readonly List<Graphic> items = new();
+
+    public override bool IsComposite => true;
+    public override void Add(Graphic child) => items.Add(child);
+
+    public override void Draw()
+    {
+        foreach (Graphic g in items)
+            g.Draw();
+    }
+}
+```
+
+További kérdések: tartson-e minden elem hivatkozást a szülőjére (a fán felfelé lépéshez, például egy kérés szülőnek továbbításához); számít-e a gyerekek sorrendje (rajzolásnál a takarás miatt igen); érdemes-e az összesített eredményt (például a részösszeget) a Compositeban gyorsítótárazni, és ha igen, módosításkor ki érvényteleníti; végül a fának körmentesnek kell maradnia, egy csoport nem lehet a saját leszármazottja. Ha egy elem több szülőhöz is tartozhat, rögzíteni kell, hogy az összesítés többször számolja-e.
+
+A Windows Forms vezérlői Composite szerkezetet alkotnak. Minden `Control` rendelkezik egy `Controls` gyűjteménnyel, így egy `Form`, `Panel` vagy `GroupBox` további vezérlőket tartalmazhat, és például az elrendezés vagy a kirajzolás a teljes vezérlőfán végigfut. Ez az átlátszó változat: a gyűjtemény már az ősben, a `Control` osztályban megvan. Több vezérlőből álló, újrafelhasználható egységet `UserControl` leszármazottként készítünk, amely kívülről egyetlen vezérlőként viselkedik.
+
+### Rokon minták
+
+A Decorator szerkezete hasonló, mert az is rekurzív kompozícióra épül, de csak egyetlen becsomagolt elemet tart, és új felelősséget ad hozzá, míg a Composite a gyerekei eredményeit gyűjti össze. A Command minta makróparancsa (egy parancs, amely parancsok sorozatát hajtja végre) maga is Composite. A fa bejárására az Iterator, a teljes fán végzett új műveletekre a Visitor minta használható.
+
+<ExamExample title="Melyik mintát valósítja meg a kódrészlet?">
+
+Adja meg, melyik tervezési mintát valósítja meg az alábbi kódrészlet, és nevezze meg az osztályok szerepét!
+
+```csharp
+interface IShape { void Render(); }
+
+class Circle : IShape
+{
+    public void Render() { /* kör rajzolása */ }
+}
+
+class ShapeGroup : IShape
+{
+    private readonly List<IShape> shapes = new();
+    public void Render()
+    {
+        foreach (var s in shapes)
+            s.Render();
+    }
+}
+
+class Canvas
+{
+    private readonly List<IShape> shapes = new();
+    public void RenderAll()
+    {
+        foreach (var s in shapes)
+            s.Render();
+    }
+}
+```
+
+<Reveal title="Megoldás">
+
+Composite. Az `IShape` a Component, a `Circle` a Leaf, a `ShapeGroup` a Composite (a gyerekeit Component típusú listában tartja, és a `Render`-t mindegyiken meghívja), a `Canvas` a Client. Az elárulja, hogy nem Observerről van szó, hogy a gyűjteményt tartó `ShapeGroup` maga is megvalósítja a közös felületet, ezért egy csoport újabb csoportot is tartalmazhat. Egy Observer-kiadó nem a megfigyelőivel azonos típusú.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kinek van gyűjteménye a Composite mintában?">
+
+A Composite minta fontosabb osztályai: Client, Component, Composite és Leaf. Melyik állítás helyes?
+
+1. A Composite osztálynak van egy Component- és egy külön Leaf-gyűjteménye.
+2. A Component osztálynak van egy közös gyűjteménye Composite és Leaf objektumokból.
+3. A Composite osztálynak van egy Component-gyűjteménye.
+4. A Client osztálynak van egy Composite- és egy Leaf-gyűjteménye.
+
+Mi a minta elsődleges célja: a tetszőleges mélységű egymásba ágyazás, a heterogén kollekcióban tárolás, vagy az, hogy bizonyos műveletek szempontjából ne kelljen megkülönböztetni az elemi és az összetett objektumokat?
+
+<Reveal title="Megoldás">
+
+A 3. állítás helyes. A gyerekek egyetlen, Component típusú gyűjteményben vannak, és ez a gyűjtemény a Composite osztályé. Mivel a típus Component, levél és összetett elem egyaránt belekerülhet, ezért nem kell külön Leaf-lista. A Composite műveletei egy ciklusban meghívják a tartalmazott objektumok azonos nevű műveletét.
+
+Az elsődleges cél az utolsó: bizonyos műveleteknél ne kelljen megkülönböztetni az elemi és az összetett objektumokat, és a minta ehhez az objektumokat fastruktúrába szervezi. Az egymásba ágyazás és a heterogén tárolás csak eszköz ehhez.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Testek térfogata egy CAD programban">
+
+Egy 3D-s CAD program összetett, sok komponensből álló térbeli testek térfogatát számolja. Egy összetett test egyszerű testekből (kocka, henger, gömb) és további összetett testekből áll. Hogyan segít a Composite minta? Rajzolja fel az osztálydiagramot, és adja meg a térfogatszámítás vázlatát!
+
+<Reveal title="Megoldás">
+
+A közös absztrakt ős a `Solid` (Component) egy `Volume()` művelettel. A `Cube`, `Cylinder` és `Sphere` levél, a saját képletével számol. A `CompoundSolid` (Composite) a `Solid`-ból származik, és `parts` szerepnevű, 0..* multiplicitású aggregációval `Solid` elemeket tartalmaz, valamint `Add` és `Remove` műveletet kínál. A `Volume()` megvalósítása: `foreach (var p in parts) sum += p.Volume(); return sum;`.
+
+A program ezután bármely testnek, akár az egész szerelvénynek is ugyanazzal a hívással kéri le a térfogatát, a bejárást a rekurzió végzi. A modell feltételezi, hogy a részek nem fedik át egymást. Átfedő részeknél a térfogat nem egyszerű összeg, azt a `CompoundSolid` saját logikájának kellene kezelnie.
+
+</Reveal>
+
+</ExamExample>
+
+## Proxy (Helyettes)
+
+A minta lépésenként, egy másik példán kidolgozva: <LessonLink id="sztech-mintak-peldakon" anchor="proxy-helyettes">Tervezési minták példákon · Proxy</LessonLink>.
+
+### Szándék és motiváció
+
+A Proxy egy objektum helyett egy helyettesítő objektumot ad a kliensnek, amely szabályozza a valódi objektumhoz való hozzáférést. A helyettes ugyanazt a felületet nyújtja, mint a valódi objektum, ezért a kliens nem érzékeli, hogy nem közvetlenül vele beszél, a helyettes pedig eldönti, mikor és hogyan adja tovább a kérést.
+
+Az előadás példája egy szövegszerkesztő, amelynek dokumentumában sok nagy méretű kép van. Ha megnyitáskor mindet betöltenénk, lassú lenne az indulás és sok memória fogyna, pedig egyszerre csak az ablakban látszó képeket kell megjeleníteni. A megoldás, hogy minden kép helyére egy `ImageProxy` kerül. Ez csak a fájlnevet és a kép méretét (`extent`) tárolja, a valódi képet az első kirajzoláskor tölti be, és onnantól annak továbbítja a kéréseket. A méretre a tördeléshez a betöltés előtt is szükség van, ezt a proxy maga meg tudja adni.
+
+Egy másik helyzet: egy alkalmazásban a `CommHandler` osztály egy külső rendszer szolgáltatásait éri el, a felhasználói pedig az `ICommHandler` interfészen keresztül kapják meg. Utólag jogosultság-ellenőrzést kell beiktatni úgy, hogy sem a `CommHandler`, sem a hívók kódja ne változzon. A Proxy pontosan ezt teszi: egy ugyanazt az interfészt megvalósító objektum kerül a hívók és a `CommHandler` közé.
+
+Hétköznapi analógia egy cégvezető titkársága. Aki a vezetővel akar beszélni, a titkárságon jelentkezik, és ugyanúgy előadhatja a kérését, mintha a vezetőnek mondaná. A titkárság ellenőrzi, ki jogosult időpontra, egyes kérdésekre saját hatáskörben válaszol, a többit pedig továbbítja. Az ügyfél számára a kapcsolat ugyanolyan, a hozzáférést mégis a helyettes szabályozza.
+
+### Szerkezet és résztvevők
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-08-proxy-pelda" caption="A szövegszerkesztő ImageProxy-példája" alt="Osztálydiagram: a DocumentEditor 0..* absztrakt Graphic elemet kezel. A Graphic-ből az Image és az ImageProxy származik, az ImageProxy fileName és extent mezőt tárol, +image asszociációval hivatkozik az Image-re, és Create függőséggel létrehozza. A megjegyzések a Draw és a GetExtent késleltetett betöltéses törzsét mutatják." />
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-09-proxy-szerkezet" caption="A Proxy minta szerkezete" alt="A Client az absztrakt Subjectet használja. A RealSubject és a Proxy is a Subjectből származik, a Proxy +realSubject asszociációval hivatkozik a RealSubjectre, a Request() megjegyzése szerint a realSubject->Request() hívás előtt és után saját munkát végez." />
+
+- **Subject** (`Graphic`): közös felületet biztosít a RealSubject és a Proxy számára. Ezen múlik a minta működése: mivel a kliens csak a Subjectet ismeri, a Proxy bárhol a valódi objektum helyére tehető.
+- **RealSubject** (`Image`): a valódi objektum, amelyet a proxy elrejt.
+- **Proxy** (`ImageProxy`): a helyettesítő objektum. Hivatkozást tart a valódi objektumra, hogy elérje, szabályozza a hozzáférést, és feladata lehet a valódi objektum létrehozása és megszüntetése is.
+- **Client** (`DocumentEditor`): a Subject felületén dolgozik, nem tudja, hogy proxyt vagy valódi objektumot kapott.
+
+Az együttműködés lényege, hogy a kliens kérése először a proxyhoz érkezik. A proxy a fajtájától függően dönt: létrehozza a valódi objektumot, ellenőrzi a jogosultságot, gyorsítótárból válaszol vagy hálózaton továbbít, és amikor szükséges, a kérést a RealSubjectnek delegálja. A delegálás előtt és után saját munkát is végezhet.
+
+<Figure assetId="szoftvertechnikak-szerkezeti-mintak-10-virtualis-proxy-szekvencia" caption="A virtuális proxy két egymás utáni Draw hívása" alt="Szekvenciadiagram: a GetExtent() hívásra a proxy betöltés nélkül a tárolt extenttel válaszol. Az első Draw() hatására létrehozza az Image objektumot (LoadImage(fileName)), majd neki továbbítja a hívást, a második Draw() már közvetlenül a meglévő Image-hez jut." />
+
+### Példa C#-ban
+
+Egy dokumentumarchívum beszkennelt oldalait mutatja az alkalmazás. Az `IPicture` a Subject, a `ScannedPicture` a drága RealSubject (a konstruktora tölti be a képet), a `PictureProxy` virtuális proxy. A proxy már létrehozáskor ismeri a kép méretét, így a tördelés a betöltés előtt is lekérdezheti, a valódi képet viszont csak az első `Draw` hozza létre.
+
+A `??=` operátor csak akkor hozza létre a `ScannedPicture` példányt, ha a mező még `null`. Többszálú használatnál ezt a késleltetett létrehozást szinkronizálni kellene, különben két szál kétszer is betölthetné a képet.
+
+```csharp
+using System;
+
+interface IPicture                             // Subject
+{
+    (int Width, int Height) Extent { get; }
+    void Draw();
+}
+
+sealed class ScannedPicture : IPicture         // RealSubject
+{
+    public (int Width, int Height) Extent { get; }
+
+    public ScannedPicture(string fileName, (int Width, int Height) extent)
+    {
+        Extent = extent;
+        Console.WriteLine($"{fileName} betöltése (lassú)");
+    }
+
+    public void Draw() => Console.WriteLine("kép kirajzolva");
+}
+
+sealed class PictureProxy : IPicture           // Proxy (virtuális)
+{
+    private readonly string fileName;
+    private ScannedPicture? realPicture;
+
+    public PictureProxy(string fileName, (int Width, int Height) extent)
+    {
+        this.fileName = fileName;
+        Extent = extent;
+    }
+
+    public (int Width, int Height) Extent { get; }
+
+    public void Draw()
+    {
+        realPicture ??= new ScannedPicture(fileName, Extent);
+        realPicture.Draw();
+    }
+}
+
+static class Program
+{
+    static void Main()
+    {
+        IPicture page = new PictureProxy("scan-017.png", (2480, 3508));
+        Console.WriteLine(page.Extent);
+        page.Draw();
+        page.Draw();
+    }
+}
+```
+
+<Reveal title="Kimenet">
+
+```text
+(2480, 3508)
+scan-017.png betöltése (lassú)
+kép kirajzolva
+kép kirajzolva
+```
+
+A méret lekérdezése még nem tölt be semmit. Az első `Draw` létrehozza a valódi képet, a második már a meglévőt használja: egy betöltés, két rajzolás. Ha a kép soha nem kerül a látható területre, be sem töltődik.
+
+</Reveal>
+
+### A Proxy fajtái
+
+A helyettes többféle célt szolgálhat, a szerkezet mindegyiknél ugyanaz.
+
+- **Távoli proxy (remote proxy):** egy másik címtartományban vagy másik gépen lévő objektumot képvisel helyben, átlátszó módon. A kliens a helyi objektum műveleteit hívja, a proxy pedig becsomagolja a kérést, hálózaton továbbítja, és visszaadja a választ. Ilyenek a webszolgáltatások és RPC-keretrendszerek generált kliensoldali osztályai.
+- **Virtuális proxy (virtual proxy):** a nagy erőforrásigényű objektumot csak akkor hozza létre, amikor tényleg szükség van rá, mint a fenti képpélda. Addig a már ismert adatokra (például a méretre) maga válaszol. Az Entity Framework késleltetett betöltése (lazy loading) is futás közben generált proxy-leszármazottakkal működik.
+- **Védelmi proxy (protection proxy):** a hozzáférést a hívó jogosultságai szerint szabályozza, és jogosulatlan kérésnél nem továbbít, hanem például kivételt dob.
+- **Okos referencia (smart reference, smart pointer):** egy hivatkozást csomagol be, hogy hozzáféréskor automatikus műveleteket végezzen. Ilyen a hivatkozásszámlálás és a felszabadítás, mint a C++ okos mutatóinál, vagy a zárolás az objektum használata előtt.
+
+Gyakran említett további fajta a gyorsítótárazó (cache) proxy, amely a drága kérések eredményét megjegyzi, és ismételt kérésre a tárolt eredményt adja. A naplózó proxy minden hívást rögzít, mielőtt továbbítaná.
+
+### Alkalmazhatóság és következmények
+
+A Proxy akkor jó választás, ha egy objektum elérése elé valamilyen feltételt vagy kiegészítő munkát kell beiktatni (késleltetett létrehozás, jogosultság, hálózati továbbítás, gyorsítótár, naplózás), és ezt sem a valódi osztályban, sem a kliensekben nem akarjuk vagy nem tudjuk megoldani. A valódi osztály lehet zárt külső könyvtár része, a kliensekben pedig sok helyen kellene ugyanazt a kódot megismételni.
+
+Az előnyök: a valódi objektum a kliens tudta nélkül szabályozható, a proxy kezelheti az életciklusát, és akkor is működik, ha a valódi objektum még nem jött létre vagy épp nem érhető el. Új proxy a valódi osztály és a kliensek módosítása nélkül vezethető be. A hátrányok: plusz osztályok és egy plusz közvetítési szint, a válasz késhet. Az átlátszóság el is rejtheti a költségeket: egy távoli hívás ugyanúgy néz ki, mint egy helyi, ezért könnyű túl sok apró hívást küldeni a hálózaton.
+
+### Megvalósítási kérdések
+
+A Subject legyen interfész vagy absztrakt osztály, mert enélkül a proxy nem tehető a valódi objektum helyére. Ha nincs ilyen felület, és a kliensek már a konkrét osztályt használják, a proxy a valódi osztály leszármazottja is lehet, ehhez viszont a felüldefiniálandó műveleteknek virtuálisnak kell lenniük. Az Entity Framework is ezért kéri virtuálisnak a késleltetetten betöltött navigációs tulajdonságokat.
+
+Ha a proxy maga hozza létre a valódi objektumot, a konkrét osztályt ismernie kell. Ha csak továbbít, elég a Subject típusú hivatkozás, és a valódi objektumot kívülről, például konstruktorban kapja meg. Meg kell gondolni, mely műveletekre válaszolhat a proxy a valódi objektum nélkül (mint a `GetExtent`), és melyek igénylik a létrehozást. A proxy példányokat jellemzően a kliensek létrehozási pontján adjuk oda a valódi objektum helyett, például egy gyártó metódusban vagy a függőséginjektálás konfigurációjában. A `Lazy<T>` típus segíthet a virtuális proxy szálbiztos megvalósításában, önmagában azonban nem proxy, mert a felülete eltér a becsomagolt objektumétól.
+
+### Rokon minták
+
+Az Adapter más felületet ad a becsomagolt objektumhoz, a Proxy ugyanazt. A Decorator szerkezete nagyon hasonlít a Proxyéra, a szándékuk viszont eltér. A Decorator új felelősséget ad az objektumhoz, és a láncot a kliens rakja össze. A Proxy a hozzáférést szabályozza, és gyakran maga kezeli a valódi objektum életciklusát. A Facade is elrejt valami összetettet, de egy új, egyszerűsített felületet ad egy egész alrendszerhez, míg a Proxy felcserélhető a valódi objektummal.
+
+<ExamExample title="Jogosultság-ellenőrzés beékelése">
+
+Egy alkalmazásban a `CommHandler` osztály felelős egy külső rendszer szolgáltatásainak eléréséért, a felhasználói `ICommHandler` interfész típusként kapják meg és használják. Egy új, jogosultságot ellenőrző objektumot kell beékelni az osztály és a felhasználói közé úgy, hogy a változtatás őket a lehető legkevésbé érintse. Melyik mintát választja? Vázolja fel a megoldást C#-ban!
+
+<Reveal title="Megoldás">
+
+Proxy, pontosabban védelmi proxy. Az `ICommHandler` a Subject, a `CommHandler` a RealSubject, az új osztály a Proxy. A proxy ugyanazt az interfészt valósítja meg, ellenőriz, majd delegál. A felhasználók kódja nem változik, csak azon a ponton kell a proxyt átadni a `CommHandler` helyett, ahol az objektumot létrehozzuk.
+
+```csharp
+interface ICommHandler { void Send(string message); }
+
+class CommHandler : ICommHandler
+{
+    public void Send(string message) { /* a külső rendszer hívása */ }
+}
+
+class AuthorizingCommHandler : ICommHandler
+{
+    private readonly ICommHandler inner;
+    private readonly Func<bool> isAuthorized;
+
+    public AuthorizingCommHandler(ICommHandler inner, Func<bool> isAuthorized)
+    {
+        this.inner = inner;
+        this.isAuthorized = isAuthorized;
+    }
+
+    public void Send(string message)
+    {
+        if (!isAuthorized())
+            throw new UnauthorizedAccessException("Nincs jogosultság a küldéshez.");
+        inner.Send(message);
+    }
+}
+```
+
+Az Adapter itt nem jó válasz, mert nincs mit illeszteni: a felület változatlan marad, csak a hozzáférés elé kerül egy ellenőrzés.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Egészítse ki a gyorsítótárazó proxyt">
+
+Az árfolyamszolgáltatás minden kérésnél lassú hálózati hívást végez. Egészítse ki a `CachingRateService` osztályt úgy, hogy egy pénznem árfolyamát csak az első kéréskor kérje le a valódi szolgáltatástól, utána a tárolt értéket adja vissza!
+
+```csharp
+interface IRateService { decimal GetRate(string currency); }
+
+class CachingRateService : IRateService
+{
+    private readonly IRateService remote;
+    private readonly Dictionary<string, decimal> cache = new();
+
+    public CachingRateService(IRateService remote) => this.remote = remote;
+
+    public decimal GetRate(string currency)
+    {
+        // ...
+    }
+}
+```
+
+<Reveal title="Megoldás">
+
+```csharp
+public decimal GetRate(string currency)
+{
+    if (!cache.TryGetValue(currency, out decimal rate))
+    {
+        rate = remote.GetRate(currency);
+        cache[currency] = rate;
+    }
+    return rate;
+}
+```
+
+Ez gyorsítótárazó proxy: a `CachingRateService` és a valódi szolgáltatás ugyanazt az `IRateService` felületet valósítja meg, ezért a kliens bármelyiket megkaphatja. Valós rendszerben az árfolyam elavul, ezért a tárolt értékhez lejárati idő vagy érvénytelenítési szabály is kell, többszálú használatnál pedig szálbiztos szótár, például `ConcurrentDictionary`.
+
+</Reveal>
+
+</ExamExample>
+
+## Hasonló szerkezet, eltérő szándék
+
+Az Adapter, a Proxy, a Decorator és a Composite osztálydiagramja első ránézésre nagyon hasonló: mindegyikben egy objektum hivatkozást tart egy másikra, és a hívásokat delegálja. A mintát ezért nem a diagram alakja, hanem a szándék dönti el: mit kezd a csomagoló a felülettel, és miért áll a kliens és a valódi objektum között.
+
+| Minta | A felület a kliens felé | Hány objektumot csomagol be? | Mire való? |
+| --- | --- | --- | --- |
+| Adapter | Más, mint a becsomagolté (a Target) | Egyet (objektumadapternél akár többet) | Inkompatibilis felület illesztése |
+| Proxy | Ugyanaz, mint a valódi objektumé | Egyet | A hozzáférés szabályozása |
+| Decorator | Ugyanaz, esetleg bővített | Egyet, de egymásba láncolható | Új felelősség dinamikus hozzáadása |
+| Composite | Ugyanaz a levélen és a részfán | Tetszőleges számú gyereket | Rész–egész fa egységes kezelése |
+| Facade | Új, egyszerűsített felület | Egy egész alrendszert | Alrendszer egyszerű elérése |
+
+Egy feladatleírásban ezért a kulcsszavakat érdemes keresni. Ha a kliens már egy adott felületet vár, és egy meglévő osztály más felületet ad, az illesztés a lényeg. Ha a felület marad, de a kérés elé késleltetés, ellenőrzés, gyorsítótár vagy hálózat kerül, akkor helyettesről van szó. Ha elemek és elemcsoportok tetszőleges mélységben egymásba ágyazódnak, és egy műveletnek mindegyiken ugyanúgy kell működnie, akkor összetett szerkezetről.
+
+<Summary>
+
+- Az Adapter egy meglévő osztály (Adaptee) felületét a kliens által várt Target felületre alakítja. Az osztályadapter örökléssel, az objektumadapter becsomagolással és delegálással illeszt.
+- A Composite a rész–egész hierarchiát fába szervezi. A Composite egyetlen Component típusú gyerekgyűjteményt tart, és a műveletet a gyerekeinek továbbítja, így a kliens a levelet és a részfát egyformán kezeli.
+- A gyerekkezelő műveletek a Componentben átlátszó, de nem biztonságos, a Compositeban biztonságos, de a kliensnek meg kell különböztetnie a kétféle elemet.
+- A Proxy ugyanazt a Subject felületet adja, mint a valódi objektum, és szabályozza a hozzáférést. Fajtái a távoli, a virtuális, a védelmi proxy és az okos referencia.
+- A három minta szerkezete hasonló, a szándékuk eltér: az Adapter átalakít, a Proxy közvetít, a Composite egységesít.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Melyik minta illik a leíráshoz?">
+
+Válassza ki minden esethez a legmegfelelőbb tervezési mintát (Adapter, Composite, Proxy), és indokolja egy mondatban!
+
+1. A felület Celsius-fokot vár, a külső érzékelő Fahrenheitben ad adatot.
+2. Egy szervezeti diagramon a szervezeten belül osztályok és személyek vannak, az osztályokon belül további osztályok és személyek, tetszőleges mélységben.
+3. Egy szövegszerkesztő nagy méretű képeket használ, amelyekre nincs mindig szükség, igény esetén tölthetők be, a betöltés előtt viszont kell a méretük.
+4. A naplózó kód egy `ILogger` felületet hív, a cégnél használt régi naplózókomponens viszont `Write(int level, string text)` alakú műveletet kínál.
+5. Egy raktárfában rekeszek, ládák és bennük további ládák vannak, és mindegyiknek le kell kérdezni az össztömegét.
+6. Egy térképcsempét csak az első megjelenítéskor kell letölteni, a hívó ugyanazt a felületet használja.
+
+<Reveal title="Megoldás">
+
+1. Adapter: a kliens által várt művelethez illeszti az idegen osztályt, és átszámol.
+2. Composite: a személy a levél, az osztály az összetett elem, és a diagramot ugyanazzal a művelettel rajzoljuk ki mindkettőre.
+3. Proxy (virtuális): a helyettes tárolja a méretet, és csak a tényleges megjelenítéskor tölti be a képet.
+4. Adapter: az `ILogger` a Target, a régi komponens az Adaptee, az adapter a hívást a megfelelő szintű `Write` hívássá alakítja.
+5. Composite: a láda maga is tömeggel rendelkező elem, a tömeg a gyerekek tömegének összege.
+6. Proxy (virtuális): azonos szerződés mögött a helyettes dönti el, mikor jusson el a kérés a valódi objektumhoz.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Vegyes állítások">
+
+Melyik állítás igaz?
+
+1. A Proxy mintában a kliens kéréseit futás közben a proxy objektum fogadja, vagyis a kliens közvetlenül a proxyval áll kapcsolatban.
+2. A Proxy mintában egy interfész vagy ősosztály rejti el a kliens elől, hogy nem az eredeti, hanem a proxy objektummal kommunikál.
+3. A Proxy minta lehetővé teszi elemi és összetett objektumok egységes kezelését.
+4. A Proxy objektum átlátszó csomagoló az eredeti objektum körül, amely szabályozhatja a hozzáférést.
+5. Az objektumadapter az objektum becsomagolásával teszi lehetővé, hogy a felülete kompatibilis legyen azzal, amit a kliens elvár.
+6. A Composite mintában a Component osztálynak van egy közös gyűjteménye Composite és Leaf objektumokból.
+
+<Reveal title="Megoldás">
+
+Igaz az 1., 2., 4. és 5. A 3. hamis, ez a Composite célja, és a fastruktúrába szervezés sem a Proxy feladata. A 6. hamis: a gyűjtemény a Composite osztályban van, és Component típusú.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Számolás a fejezet példáival">
+
+1. Mit ad a `FahrenheitSensorAdapter`, ha az érzékelő 68 °F-ot mér? Mi történne egész típusú számítással 70 °F esetén?
+2. Az árajánlat fájában mennyi a `Subtotal` egy üres `Group`-ra, és mennyi a `quote` objektumra, ha a `bathroom` csoportból eltávolítjuk az egyik 2400-as tételt (a 600-as hozzáadása előtt)?
+3. A `PictureProxy` objektumon háromszor kérjük le az `Extent` értékét, majd háromszor hívjuk a `Draw`-t. Hányszor töltődik be a kép?
+
+<Reveal title="Megoldás">
+
+1. 68 − 32 = 36, 36 · 5 = 180, 180 / 9 = 20 °C. 70 °F-nál (70 − 32) · 5 / 9 = 190 / 9 ≈ 21,1 °C, egész osztással 21 lenne, a tört rész elveszne.
+2. Az üres csoport részösszege 0, mert a ciklus egyszer sem fut le. Az eltávolítás után a `bathroom` 2400, a `quote` 1200 + 2400 = 3600.
+3. Egyszer. Az `Extent` lekérdezése nem tölt be, a kép az első `Draw` hívásnál jön létre, a további hívások a meglévő objektumot használják.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Hol van Composite a Windows Formsban?">
+
+Hol jelenik meg a Composite minta a Windows Forms alkalmazásokban? Melyik változatot (átlátszó vagy biztonságos) követi, és mit használna egy több vezérlőből álló, újrafelhasználható vezérlő elkészítésére?
+
+<Reveal title="Megoldás">
+
+A vezérlők fájában. Minden `Control` rendelkezik `Controls` gyűjteménnyel, így egy `Form`, `Panel` vagy `GroupBox` további vezérlőket tartalmazhat, és ezekben újabbakat. A gyűjtemény már a közös ősben, a `Control` osztályban megvan, ezért ez az átlátszó változat. Több vezérlőből álló, újrafelhasználható egységet `UserControl` leszármazottként készítünk, amely a fában egyetlen vezérlőként szerepel.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-ea6" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
+- <SourceLink id="sztech-x2" />
+- <SourceLink id="sztech-t6" />
+- <SourceLink id="sztech-t7" />
+- <SourceLink id="sztech-t8" />
+
+</Sources>

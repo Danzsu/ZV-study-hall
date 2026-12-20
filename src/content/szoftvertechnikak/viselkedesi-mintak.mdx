@@ -1,0 +1,778 @@
+---
+title: "Viselkedési minták: Emlékeztető, Megfigyelő, Stratégia"
+n: "10"
+order: 10
+minutes: 40
+objectives: ["Ismertesd a Memento, az Observer és a Strategy mintát szándékkal, szerkezettel, C# példával és következményekkel."]
+---
+
+import { ObserverLab } from '@/components/observer-lab'
+
+## Viselkedési minták
+
+A viselkedési minták azt rendezik el, hogyan osztják meg az objektumok egymás között a felelősséget, és hogyan kommunikálnak egymással. A létrehozási minták a példányosítást, a szerkezeti minták az osztályok és objektumok összekapcsolását teszik rugalmassá, a viselkedési minták pedig az algoritmusokat és az együttműködés módját. A GoF-katalógusban két viselkedési minta (Template Method, Interpreter) osztályszintű, öröklésre épül. A többi, köztük az itt tárgyalt három, objektumszintű: a változó viselkedést külön objektumba emeli ki, és kompozícióval köti a használójához.
+
+A fejezet három mintája három gyakori igényre ad választ. A Memento egy objektum korábbi állapotát menti és állítja vissza úgy, hogy közben nem kell felfedni a belső felépítését. Az Observer egy objektum változásáról tetszőleges számú másik objektumot értesít úgy, hogy a változó objektum nem függ a konkrét értesítettektől. A Strategy egy algoritmust tesz kicserélhetővé anélkül, hogy az azt használó osztály kódja változna. Mindhárom ugyanazt az alapelvet szolgálja: csökkenti az osztályok közti függést, így egy változás kevesebb helyen jár módosítással.
+
+## Memento (Emlékeztető)
+
+A minta lépésenként, egy másik példán kidolgozva: <LessonLink id="sztech-mintak-peldakon" anchor="memento-emlékeztető">Tervezési minták példákon · Memento</LessonLink>.
+
+### Szándék és motiváció
+
+A Memento célja, hogy egy objektum belső állapotát az egységbezárás megsértése nélkül tegye elérhetővé a külvilág számára, így az állapot később visszaállítható. A minta angol mellékneve Snapshot (pillanatkép). Tipikus felhasználása a visszavonás (Undo) egy dokumentumban.
+
+A probléma a visszavonásnál jelentkezik. Sok művelet nem fordítható meg egyszerűen: egy rajzprogramban a „Mindent töröl” parancs után nem tudjuk kiszámolni, mi volt a vásznon, ezért a teljes állapotot a művelet előtt el kell menteni. Az állapot viszont a rajz privát mezőiben van. Ha ezeket csak a mentés kedvéért publikussá tennénk, minden olyan osztály, amely mentést készít, függne a rajz belső felépítésétől: egy mező átnevezése vagy egy új mező felvétele a mentést végző kódot is elrontaná. A Memento ezt úgy oldja fel, hogy a pillanatképet az állapot gazdája maga készíti el és maga olvassa vissza, a többiek csak egy lezárt csomagot kapnak.
+
+### Valós analógia
+
+Egy végrendeletet a szerzője lezárt borítékban adja át a közjegyzőnek. A közjegyző megőrzi és nyilvántartja a borítékot, tudja, mikor kapta és kitől, és a megfelelő pillanatban visszaadja, de nem nyitja ki és nem írja át. A borítékot csak az olvashatja el, aki megírta. A szerző a mintában az Originator, a boríték a Memento, a közjegyző a Caretaker.
+
+### Szerkezet és résztvevők
+
+A minta három szereplője:
+
+- **Originator**: az az objektum, amelynek az állapotát vissza kell tudni állítani. A `CreateMemento()` művelet a pillanatnyi állapotát egy Memento objektumba csomagolva adja vissza, a `SetMemento(m)` a kapott Memento alapján visszaállítja az állapotát.
+- **Memento**: az Originator állapotát (vagy annak a visszaállításhoz szükséges részét) tárolja. Elvben csak az Originator férhet hozzá a tartalmához: C++-ban ezt `friend` deklarációval, C#-ban beágyazott privát osztállyal lehet kikényszeríteni.
+- **Caretaker**: nyilvántartja a Mementókat (például egy veremben), eldönti, mikor kell menteni és mikor visszaállítani, de a Mementók tartalmát nem vizsgálja és nem módosítja.
+
+A Memento két felületet mutat. A **szűk interfész** a Caretaker felé csak annyit enged, hogy a Mementót tárolni és továbbadni lehessen (legfeljebb metaadatot, például a mentés idejét). A **széles interfész** az Originator felé a teljes állapothoz hozzáférést ad. Az osztálydiagramon az Originator és a Memento között „create” függőség, a Caretaker és a Memento között aggregáció áll.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-01-memento-osztaly" caption="A Memento minta osztálydiagramja" alt="Az Originator (state, SetMemento, CreateMemento) «create» függőséggel mutat a Mementóra (state, GetState, SetState), a Caretaker aggregációval, memento szerepnévvel tárolja a Mementót. Megjegyzések adják a CreateMemento (return new Memento(state)) és a SetMemento (state = m->GetState()) törzsét." />
+
+### Együttműködés
+
+Mentéskor a Caretaker meghívja az Originator `CreateMemento()` műveletét. Az Originator létrehoz egy új Memento objektumot, beleírja az állapotát (`SetState`), és visszaadja; a Caretaker eltárolja. Visszavonáskor a Caretaker a tárolt Mementót átadja az Originator `SetMemento(m)` műveletének, amely a Memento `GetState()` műveletével kiolvassa és visszaírja az állapotot. A Memento tartalmát mindkét irányban kizárólag az Originator kezeli.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-02-memento-szekvencia" caption="A Memento minta szekvenciadiagramja" alt="Mentés: a Caretaker meghívja az Originator CreateMemento műveletét (1), az Originator létrehozza az m Mementót (2) és beállítja az állapotát (3). Visszavonás: a Caretaker átadja m-et a SetMemento műveletnek (4), az Originator GetState-tel kiolvassa az állapotot (5)." />
+
+### Megvalósítás C#-ban
+
+A példában egy egyszerű rajz az Originator: az alakzatok listája és a toll színe privát mező. A `Save` és a `Restore` a CreateMemento és a SetMemento szerepét tölti be. A `Save()` a pillanatkép elkészítésekor a listáról másolatot készít, mert ha csak a referenciát tenné el, a későbbi rajzolás a mentett állapotot is módosítaná.
+
+A Memento a `Drawing` beágyazott, privát osztálya, ezért a mezőit csak a `Drawing` látja: ez a széles interfész. Kifelé csak az `IMemento` interfész jelenik meg, amely kizárólag a mentés idejét adja meg: ez a szűk interfész.
+
+```csharp
+public interface IMemento
+{
+    DateTime CreatedAt { get; }
+}
+
+public sealed class Drawing // Originator
+{
+    private readonly List<string> shapes = new();
+    private string penColor = "fekete";
+
+    public void SetPen(string color) => penColor = color;
+    public void Add(string shape) => shapes.Add($"{shape} ({penColor})");
+    public override string ToString() => string.Join(", ", shapes);
+
+    public IMemento Save() => new Snapshot(new List<string>(shapes), penColor);
+
+    public void Restore(IMemento memento)
+    {
+        var snapshot = (Snapshot)memento;
+        shapes.Clear();
+        shapes.AddRange(snapshot.Shapes);
+        penColor = snapshot.PenColor;
+    }
+
+    private sealed record Snapshot(IReadOnlyList<string> Shapes, string PenColor) : IMemento
+    {
+        public DateTime CreatedAt { get; } = DateTime.Now;
+    }
+}
+```
+
+A Caretaker egy verembe teszi a Mementókat. Minden módosítás előtt mentést kér, visszavonáskor a verem tetejét adja vissza a rajznak. A Caretaker kódjában semmi nem utal arra, hogy a pillanatkép alakzatokat vagy színt tartalmaz.
+
+```csharp
+public sealed class History // Caretaker
+{
+    private readonly Stack<IMemento> undoStack = new();
+    private readonly Drawing drawing;
+
+    public History(Drawing drawing) => this.drawing = drawing;
+
+    public void Backup() => undoStack.Push(drawing.Save());
+
+    public void Undo()
+    {
+        if (undoStack.Count > 0)
+            drawing.Restore(undoStack.Pop());
+    }
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+```csharp
+var drawing = new Drawing();
+var history = new History(drawing);
+
+history.Backup();
+drawing.Add("kör");
+history.Backup();
+drawing.SetPen("piros");
+drawing.Add("négyzet");
+Console.WriteLine(drawing);        // kör (fekete), négyzet (piros)
+
+history.Undo();
+Console.WriteLine(drawing);        // kör (fekete)
+history.Undo();
+Console.WriteLine($"[{drawing}]"); // []
+```
+
+Az első `Undo` a második mentést állítja vissza, amely a tollszín váltása előtt készült, ezért a toll is újra fekete. A második `Undo` az üres rajzot adja vissza.
+
+</Reveal>
+
+### Visszavonás és újra
+
+Az Undo mellett az újbóli végrehajtás (Redo) is két veremmel oldható meg. Módosítás előtt az aktuális állapot Mementója az Undo-verembe kerül. Undo előtt az aktuális állapotot a Redo-verembe mentjük, majd az Undo-verem tetejét állítjuk vissza. Redo esetén fordítva: az aktuális állapot az Undo-verembe kerül, és a Redo-verem teteje lesz az aktuális. Új módosításkor a Redo-verem kiürül, mert a visszavont ág érvényét veszti. A Caretakernek ehhez is elég a pillanatképeket sorrendben tartania, a tartalmukhoz továbbra is csak az Originator fér hozzá.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-03-memento-vermek" caption="Két pillanatképverem és egy új szerkesztési ág" alt="Öt lépés egymás után: kezdéskor az aktuális érték 12, mindkét verem üres; a 18-as és a 23-as változtatás után az Undo-verem alulról 12, 18; az Undo után az aktuális 18, az Undo-veremben 12, a Redo-veremben 23; az új 20-as változás után az Undo-verem 12, 18, a Redo-verem kiürül, a 23 elvész." />
+
+A visszavonást gyakran a Command mintával együtt valósítják meg. A Command egy felhasználói kérést objektumba zár. Ha a parancs nem invertálható egyszerűen (például egy „Mindent töröl” parancs), a parancsobjektum a végrehajtás előtt Mementót kér a dokumentumtól, és visszavonáskor azt adja vissza neki. Ekkor maga a parancs a Caretaker.
+
+<ExamExample title="Redo egyetlen lépésben">
+
+Az ábra szerinti Undo után nem új szerkesztés, hanem egy Redo következik. Mennyi lesz az aktuális érték, és mit tartalmaz a két verem?
+
+<Reveal title="Megoldás">
+
+Az Undo végén az aktuális érték 18, a Redo-verem teteje 23. Redo előtt a 18 visszakerül az Undo-verem tetejére, a 23 lesz az aktuális érték. Az Undo-verem alulról [12, 18], a Redo-verem üres.
+
+</Reveal>
+
+</ExamExample>
+
+### Alkalmazhatóság és következmények
+
+A Mementót akkor érdemes használni, ha egy objektum teljes vagy részleges állapotát később vissza kell állítani, és egy közvetlen, az állapotot kiolvasó interfész felfedné az implementációs részleteket, vagyis megsértené az egységbezárást. A visszavonáson kívül ilyen a tranzakció visszagörgetése hiba esetén, vagy egy játék mentési pontja.
+
+Előnyök:
+
+- **Megőrzi az egységbezárás határait.** Az Originator állapotát rajta kívül senki nem olvassa és nem írja, a Caretaker csak átlátszatlan csomagokat tárol.
+- **Egyszerűsíti az Originatort.** Az Originatornak nem kell saját maga nyilvántartania a korábbi változatait, ezt a Caretaker végzi.
+
+Hátrányok:
+
+- **Erőforrásigény.** Ha az állapot nagy, vagy gyakran mentünk, a Mementók sok memóriát foglalnak, és a másolás is időbe telik. Ilyenkor érdemes csak a változást (különbséget) menteni, vagy korlátozni a tárolt lépések számát.
+- **A Caretaker helyfoglalása nem jósolható meg.** A Caretaker nem tudja, mekkora egy Memento, így nem is látja, mennyi memóriát köt le; neki kell gondoskodnia arról is, hogy az elavult Mementókat eldobja.
+- **A szűk és széles interfész kikényszerítése nyelvfüggő.** C++-ban `friend`, C#-ban beágyazott osztály kell hozzá. Ahol egyik sem áll rendelkezésre, csak megállapodás védi a Memento tartalmát.
+
+A pillanatképnek az élő objektumtól függetlennek kell lennie: értékmásolatot vagy változtathatatlan adatot kell tárolnia. Ha a Memento ugyanarra a módosítható listára hivatkozik, mint az Originator, a mentés a későbbi változásokkal együtt „elromlik”.
+
+### Kapcsolódó minták
+
+A Command és a Memento együtt adja a visszavonható parancsokat: a parancs a Caretaker, a dokumentum az Originator. A Prototype (klónozás) egyszerűbb alternatíva lehet, ha az objektum állapota publikus vagy könnyen másolható, és nem kell elrejteni.
+
+<ExamExample title="Állítások a Memento mintáról">
+
+Melyik állítás igaz a Memento mintára?
+
+1. A Caretaker Originator objektumokat tárol.
+2. Az Originatortól Memento objektum kérhető, amely az Originator állapotának másolatát tárolja.
+3. Az Originatort egy Memento objektum csomagolja be, és ezen keresztül érjük el.
+4. Az Originatornak van olyan művelete, amelynek egy Memento adható át, és ez a Mementóban lévő adatok alapján beállítja az Originator állapotát.
+5. A minta az objektum belső állapotát az egységbezárás megsértése nélkül teszi elérhetővé a külvilág számára.
+6. A mintát arra használjuk, hogy az objektum állapotának egy része ne legyen módosítható.
+7. A minta segítségével az állapothoz hatékonyabban, például többszálú környezetben is biztonságosan lehet hozzáférni.
+
+<Reveal title="Megoldás">
+
+Igaz: 2, 4, 5. A Caretaker Mementókat tárol, nem Originatorokat (1). A Memento nem csomagolja be az Originatort, csak az állapotának másolatát tartalmazza (3). A minta célja a mentés és visszaállítás, nem az állapot módosíthatatlanná tétele (6), és nem a párhuzamos hozzáférés gyorsítása (7). Igaz állítás még, hogy a mintával az Undo funkció megvalósítható.
+
+</Reveal>
+
+</ExamExample>
+
+## Observer (Megfigyelő)
+
+A minta lépésenként, egy másik példán kidolgozva: <LessonLink id="sztech-mintak-peldakon" anchor="observer-megfigyelő">Tervezési minták példákon · Observer</LessonLink>.
+
+### Szándék és motiváció
+
+Az Observer célja, hogy objektumok értesíteni tudják egymást az állapotuk megváltozásáról úgy, hogy ne függjenek egymás konkrét osztályaitól. Egy-a-többhöz kapcsolatot ír le: ha a megfigyelt objektum megváltozik, minden feliratkozott megfigyelő értesül. Más nevei: Publish–Subscribe (kiadó–előfizető), Event–Listener.
+
+A klasszikus motiváló példa a Model–View–Controller, illetve a Dokumentum–Nézet architektúra. Ugyanazokat az adatokat (x = 3, y = 4, z = 5) egyszerre mutatja egy táblázat, egy oszlopdiagram és egy kördiagram. Ha a felhasználó a táblázatban átírja az egyik értéket, a másik két nézetnek is frissülnie kell. A közvetlen megoldás, hogy a táblázatnézet meghívja a másik két nézet frissítő műveletét, több okból rossz:
+
+- A `TableView` függ a `ColumnChartView` és a `PieChartView` osztálytól, és fordítva.
+- Egy új nézet bevezetésekor minden meglévő nézetosztályt módosítani kell.
+- A modell, vagyis az üzleti logika, össze van vonva a megjelenítéssel, így nem használható fel újra más felületen.
+- A túl szoros csatolás miatt a rendszert nehéz karbantartani és továbbfejleszteni.
+
+A megoldás az adatokat és a rajtuk értelmezett műveleteket egy modellosztályba emeli ki. A modellhez tetszőleges számú nézet regisztrálhat. Ha valamelyik nézet módosítja a modell adatait, a modell értesíti az összes regisztrált nézetet, és azok lekérdezik tőle a friss állapotot. A modell a nézeteket csak egy közös interfészen keresztül ismeri (például egy `IView` listát tart), így a konkrét nézetosztályoktól független.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-04-observer-nezetek" caption="Egy modell és három nézete" alt="Középen alul a modell (x = 3, y = 4, z = 5), felette három megfigyelő nézet: táblázat (TableView), oszlopdiagram (ColumnChartView) és kördiagram (PieChartView). Mindegyik nézet Change üzenettel módosítja a modellt, a modell Update üzenettel értesíti a nézeteket." />
+
+### Valós analógia
+
+Egy tanszéki levelezőlistán az oktató egyetlen levéllel értesíti a feliratkozottakat, ha változik a vizsga időpontja. Nem kell tudnia, kik vannak a listán és mit kezdenek a hírrel: van, aki a naptárába írja, van, aki továbbküldi a csoportjának. Bárki bármikor fel- vagy leiratkozhat, és a feliratkozóknak sem kell naponta rákérdezniük, változott-e valami.
+
+### Szerkezet és résztvevők
+
+- **Subject**: tárolja a regisztrált Observereket, és interfészt ad a be- és kiregisztrálásukhoz (`Attach`, `Detach`), valamint az értesítésükhöz (`Notify`). A `Notify` végigmegy a listán, és mindegyik elemre meghívja az `Update` műveletet.
+- **Observer**: interfészt definiál azoknak az objektumoknak, amelyek értesülni szeretnének a Subject változásairól (absztrakt `Update` művelet).
+- **ConcreteSubject**: a megfigyelők számára érdekes állapotot tárolja (`GetState`, `SetState`), és az állapota megváltozásakor értesíti a regisztrált megfigyelőket.
+- **ConcreteObserver**: referenciát tárol a megfigyelt ConcreteSubject objektumra, és olyan saját állapotot tart, amelyet a megfigyelt állapottal konzisztensen kell tartani. Megvalósítja az `Update` műveletet, amelyben lekérdezi a Subject állapotát, és frissíti a sajátját.
+
+A Subject és az Observer között 0..* multiplicitású asszociáció van (observers), a ConcreteObserver pedig a ConcreteSubjectre hivatkozik (subject). A lényeg, hogy a Subject csak az absztrakt Observer interfészt ismeri, a konkrét megfigyelőket nem.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-05-observer-osztaly" caption="Az Observer minta osztálydiagramja" alt="A Subject (Attach, Detach, Notify) observers szerepű, 0..* multiplicitású asszociációval ismeri az absztrakt Update műveletű Observert. Leszármazottaik a ConcreteSubject (subjectState, GetState, SetState) és a ConcreteObserver (observerState, Update), amely subject hivatkozással mutat a ConcreteSubjectre. Megjegyzések adják a Notify, a GetState és az Update törzsét." />
+
+### Együttműködés
+
+Először a megfigyelők regisztrálnak: `ob1` és `ob2` meghívja a Subject `Attach` műveletét. Ezután valaki, a diák példájában maga `ob1`, módosítja a Subject állapotát a `SetState` hívással. A Subject meghívja saját `Notify` műveletét, amely sorban minden regisztrált megfigyelő `Update` műveletét hívja; mindegyik megfigyelő az `Update`-ben `GetState`-tel lekérdezi a friss állapotot. Az értesítést az a megfigyelő is megkapja, amelyik a változást kezdeményezte.
+
+A szekvenciadiagram csak objektumokat ábrázol, azt nem tudja kifejezni, hogy az objektumok milyen interfészen keresztül hivatkoznak egymásra. A minta lényegét, a konkrét osztályoktól való függetlenséget ezért csak az osztálydiagram mutatja meg.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-06-observer-szekvencia" caption="Az Observer minta szekvenciadiagramja" alt="Az ob1 és az ob2 megfigyelő Attach-csal regisztrál a cs alanynál (1–2), majd ob1 meghívja a SetState műveletet (3). A cs Notify önhívása (4) sorban Update-et küld ob1-nek (5) és ob2-nek (7), és mindkettő GetState-tel lekérdezi az állapotot (6, 8)." />
+
+### Megvalósítás C#-ban
+
+A klasszikus, interfész alapú változatban egy raktár a ConcreteSubject (a Subject szerepével összevonva), két megfigyelője pedig egy készletnézet és egy utánrendelési riasztás. Az `Update` paraméterként megkapja a megfigyelt objektumot, így a megfigyelőnek nem kell mezőben tárolnia a hivatkozást.
+
+A `Notify` a lista másolatán megy végig (`ToArray`), így egy megfigyelő az értesítés közben biztonságosan leiratkozhat. Az egyenlő érték újbóli beállítása nem vált ki értesítést.
+
+```csharp
+public interface IStockObserver // Observer
+{
+    void Update(Warehouse subject);
+}
+
+public class Warehouse // Subject + ConcreteSubject
+{
+    private readonly List<IStockObserver> observers = new();
+    private int stock;
+
+    public void Attach(IStockObserver observer) => observers.Add(observer);
+    public void Detach(IStockObserver observer) => observers.Remove(observer);
+
+    public int GetState() => stock;
+
+    public void SetState(int value)
+    {
+        if (value == stock) return;
+        stock = value;
+        Notify();
+    }
+
+    private void Notify()
+    {
+        foreach (var observer in observers.ToArray())
+            observer.Update(this);
+    }
+}
+
+public sealed class StockView : IStockObserver
+{
+    public void Update(Warehouse subject) =>
+        Console.WriteLine($"Nézet: {subject.GetState()} db");
+}
+
+public sealed class ReorderAlert : IStockObserver
+{
+    public void Update(Warehouse subject)
+    {
+        if (subject.GetState() < 5)
+            Console.WriteLine("Riasztás: rendelj utána!");
+    }
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+```csharp
+var warehouse = new Warehouse();
+warehouse.Attach(new StockView());
+warehouse.Attach(new ReorderAlert());
+warehouse.SetState(8);
+warehouse.SetState(3);
+```
+
+A kimenet: „Nézet: 8 db”, „Nézet: 3 db”, „Riasztás: rendelj utána!”. Az első változásnál a riasztás is értesül, de 8 darabnál nem ír ki semmit.
+
+</Reveal>
+
+### Delegate és event: az Observer a .NET-ben
+
+A C# nyelvbe épített eseménykezelés maga az Observer minta. A delegate típus szerepe az Observer interfészé: egy egyetlen műveletből álló szerződés, amelyhez bármilyen megfelelő szignatúrájú metódus köthető. Az `event` kulcsszóval deklarált tag a Subject feliratkozási listája: kívülről csak `+=` (Attach) és `-=` (Detach) használható rá, elsütni (Notify) csak a deklaráló osztályon belül lehet. A delegate egyszerre több metódusra is hivatkozhat (multicast), így egy hívás minden feliratkozót értesít.
+
+Az esemény elsütése előtt ellenőrizni kell, van-e feliratkozó, mert üres listánál az esemény értéke `null`. A `?.Invoke` forma ezt egy lépésben, szálbiztosan végzi el. A .NET-konvenció szerint az eseménykezelő `EventHandler<TEventArgs>` típusú: első paramétere a küldő, a második az eseményadat.
+
+```csharp
+public sealed class StockChangedEventArgs : EventArgs
+{
+    public StockChangedEventArgs(int oldValue, int newValue)
+    {
+        OldValue = oldValue;
+        NewValue = newValue;
+    }
+
+    public int OldValue { get; }
+    public int NewValue { get; }
+}
+
+public class EventWarehouse
+{
+    private int stock;
+
+    public event EventHandler<StockChangedEventArgs>? StockChanged;
+
+    public int Stock
+    {
+        get => stock;
+        set
+        {
+            if (value == stock) return;
+            int oldValue = stock;
+            stock = value;
+            StockChanged?.Invoke(this, new StockChangedEventArgs(oldValue, value));
+        }
+    }
+}
+```
+
+<Reveal title="Feliratkozás és leiratkozás">
+
+```csharp
+var warehouse = new EventWarehouse();
+EventHandler<StockChangedEventArgs> view =
+    (sender, e) => Console.WriteLine($"Nézet: {e.OldValue} → {e.NewValue}");
+
+warehouse.StockChanged += view;
+warehouse.Stock = 8;            // Nézet: 0 → 8
+warehouse.StockChanged -= view;
+warehouse.Stock = 3;            // nincs kimenet
+```
+
+Itt a Subject az eseményadatban átadja a régi és az új értéket is (push), a megfigyelőnek nem kell visszakérdeznie.
+
+</Reveal>
+
+A keretrendszer ezen felül az `IObservable<T>` és `IObserver<T>` interfészpárt is kínálja, amely értesítési sorozatok (például a Reactive Extensions) alapja. A Windows Forms vezérlőinek eseményei (`Click`, `TextChanged`) ugyanerre a mechanizmusra épülnek.
+
+### Feliratkozók nyomkövetése
+
+Egy értesítést mindig azok kapnak meg, akik a küldés pillanatában szerepelnek a feliratkozói listán. A készlet kezdetben 8 darab, a Néző, majd a Naplózó feliratkozik, és két változás következik: 8 → 5 és 5 → 3. Az első eseménynél a lista [Néző, Naplózó], így mindketten értesülnek. Ha a Néző ezután leiratkozik, a lista [Naplózó] lesz, a második eseményt csak ő kapja meg. Ha a Néző aktív marad, a második eseménynél is előbb ő, utána a Naplózó kapja a 3-as állapotot. A készlet mindkét esetben 3. A laborban lépésenként követheted, kik kapják meg az egyes értesítéseket.
+
+<ObserverLab client:visible />
+
+### Alkalmazhatóság és következmények
+
+Az Observert akkor érdemes használni, ha egy objektum megváltozása más objektumok megváltozását vonja maga után, és nem tudjuk előre, hány ilyen objektum van; illetve ha egy objektumnak úgy kell másokat értesítenie, hogy nem tételezhet fel semmit azok szerkezetéről. Az egyik leggyakrabban használt minta: grafikus felületek eseményei, a Dokumentum–Nézet architektúra és az üzenetküldő rendszerek is erre épülnek.
+
+Előnyök:
+
+- **Laza csatolás.** A Subject kódjában csak az Observer interfész listája szerepel, így független a konkrét megfigyelőktől, és újra felhasználható. A modell újrafelhasználható más megjelenítéssel is.
+- **Egyszerű konzisztencia.** Egyetlen mechanizmus gondoskodik róla, hogy minden nézet ugyanazt az állapotot mutassa.
+- **Bővíthetőség.** Új megfigyelőosztály bevezetéséhez sem a Subjectet, sem a többi megfigyelőt nem kell módosítani, és a kapcsolatok futás közben is felépíthetők vagy megszüntethetők.
+
+Hátrányok:
+
+- **Váratlan, kaszkádszerű frissítések.** A megfigyelő nem tudja, mi és miért változott, és azt sem, mennyibe kerül egy módosítás a többi megfigyelőnek. Ha egy megfigyelő az `Update`-ben maga is módosít egy megfigyelt objektumot, értesítések láncolata indulhat el, rosszabb esetben végtelen ciklus.
+- **Nincs garantált sorrend.** A megfigyelők az értesítést a lista sorrendjében kapják, de erre a szerződés általában nem ígér semmit, ezért a megfigyelők ne számítsanak egymás sorrendjére.
+- **Elfelejtett leiratkozás.** A Subject referenciát tart a megfigyelőire. .NET-ben egy eseményre feliratkozott objektumot a szemétgyűjtő addig nem szabadíthat fel, amíg a kiadó él és a kezelő nincs leiratkoztatva, ami memóriaszivárgáshoz vezethet.
+
+Az értesítésnek két alapváltozata van. A **pull modell** szerint az `Update` csak jelez, a megfigyelő maga kérdezi le a Subject állapotát (a diák szerinti `GetState` hívás). Ez a Subjectet egyszerűen tartja, de a megfigyelőnek ki kell derítenie, mi változott, és több lekérdezés is kellhet. A **push modell** szerint a Subject az értesítéssel együtt átküldi a változás adatait (például `EventArgs`-ban). Ez hatékonyabb, de a Subjectnek feltételeznie kell, hogy a megfigyelőknek milyen adatokra van szükségük, ami csökkenti az újrafelhasználhatóságot.
+
+Az értesítés alapesetben szinkron: a `Notify` addig nem tér vissza, amíg minden `Update` le nem futott, és egy megfigyelő kivétele a többiek értesítését is megszakíthatja. Aszinkron vagy sorba állított kézbesítés is lehetséges, de akkor a sorrendet és a hibakezelést külön meg kell határozni.
+
+### Kapcsolódó minták
+
+A Dokumentum–Nézet architektúra az Observer speciális alkalmazása. A dokumentum (Subject) tartja a hozzá tartozó nézetek listáját, a nézetek (Observerek) hivatkoznak a dokumentumukra, hogy le tudják kérdezni a megjelenítendő adatokat. Ha egy nézet módosítja a dokumentumot, a dokumentum `UpdateAllViews` művelete értesíti az összes nézetet, amelyek ezután lekérdezik a friss adatokat. Az MVC-vel szemben itt nincs külön Controller: a felhasználói bemenetet a nézet kezeli.
+
+A Mediator is objektumok közti kommunikációt rendez, de más céllal: az egymásra hivatkozó komponensek közé egyetlen közvetítőt tesz, míg az Observer egyirányú, futás közben változó feliratkozásokat épít fel. A Mediator gyakran Observerrel valósul meg: a közvetítő a kiadó, a komponensek a feliratkozók.
+
+<ExamExample title="Járműfedélzeti navigáció">
+
+Egy járműfedélzeti navigációs alkalmazásban a jármű pozíciójának vagy sebességének változásakor újra kell rajzolni a kijelzőt, és ha a sebesség elér egy határértéket, figyelmeztető hangjelzést kell adni. Később hasonló, pozíció- vagy sebességfüggő funkciókkal kell bővíteni az alkalmazást. Melyik mintát választanád? Vázold fel az osztálydiagramot!
+
+<Reveal title="Megoldás">
+
+Observer. A jármű a ConcreteSubject: tárolja a pozíciót és a sebességet, lekérdező (`GetState` vagy `Position`, `Speed`) és beállító műveletekkel. Az ősosztálya vagy interfésze a Subject `Attach`, `Detach` és `Notify` művelettel, és 0..* asszociációval hivatkozik az `IVehicleObserver` interfészre, amelynek egyetlen művelete az `Update`. Ezt valósítja meg a `MapDisplay` (újrarajzolja a térképet) és a `SpeedWarning` (határérték felett hangjelzést ad); mindkettő hivatkozik a járműre, hogy lekérdezze az állapotát. Új funkció új megfigyelőosztály, a jármű kódja nem változik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Elemszám-változás esemény C#-ban">
+
+Egy `Collection` osztálynak eseménnyel kell jeleznie, ha megváltozott az elemszáma, és az esemény paramétereiben meg kell adnia a régi és az új elemszámot. Mely sorokkal valósítható meg az esemény deklarálása és biztonságos elsütése?
+
+1. `delegate void LengthChangedDelegate(int oldValue, int newValue);`
+2. `public event LengthChangedDelegate LengthChanged;`
+3. `public delegate LengthChangedDelegate LengthChanged;`
+4. `public LengthChangedDelegate LengthChanged(int oldValue, int newValue);`
+5. `event void LengthChanged(int oldValue, int newValue);`
+6. `if (LengthChanged != null)`
+7. `if (LengthChangedDelegate != null)`
+8. `LengthChanged(oldValue, newValue);`
+9. `LengthChangedDelegate(oldValue, newValue);`
+
+<Reveal title="Megoldás">
+
+Az 1., 2., 6. és 8. sor. Az 1. a delegate típust (az Observer „interfészét”) deklarálja, a 2. az ilyen típusú eseménytagot. Elsütéskor az eseménytagot kell vizsgálni és meghívni, nem a delegate típust (7., 9. hibás), és a `null`-ellenőrzés kell, mert feliratkozó nélkül az esemény értéke `null`. A 3–5. sor szintaktikailag hibás: az esemény nem metódus, és az `event` után delegate típusnak kell állnia. Modern C#-ban a 6. és 8. sor helyett `LengthChanged?.Invoke(oldValue, newValue);` is írható.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Állítások a Dokumentum–Nézet architektúráról">
+
+Melyik állítás igaz?
+
+1. A dokumentumnak van egy listája a hozzá regisztrált nézetekről.
+2. A nézetnek van egy hivatkozása a dokumentumára, többek között azért, hogy lekérdezhesse a megjelenítendő adatokat.
+3. A nézet módosítja a dokumentumot, majd a saját `UpdateAllViews` műveletével értesíti a többi nézetet, és paraméterben átadja nekik a megváltozott adatokat.
+4. A felhasználói interakciókat egy Controller osztály fogadja.
+5. Az architektúra az Observer minta koncepcióira épül.
+
+<Reveal title="Megoldás">
+
+Igaz: 1, 2, 5. Az `UpdateAllViews` a dokumentum művelete, és a nézetek a frissítés után maguk kérdezik le az adatokat a dokumentumtól (3 hamis). A Dokumentum–Nézet architektúrában nincs külön Controller, a bemenetet a nézet kezeli (4 hamis).
+
+</Reveal>
+
+</ExamExample>
+
+## Strategy (Stratégia)
+
+A minta lépésenként, egy másik példán kidolgozva: <LessonLink id="sztech-mintak-peldakon" anchor="strategy-stratégia">Tervezési minták példákon · Strategy</LessonLink>.
+
+### Szándék és motiváció
+
+A Strategy célja, hogy egy algoritmuscsalád egyes tagjait külön egységbe zárja és egymással kicserélhetővé tegye. A kliens szemszögéből az általa használt algoritmus szabadon cserélhető, a kliens kódjának módosítása nélkül. A Strategy interfész neve helyett gyakran a Behavior vagy a Policy elnevezést használják.
+
+Az előadás példájában egy kliens különböző rendezőalgoritmusokat használhat. Egy `SortAlgorithm` típusú referenciát tart, amely egy konkrét `QuickSort` vagy `HeapSort` objektumra mutat; a hivatkozott objektum könnyen kicserélhető.
+
+Saját példaként vegyünk egy webshop pénztárát, amely a végösszeget számolja. Kezdetben csak teljes ár van, aztán jön a százalékos kedvezmény, a hűségpontos ár, a „3-at fizet 4-et vihet” akció. Ha mindez egy `switch` ágaiba kerül a pénztárosztályban, minden új árazási szabály ugyanazt az osztályt módosítja, a hibajavítás egy szabályban a többit is veszélyezteti, és az ágakat külön nem lehet tesztelni. A Strategy minden árazási szabályt külön osztályba emel ki közös interfésszel, a pénztár pedig a kiválasztott stratégiára bízza a számítást.
+
+### Valós analógia
+
+Egy csapat edzője a meccs előtt eldönti, milyen játéktervvel (letámadás, kontrajáték, labdabirtoklás) lépnek pályára. A csapat és a cél ugyanaz, a játékterv cserélhető, akár a félidőben is, a játékosok pedig a mindenkori tervet követik. A csapat a Context, a játéktervek a konkrét stratégiák, az edző a kliens, aki a választást meghozza.
+
+### Szerkezet és résztvevők
+
+- **Strategy**: a közös interfész, amely az algoritmus műveletét deklarálja (`AlgorithmInterface()`). A Context csak ezen keresztül hívja az algoritmust.
+- **ConcreteStrategy**: az algoritmus egy-egy változatát valósítja meg a Strategy interfész szerint (ConcreteStrategyA, ConcreteStrategyB).
+- **Context**: referenciát tart egy Strategy objektumra (aggregáció), és a feladat változó részét ennek delegálja. Gyakran ad egy beállító műveletet (`SetStrategy`), hogy a stratégia futás közben cserélhető legyen. Szükség esetén a Context a számításhoz szükséges adatokat paraméterként, vagy önmagát átadhatja a stratégiának.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-07-strategy-osztaly" caption="A Strategy minta általános osztálydiagramja" alt="Felül az általános szerkezet: a Context aggregációval hivatkozik a Strategy osztályra (absztrakt AlgorithmInterface), amelyből a ConcreteStrategyA és a ConcreteStrategyB származik. Alul a rendezési példa: a Client a SortAlgorithm absztrakt Sort műveletét használja, a QuickSort és a HeapSort valósítja meg." />
+
+A minta elve, hogy származtatás és bonyolult osztályhierarchia helyett az osztály viselkedésének különböző aspektusait kompozícióval tegyük paraméterezhetővé. Az előadás szerepjáték-példájában egy `Character` osztálynak (és a `Knight`, `Troll`, `Worker` leszármazottaknak) két viselkedési aspektusa van: a fegyverhasználat és a mozgás, később pedig újabbak jelenhetnek meg. Ha minden kombinációhoz külön leszármazott kellene (íjas repülő lovag, fejszés gyalogos troll…), az osztályok száma robbanásszerűen nőne. Ehelyett minden aspektus külön interfészt kap (`WeaponBehavior`: `AxeBehavior`, `BowBehavior`, `NoWeapon`; `MoveBehavior`: `WalkBehavior`, `FlyBehavior`, `TeleportBehavior`), a `Character` pedig aspektusonként egy-egy referenciát tart ezekre. A megvalósítások futás közben is cserélhetők, és új viselkedéshez csak egy új osztályt kell írni, a meglévő kód nem vagy alig változik.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-08-strategy-character" caption="A szerepjáték Character-példája" alt="Az absztrakt Character (Display) leszármazottai a Knight, a Troll és a Worker. A Character weaponBehavior asszociációval a WeaponBehavior interfészre (UseWeapon; AxeBehavior, BowBehavior, NoWeapon), moveBehavior asszociációval a MoveBehavior interfészre (MoveTo; WalkBehavior, FlyBehavior, TeleportBehavior) hivatkozik." />
+
+### Együttműködés
+
+A kliens létrehozza a kívánt konkrét stratégiát, és átadja a Contextnek (konstruktorban vagy beállító művelettel). Amikor a Contextnek szüksége van az algoritmusra, meghívja a stratégia műveletét, és felhasználja az eredményt; azt nem tudja, melyik konkrét stratégiával dolgozik. A stratégiák egymásról sem tudnak. A kiválasztás felelőssége a kliensé, a konfigurációé vagy egy külön választási szabályé marad.
+
+### Megvalósítás C#-ban
+
+A pénztár (Context) egy `IPricingStrategy` interfészen keresztül számolja a végösszeget. A két konkrét stratégia a teljes ár és a százalékos kedvezmény. A `SetPricing` művelettel a stratégia futás közben cserélhető, a `Checkout` kódja új árazási szabálynál sem változik.
+
+```csharp
+public interface IPricingStrategy // Strategy
+{
+    decimal Apply(decimal subtotal);
+}
+
+public sealed class FullPrice : IPricingStrategy
+{
+    public decimal Apply(decimal subtotal) => subtotal;
+}
+
+public sealed class PercentOff : IPricingStrategy
+{
+    private readonly decimal percent;
+    public PercentOff(decimal percent) => this.percent = percent;
+    public decimal Apply(decimal subtotal) => subtotal * (100 - percent) / 100;
+}
+
+public sealed class Checkout // Context
+{
+    private IPricingStrategy pricing;
+
+    public Checkout(IPricingStrategy pricing) => this.pricing = pricing;
+    public void SetPricing(IPricingStrategy pricing) => this.pricing = pricing;
+
+    public decimal Total(decimal subtotal) => pricing.Apply(subtotal);
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+```csharp
+var checkout = new Checkout(new FullPrice());
+Console.WriteLine(checkout.Total(6000m)); // 6000
+
+checkout.SetPricing(new PercentOff(10));
+Console.WriteLine(checkout.Total(6000m)); // 5400
+```
+
+Ugyanaz a `Checkout` objektum két különböző eredményt ad, mert a számítást a mindenkori stratégiára bízza.
+
+</Reveal>
+
+C#-ban egy egyműveletes stratégia delegate-tel is megadható: a `Checkout` egy `Func<decimal, decimal>` típusú mezőt is tarthatna, és a kliens lambdát adna át (például `s => s * 0.9m`). Ez kevesebb osztállyal jár, de elveszik a stratégia neve és a saját állapota; több műveletből álló stratégiánál az interfész a jobb választás.
+
+### Strategized locking
+
+A Strategy a viselkedés bármely aspektusát paraméterezhetővé teszi, például a zárolást. Egy gyorsítótár-osztályt egyszálú és többszálú környezetben is használni szeretnénk. Többszálú környezetben a belső szótárat zárral kell védeni, egyszálú környezetben viszont a zár feleslegesen lassít. Két külön, szálbiztos és nem szálbiztos változatot karbantartani drága; egy szálbiztos csomagoló osztály pedig minden hívást az elejétől a végéig zárolna, akkor is, ha a műveletnek csak egy kis részét kellene.
+
+A Strategized locking megoldása: egy `ILock` interfész `Acquire` és `Release` művelettel, egy `NoLock` megvalósítás, amely semmit nem csinál, és egy `ObjectLock`, amely objektumszinten zárol. A védendő osztály egy `ILock` típusú tagot kap, amelyet egyszálú környezetben `NoLock`, többszálú környezetben `ObjectLock` példányra állítunk, és ahol kölcsönös kizárás kell, ennek műveleteit hívja.
+
+```csharp
+public interface ILock
+{
+    void Acquire();
+    void Release();
+}
+
+public sealed class NoLock : ILock
+{
+    public void Acquire() { }
+    public void Release() { }
+}
+
+public sealed class ObjectLock : ILock
+{
+    private readonly object syncRoot = new();
+    public void Acquire() => Monitor.Enter(syncRoot);
+    public void Release() => Monitor.Exit(syncRoot);
+}
+
+public class Cache
+{
+    private readonly Dictionary<string, object> items = new();
+    private readonly ILock syncObject;
+
+    public Cache(ILock syncObject) => this.syncObject = syncObject;
+
+    public object Lookup(string key)
+    {
+        syncObject.Acquire();
+        try { return items[key]; }
+        finally { syncObject.Release(); }
+    }
+}
+```
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-09-strategized-locking" caption="A Strategized locking osztálydiagramja" alt="A Cache (items, Lookup) syncObject asszociációval hivatkozik az ILock interfészre (Acquire, Release), amelyet a NoLock (üres műveletek) és az ObjectLock (Monitor.Enter és Monitor.Exit a syncRoot objektumon) valósít meg. Megjegyzés mutatja, hogy a Lookup a szótár elérését Acquire és Release közé zárja." />
+
+Ugyanígy paraméterezhető egy osztály perzisztenciája, naplózása vagy bármely más aspektusa, egymástól függetlenül, így az osztály tetszőleges kombinációban használható.
+
+### Alkalmazhatóság és következmények
+
+A Strategyt akkor érdemes használni, ha egy objektumon belül ugyanannak a feladatnak több változata van, és ezek között futás közben is váltani kell; ha sok hasonló osztály csak egy viselkedésben tér el egymástól; ha az algoritmus részleteit (adatait, függőségeit) el akarjuk választani az üzleti logikától; vagy ha egy osztályban nagy feltételes szerkezet választ ugyanannak az algoritmusnak a változatai közül.
+
+Előnyök:
+
+- **Öröklés helyett kompozíció.** A viselkedés nem a leszármazott osztályba van beégetve, hanem egy cserélhető objektumban él, így elkerülhető a kombinációs osztályrobbanás.
+- **Futás közbeni csere.** A stratégia dinamikusan lecserélhető, a Context újrapéldányosítása nélkül.
+- **Bővíthetőség.** Új algoritmus új osztály; a Context és a többi stratégia változatlan marad (nyitott–zárt elv), és a feltételes elágazások eltűnnek.
+- **Elkülönített, külön tesztelhető algoritmusok.**
+
+Hátrányok:
+
+- **A kliensnek ismernie kell a stratégiákat**, és azok különbségeit, hogy választani tudjon közülük.
+- **Több objektum és osztály.** Ha csak két ritkán változó algoritmus van, a minta fölösleges bonyolítás.
+- **Kommunikációs többletköltség.** A közös interfész miatt a Context olyan adatot is átadhat, amelyet egy egyszerű stratégia nem használ.
+
+### Kapcsolódó minták
+
+A Template Method öröklésre épül: az ősosztály rögzíti az algoritmus vázát, és a változó lépéseket a leszármazott definiálja felül. Ez osztályszintű, fordítási időben eldőlő választás. A Strategy kompozícióra épül, objektumszinten működik, és futás közben is cserélhető. A State szerkezete szinte azonos a Strategyével, de ott az állapotobjektumok ismerik egymást, és maguk váltják a Context állapotát, míg a stratégiák egymástól függetlenek, és a választást a kliens hozza meg. A Command is objektumba zár egy műveletet, de célja a kérés késleltetése, sorba állítása vagy visszavonása, nem ugyanannak a feladatnak a többféle elvégzése.
+
+<ExamExample title="Fizetési módok egy webshopban">
+
+Egy online bolt alkalmazásban a bevásárlókosár lezárását (szállítási cím, megerősítés, fizetés) kezelő osztályt kell megvalósítani. Több fizetési módot (bankkártya, átutalás) kell támogatnia, és könnyen bővíthetőnek kell lennie újabbakkal. Melyik mintát alkalmaznád, és milyen osztályok jönnek létre?
+
+<Reveal title="Megoldás">
+
+Strategy. A kosárlezáró osztály a Context, egy `IPaymentStrategy` referenciát tart, és a fizetés lépésében ennek `Pay` műveletét hívja. A `CardPayment` és a `BankTransferPayment` a konkrét stratégiák. Új fizetési mód egy új osztály, a kosárlezáró kódja nem változik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Állítások a Strategy mintáról">
+
+Melyik állítás igaz a Strategy mintára?
+
+1. A Context (vagy Client) osztályban egy vagy több referencia van, amelynek típusa egy algoritmus-interfész vagy absztrakció.
+2. A Context osztályban egy vagy több referencia van, amelynek típusa egy konkrét algoritmus-megvalósítás.
+3. A minta lehetővé teszi, hogy egy osztály viselkedésének különböző aspektusai paraméterezhetők legyenek, úgy, hogy minden aspektushoz egy osztályhierarchiát vezet be.
+4. A minta ezt elsődlegesen úgy éri el, hogy magából az osztályból számos leszármazottat vezet be, minden viselkedéskombinációhoz egyet.
+5. A minta globális függvénymutatókat vezet be, hogy az algoritmusok szabadon cserélhetők legyenek.
+
+<Reveal title="Megoldás">
+
+Igaz: 1 és 3. Ha a referencia típusa konkrét megvalósítás lenne (2), az algoritmus nem volna cserélhető. A kombinációnkénti leszármazott (4) éppen az a megoldás, amelyet a minta kompozícióval kivált. Globális függvénymutató (5) nincs a mintában, a stratégiák objektumok.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kódkiegészítés: a karakter fegyvere">
+
+Egészítsd ki a kódot úgy, hogy a karakter fegyverhasználata a Strategy minta szerint, futás közben is cserélhető legyen!
+
+```csharp
+public interface IWeaponBehavior { void UseWeapon(); }
+public sealed class AxeBehavior : IWeaponBehavior
+{
+    public void UseWeapon() => Console.WriteLine("Fejszével vág.");
+}
+public sealed class BowBehavior : IWeaponBehavior
+{
+    public void UseWeapon() => Console.WriteLine("Íjjal lő.");
+}
+
+public abstract class Character
+{
+    // (1) tag a fegyverhasználathoz
+    // (2) a fegyver cseréje
+    public void Fight() { /* (3) */ }
+}
+```
+
+<Reveal title="Megoldás">
+
+```csharp
+public abstract class Character
+{
+    private IWeaponBehavior weaponBehavior = new AxeBehavior();             // (1)
+    public void SetWeapon(IWeaponBehavior weapon) => weaponBehavior = weapon; // (2)
+    public void Fight() => weaponBehavior.UseWeapon();                        // (3)
+}
+```
+
+A tag típusa az interfész, nem egy konkrét fegyver, és a `Fight` delegál. Egy `knight.SetWeapon(new BowBehavior())` hívás után ugyanaz a lovag íjjal harcol, a `Character` és leszármazottai változatlanok maradnak. A mozgásra ugyanígy egy `IMoveBehavior` tag vezethető be.
+
+</Reveal>
+
+</ExamExample>
+
+<Summary>
+
+- A viselkedési minták a felelősség megosztását és az objektumok együttműködését teszik rugalmassá; a Memento, az Observer és a Strategy objektumszintű, kompozícióra épülő minta.
+- Memento: az Originator maga készíti és olvassa vissza az állapotáról szóló pillanatképet, a Caretaker csak tárolja azt; így az Undo és Redo az egységbezárás megsértése nélkül valósítható meg, a memóriaigény árán.
+- Observer: a Subject a regisztrált megfigyelőket egy közös `Update` interfészen értesíti; a kapcsolat laza és futás közben változtatható, a C# `event` és delegate ennek nyelvi megvalósítása, a Dokumentum–Nézet architektúra pedig speciális alkalmazása.
+- Strategy: a Context a változó algoritmust egy közös interfészű stratégiaobjektumra bízza; az öröklés helyett kompozíció futás közbeni cserét és könnyű bővítést ad, de a kliensnek ismernie kell a stratégiákat.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Melyik minta illik a helyzethez?">
+
+1. Egy rajz állapotát el kell menteni és vissza kell állítani, de a rajzosztály mezőit nem akarjuk publikussá tenni.
+2. Egy készletcsökkenésről több nézetnek és egy naplózónak is értesülnie kell, és később újabb értesítendők is jöhetnek.
+3. Egy csomaghoz olcsó vagy gyors szállítási díjszámítás választható, akár a rendelés közben is.
+4. Egy osztály működését viselkedésének több, egymástól független aspektusa szerint is egyszerűen bővíthetővé szeretnénk tenni.
+
+<Reveal title="Megoldás">
+
+1. Memento: az állapot gazdája készíti és alkalmazza a pillanatképet.
+2. Observer: a kiadó a feliratkozóknak közös interfészen jelzi a változást.
+3. Strategy: a díjszámítás cserélhető algoritmus.
+4. Strategy: aspektusonként egy stratégia-interfész, és a stratégiák kombinálhatók (például Strategized locking a zárolásra).
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Melyik mintát valósítja meg a kód?">
+
+```csharp
+interface IServer { void Method1(); void Method2(); }
+
+class Server : IServer
+{
+    public void Method1() { }
+    public void Method2() { }
+}
+
+class AccessValidatedServer : IServer
+{
+    private readonly Server server = new();
+    public void Method1()
+    {
+        if (!HasPermission()) throw new UnauthorizedAccessException();
+        server.Method1();
+    }
+    public void Method2()
+    {
+        if (!HasPermission()) throw new UnauthorizedAccessException();
+        server.Method2();
+    }
+    private bool HasPermission() => true;
+}
+
+class Client
+{
+    void DoSomething(IServer o) { o.Method1(); o.Method2(); }
+}
+```
+
+<Reveal title="Megoldás">
+
+Proxy, nem Strategy. Az `AccessValidatedServer` ugyanazt az interfészt valósítja meg, mint a valódi `Server`, becsomagolja azt, és a hozzáférést ellenőrizve továbbítja neki a hívásokat (védelmi proxy). Strategy esetén egy Context tartana interfész típusú referenciát, és ugyanannak a feladatnak más-más algoritmusát kapná meg; itt nincs választható algoritmus, csak közvetített hozzáférés.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Mutábilis pillanatkép">
+
+Egy jegyzetszerkesztő Mementója csak a szerkesztő `StringBuilder` mezőjére mutató referenciát tárolja. Mi a hiba, és hogyan javítható?
+
+<Reveal title="Megoldás">
+
+A Memento és az élő objektum ugyanarra a módosítható példányra hivatkozik, így minden későbbi hozzáfűzés a „mentett” állapotban is megjelenik, és a visszaállítás semmit nem állít vissza. A Mementónak értékmásolatot kell tárolnia, például a `ToString()` eredményét, amely változtathatatlan `string`.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Értesítési sorrend és szinkron kézbesítés">
+
+Egy Subject két megfigyelőt értesít. Az első `Update` kivételt dob. Mi történik a második megfigyelővel a fejezet C# példáiban, és lehetne-e az értesítés aszinkron?
+
+<Reveal title="Megoldás">
+
+A példákban az értesítés szinkron: a `Notify` (vagy az esemény elsütése) sorban hívja a kezelőket, így a kivétel megszakítja a ciklust, és a második megfigyelő nem értesül. Más Observer-megvalósítás adhat sorba állított vagy aszinkron kézbesítést, de akkor a sorrendet és a hibakezelést a szerződésben külön rögzíteni kell. A megfigyelők sorrendjére egyik esetben sem érdemes építeni.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Ingyenes tétel és egy csomagküldő három felelőssége">
+
+1. A pénztárpéldában hogyan adnál ingyenes rendelést úgy, hogy csak az árazás változzon?
+2. Egy csomagküldő rendszerben a címkeszerkesztőben visszavonás kell, a csomag státuszváltásáról a feladót, a címzettet és a statisztikát is értesíteni kell, a díj pedig a választott szállítási módtól függ. Melyik részfeladathoz melyik mintát rendelnéd?
+
+<Reveal title="Megoldás">
+
+1. Új `IPricingStrategy` megvalósítás, amely 0-t ad vissza, és a kliens ezt adja át a `Checkout`-nak; a `Checkout` és a többi stratégia változatlan.
+2. A címkeszerkesztő visszavonása Memento (a szerkesztő az Originator, a visszavonási előzmény a Caretaker), a státuszváltás értesítése Observer (a csomag a Subject), a díjszámítás Strategy. Egy rendszer több mintát is használhat külön felelősségekre.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-ea6" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
+- <SourceLink id="sztech-t9" />
+- <SourceLink id="sztech-t10" />
+- <SourceLink id="sztech-t11" />
+
+</Sources>

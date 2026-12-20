@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="330" viewBox="0 0 1020 330">
+<defs>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="openT" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="filled" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5 z" fill="#1F3146"/></marker>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L19,10 L1,19 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L12,1 L23,7 L12,13 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="110.0" y="30" font-size="16" text-anchor="middle" font-weight="700">1. Kezdés</text>
+<rect x="50" y="46" width="120" height="50" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6" />
+<text x="110.0" y="66" font-size="13" text-anchor="middle" fill="#38536A">aktuális</text>
+<text x="110.0" y="89" font-size="21" text-anchor="middle" font-weight="700">12</text>
+<path d="M173,71 L247,71" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="70.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Undo</text>
+<path d="M35,150 L35,262 L105,262 L105,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="70.0" y="248" font-size="13" text-anchor="middle" fill="#38536A">üres</text>
+<text x="150.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Redo</text>
+<path d="M115,150 L115,262 L185,262 L185,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="150.0" y="248" font-size="13" text-anchor="middle" fill="#38536A">üres</text>
+<text x="310.0" y="30" font-size="16" text-anchor="middle" font-weight="700">2. Változtatás</text>
+<rect x="250" y="46" width="120" height="50" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6" />
+<text x="310.0" y="66" font-size="13" text-anchor="middle" fill="#38536A">aktuális</text>
+<text x="310.0" y="89" font-size="21" text-anchor="middle" font-weight="700">18</text>
+<path d="M373,71 L447,71" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="270.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Undo</text>
+<path d="M235,150 L235,262 L305,262 L305,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="242" y="224" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="270.0" y="244" font-size="16" text-anchor="middle" font-weight="700">12</text>
+<text x="350.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Redo</text>
+<path d="M315,150 L315,262 L385,262 L385,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="350.0" y="248" font-size="13" text-anchor="middle" fill="#38536A">üres</text>
+<text x="510.0" y="30" font-size="16" text-anchor="middle" font-weight="700">3. Változtatás</text>
+<rect x="450" y="46" width="120" height="50" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6" />
+<text x="510.0" y="66" font-size="13" text-anchor="middle" fill="#38536A">aktuális</text>
+<text x="510.0" y="89" font-size="21" text-anchor="middle" font-weight="700">23</text>
+<path d="M573,71 L647,71" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="470.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Undo</text>
+<path d="M435,150 L435,262 L505,262 L505,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="442" y="224" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="470.0" y="244" font-size="16" text-anchor="middle" font-weight="700">12</text>
+<rect x="442" y="192" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="470.0" y="212" font-size="16" text-anchor="middle" font-weight="700">18</text>
+<text x="550.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Redo</text>
+<path d="M515,150 L515,262 L585,262 L585,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="550.0" y="248" font-size="13" text-anchor="middle" fill="#38536A">üres</text>
+<text x="710.0" y="30" font-size="16" text-anchor="middle" font-weight="700">4. Undo</text>
+<rect x="650" y="46" width="120" height="50" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6" />
+<text x="710.0" y="66" font-size="13" text-anchor="middle" fill="#38536A">aktuális</text>
+<text x="710.0" y="89" font-size="21" text-anchor="middle" font-weight="700">18</text>
+<path d="M773,71 L847,71" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="670.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Undo</text>
+<path d="M635,150 L635,262 L705,262 L705,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="642" y="224" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="670.0" y="244" font-size="16" text-anchor="middle" font-weight="700">12</text>
+<text x="750.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Redo</text>
+<path d="M715,150 L715,262 L785,262 L785,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="722" y="224" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="750.0" y="244" font-size="16" text-anchor="middle" font-weight="700">23</text>
+<text x="910.0" y="30" font-size="16" text-anchor="middle" font-weight="700">5. Új változás</text>
+<rect x="850" y="46" width="120" height="50" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6" />
+<text x="910.0" y="66" font-size="13" text-anchor="middle" fill="#38536A">aktuális</text>
+<text x="910.0" y="89" font-size="21" text-anchor="middle" font-weight="700">20</text>
+<text x="870.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Undo</text>
+<path d="M835,150 L835,262 L905,262 L905,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="842" y="224" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="870.0" y="244" font-size="16" text-anchor="middle" font-weight="700">12</text>
+<rect x="842" y="192" width="56" height="28" rx="5" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4" />
+<text x="870.0" y="212" font-size="16" text-anchor="middle" font-weight="700">18</text>
+<text x="950.0" y="138" font-size="15" text-anchor="middle" font-weight="700" fill="#38536A">Redo</text>
+<path d="M915,150 L915,262 L985,262 L985,150" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<text x="950.0" y="248" font-size="13" text-anchor="middle" fill="#38536A">üres</text>
+<text x="950" y="290" font-size="14" text-anchor="middle" font-weight="700" fill="#B4473C">23 elvész</text>
+<text x="25" y="318" font-size="14" fill="#38536A">Az Undo- és Redo-verem tartalma alulról felfelé; a verem teteje a legfelső elem.</text>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+<defs>
+<marker id="tri" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="open" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="fill" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diaf" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1F3146"/></marker>
+<marker id="triT" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="fillT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1D6365" stroke="#1D6365" stroke-width="1"/></marker>
+<marker id="diaT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="diafT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1D6365" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="smallT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1D6365"/></marker>
+<marker id="triS" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="fillS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#38536A" stroke="#38536A" stroke-width="1"/></marker>
+<marker id="diaS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="diafS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#38536A" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="smallS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#38536A"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M120,74 V450" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M420,74 V450" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<path d="M730,74 V450" stroke="#38536A" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="35.0" y="30" width="170" height="44" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="120" y="58.0" font-size="17" text-anchor="middle" font-weight="700">c : Client</text>
+<rect x="335.0" y="30" width="170" height="44" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="420" y="58.0" font-size="17" text-anchor="middle" font-weight="700">s : Subject</text>
+<rect x="645.0" y="30" width="170" height="44" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="730" y="58.0" font-size="17" text-anchor="middle" font-weight="700">o : IObserver</text>
+<rect x="113" y="100" width="14" height="320" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M127,130 L413,130" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#fill)"/>
+<text x="270" y="121" font-size="16" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">SetState(value)</text>
+<rect x="413" y="130" width="14" height="280" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="230" y="156" width="630" height="236" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M230,180 H275 L285,170 V156" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="238" y="174" font-size="15" font-weight="700">opt</text>
+<text x="446" y="175" font-size="15" font-family="Consolas, 'Courier New', monospace">[value != state]</text>
+<path d="M427,206 L480,206 L480,232 L433,232" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#fill)"/>
+<text x="490" y="216" font-size="16" font-family="Consolas, 'Courier New', monospace">Notify()</text>
+<rect x="419" y="232" width="14" height="144" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="250" y="256" width="590" height="112" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M250,280 H304 L314,270 V256" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="258" y="274" font-size="15" font-weight="700">loop</text>
+<text x="446" y="275" font-size="15" font-family="Consolas, 'Courier New', monospace">[minden regisztrált megfigyelőre]</text>
+<path d="M433,318 L723,318" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#fill)"/>
+<text x="575" y="309" font-size="16" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">Update()</text>
+<rect x="723" y="318" width="14" height="32" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+</g>
+</svg>

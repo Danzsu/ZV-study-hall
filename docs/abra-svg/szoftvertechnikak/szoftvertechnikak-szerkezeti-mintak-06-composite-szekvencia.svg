@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<defs>
+<marker id="inh" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L11.5,6 L0.6,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#1F3146" stroke-width="1.2"/></marker>
+<marker id="openT" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#2F7F72" stroke-width="1.2"/></marker>
+<marker id="call" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1F3146"/></marker>
+<marker id="dia" viewBox="0 0 20 12" refX="19.4" refY="6" markerWidth="26" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,6 L10,0.6 L19.4,6 L10,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30.0" y="20" width="100" height="40" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="80.0" y="46.0" font-size="16" text-anchor="middle" font-weight="700">Client</text>
+<path d="M80.0,60.0 L80.0,540.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="174.0" y="20" width="148" height="40" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="248.0" y="46.0" font-size="16" text-anchor="middle" font-weight="700">root: Composite</text>
+<path d="M248.0,60.0 L248.0,540.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="342.0" y="20" width="148" height="40" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="416.0" y="46.0" font-size="16" text-anchor="middle" font-weight="700">leaf1: Leaf</text>
+<path d="M416.0,60.0 L416.0,540.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="510.0" y="20" width="148" height="40" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="584.0" y="46.0" font-size="16" text-anchor="middle" font-weight="700">inner: Composite</text>
+<path d="M584.0,60.0 L584.0,540.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="678.0" y="20" width="148" height="40" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="752.0" y="46.0" font-size="16" text-anchor="middle" font-weight="700">leaf2: Leaf</text>
+<path d="M752.0,60.0 L752.0,540.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="846.0" y="20" width="148" height="40" rx="7" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="920.0" y="46.0" font-size="16" text-anchor="middle" font-weight="700">leaf3: Leaf</text>
+<path d="M920.0,60.0 L920.0,540.0" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="74" y="96" width="12" height="404" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.3"/>
+<rect x="242" y="110" width="12" height="380" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.3"/>
+<rect x="410" y="182" width="12" height="28" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.3"/>
+<rect x="578" y="252" width="12" height="180" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.3"/>
+<rect x="746" y="322" width="12" height="28" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.3"/>
+<rect x="914" y="380" width="12" height="28" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.3"/>
+<rect x="198" y="132" width="784" height="330" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M198,132 H256 V148 L248,156 H198 z" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.4"/>
+<text x="206.0" y="149.0" font-size="14" font-weight="700">loop</text>
+<rect x="263.0" y="137.2" width="204.0" height="17.2" fill="#fff"/>
+<text x="266.0" y="150.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#38536A">[for each g in children]</text>
+<rect x="544" y="270" width="420" height="158" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M544,270 H602 V286 L594,294 H544 z" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.4"/>
+<text x="552.0" y="287.0" font-size="14" font-weight="700">loop</text>
+<rect x="609.0" y="275.2" width="204.0" height="17.2" fill="#fff"/>
+<text x="612.0" y="288.0" font-size="15" font-family="Consolas, 'Courier New', monospace" fill="#38536A">[for each g in children]</text>
+<path d="M86.0,110.0 L242.0,110.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<rect x="115.6" y="89.2" width="96.8" height="17.2" fill="#fff"/>
+<text x="164.0" y="102.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">Operation()</text>
+<path d="M254.0,182.0 L410.0,182.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<rect x="283.6" y="161.2" width="96.8" height="17.2" fill="#fff"/>
+<text x="332.0" y="174.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">Operation()</text>
+<path d="M410.0,210.0 L254.0,210.0" fill="none" stroke="#2F7F72" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#openT)"/>
+<rect x="320.8" y="189.2" width="22.5" height="17.2" fill="#fff"/>
+<text x="332.0" y="202.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#2F7F72">r1</text>
+<path d="M254.0,252.0 L578.0,252.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<rect x="367.6" y="231.2" width="96.8" height="17.2" fill="#fff"/>
+<text x="416.0" y="244.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">Operation()</text>
+<path d="M590.0,322.0 L746.0,322.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<rect x="619.6" y="301.2" width="96.8" height="17.2" fill="#fff"/>
+<text x="668.0" y="314.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">Operation()</text>
+<path d="M746.0,350.0 L590.0,350.0" fill="none" stroke="#2F7F72" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#openT)"/>
+<rect x="656.8" y="329.2" width="22.5" height="17.2" fill="#fff"/>
+<text x="668.0" y="342.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#2F7F72">r2</text>
+<path d="M590.0,380.0 L914.0,380.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#call)"/>
+<rect x="703.6" y="359.2" width="96.8" height="17.2" fill="#fff"/>
+<text x="752.0" y="372.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">Operation()</text>
+<path d="M914.0,408.0 L590.0,408.0" fill="none" stroke="#2F7F72" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#openT)"/>
+<rect x="740.8" y="387.2" width="22.5" height="17.2" fill="#fff"/>
+<text x="752.0" y="400.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#2F7F72">r3</text>
+<path d="M578.0,432.0 L254.0,432.0" fill="none" stroke="#2F7F72" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#openT)"/>
+<rect x="384.1" y="411.2" width="63.8" height="17.2" fill="#fff"/>
+<text x="416.0" y="424.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#2F7F72">r2 + r3</text>
+<path d="M242.0,490.0 L86.0,490.0" fill="none" stroke="#2F7F72" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#openT)"/>
+<rect x="111.5" y="469.2" width="105.0" height="17.2" fill="#fff"/>
+<text x="164.0" y="482.0" font-size="15" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#2F7F72">r1 + r2 + r3</text>
+</g>
+</svg>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hu" data-theme="arcade-light">
+<head>
+<meta charset="utf-8">
+<title>Szoftvertechnikák · ábrák és forrásaik</title>
+<style>
+  :root[data-theme='arcade-light'] { --surface:#fff; --surface-2:#f4f8ff; --text:#151a3b; --muted:#465078; --border:#6874a4; --page:#eef2fb; }
+  :root[data-theme='arcade-dark'] { --surface:#171a3a; --surface-2:#1d2147; --text:#f5f6ff; --muted:#b7c0e8; --border:#747db1; --page:#0f1230; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--page); color:var(--text); }
+  header { position:sticky; top:0; z-index:2; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; padding:.7rem 1.2rem; background:var(--surface); border-bottom:1px solid var(--border); }
+  header h1 { font-size:1.05rem; margin:0 auto 0 0; }
+  header label { display:flex; gap:.35rem; align-items:center; }
+  button, select { font:inherit; color:var(--text); background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:.25rem .6rem; cursor:pointer; }
+  main { padding:1rem 1.2rem 4rem; display:grid; gap:1.4rem; }
+  section > h2 { font-size:1.1rem; margin:1rem 0 0; }
+  article { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1rem; }
+  article h3 { font-size:1rem; margin:0 0 .2rem; }
+  .meta { font-size:.82rem; color:var(--muted); margin:0 0 .8rem; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1rem; }
+  .cols > div { background:var(--surface-2); border-radius:6px; padding:.6rem; min-width:0; }
+  .cols h4 { font-size:.8rem; color:var(--muted); margin:0 0 .4rem; }
+  .cols img { display:block; max-width:100%; height:auto; margin:0 auto; background:#fff; border-radius:4px; cursor:zoom-in; }
+  /* Our figures get the site's dark-mode treatment; source pages stay as printed. */
+  :root[data-theme='arcade-dark'] .ours img { filter:invert(.88) hue-rotate(180deg); }
+  .src-caption { font-size:.8rem; color:var(--muted); margin:.3rem 0 .8rem; }
+  .fidelity { font-weight:650; } .fidelity.hű { color:#1a8a4a; } .fidelity.saját { color:#205cb1; }
+  .notes { font-size:.88rem; margin:.7rem 0 0; }
+  .verdict { display:flex; gap:.5rem; align-items:center; margin-top:.6rem; font-size:.85rem; }
+  .verdict textarea { flex:1; min-height:1.8rem; font:inherit; color:var(--text); background:var(--surface-2); border:1px solid var(--border); border-radius:6px; }
+  .missing { color:var(--muted); font-style:italic; padding:2rem 0; text-align:center; }
+  dialog { max-width:96vw; max-height:94vh; padding:.5rem; border:0; border-radius:8px; background:var(--surface); }
+  dialog::backdrop { background:rgb(0 0 0 / .65); }
+  dialog img { max-width:94vw; max-height:90vh; display:block; background:#fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Szoftvertechnikák · saját ábra ↔ forrás</h1>
+  <label>Szűrés <select id="filter">
+    <option value="">mind</option><option value="todo">még nincs döntés</option>
+    <option value="hű">forráshű</option><option value="saját">saját ábra</option>
+    <option value="ok">rendben</option><option value="fix">javítandó</option>
+  </select></label>
+  <button id="theme" type="button">Sötét mód</button>
+  <button id="export" type="button">Döntések másolása</button>
+  <span id="count"></span>
+</header>
+<main id="list"></main>
+<dialog id="zoom"></dialog>
+<!-- figures.js defines window.FIGURES; generated from the writers' compare fragments, so the page also works from file://. -->
+<script src="figures.js"></script>
+<script>
+const ROOT = '../../'
+const STORE = 'source-compare-szoftvertechnikak-verdicts'
+const verdicts = JSON.parse(localStorage.getItem(STORE) ?? '{}')
+const figures = window.FIGURES
+const escape = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const list = document.getElementById('list')
+
+let currentTopic = null
+let section = null
+figures.forEach((figure, index) => {
+  if (figure.topicTitle !== currentTopic) {
+    currentTopic = figure.topicTitle
+    section = document.createElement('section')
+    section.innerHTML = `<h2>${escape(currentTopic)}</h2>`
+    list.append(section)
+  }
+  const sources = figure.sources.length
+    ? figure.sources.map(s => `<img src="${ROOT}${escape(s.capture)}" alt=""><p class="src-caption">${escape(s.label)}</p>`).join('')
+    : '<div class="missing">Saját fogalmi ábra, nincs forrásábra.</div>'
+  const article = document.createElement('article')
+  article.id = figure.assetId
+  article.dataset.fidelity = figure.fidelity
+  article.innerHTML = `
+    <h3>${index + 1}. ${escape(figure.title)}</h3>
+    <p class="meta">${escape(figure.section)} · ${escape(figure.assetId)}</p>
+    <div class="cols">
+      <div class="ours"><h4>Saját ábra</h4><img src="${ROOT}public/media/${escape(figure.assetId)}.png" alt=""></div>
+      <div><h4>Forrás</h4>${sources}</div>
+    </div>
+    <p class="notes"><span class="fidelity ${escape(figure.fidelity)}">${escape(figure.fidelity)}</span>${figure.notes ? ' · ' + escape(figure.notes) : ''}</p>
+    <div class="verdict">
+      <select><option value="">döntés…</option><option value="ok">rendben</option><option value="fix">javítandó</option></select>
+      <textarea placeholder="megjegyzés (mit javítsunk?)"></textarea>
+    </div>`
+  const [select, note] = [article.querySelector('select'), article.querySelector('textarea')]
+  select.value = verdicts[figure.assetId]?.verdict ?? ''
+  note.value = verdicts[figure.assetId]?.note ?? ''
+  const save = () => {
+    verdicts[figure.assetId] = { verdict: select.value, note: note.value }
+    localStorage.setItem(STORE, JSON.stringify(verdicts))
+    applyFilter()
+  }
+  select.addEventListener('change', save)
+  note.addEventListener('input', save)
+  section.append(article)
+})
+
+const filter = document.getElementById('filter')
+function applyFilter() {
+  for (const article of list.querySelectorAll('article')) {
+    const verdict = verdicts[article.id]?.verdict ?? ''
+    article.hidden = !{
+      '': true, todo: verdict === '', hű: article.dataset.fidelity === 'hű', saját: article.dataset.fidelity === 'saját',
+      ok: verdict === 'ok', fix: verdict === 'fix',
+    }[filter.value]
+  }
+  for (const section of list.children) section.hidden = ![...section.querySelectorAll('article')].some(a => !a.hidden)
+  const done = figures.filter(f => verdicts[f.assetId]?.verdict).length
+  document.getElementById('count').textContent = `${done}/${figures.length} eldöntve`
+}
+filter.addEventListener('change', applyFilter)
+applyFilter()
+
+const zoom = document.getElementById('zoom')
+list.addEventListener('click', event => {
+  if (event.target.tagName !== 'IMG') return
+  const image = new Image()
+  image.src = event.target.src
+  image.alt = ''
+  image.style.filter = getComputedStyle(event.target).filter
+  zoom.replaceChildren(image)
+  zoom.showModal()
+})
+zoom.addEventListener('click', () => zoom.close())
+document.getElementById('theme').addEventListener('click', event => {
+  const root = document.documentElement
+  root.dataset.theme = root.dataset.theme === 'arcade-light' ? 'arcade-dark' : 'arcade-light'
+  event.target.textContent = root.dataset.theme === 'arcade-light' ? 'Sötét mód' : 'Világos mód'
+})
+document.getElementById('export').addEventListener('click', async () => {
+  await navigator.clipboard.writeText(JSON.stringify(verdicts, null, 1))
+  document.getElementById('export').textContent = 'Kimásolva'
+})
+</script>
+</body>
+</html>

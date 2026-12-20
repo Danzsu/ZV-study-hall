@@ -41,8 +41,8 @@
   --motion-enter: 210ms;
   --topbar-h: 58px;
   --sidebar-w: 300px;
-  /* Reading column: 880px on laptops, growing on wide monitors up to about 1.4x. */
-  --col: clamp(880px, 46vw, 1240px);
+  /* Reading column: 880px on laptops, taking what the screen allows on wide monitors so code fits. */
+  --col: clamp(880px, calc(100vw - var(--sidebar-w) - 12rem), 1360px);
   --sheet-pad: clamp(1.1rem, 3vw, 2.5rem);
   --sheet-w: calc(var(--col) + 2 * var(--sheet-pad));
   --page: light-dark(#d3e6fb, #0b0d21);
@@ -198,23 +198,27 @@ img { max-width: 100%; display: block; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin: 1rem 0 0; font-size: .88rem; font-weight: 650; }
 .hero-actions .btn svg { width: 14px; height: 14px; }
 .topic-hero-card {
-  max-width: 660px;
+  max-width: none;
   background: var(--surface); border: 2px solid var(--edge); border-radius: 4px;
   padding: 1.1rem var(--sheet-pad);
 }
 .eyebrow { font: 600 .8rem/1 var(--body); color: var(--accent); margin: 0 0 .55rem; }
 .topic-hero h1 { font: clamp(2.1rem, 4.2vw, 3.3rem)/1.05 var(--display); margin: .55rem 0 0; }
-.meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; color: var(--muted); font-size: .85rem; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; color: var(--text); font-size: .95rem; font-weight: 600; margin: 0; }
 .meta span { display: inline-flex; align-items: center; gap: .3rem; }
 .meta svg { width: 15px; height: 15px; }
 
+/* "Mit tanulsz meg?": a tinted panel with an accent bar; longer lists flow into two columns. */
 .objectives {
-  display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; align-items: start;
-  padding: 0; margin: 0 0 2.5rem;
+  display: grid; grid-template-columns: auto 1fr; gap: .2rem 1.2rem; align-items: start;
+  padding: 1rem 1.3rem; margin: 0 0 2.5rem;
+  background: var(--wash); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0;
 }
+.objectives ul { columns: 2 22rem; column-gap: 2.2rem; }
+.objectives li { break-inside: avoid; margin-bottom: .25rem; }
 .objectives img { width: 64px; height: 64px; image-rendering: pixelated; grid-row: span 2; }
 .objectives h2 { font: 1.05rem/1.2 var(--body); font-weight: 700; margin: .2rem 0; }
-.objectives ul { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.objectives ul { margin: 0; padding-left: 1.1rem; color: var(--text); }
 
 .prose h2 {
   display: flex; align-items: baseline; gap: .7rem;
@@ -381,10 +385,16 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 .chip[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .g-list { margin: 1.8rem 0 0; columns: 2 380px; column-gap: 3rem; }
 .g-entry { break-inside: avoid; padding: 0 0 1.35rem; scroll-margin-top: calc(var(--topbar-h) + 20px); }
-.g-entry dt { font: 700 1.05rem/1.3 var(--body); }
-.g-entry:target dt { color: var(--accent); }
-.g-entry dd { margin: .25rem 0 0; font-size: .95rem; }
-.g-where { display: block; margin-top: .3rem; font-size: .78rem; color: var(--muted); }
+/* Term in the accent colour, its meaning on a light tinted block. */
+.g-entry dt { font: 700 1.05rem/1.3 var(--body); color: var(--accent); }
+.g-entry dt a { color: inherit; text-decoration: none; }
+.g-entry dt a:hover { text-decoration: underline; }
+.g-entry dd {
+  margin: .35rem 0 0; padding: .55rem .8rem; font-size: .95rem;
+  background: color-mix(in srgb, var(--wash) 75%, transparent); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0;
+}
+.g-entry:target dd { background: var(--wash); }
+.g-where { display: block; margin-top: .45rem; font-size: .78rem; color: var(--muted); }
 .g-where a { color: var(--muted); text-decoration-color: var(--border); }
 .g-where a:hover { color: var(--accent); }
 .g-more { font-size: .9rem; color: var(--muted); }
@@ -523,12 +533,15 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 .prose :not(pre) > code { overflow-wrap: anywhere; }
 .prose .astro-code { background-color: var(--code-bg) !important; }
 :root[data-theme='arcade-dark'] .astro-code, :root[data-theme='arcade-dark'] .astro-code span { color: var(--shiki-dark) !important; }
-.code-pair { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin: 1.4rem 0; }
+/* The code column takes the code's own width, leaving the text at least 17rem; scrollers.ts stacks the pair when the code still overflows. */
+.code-pair { display: grid; grid-template-columns: minmax(0, max-content) minmax(17rem, 1fr); gap: 1.8rem; align-items: start; margin: 1.4rem 0; }
+.code-pair.stacked { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .code-pair .astro-code { margin: 0; font-size: .8rem; }
 .code-pair-text > :first-child { margin-top: 0; }
 .code-pair-text > :last-child { margin-bottom: 0; }
 .code-pair-text details.reveal { margin: .9rem 0 0; }
 @media (max-width: 960px) { .code-pair { grid-template-columns: minmax(0, 1fr); } }
+.code-pair + details.reveal { margin-top: -.4rem; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .3rem 0; }
 
 .callout-kind { font: .8rem/1 var(--display); color: var(--accent); margin-right: .2rem; }
@@ -537,17 +550,24 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 .callout.proof { border-left-color: var(--muted); }
 .callout.warning { border-left-color: var(--alert); }
 .callout.exam { border-left-color: var(--action); }
+.callout.figure { border-left-color: var(--muted); background: transparent; }
 .exam > :is(p, ul, ol):last-child { margin-bottom: 0; }
 .summary ul { margin: 0; }
 
-.figure { margin: 1.8rem auto; }
-.figure img, .figure video { width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
-:root[data-theme='arcade-dark'] .figure img { filter: invert(.88) hue-rotate(180deg); }
+/* Figures sit on a quiet framed panel, so they read as figures and not as loose images. */
+.figure {
+  margin: 2rem auto; padding: .9rem .9rem .8rem;
+  background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--control-border) 70%, transparent); border-radius: 8px;
+}
+.figure img, .figure video { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
+.figure-zoom { display: block; cursor: zoom-in; }
+:root[data-theme='arcade-dark'] :is(.figure, .zoom) img { filter: invert(.88) hue-rotate(180deg); }
 .figure figcaption { font-size: .85rem; font-weight: 650; color: var(--text); margin: .6rem 0 0; }
 .figure-desc { font-size: .85rem; line-height: 1.55; color: var(--muted); margin: .3rem 0 0; }
 .diagram figcaption { margin: 0 0 .6rem; }
 .diagram .figure-desc { margin-top: .5rem; }
-.diagram-canvas { background: var(--surface-2); border-radius: 4px; padding: 1rem; overflow-x: auto; text-align: center; }
+.diagram-canvas { border-radius: 4px; padding: .5rem; overflow-x: auto; text-align: center; }
+.diagram[data-rendered='true'] .diagram-canvas { cursor: zoom-in; }
 .diagram-canvas svg { max-width: 100%; height: auto; }
 .diagram-canvas:empty { min-height: 160px; }
 
@@ -821,3 +841,29 @@ astro-island > .lab { margin: 2.6rem 0 2rem; padding: 1.2rem 0 0; border-top: 2p
   text-decoration: underline; text-underline-offset: .22em; padding-inline: .35rem;
 }
 :root:root .lab button.button:is([aria-keyshortcuts='End'], [aria-keyshortcuts='Home']):hover { background: var(--wash); }
+
+/* Topic pages end with the topic's glossary and a folded chapter-end check. */
+.topic-glossary .g-list { margin-top: 1rem; }
+details.chapter-check { margin: 3rem 0 0; }
+details.chapter-check > summary { list-style: none; cursor: pointer; }
+details.chapter-check > summary::-webkit-details-marker { display: none; }
+details.chapter-check > summary h2 { margin: 0; }
+details.chapter-check > summary h2::after { content: '▸ lenyitás'; margin-left: auto; font: .8rem var(--display); color: var(--accent); }
+details.chapter-check[open] > summary h2::after { content: '▾ becsukás'; }
+.chapter-check-body { padding-top: .5rem; }
+
+/* Enlarged figure */
+dialog.zoom {
+  width: min(96vw, 1600px); max-width: none; max-height: 94vh; padding: 1.2rem; overflow: auto;
+  background: var(--surface); color: var(--text); border: 1px solid var(--control-border); border-radius: 10px;
+}
+dialog.zoom::backdrop { background: rgb(0 0 0 / .6); }
+dialog.zoom figure { margin: 0; text-align: center; }
+dialog.zoom :is(img, svg) { display: block; margin: 0 auto; max-width: 100%; max-height: calc(94vh - 6rem); width: auto; height: auto; }
+dialog.zoom img { width: 100%; object-fit: contain; background: #fff; border-radius: 4px; }
+dialog.zoom svg { width: 100%; }
+dialog.zoom figcaption { margin-top: .7rem; font-size: .9rem; font-weight: 650; }
+.zoom-close {
+  position: sticky; top: 0; float: right; width: 2rem; height: 2rem; margin: -.4rem -.4rem 0 0;
+  font-size: 1.4rem; line-height: 1; color: var(--text); background: var(--surface-2); border: 0; border-radius: 50%; cursor: pointer;
+}

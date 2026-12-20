@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="370" viewBox="0 0 1000 370">
+<defs>
+<marker id="tri" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="open" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="fill" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker>
+<marker id="dia" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diaf" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1F3146"/></marker>
+<marker id="triT" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="fillT" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#1D6365" stroke="#1D6365" stroke-width="1"/></marker>
+<marker id="diaT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="diafT" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#1D6365" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="smallT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#1D6365"/></marker>
+<marker id="triS" viewBox="0 0 18 16" refX="17" refY="8" markerWidth="18" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,8 L1,15 z" fill="#fff" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker>
+<marker id="openS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L16,8 L1,15" fill="none" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="fillS" viewBox="0 0 17 16" refX="16" refY="8" markerWidth="17" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,2 L16,8 L1,14 z" fill="#38536A" stroke="#38536A" stroke-width="1"/></marker>
+<marker id="diaS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#fff" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="diafS" viewBox="0 0 28 16" refX="27" refY="8" markerWidth="28" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,8 L14,1.5 L27,8 L14,14.5 z" fill="#38536A" stroke="#38536A" stroke-width="1.6"/></marker>
+<marker id="smallS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0.5 L9,5 L0,9.5 z" fill="#38536A"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="370" y="30" width="320" height="270" rx="7" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="377" y="90" width="16" height="204" rx="3" fill="#D1EEE8"/>
+<path d="M370,84 H690 M370,216 H690" stroke="#1F3146" stroke-width="1.5"/>
+<text x="530.0" y="51" font-size="14" text-anchor="middle" fill="#38536A">«abstract»</text>
+<text x="530.0" y="73" font-size="20" text-anchor="middle" font-weight="700" font-style="italic">Shape</text>
+<text x="382" y="107" font-size="16" font-family="Consolas, 'Courier New', monospace" text-decoration="underline">+ Count : int</text>
+<text x="382" y="131" font-size="16" font-family="Consolas, 'Courier New', monospace"># name : string</text>
+<text x="382" y="155" font-size="16" font-family="Consolas, 'Courier New', monospace">- x : int</text>
+<text x="382" y="179" font-size="16" font-family="Consolas, 'Courier New', monospace">- y : int</text>
+<text x="382" y="203" font-size="16" font-family="Consolas, 'Courier New', monospace">~ zIndex : int</text>
+<text x="382" y="239" font-size="16" font-style="italic" font-family="Consolas, 'Courier New', monospace">+ Area() : int</text>
+<text x="382" y="263" font-size="16" font-family="Consolas, 'Courier New', monospace">+ Move(dx : int, dy : int)</text>
+<text x="382" y="287" font-size="16" font-family="Consolas, 'Courier New', monospace">+ Rename(newName : string)</text>
+<path d="M362,33 H354 V81 H362 M354,57.0 H346" fill="none" stroke="#38536A" stroke-width="1.4"/>
+<text x="338" y="62.0" font-size="16" text-anchor="end" font-weight="700">név</text>
+<path d="M362,87 H354 V213 H362 M354,150.0 H346" fill="none" stroke="#38536A" stroke-width="1.4"/>
+<text x="338" y="146.0" font-size="16" text-anchor="end" font-weight="700">attribútumok</text>
+<text x="338" y="166.0" font-size="14" text-anchor="end" fill="#38536A" font-family="Consolas, 'Courier New', monospace">láthatóság név : Típus</text>
+<path d="M362,219 H354 V297 H362 M354,258.0 H346" fill="none" stroke="#38536A" stroke-width="1.4"/>
+<text x="338" y="254.0" font-size="16" text-anchor="end" font-weight="700">műveletek</text>
+<text x="338" y="274.0" font-size="14" text-anchor="end" fill="#38536A" font-family="Consolas, 'Courier New', monospace">láthatóság Név(p : Típus) : Típus</text>
+<text x="730" y="56" font-size="15" font-style="italic" fill="#38536A">sztereotípia</text>
+<path d="M724,51 L576.0,46" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="576.0" cy="46" r="3" fill="#38536A"/>
+<text x="730" y="82" font-size="15" font-style="italic" fill="#38536A">dőlt név: absztrakt osztály</text>
+<path d="M724,77 L580.0,70" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="580.0" cy="70" r="3" fill="#38536A"/>
+<text x="730" y="112" font-size="15" font-style="italic" fill="#38536A">aláhúzva: statikus tag</text>
+<path d="M724,107 L510,102" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="510" cy="102" r="3" fill="#38536A"/>
+<text x="730" y="244" font-size="15" font-style="italic" fill="#38536A">dőlt: absztrakt művelet</text>
+<path d="M724,239 L530,234" stroke="#38536A" stroke-width="1.2" fill="none"/>
+<circle cx="530" cy="234" r="3" fill="#38536A"/>
+<path d="M385,328 V296" stroke="#1D6365" stroke-width="1.4" marker-end="url(#smallT)"/>
+<text x="385" y="346" font-size="16" text-anchor="start" fill="#1D6365"><tspan font-weight="700">láthatósági jel: </tspan><tspan font-family="Consolas, 'Courier New', monospace">+</tspan> public · <tspan font-family="Consolas, 'Courier New', monospace">-</tspan> private · <tspan font-family="Consolas, 'Courier New', monospace">#</tspan> protected · <tspan font-family="Consolas, 'Courier New', monospace">~</tspan> package</text>
+</g>
+</svg>

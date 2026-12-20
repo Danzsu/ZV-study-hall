@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="390" viewBox="0 0 1000 390">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6" stroke-linejoin="miter"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="330" y="40" width="360" height="306" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="510.0" y="63" text-anchor="middle" font-size="17" fill="#1F3146" font-weight="700">PrintSpooler</text>
+<line x1="330" y1="74" x2="690" y2="74" stroke="#1F3146" stroke-width="1.4"/><line x1="330" y1="196" x2="690" y2="196" stroke="#1F3146" stroke-width="1.4"/>
+<text x="342" y="98" font-family="Consolas, 'Courier New', monospace" font-size="15" text-decoration="underline" xml:space="preserve">- instance: Lazy&lt;PrintSpooler&gt;</text><text x="342" y="126" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">- jobs: Queue&lt;PrintJob&gt;</text><text x="342" y="154" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">- sync: object</text><text x="342" y="182" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">- nextId: int</text><text x="342" y="220" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">- PrintSpooler()</text><text x="342" y="248" font-family="Consolas, 'Courier New', monospace" font-size="15" text-decoration="underline" xml:space="preserve">+ Instance: PrintSpooler</text><text x="342" y="276" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Enqueue(owner, file): int</text><text x="342" y="304" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ CancelAll()</text><text x="342" y="332" font-family="Consolas, 'Courier New', monospace" font-size="15" xml:space="preserve">+ Count: int</text><rect x="30" y="70" width="200" height="58" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="130.0" y="93" text-anchor="middle" font-size="17" font-weight="700">LabStation</text>
+<line x1="30" y1="104" x2="230" y2="104" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="30" y1="116" x2="230" y2="116" stroke="#1F3146" stroke-width="1.4"/>
+<rect x="30" y="180" width="200" height="58" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="130.0" y="203" text-anchor="middle" font-size="17" font-weight="700">AdminPanel</text>
+<line x1="30" y1="214" x2="230" y2="214" stroke="#1F3146" stroke-width="1.4"/>
+<line x1="30" y1="226" x2="230" y2="226" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M230,99.0 L330,128" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<path d="M230,209.0 L330,140" fill="none" stroke="#38536A" stroke-width="1.6" marker-end="url(#open-ink2)" stroke-dasharray="7 5"/>
+<text x="30" y="272" text-anchor="start" font-size="14" fill="#38536A">mindkettő ugyanígy éri el:</text>
+<text x="30" y="296" text-anchor="start" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">PrintSpooler.Instance</text>
+<path d="M736,30 H966 L980,44 V80 Q980,86 974,86 H736 Q730,86 730,80 V36 Q730,30 736,30 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M966,30 V44 H980" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="742" y="54" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">instance = new Lazy&lt;…&gt;(</text>
+<text x="742" y="74" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  () =&gt; new PrintSpooler())</text>
+<path d="M690,93 L730,60" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M736,130 H966 L980,144 V200 Q980,206 974,206 H736 Q730,206 730,200 V136 Q730,130 736,130 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M966,130 V144 H980" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="742" y="154" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">Instance =&gt; instance.Value</text>
+<text x="742" y="174" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">// első kéréskor, egyszer,</text>
+<text x="742" y="194" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">// szálbiztosan jön létre</text>
+<path d="M690,243 L730,180" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="7 5"/>
+<path d="M736,240 H966 L980,254 V310 Q980,316 974,316 H736 Q730,316 730,310 V246 Q730,240 736,240 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M966,240 V254 H980" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="742" y="264" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">lock (sync)</text>
+<text x="742" y="284" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">  jobs.Enqueue(job);</text>
+<text x="742" y="304" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve">// a műveleteket külön védjük</text>
+<path d="M690,271 L730,262" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="7 5"/>
+<line x1="310" y1="93" x2="330" y2="93" stroke="#1D6365" stroke-width="1.4"/><circle cx="310" cy="93" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="310" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">1</text>
+<line x1="310" y1="215" x2="330" y2="215" stroke="#1D6365" stroke-width="1.4"/><circle cx="310" cy="215" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="310" y="220" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">2</text>
+<line x1="310" y1="243" x2="330" y2="243" stroke="#1D6365" stroke-width="1.4"/><circle cx="310" cy="243" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="310" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">3</text>
+<line x1="310" y1="271" x2="330" y2="271" stroke="#1D6365" stroke-width="1.4"/><circle cx="310" cy="271" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="310" y="276" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">4</text>
+<line x1="130" y1="48" x2="130" y2="70" stroke="#1D6365" stroke-width="1.4"/><circle cx="130" cy="48" r="12" fill="#fff" stroke="#1D6365" stroke-width="1.8"/><text x="130" y="53" text-anchor="middle" font-size="14" font-weight="700" fill="#1D6365">5</text>
+</g>
+</svg>

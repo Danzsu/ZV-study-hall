@@ -1,83 +1,629 @@
 ---
-title: "Fejlesztési folyamatok és modellek"
+title: "A szoftverfejlesztési folyamat és modelljei"
 n: "01"
 order: 2
-minutes: 20
-objectives: ["Modellt választani a követelmények stabilitása és a fő kockázat alapján."]
+minutes: 75
+objectives: ["Összevetni a vízesés-, V-, evolúciós, inkrementális, spirális modellt, a RUP-ot és az agilis módszereket a követelmények stabilitása, a kockázat, a méret és a szabályozottság alapján.", "Bemutatni az XP gyakorlatait, valamint a Scrum szerepeit, eseményeit, termékeit és a Kanban WIP-limitjét.", "Megkülönböztetni az iterációt az inkrementumtól, és burndown diagramból, csapatsebességből számolni."]
 ---
 import BurndownStory from '../../components/BurndownStory.astro'
 
-## 1.1 Tevékenység, eredmény, visszacsatolás
+## Szoftver, szoftvertermék, szoftvertechnológia
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-01">
+A szoftver (software) nem azonos a forráskóddal. Az ISO/IEC/IEEE 24765 szakszótár szerint a szoftver számítógépes programok, eljárások, valamint a számítógépes rendszer üzemeltetésére vonatkozó dokumentáció és adatok összessége. Az ISO 9000 tágabban fogalmaz: a szoftver információból áll, általában nem kézzelfogható, és megjelenhet koncepciók, ügyletek vagy eljárások alakjában. A szoftver része tehát a működéséhez szükséges szabályok és eljárások köre, a konfigurációs adat, a telepítési és a felhasználói leírás is. Nagyobb rendszernél ezeket ugyanúgy karban kell tartani, mint a kódot.
 
-A szoftverfolyamat szerepeket, tevékenységeket, munkatermékeket és döntési pontokat kapcsol össze. A specifikáció megadja, milyen szolgáltatást milyen korlátokkal kell nyújtani. A tervezés felosztja a felelősségeket és definiálja az együttműködést. Az implementáció működő kódot és konfigurációt állít elő. A verifikáció és validáció bizonyítékot ad a megfelelésre és alkalmasságra. Üzembe állításkor a termék használatba kerül, evolúciókor hibához, megváltozott igényhez vagy környezethez alkalmazkodik. A munkatermék lehet például szabálylista, komponensmodell, build, tesztbizonyíték vagy kiadási jegyzék.
+A szoftvertermék (software product) a felhasználónak átadásra szánt programok, eljárások, szabályok, a hozzájuk tartozó dokumentáció és adatok teljes készlete. A termék így felhasználói adatokat (például törzsadatot, kezdeti konfigurációt) is tartalmazhat. Két terméktípust szokás megkülönböztetni:
 
-</Block>
+- **Általános (generikus) termék**: önálló, piacra szánt szoftver, a specifikációt a fejlesztő szervezet birtokolja és változtatja (például irodai programcsomag, dobozos vállalatirányítási rendszer).
+- **Egyedi (megrendelésre készülő) termék**: egy megrendelő igényére készül, a specifikációt a megrendelő birtokolja (például egy hatóság nyilvántartó rendszere).
 
-## 1.2 Modellválasztás
+A szoftverrendszer (software system) szoftverből, hardverből és adatból álló rendszer, amelynek elsődleges értékét a szoftver végrehajtása adja. Rendszernek együttműködő elemek olyan kombinációját nevezzük, amely egy vagy több megadott cél elérésére szerveződik. Sok mai rendszer társadalmi-technikai (socio-technical) rendszer: a használó emberek és szervezetek ugyanúgy részei, mint a kód. Az online pénztárgép például hardverből, szoftverből és üzembe helyezési leírásból áll, és egy programozói interfészen (API) keresztül folyamatosan adatot küld az adóhatóság rendszerének. Az adóhatóság az online számlázó rendszerek adatait is fogadja és a pénztárgépadatokkal együtt elemzi, így az egész rendszerek rendszerének (system of systems) tekinthető.
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-02">
+A mérnöki munka (engineering) szisztematikus, fegyelmezett, mérhető megközelítés alkalmazása struktúrák, gépek, termékek, rendszerek vagy folyamatok terén. A szoftvertechnológia (software engineering) az a mérnöki ág, amely olyan alapos módszerek kidolgozására és használatára összpontosít, amelyekkel a tervezett és fejlesztett szoftvertermékek megbízhatóan ellátják a meghatározott feladatokat (ACM). Két rövid jellemzés: „többverziós programok többszereplős fejlesztése”, illetve „időben integrált programozás”. A különbség a programozáshoz képest:
 
-Vízesés. Az előre elkülönített fázisokat eredmények és átadási pontok kapcsolják össze. A modell könnyíti a formális jóváhagyást és a mérföldköves tervezést. Az integráció és a felhasználói visszajelzés későbbi lehet, ezért a változó igény költséges. A gyakorlatban a hibák visszalépést vagy módosításkezelést igényelhetnek.
+| Szempont | Programozás | Szoftverfejlesztés (szoftvertechnológia) |
+| --- | --- | --- |
+| Kiinduló feladat | kisebb, jól definiált specifikáció | pontatlan, változó, akár egymásnak ellentmondó igények |
+| Szereplők | egy ember | csapat, megrendelő, felhasználók, üzemeltetők |
+| Méret | kis program | nagy kódbázis, sok külső függőség |
+| Időtáv | az elkészülésig | évekig, évtizedekig tartó életciklus |
+| Fókusz | nyelv, algoritmus, adatszerkezet | karbantarthatóság, skálázhatóság, változáshoz igazodás, kompromisszumok, folyamat |
 
-</Block>
+A kódolásra optimalizált nagy nyelvi modellek és MI-ágensek sok rutinfeladatot gyorsabban végeznek el, de a szoftverfejlesztést nem „oldják meg”. A fejlesztés súlypontja a specifikáció, a tervezés és különösen a generált termékek ellenőrzése felé tolódik, ehhez pedig ugyanúgy kellenek a mérnöki elvek és módszerek.
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-03">
+### A szoftver sajátosságai
 
-V-modell. A specifikáció és a tervezés szintjeihez előre hozzárendeli az ellenőrzés szintjeit. Üzleti igény ↔ elfogadási teszt, rendszerkövetelmény ↔ rendszerteszt, komponensek közötti terv ↔ integrációs teszt, részletes komponensszerződés ↔ komponensteszt. Az elv a teszttervezés korai indítása és a kétoldali megfeleltetés.
+Bár a szoftverfejlesztés sokban hasonlít más mérnöki tevékenységekre, a termék természete eltér egy fizikai alkatrészétől.
 
-</Block>
+| Szempont | Fizikai termék | Szoftver |
+| --- | --- | --- |
+| Gyártás | a konzisztens, olcsó, nagy tételű gyártás nehéz feladat | egy újabb példány előállítása triviális másolás, a költség a fejlesztésben van |
+| Meghibásodás | kopás, öregedés, gyártási szórás | nem kopik, a hibák tervezési hibák; a romlást a változtatások és a környezet (platform, külső függőségek) változása okozza |
+| Kényszerek | a fizikai törvények korlátozzák a megoldást | logikai fogalmakkal, elvont problémakörben dolgozunk, kevés a természetes korlát, ezért könnyű túl bonyolultat építeni |
+| Módosítás | a prototípus újragyártása drága | a kód könnyen átírható, de a konzisztencia megőrzése nehéz, minden változtatás új hibát vihet be |
+| Láthatóság | kézzelfogható, mérhető | nem látható, az előrehaladás nehezen mérhető |
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-04">
+A műszaki alkatrészek meghibásodási rátája a „kádgörbét” követi: kezdeti gyermekbetegségek után hosszú, közel állandó szakasz, majd az elhasználódás miatt emelkedés. Szoftverre ez nehezen alkalmazható, mert sok a külső függőség (egy könyvtárban felfedezett sebezhetőség, mint a Log4J esetében, egyik napról a másikra hibássá teszi a változatlan kódot), és változhat a futtatási környezet. A valószínűségi alapon működő MI-komponensek (neurális hálók, generatív modellek) a szoftver determinisztikus jellegét is megváltoztatják, ehhez a követelményeket és az ellenőrzést is igazítani kell.
 
-Spirális modell. Egy körben megállapítjuk a célokat és opciókat, elemezzük és csökkentjük a fő kockázatokat, fejlesztjük és értékeljük az eredményt, majd megtervezzük a következő kört. Bizonytalan olvasóeszköznél először olvasási próba és integrációs prototípus ad adatot. A kör terjedelmét a maradó kockázat alakítja.
+<Callout kind="figure" title="Ábra helye: a hardver kádgörbéje és a szoftver meghibásodási görbéje">
 
-</Block>
-
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-05">
-
-Iteratív fejlesztés. Ugyanazt a megoldást újra megvizsgáljuk és javítjuk, például a már működő keresés rangsorát finomítjuk. Inkrementális fejlesztés. Használható képességek épülnek egymásra, például a keresés után a foglalás, majd a lemondás. Egy projekt lehet mindkettő. A prototípus elsődleges célja egy kérdés tisztázása. Eldobható prototípus esetén az éles implementáció külön készül.
-
-</Block>
-
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-06">
-
-Agilis megközelítés. Rövid visszacsatolási körök, működő szállítmány és folyamatos alkalmazkodás viszi előre a fejlesztést. A Scrum felelősségeket, eseményeket és munkatermékeket rendel az empirikus működéshez. A Product Owner a termékértékért és a Product Backlog kezeléséért felel, a Developers elkészíti az Inkrementumot, a Scrum Master a Scrum használatát és a csapat eredményességét segíti. A Sprint Review a termék és a továbblépés közös vizsgálata, a Retrospective a működés javítására szolgál. XP például a tesztvezérelt fejlesztést és a folyamatos integrációt hangsúlyozza. Kanbanban a folyamatot láthatóvá tesszük, a folyamatban lévő munka korlátozásával segítjük az áramlást.
-
-</Block>
-
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-07">
-
-A Daily Scrum a Developers 15 perces eseménye a Sprint minden munkanapján. A Sprint Goal felé haladást vizsgálja és a következő munkát tervezi. A Definition of Done az Inkrementumra vonatkozó közös minőségi feltétel. Egy tétel elfogadási kritériumai ezzel szemben a konkrét tétel elvárt működését mondják meg. Példa. A lemondás elfogadási feltétele a foglalás inaktívvá válása és az előzmény megőrzése. A Definition of Done előírhatja az ehhez tartozó teszt sikerét és az átvizsgált módosítást.
-
-</Block>
-
-<Callout kind="definition" title="Mihez társítunk integrációs tesztet?">
-
-A <Term name="V-modell" variant="highlight">V-modellben</Term> a teszteset tervezését a hozzá tartozó fejlesztési eredménnyel kezdjük. A foglalási szolgáltatás és a tároló közötti interfész szerződését melyik tesztszinten érdemes együtt kipróbálni?
+Két görbe az idő függvényében: a hardver kádgörbéje (korai hibák, állandó szakasz, kopás miatti emelkedés) és a szoftveré, amelyen minden változtatás vagy függőségfrissítés új kiugrást okoz, a nyíl a „változás” feliratú pontokra mutat.
 
 </Callout>
 
-<Reveal title="Ellenőrizd a tesztszintet">
+### A szoftverminőség meghatározásának nehézségei
 
-Integrációs teszttel. Két együttműködő komponens közötti üzenetváltást ellenőrzünk. Egy komponens önálló szabálya komponensteszttel ellenőrizhető. Az elfogadási teszt azt vizsgálja, hogy a megoldás teljesíti-e az érintettekkel egyeztetett üzleti elfogadási feltételeket.
+A szoftver minőségét több okból nehéz egyértelműen meghatározni:
+
+- A szoftvernek nincs hagyományos módon mérhető, fizikai léte.
+- A minőség még egyazon termék esetén sem állandó: a hardver, a platform és a használati mód változik, a szoftvernek ehhez alkalmazkodnia kell.
+- A minőség függ az értékelő személyétől: a felhasználónak a használhatóság, az üzemeltetőnek a megbízhatóság, a fejlesztőnek a karbantarthatóság a fontos.
+- A minőség függ a szoftver típusától: a rövid válaszidő, a folyamatos rendelkezésre állás vagy a könnyű módosíthatóság nem minden szoftver esetén alapkövetelmény.
+
+Ezért a minőségi jellemzőket nem lehet általánosan rögzíteni. Minden szoftverre minőségi profilt kell kialakítani: mely jellemzők számítanak, milyen súllyal és milyen elvárt szinttel. A jó szoftver általános tulajdonságai a karbantarthatóság, a megbízhatóság és biztonság (dependability), a hatékonyság és az elfogadhatóság (használhatóság). A minőséget nem csak a kódolás és nem csak a tesztelés befolyásolja: minden folyamatlépés hat rá, és a tesztelés mellett hibamegelőzési technikák is kellenek. A minőségmodelleket és a minőségbiztosítást a menedzsment-témakör részletezi.
+
+### Szoftverkrízis és a szoftvertechnológia nézőpontjai
+
+Az 1968-as NATO-konferencián (jelentése 1969-ben jelent meg) „szoftverkrízisnek” nevezték a szoftverfejlesztési ambíciók és az elért eredmények közti növekvő szakadékot: a projektek késtek, túllépték a költségkeretet, a kész rendszerek megbízhatatlanok és nehezen karbantarthatók voltak. Erre válaszul született meg a szoftvertechnológia mint mérnöki szemlélet. A probléma ma sem megoldott: egy 2020-as becslés szerint a rossz minőségű szoftver éves költsége csak az Egyesült Államokban mintegy 2000 milliárd dollár. Egy mai kritikus rendszer 70–80%-a szoftver, a fontos szoftverkomponensek egymillió programsornál is nagyobbak, egy átlagos programozó pedig ezer kódsoronként 10–12 hibát vét.
+
+Ismert kudarcok: a Mars Climate Orbiter mértékegység-átváltási hiba miatt égett el (125 millió dolláros kár), a Knight Capital hibás frissítése után egy régi tesztkód kezdett kereskedni (440 millió dollár), a CrowdStrike 2024-es hibás meghajtófrissítése világszerte mintegy 8 millió Windows-gépet állított le. Sikerek is vannak: a Linux-kernel mintegy négyezer közreműködővel, évi nagyjából 80 ezer módosítással (commit) fejlődik, a CERN nagy hadronütköztetőjének szoftvere évi 25 petabájtnyi adatot és biztonságkritikus vezérlést kezel.
+
+A szoftverfejlesztést több nézőpontból kell vizsgálni: **technikai** (megvalósítás, tesztelés), **üzleti** (milyen értéket termel, kinek), **emberi** (a felhasználók igényei, a használat betanítása) és **szervezeti** (a csapat és a módszer kialakítása gyakran nagyobb hatású, mint a technikai problémák). Ezek mellé jogi, etikai és biztonsági szempontok is társulnak. Az alkalmazási terület a követelményeket és a fejlesztési folyamatot is meghatározza:
+
+| Terület | Jellemző | Következmény a folyamatra |
+| --- | --- | --- |
+| Webes és mobil, nagy skálájú szolgáltatás | kísérletezés, gyorsan változó igények, sok ezer szerver | gyors visszajelzés és alkalmazkodás, gyakori kiadás |
+| Állami és nagyvállalati egyedi szoftver | külső beszállító készíti | részletes specifikáció és szerződés |
+| Üzleti dobozos termék | változatos célcsoport a kisvállalattól a multiig | testreszabhatóság, tanácsadás |
+| Beágyazott rendszer | fizikai rész, hosszú életciklus, költségérzékenység | együttműködés más mérnöki területekkel |
+| Biztonságkritikus rendszer | emberélet és károkozás lehetősége | a helyes működés igazolása, szabványok, többszintű ellenőrzés |
+| Nyílt forráskódú szoftver | aszinkron, elosztott közösség | közösségi működés, a karbantartás költségének kezelése |
+
+## A szoftverfolyamat és alaptevékenységei
+
+A szoftverfolyamat (software process) tevékenységek strukturált halmaza, amely egy szoftvertermék előállításához vagy továbbfejlesztéséhez vezet. Minden folyamatleírásban visszatérnek ugyanazok az elemek:
+
+- **Lépések, fázisok**, mindegyik meghatározott kimenettel (munkatermékkel).
+- **Függőségek** a lépések között: időbeli sorrend, adatfüggés (melyik lépés melyik eredményére épül).
+- **Döntési pontok**: mikor van kész egy lépés, megfelel-e az eredmény a tervnek.
+- **Szerepkörök**: ki végzi, ki jogosult, ki felel és ki hagyja jóvá.
+
+A folyamatszemlélet a gyártásból ered: a Bell Laboratories minőségügyi módszereiből fejlődött ki Deming Plan–Do–Check–Act (tervezd meg, hajtsd végre, ellenőrizd, avatkozz be) ciklusa, amelynek visszacsatolási logikája az agilis fejlesztésben is felismerhető. Az első szoftverfejlesztési életciklus-módszertanok az 1970-es években jelentek meg.
+
+Négy alaptevékenység minden szoftverfolyamatban megtalálható. A modellek abban különböznek, hogy milyen sorrendben, milyen részletességgel és mekkora darabokra végzik el őket.
+
+| Alaptevékenység | Kérdés | Tipikus eredmény |
+| --- | --- | --- |
+| Specifikáció | Mit kell tudnia a rendszernek, milyen korlátok mellett? | követelménydokumentum, user story-k |
+| Tervezés és implementáció | Hogyan épül fel, és hogyan valósítjuk meg? | architektúra, részletes terv, kód, build |
+| Verifikáció és validáció | Megfelel-e a specifikációnak és a valódi igénynek? | tesztek és eredményeik, átvizsgálási jegyzőkönyv |
+| Evolúció | Hogyan követi a szoftver a változó igényeket? | új változatok, javítások |
+
+### Specifikáció
+
+A szoftverspecifikáció (követelménytervezés) azt határozza meg, milyen szolgáltatásokat kell nyújtania a rendszernek, és milyen megszorítások mellett. Lépései: megvalósíthatósági tanulmány (megéri-e, kivitelezhető-e), a követelmények feltárása és elemzése (interjú, megfigyelés, meglévő rendszer vizsgálata, prototípus), a követelmények dokumentálása (felhasználói és rendszerkövetelmények), végül a követelmények validálása (valósághűek, konzisztensek, teljesek-e). Az itt elkövetett hibák a legdrágábbak, mert minden későbbi lépés rájuk épül. A módszereket a követelménykezelés témaköre részletezi.
+
+### Tervezés és implementáció
+
+A tervezés a specifikációt végrehajtható rendszerszerkezetté alakítja: architekturális tervezés (alrendszerek és kapcsolataik), interfésztervezés, komponenstervezés, adatszerkezet- és adatbázis-tervezés, algoritmustervezés. Az implementáció ennek megvalósítása. Az implementáció nem azonos a kódolással: része a fordítás és a build, az egységtesztelés, a hibakeresés (debugging), a konfiguráció és a dokumentálás is. A fejlesztő saját környezetében a kódolás → fordítás és build → tesztelés → hibakeresés → dokumentálás ciklust addig ismétli, amíg a feladat el nem készül (tesztvezérelt fejlesztésnél a sorrend megfordul).
+
+### Verifikáció és validáció
+
+A verifikáció azt ellenőrzi, hogy a rendszer megfelel-e a specifikációjának („jól építjük-e a terméket?”). A validáció azt, hogy a megrendelő valódi igényeit elégíti-e ki („a jó terméket építjük-e?”). A tesztelés jellemző szintjei a komponens- (egység-) tesztelés, az integrációs és rendszertesztelés, végül az átvételi (elfogadási) tesztelés valós felhasználói adatokkal. A futtatás nélküli, statikus technikák (átvizsgálás, statikus elemzés) már a tervek és a kód elkészültekor alkalmazhatók. A részleteket a tesztelés témaköre tárgyalja.
+
+### Evolúció
+
+A szoftver az üzembe helyezés után is változik: hibákat javítanak, az üzleti környezet és a jogszabályok változnak, új platformra kell átállni, új funkció kell. A fejlesztés és a karbantartás határa elmosódik, a szoftver evolúciója folyamatos tevékenység, és a teljes élettartam költségének jelentős része erre jut. Ha a kódot menet közben nem tartják karban, technikai adósság (technical debt) halmozódik fel: a most elmaradt munka későbbi, kamatos ára, amely minden új funkciót drágábbá tesz.
+
+### A fejlesztői munkafolyamat
+
+A DevOps-szemlélet (fejlesztés és üzemeltetés összekapcsolása) végtelenített hurokként ábrázolja a fejlesztés lépéseit: tervezés (plan), kódolás (code), build, tesztelés (test), kiadás (release), telepítés (deploy), üzemeltetés (operate), mérés (measure). Ezek a lépések szinte minden módszertanban megtalálhatók. A különbség a fókuszban, a lépések részletességében és abban van, hogy mekkora feladatra futtatjuk végig a ciklust.
+
+<Callout kind="figure" title="Ábra helye: a szoftverfejlesztés tipikus lépései (DevOps-hurok)">
+
+Fekvő nyolcas alakú hurok: a bal félkörön plan, code, build, test, a középső kereszteződésen release, a jobb félkörön deploy, operate, measure, a nyilak körbe, a measure-től vissza a plan felé mutatnak.
+
+</Callout>
+
+Egy funkció útja tipikusan a következő:
+
+| Lépés | Tartalom | Segítő gyakorlat |
+| --- | --- | --- |
+| Bemenet | issue, story vagy ticket (agilis, nyílt forrású környezet), illetve formális modulspecifikáció (kritikus környezet) | issuekezelő (GitHub, Jira) |
+| Átvizsgálás | megvalósítható, ellentmondásmentes, teljes, tesztelhető-e a leírás | felülvizsgálat (review) |
+| Részletes terv | allépések, pszeudokód, szükség esetén UML-modell | modellezés |
+| Kód elkészítése | saját ágon (branch), kódolási irányelvek szerint, egységtesztekkel | statikus elemzés, páros programozás, TDD |
+| Integráció | pull request, automatikus build és teszt, kódátvizsgálás | verziókezelő, folyamatos integráció |
+| Kiadás | egy konfigurációs elem meghatározott, egyedi azonosítójú változata, amelyet adott célra elérhetővé teszünk (bináris, konfiguráció, adatbázis-séma) | szemantikus verziózás |
+| Telepítés | kézi útmutató, telepítőcsomag vagy infrastruktúra kódként | folyamatos kiszállítás, feature flag |
+| Üzemeltetés | megfigyelés (hardver-, szoftver- és üzleti metrikák), riasztás | monitorozás, a fejlesztőcsapat felel az üzemeltetésért |
+
+A hibajavítás hasonló utat jár be. A hibajelentés (bug report) alapján a hibát először reprodukáljuk, majd lokalizáljuk (hibakereséssel, naplók vizsgálatával, a hibás eset leszűkítésével), kijavítjuk, végül ellenőrizzük, hogy a javítás megoldotta-e az eredeti hibát, és nem rontott-e el korábban működő funkciót. A folyamatos kiszállítás (continuous delivery) elve: a szoftvert úgy kell építeni, hogy bármikor éles üzembe állítható állapotban legyen.
+
+<Callout kind="figure" title="Ábra helye: egy funkció útja az issue-tól az éles környezetig">
+
+Balról jobbra folyamat: fejlesztő (terv, kódolási szabályok, statikus analízis, egységteszt) → verziókezelő → folytonos integrációs kiszolgáló → felülvizsgáló → rendszer- és E2E teszt → éles környezet → felügyelet, a felügyelettől szaggatott visszacsatoló nyíl a fejlesztőhöz.
+
+</Callout>
+
+<ExamExample title="Tevékenységek besorolása">
+
+Melyik alaptevékenységhez tartozik? (a) Megvalósíthatósági tanulmány. (b) Átvételi teszt a megrendelő adataival. (c) Egy könyvtárfrissítés miatti átállás új keretrendszer-verzióra. (d) A build konfigurálása és az egységtesztek megírása.
+
+<Reveal title="Megoldás">
+
+(a) Specifikáció: a követelménytervezés első lépése. (b) Verifikáció és validáció: az átvételi teszt a validáció része, a valódi igényt ellenőrzi. (c) Evolúció: a környezet változásához igazítjuk a meglévő szoftvert. (d) Tervezés és implementáció: az implementáció a kódoláson túl a buildet és az egységtesztelést is magában foglalja.
 
 </Reveal>
 
-## Burndown és a hátralévő munka
+</ExamExample>
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+## Folyamatmodellek áttekintése
 
-<Term name="Burndown diagram" variant="highlight">Burndown diagram</Term>. Ha a vonal emelkedik, külön számold a befejezett munkát, az új tételeket és az újrabecslést. A nettó eltérésből önmagában nem következik az ok.
+A folyamatmodell (software process model) a szoftverfolyamat egyszerűsített, absztrakt leírása egy adott nézőpontból. Sosem a teljes valóságot tükrözi, csak annak az érdekelt felek számára fontos részét. Életciklus-modellnek (software development lifecycle model) azt a modellt nevezzük, amely a szoftver tervezését, megvalósítását és működtetését írja le módszeresen: kinek, mikor, mit kell csinálnia. Az ISO/IEC/IEEE 12207 szabvány a szoftveréletciklus folyamatait (köztük a támogató folyamatokat, például a konfigurációmenedzsmentet és a mérést) sorolja fel, de semmilyen konkrét életciklus-modellt nem ír elő: sem szekvenciálisat, sem iteratívat, sem agilisat. A szervezet maga választ modellt, és arra képezi le a szabvány folyamatait.
+
+| Család | Lényeg | Példa |
+| --- | --- | --- |
+| Szekvenciális (tervvezérelt) | a fázisok időben egymás után következnek, mindegyik az előző eredményére épül | vízesésmodell, V-modell |
+| Evolúciós | gyors kezdeti változat, amely a visszajelzések alapján fejlődik | feltáró fejlesztés, prototípus-készítés |
+| Újrafelhasználás-orientált | a rendszert meglévő komponensekből építjük | komponensalapú fejlesztés |
+| Iteratív és inkrementális | ismétlődő ciklusok, részenkénti szállítás | inkrementális szállítás, RUP |
+| Kockázatvezérelt | minden kör a legnagyobb kockázat csökkentésével kezdődik | spirálmodell |
+| Agilis | rövid iterációk, működő szoftver, a változás elfogadása | XP, Scrum, Kanban |
+
+Egy modell akkor szekvenciális, ha minden fázis az előző fázis eredményeire épül, és a fázisok időben egymás után következnek. Ha a követelménykezelés, a tervezés, a kódolás és a tesztelés időben átlapolódhat, a modell már nem szekvenciális. Tervvezérelt (plan-driven) folyamatban minden tevékenységet előre megterveznek, és az előrehaladást a tervhez mérik. Itt az iteráció a fázisokon belül zajlik, a fázisok között formális dokumentumok adják át az eredményt. Agilis folyamatban a tervezés inkrementális, az iteráció a tevékenységeken át fut: a specifikáció, a tervezés és a megvalósítás együtt készül. A gyakorlati folyamatok többsége a kettő keveréke.
+
+## Vízesésmodell
+
+A vízesésmodell (waterfall model) az első jól definiált szoftveréletciklus-modell, W. W. Royce 1970-es cikkéből ered. A fázisok egymás után következnek, mindegyik dokumentált kimenete a következő bemenete. A következő fázis elvben csak akkor indul, ha az előzőt jóváhagyták.
+
+| Fázis | Tevékenység | Kimenet |
+| --- | --- | --- |
+| Követelmények, specifikáció | a rendszerre vonatkozó követelmények megfogalmazása | követelményspecifikáció |
+| Tervezés | hardver- és szoftverszintű követelmények, rendszerarchitektúra, elvárt viselkedés | rendszerterv |
+| Implementáció | az elemi egységek (unit) fejlesztése és tesztelése | implementáció és egységteszt |
+| Integráció és tesztelés | az elemek integrációja, integrációs és rendszerteszt | integrált, tesztelt rendszer |
+| Telepítés, konfiguráció | telepítés, paraméterezés, konfiguráció | működő rendszer |
+| Karbantartás | működtetés, hibajavítás | javított változatok |
+
+A gyakorlatban a fázisok között visszacsatolások vannak: ha tesztelés közben tervezési hiba derül ki, vissza kell lépni, és a módosítást az érintett dokumentumokon is végig kell vezetni.
+
+<Callout kind="figure" title="Ábra helye: a vízesésmodell fázisai és kimenetei">
+
+Lépcsőzetesen lefelé haladó hat doboz (követelmények, tervezés, implementáció, integráció és tesztelés, telepítés, karbantartás), mindegyik mellett a kimenet neve, a dobozok közt lefelé mutató nyilak és felfelé mutató, szaggatott visszacsatoló nyilak.
 
 </Callout>
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-burndown">
+**Előnyök**: egyszerű, tiszta szerkezet; jól definiált információáramlás a fázisok között; minden fázis végén dokumentum, ezért a folyamat látható, mérföldkövekkel jól tervezhető, és illeszkedik más mérnöki folyamatokhoz és a formális jóváhagyáshoz.
 
-A vízszintes tengelyen a napok, a függőlegesen a pillanatnyilag hátralévő munka becslése szerepel. A mérés mértékegysége lehet például pont vagy óra. A célvonal egy egyszerű referencia. A tényleges vonal összetett becslésektől, új munkától és elkészült tételektől függ. A Scrum Guide a burndownt a követés egyik használható gyakorlataként említi.
+**Hátrányok**: a projekt merev felosztása miatt a változások kezelése nehézkes; a felhasználó későn látja az eredményt; az integrációs problémák is későn derülnek ki. Ha egy követelmény a használatba vétel után bizonyul rossznak, a javítás az összes fázison átgyűrűzik. A diasor egy valós példája: egy funkció követelménye többször átfogalmazódott („legyen szerkeszthető”, „legyen előre elkészítve, de szerkeszthető”, „legyen szerkeszthető, de a rendszeren kívül”), a konzisztencia, a szerepkörök és a karbantarthatóság kérdései csak menet közben merültek fel, a kész funkciót végül senki nem használta.
 
-**Példa.** Egy 4 napos sprint 16 ponttal indul. Az első nap 4 pontnyi munka kész, a második nap 2 pont kész, de 5 pontnyi új munka kerül be. A harmadik és negyedik napon 7, illetve 8 pont kész.
+A hibák költsége a felfedezés idejével meredeken nő. Egy elterjedt becslés szerint a követelményfázisban okozott hiba kárához képest a tervezésben háromszoros, a kódolásban hétszeres, a tesztelésben tizenötszörös, üzembe helyezés és karbantartás közben harminc–százszoros a költség. A hibajavítás relatív költségére hasonló arány adódik: tervezésben 1, implementációban 6,5, tesztelésben 15, karbantartásban 100.
+
+<Callout kind="figure" title="Ábra helye: a hibák költsége a felfedezés fázisa szerint">
+
+Két oszlopdiagram egymás mellett: bal oldalon a hiba okozta kár (követelmények 1×, tervezés 3×, kódolás 7×, tesztelés 15×, telepítés és karbantartás 30–100×), jobb oldalon a hibajavítás költsége (tervezés 1, implementáció 6,5, tesztelés 15, karbantartás 100).
+
+</Callout>
+
+**Mikor jó a vízesés?** Ha a projekt kicsi, a technológia ismert, és a követelmények ismertek és stabilak: ilyenkor a sok iteráció aránytalanul sokba kerülne. Szerződéses, több helyszínen fejlesztett nagy rendszertechnikai projektekben is használják, ahol a tervezhetőség és a dokumentált jóváhagyás fontosabb a rugalmasságnál. A hátrányokra két irányból adható válasz: módszeres visszaméréssel (minden fázis eredményének ellenőrzése, ami költség- és időtöbbletet jelent, de jobb minőséget és kiszámíthatóságot ad; ez a V-modell iránya), illetve a módosítás és visszalépés beépítésével (iteratív módszerek).
+
+## V-modell
+
+A V-modell kritikus rendszerek fejlesztésére kialakított szekvenciális modell. Kritikus rendszer az, amelynek hibás működése súlyos következménnyel jár:
+
+- **biztonságkritikus (safety-critical)** rendszer hibája katasztrófát, emberéletben vagy a környezetben okozott kárt idézhet elő (repülésirányítás, vasúti biztosítóberendezés);
+- **missziókritikus (mission-critical)** rendszer egy szervezet létezése szempontjából kritikus;
+- **üzletmenet-kritikus (business-critical)** rendszer a normál üzletmenet fenntartásához szükséges (például banki számlavezető rendszer).
+
+Ilyen fejlesztésben kiemelt a nyomonkövethetőség (traceability): minden követelménytől a kódig és a tesztig követhető legyen, melyik elem melyik követelményből származik. A fejlesztésre iparági szabványok vonatkoznak (például a repülésben a DO-178C, a közúti járműveknél az ISO 26262), és a terméket gyakran független külső fél ellenőrzi és tanúsítja. A követelmények cseréjére szabványos formátum (OMG ReqIF) és követelménykezelő eszközök (IBM DOORS, Eclipse RMF) szolgálnak.
+
+A V bal szára a dekompozíció és tervezés, alja a modulok megvalósítása, jobb szára az integráció és ellenőrzés. A lényeg a szintpárok: minden tervezési szinten az adott szint ellenőrzését is megtervezzük, és a jobb szár azonos magasságú lépése ezt hajtja végre.
+
+| Bal szár (fejlesztés) | Ezen a szinten tervezett ellenőrzés | Jobb szár (végrehajtott ellenőrzés) |
+| --- | --- | --- |
+| Követelmények elemzése | rendszervalidáció tervezése | rendszerszintű jóváhagyás (validáció, átvétel) |
+| Rendszerspecifikáció | rendszerteszt tervezése | rendszerszintű ellenőrzés (rendszerteszt) |
+| Architektúratervezés | integrációs teszt tervezése | rendszerintegráció és integrációs teszt |
+| Modultervezés | modulteszt tervezése | modulellenőrzés (modulteszt) |
+| Modul megvalósítása (a V csúcsa) | | |
+
+A V-modell után az üzemeltetés és karbantartás következik (monitorozás, hibatűrés). A rendszer validálása a fejlesztési életciklus végére kerül, de a validációs teszteket már a követelményelemzéskor megtervezik. A V-modell szekvenciális modell, nem a vízesésből kialakított iteratív modell, és nem is érettségi modell: a fázisok egymásra épülnek, és az elkészült termékeket folyamatosan finomítják (a követelményleírásból készül a specifikáció, abból az architektúra). Egy tanúsított fejlesztés évekig tart, a résztvevők köre közben változik, a független ellenőrzés eltéréseket („review identified discrepancy”) rögzít, amelyeket a megfelelő fázisig visszavezetve kell javítani.
+
+<Callout kind="figure" title="Ábra helye: a V-modell szintpárjai">
+
+V alakú ábra: a bal száron fentről lefelé követelményelemzés, specifikáció, architektúratervezés, modultervezés, alul modulmegvalósítás, a jobb száron alulról felfelé modulellenőrzés, rendszerintegráció, rendszerszintű ellenőrzés, rendszerszintű jóváhagyás; vízszintes szaggatott nyilak kötik össze az azonos szintű párokat „tesztterv” felirattal.
+
+</Callout>
+
+<ExamExample title="Melyik tesztszint tartozik az interfész-szerződéshez?">
+
+Egy foglalási szolgáltatás és a tároló komponens közötti interfész szerződését az architektúratervezéskor rögzítik. A V-modell szerint melyik tesztszinten és mikor tervezik meg a hozzá tartozó ellenőrzést?
+
+<Reveal title="Megoldás">
+
+Integrációs teszttel, amelyet már az architektúratervezés során megterveznek, és a rendszerintegrációkor hajtanak végre. Két együttműködő komponens közötti üzenetváltást ellenőrzünk. Egy komponens önálló szabálya a modultervezés párjához, a modulteszthez tartozik. Az elfogadási (validációs) teszt azt vizsgálja, teljesíti-e a megoldás az érintettekkel egyeztetett üzleti elfogadási feltételeket.
+
+</Reveal>
+
+</ExamExample>
+
+## Evolúciós fejlesztés és prototípus
+
+Az evolúciós fejlesztés (evolutionary development) gyorsan elkészít egy kezdeti változatot, megmutatja a felhasználóknak, és a visszajelzések alapján több változaton át finomítja, amíg megfelelő rendszer nem lesz. A specifikáció, a fejlesztés és a validáció nem egymás után, hanem párhuzamosan, gyors visszacsatolással zajlik. Két fajtája van:
+
+- **Feltáró fejlesztés (exploratory development)**: a fejlesztők a megrendelővel együtt tárják fel a követelményeket, és a végleges rendszer a kezdeti változatból fejlődik ki. A jól megértett követelményekkel kezdenek, és a megrendelő javaslatára adnak hozzá új funkciókat.
+- **Eldobható prototípus-készítés (throw-away prototyping)**: a cél a követelmények megértése. A rosszul megértett követelményekkel kísérleteznek, a tanulságból jobb specifikáció készül, a prototípust pedig eldobják.
+
+Az evolúciós fejlesztés (gyors prototípus-készítés, rapid prototyping) előnye, hogy a felhasználói visszajelzések viszonylag korán megjelennek, és a specifikáció fokozatosan fejlődhet. Hátránya, hogy a folyamat nem látható: nincsenek rendszeres, mérhető kimenetek, és a minden változathoz készülő dokumentáció nem gazdaságos. A rendszer szerkezete a folyamatos változtatásoktól romlik, a karbantartás egyre drágább, és a módszer gyakorlott fejlesztőket kíván. Kis és közepes méretű interaktív rendszerekhez, nagy rendszerek egyes részeihez (például a felhasználói felülethez) és rövid élettartamú rendszerekhez illik.
+
+<Callout kind="figure" title="Ábra helye: az evolúciós fejlesztés párhuzamos tevékenységei">
+
+Bal oldalon „körvonalas leírás” doboz, ebből három párhuzamos, egymással kétirányú nyilakkal összekötött tevékenység (specifikáció, fejlesztés, validáció), jobbra mindegyikből egy-egy kimenet: kezdeti változat, köztes változatok, végleges változat.
+
+</Callout>
+
+A prototípus a rendszer kezdeti változata, amely koncepciók bemutatására, tervezési lehetőségek kipróbálására és a probléma megismerésére szolgál. A követelménytervezésben a követelmények feltárását és validálását segíti, a tervezésben megoldási változatok (például felhasználói felület) kipróbálását, a tesztelésben pedig a kész rendszerrel azonos bemeneten futtatható összehasonlító alapként is szolgálhat. Formája az ábrától és a képernyőtervtől (mock-up) a végrehajtható modellen át egy csak a „boldog utat” (happy path) kezelő programig terjedhet. A nagy nyelvi modellek a prototípus költségét drasztikusan csökkentik: hetek helyett órák vagy napok alatt készülhet eldobható prototípus, akár nem informatikus érintett által is.
+
+A prototípus-készítés folyamata négy lépés. Először rögzítik a prototípus célját (milyen kérdést kell eldöntenie), majd meghatározzák a funkcionalitását (mi marad ki belőle szándékosan, például a hibakezelés). Ezután elkészítik, végül az érintettekkel kiértékelik. A kimenetek: prototípus-terv, körvonalas definíció, végrehajtható prototípus, értékelő jelentés. A prototípus előnyei: jobb használhatóság, a valódi igényekhez közelebb álló rendszer, jobb tervminőség és kisebb fejlesztési ráfordítás.
+
+<Callout kind="figure" title="Ábra helye: a prototípus-készítés folyamata">
+
+Négy egymás utáni doboz balról jobbra (célok rögzítése, funkcionalitás meghatározása, prototípus fejlesztése, prototípus kiértékelése), alattuk a megfelelő kimenetek (prototípus-terv, körvonalas definíció, végrehajtható prototípus, értékelő jelentés).
+
+</Callout>
+
+A prototípus nem termék. Az eldobható prototípust nem szabad termékként átadni: nem hangolható a nem funkcionális követelményekre (teljesítmény, biztonság, megbízhatóság), nincs dokumentálva, a gyors változtatásoktól leromlott a szerkezete, és lazább minőségi szabványokkal készült. Hiányzik belőle a hibakezelés, a skálázódás és az integráció. Erről az érintetteket is meg kell győzni, mert egy jól kinéző prototípus késznek tűnik.
+
+| Szempont | Eldobható prototípus | Evolúciós (feltáró) prototípus |
+| --- | --- | --- |
+| Cél | a követelmények tisztázása | működő rendszer átadása |
+| Kiindulás | a legkevésbé értett követelmények | a legjobban értett követelmények |
+| Sorsa | a tanulság után eldobják, az éles rendszer külön készül | továbbfejlesztik végleges rendszerré |
+| Minőségi elvárás | alacsony, a gyorsaság a fontos | a termékre vonatkozó elvárások fokozatosan |
+
+### Gyors alkalmazásfejlesztés
+
+A gyors alkalmazásfejlesztés (rapid application development, RAD) üzleti adatfeldolgozó alkalmazások gyors elkészítésére szolgáló eszközök és technikák összefoglaló neve. Jellemző eszközei: adatbázis-programozási nyelv, felület- és űrlapgenerátor, jelentésgenerátor, kapcsolat irodai alkalmazásokkal (például táblázatkezelővel), vizuális programozási környezet, amelyben előre elkészített elemekből „összekattintható” az alkalmazás. Ide tartozik a kész kereskedelmi szoftverek (COTS) összekapcsolása is. Mai megfelelői az alacsony kódú (low-code) platformok. Előnye a nagyon rövid átfutás és a korai felhasználói visszajelzés, hátránya a kötődés az eszközhöz, a gyengébb teljesítmény és szerkezet, a nehezebb karbantartás.
+
+## Újrafelhasználás-orientált fejlesztés
+
+A komponensalapú szoftverfejlesztés (component-based software engineering, CBSE) azt feltételezi, hogy a rendszer jelentős része meglévő, újrafelhasználható komponensekből állítható össze. Ezek lehetnek kész kereskedelmi termékek (COTS), nyílt forrású könyvtárak és keretrendszerek, a szervezet korábbi komponensei vagy külső szolgáltatások. A követelményspecifikáció és a validáció megegyezik más modellekével, a közbülső lépések eltérnek:
+
+1. **Komponenselemzés**: a specifikáció alapján olyan komponenseket keresnek, amelyek a követelmények egy részét megvalósítják.
+2. **A követelmények módosítása**: a követelményeket a talált komponensekhez igazítják. Ha ez nem lehetséges, új keresés vagy más megoldás következik.
+3. **Rendszertervezés újrafelhasználással**: a keretrendszert a felhasznált komponensekhez tervezik, a hiányzó részeket megtervezik.
+4. **Fejlesztés és integráció**: a hiányzó részeket elkészítik, a komponenseket integrálják.
+5. **Rendszervalidáció**.
+
+Előnye, hogy kevesebb szoftvert kell fejleszteni, ezért csökken a költség és a kockázat, és gyorsabb a szállítás. Hátránya, hogy a követelmények terén kompromisszum kell, így a rendszer nem feltétlenül pontosan azt tudja, amit a felhasználó szeretne. A komponensek továbbfejlesztése sincs a fejlesztő kezében: verzióváltás, megszűnő támogatás vagy egy függőségben felfedezett sebezhetőség a saját rendszert is érinti. A build eszközök központi függőségkezelése (csoport, termék és verzió szerinti azonosítás, tranzitív függőségek) ennek a modellnek a napi gyakorlata.
+
+<Callout kind="figure" title="Ábra helye: a komponensalapú fejlesztés lépései">
+
+Hat doboz balról jobbra nyilakkal: követelményspecifikáció, komponenselemzés, követelmények módosítása, rendszertervezés újrafelhasználással, fejlesztés és integráció, rendszervalidáció; a komponenselemzés alatt egy „komponenstár” henger, amelyből nyíl mutat felfelé.
+
+</Callout>
+
+## Iteratív és inkrementális fejlesztés
+
+Nagy rendszereknél a követelmények változása elkerülhetetlen, ezért a folyamat egyes részeit ismételni kell. Ezt két, gyakran összekevert elv kezeli.
+
+Az **inkrementális fejlesztés (incremental development)** a rendszert részekre, inkrementumokra bontva fejleszti és szállítja. Minden inkrementum a kívánt funkcionalitás egy használható részét adja. A felhasználói követelményeket prioritás szerint rangsorolják, a legfontosabbak kerülnek a korai inkrementumokba. Egy inkrementum fejlesztésének megkezdésekor annak követelményei befagynak, a későbbi inkrementumokéi még változhatnak. Az egyes inkrementumokon belül tulajdonképpen egy-egy „kis vízesést” hajtanak végre. A lépések: a követelmények körvonalazása → a követelmények inkrementumokhoz rendelése → a rendszerarchitektúra megtervezése → egy inkrementum fejlesztése, validálása, integrálása → a rendszer validálása, majd ha a rendszer nem teljes, a következő inkrementum.
+
+Az inkrementális szállítás előnyei: a megrendelő korán kap értéket, a korai inkrementumok prototípusként segítik a későbbi követelmények pontosítását, kisebb a teljes kudarc kockázata, és a legfontosabb szolgáltatások kapják a legtöbb tesztelést, mert minden későbbi inkrementummal újra futnak. Problémái: az inkrementumoknak viszonylag kicsinek kell lenniük, a több inkrementum által használt közös alapszolgáltatásokat nehéz korán azonosítani, és nehéz szerződést kötni, mert a teljes specifikáció az elején nem áll rendelkezésre.
+
+<Callout kind="figure" title="Ábra helye: az inkrementális szállítás folyamata">
+
+Felül egy sorban: követelmények körvonalazása → inkrementumokhoz rendelés → architektúratervezés; alatta ciklus: inkrementum fejlesztése → validálása → integrálása → rendszer validálása, egy „kész?” rombusszal, amelynek „nem” ága visszamutat a fejlesztéshez, „igen” ága a végleges rendszerhez.
+
+</Callout>
+
+Az **iteratív fejlesztés (iterative development)** ugyanazt a terméket vagy részt ismételt ciklusokban dolgozza át. Minden iterációban lefut a tervezés–megvalósítás–ellenőrzés kör, és a visszajelzés alapján a meglévő megoldást javítják, pontosítják. Az iteráció időbeli ütem, a célja a tanulás és a finomítás.
+
+| Szempont | Iteratív | Inkrementális |
+| --- | --- | --- |
+| Mi ismétlődik vagy nő? | ugyanazt a részt dolgozzuk át újra | a termék új, kész részekkel bővül |
+| Egy kör eredménye | a meglévő megoldás jobb változata | egy újabb használható funkcióegység |
+| Mit kezel? | a bizonytalanságot, a rossz első megoldást | a korai értékszállítást, a projekt felosztását |
+| Hasonlat | egy kép egészét felvázoljuk, majd rétegenként kidolgozzuk | a kép egyik sarkát készre festjük, majd a következőt |
+
+A kettő nem zárja ki egymást, a modern módszerek többsége egyszerre iteratív és inkrementális. Egy Scrum-sprint időben iteráció, eredménye pedig egy inkrementum. Példa: egy eszközkölcsönző alkalmazásban a keresés, majd a foglalás, majd a lemondás egymásra épülő inkrementumok. Ha a már működő keresés rangsorolását a felhasználói visszajelzések alapján többször finomítjuk, az iteráció. Gyakori tévedés az iteráció ütemét (például kéthetente) összetéveszteni az inkrementum tartalmával (mi új a termékben).
+
+<Callout kind="figure" title="Ábra helye: iteráció és inkrementum összevetése">
+
+Két sáv egymás alatt: felül az inkrementális sáv, ahol három egyre nagyobb, egymásra épülő blokk (keresés; keresés + foglalás; keresés + foglalás + lemondás), alul az iteratív sáv, ahol ugyanannak a keresőképernyőnek három egyre kidolgozottabb változata látható, köztük „visszajelzés” feliratú környilak.
+
+</Callout>
+
+<ExamExample title="Iteráció vagy inkrementum?">
+
+A foglalás funkció működik, de zajos helyszínen a sikeres foglalás visszajelzése nehezen észlelhető, ezért átdolgozzák. Iteráció vagy inkrementum ez? És ha ugyanebben a ciklusban a lemondás funkciót is hozzáadják?
+
+<Reveal title="Megoldás">
+
+A visszajelzés átdolgozása iteráció: egy meglévő képesség kialakítása, minősége változik. A lemondás hozzáadása inkrementum: új, használható képesség kerül a termékbe. A kettő egy cikluson belül is előfordulhat, ezért mondjuk a legtöbb agilis módszert egyszerre iteratívnak és inkrementálisnak.
+
+</Reveal>
+
+</ExamExample>
+
+## Spirálmodell
+
+A spirálmodellt (spiral model) Barry Boehm javasolta 1988-ban. A folyamatot nem tevékenységek sorozataként, hanem spirálként ábrázolja, amelynek minden köre a folyamat egy fázisa. A legbelső kör például a megvalósíthatóságot vizsgálhatja, a következő a követelményeket, a következő a rendszertervet. A körök száma és tartalma nem rögzített, a projekt igényei alakítják. A spirál sugara az addig felhalmozott költséget jelképezi. Minden kör négy szektoron halad át:
+
+| Szektor | Tartalom |
+| --- | --- |
+| 1. Célok meghatározása | a fázis céljai, a termékre és a folyamatra vonatkozó megszorítások, alternatív megoldások; a kockázatok azonosítása, részletes terv |
+| 2. Kockázatbecslés és -csökkentés | minden azonosított kockázat elemzése és csökkentése, például prototípussal, szimulációval, méréssel |
+| 3. Fejlesztés és validálás | a maradó kockázatok alapján választott fejlesztési modell szerinti munka |
+| 4. Tervezés | a projekt átvizsgálása, döntés a folytatásról, a következő kör megtervezése |
+
+A modell kockázatvezérelt: a legfontosabb különbség a többi modellhez képest a kockázatok kifejezett kezelése. A kockázat az, ami elronthatja a projektet, ezért minden kör elején megnevezik és csökkentik. A harmadik szektorban választott módszer is ettől függ: ha a felhasználói felület a fő kockázat, evolúciós prototípus; ha a biztonság, formális specifikáció és átalakítás; ha az integráció, vízesésszerű lépés a jó választás. A spirálmodell így metamodell, amely a többi modellt magába foglalhatja. Előnye, hogy a kockázatokat korán kezeli, és rugalmasan igazodik. Hátránya, hogy kockázatelemzési szakértelmet kíván, menedzselése bonyolult, szerződésben nehezen rögzíthető, kis projektnél pedig aránytalan a ráfordítás.
+
+Példa: egy eszközkölcsönző rendszerhez külső kártyaolvasót kell illeszteni, amelynek kompatibilitása bizonytalan. Az első kör célja az olvasó felmérése, a kockázatcsökkentés egy integrációs prototípus mérhető sikerfeltétellel (például húsz mintakártyából mindet kétszer egymás után felismeri). A kör végén a mérés alapján döntenek a folytatásról vagy más eszköz választásáról, és csak ezután következik a foglalási logika fejlesztése.
+
+<Callout kind="figure" title="Ábra helye: a spirálmodell négy szektora">
+
+Koordináta-rendszer négy negyeddel (balra fent célok meghatározása, jobbra fent kockázatbecslés és -csökkentés, jobbra lent fejlesztés és validálás, balra lent a következő kör tervezése), a középpontból kifelé tekeredő spirál, a jobb felső negyedben körönként egy-egy „prototípus” címke, a spirál vízszintes tengelyen áthaladó pontjainál „átvizsgálás” felirat.
+
+</Callout>
+
+## Rational Unified Process (RUP)
+
+A Rational Unified Process (RUP) a Rational cég által kidolgozott, az UML-hez kapcsolódó (Jacobson, Booch és Rumbaugh nevéhez fűződő Unified Processre épülő) folyamatmodell. Hibrid modell: a vízesés, az evolúciós és az inkrementális modell elemeit egyesíti, támogatja a prototípus-készítést és az inkrementális szállítást. Használatieset-vezérelt, architektúraközpontú, iteratív és inkrementális. Három nézőpontból írja le a folyamatot: a **dinamikus nézet** a fázisokat mutatja időben, a **statikus nézet** a munkafolyamatokat (tevékenységeket), a **gyakorlati nézet** a javasolt jó gyakorlatokat.
+
+A négy fázis üzleti, nem technikai szempontból tagolja a projektet, mindegyik egy mérföldkővel zárul:
+
+| Fázis | Cél | Mérföldkő a fázis végén |
+| --- | --- | --- |
+| Kezdés, előkészítés (inception) | üzleti eset (business case) a rendszerre; a külső szereplők (aktorok) és kapcsolataik azonosítása, hatókör; döntés, megéri-e folytatni | életciklus-célok (lifecycle objectives) |
+| Kidolgozás (elaboration) | a problématerület megértése, az architektúra kerete, a fő kockázatok azonosítása és kezelése, projektterv; a használatieset-modell nagy része elkészül | életciklus-architektúra (lifecycle architecture) |
+| Megvalósítás, létrehozás (construction) | rendszertervezés, programozás és tesztelés; a rendszer részeit párhuzamosan fejlesztik és integrálják | kezdeti működőképesség (initial operational capability) |
+| Átadás (transition) | a rendszer átvitele a fejlesztői közösségből a felhasználói környezetbe: telepítés, bétateszt, oktatás | termékkiadás (product release) |
+
+A RUP nem szekvenciális. Kétféle iterációt támogat: egy fázison belül több iteráció futhat (mindegyik egy-egy belső kiadással zárul), és a teljes fázissor is ismételhető inkrementálisan. A munkafolyamatok nem egy-egy fázishoz kötődnek, hanem minden fázisban jelen vannak, csak eltérő intenzitással: a követelmények a kezdésben és a kidolgozásban, az implementáció a megvalósításban, a telepítés az átadásban csúcsosodik ki.
+
+| Munkafolyamat | Tartalom |
+| --- | --- |
+| Üzleti modellezés | az üzleti folyamatok modellezése üzleti használati esetekkel |
+| Követelmények | aktorok azonosítása, használati esetek kidolgozása |
+| Elemzés és tervezés | tervmodell készítése (architektúra-, komponens-, objektum- és szekvenciamodellek) |
+| Implementáció | a komponensek megvalósítása és alrendszerekbe szervezése, részben modellekből generálva |
+| Tesztelés | iteratív, a megvalósítással párhuzamos tesztelés, a végén rendszerteszt |
+| Telepítés | termékkiadás, terjesztés, telepítés a felhasználói környezetben |
+| Konfiguráció- és változáskezelés (támogató) | a rendszer változásainak kezelése |
+| Projektmenedzsment (támogató) | a fejlesztés tervezése és irányítása |
+| Környezet (támogató) | a fejlesztőcsapat eszközeinek biztosítása |
+
+Az első hat alapvető (mérnöki), az utolsó három támogató munkafolyamat. A RUP tehát projektirányítási eljárásokat is tartalmaz. Hat jó gyakorlatot ajánl: (1) iteratív fejlesztés, az inkrementumokat az ügyfél prioritásai szerint tervezve; (2) a követelmények kezelése, azaz dokumentálásuk és változásaik követése; (3) komponensalapú architektúra; (4) vizuális modellezés UML-lel; (5) a szoftverminőség ellenőrzése; (6) a változások ellenőrzött kezelése konfigurációmenedzsmenttel.
+
+A RUP nem agilis módszertan: sok előírt munkaterméket, szerepet és dokumentumot használ, ezért „nehézsúlyúnak” tekintik. Rugalmasan testre szabható, de elveiben tervvezérelt maradt. A követelményeket sem kizárólag a felhasználók fogalmazhatják meg: a funkcionális követelményeket a szoftvermérnökök az érintettekkel együtt dolgozzák ki.
+
+<Callout kind="figure" title="Ábra helye: a RUP fázisai és munkafolyamatai (púpdiagram)">
+
+Táblázatszerű ábra: vízszintesen a négy fázis (kezdés, kidolgozás, megvalósítás, átadás) iterációkra bontva, függőlegesen a kilenc munkafolyamat; minden sorban egy hullámzó „púp” mutatja a ráfordítás alakulását, a fázishatárokon a négy mérföldkő neve.
+
+</Callout>
+
+## Az agilis megközelítés
+
+Az 1990-es évek tervvezérelt, dokumentációigényes módszerei nagy, hosszú életű rendszerekhez készültek. Kis és közepes üzleti rendszereknél, ahol a követelmények gyorsan változnak, a tervezésre és dokumentálásra fordított munka meghaladta a fejlesztésre fordítottat. Az internetes szolgáltatások gyors fejlesztési ütemet és folyamatosan változó termékeket hoztak. Ezekre válaszul születtek a könnyűsúlyú módszerek, köztük Kent Beck Extreme Programmingja (1999), majd 2001-ben tizenhét szakember megfogalmazta az **agilis kiáltványt (Agile Manifesto)**. A kiáltvány négy értékpárt állít fel. A jobb oldali elemeket is értékesnek tartja, de a bal oldaliakat többre:
+
+| Többre tartjuk | mint |
+| --- | --- |
+| az egyéneket és a köztük lévő interakciót | a folyamatokat és az eszközöket |
+| a működő szoftvert | az átfogó dokumentációt |
+| a megrendelővel való együttműködést | a szerződéses egyeztetést |
+| a változásra való reagálást | a terv követését |
+
+A kiáltványt tizenkét elv részletezi:
+
+| Elv | Lényege |
+| --- | --- |
+| 1 | Legfőbb cél az ügyfél elégedettsége az értékes szoftver korai és folyamatos szállításával. |
+| 2 | A változó követelményeket a fejlesztés késői szakaszában is üdvözöljük. |
+| 3 | Gyakran szállítunk működő szoftvert, néhány hetente vagy havonta, a rövidebb ütemet előnyben részesítve. |
+| 4 | Az üzleti szakértők és a fejlesztők a projekt során naponta együtt dolgoznak. |
+| 5 | Motivált egyénekre építünk: megadjuk a szükséges környezetet és támogatást, és megbízunk bennük. |
+| 6 | Az információátadás leghatékonyabb módja a személyes beszélgetés. |
+| 7 | Az előrehaladás elsődleges mércéje a működő szoftver (nem öncélú mutatók). |
+| 8 | Fenntartható fejlesztés: a szponzorok, fejlesztők és felhasználók állandó ütemet tudjanak tartani. |
+| 9 | A műszaki kiválóságra és a jó tervezésre folyamatosan figyelünk, ez is növeli az agilitást. |
+| 10 | Az egyszerűség, vagyis az el nem végzett munka maximalizálása, elengedhetetlen. |
+| 11 | A legjobb architektúrák, követelmények és tervek önszerveződő csapatokból születnek. |
+| 12 | A csapat rendszeresen értékeli a hatékonyságát, és ennek megfelelően hangolja a működését. |
+
+Tömören az agilis módszerek öt alapelve: az ügyfél bevonása, az inkrementális szállítás, az emberek előtérbe helyezése a folyamattal szemben, a változás elfogadása és az egyszerűség megőrzése. Jellemző gyakorlatuk a rövid iterációk, a kicsi, multidiszciplináris csapatok, amelyekben a különböző tudású tagok a teljes projekt alatt együtt dolgoznak, a folyamatos integráció és kiszállítás, akár naponta több builddel, valamint a user story-kra épülő követelménykezelés. Az agilis szemlélet a lean filozófiával rokon. Lényege a munkaszervezés és a gondolkodásmód, nem a formai keretek („tíz perc, öt méter”): nem elég a szertartásokat átvenni, ha a csapatok közti kommunikáció és a döntési jogkörök nem változnak.
+
+Az agilis módszerek korlátai: az ügyfél folyamatos bevonása nehezen tartható fenn; nem minden csapattag alkalmas az intenzív együttműködésre; sok érintett esetén a változtatások priorizálása nehéz; az egyszerűség megőrzése többletmunka, amelyre határidő-nyomásban nem jut idő; a fix árú, fix tartalmú szerződések nehezen illeszthetők hozzá. Kis és közepes termékfejlesztéshez és olyan egyedi fejlesztéshez illenek leginkább, ahol a megrendelő elkötelezett a részvételre, és kevés a külső szabályozás. Nagy, elosztott, szigorúan szabályozott vagy nagyon hosszú élettartamú rendszereknél kiegészítésekre van szükség (például dokumentáció a későbbi karbantartóknak, skálázott keretrendszerek, mint a SAFe).
+
+### Tévhitek az agilis fejlesztésről
+
+| Tévhit | Valójában |
+| --- | --- |
+| Agilis projektben semmit nem kell dokumentálni. | A fontos elemeket dokumentálni kell, alternatív formában is (például fotó a Kanban-tábláról). A követelményeket, a teszteket és a becsléseket is rögzítik. |
+| A követelményeket a projekt elején teljesen és pontosan rögzítik. | Ez a tervvezérelt megközelítés jellemzője (ott a nem funkcionális követelményeket is előre részletezik). Agilis projektben priorizált user story-k vannak, amelyek folyamatosan finomodnak. |
+| A változó követelmények miatt nem kell azonosítani és nyomon követni őket. | Az azonosítás és a kétirányú nyomonkövethetőség (követelmény, terv, kód, teszt) agilis környezetben is megvalósítható és szükséges. |
+| Agilis projektben nincs becslés és kockázatkezelés. | Van: story pointos becslés, planning poker, a sprintenkénti átvizsgálás a kockázatot is kezeli. |
+| A tesztelők külön csoportban, a függetlenség miatt elkülönülve dolgoznak. | A tesztelők a fejlesztőkkel egy csapatban dolgoznak, a tesztelés folyamatos és iteratív, a teszt akár a kód előtt elkészül. Tesztstratégia ilyenkor is kell. |
+| Kódolási szabvány, kódkomment, UML-modell felesleges. | Nem tiltottak, a műszaki kiválóság elve kifejezetten támogatja őket. |
+| Az agilis mindig jobb, mert hamarabb kész a projekt. | A választás a környezettől függ, nincs mindig jobb módszer. |
+
+Ugyanebből a logikából jelek is adódnak. Nem agilisan dolgozik az a csapat, ahol a tesztelők a maximális függetlenség érdekében elkülönülnek, ahol a megrendelővel csak havonta egyeztetnek, vagy ahol a csapat nevében a csapatvezető vállalja és jelenti a feladatokat. Agilis működésre utal a kéthetente kiadott működő változat, a burndown diagrammal tervezett és követett munka, a priorizált user story-kban vezetett követelménylista.
+
+## Extreme Programming (XP)
+
+Az Extreme Programming (XP) Kent Beck 1999-ben leírt agilis módszere („code, test, listen, design”). A nevét onnan kapta, hogy a jónak elismert gyakorlatokat „szélsőségesen” alkalmazza: ha az átvizsgálás jó, akkor folyamatosan vizsgáljuk át a kódot (páros programozás); ha a tesztelés jó, akkor a teszt készüljön előbb; ha az integráció jó, akkor integráljunk folyamatosan. Az XP életciklusában a user story központi helyen van. Egy kiadás menete: a kiadásba kerülő story-k kiválasztása → a story-k feladatokra bontása → a kiadás megtervezése → fejlesztés, integráció, tesztelés → kiadás → a rendszer értékelése, majd a következő kör.
+
+<Callout kind="figure" title="Ábra helye: az XP kiadási ciklusa">
+
+Körbe záródó hat lépés nyilakkal: story-k kiválasztása a kiadáshoz, story-k feladatokra bontása, kiadás tervezése, szoftver fejlesztése, integrálása és tesztelése, szoftver kiadása, rendszer értékelése, és vissza az elsőhöz.
+
+</Callout>
+
+| Gyakorlat | Lényeg |
+| --- | --- |
+| Inkrementális tervezés, user story | a követelmények story-kártyákon szerepelnek; a kiadásba kerülőket a prioritás és a rendelkezésre álló idő alapján választják ki, a fejlesztők feladatokra bontják őket |
+| Kis kiadások | először a legkisebb, üzletileg értékes funkcióhalmaz készül el; a kiadások gyakoriak, és inkrementálisan bővítik a rendszert |
+| Egyszerű tervezés | csak annyi tervezés, amennyi a jelenlegi követelményekhez kell |
+| Tesztelés először (TDD) | automatizált egységteszt-keretrendszerrel a teszt a funkció megírása előtt készül, és minden integrációkor minden teszt lefut |
+| Refaktorálás | a kódot folyamatosan javítják, amint javítási lehetőséget találnak, a viselkedés megtartásával |
+| Páros programozás | ketten dolgoznak egy gépen, és folyamatosan ellenőrzik egymás munkáját |
+| Kollektív kódtulajdon | nincs „saját” modul: bárki bármely kódrészt módosíthat, a tudás az egész csapatban megoszlik |
+| Folyamatos integráció | az elkészült feladatot azonnal integrálják a teljes rendszerbe, és minden egységteszt lefut |
+| Fenntartható tempó | a nagy mennyiségű túlóra nem elfogadott, mert hosszabb távon rontja a kódminőséget és a termelékenységet |
+| Ügyfél a helyszínen | a végfelhasználók képviselője teljes munkaidőben a csapat tagja, ő a követelmények forrása, és ő írja és priorizálja a story-kat |
+
+### User story
+
+A user story (felhasználói történet) egy funkció rövid, a felhasználó nyelvén megfogalmazott leírása, jellemzően „Mint *szerep*, szeretnék *cél*, hogy *érték*.” formában. Kártya, beszélgetés és megerősítés tartozik hozzá: a kártya csak emlékeztető, a részletek a megrendelővel folytatott beszélgetésben tisztázódnak, a megerősítést az elfogadási tesztek adják. A story elemi funkciót ír le („Hozzá kell tudnom adni egy új elemet a Kedvencekhez”), amelyet a fejlesztők technikai feladatokra (task) bontanak. A „Kereshetek a címlistában ismerősöket” story feladatai például: keresőfelület elkészítése, a keresési feltételek megtervezése, a kommunikáció (adatformátum, protokoll) megtervezése, a kiszolgálóoldali API elkészítése, tesztek írása, kliensoldali gyorsítótár. A jó backlogtételt az INVEST betűszó jellemzi:
+
+| Betű | Jelentés | Tartalom |
+| --- | --- | --- |
+| I | Independent (független) | önálló, más tételektől függetlenül megvalósítható |
+| N | Negotiable (megtárgyalható) | nem merev szerződés, hagy teret az egyeztetésnek |
+| V | Valuable (értékes) | értéket ad az érintetteknek |
+| E | Estimable (becsülhető) | a mérete megbecsülhető |
+| S | Small (kicsi) | elég kicsi ahhoz, hogy pontosan tervezhető legyen |
+| T | Testable (tesztelhető) | a leírása lehetővé teszi a tesztek elkészítését |
+
+### Tesztvezérelt fejlesztés
+
+A tesztvezérelt fejlesztés (test-driven development, TDD) az XP-ből származó gyakorlat, Kent Beck nevéhez fűződik. A kód kis lépésekben készül: először tesztet írunk a még nem létező kódhoz (a teszt elbukik), majd pontosan annyi kódot, amennyitől a teszt sikeres lesz, végül refaktorálunk (az új és a régi kódot, valamint a tesztkódot is). Ez a „piros–zöld–refaktor” ciklus. A teszt itt nem csak utólagos ellenőrzés: arra kényszerít, hogy előre végiggondoljuk, mit kell kívülről látni a kódból, milyen viselkedést várunk tőle. A TDD-ben tehát a tesztek a kód előtt készülnek. Az első lépésben a lemondás elvárt viselkedését rögzítő teszt készül el, amikor a `Foglalas` osztály még nem is létezik:
+
+```java
+@Test
+void lemondottFoglalasNemAktiv() {
+    Foglalas foglalas = new Foglalas("projektor-2");
+    foglalas.lemond();
+    assertFalse(foglalas.aktiv());
+}
+```
+
+A második lépésben csak annyi kód készül, amennyi a teszt sikeres lefutásához kell. A harmadik lépésben a duplikációt és az elnevezéseket javítjuk, a tesztet pedig a refaktorálás után is futtatjuk:
+
+```java
+class Foglalas {
+    private final String eszkozAzonosito;
+    private boolean aktiv = true;
+
+    Foglalas(String eszkozAzonosito) {
+        this.eszkozAzonosito = eszkozAzonosito;
+    }
+
+    void lemond() {
+        aktiv = false;
+    }
+
+    boolean aktiv() {
+        return aktiv;
+    }
+}
+```
+
+<Callout kind="figure" title="Ábra helye: a TDD ciklusa">
+
+Három körbe rendezett állomás nyilakkal: teszt írása (piros), kód írása (zöld), refaktorálás, majd vissza a teszt írásához; a középen „kis lépések” felirat.
+
+</Callout>
+
+### Páros programozás
+
+Páros programozásnál (pair programming) ketten ülnek egy gép előtt. A gyakori „vezető–navigátor” (driver–navigator) stílusban a vezetőnél van a billentyűzet, ő a soron következő kis lépésre koncentrál, és közben elmondja, mit és miért csinál. A navigátor figyeli és menet közben ellenőrzi a kódot, és az egész rendszerre gondol: mi lesz a megoldás következménye, mi a következő lépés. A szerepeket rendszeresen cserélni kell. Előnyei: tudásmegosztás a csapaton belül, a tapasztaltabb tagok menet közbeni mentorálása, folyamatos kódátvizsgálás, a kollektív kódtulajdon támogatása. A kód látszólag lassabban készül, de gyakran jobb minőségű lesz. A hatékony alkalmazást gyakorolni kell.
+
+### Refaktorálás
+
+A refaktorálás (refactoring) a meglévő kód átstrukturálására szolgáló fegyelmezett technika, amely a belső szerkezetet a kívülről látható viselkedés megváltoztatása nélkül alakítja át (Martin Fowler). Tipikus célja a karbantarthatóság, az olvashatóság vagy a teljesítmény javítása, illetve a későbbi bővíthetőség előkészítése (példa: egy hosszú metódus részének kiemelése külön metódusba, Extract Method). Agilis fejlesztésben a kódminőséget elsősorban a folyamatos refaktorálás hivatott növelni, és a TDD minden ciklusában szerepel. Ha elmarad, technikai adósság halmozódik fel, és a kód átalakítása külön feladattá válik.
+
+### Folyamatos integráció
+
+A folyamatos integráció (continuous integration, CI) Martin Fowler meghatározása szerint olyan gyakorlat, amelyben a csapattagok gyakran, jellemzően legalább naponta integrálják a munkájukat, és minden integrációt tesztekkel együtt futó automatikus build ellenőriz, hogy az integrációs hibák minél előbb kiderüljenek. Minél ritkább az integráció, annál nehezebb („ha fáj, csináld gyakrabban”). A CI-kiszolgáló minden változtatás után letölti a friss állapotot, újrafordítja a kódot, lefuttatja a teszteket és visszajelez. Más környezetben fut, mint a fejlesztői gép, így a kimaradt fájl vagy a beégetett útvonal is kiderül. A CI azonban gyakorlat, nem eszköz: attól, hogy van CI-kiszolgálónk, de havonta egyszer futtatunk buildet, még ritka az integráció. A CI fejlesztési gyakorlat, nem projekttervezési vagy projektkövetési eszköz.
+
+## Scrum
+
+A Scrum Ken Schwaber és Jeff Sutherland agilis keretrendszere (1990-es évek közepe, ma a Scrum Guide 2020-as változata az irányadó). Nem részletes módszertan, hanem keret, amelybe a csapat saját technikáit illeszti. Projektirányítási elemeket (szerepek, események, tervezés, követés) és a szoftverfejlesztéshez kapcsolódó elemeket (inkrementum, Definition of Done) is tartalmaz. Nem szekvenciális életciklus-modell, hanem iteratív és inkrementális. Empirikus folyamatirányításra épül: a döntések alapja a megfigyelés, a tapasztalat és a kísérletezés. Három pillére az **átláthatóság** (mindenki ismeri az aktuális információkat), a **megfigyelés** (inspection: a munka eredményének folyamatos vizsgálata) és az **alkalmazkodás** (adaptation: ha az eredmény eltér, a taktikán változtatunk). Értékei az elkötelezettség, a fókusz, a nyitottság, a tisztelet és a bátorság. A Scrum menete röviden: a Product Owner a komplex feladatot kisebb elemekre (Product Backlog-tételekre) bontja, a csapat ezek közösen kiválasztott részét egy fejlesztési iterációban (sprint) megvalósítja, majd a csapat és az érintettek kiértékelik az eredményt, és meghatározzák a következő sprintet.
+
+### Szerepek
+
+A Scrum Team egy Product Ownerből, egy Scrum Masterből és a fejlesztőkből (Developers) áll. A fejlesztőcsapat jellemzően 6–9 fős, a teljes Scrum-csapat legfeljebb tíz fő körül marad. Az érintettek (stakeholders: tulajdonos, megrendelő, felhasználó, szakmai partner) nem tagjai a csapatnak. A régi Scrum-szóhasználat „disznóknak” nevezte az elkötelezett csapattagokat és „csirkéknek” a csak érintett szereplőket (például a felső vezetést).
+
+| Szerep | Felelősség |
+| --- | --- |
+| Product Owner (termékgazda) | a termék értékének maximalizálása; a termékcél (Product Goal) meghatározása (mi valósuljon meg és mi ne); a Product Backlog tételeinek létrehozása, érthető megfogalmazása és sorrendezése (mi termeli a legnagyobb értéket, mi kerüljön a következő kiadásba); stratégiai szinten termékstratégia, ütemterv (roadmap), pénzügyi előrejelzés, kommunikáció az érintettekkel. A döntésekbe bevonja a csapatot, de a végső felelős ő. Nem dolga előírni, ki mit és mennyi idő alatt csináljon meg. |
+| Scrum Master | a Scrum bevezetéséért és a csapat eredményességéért felel: coacholja a csapattagokat (önállóság, kommunikáció), fókuszban tartja a csapatot, szervezi és vezeti az eseményeket, elhárítja az akadályokat; segíti a Product Ownert a termékcél megfogalmazásában és a backlog kezelésében; szervezeti szinten oktatást, képzést szervez, és elhárítja a kommunikációs akadályokat. Szolgáló vezető, nem a hagyományos értelemben vett projektvezető, bár az agilis projektvezetési feladatokat ő látja el. |
+| Fejlesztők (Developers) | önszerveződő, keresztfunkcionális csoport (nem csak programozók: tervezés, tesztelés, kiadás is náluk van); ők készítik el a Sprint Backlogot, ők vállalják a munkát, és ők állítják elő a Definition of Done szerinti inkrementumot |
+
+Nagyobb szervezetekben az agilis csapatokat mátrixszerűen szervezhetik: a brigád (squad) egy konkrét termékcsapat, a szakasz (chapter) az azonos szakterületű tagokat fogja össze (például front-end fejlesztők), a törzs (tribe) a hasonló területen dolgozó brigádokat, a céh (guild) pedig közös érdeklődésű, tudásmegosztó közösség.
+
+### Események
+
+Minden esemény időkeretes (timeboxed). Az alábbi felső korlátok egy hónapos sprintre vonatkoznak, rövidebb sprintnél arányosan rövidebbek.
+
+| Esemény | Időkeret | Cél és eredmény |
+| --- | --- | --- |
+| Sprint | legfeljebb egy hónap, állandó hossz (gyakran 1–2 hét) | a többi esemény tárolója; a végén egy vagy több használható inkrementum |
+| Sprint Planning | legfeljebb 8 óra | miért értékes a sprint (Sprint Goal), mi készül el (kiválasztott Product Backlog-tételek), hogyan (terv); együtt ez a Sprint Backlog |
+| Daily Scrum | 15 perc, minden munkanapon | a fejlesztők megvizsgálják a haladást a Sprint Goal felé, és megtervezik a következő munkanapot; a részleteket utána külön tisztázzák |
+| Sprint Review | legfeljebb 4 óra | az eredmény bemutatása és vizsgálata az érintettekkel, a Product Backlog igazítása |
+| Sprint Retrospective | legfeljebb 3 óra | a minőség és a hatékonyság javításának megtervezése (emberek, kapcsolatok, folyamat, eszközök, Definition of Done) |
+
+A backlog finomítása (Product Backlog refinement) folyamatos tevékenység, nem formális esemény: a tételeket kisebbre bontják, pontosítják és becsülik. A napi állómegbeszélés (stand-up) klasszikus három kérdése: mit csináltam a legutóbbi megbeszélés óta, mit fogok csinálni a következőig, és akadályoz-e valami. A 2020-as Scrum Guide már nem írja elő ezeket a kérdéseket, csak a Sprint Goal felé haladás vizsgálatát. A Scrum tehát előírja a rövid sprinteket és a napi megbeszélést, amelynek célja az előrehaladás ellenőrzése és az akadályok azonnali azonosítása. A hat hónapos sprint ellentmond a Scrumnak.
+
+<Callout kind="figure" title="Ábra helye: a Scrum eseményei">
+
+Négy negyedre osztott kör körbefutó nyilakkal: Sprint Planning (mellette doboz: Sprint Goal, kiválasztott tételek, sprintterv), Daily Scrum (15 perc, haladás a Sprint Goal felé, terv a következő napra), Sprint Review (eredmény vizsgálata, backlog igazítása), Sprint Retrospective (minőség és hatékonyság javítása); a kör mellett szaggatott keretben a backlog finomítása.
+
+</Callout>
+
+<Callout kind="figure" title="Ábra helye: a Scrum folyamata a Product Backlogtól a kiadásig">
+
+Balról jobbra folyamatábra: új projekt → Product Backlog → Sprint Planning (backlog és tervezés) → sprint (napi megbeszélés, munka, hátralévő munka frissítése, önmagába visszatérő „iteráció” nyíllal) → Sprint Review (szállítható termék bemutatása) → „Telepítsük?” rombusz → „Projekt kész?” rombusz, amelynek „nem” ága visszavezet a Product Backloghoz.
+
+</Callout>
+
+### Termékek és vállalások
+
+A Scrum három terméket (artifact) használ, mindegyikhez egy vállalás (commitment) tartozik, amely az átláthatóságot és a haladás mérhetőségét szolgálja.
+
+| Termék | Vállalás | Tulajdonos | Tartalom |
+| --- | --- | --- | --- |
+| Product Backlog | termékcél (Product Goal) | Product Owner | a termékhez szükséges összes munka sorrendezett listája: követelmények, hibák, feladatok; bárki javasolhat bele tételt; user story-kban, story pointban becsülve; a haladást release burndown méri |
+| Sprint Backlog | sprintcél (Sprint Goal) | fejlesztők | az adott sprintre kiválasztott tételek és a megvalósításuk terve; elemi fejlesztői feladatokban (gyakran órában) becsülve; minden Daily Scrum áttekinti; a haladást sprint burndown méri |
+| Inkrementum (Increment) | Definition of Done | Scrum Team | a sprint során elkészült, a Definition of Done-t teljesítő, használható termékrész, amely az összes korábbi inkrementummal együtt működik |
+
+A diasor szerint a Sprint Backlog a sprint indulása után nem változik. Pontosabban: a sprintcél nem változik, és nem kerülhet be olyan változás, amely veszélyeztetné. A Sprint Backlog a fejlesztők terve, ezért a sprint során a megszerzett tudás alapján frissül, a hatókör pedig a Product Ownerrel újratárgyalható.
+
+### Becslés: story point, planning poker, csapatsebesség
+
+A **story point** egy tétel relatív méretének mértékegysége: a bonyolultságot, a kockázatot és a bizonytalanságot együtt fejezi ki, egy már ismert, hasonló referenciatételhez viszonyítva. A ráfordítás a kockázat miatt nem időarányos, ezért a pont nem óra. Skálaként a Fibonacci-sorozatot (1, 2, 3, 5, 8, 13, 21, 34, 55…) vagy annak kerekített változatát (1, 2, 3, 5, 8, 13, 20, 40, 100) használják: a növekvő lépésköz a nagy tételek nagyobb bizonytalanságát tükrözi. A **planning poker** csoportos becslési technika. Mindenki egyszerre mutatja fel a becslését jelölő kártyát, hogy ne befolyásolják egymást. A legkisebb és a legnagyobb becslés gazdája megindokolja a választását, majd újra szavaznak, amíg a becslések közel nem kerülnek egymáshoz.
+
+A **csapatsebesség (team velocity)** egy sprintben a Definition of Done szerint befejezett tételek story pointjainak összege. A félig kész tétel nem számít bele. Néhány sprint átlagából előre jelezhető, hány sprint kell a hátralévő backloghoz: ha a hátralévő munka 120 pont, és az utolsó három sprint sebessége 18, 22 és 20 pont, akkor az átlag 20, így körülbelül hat sprint kell. A sebesség a csapat saját tervezési eszköze. Mivel a pont relatív, csapatok összehasonlítására vagy teljesítménycélként nem alkalmas. A Scrum-projektben is kell becsülni: a story pointok szolgálnak kiindulásul a becslésekhez.
+
+### Definition of Done és elfogadási kritérium
+
+„Kész van a funkció? Persze, 95%-ban, már csak … kell.” A **Definition of Done (DoD)** ezt a bizonytalanságot szünteti meg. Ellenőrzőlista arról, mikor tekinthető késznek egy tétel, és az inkrementumra vonatkozó közös minőségi feltétel. Tartalma csapatonként eltér, de jellemzően ilyen elemeket tartalmaz: a kód hiba nélkül fordul, a tesztek elkészültek és sikeresen lefutottak, minden elfogadási kritérium teljesül, megtörtént a kódátvizsgálás, teljesül az elvárt tesztfedettség, a próbatelepítés sikeres, a dokumentáció frissült. Az elkészült kód sokszor csak az első lépés, a teljes ráfordítás nagyobb része a „kész”-hez szükséges többi munka. A tételeket a Sprint Review-n fogadják el, az elfogadás joga és felelőssége a Product Owneré. A cél, hogy a „kész” tétel ügyfélnek kiadható legyen. A DoD így agilis projektekben az átadási-átvételi feltételek megfogalmazását segíti, és projekttervezési, projektkövetési eszköz is.
+
+Az **elfogadási kritérium (acceptance criteria)** ezzel szemben egy konkrét tétel elvárt viselkedését rögzíti, gyakran elfogadási tesztek formájában.
+
+| Szempont | Definition of Done | Elfogadási kritérium |
+| --- | --- | --- |
+| Hatókör | minden tételre és az inkrementumra egyformán | egy adott tételre |
+| Mit mond meg? | milyen minőségi és folyamatlépések után kész valami | mit kell tudnia az adott funkciónak |
+| Ki határozza meg? | a Scrum Team (szervezeti szabvány is lehet) | a Product Owner az érintettekkel és a csapattal |
+| Példa | egységtesztek sikeresek, kódátvizsgálás megtörtént | lemondás után a foglalás inaktív, az előzmény megmarad |
+
+A lemondás elfogadási feltétele tehát az, hogy a foglalás inaktívvá váljon, és az előzmény megmaradjon. A DoD ehhez azt teszi hozzá, hogy az ezt ellenőrző teszt sikeresen fusson, és a módosítást átvizsgálják. A DoD több szinten is megfogalmazható:
+
+| Szint | Jellemző tételek |
+| --- | --- |
+| User story | a kód hiba nélkül fordul; egység- és regressziós tesztek kész; kódátvizsgálás megtörtént; automatizált tesztek megírva és sikeresek; az elfogadási kritériumok teljesülnek; a Product Owner jóváhagyta |
+| Sprint | minden story teljesíti a saját DoD-jét; refaktorálás kész; teljesítmény- és biztonsági tesztelés megtörtént; a konfigurációs és build-változások dokumentálva; a sprint telepítésre kész |
+| Kiadás (release) | minden sprint teljesíti a DoD-t; az éles környezet és a CI/CD-folyamat működik; a visszaállítási eljárás dokumentált; a felhasználói súgó és az ügyféltámogatás felkészült; minden érintett jóváhagyta |
+
+### Burndown diagram
+
+A burndown diagram a hátralévő munka alakulását mutatja. A vízszintes tengelyen a napok (vagy sprintek), a függőlegesen a pillanatnyilag hátralévő munka becslése szerepel, például story pontban vagy órában. A sprint burndown egy sprinten belül napi bontásban, a release burndown sprintenként, a teljes kiadásra mutatja a hátralévő munkát. Az egyenletes célvonal egyszerű viszonyítás, nem terv. A tényleges vonal az elkészült tételektől, a menet közben felmerülő új munkától és az újrabecslésektől függ. A burndown diagram tipikus agilis projekttervezési és projektkövetési eszköz. Ha egy szervezet így tervez és követ, az agilis működésre utal.
+
+**Példa.** Egy négynapos sprint 16 ponttal indul. Az első nap 4 pontnyi munka készül el, a második nap 2 pont, de 5 pontnyi új munka kerül be. A harmadik és a negyedik napon 7, illetve 8 pont készül el.
 
 | Nap vége | 0 | 1 | 2 | 3 | 4 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -86,56 +632,278 @@ A vízszintes tengelyen a napok, a függőlegesen a pillanatnyilag hátralévő 
 
 <BurndownStory />
 
-A második nap nettó változása 3 pont növekedés, mert $12-2+5=15$. A vonal ezért eredményes munka mellett is emelkedhet. Ezen a ponton a következő két nap átlagában 7,5 pontot kellene befejezni változatlan terjedelem mellett. A csapat ezt és az új feladat szükségességét ellenőrzi a Sprint céljához képest. Egyetlen emelkedésből nem következik az emelkedés oka.
+A második nap nettó változása 3 pont növekedés, mert $12-2+5=15$. A vonal tehát eredményes munka mellett is emelkedhet. Ezen a ponton változatlan terjedelem mellett a következő két napon átlagosan 7,5 pontot kellene befejezni. A csapat ezt, valamint az új munka szükségességét a sprintcélhoz képest vizsgálja. Egyetlen emelkedésből nem következik az emelkedés oka: külön kell számolni a befejezett munkát, az új tételeket és az újrabecslést.
 
-<SourceLink id="szoftvertechnologia-s3">Scrum Guide 2020, Sprint</SourceLink>
+A burndown gyengesége, hogy a nettó vonalon az elvégzett munka és a terjedelem változása összemosódik. A **burn-up diagram** két vonalat rajzol: az elvégzett munka halmozott összegét és a teljes terjedelmet. Így a terjedelem növekedése külön vonalon látszik, és nem úgy tűnik, mintha a csapat nem haladna. A diasor „burn-up” példája valójában a feladatok hátralévő óráit (78-ról 14-re csökkenő értékek) ábrázolja lefelé növekvő tengelyen, ezért tartalmilag burndown.
 
-</Block>
+<Callout kind="figure" title="Ábra helye: burndown és burn-up diagram összevetése">
 
-## Megoldott vizsgafeladat
+Két diagram ugyanarra a sprintre: bal oldalon burndown (hátralévő munka 16, 12, 15, 8, 0 és a szaggatott referenciavonal), jobb oldalon burn-up (az elvégzett munka 0, 4, 6, 13, 21 pontra nő, a terjedelem vonala a második napon 16-ról 21-re ugrik), a terjedelemugrásnál „új munka +5” felirat.
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-08">
+</Callout>
 
-Egy határidős demonstrációra el kell készülnie az eszközlistának, a foglalási szabályok hetente változnak, a külső olvasó kompatibilitása kérdéses. Milyen pályát választanál?
+## Kanban és lean
 
-</Block>
+A kanban szó jelölőtáblát, jelzőkártyát jelent. A módszer a gyártásból, a Toyota termelési rendszeréből (Taiichi Ohno, 1940-es évek, a műhelyszint irányítása) származik. Eredeti motivációja a túl sok félkész termék, a részlegek közti „átadókban” felhalmozódó készlet és a túl nagy raktárkészlet csökkentése volt. Mai formájában a just-in-time elvet követi: az készüljön el, és akkora mennyiségben, amire és amikor szükség van. Ez húzó (pull) rendszer: új munkát csak akkor kezd egy állomás, ha van rá szabad kapacitása. Általános alapelvei: ne adjunk tovább hibás terméket; csak a szükséges nyersanyagot használjuk fel; pontosan az elvárt mennyiséget termeljük; minden részleg minél egyenletesebben termeljen; ha kell, avatkozzunk be; egyszerű, robusztus folyamatokkal dolgozzunk.
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-09">
+A szoftverfejlesztési Kanban pehelysúlyú módszer, amely a munkamennyiségre és a feladatok állapotára koncentrál. Gyakorlatai:
 
-**Megoldás.** Az olvasót kockázatvezérelt prototípussal mérném fel, konkrét sikerfeltétellel (például húsz mintakártyából mindet kétszer felismerje). Az első inkrementum készletlista, a második foglalás, a harmadik lemondás. A foglalási szabályt rövid iterációkban pontosítanám a könyvtárossal, a demonstrációhoz pedig elfogadási feltételeket rendelnék. Az inkrementumok szállítási sorrendjét az érték, az első prototípus témáját a kockázat indokolja.
+- **A munkafolyamat láthatóvá tétele**: a Kanban-táblán (board) a listák (oszlopok) az életciklus fő állapotai (például teendő, fejlesztés, átvizsgálás, tesztelés, kész), a kártyák az egyes feladatok, a tábla egy csapat munkáját mutatja. Vízszintes sávok (swimlane) választhatják szét a projekteket vagy a feladattípusokat (sürgős, ügyfél-visszajelzés, belső hibajelentés, technikai továbbfejlesztés). A kártyákhoz ellenőrzőlista, a CI kimenete és csoportmunka-eszközök kapcsolhatók, a GitHub-táblán a feladat a pull request vagy az issue változására automatikusan mozog. Eszközök: Trello, Jira, GitHub Projects, Miro.
+- **A folyamatban lévő munka korlátozása (WIP-limit)**: oszloponként legfeljebb meghatározott számú kártya lehet. Ha a „Tesztelés (3)” oszlop tele van, a fejlesztő nem kezd új feladatba, hanem a szűk keresztmetszet kiürítésében segít („hagyd abba az elkezdést, kezdd el a befejezést”). A korlát csökkenti a feladatváltást és a várakozást, és láthatóvá teszi a szűk keresztmetszetet.
+- **Az áramlás kezelése és mérése**: átfutási idő (lead time, a kéréstől a szállításig), ciklusidő (cycle time, a munka megkezdésétől a befejezésig), átbocsátás (throughput, időegység alatt befejezett tételek). Little törvénye szerint stabil rendszerben az átlagos átfutási idő az átlagos WIP és az átbocsátás hányadosa: 12 folyamatban lévő tétel és heti 4 befejezett tétel mellett átlagosan 3 hét.
+- **Explicit szabályok és folyamatos javítás**: mikor kerülhet egy kártya a következő oszlopba (oszloponkénti „kész” feltétel), és a folyamat kis lépésekben, mérés alapján javul.
 
-</Block>
+Felhasználási esetei: új termék fejlesztése és közben a meglévő termék támogatása, meglévő termék támogatása (folyamatosan érkező hibajegyek), új termék fejlesztése aktív felhasználók nélkül.
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-10">
+<Callout kind="figure" title="Ábra helye: Kanban-tábla WIP-limitekkel és swimlane-ekkel">
 
-**Gyakori hiba.** Az iteráció ütemének megadását összetéveszteni az inkrementum tartalmával. További hiba a prototípus napi működésre alkalmas minőségének feltételezése.
+Tábla öt oszloppal (Teendő, Fejlesztés (3), Átvizsgálás (2), Tesztelés (3), Kész), a fejléc zárójeles számai a WIP-limitek; két vízszintes sáv (Sürgős, Normál); a Tesztelés oszlop megtelt, a Fejlesztés oszlopban egy várakozó kártya piros „blokkolva” jelölést kap.
 
-</Block>
+</Callout>
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-11">
+| Szempont | Scrum | Kanban |
+| --- | --- | --- |
+| Ütem | időkeretes sprintek | folyamatos áramlás, nincs kötelező iteráció |
+| Szerepek | előírt (Product Owner, Scrum Master, fejlesztők) | nincs előírt szerep |
+| A munka korlátozása | sprintenként, a sprintbe vont tételekkel | oszloponként, explicit WIP-limittel |
+| Változás menet közben | a sprintcél védett, új munka jellemzően a következő sprintbe kerül | bármikor bekerülhet új tétel, ha van szabad kapacitás |
+| Fő mérőszám | csapatsebesség, burndown | átfutási idő, átbocsátás |
+| Fókusz | projektmenedzsment, szerepkörök, kommunikáció | munkamennyiség és a feladatok állapota |
 
-**Rövid vizsgaválasz.** Külön definiáld a modelleket, majd nevezd meg, hol érkezik a visszajelzés, mi indítja a következő lépést, és milyen projektkockázatra ad választ.
+A kettő kombinálható: a Scrum feladatai egy Kanban-táblán „mozognak”, és a Scrum-csapat is alkalmazhat WIP-limitet.
 
-</Block>
+A **lean** szoftverfejlesztés a Toyota-elvek átvétele (Mary és Tom Poppendieck megfogalmazásában). Elvei: a veszteség kiküszöbölése (félkész munka, senki által nem használt funkció, várakozás, felesleges átadások, hibák), a minőség beépítése a folyamatba, a tanulás erősítése, a döntések késleltetése az utolsó felelős pillanatig, a gyors szállítás, az emberek tisztelete és az egész optimalizálása a részek helyett. Az agilis projektet indító szervezet jellemzően lean filozófiát alkalmaz. A Kanban a lean gondolkodás egyik konkrét eszköze.
 
-<Block id="szoftvertechnologia-folyamatmodellek-jegyzet-bekezdes-12">
+## Modellválasztás
 
-**Önellenőrzés.** A foglalás működik, de egy zajos helyszínen a visszajelzés nehezen észlelhető. A visszajelzés átdolgozása melyik megközelítést példázza? Megoldás. Iteráció, mert meglévő képesség minősége vagy kialakítása változik. Külön új képesség, például lemondás hozzáadása inkrementum lenne.
+Nincs legjobb gyakorlat, és nincs legjobb módszertan, minden a környezettől függ. Egy startup új szolgáltatásánál a gyorsaság a döntő („move fast and break things”), kevés dokumentummal és egyszerű folyamattal. Egy autó fékrendszerénél a biztonsági szabványoknak való megfelelés és a többszintű ellenőrzés a fontos. Egy bank beszállítójánál minősítések (ISO, CMMI) és jól definiált folyamatok követése a feltétel. A modellt a követelmények stabilitása, a legdrágább bizonytalanság, a méret és a szabályozottság alapján érdemes választani.
 
-</Block>
+| Modell | Követelmények | Fő erősség, kezelt kockázat | Méret, terület | Szabályozott környezet | Első használható eredmény |
+| --- | --- | --- | --- | --- | --- |
+| Vízesés | stabilak, jól ismertek | kiszámíthatóság, egyszerű irányítás | kicsi, ismert technológia; szerződéses nagy projekt | jól illeszkedik (dokumentált fázisok) | a projekt végén |
+| V-modell | stabilak, részletesek | igazolható helyesség, nyomonkövethetőség | kritikus, beágyazott rendszer | kifejezetten erre készült (tanúsítás) | a projekt végén |
+| Evolúciós, prototípus | homályosak | követelménybizonytalanság, felhasználói felület | kicsi, közepes interaktív rendszer, rendszerrész | gyenge (kevés látható kimenet) | nagyon korán |
+| Komponensalapú | igazíthatók a meglévő elemekhez | költség, gyorsaság | bármilyen, ahol van megfelelő komponens | a komponenseket minősíteni kell | korán |
+| Inkrementális | körvonaluk ismert, részleteik változhatnak | korai értékszállítás | közepes és nagy | lehetséges | az első inkrementum után |
+| Spirál | bizonytalanok, kockázatosak | kockázatvezérelt döntések | nagy, drága, újszerű rendszer | lehetséges | a kockázatoktól függ |
+| RUP | közepesen stabilak | architektúrakockázat korai kezelése | nagy, több csapatos | jól dokumentált | a megvalósítás fázisában |
+| Agilis (XP, Scrum) | változnak | változás, piaci bizonytalanság | kis és közepes csapat (nagyban skálázott keretrendszer) | kiegészítésekkel lehetséges | 1–4 hét után |
+| Kanban | folyamatosan érkeznek | áramlás, átfutási idő | támogatás, üzemeltetés, folyamatos fejlesztés | kiegészítésekkel lehetséges | folyamatosan |
+
+A tervvezérelt és az agilis megközelítés közötti egyensúlyt néhány kérdés segít eldönteni. Kell-e részletes specifikáció és terv az implementáció előtt (például szerződés vagy hatósági engedély miatt)? Reális-e az inkrementális szállítás és a folyamatos visszajelzés? Mekkora a rendszer, és mekkora, mennyire elosztott a csapat? Milyen típusú a rendszer: sok elemzést igényel-e az implementáció előtt (például összetett időzítésű valós idejű rendszer)? Mennyi a várható élettartama, kell-e dokumentáció a későbbi karbantartóknak? Milyen a szervezeti kultúra, és milyen tapasztaltak a fejlesztők? Vonatkozik-e a rendszerre külső szabályozás? A valós projektek gyakran hibridek: V-modell-szerű keret, belül agilis iterációkkal; Scrum Kanban-táblával; nagyvállalati szinten skálázott keretrendszer (SAFe), amelynek viszont jelentős a többletterhe.
+
+A projekt sikerességét a klasszikus hármas (időben, költségkereten belül, a tervezett terjedelemmel) önmagában nem írja le, mert a minőség, a karbantarthatóság és az üzleti siker kimarad belőle. Egy sikeres, de „rossz” projekt például a Titanic című film: kétszeres költséggel és jelentős csúszással készült, mégis 11 Oscar-díjat és mintegy 2 milliárd dolláros bevételt hozott. A sikertelen, de „jó” projektre példa az Iridium műholdas telefonhálózat: időben elkészült, de a 3000 dolláros készülékre nem volt piac.
+
+<ExamExample title="Modell egy bizonytalan eszközhöz és változó szabályokhoz">
+
+Egy határidős bemutatóra el kell készülnie egy eszközkölcsönző alkalmazás eszközlistájának. A foglalási szabályok hetente változnak, a külső kártyaolvasó kompatibilitása kérdéses. Milyen fejlesztési utat választanál, és miért?
+
+<Reveal title="Megoldás">
+
+Az olvasót kockázatvezérelten, korai prototípussal mérném fel, konkrét sikerfeltétellel (például húsz mintakártyából mindet kétszer egymás után felismeri). Ez a spirálmodell első körének felel meg. Az első inkrementum az eszközlista, a második a foglalás, a harmadik a lemondás. A hetente változó foglalási szabályt rövid iterációkban pontosítanám az érintettel, a bemutatóhoz elfogadási kritériumokat rendelnék. Az inkrementumok sorrendjét az érték, az első prototípus témáját a kockázat indokolja. Hibás lenne a vízesés, mert a változó szabályok miatt a korai specifikáció elavulna, és hibás lenne a prototípust bemutatás után változatlanul élesbe tenni.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Három projekt, három modell">
+
+Melyik modellt vagy módszert javasolnád? (a) Vasúti biztosítóberendezés vezérlőszoftvere, hatósági tanúsítással. (b) Egy webáruház új ajánlórendszere, ahol hetente kísérleteznek, és mérik a hatást. (c) Egy üzemeltetési csapat, amelyhez naponta érkeznek eltérő méretű hibajegyek és kisebb kérések.
+
+<Reveal title="Megoldás">
+
+(a) V-modell: biztonságkritikus rendszer, szabványos fejlesztés, minden szinthez előre tervezett ellenőrzés, teljes nyomonkövethetőség, független tanúsítás. (b) Agilis módszer (például Scrum) folyamatos integrációval és kiszállítással: a követelmények bizonytalanok, a gyors visszajelzés a fő érték. (c) Kanban: nincs értelme a munkát sprintekre tervezni, mert folyamatosan érkezik; a WIP-limit és az átfutási idő mérése kezeli az áramlást, a sürgős tételek külön sávot kaphatnak.
+
+</Reveal>
+
+</ExamExample>
 
 <Summary>
 
-- A fejlesztési folyamat feladatokat, eredményeket és visszacsatolást szervez. A modellválasztásnál vizsgáld a követelmények változását és a legdrágább bizonytalanságot.
-- Iteratív munkában visszatérünk korábbi döntésekhez, inkrementális szállításnál működő részekkel bővítjük a terméket. A kettő egy projektben együtt is használható.
-- A prototípus konkrét bizonytalanságot vizsgál. A próba után dönts a megtartásáról és a további ellenőrzésről.
+- A szoftver a forráskódnál több: programok, eljárások, szabályok, dokumentáció és adatok. A minőségét nehéz meghatározni (nincs fizikai léte, nem állandó, függ az értékelőtől és a szoftver típusától), ezért minőségi profil kell.
+- Minden folyamat négy alaptevékenységből áll: specifikáció, tervezés és implementáció, verifikáció és validáció, evolúció. A modellek ezek sorrendjében, részletességében és a ciklus méretében különböznek.
+- A vízesés és a V-modell szekvenciális. A V-modell minden tervezési szinthez előre megtervezi az ellenőrzés párját (követelmény–validáció, specifikáció–rendszerteszt, architektúra–integrációs teszt, modulterv–modulteszt). Az evolúciós modell korai visszajelzést ad, a spirál kockázatvezérelt, a RUP négy fázisa (kezdés, kidolgozás, megvalósítás, átadás) iteratív, nem szekvenciális.
+- Az inkrementum új, használható képességet ad a termékhez, az iteráció egy meglévő megoldást dolgoz át. A Scrum-sprint egyszerre iteráció és inkrementumot előállító ciklus.
+- Az agilis kiáltvány négy értéke az egyén, a működő szoftver, az együttműködés és a változásra reagálás. Az XP gyakorlatokat ad (user story, TDD, páros programozás, refaktorálás, CI), a Scrum szerepeket, eseményeket és termékeket, a Kanban WIP-limittel kezeli az áramlást.
+- A burndown nettó vonala a kész munkát, az új munkát és az újrabecslést összevonja, ezért egy emelkedésből nem következik az oka. A csapatsebesség a DoD szerint kész pontok összege, a hátralévő munka előrejelzésére szolgál.
 
 </Summary>
 
-<ExamExample title="Vizsgakérdés">
-  Melyik lépés szolgálja közvetlenül a külső olvasó technológiai kockázatának feltárását?
-</ExamExample>
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Igaz vagy hamis? Szoftver és minőség">
+
+1. A szoftver pontosan az elkészült forráskódot jelenti.
+2. A szoftvertermék tartalmazhat felhasználói adatokat.
+3. A szoftver megjelenhet koncepciók, ügyletek vagy eljárások alakjában.
+4. A szoftver minőségét nehéz meghatározni, mert a minőség még egyazon termék esetén sem állandó.
+5. A szoftver minőségét nehéz meghatározni, mert a minősége nem függ a szoftver típusától.
+6. A rövid válaszidő minden szoftver esetén alapkövetelmény.
+7. A folyamatok közül tulajdonképpen csak a kódolás befolyásolja a szoftver minőségét.
+8. A szoftver jó minősége csakis teszteléssel biztosítható.
+9. A szoftverfolyamatot leíró modellek sosem a teljes valóságot tükrözik, csak annak az érdekelt felek számára fontos részét.
+10. A szoftver implementálása pontosan a kódolást jelenti.
 
 <Reveal title="Megoldás">
-  Korai próba szintetikus kártyákkal. A korai célzott prototípus mérhető bizonyítékot ad a kompatibilitásról.
+
+1. Hamis: a programokon túl eljárások, szabályok, dokumentáció és adatok is a részei.
+2. Igaz: a szoftvertermék a felhasználónak átadott programok, eljárások, dokumentáció és adatok teljes készlete.
+3. Igaz: ez az ISO 9000 meghatározásának része.
+4. Igaz: a hardver, a környezet és a használat változásával a minőség is változik.
+5. Hamis: éppen azért nehéz, mert a minőség függ a szoftver típusától.
+6. Hamis: a minőségi jellemzők fontossága szoftverenként eltér, ezért kell minőségi profil.
+7. Hamis: a specifikáció, a tervezés, az ellenőrzés és a folyamat minden lépése hat a minőségre.
+8. Hamis: a tesztelés mellett hibaelkerülési és hibamegelőzési technikák is kellenek.
+9. Igaz: a modell mindig egyszerűsített, nézőpontfüggő absztrakció.
+10. Hamis: az implementációhoz a build, az egységtesztelés, a hibakeresés, a konfiguráció és a dokumentálás is hozzátartozik.
+
 </Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Életciklus-modellek">
+
+1. Az evolúciós fejlesztés (rapid prototyping) egyik előnye, hogy a felhasználói visszajelzések viszonylag korán megjelennek.
+2. Az evolúciós fejlesztés hátránya, hogy a felhasználói visszajelzések későn jelennek meg.
+3. A V-modellben a rendszer validálása a fejlesztési életciklus végére kerül.
+4. A V-modell a vízesésmodellből kialakított iteratív modell.
+5. Az inkrementális életciklus-modelleknél tulajdonképpen „kis” vízesésmodelleket hajtunk végre az egyes buildeknél.
+6. A RUP szekvenciális fejlesztési módszertan.
+7. A RUP agilis fejlesztési módszertan.
+8. A RUP projektirányítási eljárásokat is tartalmaz.
+9. Szekvenciális modell szerint dolgozik az a cég, ahol a követelménykezelés, a tervezés, a kódolás és a tesztelés időben átlapolódhat.
+10. Az ISO/IEC 12207 szabvány semmilyen életciklus-modellt nem ír elő.
+
+<Reveal title="Megoldás">
+
+1. Igaz: a kezdeti változatot korán látják a felhasználók.
+2. Hamis: épp ellenkezőleg, ez a módszer fő előnye.
+3. Igaz: a jobb szár csúcsán áll, bár a validáció tervezése a követelményelemzéskor történik.
+4. Hamis: a V-modell szekvenciális, a fázisok egymásra épülnek.
+5. Igaz: az inkrementumon belül a követelmény, terv, megvalósítás, teszt lépései sorban követik egymást.
+6. Hamis: fázisokon belül és a fázissoron át is iterál.
+7. Hamis: nehézsúlyú, tervvezérelt modell sok előírt munkatermékkel.
+8. Igaz: a projektmenedzsment az egyik támogató munkafolyamata.
+9. Hamis: a szekvenciális modellben a fázisok időben egymás után következnek, átlapolódás nincs.
+10. Igaz: folyamatokat sorol fel, a modellt a szervezet választja.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Agilis módszerek, XP, Scrum">
+
+1. Az Extreme Programming szerinti életciklusban a user story központi helyen van.
+2. A TDD esetén a teszteket a kód elkészítése után írják meg.
+3. A Scrum szekvenciális életciklus-modell.
+4. A Scrum projektirányítási elemeket és a szoftverfejlesztéssel kapcsolatos elemeket is tartalmaz.
+5. A Scrum előírja, hogy lehetőleg hat hónapos sprintekben kell dolgozni.
+6. Agilis projekt elején a követelmények teljes halmazát nagyon pontosan meghatározzák.
+7. Agilis projektben a tesztelők külön csoportban, a programozóktól elkülönülve dolgoznak az objektivitás érdekében.
+8. Scrum-projektben nem kell becsülni, mert a követelményeket nem lehet pontosan meghatározni a projekt elején.
+9. Nem agilisan dolgozik az a cég, amely a projektet burndown diagrammal tervezi és követi.
+10. A Definition of Done agilis projektekben segít az átadási-átvételi feltételek megfogalmazásában.
+11. A folyamatos integráció az agilis projekttervezés és projektkövetés eszköze.
+12. Agilis fejlesztésnél a kódminőséget a refaktorálás hivatott növelni.
+
+<Reveal title="Megoldás">
+
+1. Igaz: a tervezés, a becslés és a kiadás a story-kra épül.
+2. Hamis: a teszt a kód előtt készül (piros–zöld–refaktor).
+3. Hamis: iteratív és inkrementális keretrendszer.
+4. Igaz: szerepek, események és tervezés mellett az inkrementum és a Definition of Done a fejlesztés eredményére vonatkozik.
+5. Hamis: a sprint legfeljebb egy hónap, gyakran 1–2 hét.
+6. Hamis: priorizált user story-kkal indulnak, a követelmények folyamatosan finomodnak.
+7. Hamis: a tesztelők a csapat tagjai, folyamatos a kommunikáció.
+8. Hamis: a story pointos becslés és a csapatsebesség a tervezés alapja.
+9. Hamis: a burndown kifejezetten agilis tervezési és követési eszköz.
+10. Igaz: rögzíti, mikor tekinthető késznek és átadhatónak egy tétel.
+11. Hamis: fejlesztési gyakorlat, nem tervezési vagy követési eszköz.
+12. Igaz: a viselkedés megtartásával folyamatosan javítják a belső szerkezetet.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Iteratív és inkrementális fejlesztés">
+
+Definiáld az iteratív és az inkrementális fejlesztést, adj mindkettőre egy-egy példát, és magyarázd meg, miért mondjuk a Scrumot mindkettőnek. Mi az inkrementális szállítás két előnye és két problémája?
+
+<Reveal title="Megoldás">
+
+Inkrementális fejlesztés: a rendszer részenként (inkrementumonként) készül és kerül átadásra, mindegyik inkrementum új, használható funkcionalitást ad; a követelményeket prioritás szerint osztják az inkrementumokhoz, a folyamatban lévő inkrementum követelményei befagynak. Példa: eszközkölcsönzőben keresés, majd foglalás, majd lemondás. Iteratív fejlesztés: ugyanazt a megoldást ismételt ciklusokban dolgozzuk át a visszajelzések alapján. Példa: a keresés rangsorolásának többszöri finomítása. A Scrum-sprint időkeretes, ismétlődő ciklus (iteráció), amely minden alkalommal egy Definition of Done szerinti inkrementumot állít elő, és a meglévő funkciókat is javíthatja.
+
+Előnyök: korai értékszállítás; a korai inkrementumok prototípusként segítik a követelmények pontosítását; kisebb a teljes kudarc kockázata; a legfontosabb szolgáltatások kapják a legtöbb tesztet. Problémák: a közös alapszolgáltatások korai azonosítása nehéz; az inkrementumoknak kicsinek kell lenniük; hiányos kezdeti specifikáció mellett nehéz szerződést kötni.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A RUP fázisai">
+
+Sorold fel a RUP négy fázisát a mérföldköveikkel, nevezz meg három alapvető és két támogató munkafolyamatot, és indokold, miért nem szekvenciális a RUP!
+
+<Reveal title="Megoldás">
+
+Kezdés (üzleti eset, hatókör; mérföldkő: életciklus-célok), kidolgozás (problématerület, architektúra, fő kockázatok, projektterv; életciklus-architektúra), megvalósítás (tervezés, programozás, tesztelés; kezdeti működőképesség), átadás (telepítés a felhasználói környezetbe; termékkiadás). Alapvető munkafolyamatok például: követelmények, elemzés és tervezés, implementáció, tesztelés (továbbá üzleti modellezés, telepítés). Támogatók: konfiguráció- és változáskezelés, projektmenedzsment, környezet. Nem szekvenciális, mert a fázisokon belül több iteráció fut, a teljes fázissor inkrementálisan ismételhető, és minden munkafolyamat minden fázisban jelen van, csak eltérő intenzitással.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Burndown és csapatsebesség számolása">
+
+Egy ötnapos sprint 30 story ponttal indul. A napi befejezett munka: 6, 4, 9, 8 és 7 pont. A második napon 6 pontnyi új, a sprintcélhoz szükséges munka kerül be. (a) Add meg a napi hátralévő munkát és az egyenletes referenciát! (b) Miért emelkedik a vonal a második napon? (c) Mekkora a sprint sebessége, ha minden befejezett munka teljesíti a DoD-t, és mi lesz a maradékkal? (d) A Product Backlogban 170 pont maradt, az utolsó három sprint sebessége 34, 30 és 32 pont. Hány sprint kell még?
+
+<Reveal title="Megoldás">
+
+(a) Mért értékek a napok végén: 30, 24, 26, 17, 9, 2 (mert $30-6=24$, $24-4+6=26$, $26-9=17$, $17-8=9$, $9-7=2$). Referencia: 30, 24, 18, 12, 6, 0.
+
+(b) A második napon 4 pont készült el, de 6 pont új munka került be, a nettó változás +2. A vonal eredményes munka mellett is emelkedhet.
+
+(c) A sebesség $6+4+9+8+7=34$ pont. A maradék 2 pont nem kész, nem számít bele a sebességbe, és visszakerül a Product Backlogba, ahol a Product Owner újra sorrendezi.
+
+(d) Az átlagos sebesség $(34+30+32)/3=32$ pont, $170/32 \approx 5{,}3$, tehát 6 sprint szükséges, változatlan terjedelem és sebesség mellett.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A V-modell felrajzolása">
+
+Rajzold fel a V-modellt! Nevezd meg a bal és a jobb szár lépéseit, és kösd össze a szintpárokat! Melyik lépésben tervezik az átvételi (validációs) teszteket, és mikor hajtják végre őket?
+
+<Reveal title="Megoldás">
+
+Bal szár fentről lefelé: követelmények elemzése, rendszerspecifikáció, architektúratervezés, modultervezés; a V alja a modul megvalósítása; jobb szár alulról felfelé: modulellenőrzés, rendszerintegráció (integrációs teszt), rendszerszintű ellenőrzés (rendszerteszt), rendszerszintű jóváhagyás (validáció). Párok: követelményelemzés és rendszervalidáció, specifikáció és rendszerteszt, architektúra és integrációs teszt, modulterv és modulteszt. Az átvételi teszteket a követelményelemzéskor tervezik, és az életciklus végén, a rendszerszintű jóváhagyáskor hajtják végre. Utána következik az üzemeltetés és karbantartás.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="WIP-limit és átfutási idő">
+
+Egy Kanban-táblán átlagosan 15 kártya van folyamatban, a csapat hetente átlagosan 5 tételt fejez be. (a) Mekkora az átlagos átfutási idő? (b) A csapat 10-re csökkenti a WIP-limitet, az átbocsátás változatlan. Mi történik az átfutási idővel, és miért javulhat ettől az áramlás?
+
+<Reveal title="Megoldás">
+
+(a) Little törvénye szerint az átlagos átfutási idő $15/5=3$ hét. (b) $10/5=2$ hét. Kevesebb párhuzamos munka mellett kevesebb a feladatváltás és a várakozás, a szűk keresztmetszet hamarabb láthatóvá válik, és a csapat a befejezésre koncentrál az új munka elkezdése helyett.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="szt-softeng-01" />
+- <SourceLink id="szt-softeng-02" />
+- <SourceLink id="szt-softeng-04" />
+- <SourceLink id="szt-2024-eletciklus" />
+- <SourceLink id="szt-2024-agilis" />
+- <SourceLink id="szt-kviz" />
+- <SourceLink id="szt-sommerville" />
+- <SourceLink id="szoftvertechnologia-s3" />
+
+</Sources>

@@ -1,0 +1,27 @@
+---
+// The topic's own terms, placed by rehype-note-layout just before the chapter-end check.
+import { glossaryOf } from '../../lib/content'
+import { inlineMath } from '../../lib/inline-math'
+import { topicHref } from '../../lib/site'
+
+interface Props { subject: string; topic: string }
+const { subject, topic } = Astro.props
+const collator = new Intl.Collator('hu', { sensitivity: 'base' })
+const entries = glossaryOf(subject)
+  .filter(entry => entry.topic === topic || entry.also.some(place => place.topic === topic))
+  .sort((a, b) => collator.compare(a.term, b.term))
+const glossaryHref = topicHref(subject, 'fogalomtar')
+---
+{entries.length > 0 && (
+  <section class="topic-glossary">
+    <h2 id="a-temakor-fogalmai">A témakör fogalmai</h2>
+    <dl class="g-list">
+      {entries.map(entry => (
+        <div class="g-entry">
+          <dt><a href={`${glossaryHref}#${entry.id}`}>{entry.term}</a></dt>
+          <dd set:html={inlineMath(entry.definition)} />
+        </div>
+      ))}
+    </dl>
+  </section>
+)}

@@ -1,372 +1,311 @@
 ---
-title: "A kilenc vizsgázó tervezési minta"
-n: "06"
-order: 6
-minutes: 48
-objectives: ["Válassz mintát a változás felelőssége és az együttműködő objektumok alapján."]
+title: "Tervezési minták alapjai"
+n: "07"
+order: 7
+minutes: 25
+objectives: ["Mondd el, mi a tervezési minta, hogyan írjuk le és csoportosítjuk, és egy feladatleírásból válaszd ki a kilenc minta közül a megfelelőt."]
 ---
 
-import { ObserverLab } from '@/components/observer-lab'
+## Mi a tervezési minta?
+
+A tervezési minta egy gyakran előforduló tervezési problémát, annak környezetét és a megoldás magját írja le úgy, hogy a megoldás sok különböző gyakorlati esetben újra alkalmazható legyen. A Gamma, Helm, Johnson és Vlissides szerzőnégyes (a „Gang of Four”, röviden GoF) 1994-es könyve szerint a minta egymással kommunikáló komponensek gyakran ismétlődő szerkezetét rögzíti, amely egy általános tervezési problémát old meg egy adott környezetben. A könyv 23 mintája ma is a közös alap, a tárgy kilenc vizsgamintája is ebből a katalógusból való.
+
+A minta nem kész kód és nem könyvtár, amelyet egyszerűen be lehet emelni a programba. Inkább terv: megmondja, milyen szerepű osztályok és objektumok vesznek részt a megoldásban, és hogyan működnek együtt, de a konkrét osztályneveket, a metódusok paramétereit és a részleteket mindig az adott programhoz kell igazítani. Ezért ugyanannak a mintának két programban egészen eltérő lehet a kódja. Az algoritmus ezzel szemben pontos lépéssort ad egy feladat megoldására. A minta egy szinttel feljebb, a felelősségek elosztásáról szól.
+
+Tágabb értelemben szinte minden bevált fogás „minta”, akár egy interfész bevezetése is. A tárgy a szorosabb értelmet használja: névvel ellátott, katalógusban leírt megoldást, amelynek ismertek a szereplői és a következményei. Ennek nagy haszna a közös szókincs. Ha egy fejlesztő azt mondja, hogy „ide Observer kell”, a mintát ismerő kollégái egy szóból értik, milyen objektumok milyen szerepben szerepelnek a tervben. A minták tapasztalati tudást hordoznak: magunk is rájöhetnénk a megoldásra, de az sokáig tartana, és nem mindig sikerülne.
+
+Jó bevezető példa a Model–View–Controller felépítés, amely a Smalltalk-80 felhasználói felületeihez született. Az adat (model) és a megjelenítés (view) szét van választva, és köztük előfizetés–értesítés kapcsolat áll fenn. Egy modellhez több nézet csatolható, a modell változásakor mindegyik értesítést kap, és lekérdezve a modell állapotát frissíti magát. Új nézet a modell módosítása nélkül kapcsolható be. Ha ezt a viszonyt elvonatkoztatjuk a modell–nézet esettől, egy általános megoldást kapunk arra, hogy egy objektum változásakor tetszőleges más objektumokat értesíteni tudjon anélkül, hogy a konkrét osztályaikat ismerné. Ez az Observer minta.
+
+<Figure assetId="szoftvertechnikak-mintak-01-egy-modell-harom-nezet" caption="Egy modell, három nézet" alt="Egy táblázatos, egy oszlopdiagramos és egy kördiagramos nézetablak ugyanazt a modellt (a = 50%, b = 30%, c = 20%) mutatja. Mindhárom ablakot kétirányú nyíl köti a modellt jelölő ellipszishez, ezek a modell és a nézetek közti értesítést és lekérdezést jelzik." />
+
+## Mire jók a minták?
+
+A tervezési minták a fejlesztés tervezési fázisában segítenek (az elemzési fázisnak saját, úgynevezett analízismintái vannak). Három dolog nehéz a tervezésben, és mindháromban segítenek. Az első a megfelelő objektumok megtalálása: a specifikáció főneveiből és igéiből kiinduló módszerek a valós világ fogalmait jól megtalálják, de egy rendszerben sok olyan osztály is kell, amelynek nincs valós megfelelője. Ilyenek az alacsony szintű segédosztályok vagy a folyamatot vezérlő (control) osztályok. Egy gyár, egy stratégia vagy egy helyettes objektum tipikusan ilyen „kitalált” osztály, és a minta mondja meg, hogy szükség van rá.
+
+A második cél az újrafelhasználhatóság (design for reuse). Ez nem adódik magától, a tervezéskor szem előtt kell tartani, hosszú távon viszont a leghatékonyabb költségcsökkentés. Ennek csúcsa a keretrendszer: egy problématerület (ablakozós, dokumentumkezelő, grafikus rendszerek) alkalmazásainak architektúráját meghatározó, előre megírt, együttműködő osztályok halmaza. A keretrendszert használó programozó leszármaztat ezekből az osztályokból és felüldefiniálja a virtuális metódusaikat, mint a Windows Forms `Form` ősosztályánál. Így keveset kell kódolni, az alkalmazások szerkezete egységes lesz, és a magas szintű terv is újrahasznosul. A keretrendszerek belsejében sok tervezési minta dolgozik.
+
+A harmadik cél a változtathatóság (design for change). A feladatot az elején ritkán lehet pontosan definiálni, és egy szoftver az első kiadás után évekig, sok iterációban fejlődik tovább. Úgy érdemes tervezni, hogy egy változtatáskor ne kelljen kidobni a meglévő részeket, minél kevesebb helyen kelljen hozzányúlni a kódhoz, és ideális esetben elég legyen egy új osztályt leszármaztatni. Így kevesebb új hibát viszünk a már működő részekbe. A közös alapelv mindhárom célnál a komponensek közötti függőségek csökkentése: egy változás minél kevesebb komponenst érintsen.
+
+Egy valódi rendszerben a minták nem egyedül állnak. Általában egy architektúraszintű minta adja az alapszerkezetet (például rétegek vagy dokumentum–nézet), a részletes tervezésnél pedig több tervezési mintát használunk, akár egymással kombinálva. Mindegyik minta egy részproblémára hozza a maga megoldását.
+
+A rugalmasságnak ára van: minden minta új osztályokat és közvetett hívásokat visz a kódba. Nem érdemes mindent változtathatóra tervezni, mert az költséges. Előre kell végiggondolni, hol várható bővítés, és csak ott beépíteni a rugalmasságot. A frissen megismert mintákat mindenhol alkalmazni csábító, de egy egyszerű `if` vagy egy lambdakifejezés sokszor olvashatóbb, mint egy teljes osztályhierarchia. A minta akkor jó választás, ha a feladatban valóban megvan az a változás, amelyet elszigetel.
+
+## A minták leírása
+
+A minták leírására nincs önálló nyelv. A szerkezetet UML-lel (régebben OMT-vel) adjuk meg, elsősorban osztálydiagrammal, a működést szekvenciadiagrammal, a többit szöveges leírás egészíti ki. Egy minta leírásának négy alapeleme van:
+
+- **Név.** Röviden azonosítja a mintát. A kommunikáció miatt fontos: elég a névre hivatkozni, és aki ismeri a mintát, tudja, milyen szerepek szerepelnek a tervben.
+- **Probléma.** A megoldandó probléma és a környezet (context) bemutatása, gyakran konkrét példán keresztül.
+- **Megoldás.** A megoldás elemei, kapcsolataik, felelősségük és együttműködésük. Nem egy konkrét eset megoldása, hanem absztrakt leírás, amely sok esetre ráhúzható.
+- **Következmények.** Az alkalmazás előnyei, hátrányai és költségei. Fontos tapasztalatokat rögzítenek, és segítenek a minták közti választásban.
+
+A GoF-katalógus ennél részletesebb, egységes sémát használ, minden mintát ugyanezekkel a szempontokkal ír le:
+
+| Szempont | Mit tartalmaz? |
+| --- | --- |
+| Név (Name) | A minta neve. |
+| Szándék (Intent) | Mi a minta célja, mit valósít meg. |
+| Más nevek (Also known as) | Alternatív elnevezések, például a Factory Method „virtuális konstruktor” neve. |
+| Motiváció (Motivation) | Egy tervezési probléma, rendszerint gyakorlati példán, és az, hogyan oldja meg a minta. |
+| Alkalmazhatóság (Applicability) | Azok a helyzetek, amelyekben a minta jól használható. |
+| Szerkezet (Structure) | A megoldás osztály- és objektumvázlata, ma UML-diagram. |
+| Résztvevők (Participants) | A szereplő osztályok és objektumok rövid leírása, felelőssége. |
+| Együttműködés (Collaboration) | Hogyan működnek együtt a résztvevők a felelősségük ellátásában. |
+| Következmények (Consequences) | Milyen eszközökkel és mennyire hatékonyan oldja meg a minta a feladatot, mi az ára. |
+| Implementáció (Implementation) | Megvalósítási nehézségek, jó tanácsok, nyelvfüggő kérdések. |
+| Mintakód (Sample code) | Jellegzetes kódrészletek egy konkrét példán. |
+| Ismert felhasználások (Known uses) | Ismert rendszerek, amelyekben a minta megtalálható. |
+| Kapcsolódó minták (Related patterns) | A szorosan kapcsolódó minták és a különbségek. |
+
+Egy minta rövid, de teljes ismertetéséhez a négy alapelem kell: milyen környezetben milyen problémát old meg (név, cél, probléma), hogyan (résztvevők, osztálydiagram, néhány mintánál szekvenciadiagram), és mi a következménye. Egy jó ismertetés a mintát általánosan és egy konkrét példán is bemutatja. A 07–09. témakör mintái ezt a sémát követik.
+
+## Csoportosítás
+
+### Hatókör szerint
+
+A minták aszerint is csoportosíthatók, hogy a szoftverrendszer melyik szintjén használjuk őket, az architektúrától a kódolásig.
+
+- **Architekturális minták.** A rendszer alapszerkezetét adják meg: alrendszereket definiálnak, kijelölik a felelősségüket, és szabályokat adnak a kapcsolatukra. Ilyen a rétegzett felépítés, az MVC, a dokumentum–nézet és a csővezeték (pipes and filters) architektúra.
+- **Tervezési minták.** A hagyományos értelemben vett minták, alrendszereken, komponenseken belül használjuk őket. Hatókörük középen van: a rendszer alapszerkezetére nincsenek hatással, a programozási nyelvtől viszont függetlenek.
+- **Idiómák.** Alacsony szintű, egy adott programozási nyelvhez kötődő minták: azt mutatják meg, hogyan lehet a nyelv eszközeivel egy gyakori problémát általánosan és hatékonyan megoldani. Klasszikus C++-példa a smart pointer: egy pointerként használható burkolóosztály, amely számolja az objektumra mutató hivatkozásokat, és a számláló nullára csökkenésekor felszabadítja az objektumot, így a megosztott objektum felszabadításáért senkinek sem kell külön felelnie. A C#-ban hasonló idióma az `IDisposable` erőforrás `using` blokkal való lezárása.
+
+A határok nem élesek. Több tervezési minta jól alkalmazható architektúra- vagy idiómaszinten is, ahogy az Observer az MVC-ben.
+
+### Cél és szint szerint
+
+A GoF-katalógus két szempont szerint rendezi a mintákat. A cél szerinti csoport azt mondja meg, milyen problémát old meg a minta:
+
+- A **létrehozási minták** (creational) az objektumok létrehozását teszik rugalmassá: elrejtik, hogy pontosan melyik osztály példányosodik, mikor és hány példányban.
+- A **szerkezeti minták** (structural, a diákon strukturális minták) osztályok és objektumok nagyobb szerkezetekbe kapcsolását írják le.
+- A **viselkedési minták** (behavioral) az objektumok közti kommunikációt, a felelősségek és algoritmusok elosztását szervezik.
+
+A második szempont az, hogy a minta osztályok vagy objektumok közti kapcsolatra épül. Az **osztályszintű minták** öröklést használnak, a kapcsolat fordítási időben rögzül. Az **objektumszintű minták** objektumok közti kompozícióra és delegálásra építenek, a kapcsolat futás közben is változtatható. A GoF 23 mintája így oszlik meg:
+
+| | Létrehozási | Szerkezeti | Viselkedési |
+| --- | --- | --- | --- |
+| **Osztályszintű** | Factory Method | Adapter (osztályadapter) | Interpreter, Template Method |
+| **Objektumszintű** | Abstract Factory, Builder, Prototype, Singleton | Adapter (objektumadapter), Bridge, Composite, Decorator, Facade, Flyweight, Proxy | Chain of Responsibility, Command, Iterator, Mediator, Memento, Observer, State, Strategy, Visitor |
+
+Az Adapter mindkét sorban szerepel, mert osztályadapterként örökléssel, objektumadapterként becsomagolással is megvalósítható.
+
+## OO-elvek a minták mögött
+
+A minták mögött néhány visszatérő objektumorientált elv áll. Ha ezeket felismered, egy új mintát is könnyebb megérteni.
+
+**Interfészre programozás, nem implementációra.** A kliens a szolgáltatót egy interfészen vagy absztrakt ősön keresztül éri el, a konkrét osztályt nem ismeri. Az Abstract Factorynál a kliens csak az absztrakt gyárat és az absztrakt termékeket látja, a Proxynál és az Adapternél a kliens ugyanazt a cél-interfészt hívja, mint korábban, az Observer alanya pedig csak a közös megfigyelő-interfészt ismeri. Így a konkrét megvalósítás a kliens módosítása nélkül cserélhető.
+
+**Kompozíció öröklés helyett.** Az öröklés fordítási időben rögzíti a viselkedést, és ha egy osztály több, egymástól független szempont szerint is változhat, a leszármazottak száma a kombinációk számával nő. Ha a változó viselkedést egy külön objektumba tesszük, és az osztály csak hivatkozik rá, a viselkedés futás közben is cserélhető. A Strategy minta pont ezt javasolja: származtatás és bonyolult hierarchia helyett az osztály viselkedésének különböző aspektusait kompozícióval tesszük paraméterezhetővé.
+
+**A változó rész egységbezárása.** Keresd meg, mi fog változni, és zárd egy helyre, a többi kódtól elválasztva. Az Abstract Factory a termékcsalád létrehozását zárja egy gyárba, a Factory Method egy felüldefiniálható metódusba, a Strategy egy algoritmust egy osztályba, a Memento az állapot tartalmát egy, a kívülállók számára átlátszatlan objektumba. Ha új változat jön, csak ezt az egy helyet kell bővíteni, a többi kód változatlan marad.
+
+Mindhárom elv ugyanazt szolgálja: a függőségek csökkentését, vagyis hogy egy változás minél kevesebb komponenst érintsen.
+
+## A kilenc minta áttekintése
+
+A tárgy kilenc mintát tárgyal részletesen. A magyar nevek a szakirodalomban is használt fordítások, a gyakorlatban többnyire az angol nevet használjuk.
+
+| Minta | Magyar név | Csoport | Szándék röviden | Témakör |
+| --- | --- | --- | --- | --- |
+| Abstract Factory | Elvont gyár | Létrehozási | Összetartozó objektumok családját hozza létre úgy, hogy a kliens nem ismeri a konkrét osztályokat. A család cseréje a gyár cseréje. | 07. Létrehozási minták |
+| Factory Method | Gyártófüggvény | Létrehozási | Az ősosztály tudja, mikor kell létrehozni egy objektumot, a leszármazott dönti el, melyik osztályból. | 07. Létrehozási minták |
+| Singleton | Egyke | Létrehozási | Egy osztályból csak egy példány létezhet, és ehhez globális hozzáférési pontot ad. | 07. Létrehozási minták |
+| Adapter | Illesztő | Szerkezeti | Egy osztály interfészét a kliens által várt interfészre alakítja, így inkompatibilis osztályok együtt tudnak működni. | 08. Szerkezeti minták |
+| Composite | Összetett | Szerkezeti | Rész–egész viszonyban álló objektumokat fába rendez, és a levelet és az összetett elemet egységesen kezelhetővé teszi. | 08. Szerkezeti minták |
+| Proxy | Helyettes | Szerkezeti | Egy helyettesítő objektum, amely ugyanazt az interfészt nyújtja, és szabályozza a valódi objektumhoz való hozzáférést. | 08. Szerkezeti minták |
+| Memento | Emlékeztető | Viselkedési | Az egységbezárás megsértése nélkül menti el egy objektum állapotát, hogy később visszaállítható legyen. | 09. Viselkedési minták |
+| Observer | Megfigyelő | Viselkedési | Egy objektum állapotváltozásáról értesülnek a feliratkozott objektumok, anélkül hogy az alany a konkrét osztályukat ismerné. | 09. Viselkedési minták |
+| Strategy | Stratégia | Viselkedési | Egy algoritmuscsalád tagjait külön osztályokba zárja, így a kliens számára futás közben is cserélhetők. | 09. Viselkedési minták |
 
 ## Hogyan ismerd fel a mintát?
 
-Egy tervezési minta visszatérő tervezési probléma megoldásának szerkezetét, szerepeit és következményeit rögzíti. A vizsgaválaszban nevezd meg a szándékot, az alkalmazhatósági feltételt, a szereplőket, az együttműködést és egy árnyoldalt. A létrehozási mintákhoz tartozik az Abstract Factory, a Factory Method és a Singleton. Strukturális az Adapter, a Composite és a Proxy. Viselkedési a Memento, az Observer és a Strategy. Egy kódrészletben ugyanaz az alak több mintára hasonlíthat. A választ az indokolja, hogy melyik változást akarták elkülöníteni. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-t1">[T1]</SourceLink>
-
-## Abstract Factory. Összetartozó termékcsalád
-
-<Callout kind="tip" title="Mire figyelj a feladatban?">
-
-<Term name="Abstract Factory" variant="highlight">Abstract Factory</Term>. Sorold fel a kategóriákat és a családokat. Ha egyetlen döntéssel több különböző kategória összeillő változatát kell cserélni, keresd a családot előállító gyárat.
-
-</Callout>
-
-<Block id="sztech-mintak-bekezdes-01">
-
-Szándék: egymáshoz illő terméktípusok előállítása közös gyáron keresztül. Szerepek: kliens, absztrakt gyár, konkrét gyár, absztrakt és konkrét termékek. A kliens az összes terméket ugyanattól a konfigurált gyártól kéri. A tárolási mód cseréje érintheti a gyárválasztást és a család megvalósításait. Egy új terméktípus felvétele az egész gyárszerződést módosíthatja.
-
-</Block>
-
-Megoldott példa. A tesztgyár CreateCatalog és CreateReservationStore művelete két memóriabeli, közös állapotra hivatkozó terméket ad. A kliens meghívja mindkettőt, majd a katalógusban látott 8 darabból a tárban foglal 5-öt. A következő olvasás 3 darabot mutat. Az éles SQL-gyár két SQL-terméket adna, a kliens szerződése változatlan. Ha a két gyárból összekevered a termékeket, a foglalás a másik adatforrást módosíthatja, így a következő olvasás továbbra is 8-at mutathat. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-t3">[T3]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-02">
-
-Önellenőrzés. Kikényszeríti-e a név, hogy a két termék ugyanazt az állapotot használja? Nem. A konkrét gyár konstrukciójában kell közös állapotot vagy konzisztens providert adni, és érdemes szerződésszinten védeni a családképzést.
-
-</Block>
-
-## Factory Method. Létrehozási pont egy örökölt munkamenetben
-
-<Block id="sztech-mintak-bekezdes-03">
-
-Szándék: az ős rögzíti a munkamenetet, a konkrét létrehozást felülírható metódus választja ki. Szerepek: Creator, ConcreteCreator, Product, ConcreteProduct. Az ős a termék felületét használja. Az öröklési pont új típust enged, de ha túl sok változatot külön alosztállyal kombinálsz, az osztályok száma nőhet.
-
-</Block>
-
-Megoldott példa. A ReportJob.Execute először hívja a CreateWriter gyártómetódust, majd egy sort ír a kapott IWriter segítségével. A CsvJob példánya a felüldefiniálás miatt CsvWriter-t ad. A kliens ReportJob típusú változón át hívja az Execute-ot, a kiírt sor mégis CSV formátumú. A virtuális diszpécselés a példány konkrét fajtáját követi. <SourceLink id="sztech-t4">[T4]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-04">
-
-Önellenőrzés. Mi történik PdfJob példányon ugyanannál az Execute hívásnál? A CreateWriter PdfWriter-t ad, miközben az alaposztály munkamenete megmarad.
-
-</Block>
-
-## Singleton. Egyetlen megosztott példány
-
-<Block id="sztech-mintak-bekezdes-05">
-
-Szándék: meghatározott hatókörben egyetlen példány és közös hozzáférési pont. A konstruktor privát, a típus statikus Instance tulajdonsága ugyanazt a példányt adja. A típus inicializálása vagy megfelelő Lazy&lt;T> kezelés biztosíthatja, hogy két szál ne hozzon létre két példányt. Ez a példány belső műveleteinek szálbiztonságát külön nem garantálja. A globális állapot rejtett függőséget és tesztek közti áthallást okozhat.
-
-</Block>
-
-Megoldott példa. A és B meghívja a Configuration.Instance tulajdonságot. Az inicializálás egyetlen konfigurációs objektumot hoz létre, mindkét referencia ugyanarra mutat. ReferenceEquals(A, B) értéke True. Ha a program két külön folyamatban fut, mindkét folyamat saját konfigurációt hozhat létre. <SourceLink id="sztech-t5">[T5]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-06">
-
-Önellenőrzés. Szálbiztos-e egy közös példányban tárolt normál lista minden művelete? A példány létrejötte és a lista módosítása külön kérdés. A közös listához saját szinkronizálási szabály kell.
-
-</Block>
-
-## Adapter. Felület és reprezentáció illesztése
-
-<Block id="sztech-mintak-bekezdes-07">
-
-Szándék: a meglévő komponens felületét a kliens által várt felülethez alakítja. A kliens Targetet hív, az Adapter becsomagolja az Adaptee-t, delegál és szükség szerint konvertál. Objektumadapter kompozíciót használ. Osztályadapter a megfelelő öröklési lehetőségekre támaszkodik, C#-ban osztályok többszörös öröklése nélkül. Az átalakítás eltüntethet pontosságot vagy eltérő hibák kezelését kívánhatja.
-
-</Block>
-
-Megoldott példa. A kliens Celsiusban vár értéket, a beszállítói szenzor 77 °F-ot ad. Az Adapter lekéri a 77-et, 32-t levon, majd 5-tel szoroz és 9-cel oszt. A Celsius-felület 25 °C-ot ad. A köztes értékek 45 és 225. <SourceLink id="sztech-t6">[T6]</SourceLink>
-
-$$
-C=(F-32)\frac{5}{9}
-$$
-
-<Block id="sztech-mintak-bekezdes-08">
-
-Önellenőrzés. Mit ad a 68 °F bemenet? 68 − 32 = 36, 36 × 5 = 180, 180 / 9 = 20 °C. Egész osztás miatt például 70 °F-nál tört rész veszne el, ezért általános mérésnél lebegőpontos számítás szükséges.
-
-</Block>
-
-## Composite. Egységes művelet levélen és részfán
-
-<Block id="sztech-mintak-bekezdes-09">
-
-Szándék: rész–egész fán a kliens egységesen hívhassa a műveletet a levélen és az összetett csomóponton. Szerepek: Component, Leaf, Composite és Client. A levél lokálisan válaszol, a Composite a gyerekekhez delegál és összesít. A kliensnek nem kell minden csomópont típusára elágaznia. A fa aciklikussága és az érvényes gyerektípusok megőrzése külön felelősség.
-
-</Block>
-
-Megoldott példa. A gyökér két gyereke az 5 oldalas jelentés és egy mappa. A mappa két fájlja 2 és 7 oldalas. Az oldalszám lekérése a levelekig jut. Belső összeg 9, gyökérösszeg 14. Az összegzés sorrendje a bejárással követhető. Egy n csomópontú fán teljes bejárással az idő O(n), a rekurzív hívásverem O(h), ahol h a fa magassága. <SourceLink id="sztech-t7">[T7]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-10">
-
-Önellenőrzés. Mit ad ugyanaz a függvény a belső mappára és az üres mappára? 9-et és 0-t. Ha a csomópontok közös részfát használhatnak, szerződésben kell rögzíteni, hogy az előfordulások vagy az egyedi fájlok számítanak.
-
-</Block>
-
-## Proxy. Közvetített hozzáférés
-
-Szándék: helyettesítő objektum szabályozza a valódi szolgáltatás elérését. A Proxy és a RealSubject egy, a kliens által ismert szerződést nyújt, és a Proxy dönti el, hogy mikor és hogyan továbbítja a kérést. Késleltetett létrehozás, távoli hívás, hozzáférés-szabályozás és gyorsítótárazás is lehetséges. Gyorsítótár esetén lejárat vagy érvénytelenítés kell. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-t8">[T8]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-11">
-
-Megoldott példa. Egy képelőnézeti Proxy kezdetben nem tart memóriában képet. Az első Draw kérés betölti a valódi objektumot, majd továbbítja a Draw-t. A második Draw a már betöltött képre megy. Eredmény: egy betöltés, két rajzolás. Ha a megjelenítés kéri a kép új változatát, a Proxy új betöltést indíthat az érvénytelenítés után.
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-12">
-
-Önellenőrzés. Mi a minta, ha a kliens PNG-t vár, a másik komponens kizárólag régi pixeltömböt ért? Ha a domináns feladat az eltérő szerződés átalakítása, Adapter.
-
-</Block>
-
-## Memento. Korábbi állapot visszaállítása
-
-<Callout kind="tip" title="Mire figyelj a feladatban?">
-
-<Term name="Memento" variant="highlight">Memento</Term>. Párosítsd a szerepeket a műveletekkel. Ki ment, ki őriz, és ki állít helyre?
-
-</Callout>
-
-Szándék: a már létező objektum állapotát mentsük és állítsuk vissza a belső reprezentáció kiteregetése nélkül. Az Originator létrehozza és visszaolvassa a Mementót. A Caretaker időrendben tárolja, átadja visszaállításkor, és nem módosítja a tartalmát. A pillanatkép értékmásolatot, változtathatatlan adatot vagy tartós reprezentációt igényel. Különben egy későbbi módosítás a régi állapotot is megváltoztathatja. <SourceLink id="sztech-t9">[T9]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-13">
-
-Megoldott példa. A jegyzet szövege „a”. Mentsük az „a” állapotot, majd fűzzünk hozzá egy b-t. Mentsük az „ab” állapotot, majd fűzzünk hozzá egy c-t. Az aktuális szöveg „abc”, a verem alulról [„a”, „ab”]. Az első Undo az „ab” állapotot állítja vissza, a második az „a”-t. Az Undo gondoskodik a megfelelő mentés kivételéről.
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-14">
-
-Önellenőrzés. Miért hibás egy mutábilis StringBuilder referencia eltárolása önmagában? A mentés és az élő objektum ugyanarra a módosítható példányra mutatna. A későbbi hozzáfűzés a mentésben is látszana.
-
-</Block>
-
-## Observer. Feliratkozás és változásjelzés
-
-<Callout kind="definition" title="Ki adja és ki kapja az értesítést?">
-
-Szándék: egy kiadó értesíthessen több feliratkozót a konkrét feliratkozótípusoktól való közvetlen függés nélkül. A Subject kezeli az Attach, Detach és Notify szerepét. Az <Term name="Observer" variant="highlight">Observer</Term> közös Update szerződést mutat. Egy nézet húzhatja a változott állapotot, vagy az adat az értesítésben is átadható. A kiadó tud a kezelők felületéről és referenciáiról. Az, hogy két osztály között a konkrét irányú függés megtalálható-e, az implementációtól függ. A GoF-szerű osztálydiagramon a ConcreteObserver tarthat referenciát a konkrét Subjectre a friss állapot lekérdezéséhez. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-t10">[T10]</SourceLink>
-
-</Callout>
-
-<Block id="sztech-mintak-bekezdes-15">
-
-Megoldott példa. A 2. fejezet kosara A és B feliratkozót tart nyilván. A Count = 2 művelet előbb az állapotot állítja be, majd a híváslista szerint A-t és B-t értesíti. Az egyenlő érték újabb beállításakor a kiadó kihagyja az értesítést. Az A kezelő eltávolítása után Count = 3 csak B-t értesíti.
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-16">
-
-**Megoldott nyomkövetés.** A készlet kezdetben 8 darab. A Néző, majd a Naplózó feliratkozik. A két esemény sorrendje 8 → 5 és 5 → 3. Melyik feliratkozó kapja a második értesítést, ha a Néző az első után leiratkozik? És ha aktív marad?
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-17">
-
-**Lépések.** A lista induláskor üres, az első értesítés előtt [Néző, Naplózó]. Az első eseményt mindketten megkapják. Leiratkozás után a lista [Naplózó], így a 3-as állapotról csak ő kap értesítést. A másik ágban a lista [Néző, Naplózó] marad, így a második eseménynél előbb a Néző, utána a Naplózó kapja a 3-as állapotot. A készlet mindkét ágban 3.
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-18">
-
-**Önellenőrzés.** Ha a Néző még az első változás előtt leiratkozik, mindkét értesítést egyedül a Naplózó kapja. A feliratkozói lista módosítása a következő értesítés címzettjeit változtatja meg.
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-19">
-
-Önellenőrzés. Lehet-e a kiszállítás automatikusan aszinkron? A C# példában szinkron. Más Observer-megvalósítás adhat sorosított vagy aszinkron értesítést, de akkor annak sorrendjét és hibakezelését külön a szerződésben kell megadni.
-
-</Block>
-
-<ObserverLab client:visible />
-
-## Strategy. A művelet algoritmusa cserélhető
-
-Szándék: a Context ugyanazt a feladatot több algoritmussal tudja elvégezni. A <Term name="Strategy">Strategy</Term> felület rögzíti a művelet alakját, a ConcreteStrategy objektumok adják a számítást. A kiválasztás a kliensben, a konfigurációban vagy külön választási szabályban történhet. A kontextus az algoritmust delegálja, így a változatok külön tesztelhetők. A választás felelősségét továbbra is valakinek viselnie kell. <SourceLink id="sztech-t11">[T11]</SourceLink>
-
-<Block id="sztech-mintak-bekezdes-20">
-
-Megoldott példa. Egy 6 000 Ft-os rendelésre a teljes ár stratégia 6 000 Ft-ot ad, a kedvezményes stratégia 90%-ot, azaz 5 400 Ft-ot. Az egyetlen változás a kontextusban, hogy melyik számító objektumot kapja.
-
-</Block>
-
-<Block id="sztech-mintak-bekezdes-21">
-
-Önellenőrzés. Hogyan adnál ingyenes tételt úgy, hogy csak a kedvezményszámítás módosuljon? Új IPrice megvalósítás 0-val, és a kliens azt adja át a kontextusnak. A termékek létrehozási szabálya ettől független.
-
-</Block>
-
-## Futtatható példa. Strategy és Composite külön felelőssége
+Egy feladatleírásból vagy kódrészletből úgy érdemes mintát választani, hogy először megkeresed, **mi változik**, és **ki dönt** a változatról. Egy kódban ugyanaz az alak (egy interfész és egy rá mutató referencia) több mintára is hasonlíthat. A választást az dönti el, melyik változást akarták elszigetelni.
+
+| Ha a feladatban ez szerepel… | …akkor ezt a mintát keresd |
+| --- | --- |
+| Több, egymáshoz illő objektumfajtát kell együtt cserélni (téma, platform, adatbázis-szolgáltató, játékszint), és nem keveredhetnek | Abstract Factory |
+| Egy keretrendszer tudja, mikor kell létrehozni egy objektumot, de a típusát csak a ráépülő alkalmazás ismeri | Factory Method |
+| Egy osztályból csak egy példány lehet, és azt sok helyről el kell érni | Singleton |
+| Egy meglévő (régi, külső) osztályt kell egy eltérő interfészt váró kliens alá illeszteni | Adapter |
+| Tetszőleges mélységben egymásba ágyazott elemek (mappa és fájl, szervezeti egység és személy), amelyeken ugyanaz a művelet hívható | Composite |
+| A kliens és a valódi objektum közé kell beékelni valamit (lusta betöltés, jogosultság-ellenőrzés, távoli elérés, gyorsítótár), a kliens változtatása nélkül | Proxy |
+| Egy objektum állapotát el kell menteni és vissza kell állítani (undo), de a tagváltozói nem lehetnek publikusak | Memento |
+| Egy objektum változására több, később bővíthető objektumnak kell reagálnia | Observer |
+| Ugyanaz a feladat többféle algoritmussal (fizetési mód, rendezés, díjszámítás) végezhető, és újabbakkal bővülhet | Strategy |
+
+A leggyakrabban összekevert párok:
+
+- **Abstract Factory és Factory Method.** Az Abstract Factory egy külön gyárobjektum, amely egy egész termékcsaládot hoz létre, és amelyet a kliens kap meg (kompozíció). A Factory Method egyetlen felüldefiniálható metódus az ősosztályban, a leszármazott dönti el, mit ad vissza (öröklés). A részletes összevetés a 07. témakörben van.
+- **Proxy és Adapter.** Mindkettő becsomagol egy másik objektumot és delegál neki. A Proxy **ugyanazt** az interfészt nyújtja, mint a valódi objektum, és a hozzáférést szabályozza, az Adapter **eltérő** interfészt alakít át a kliens által várt interfészre.
+- **Strategy és Factory Method.** A Strategy a viselkedést egy beadott, cserélhető objektumra bízza (kompozíció, futás közben cserélhető), a Factory Method a létrehozást egy leszármazottra (öröklés, fordítási időben rögzül).
+- **Observer és Strategy.** Az Observer értesít egy változásról tetszőleges számú feliratkozót, a Strategy egy kiválasztott algoritmussal kiszámít vagy elvégez valamit.
+
+<ExamExample title="Melyik mintát valósítja meg a kódrészlet?">
 
 ```csharp
-using System;
+interface Item { void Method1(); }
 
-interface IPrice { decimal Apply(decimal subtotal); }
-sealed class FullPrice : IPrice
+class SimpleItem : Item
 {
-    public decimal Apply(decimal subtotal) { return subtotal; }
+    public void Method1() { /* ... */ }
 }
-sealed class TenPercentOff : IPrice
+
+class SeveralItems : Item
 {
-    public decimal Apply(decimal subtotal) { return subtotal * 0.90m; }
-}
-interface IItem { decimal Subtotal(); }
-sealed class Item : IItem
-{
-    private readonly decimal price;
-    public Item(decimal price) { this.price = price; }
-    public decimal Subtotal() { return price; }
-}
-sealed class Group : IItem
-{
-    private readonly IItem[] children;
-    public Group(params IItem[] children)
+    Item[] items;
+    public void Method1()
     {
-        this.children = (IItem[])children.Clone();
-    }
-    public decimal Subtotal()
-    {
-        decimal sum = 0;
-        foreach (IItem child in children) sum += child.Subtotal();
-        return sum;
-    }
-}
-sealed class Checkout
-{
-    private readonly IPrice pricing;
-    public Checkout(IPrice pricing) { this.pricing = pricing; }
-    public decimal Total(IItem basket) { return pricing.Apply(basket.Subtotal()); }
-}
-static class Program
-{
-    static void Main()
-    {
-        var basket = new Group(new Item(1200m),
-            new Group(new Item(2400m), new Item(2400m)));
-        Console.WriteLine("{0:F0}", new Checkout(new FullPrice()).Total(basket));
-        Console.WriteLine("{0:F0}", new Checkout(new TenPercentOff()).Total(basket));
+        foreach (var item in items)
+            item.Method1();
     }
 }
 ```
 
-<Block id="sztech-mintak-bekezdes-22">
+A választható minták: Composite, Adapter, Memento, Observer, Proxy, Abstract Factory, Singleton, Strategy, Factory Method.
 
-A belső Group részösszege 4 800, a külsőé 6 000. Mindkét Checkout ugyanazt a fát járja be. A két kimeneti sor 6000 és 5400. A Group gyereklistája a tartalmazásért felel, a Checkout a kiszámított összegre alkalmaz árazási stratégiát.
+<Reveal title="Megoldás">
 
-</Block>
+Composite. Az `Item` a közös komponensinterfész, a `SimpleItem` a levél, a `SeveralItems` az összetett elem, amely maga is `Item`, és a műveletet a gyerekeire delegálja. A gyerekek tömbje `Item` típusú, így egy összetett elem további összetett elemeket is tartalmazhat. A kliens a levelet és az összetett elemet ugyanúgy, a `Method1` hívásával kezeli.
 
-<Diagram kind="mermaid" title="11. ábra. A részösszeg és az árazás" description="A Composite részösszege 1200 + (2400 + 2400) = 6000. A Strategy 6000 vagy 5400 forintot ad." code={"flowchart TB\n  A[\"Gyökér · 6000\"] --> B[\"Levél · 1200\"]\n  A --> C[\"Csoport · 4800\"]\n  C --> D[\"Levél · 2400\"]\n  C --> E[\"Levél · 2400\"]\n  A --> S[\"Árazás · 6000 vagy 5400\"]"} />
+</Reveal>
 
-<Block id="sztech-mintak-bekezdes-23">
+</ExamExample>
 
-**Gyakori hiba.** Az Abstract Factory termékcsaládot hoz létre, a Factory Method a létrehozás felülírható pontja. A Proxy az elérést közvetíti, az Adapter a szerződést illeszti. Az Observer értesít, a Strategy kiszámít vagy végrehajt egy választott algoritmust.
+## Mintaválasztás vizsgaszerű esetekben
 
-</Block>
+Az alábbi esetekben egy rövid leírásból kell kiválasztani a kilenc minta (néha további minták, például Template Method vagy Prototype) közül a legcélszerűbbet. A választást mindig egy mondattal indokold meg: mi változik, és ki viseli a döntést.
+
+<ExamExample title="Létrehozási esetek">
+
+1. Egy keretrendszerben létre kell hozni egy adott típusú objektumot, de a típusát nem ismerjük, mert az csak a keretrendszerre épülő alkalmazásban dől el.
+2. Egy játékban a `Game` osztály egy `GameElementProvider` objektummal hoz létre harcosokat, fegyvereket és épületeket. A típusuk jelenleg be van égetve, a cél az, hogy a játékos szintjétől függően más-más harcos, fegyver és épület készüljön.
+3. Egy alkalmazás minden része ugyanazt a konfigurációs objektumot használja, és ebből nem jöhet létre második példány.
+
+<Reveal title="Megoldás">
+
+1. Factory Method. Az ősosztály egy absztrakt létrehozó metódust hív, a ráépülő alkalmazás leszármazottja felüldefiniálja, és a saját típusát adja vissza.
+2. Abstract Factory. A három létrehozó művelet egy termékcsalád gyárának interfésze lesz, szintenként egy konkrét gyárral. A `Game` a gyárat interfészen át kapja meg, és a szint váltásakor a gyárat cseréli.
+3. Singleton. Az osztály maga gondoskodik arról, hogy csak egy példánya legyen, és statikus tulajdonságon át adja ki. A megosztott példány módosítható adatainak szálbiztonsága külön feladat.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Szerkezeti esetek">
+
+4. Egy `CommHandler` osztály egy külső rendszer szolgáltatásait éri el, a kliensei `ICommHandler` interfészként kapják meg. Egy jogosultság-ellenőrző objektumot kell beékelni az osztály és a kliensei közé úgy, hogy egyiket se kelljen lényegesen módosítani.
+5. Egy alkalmazás szervezetek felépítését rajzolja ki. Egy szervezetben osztályok és személyek vannak, az osztályokon belül további osztályok és személyek, tetszőleges mélységben.
+6. Egy szövegszerkesztő nagy méretű képeket jelenít meg. Egy képet csak akkor kell betölteni, amikor láthatóvá válik, de a méretére már a betöltés előtt szükség van a tördeléshez.
+7. Az új kód egy JSON-t fogadó fizetési interfészt vár, a régi, változatlanul hagyandó fizetési modul viszont XML-t fogad.
+
+<Reveal title="Megoldás">
+
+4. Proxy (védelmi proxy). Ugyanazt az `ICommHandler` interfészt valósítja meg, ellenőrzi a jogosultságot, és csak engedélyezett hívást továbbít a valódi `CommHandler`-nek.
+5. Composite. A szervezeti egység összetett elem, a személy levél, mindkettő ugyanazt a komponensinterfészt valósítja meg, így a kirajzolás rekurzívan bejárja a fát.
+6. Proxy (virtuális proxy). A helyettes tárolja a kép alapadatait (például a méretét), és csak az első rajzoláskor hozza létre a valódi képobjektumot.
+7. Adapter. Az illesztő az új interfészt valósítja meg, a hívást XML-re alakítja, és a régi modulnak delegálja.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Viselkedési esetek">
+
+8. Egy webáruház kosárlezáró osztályának több fizetési módot (bankkártya, átutalás) kell támogatnia, és könnyen bővíthetőnek kell lennie újabbakkal.
+9. Egy osztály objektumainak állapotát egy másik osztályból kell elmenteni és visszaállítani úgy, hogy a tagváltozóit nem tesszük publikussá.
+10. Egy járműfedélzeti navigációban a pozíció vagy a sebesség változásakor újra kell rajzolni a kijelzőt, határérték felett hangjelzést kell adni, és később további hasonló funkciókkal kell bővíteni a rendszert.
+11. Egy osztály működését a viselkedése több, egymástól független szempontja szerint is egyszerűen bővíthetővé kell tenni.
+
+<Reveal title="Megoldás">
+
+8. Strategy. Minden fizetési mód egy közös interfészt megvalósító stratégiaosztály, a kosár (kontextus) csak az interfészt ismeri. Új fizetési mód új osztály, a kosár kódja változatlan.
+9. Memento. Az állapotot az objektum maga csomagolja egy mementóba, a másik osztály (caretaker) csak tárolja és visszaadja, a tartalmába nem lát bele.
+10. Observer. A jármű állapota az alany, a kijelző és a figyelmeztető hang megfigyelők. Új funkció új megfigyelő, amely feliratkozik.
+11. Strategy. Szempontonként egy-egy stratégia-interfész, az osztály ezekre hivatkozik, így a viselkedés kompozícióval, öröklés nélkül paraméterezhető.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis?">
+
+Döntsd el az állításokról, hogy igazak-e!
+
+1. A Document–View architektúra az Observer tervezési minta egy speciális alkalmazása.
+2. A Document–View architektúra a Composite tervezési minta egy speciális alkalmazása.
+3. Az Adapter minta objektumadapter változatában az illesztő hivatkozást tart az illesztendő (Adaptee) objektumra, és a műveleteiben annak szolgáltatásait használja.
+4. A Singleton minta az egyetlen objektumot egy globális változóban tárolja.
+5. A Proxy egy transzparens burkoló az eredeti objektum körül, amely szabályozhatja az eredeti objektumhoz való hozzáférést.
+
+<Reveal title="Megoldás">
+
+1. Igaz: a dokumentum az alany, a nézetek a megfigyelők.
+2. Hamis: a nézetek nem alkotnak rész–egész fát.
+3. Igaz: az objektumadapter kompozícióval és delegálással dolgozik.
+4. Hamis: a példányt az osztály statikus tagváltozója tárolja, és statikus metóduson vagy tulajdonságon át érhető el. A globális hozzáférés nem globális változót jelent.
+5. Igaz: a Proxy ugyanazt az interfészt nyújtja, ezért a kliens számára átlátszó.
+
+</Reveal>
+
+</ExamExample>
 
 <Summary>
 
-Nevezd meg, mi változik. Termékcsalád: Abstract Factory. Alosztálybeli konstrukció: Factory Method. Példányszám: Singleton. Illesztés: Adapter. Rész–egész: Composite. Hozzáférés: Proxy. Mentés és visszaállítás: Memento. Értesítés: Observer. Cserélhető algoritmus: Strategy.
+- A tervezési minta egy gyakran előforduló tervezési probléma bevált, névvel ellátott megoldása. Nem kész kód, hanem szerepek és együttműködések terve, amelyet a konkrét programhoz igazítunk.
+- A leírás négy alapeleme a név, a probléma, a megoldás és a következmények. A GoF-katalógus ezt bővíti ki szándékkal, motivációval, alkalmazhatósággal, szerkezettel, résztvevőkkel, együttműködéssel, implementációval, mintakóddal, ismert felhasználásokkal és kapcsolódó mintákkal.
+- Hatókör szerint architekturális minta, tervezési minta és idióma, cél szerint létrehozási, szerkezeti és viselkedési minta létezik. Az osztályszintű minták öröklésre, az objektumszintűek kompozícióra épülnek.
+- A közös cél a függőségek csökkentése: interfészre programozás, kompozíció öröklés helyett és a változó rész egységbezárása.
+- Mintát választani úgy lehet, hogy megnevezed, mi változik, és ki dönt a változatról.
 
 </Summary>
 
-<ExamExample title="Írásbeli gyakorlókérdés">
+## Fejezetvégi önellenőrzés
 
-Melyik minta hoz létre egy technológiai családba tartozó kapcsolatot és parancsot közös szerződésen át?
+<ExamExample title="A minták leírása és szintjei">
+
+Sorold fel egy tervezési minta leírásának négy alapelemét, és mondd meg, miben különbözik egy architekturális minta, egy tervezési minta és egy idióma!
 
 <Reveal title="Megoldás">
 
-Abstract Factory. A két összetartozó terméktípus létrehozását a konkrét gyár hangolja össze.
+A négy alapelem a név, a probléma (a környezettel együtt), a megoldás (a résztvevők, kapcsolataik, felelősségük és együttműködésük absztrakt leírása) és a következmények. Az architekturális minta a teljes rendszer alapszerkezetét és alrendszereit adja meg (például rétegek, MVC). A tervezési minta alrendszeren belül, komponensek szintjén old meg egy problémát, és nyelvfüggetlen. Az idióma egy adott programozási nyelv eszközeihez kötött, alacsony szintű megoldás (például a C++ smart pointer).
 
 </Reveal>
 
 </ExamExample>
 
-## Mintaválasztás. Vizsgaszerű esetek egy körben
+<ExamExample title="Osztály- vagy objektumszintű?">
 
-A 2025-ös összefoglaló mind a kilenc mintát külön tárgyalja. Az alábbi esetekben a feladat megmutatja, mi változik, és kinek kell viselnie a döntést. Ebből indokold meg a választást egy mondatban. <SourceLink id="sztech-b14">[C7, 37–50. o.]</SourceLink>
-
-<ExamExample title="Termékcsalád, létrehozás és példányszám">
-
-1. Az alkalmazásnak ugyanabból a tárfajtából összetartozó olvasóra és íróra van szüksége.
-2. Az alaposztály kijelöli az export lépéseit, a leszármazottak adják az adott formátum íróját.
-3. Egy folyamat egy közös konfigurációs példányt használ.
+Melyik osztályszintű és melyik objektumszintű a Factory Method, az Abstract Factory és a Strategy? Mit jelent ez a megvalósításukban?
 
 <Reveal title="Megoldás">
 
-1. Abstract Factory. A gyár együtt készíti az összetartozó termékeket.
-2. Factory Method. Egy felülírható létrehozási pont adja a konkrét írót.
-3. Singleton. A példány életciklusa központilag szabályozott. A megosztott példány módosítható mezőinek szálbiztonsága külön feladat.
+A Factory Method osztályszintű: a konkrét terméket egy leszármazott osztály felüldefiniált metódusa választja ki, a kapcsolat öröklésen alapul, és fordítási időben rögzül. Az Abstract Factory és a Strategy objektumszintű: a kliens egy gyár-, illetve stratégiaobjektumra hivatkozik, és ezt az objektumot futás közben is le lehet cserélni.
 
 </Reveal>
 
 </ExamExample>
 
-<ExamExample title="Illesztés, részfa és késleltetett betöltés">
+<ExamExample title="Több minta egy rendszerben">
 
-4. A felület Celsius-fokot vár, a külső érzékelő Fahrenheitben ad adatot.
-5. Egy raktárfában mappák és ládák egyaránt megadják az összes tömegüket.
-6. Egy térképlapot csak az első megjelenítéskor kell betölteni, a hívó ugyanazt a felületet használja.
+Egy csomagküldő rendszerben (1) a szolgáltatótól függően egymáshoz illő API-kliens és címkenyomtató kell, (2) a szállítási díj képlete választható, (3) egy csomag státuszának változásáról több komponensnek értesülnie kell. Melyik részfeladatra melyik minta illik?
 
 <Reveal title="Megoldás">
 
-4. Adapter. A kliens által várt művelethez illeszti az idegen rendszert és konvertál.
-5. Composite. A levél és a részfa azonos művelettel kezelhető.
-6. Proxy. Az azonos szerződés mögött a helyettes szabályozza, mikor jusson el a kérés a valódi objektumhoz.
+(1) Abstract Factory: szolgáltatónként egy konkrét gyár hozza létre az összeillő klienst és címkenyomtatót. (2) Strategy: a díjképletek közös interfészű, cserélhető algoritmusok. (3) Observer: a csomag az alany, az értesítendő komponensek megfigyelők. Egy rendszer több mintát is használhat, mindegyiket a saját részproblémájára.
 
 </Reveal>
 
 </ExamExample>
-
-<ExamExample title="Visszaállítás, értesítés és díjszámítás">
-
-7. Egy rajz állapotát el kell menteni és vissza kell állítani.
-8. Egy készletcsökkenésről több nézet kap jelzést.
-9. Egy csomaghoz választható olcsó vagy gyors szállítási számítás.
-
-<Reveal title="Megoldás">
-
-7. Memento. Az állapot gazdája készíti és alkalmazza a pillanatképet.
-8. Observer. A kiadó a feliratkozóknak továbbítja a változást.
-9. Strategy. Az elvégzendő számításhoz cserélhető algoritmust választunk.
-
-</Reveal>
-
-</ExamExample>
-
-## Memento. Visszavonás és újbóli végrehajtás
-
-A múlt és a visszavont állapotok kezelésére külön Undo- és Redo-verem használható. Módosítás előtt az aktuális állapot az Undo-verembe kerül. Undo előtt az aktuális állapotot a Redo-verembe mentjük, majd az Undo-verem tetejét állítjuk vissza. Új módosítás esetén az eddigi Redo-ág törlődik. A Caretakernek elegendő a pillanatképeket sorrendben tartania, a tartalmukhoz a dokumentum ad hozzáférést.
-
-<Diagram kind="mermaid" title="6A. ábra. Két pillanatképverem és egy új szerkesztési ág. Saját ábra." description="Kezdéskor az aktuális érték 12, mindkét verem üres. A 18-as és 23-as változtatás után a 12 és 18 van az Undo-veremben. Az Undo után az aktuális érték 18, az Undo 12-t, a Redo 23-at tartalmaz. Az új változás után az aktuális érték 20, az Undo-verem alulról 12, 18, a Redo üres." code={"flowchart TD\n  A[\"Kezdés: 12 · Undo: üres · Redo: üres\"] --> B[\"Változtatás: 18 · Undo: 12 · Redo: üres\"]\n  B --> C[\"Változtatás: 23 · Undo: 12, 18 · Redo: üres\"]\n  C --> D[\"Undo: aktuális 18 · Undo-verem: 12 · Redo-verem: 23\"]\n  D --> E[\"Új változás: 20 · Undo: 12, 18 · Redo: üres\"]"} />
-
-<ExamExample title="Redo egyetlen lépésben">
-
-Mennyi lenne az új szerkesztés helyett végzett Redo utáni aktuális érték és az Undo-verem?
-
-<Reveal title="Megoldás">
-
-Az Undo végén az aktuális érték 18, a Redo-verem teteje 23. Redo előtt a 18 visszakerül az Undo-verem tetejére, a 23 lesz az aktuális érték. Az Undo-verem alulról [12, 18], a Redo-verem üres.
-
-</Reveal>
-
-</ExamExample>
-
-**Önellenőrzés.** Melyik három különböző feladatot oldhatja meg az Abstract Factory, a Strategy és az Observer egy csomagküldő rendszerben?
-
-<Reveal title="Az önellenőrzés megoldása">
-
-Egy csomagküldő rendszerben az Abstract Factory kiválaszthatja az összetartozó szolgáltatói kliens és címkenyomtató párost, a Strategy a díjképletet, az Observer pedig a státuszváltás címzettjeit. Egy rendszer több mintát is használhat külön felelősségekre.
-
-</Reveal>
 
 <Sources>
 
 ## A fejezet forrásai
 
+- <SourceLink id="sztech-ea6" />
 - <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
 - <SourceLink id="sztech-b4" />
 - <SourceLink id="sztech-t1" />
-- <SourceLink id="sztech-b7" />
+- <SourceLink id="sztech-mintak-1" />
 - <SourceLink id="sztech-t3" />
 - <SourceLink id="sztech-t4" />
 - <SourceLink id="sztech-t5" />

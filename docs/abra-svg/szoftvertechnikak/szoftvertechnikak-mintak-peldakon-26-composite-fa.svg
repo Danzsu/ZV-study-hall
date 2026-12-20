@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
+<defs>
+<marker id="inh" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L11.5,6 L0.6,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#1F3146" stroke-width="1.2"/></marker>
+<marker id="openT" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#2F7F72" stroke-width="1.2"/></marker>
+<marker id="call" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1F3146"/></marker>
+<marker id="dia" viewBox="0 0 20 12" refX="19.4" refY="6" markerWidth="26" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,6 L10,0.6 L19.4,6 L10,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="350.0" y="24" width="220" height="80" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="460.0" y="48.0" font-size="15" text-anchor="middle" font-weight="700">Szoftvertechnikák</text>
+<text x="460.0" y="70.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Section</text>
+<text x="460.0" y="92.0" font-size="14" text-anchor="middle">75 + 230 + 190 = 495</text>
+<rect x="90.0" y="144" width="140" height="80" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="160.0" y="168.0" font-size="15" text-anchor="middle" font-weight="700">1. hét</text>
+<text x="160.0" y="190.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Section</text>
+<text x="160.0" y="212.0" font-size="14" text-anchor="middle">60 + 15 = 75</text>
+<rect x="390.0" y="144" width="140" height="80" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="460.0" y="168.0" font-size="15" text-anchor="middle" font-weight="700">2. hét</text>
+<text x="460.0" y="190.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Section</text>
+<text x="460.0" y="212.0" font-size="14" text-anchor="middle">50 + 180 = 230</text>
+<rect x="690.0" y="144" width="140" height="80" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="760.0" y="168.0" font-size="15" text-anchor="middle" font-weight="700">3. hét</text>
+<text x="760.0" y="190.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Section</text>
+<text x="760.0" y="212.0" font-size="14" text-anchor="middle">40 + 150 = 190</text>
+<rect x="15.0" y="264" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="85.0" y="288.0" font-size="15" text-anchor="middle" font-weight="700">Előadásdiák</text>
+<text x="85.0" y="310.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">LectureSlides</text>
+<text x="85.0" y="332.0" font-size="14" text-anchor="middle">30 dia · 60</text>
+<rect x="165.0" y="264" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="235.0" y="288.0" font-size="15" text-anchor="middle" font-weight="700">Heti kvíz</text>
+<text x="235.0" y="310.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Quiz</text>
+<text x="235.0" y="332.0" font-size="14" text-anchor="middle">15</text>
+<rect x="315.0" y="264" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="385.0" y="288.0" font-size="15" text-anchor="middle" font-weight="700">Előadásdiák</text>
+<text x="385.0" y="310.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">LectureSlides</text>
+<text x="385.0" y="332.0" font-size="14" text-anchor="middle">25 dia · 50</text>
+<rect x="465.0" y="264" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="535.0" y="288.0" font-size="15" text-anchor="middle" font-weight="700">1. házi feladat</text>
+<text x="535.0" y="310.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Assignment</text>
+<text x="535.0" y="332.0" font-size="14" text-anchor="middle">3 óra · 180</text>
+<rect x="615.0" y="264" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="685.0" y="288.0" font-size="15" text-anchor="middle" font-weight="700">Előadásdiák</text>
+<text x="685.0" y="310.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">LectureSlides</text>
+<text x="685.0" y="332.0" font-size="14" text-anchor="middle">20 dia · 40</text>
+<rect x="765.0" y="264" width="140" height="80" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.6"/>
+<text x="835.0" y="288.0" font-size="15" text-anchor="middle" font-weight="700">ZH-felkészülés</text>
+<text x="835.0" y="310.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Section</text>
+<text x="835.0" y="332.0" font-size="14" text-anchor="middle">30 + 120 = 150</text>
+<rect x="690.0" y="384" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="760.0" y="408.0" font-size="15" text-anchor="middle" font-weight="700">Gyakorló kvíz</text>
+<text x="760.0" y="430.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Quiz</text>
+<text x="760.0" y="452.0" font-size="14" text-anchor="middle">30</text>
+<rect x="840.0" y="384" width="140" height="80" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="910.0" y="408.0" font-size="15" text-anchor="middle" font-weight="700">Mintafeladatsor</text>
+<text x="910.0" y="430.0" font-size="13" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" fill="#38536A">Assignment</text>
+<text x="910.0" y="452.0" font-size="14" text-anchor="middle">2 óra · 120</text>
+<path d="M460.0,104.0 L460.0,124.0 L160.0,124.0 L160.0,144.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M460.0,104.0 L460.0,124.0 L460.0,124.0 L460.0,144.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M460.0,104.0 L460.0,124.0 L760.0,124.0 L760.0,144.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M160.0,224.0 L160.0,244.0 L85.0,244.0 L85.0,264.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M160.0,224.0 L160.0,244.0 L235.0,244.0 L235.0,264.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M460.0,224.0 L460.0,244.0 L385.0,244.0 L385.0,264.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M460.0,224.0 L460.0,244.0 L535.0,244.0 L535.0,264.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M760.0,224.0 L760.0,244.0 L685.0,244.0 L685.0,264.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M760.0,224.0 L760.0,244.0 L835.0,244.0 L835.0,264.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M835.0,344.0 L835.0,364.0 L760.0,364.0 L760.0,384.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M835.0,344.0 L835.0,364.0 L910.0,364.0 L910.0,384.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<rect x="40" y="400" width="26" height="20" rx="4" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.4"/>
+<text x="76.0" y="415.0" font-size="15">Section (Composite): a gyerekek összege</text>
+<rect x="40" y="432" width="26" height="20" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.4"/>
+<text x="76.0" y="447.0" font-size="15">levél (Leaf): saját becslés percben</text>
+</g>
+</svg>

@@ -351,5 +351,80 @@
   "title": "Microsoft Learn: Mutex – nevesített rendszerobjektum és tulajdonjog",
   "author": "Microsoft",
   "url": "https://learn.microsoft.com/en-us/dotnet/api/system.threading.mutex"
+ },
+ {
+  "id": "sztech-ea1",
+  "title": "BME AUT előadás: Felügyelt futtatókörnyezetek (diasor)",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-ea2a",
+  "title": "BME AUT előadás: Modern nyelvi eszközök C# nyelven, 1. rész (diasor)",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-ea2b",
+  "title": "BME AUT előadás: Modern nyelvi eszközök C# nyelven, 2. rész (diasor)",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-ea3",
+  "title": "BME AUT előadás: Többszálú alkalmazások fejlesztése (diasor)",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-ea45",
+  "title": "BME AUT előadás: Architektúrák, információs rendszerek többrétegű architektúrái (diasor)",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-ea6",
+  "title": "BME AUT előadás: Tervezési minták, 11–12. előadás (diasor)",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-x1",
+  "title": "Záróvizsga – Szoftvertechnikák: kidolgozott tételek és feladatok",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-x2",
+  "title": "Szoftvertechnikák tesztkikérdező",
+  "author": "BME"
+ },
+ {
+  "id": "sztech-diagramok-1",
+  "title": "Tarczali Tünde: UML diagramok a gyakorlatban, Typotex, 2011",
+  "author": "Tarczali Tünde",
+  "url": "http://www.tankonyvtar.hu/hu/tartalom/tamop425/0008_tarcali/Tarczali_UML_diagramok_1_1.html"
+ },
+ {
+  "id": "sztech-letrehozasi-mintak-1",
+  "title": "Microsoft Learn: Lazy<T> osztály",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.lazy-1"
+ },
+ {
+  "id": "sztech-letrehozasi-mintak-2",
+  "title": "Microsoft Learn: Statikus konstruktorok (C# programozási útmutató)",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/static-constructors"
+ },
+ {
+  "id": "sztech-letrehozasi-mintak-3",
+  "title": "Microsoft Learn: DbProviderFactory osztály",
+  "author": "Microsoft",
+  "url": "https://learn.microsoft.com/en-us/dotnet/api/system.data.common.dbproviderfactory"
+ },
+ {
+  "id": "sztech-mintak-1",
+  "title": "Refactoring.Guru: Design Patterns (katalógus; Mi a tervezési minta?, A minták kritikája, Csoportosítás)",
+  "author": "Alexander Shvets",
+  "url": "https://refactoring.guru/design-patterns"
+ },
+ {
+  "id": "sztech-peldak-sajat",
+  "title": "Saját összeállítás: a fejezet példái, analógiái, ábrái és kódvázlatai",
+  "author": "ZV Study Hall"
  }
 ]

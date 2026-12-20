@@ -7,7 +7,7 @@ const text = alt ?? asset?.alt ?? ''
 ---
 {asset && (
   <figure class="figure">
-    <a href={withBase(asset.src)} target="_blank" rel="noreferrer" title="Megnyitás teljes méretben">
+    <a class="figure-zoom" href={withBase(asset.src)} title="Nagyítás">
       <img src={withBase(asset.src)} alt={text} width={asset.width} height={asset.height} loading="lazy" decoding="async">
     </a>
     {caption && <figcaption>{caption}</figcaption>}

@@ -367,5 +367,740 @@
   "mime": "video/webm",
   "width": 1200,
   "height": 568
+ },
+ "szoftvertechnikak-diagramok-01-osztalydoboz": {
+  "src": "media/szoftvertechnikak-diagramok-01-osztalydoboz.png",
+  "alt": "Az «abstract» Shape osztály doboza három rekesszel: név, attribútumok és műveletek. A feliratok megmutatják a sztereotípiát, a dőlt absztrakt nevet és műveletet, az aláhúzott statikus Count mezőt és a tagok előtti láthatósági jeleket (+, #, -, ~).",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 370
+ },
+ "szoftvertechnikak-diagramok-02-altalanositas": {
+  "src": "media/szoftvertechnikak-diagramok-02-altalanositas.png",
+  "alt": "A LineG doboztól folytonos vonal fut a dőlt nevű Graphic dobozig, a vonal végén, a Graphicnál üres háromszög. Oldalt nyíl jelzi, hogy a kapcsolat a gyerektől a szülő felé olvasandó: a LineG egy Graphic.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 450
+ },
+ "szoftvertechnikak-diagramok-03-megvalositas": {
+  "src": "media/szoftvertechnikak-diagramok-03-megvalositas.png",
+  "alt": "A FahrenheitSensorAdapter dobozától szaggatott vonal fut az «interface» ITemperatureSensor dobozig, a végén, az interfésznél üres háromszög. Jobbra ugyanez nyalóka-jelöléssel: az osztályhoz folytonos vonallal kötött kis kör ITemperatureSensor felirattal.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 450
+ },
+ "szoftvertechnikak-diagramok-04-asszociacio": {
+  "src": "media/szoftvertechnikak-diagramok-04-asszociacio.png",
+  "alt": "Document és View között két irányított asszociáció. A View felé mutató vonal View-végén -views és 0..*, a Document felé mutatóén -document és 1 áll. Alatta az olvasat: egy dokumentumhoz 0..* nézet, egy nézethez pontosan 1 dokumentum.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 362
+ },
+ "szoftvertechnikak-diagramok-05-aggregacio": {
+  "src": "media/szoftvertechnikak-diagramok-05-aggregacio.png",
+  "alt": "Context és Strategy között folytonos vonal, a Context-végen üres rombusz, a Strategy-végen nyitott nyílhegy és strategy szerepnév. A Context tartalmaz egy Strategyt, amely nélküle is létezhet.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 342
+ },
+ "szoftvertechnikak-diagramok-06-kompozicio": {
+  "src": "media/szoftvertechnikak-diagramok-06-kompozicio.png",
+  "alt": "Invoice és InvoiceLine között folytonos vonal, az Invoice-végen teli rombusz és 1, az InvoiceLine-végen -lines és 1..*. A tételek a számlával együtt jönnek létre és szűnnek meg.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 342
+ },
+ "szoftvertechnikak-diagramok-07-fuggoseg": {
+  "src": "media/szoftvertechnikak-diagramok-07-fuggoseg.png",
+  "alt": "A MyApplication dobozától szaggatott, «create» feliratú vonal fut a MyDocument felé, a végén nyitott nyílheggyel. Alatta figyelmeztetés: szaggatott vonal üres háromszöggel megvalósítás, nyitott nyílheggyel függőség.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 404
+ },
+ "szoftvertechnikak-diagramok-08-hat-kapcsolat": {
+  "src": "media/szoftvertechnikak-diagramok-08-hat-kapcsolat.png",
+  "alt": "Hat sor, mindegyikben egy X és egy Y doboz a kapcsolat jelével: általánosítás, megvalósítás, asszociáció, aggregáció, kompozíció, függőség. A jelet hordozó doboz kiemelt, mellette a mondatminta és a C#-megfelelő.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 582
+ },
+ "szoftvertechnikak-diagramok-09-szekvencia-elemek": {
+  "src": "media/szoftvertechnikak-diagramok-09-szekvencia-elemek.png",
+  "alt": "Három életvonal (c : Client, doc1 : Document, v : View) a szekvenciadiagram elemeivel: fejdoboz, életvonal, aktivációs sáv, «create» üzenet a lejjebb kezdődő v fejdobozába, SetData(x) szinkron hívás teli heggyel, UpdateAllViews() önhívás beágyazott sávval, Update() és GetData(), szaggatott data válasz, SaveAsync() aszinkron üzenet nyitott heggyel, végül Dispose() és X a v életvonalán.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 650
+ },
+ "szoftvertechnikak-diagramok-11-opt-loop": {
+  "src": "media/szoftvertechnikak-diagramok-11-opt-loop.png",
+  "alt": "c : Client SetState(value) hívást küld az s : Subjectnek. Ezen belül egy opt keret [value != state] feltétellel tartalmazza a Notify() önhívást, abban pedig egy loop keret [minden regisztrált megfigyelőre] az o : IObserver felé küldött Update() hívást.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 470
+ },
+ "szoftvertechnikak-diagramok-10-composite-ket-vonal": {
+  "src": "media/szoftvertechnikak-diagramok-10-composite-ket-vonal.png",
+  "alt": "A Composite minta szerkezete a dia alapján: Client → «abstract» Component, alatta Leaf és Composite öröklési vonallal. Kiemelve a Composite és a Component közti öröklés (a Composite egy Component) és a Compositenál üres rombusszal induló, a Componenthez +children 0..* végű aggregáció (a Composite Componenteket tartalmaz). A Composite Operation() megjegyzése minden gyereken meghívja az Operation()-t.",
+  "mime": "image/png",
+  "width": 1010,
+  "height": 560
+ },
+ "szoftvertechnikak-dotnet-01-koztes-kod": {
+  "src": "media/szoftvertechnikak-dotnet-01-koztes-kod.png",
+  "alt": "Balra négy nyelv (C#, F#, Visual Basic, C++/CLI) mindegyike közvetlenül fordít mindhárom platformra (Windows, Linux, macOS), ez 12 fordító. Jobbra a négy nyelv front-endje a közös köztes kódra fordít, abból három back-end készít natív kódot, összesen 7 fordító.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 430
+ },
+ "szoftvertechnikak-dotnet-02-retegek": {
+  "src": "media/szoftvertechnikak-dotnet-02-retegek.png",
+  "alt": "Alulról felfelé: operációs rendszer, Common Language Runtime (CLR), Base Class Library (BCL), magasabb szintű .NET-komponensek, legfelül az alkalmazás. A középső három réteg együtt a .NET.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 390
+ },
+ "szoftvertechnikak-dotnet-03-clr-komponensek": {
+  "src": "media/szoftvertechnikak-dotnet-03-clr-komponensek.png",
+  "alt": "A CLR dobozán belül alul az osztálybetöltő, rá épül az IL-ről natív kódra fordító JIT, a kódkezelő és a szemétgyűjtő. Fölöttük a biztonsági és a hibakereső motor, a típusellenőrző és a kivételkezelő, a szálkezelő és a COM marshaler, legfelül az osztálykönyvtár-kiszolgálás.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 500
+ },
+ "szoftvertechnikak-dotnet-04-mark-compact": {
+  "src": "media/szoftvertechnikak-dotnet-04-mark-compact.png",
+  "alt": "Balra a halom aljára foglalt Obj1 fölött áll a NextObjPtr, a new ezt lépteti tovább. Jobbra Obj1–Obj4 egymás fölött, a gyökerekből Obj4-re, Obj3-ra és Obj1-re, Obj1-ből Obj2-re és Obj3-ra mutat hivatkozás. Mellette a gyűjtés öt lépése: gyökerek, elérhetőségi gráf, takarítás, tömörítés, mutatók frissítése.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 500
+ },
+ "szoftvertechnikak-dotnet-05-elerhetoseg": {
+  "src": "media/szoftvertechnikak-dotnet-05-elerhetoseg.png",
+  "alt": "A GC-gyökértől A-hoz, onnan B-hez vezet hivatkozás, ezek elérhetők és életben maradnak. C és D egymásra hivatkozik, de a gyökérből egyikükhöz sem vezet út, ezért mindkettő begyűjthető.",
+  "mime": "image/png",
+  "width": 760,
+  "height": 300
+ },
+ "szoftvertechnikak-dotnet-06-forditas-futtatas": {
+  "src": "media/szoftvertechnikak-dotnet-06-forditas-futtatas.png",
+  "alt": "Fordításkor a forráskódból (.cs, .vb) a nyelvi fordító köztes kódot és metaadatokat tartalmazó szerelvényt (.dll, .exe) készít. Végrehajtáskor a CLR betölti és ellenőrzi a szerelvényt, a JIT-fordító a metódus első meghívásakor natív kódot készít, ezt futtatja a processzor.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 460
+ },
+ "szoftvertechnikak-dotnet-07-fuggosegi-fa": {
+  "src": "media/szoftvertechnikak-dotnet-07-fuggosegi-fa.png",
+  "alt": "A HelloApp.sln solution három projektjéből HelloApp.exe, Math.dll és Crypto.dll készül. A HelloApp.exe referenciával hivatkozik a Math.dll-re és a Crypto.dll-re, visszafelé nem hivatkozhatnak, mert függőségi kör keletkezne.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 360
+ },
+ "szoftvertechnikak-dotnet-08-dll-hell": {
+  "src": "media/szoftvertechnikak-dotnet-08-dll-hell.png",
+  "alt": "Balra az AppA.exe a központi mappába telepített CryptoLib.dll v1 változatát használja. Az AppB telepítése után a központi mappában a v2 változat van, ezt az AppB és az AppA is betölti.",
+  "mime": "image/png",
+  "width": 1050,
+  "height": 330
+ },
+ "szoftvertechnikak-csharp-01-tulajdonsag": {
+  "src": "media/szoftvertechnikak-csharp-01-tulajdonsag.png",
+  "alt": "A hívó p1.YearOfBirth = 1995 értékadása a set ágat futtatja, amely validál, és a privát yearOfBirth mezőbe írja az értéket. Az 1000 érték a set ágban ArgumentException-t vált ki, a mező nem változik. A p1.Age olvasása az Age get ágát futtatja, amely a yearOfBirth mezőből számol, a p1.Age = 20 fordítási hiba, mert az Age-nek nincs set ága.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 430
+ },
+ "szoftvertechnikak-csharp-02-hivaslista": {
+  "src": "media/szoftvertechnikak-csharp-02-hivaslista.png",
+  "alt": "Az fis1(c1, c2) hívás a fis1 delegált híváslistáját járja végig sorrendben. A [0] elem Targetje null, Methodja a statikus FirstIsSmaller_Complex, ezt hívja elsőként. Az [1] elem Targetje egy objektumra mutat, Methodja az AnotherComparer, amelyet a példában példánymetódusnak tekintünk, ezt hívja másodikként.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 400
+ },
+ "szoftvertechnikak-csharp-03-kiado-elofizetok": {
+  "src": "media/szoftvertechnikak-csharp-03-kiado-elofizetok.png",
+  "alt": "A publisher objektumnak evt1, evt2 és evt3 eseménye van. A subscriber1 evt1_handler és evt2_handler, a subscriber2 evt2_handler, a subscriber3 evt2_handler és evt3_handler metódusa iratkozik fel szaggatott nyíllal, így az evt2 híváslistáján három kezelő van.",
+  "mime": "image/png",
+  "width": 860,
+  "height": 400
+ },
+ "szoftvertechnikak-csharp-04-esemeny-logger": {
+  "src": "media/szoftvertechnikak-csharp-04-esemeny-logger.png",
+  "alt": "A log objektum Log eseményének híváslistáján az app.WriteConsole és a fileListener.WriteToFile áll. Az app.Process() a WriteLine-t hívja, az a Logger belsejéből süti el az eseményt, és a két kezelő sorban lefut. Alul: kívülről csak a += és a -= használható, a log.Log = null és a log.Log(...) fordítási hiba.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 470
+ },
+ "szoftvertechnikak-csharp-05-attributum-reflexio": {
+  "src": "media/szoftvertechnikak-csharp-05-attributum-reflexio.png",
+  "alt": "A Product Name és Price tulajdonságán lévő Label attribútum a fordítás után a szerelvény metaadataiba kerül, az InternalCode-on nincs attribútum. Futáskor a PrintWithLabels reflexióval kiolvassa őket, és a Megnevezés: Toll és Egységár (Ft): 250 sorokat írja ki, az InternalCode kimarad.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 330
+ },
+ "szoftvertechnikak-csharp-06-ertek-referencia": {
+  "src": "media/szoftvertechnikak-csharp-06-ertek-referencia.png",
+  "alt": "A vermen az a és a b két önálló Reading érték (11 és 9). A first és a second ugyanarra a halmon lévő Box objektumra mutat, amelynek Value-ja 9. A saved egy halmon lévő dobozolt int-re mutat, amely a boxing pillanatában vett 6-ot őrzi.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 420
+ },
+ "szoftvertechnikak-csharp-07-object-int-tomb": {
+  "src": "media/szoftvertechnikak-csharp-07-object-int-tomb.png",
+  "alt": "Felül az object[] items elemei (elem1, elem2, elem3) object referenciák, amelyek külön-külön bedobozolt int objektumokra (12, 24, 32) mutatnak. Alul az int[] items tömbben a 12, 24 és 32 egymás mellett, közvetlenül áll.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 410
+ },
+ "szoftvertechnikak-tobbszalusag-01-cimterek": {
+  "src": "media/szoftvertechnikak-tobbszalusag-01-cimterek.png",
+  "alt": "Az A és a B folyamat 0-tól 2³²-ig terjedő virtuális címtere. Az A1–A3 és a B1–B2 címek nyilakkal a fizikai memória különböző lapjaira mutatnak; alul a merevlemez a lapozófájllal.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 540
+ },
+ "szoftvertechnikak-tobbszalusag-02-ket-szal": {
+  "src": "media/szoftvertechnikak-tobbszalusag-02-ket-szal.png",
+  "alt": "Idővonal két sávval: Szál 1 és Szál 2 felváltva fut, a processzor átadását függőleges nyilak jelzik. Amíg az egyik szál I/O-ra vár (szaggatott vonal), a másik fut, a végén mindkettő befejeződik.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 360
+ },
+ "szoftvertechnikak-tobbszalusag-10-io-atlapolas": {
+  "src": "media/szoftvertechnikak-tobbszalusag-10-io-atlapolas.png",
+  "alt": "Idővonal: egy szálon az olvasás és a számolás felváltva, 15 időegység alatt fut le, az olvasások alatt a processzor tétlen. Két szállal az I/O-szál már a következő blokkot olvassa, miközben a számoló szál az előzőt dolgozza fel, így 11 időegység elég.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 450
+ },
+ "szoftvertechnikak-tobbszalusag-11-tobb-mag": {
+  "src": "media/szoftvertechnikak-tobbszalusag-11-tobb-mag.png",
+  "alt": "Fent egyetlen szál dolgozza fel a teljes adathalmazt az 1. magon T idő alatt, a másik három mag tétlen. Lent négy szál egy-egy negyedet dolgoz fel a négy magon, ideális esetben T/4 idő alatt.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 470
+ },
+ "szoftvertechnikak-tobbszalusag-12-valaszkesz-ui": {
+  "src": "media/szoftvertechnikak-tobbszalusag-12-valaszkesz-ui.png",
+  "alt": "Fent a hosszú művelet a UI-szálon fut: a közben érkező kattintás, gépelés és újrarajzolás csak a végén kerül sorra, a felület befagy. Lent a UI-szál háttérszálat indít a hosszú művelethez, és minden eseményre azonnal reagál.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 480
+ },
+ "szoftvertechnikak-tobbszalusag-03-memoria": {
+  "src": "media/szoftvertechnikak-tobbszalusag-03-memoria.png",
+  "alt": "Az 1. folyamatban csak a fő szál fut. A 2. folyamatban a fő szál, a Szál 1 és a Szál 2 mind saját veremmel rendelkezik, és nyilak mutatják, hogy közösen érik el a globális, statikus és dinamikus adatterületet.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 400
+ },
+ "szoftvertechnikak-tobbszalusag-04-szalallapotok": {
+  "src": "media/szoftvertechnikak-tobbszalusag-04-szalallapotok.png",
+  "alt": "Állapotdiagram: Unstarted a Start hatására Running lesz; Running és WaitSleepJoin között blokkolódás és felszabadulás; Running a szál végén Stopped. Szürkén a régi Abort-ág: AbortRequested, ResetAbort, Aborted. A tudandó négy állapotot keret emeli ki.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 600
+ },
+ "szoftvertechnikak-tobbszalusag-05-push-verseny": {
+  "src": "media/szoftvertechnikak-tobbszalusag-05-push-verseny.png",
+  "alt": "Fent az s1 verem memóriaképe (pFirst, pNext, size; 12, 24, x, …). Alatta három lépés: Szál1 beírja a 10-et az x rekeszbe, Szál2 felülírja 20-szal és növeli pNext-et, majd Szál1 is növeli, így a tartalom 12, 24, 20, ? lesz 12, 24, 10, 20 helyett.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 640
+ },
+ "szoftvertechnikak-tobbszalusag-06-elveszett-frissites": {
+  "src": "media/szoftvertechnikak-tobbszalusag-06-elveszett-frissites.png",
+  "alt": "Szekvenciadiagram T1, a közös x és T2 között: T1 kiolvassa a 2-t és elveszti a futási jogot, T2 kiolvassa a 2-t és 3-at ír vissza, majd T1 is 3-at ír. Az eredmény x = 3 a várt 4 helyett.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 520
+ },
+ "szoftvertechnikak-tobbszalusag-07-zar-szintek": {
+  "src": "media/szoftvertechnikak-tobbszalusag-07-zar-szintek.png",
+  "alt": "A) Szál1 az obj1.syncObject, Szál2 az obj2.syncObject zárat szerzi meg, és mindketten egyszerre érik el a statikus var1-et. B) Szál1 a statikus syncObject birtokában az obj1.var1-et használja, Szál2 a zárra várva blokkolt, ezért az obj2.var1-hez sem fér hozzá.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 690
+ },
+ "szoftvertechnikak-tobbszalusag-08-waithandle": {
+  "src": "media/szoftvertechnikak-tobbszalusag-08-waithandle.png",
+  "alt": "UML-osztálydiagram: az absztrakt WaitHandle (WaitOne, statikus WaitAny és WaitAll) leszármazottai az EventWaitHandle (Set, Reset), a Mutex és a Semaphore; az EventWaitHandle-ből származik az AutoResetEvent és a ManualResetEvent.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 430
+ },
+ "szoftvertechnikak-tobbszalusag-13-auto-manual": {
+  "src": "media/szoftvertechnikak-tobbszalusag-13-auto-manual.png",
+  "alt": "Két idővonal három WaitOne-nál várakozó és egy később érkező szállal. AutoResetEvent: a Set után egy szál jut át, az esemény azonnal visszaáll nem jelzettre, a többiek tovább várnak. ManualResetEvent: mind a három átjut, a később érkező is azonnal átmegy, amíg a Reset újra nem jelzettre nem állítja.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 662
+ },
+ "szoftvertechnikak-tobbszalusag-09-holtpont": {
+  "src": "media/szoftvertechnikak-tobbszalusag-09-holtpont.png",
+  "alt": "Szál1 (RunA) birtokolja EF1-et (syncObjectA) és EF2-re vár, Szál2 (RunB) birtokolja EF2-t (syncObjectB) és EF1-re vár. A folytonos nyíl a birtoklást, a szaggatott a várakozást jelöli; a várakozási gráfban kör keletkezik.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 360
+ },
+ "szoftvertechnikak-architekturak-01-ui-logika": {
+  "src": "media/szoftvertechnikak-architekturak-01-ui-logika.png",
+  "alt": "A Felhasználói felület doboztól szaggatott függőségi nyíl mutat a Logika doboz felé; a logikától a felület felé nincs nyíl.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 140
+ },
+ "szoftvertechnikak-architekturak-02-harom-nezet": {
+  "src": "media/szoftvertechnikak-architekturak-02-harom-nezet.png",
+  "alt": "Felül három nézet, táblázat, oszlopdiagram és kördiagram ugyanarról az adatról; mindhárom kétirányú nyíllal kapcsolódik az alsó dokumentumhoz, amelyben x = 3, y = 4, z = 5.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 470
+ },
+ "szoftvertechnikak-architekturak-03-docview-osztaly": {
+  "src": "media/szoftvertechnikak-architekturak-03-docview-osztaly.png",
+  "alt": "A Document (UpdateAllViews) -views szerepű asszociációval * multiplicitással ismeri a View-t (Update), a View -document szerepű asszociációval egy dokumentumot. Az ExcelDocument (data, SetData, GetData) a Document, a TableView és a PieChartView a View leszármazottja; megjegyzések adják meg az UpdateAllViews és a SetData törzsét és az Update jelentését.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 450
+ },
+ "szoftvertechnikak-architekturak-04-docview-szekvencia": {
+  "src": "media/szoftvertechnikak-architekturak-04-docview-szekvencia.png",
+  "alt": "A view1 : TableView SetData-t hív a doc1 : ExcelDocumenten, amely önhívással UpdateAllViews-t futtat: Update-et küld a view1-nek, amely GetData-val visszakérdez, majd ugyanígy a view2 : PieChartView-nak.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 545
+ },
+ "szoftvertechnikak-architekturak-05-csovezetek": {
+  "src": "media/szoftvertechnikak-architekturak-05-csovezetek.png",
+  "alt": "Adatforrás, Szűrő1, Szűrő2 és Adatnyelő doboz balról jobbra, köztük vastag nyilak jelölik a csöveket és az adatfolyam irányát.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 200
+ },
+ "szoftvertechnikak-architekturak-06-push": {
+  "src": "media/szoftvertechnikak-architekturak-06-push.png",
+  "alt": "Az Adatforrás Write(data)-t hív Szűrő1-en, az f1 után Szűrő1 Write(data)-val Szűrő2-t, az f2 után Szűrő2 az Adatnyelőt hívja; a visszatérések fordított sorrendben futnak vissza. Megjegyzés: f1 és f2 a ProcessData-t jelöli.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 645
+ },
+ "szoftvertechnikak-architekturak-07-pull": {
+  "src": "media/szoftvertechnikak-architekturak-07-pull.png",
+  "alt": "Az Adatnyelő Read-et hív Szűrő2-n, az Szűrő1-en, az pedig az Adatforráson. A data visszatérési értékként halad balról jobbra, közben Szűrő1 elvégzi az f1-et, Szűrő2 az f2-t.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 645
+ },
+ "szoftvertechnikak-architekturak-08-aktiv-szuro": {
+  "src": "media/szoftvertechnikak-architekturak-08-aktiv-szuro.png",
+  "alt": "Egy loop [data != null] fragmensben az aktív Szűrő Read-del adatot kér a passzív Adatforrástól, data választ kap, elvégzi az f-et, majd Write(data)-val a passzív Adatnyelőbe ír.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 610
+ },
+ "szoftvertechnikak-architekturak-09-tobb-aktiv-szuro": {
+  "src": "media/szoftvertechnikak-architekturak-09-tobb-aktiv-szuro.png",
+  "alt": "Két szál sávja: az 1. szálon Szűrő1 Read-del olvas az Adatforrásból, f1 után Write(data)-val a Bufferelő csővezetékbe ír, és ezt ismétli; a 2. szálon Szűrő2 Read-del olvas a pufferből, f2 után Write(data)-val az Adatnyelőbe ír.",
+  "mime": "image/png",
+  "width": 935,
+  "height": 796
+ },
+ "szoftvertechnikak-retegek-01-harom-reteg": {
+  "src": "media/szoftvertechnikak-retegek-01-harom-reteg.png",
+  "alt": "Három egymás alatti UML-csomag: 3. réteg, 2. réteg, 1. réteg; szaggatott függőségi nyilak mindig a felső csomagtól az alatta levő felé mutatnak.",
+  "mime": "image/png",
+  "width": 480,
+  "height": 374
+ },
+ "szoftvertechnikak-retegek-02-ketretegu-webshop": {
+  "src": "media/szoftvertechnikak-retegek-02-ketretegu-webshop.png",
+  "alt": "A User Interface csomagban Customer, Invoicing, Payment, Order és ShoppingBasket UI, a Data Access csomagban az öt megfelelő adathozzáférési komponens; szaggatott függőségi nyíl mutat a User Interface csomagtól a Data Access felé.",
+  "mime": "image/png",
+  "width": 912,
+  "height": 372
+ },
+ "szoftvertechnikak-retegek-03-haromretegu-webshop": {
+  "src": "media/szoftvertechnikak-retegek-03-haromretegu-webshop.png",
+  "alt": "Három csomag egymás alatt: User Interface öt UI-komponenssel, Business Logic az öt modul üzleti logikájával, Data Access az öt adathozzáférési komponenssel; szaggatott függőségi nyilak a User Interface-től a Business Logic, onnan a Data Access felé.",
+  "mime": "image/png",
+  "width": 912,
+  "height": 570
+ },
+ "szoftvertechnikak-retegek-04-szereplok": {
+  "src": "media/szoftvertechnikak-retegek-04-szereplok.png",
+  "alt": "A felhasználó a felhasználói felület komponenseivel érintkezik. Alattuk a felhasználói folyamat komponensek, a szolgáltatásinterfészek, egy sorban az üzleti munkafolyamatok, üzleti komponensek és üzleti entitások, legalul az adathozzáférési logika és a szolgáltatásügynökök, amelyek az adatforrásokkal, illetve a külső szolgáltatásokkal kommunikálnak.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 660
+ },
+ "szoftvertechnikak-retegek-05-foglalas": {
+  "src": "media/szoftvertechnikak-retegek-05-foglalas.png",
+  "alt": "A Kliens Foglal(5)-öt hív a Rendelési szolgáltatáson, amely 5400 Ft-ot számol, majd a Készlettárnál foglal; a készlet 8-ról 3-ra csökken, és a siker 5400 Ft-tal visszajut a kliensig.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 400
+ },
+ "szoftvertechnikak-mintak-01-egy-modell-harom-nezet": {
+  "src": "media/szoftvertechnikak-mintak-01-egy-modell-harom-nezet.png",
+  "alt": "Egy táblázatos, egy oszlopdiagramos és egy kördiagramos nézetablak ugyanazt a modellt (a = 50%, b = 30%, c = 20%) mutatja. Mindhárom ablakot kétirányú nyíl köti a modellt jelölő ellipszishez, ezek a modell és a nézetek közti értesítést és lekérdezést jelzik.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 488
+ },
+ "szoftvertechnikak-letrehozasi-mintak-01-widgetfactory": {
+  "src": "media/szoftvertechnikak-letrehozasi-mintak-01-widgetfactory.png",
+  "alt": "Az absztrakt WidgetFactory (CreateScrollBar(), CreateWindow()) leszármazottja a PMWidgetFactory és a MotifWidgetFactory. Mindkettőből szaggatott «create» függőség mutat a saját Window- és ScrollBar-változatára (MotifWindow, MotifScrollBar, illetve PMWindow, PMScrollBar), a Client asszociációval csak a WidgetFactoryra, a Windowra és a ScrollBarra hivatkozik.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 750
+ },
+ "szoftvertechnikak-letrehozasi-mintak-02-abstract-factory-szerkezet": {
+  "src": "media/szoftvertechnikak-letrehozasi-mintak-02-abstract-factory-szerkezet.png",
+  "alt": "Az absztrakt AbstractFactory CreateProductA() és CreateProductB() műveletét a ConcreteFactory1 és a ConcreteFactory2 valósítja meg. Az AbstractProductA leszármazottai a ProductA1 és a ProductA2, az AbstractProductB leszármazottai a ProductB1 és a ProductB2. A ConcreteFactory1-ből a ProductA1-re és a ProductB1-re, a ConcreteFactory2-ből a ProductA2-re és a ProductB2-re mutat «create» függőség, a Client az absztrakt gyárra és a két absztrakt termékre hivatkozik.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 740
+ },
+ "szoftvertechnikak-letrehozasi-mintak-03-dokumentumkezelo": {
+  "src": "media/szoftvertechnikak-letrehozasi-mintak-03-dokumentumkezelo.png",
+  "alt": "A Keretrendszer sávban az absztrakt Document (Open(), Close(), Save()) és az absztrakt Application (absztrakt CreateDocument(), NewDocument(), OpenDocument()) áll, köztük 0..* multiplicitású docs aggregációval. Az Alkalmazás sávban a MyDocument és a MyApplication származik belőlük, a MyApplication «create» függőséggel hozza létre a MyDocumentet. Két megjegyzés mutatja a NewDocument() és a CreateDocument() törzsét.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 404
+ },
+ "szoftvertechnikak-letrehozasi-mintak-04-factory-method-szerkezet": {
+  "src": "media/szoftvertechnikak-letrehozasi-mintak-04-factory-method-szerkezet.png",
+  "alt": "Az absztrakt Creator absztrakt FactoryMethod() és konkrét AnOperation() művelettel, belőle származik a ConcreteCreator felüldefiniált FactoryMethod()-dal. Az absztrakt Product leszármazottja a ConcreteProduct, a ConcreteCreatorból «create» függőség mutat rá. A megjegyzések szerint az AnOperation() törzse product = FactoryMethod(), a FactoryMethod() törzse return new ConcreteProduct().",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 340
+ },
+ "szoftvertechnikak-letrehozasi-mintak-05-singleton": {
+  "src": "media/szoftvertechnikak-letrehozasi-mintak-05-singleton.png",
+  "alt": "Egyetlen Singleton osztály statikus, privát uniqueInstance és privát singletonData mezővel, statikus, publikus Instance() művelettel, valamint SingletonOperation() és GetSingletonData() példányművelettel. A statikus tagok aláhúzottak, a megjegyzés szerint az Instance() törzse return uniqueInstance.",
+  "mime": "image/png",
+  "width": 720,
+  "height": 210
+ },
+ "szoftvertechnikak-letrehozasi-mintak-06-singleton-versenyhelyzet": {
+  "src": "media/szoftvertechnikak-letrehozasi-mintak-06-singleton-versenyhelyzet.png",
+  "alt": "Két szál idővonala. Az 1. szál igaznak látja az instance == null feltételt, az ütemező átvált a 2. szálra, amely szintén igaznak látja, létrehozza az A példányt és visszatér vele. Visszaváltás után az 1. szál is lefuttatja a new Singleton()-t, létrejön a B példány, így a két szál két különböző objektummal dolgozik.",
+  "mime": "image/png",
+  "width": 820,
+  "height": 484
+ },
+ "szoftvertechnikak-szerkezeti-mintak-01-adapter-pelda": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-01-adapter-pelda.png",
+  "alt": "Osztálydiagram: a DrawingEditor 0..* Shape-et kezel, az absztrakt Shape-ből a LineShape és a TextShape származik, a TextShape +text asszociációval a TextView-ra hivatkozik. A megjegyzések szerint a BoundingBox a text->GetExtent() eredményét adja, a CreateManipulator egy új TextManipulatort.",
+  "mime": "image/png",
+  "width": 960,
+  "height": 560
+ },
+ "szoftvertechnikak-szerkezeti-mintak-02-osztalyadapter": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-02-osztalyadapter.png",
+  "alt": "A Client az absztrakt Targetet használja. Az Adapter a Targetből és implementációs örökléssel az Adaptee-ből is származik, a megjegyzés szerint a Request() az örökölt SpecificRequest() műveletet hívja.",
+  "mime": "image/png",
+  "width": 880,
+  "height": 390
+ },
+ "szoftvertechnikak-szerkezeti-mintak-03-objektumadapter": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-03-objektumadapter.png",
+  "alt": "A Client az absztrakt Targetet használja. Az Adapter csak a Targetből származik, +adaptee asszociációval hivatkozik az Adaptee-re, és a megjegyzés szerint a Request() az adaptee->SpecificRequest() hívásra delegál.",
+  "mime": "image/png",
+  "width": 880,
+  "height": 410
+ },
+ "szoftvertechnikak-szerkezeti-mintak-04-composite-pelda": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-04-composite-pelda.png",
+  "alt": "Osztálydiagram: a Client -graphics asszociációval az absztrakt Graphic elemeket (Draw, Add, Remove, GetChild) használja. A Graphic-ből a LineG, a RectG, a TextG és a Picture származik, a Picture -items aggregációval tetszőleges számú Graphicot tartalmaz, a Draw megjegyzése minden elemre meghívja a g.Draw() műveletet.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 560
+ },
+ "szoftvertechnikak-szerkezeti-mintak-05-composite-szerkezet": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-05-composite-szerkezet.png",
+  "alt": "A Client az absztrakt Componentet használja (Operation, Add, Remove, GetChild). A Componentből a Leaf és a Composite származik, a Composite +children, 0..* multiplicitású aggregációval Component elemeket tartalmaz, és az Operation() minden gyereken meghívja az Operation() műveletet.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 500
+ },
+ "szoftvertechnikak-szerkezeti-mintak-06-composite-szekvencia": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-06-composite-szekvencia.png",
+  "alt": "Szekvenciadiagram: a Client a root Composite Operation() műveletét hívja, az egy ciklusban meghívja a leaf1 levelet és az inner Compositeot, az inner pedig ciklusban a leaf2 és leaf3 levelet. A válaszok visszafelé összegződnek: r2 + r3, majd r1 + r2 + r3.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 560
+ },
+ "szoftvertechnikak-szerkezeti-mintak-07-arajanlat-fa": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-07-arajanlat-fa.png",
+  "alt": "Az árajánlat objektumfája: a gyökér Árajánlat csoport (1200 + 4800 = 6000) gyereke egy 1200-as tétel és a Fürdőszoba csoport (2400 + 2400 = 4800), amely két 2400-as tételből áll.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 420
+ },
+ "szoftvertechnikak-szerkezeti-mintak-08-proxy-pelda": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-08-proxy-pelda.png",
+  "alt": "Osztálydiagram: a DocumentEditor 0..* absztrakt Graphic elemet kezel. A Graphic-ből az Image és az ImageProxy származik, az ImageProxy fileName és extent mezőt tárol, +image asszociációval hivatkozik az Image-re, és Create függőséggel létrehozza. A megjegyzések a Draw és a GetExtent késleltetett betöltéses törzsét mutatják.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 560
+ },
+ "szoftvertechnikak-szerkezeti-mintak-09-proxy-szerkezet": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-09-proxy-szerkezet.png",
+  "alt": "A Client az absztrakt Subjectet használja. A RealSubject és a Proxy is a Subjectből származik, a Proxy +realSubject asszociációval hivatkozik a RealSubjectre, a Request() megjegyzése szerint a realSubject->Request() hívás előtt és után saját munkát végez.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 380
+ },
+ "szoftvertechnikak-szerkezeti-mintak-10-virtualis-proxy-szekvencia": {
+  "src": "media/szoftvertechnikak-szerkezeti-mintak-10-virtualis-proxy-szekvencia.png",
+  "alt": "Szekvenciadiagram: a GetExtent() hívásra a proxy betöltés nélkül a tárolt extenttel válaszol. Az első Draw() hatására létrehozza az Image objektumot (LoadImage(fileName)), majd neki továbbítja a hívást, a második Draw() már közvetlenül a meglévő Image-hez jut.",
+  "mime": "image/png",
+  "width": 920,
+  "height": 540
+ },
+ "szoftvertechnikak-viselkedesi-mintak-01-memento-osztaly": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-01-memento-osztaly.png",
+  "alt": "Az Originator (state, SetMemento, CreateMemento) «create» függőséggel mutat a Mementóra (state, GetState, SetState), a Caretaker aggregációval, memento szerepnévvel tárolja a Mementót. Megjegyzések adják a CreateMemento (return new Memento(state)) és a SetMemento (state = m->GetState()) törzsét.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 350
+ },
+ "szoftvertechnikak-viselkedesi-mintak-02-memento-szekvencia": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-02-memento-szekvencia.png",
+  "alt": "Mentés: a Caretaker meghívja az Originator CreateMemento műveletét (1), az Originator létrehozza az m Mementót (2) és beállítja az állapotát (3). Visszavonás: a Caretaker átadja m-et a SetMemento műveletnek (4), az Originator GetState-tel kiolvassa az állapotot (5).",
+  "mime": "image/png",
+  "width": 900,
+  "height": 500
+ },
+ "szoftvertechnikak-viselkedesi-mintak-03-memento-vermek": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-03-memento-vermek.png",
+  "alt": "Öt lépés egymás után: kezdéskor az aktuális érték 12, mindkét verem üres; a 18-as és a 23-as változtatás után az Undo-verem alulról 12, 18; az Undo után az aktuális 18, az Undo-veremben 12, a Redo-veremben 23; az új 20-as változás után az Undo-verem 12, 18, a Redo-verem kiürül, a 23 elvész.",
+  "mime": "image/png",
+  "width": 1020,
+  "height": 330
+ },
+ "szoftvertechnikak-viselkedesi-mintak-04-observer-nezetek": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-04-observer-nezetek.png",
+  "alt": "Középen alul a modell (x = 3, y = 4, z = 5), felette három megfigyelő nézet: táblázat (TableView), oszlopdiagram (ColumnChartView) és kördiagram (PieChartView). Mindegyik nézet Change üzenettel módosítja a modellt, a modell Update üzenettel értesíti a nézeteket.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 560
+ },
+ "szoftvertechnikak-viselkedesi-mintak-05-observer-osztaly": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-05-observer-osztaly.png",
+  "alt": "A Subject (Attach, Detach, Notify) observers szerepű, 0..* multiplicitású asszociációval ismeri az absztrakt Update műveletű Observert. Leszármazottaik a ConcreteSubject (subjectState, GetState, SetState) és a ConcreteObserver (observerState, Update), amely subject hivatkozással mutat a ConcreteSubjectre. Megjegyzések adják a Notify, a GetState és az Update törzsét.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 630
+ },
+ "szoftvertechnikak-viselkedesi-mintak-06-observer-szekvencia": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-06-observer-szekvencia.png",
+  "alt": "Az ob1 és az ob2 megfigyelő Attach-csal regisztrál a cs alanynál (1–2), majd ob1 meghívja a SetState műveletet (3). A cs Notify önhívása (4) sorban Update-et küld ob1-nek (5) és ob2-nek (7), és mindkettő GetState-tel lekérdezi az állapotot (6, 8).",
+  "mime": "image/png",
+  "width": 900,
+  "height": 680
+ },
+ "szoftvertechnikak-viselkedesi-mintak-07-strategy-osztaly": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-07-strategy-osztaly.png",
+  "alt": "Felül az általános szerkezet: a Context aggregációval hivatkozik a Strategy osztályra (absztrakt AlgorithmInterface), amelyből a ConcreteStrategyA és a ConcreteStrategyB származik. Alul a rendezési példa: a Client a SortAlgorithm absztrakt Sort műveletét használja, a QuickSort és a HeapSort valósítja meg.",
+  "mime": "image/png",
+  "width": 940,
+  "height": 660
+ },
+ "szoftvertechnikak-viselkedesi-mintak-08-strategy-character": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-08-strategy-character.png",
+  "alt": "Az absztrakt Character (Display) leszármazottai a Knight, a Troll és a Worker. A Character weaponBehavior asszociációval a WeaponBehavior interfészre (UseWeapon; AxeBehavior, BowBehavior, NoWeapon), moveBehavior asszociációval a MoveBehavior interfészre (MoveTo; WalkBehavior, FlyBehavior, TeleportBehavior) hivatkozik.",
+  "mime": "image/png",
+  "width": 1040,
+  "height": 640
+ },
+ "szoftvertechnikak-viselkedesi-mintak-09-strategized-locking": {
+  "src": "media/szoftvertechnikak-viselkedesi-mintak-09-strategized-locking.png",
+  "alt": "A Cache (items, Lookup) syncObject asszociációval hivatkozik az ILock interfészre (Acquire, Release), amelyet a NoLock (üres műveletek) és az ObjectLock (Monitor.Enter és Monitor.Exit a syncRoot objektumon) valósít meg. Megjegyzés mutatja, hogy a Lookup a szótár elérését Acquire és Release közé zárja.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 520
+ },
+ "szoftvertechnikak-diagramok-12-kompozicio-pelda": {
+  "src": "media/szoftvertechnikak-diagramok-12-kompozicio-pelda.png",
+  "alt": "Bal oldalt a Hitelkártya és a Bónuszkártya egy-egy folytonos vonallal kapcsolódik a Néző osztályhoz, a Néző-végen teli rombusz, a kártyák végén 0..1. A Néző név attribútuma Név típusú, {composite} jelöléssel, a Név osztály külön dobozban áll. Jobb oldalt ugyanez beágyazva: a Néző dobozán belül a Név, a Hitelkártya és a Bónuszkártya.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 470
+ },
+ "szoftvertechnikak-mintak-peldakon-01-zh-naiv-feltetelek": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-01-zh-naiv-feltetelek.png",
+  "alt": "Középen az ExamGenerator.Generate(exam) három feltétellel, bal oldalon a Moodle-család, jobb oldalon a PDF-család három dokumentumosztálya. A harmadik, pirossal jelölt feltétel format == pdf, és igaz ágon a MoodleGradingGuide-ra mutat. Alul a moodle formátumú kimenet: két Moodle XML mellett egy piros PDF-es pontozás, mellette a naiv változat három baja.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 570
+ },
+ "szoftvertechnikak-mintak-peldakon-02-zh-gyar-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-02-zh-gyar-szerkezet.png",
+  "alt": "Az ExamGenerator egy factory asszociációval hivatkozik az IExamExportFactory interfészre, amelyet a MoodleExportFactory és a PdfExportFactory valósít meg. Középen az IQuestionSheet, IAnswerKey és IGradingGuide interfész, balra a három Moodle-, jobbra a három PDF-dokumentumosztály, mindegyik a saját gyárából kap «create» függőséget. Számozott körök jelölik az öt szerepet.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 700
+ },
+ "szoftvertechnikak-mintak-peldakon-03-ertesito-switch": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-03-ertesito-switch.png",
+  "alt": "A CourseNotifier.Notify() kódja, benne pirossal kiemelt switch három ággal, amelyekből «create» nyilak mutatnak a NeptunMessageChannel, az EmailChannel és a PushChannel osztályra. Egy piros szaggatott nyíl egy kérdőjeles SmsChannel dobozra mutat, alatta a DeadlineReminder.Remind() ugyanazzal a switch-csel, és a megjegyzés, hogy új csatornánál mindkettőt módosítani kell.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 425
+ },
+ "szoftvertechnikak-mintak-peldakon-04-ertesito-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-04-ertesito-szerkezet.png",
+  "alt": "Az absztrakt Notifier absztrakt CreateChannel() és Notify(ev, student) művelettel, mellette megjegyzésben a Notify() törzse. Leszármazottai a NeptunNotifier, az EmailNotifier és a PushNotifier, mindegyik felüldefiniálja a CreateChannel()-t, és «create» függőséggel hozza létre a saját csatornáját (NeptunMessageChannel, EmailChannel, PushChannel), amelyek az INotificationChannel interfészt valósítják meg. Számozott körök jelölik a hat részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 500
+ },
+ "szoftvertechnikak-mintak-peldakon-05-ertesito-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-05-ertesito-szekvencia.png",
+  "alt": "Szekvenciadiagram három szereplővel. A :ResultPublisher meghívja az :EmailNotifier Notify(ev, student) műveletét, az önmagán hívja a CreateChannel()-t, amely «create» üzenettel létrehozza az :EmailChannel objektumot, és visszaadja ch néven. Ezután a Notify() meghívja a csatorna Send(student, text) műveletét, végül visszatér a hívóhoz. Megjegyzés jelzi, hogy a hívás virtuális, ezért az EmailNotifier saját változata fut.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 450
+ },
+ "szoftvertechnikak-mintak-peldakon-06-spooler-tobb-sor": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-06-spooler-tobb-sor.png",
+  "alt": "Három kliens (LabStation PC-07, LabStation PC-12, AdminPanel) mindegyike new PrintSpooler() hívással saját sort hoz létre. Az első két sorban egy-egy feladat áll, mindkettő 1-es sorszámmal, a második pirossal jelölve, a harmadik sor üres. Mindhárom sor ugyanarra a labornyomtatóra küld, a tálcán a két nyomtatás lapjai felváltva jönnek ki. Piros megjegyzések: a CancelAll() csak az üres sort üríti, és az azonosítók ütköznek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 490
+ },
+ "szoftvertechnikak-mintak-peldakon-07-spooler-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-07-spooler-szerkezet.png",
+  "alt": "A PrintSpooler osztály aláhúzott, statikus, Lazy típusú instance mezővel, jobs, sync és nextId mezővel, privát konstruktorral, aláhúzott statikus Instance tulajdonsággal, valamint Enqueue(), CancelAll() és Count taggal. A LabStation és az AdminPanel szaggatott függőséggel hivatkozik rá a PrintSpooler.Instance-en át. Megjegyzések mutatják a Lazy-inicializálást, az Instance törzsét és a zárral védett sorba tételt, számozott körök az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 390
+ },
+ "szoftvertechnikak-mintak-peldakon-08-spooler-di": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-08-spooler-di.png",
+  "alt": "Bal oldalon a LabStation piros, rejtett függőséggel közvetlenül a PrintSpooler statikus Instance tagját hívja, alatta a hátrányok: a konstruktor nem árulja el a függőséget, tesztben nem cserélhető, a tesztek közös sort látnak. Jobb oldalon a services.AddSingleton regisztráció, a konténer beadja a LabStationnek az IPrintSpooler interfészt, amelyet az éles PrintSpooler és a teszthez írt FakeSpooler is megvalósít.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 425
+ },
+ "szoftvertechnikak-mintak-peldakon-21-adapter-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-21-adapter-problema.png",
+  "alt": "A GradeStatistics, a FailingStudentsList és a GradeChart osztály mindegyike közvetlenül a nem módosítható NeptunExport osztálytól függ, és mindegyikben pirossal kiemelve ugyanaz a Split(';') és jegyszó–szám átalakítás szerepel. Mellettük egy minta exportszöveg, alattuk a figyelmeztetés, hogy formátumváltozáskor mindhármat át kell írni.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 520
+ },
+ "szoftvertechnikak-mintak-peldakon-22-adapter-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-22-adapter-szerkezet.png",
+  "alt": "Osztálydiagram számozott körökkel: a GradeStatistics (1) -source asszociációval az IGradeSource interfészt (2) használja. A NeptunExportAdapter (4) megvalósítja az IGradeSource-t, és -export asszociációval a NeptunExport osztályra (3) hivatkozik. Egy megjegyzés (5) a GetGrades törzsét mutatja: export hívása, Split(';'), jegyszó → szám, GradeRecord-ok.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 540
+ },
+ "szoftvertechnikak-mintak-peldakon-23-adapter-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-23-adapter-szekvencia.png",
+  "alt": "Szekvenciadiagram: a GradeStatistics az SZT01 kurzus jegyeit kéri az adaptertől GetGrades hívással, az adapter ExportCourse hívással, a 2026/27/1 félévvel szöveget kér a NeptunExporttól. Egy ciklusban minden adatsort Split(';')-tel bont, ToNumber-rel számmá alakítja a jegyszót, és GradeRecordot készít, végül a GradeRecordokat visszaadja a kliensnek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 440
+ },
+ "szoftvertechnikak-mintak-peldakon-24-composite-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-24-composite-problema.png",
+  "alt": "Felül három kliens (WorkloadReport, OutlineExporter, DeadlineCalendar), alattuk négy konkrét osztály (Section, LectureSlides, Quiz, Assignment), köztük tizenkét piros, szaggatott függőségi nyíl. Alul a TotalMinutes if-lánca, amelyben a négy típusvizsgáló sor pirossal ki van emelve, mellette a figyelmeztetés, hogy új elemfajtánál mindhárom láncot bővíteni kell.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 560
+ },
+ "szoftvertechnikak-mintak-peldakon-25-composite-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-25-composite-szerkezet.png",
+  "alt": "Osztálydiagram számozott körökkel: a WorkloadReport (1) az ICourseElement interfészt (2) használja (Title, GetWorkloadMinutes). Az interfészt a LectureSlides (3), a Quiz, az Assignment és a Section (4) valósítja meg. A Section -children, 0..* aggregációval (5) ICourseElement elemeket tartalmaz. Megjegyzések: a LectureSlides slideCount * 2-t ad, a Section a gyerekek GetWorkloadMinutes értékét összegzi.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 580
+ },
+ "szoftvertechnikak-mintak-peldakon-26-composite-fa": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-26-composite-fa.png",
+  "alt": "Objektumfa: a Szoftvertechnikák szakasz (75 + 230 + 190 = 495) gyerekei az 1. hét (60 + 15 = 75), a 2. hét (50 + 180 = 230) és a 3. hét (40 + 150 = 190). A hetekben előadásdiák, kvíz és házi feladat levelek vannak, a 3. hétben egy ZH-felkészülés szakasz (30 + 120 = 150) egy gyakorló kvízzel és egy mintafeladatsorral. A szakaszok kékek, a levelek zöldeskékek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 500
+ },
+ "szoftvertechnikak-mintak-peldakon-27-proxy-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-27-proxy-problema.png",
+  "alt": "A SlideBrowser ablaka a 14 előadás címével, mindegyik mellett piros „betöltve, 6 MB” címke. Csak a 11. sor, a Szerkezeti minták van sárgával kiemelve: a hallgató csak ezt nyitja meg. Mellette a naiv konstruktor ciklusa és egy piros összegzés: 14 PdfSlideDeck, kb. 84 MB memória és kb. 11 s várakozás, mielőtt a lista megjelenik.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 470
+ },
+ "szoftvertechnikak-mintak-peldakon-28-proxy-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-28-proxy-szerkezet.png",
+  "alt": "Osztálydiagram számozott körökkel: a SlideBrowser (1) 0..* ISlideDeck elemet (2) használ (Title, RenderPage). Az ISlideDecket a PdfSlideDeck (3) és a SlideDeckProxy (4) valósítja meg. A proxy path és title mezőt tárol, -realDeck, 0..1 asszociációval hivatkozik a PdfSlideDeckre, és «create» függőséggel létrehozza. A megjegyzés (5) a RenderPage törzse: realDeck ??= new PdfSlideDeck(path); return realDeck.RenderPage(page);, egy másik szerint a Title PDF nélkül válaszol.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 610
+ },
+ "szoftvertechnikak-mintak-peldakon-29-proxy-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-29-proxy-szekvencia.png",
+  "alt": "Szekvenciadiagram: egy ciklusban mind a 14 proxytól lekéri a böngésző a Title-t, a proxy a katalógusból, PDF nélkül válaszol. Az első RenderPage(1) hívásra a proxy egy opt blokkban (realDeck == null) létrehozza a PdfSlideDecket, amely lassan beolvassa a PDF-et, majd neki továbbítja a hívást. A második RenderPage(2) hívás már közvetlenül a meglévő PdfSlideDeckhez jut.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 790
+ },
+ "szoftvertechnikak-mintak-peldakon-41-memento-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-41-memento-problema.png",
+  "alt": "A Timetable négy publikus mezője pirossal kiemelve. A PlannerHistory szaggatott nyilakkal mezőnként kiolvassa és visszaírja a Placements, Conflicts és CreditTotal mezőt, az új LockedSlots mezőről nem tud. Egy másik osztály a CreditTotal mezőt 999-re írja át, így a kreditösszeg már nem egyezik a tárgyakkal.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 400
+ },
+ "szoftvertechnikak-mintak-peldakon-42-memento-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-42-memento-szerkezet.png",
+  "alt": "A PlannerPage a Timetable és a PlannerHistory osztályt használja. A Timetable privát mezői a placements, conflicts és creditTotal, műveletei között van a Save és a Restore. A beágyazott, privát TimetableSnapshot «create» függőséggel jön létre, és megvalósítja az ITimetableSnapshot interfészt (Label). A PlannerHistory aggregációval, 0..* multiplicitással tárolja az ITimetableSnapshot példányokat. Számozott körök jelölik az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 640
+ },
+ "szoftvertechnikak-mintak-peldakon-43-observer-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-43-observer-problema.png",
+  "alt": "A GradeBook három pirossal kiemelt mezőben a StudentApp, az EmailNotifier és a StatisticsPanel konkrét osztályra hivatkozik, és mindegyiket más nevű metódussal hívja. A Publish törzsét mutató megjegyzésben piros az új moodleSync.UploadGrades sor, amely a szaggatott, piros MoodleSync osztályra mutat: egy új értesítendő új mezőt, konstruktorparamétert és sort jelent.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 470
+ },
+ "szoftvertechnikak-mintak-peldakon-44-observer-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-44-observer-szerkezet.png",
+  "alt": "A LecturerPortal a GradeBookot használja. A GradeBook observers szerepű, 0..* multiplicitású asszociációval ismeri az IGradeObserver interfészt (Update), amelyet a StudentApp, az EmailNotifier és a StatisticsPanel valósít meg. Megjegyzés mutatja, hogy a Notify minden megfigyelőn meghívja az Update műveletet. Számozott körök jelölik az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 600
+ },
+ "szoftvertechnikak-mintak-peldakon-45-observer-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-45-observer-szekvencia.png",
+  "alt": "A LecturerPortal háromszor meghívja a gradeBook Attach műveletét (app, mail, stats), majd a Publish(zh1) hívást küldi. A gradeBook Notify(zh1) önhívása után sorban Update(zh1) üzenetet küld az app, a mail és a stats objektumnak, amelyek push-értesítést, e-maileket, illetve hisztogramot készítenek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 620
+ },
+ "szoftvertechnikak-mintak-peldakon-46-strategy-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-46-strategy-problema.png",
+  "alt": "A FinalGradeCalculator FinalGrade metódusa rövidített kódként: switch a course.Code szerint, pirossal kiemelt SZT1, ADB2 és ALG3 ággal, végül default ággal. Három piros kártya (az SZT1 házi feladatának új súlya, egy új tárgy az ADB2 szabályával 50%-os küszöbbel, egy új tárgy pót-ZH-val) mind ugyanebbe a metódusba mutat.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 500
+ },
+ "szoftvertechnikak-mintak-peldakon-47-strategy-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-47-strategy-szerkezet.png",
+  "alt": "A GradingSetup «create» függőséggel hozza létre a FinalGradeCalculatort, amely policy szerepű aggregációval egy IGradingPolicy interfészre hivatkozik (FinalGrade). Az interfészt a WeightedAveragePolicy (zhWeight), a MinimumPerZhPolicy (minimumPercent) és a BestTwoOfThreePolicy valósítja meg, és «use» függőséggel használja a StudentRecord rekordot. Megjegyzés: aláírás nélkül nincs jegy, különben policy.FinalGrade. Számozott körök jelölik az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 640
+ },
+ "szoftvertechnikak-mintak-peldakon-48-strategy-harom-szabaly": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-48-strategy-harom-szabaly.png",
+  "alt": "Az ABC123 hallgató eredményei: ZH1 64%, ZH2 35% (pirossal), ZH3 81%, házi feladat 90%, aláírás megvan. A WeightedAveragePolicy(0,7) 0,7 · 60 + 0,3 · 90 = 69%-ot számol, ez 3 (közepes); a MinimumPerZhPolicy(40) szerint a ZH2 35%-a a küszöb alatt van, ez 1 (elégtelen); a BestTwoOfThreePolicy a 81 és 64 átlagából 72,5%-ot számol, ez 4 (jó).",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 430
  }
 }

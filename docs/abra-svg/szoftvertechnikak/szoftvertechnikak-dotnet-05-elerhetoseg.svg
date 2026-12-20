@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+    <!-- group frames -->
+    <rect x="215" y="22" width="320" height="112" rx="10" fill="none" stroke="#2F7F72" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="550" y="72" font-size="16" font-weight="700" fill="#1D6365">elérhető</text>
+    <text x="550" y="94" font-size="14" fill="#38536A">megjelölve, életben marad</text>
+
+    <rect x="215" y="160" width="320" height="120" rx="10" fill="none" stroke="#B4473C" stroke-width="1.5" stroke-dasharray="7 5"/>
+    <text x="550" y="206" font-size="16" font-weight="700" fill="#B4473C">elérhetetlen</text>
+    <text x="550" y="228" font-size="14" fill="#38536A">begyűjthető, bár egymásra</text>
+    <text x="550" y="246" font-size="14" fill="#38536A">hivatkoznak</text>
+
+    <!-- root -->
+    <rect x="30" y="54" width="130" height="48" rx="7" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="95" y="84" text-anchor="middle" font-size="17" font-weight="700">GC-gyökér</text>
+
+    <!-- reachable -->
+    <rect x="245" y="54" width="90" height="48" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.8"/>
+    <rect x="415" y="54" width="90" height="48" rx="7" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.8"/>
+    <!-- unreachable cycle -->
+    <rect x="245" y="196" width="90" height="48" rx="7" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+    <rect x="415" y="196" width="90" height="48" rx="7" fill="#FFDDD9" stroke="#B4473C" stroke-width="1.8"/>
+    <g font-size="19" font-weight="700" text-anchor="middle">
+      <text x="290" y="85">A</text><text x="460" y="85">B</text>
+      <text x="290" y="227">C</text><text x="460" y="227">D</text>
+    </g>
+
+    <g stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#arr)">
+      <line x1="160" y1="78" x2="244" y2="78"/>
+      <line x1="335" y1="78" x2="414" y2="78"/>
+      <line x1="335" y1="210" x2="414" y2="210"/>
+      <line x1="415" y1="231" x2="336" y2="231"/>
+    </g>
+  </g>
+</svg>

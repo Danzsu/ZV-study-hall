@@ -1,94 +1,548 @@
 ---
-title: "C# tulajdonságok, delegáltak, események és attribútumok"
-n: "02"
-order: 2
-minutes: 24
-objectives: ["Kövesd a setter, a delegáltlista és a reflexió szerepét egy futtatható C#-mintában."]
+title: "Modern nyelvi eszközök C# nyelven"
+n: "03"
+order: 3
+minutes: 38
+objectives: ["Írj tulajdonságot validációval, delegálttal paraméterezett algoritmust, eseményt és saját attribútumot, és kövesd a futásukat."]
 ---
 
-## Mező és tulajdonság
+import { PropertyAccessLab } from '@/components/property-access-lab'
+import { DelegateInvocationLab } from '@/components/delegate-invocation-lab'
+import { EventAccessLab } from '@/components/event-access-lab'
 
-<Block id="sztech-csharp-bekezdes-01">
+## Tulajdonság (property)
 
-A mező értéket tárol. A tulajdonság (property) névvel elérhető olvasási, illetve írási felület: hozzáférői get és set. Támaszkodhat saját mezőre, számított értékre vagy automatikus tárolóra. Setterben ellenőrizhető az invariáns, és a hibás érték visszautasítható a mező módosítása előtt. A value a beállítani kívánt érték. A getter jellemzően gyors és mellékhatásszegény. Az automatikus getter és privát setter kívülről olvasható, belülről módosítható tulajdonságot ad.
+<Figure assetId="szoftvertechnikak-csharp-01-tulajdonsag" caption="A tulajdonság útja a hívótól a háttérmezőig" alt="A hívó p1.YearOfBirth = 1995 értékadása a set ágat futtatja, amely validál, és a privát yearOfBirth mezőbe írja az értéket. Az 1000 érték a set ágban ArgumentException-t vált ki, a mező nem változik. A p1.Age olvasása az Age get ágát futtatja, amely a yearOfBirth mezőből számol, a p1.Age = 20 fordítási hiba, mert az Age-nek nincs set ága." />
 
-</Block>
+Egy osztály tagváltozóit általában nem célszerű publikussá tenni, mert akkor nem garantálható az objektum konzisztens állapota: a születési évbe például negatív érték is kerülhetne. A klasszikus megoldás a védett tagváltozó és hozzá egy `GetXxx` lekérdező és `SetXxx` beállító metódus. A C# erre szintaktikailag egyszerűbb nyelvi elemet ad, a tulajdonságot (property).
 
-## Delegált és esemény
+A tulajdonság definíciója a tagváltozóéhoz hasonló, de egy `get` és/vagy egy `set` ágat adunk meg. A `get` ág a lekérdezéskor fut le, a `set` ág a beállításkor, és benne a `value` kulcsszó a beállítandó érték. Ha nincs `set` ág, a tulajdonság csak olvasható, ha nincs `get` ág, nem kérdezhető le. Kívülről úgy használjuk, mintha tagváltozó lenne. A tulajdonság minden .NET-nyelvben elérhető, csak más szintaktikával.
 
-A <Term name="Delegált">delegate</Term> típus rögzíti a hívható művelet aláírását. Egy delegált példány statikus metódusra, vagy egy példánymetódusra és annak célobjektumára hivatkozhat. Metóduscsoport vagy megfelelő típusú lambda is hozzárendelhető. Az Action&lt;T> nem ad vissza értéket, a Func&lt;T, TResult> értéket ad vissza. Multicast delegáltnál az összeállított híváslista sorrendjében futnak a kezelők. A listából kivétellel kilépő kezelő a szokásos közvetlen hívásnál megakadályozza a hátralévő hívásokat. Több visszatérő értéket váró elosztóhoz tételes bejárás kell, mert a normál multicast hívás az utolsó sikeres kezelő eredményét adja vissza. <SourceLink id="sztech-m3">[M3]</SourceLink>
+```csharp
+class Person
+{
+    private string name;
+    private int yearOfBirth;
 
-A mezőszerű event a delegált tárolását és meghívását a deklaráló típushoz köti. Külső kliens feliratkozhat += művelettel, és leiratkozhat -= művelettel. Szokásos aláírás az EventHandler vagy EventHandler&lt;TEventArgs>. A sender a küldő, az e eseményadat. A C# eseményhívás alapból szinkron, az eseményt kiváltó szálon fut. Tartsd meg a kezelőreferenciát, ha később le akarsz iratkozni. Egy hosszú életű kiadó példánymetódus-delegáltja életben tarthat egy rövid életű feliratkozót. <SourceLink id="sztech-m3">[M3]</SourceLink>
+    public Person(string name, int yearOfBirth)
+    {
+        Name = name;               // a validáció a konstruktorban is lefut
+        YearOfBirth = yearOfBirth;
+    }
 
-<Callout kind="definition" title="Mi történik, ha az első kezelő kivételt dob?">
+    public string Name
+    {
+        get { return name; }
+        set
+        {
+            if (value == null)
+                throw new ArgumentNullException(nameof(Name));
+            name = value;
+        }
+    }
 
-Egy <Term name="Delegált" variant="underline">delegált</Term> híváslistájában előbb a naplózás, majd a nézetfrissítés szerepel. Ha a naplózás kivételt dob, és a lista elemeit a hívó egyetlen szokásos multicast hívással indítja el, lefut-e a nézetfrissítés?
+    public int YearOfBirth
+    {
+        get { return yearOfBirth; }
+        set
+        {
+            if (value < 1800 || value > 5000)
+                throw new ArgumentException("Invalid yearOfBirth value.");
+            yearOfBirth = value;
+        }
+    }
 
-</Callout>
+    // Számított érték, csak olvasható tulajdonság
+    public int Age
+    {
+        get { return DateTime.Now.Year - yearOfBirth; }
+    }
+}
+```
 
-<Reveal title="Ellenőrizd a multicast hívást">
+<Reveal title="Mi történik az egyes soroknál?">
 
-A kivétel megszakítja ezt a hívást, a második kezelő nem fut le. Ha a hívó külön-külön kezeli a hibákat, és hiba után is folytatni akarja a listát, a kezelőket egyenként kell meghívnia.
+```csharp
+var p1 = new Person("Béla", 1980);
+p1.YearOfBirth = 1995;        // a set ág fut le
+Console.WriteLine(p1.Age);    // a get ág fut le
+p1.Age = 20;                  // fordítási hiba: az Age-nek nincs set ága
+p1.YearOfBirth = 1000;        // futásidejű hiba: a set ArgumentException-t dob
+```
+
+A csak olvasható tulajdonság írása már fordításkor kiderül. A validáció viszont a `set` ágban futó kód, ezért a hibás érték csak futáskor, kivétel formájában derül ki.
 
 </Reveal>
 
-### Esemény deklarálása, bekötése és kiváltása
+<PropertyAccessLab client:visible />
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
-
-<Term name="Esemény" variant="highlight">Esemény</Term>. Oszd három részre a kódválasztást. Ki a feliratkozó, milyen a kezelő aláírása, és melyik típusból váltható ki az esemény?
-
-</Callout>
-
-<Block id="sztech-csharp-esemeny-kodvalasztas">
-
-**Példa.** Egy futásfigyelő az elkészült futás azonosítóját üzenetben továbbítja. Válasszuk ki külön a típus, a deklaráció, a külső bekötés és a kiváltás sorát.
+Gyakori, hogy a tulajdonság csak visszaadja és validáció nélkül beállítja egy tagváltozó értékét. Erre való az **automatikusan implementált tulajdonság** (auto-implemented property): ha a `get` és a `set` után nem adunk meg törzset, a fordító generál hozzá egy kódból nem látható tagváltozót. Kezdőérték is megadható. Az elérési ágak láthatósága külön szigorítható (lazítani nem lehet): a `private set` kívülről csak olvasható, belülről írható tulajdonságot ad. A csak `get` ággal rendelkező automatikus tulajdonság csak a konstruktorban vagy a kezdőértékkel kaphat értéket. Egyetlen kifejezésből álló gettert kifejezéstörzsű (expression-bodied) formában is írhatunk.
 
 ```csharp
-public sealed class RunFinishedArgs : EventArgs
+class Person
 {
-    public RunFinishedArgs(int runId) => RunId = runId;
-    public int RunId { get; }
+    public string Name { get; set; } = "anonymous"; // automatikus, kezdőértékkel
+    public int Id { get; private set; }            // kívülről csak olvasható
+    public DateTime Created { get; } = DateTime.Now; // csak olvasható
+    private int yearOfBirth;
+    public int Age => DateTime.Now.Year - yearOfBirth; // kifejezéstörzsű getter
 }
+```
 
-public sealed class RunMonitor
+<ExamExample title="Sebesség csak belülről állítható">
+
+Egy `Car` osztálynak már van egy `int speed` tagváltozója. Ki kell egészíteni egy tulajdonsággal, amellyel a sebesség lekérdezhető és beállítható, de a beállításra csak az osztályon belül van lehetőség. Melyik a helyes és legcélravezetőbb megoldás?
+
+```csharp
+// a)
+public int Speed { get { return speed; } set { speed = value; } }
+// b)
+public int Speed { get { return length; } set { } }
+// c)
+public int Speed { get { return speed; } }
+// d)
+public int Speed { get { return speed; } private set { speed = value; } }
+// e)
+public int Speed { get { return speed; } set; }
+```
+
+<Reveal title="Megoldás">
+
+A d). A `get` publikus, a `set` ág `private`, így csak az osztályon belül írható, és a meglévő `speed` mezőt használja. Az a) kívülről is írható. A b) rossz mezőt ad vissza, és a beállítás nem csinál semmit. A c) csak olvasható, belülről is csak a mezőn át lehetne írni, tulajdonságon keresztül nem. Az e) a régebbi C#-ban le sem fordul (automatikus és kézzel írt ág nem keverhető), és ha lefordulna, a `set` publikus lenne és nem a `speed` mezőt írná.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Panel szélessége validációval">
+
+Egy `Panel` osztálynak olyan tulajdonsággal kell rendelkeznie, amellyel a szélesség lekérdezhető és beállítható, de beállításkor validálni kell az új értéket. Mely állítások igazak, ha `p` egy `Panel` objektum?
+
+1. A szélesség beállítására jó megoldás: `p.SetWidth(10);`
+2. A szélesség beállítására jó megoldás: `p.Width(10);`
+3. A szélesség beállítására jó megoldás: `p.Width = 10;`
+4. A megoldásban alkalmazható automatikusan implementált tulajdonság, amelynek `get` és `set` ágában nincs kódblokk.
+
+<Reveal title="Megoldás">
+
+Csak a 3. igaz: a tulajdonságot értékadással állítjuk, ilyenkor a `set` ág fut. Az 1. a klasszikus setter-metódus, a 2. metódushívás-szintaxis, egyik sem tulajdonsághasználat. A 4. hamis, mert az automatikus tulajdonság `set` ágában nem lehet validálni. Kell egy saját mező és egy kézzel írt `set` ág, amely érvénytelen értéknél kivételt dob, vagy nem módosít.
+
+</Reveal>
+
+</ExamExample>
+
+## Delegált (delegate)
+
+A delegált olyan, mint a C nyelv függvénypointere, csak objektumorientált és típusos, és nemcsak egy, hanem több metódusra is hivatkozhat. Legfőbb előnye, hogy futási időben dönthetjük el, melyik metódust hívjuk meg: egy algoritmusnak „kódot” adhatunk át paraméterként.
+
+A delegáltakkal két lépésben dolgozunk. Először a `delegate` kulcsszóval **delegálttípust** definiálunk, ez a C `typedef`-jéhez hasonlóan egy függvényaláírást rögzít: paraméterlistát és visszatérési típust. Ezután ilyen típusú **delegáltobjektumot** hozunk létre (lokális változóként, tagváltozóként vagy paraméterként), amely bármely kompatibilis aláírású statikus vagy példánymetódusra mutathat. A delegáltobjektum meghívása meghívja a hivatkozott metódust.
+
+```csharp
+// Delegálttípus: két object paraméter, bool visszatérési érték
+delegate bool FirstIsSmallerDelegate(object a, object b);
+
+FirstIsSmallerDelegate fis1;                              // értéke null
+fis1 = new FirstIsSmallerDelegate(FirstIsSmaller_Complex); // teljes forma
+fis1 = FirstIsSmaller_Complex;                            // egyszerűsített forma
+bool res = fis1(obj1, obj2);   // meghívódik a FirstIsSmaller_Complex
+```
+
+Klasszikus alkalmazás az általános rendező algoritmus. A `HyperSort` bármilyen típusú elemet sorba rendez, mert az összehasonlítás logikáját nem tartalmazza: azt delegáltként kapja meg. A `Complex` osztály forrásához így nem kell hozzányúlni, és ugyanaz a rendező más szempont szerint is rendezhet.
+
+```csharp
+static class Sorter
 {
-    public event EventHandler<RunFinishedArgs>? Finished;
-
-    public void Complete(int runId)
+    public static void HyperSort(ArrayList list, FirstIsSmallerDelegate firstIsSmaller)
     {
-        Finished?.Invoke(this, new RunFinishedArgs(runId));
+        for (int i = 1; i < list.Count; i++)
+            for (int j = list.Count - 1; j >= i; j--)
+                if (firstIsSmaller(list[j], list[j - 1]))
+                {
+                    object tmp = list[j];
+                    list[j] = list[j - 1];
+                    list[j - 1] = tmp;
+                }
     }
 }
 
-// Feliratkozó metódusban
-// monitor.Finished += OnFinished;
-// monitor.Finished -= OnFinished;
-// void OnFinished(object? sender, RunFinishedArgs args) { ... }
+static bool FirstIsSmaller_Complex(object a, object b)
+    => ((Complex)a).Re < ((Complex)b).Re;
+
+// Használat: a metódust paraméterként adjuk át
+Sorter.HyperSort(list, FirstIsSmaller_Complex);
 ```
 
-A kezelő két paramétere a küldő és a típusos adat. Kívülről a mezőszerű eseményre fel- és leiratkozhatunk. Kiváltani a deklaráló típus kódja tudja. Leszármazottból kiváltható eseménynél az alaposztály például védett kiváltó metódust biztosíthat. A `?.Invoke` egyszer értékeli ki a delegáltat, így egy közben eltűnő utolsó feliratkozó nem okoz nullhivatkozást. A már kiolvasott pillanatképben szereplő kezelő még lefuthat egy ezzel versenyző leiratkozás után. A szinkron kezelők a kiváltó szálon futnak, saját állapotuk szinkronizálása külön kérdés.
+A „beégetett” összehasonlítás elkerülésére más megoldás is van. Az elemek típusa megvalósíthatja az `IComparable` interfészt (a `CompareTo` művelettel), vagy a rendező egy `IComparer`-t megvalósító objektumot kaphat (a `Compare` művelettel). Ez a két interfészalapú megoldás jobban egységbe zárt, Javában is ezt használjuk. A delegált rugalmasabb és egyszerűbb: statikus metódusra is mutathat, nem kell hozzá objektum, és lambdakifejezéssel helyben megadható.
 
-<SourceLink id="sztech-mslearn-event">Megvalósítási referencia, C# event</SourceLink>
+### Híváslista: multicast delegált
 
-</Block>
+<Figure assetId="szoftvertechnikak-csharp-02-hivaslista" caption="A multicast delegált híváslistája" alt="Az fis1(c1, c2) hívás a fis1 delegált híváslistáját járja végig sorrendben. A [0] elem Targetje null, Methodja a statikus FirstIsSmaller_Complex, ezt hívja elsőként. Az [1] elem Targetje egy objektumra mutat, Methodja az AnotherComparer, amelyet a példában példánymetódusnak tekintünk, ezt hívja másodikként." />
+
+Minden delegált a `MulticastDelegate` leszármazottja, vagyis multicast delegált: több metódusreferenciát is tárolhat. A `+=` operátorral új metódust fűzünk a híváslistához, a `-=` operátorral eltávolítunk egyet. Meghíváskor a metódusok a felvétel sorrendjében, egymás után, ugyanazon a szálon futnak. Ha a delegáltnak van visszatérési értéke, a hívás az utolsó metódus eredményét adja. Ha valamelyik metódus kivételt dob, a hívás megszakad, és a lista hátralévő elemei nem futnak le.
+
+```csharp
+FirstIsSmallerDelegate fis1 = FirstIsSmaller_Complex;
+fis1 += AnotherComparer;     // felvétel a híváslistára
+fis1(c1, c2);                // mindkét metódus lefut, sorrendben
+fis1 -= AnotherComparer;     // eltávolítás
+```
+
+<ExamExample title="Leiratkozás és a híváslista">
+
+Egy delegáltra sorrendben A, B és újra A metódust fűzünk fel. Ezután egyszer eltávolítjuk A-t, és meghívjuk a delegáltat. Milyen sorrendben futnak a metódusok? Mi történik, ha az első metódus kivételt dob?
+
+<Reveal title="Megoldás">
+
+A `-=` a híváslistáról az egyező metódus utolsó előfordulását veszi ki, ezért a lista A, B lesz, és a hívás A-t, majd B-t futtatja. Ha A kivételt dob, a hívás megszakad, B nem fut le, és a kivétel a hívóhoz jut. Ha minden metódusnak le kell futnia, a hívó a `GetInvocationList()` elemein egyenként, saját hibakezeléssel hívhatja végig őket.
+
+</Reveal>
+
+</ExamExample>
+
+<DelegateInvocationLab client:visible />
+
+### Lambdakifejezés, Func és Action
+
+Sokszor kényelmetlen külön, névvel ellátott metódust írni csak azért, hogy egy kis logikát paraméterként átadjunk. A **lambdakifejezés** helyben definiált, névtelen függvény: a `=>` operátor bal oldalán a paraméterek, jobb oldalán a törzs áll. Utasításlambdánál a törzs `{ }` közötti utasítássorozat, kifejezéslambdánál egyetlen kifejezés, amelynek értéke a visszatérési érték (nem kell `return` és pontosvessző). A lambda típusa egy vele kompatibilis delegálttípus, ezért delegált helyére írható. A paraméterek típusát a fordító többnyire kikövetkezteti.
+
+Saját delegálttípust gyakran nem is kell definiálni, mert a .NET beépített generikus delegáltakat ad. A `Func<T1, …, TResult>` paraméterei a megadott típusúak, visszatérési típusa mindig az utolsó típusparaméter, például `Func<Complex, Complex, bool>`. Az `Action`, `Action<T1>`, `Action<T1, T2>` és társai visszatérési érték nélküli (void) metódusokra mutatnak. A generikussá alakított rendező így saját delegálttípus nélkül is megírható:
+
+```csharp
+static class Sorter
+{
+    public static void HyperSort<T>(List<T> list, Func<T, T, bool> firstIsSmaller)
+    {
+        for (int i = 1; i < list.Count; i++)
+            for (int j = list.Count - 1; j >= i; j--)
+                if (firstIsSmaller(list[j], list[j - 1]))
+                    (list[j], list[j - 1]) = (list[j - 1], list[j]);
+    }
+}
+
+// Használat:
+var list = new List<Complex> { new(3, 2), new(1, 2) };
+Sorter.HyperSort(list, (Complex a, Complex b) => { return a.Re < b.Re; }); // utasításlambda
+Sorter.HyperSort(list, (a, b) => a.Re < b.Re);                             // kifejezéslambda
+
+Action<string> greet = name => Console.WriteLine($"Hello {name}!");
+Func<double, double> cube = x => x * x * x;
+Action line = () => Console.WriteLine();
+```
+
+A lambda nemcsak a paramétereit látja, hanem a környezete lokális változóit és tagváltozóit is (változóelfogás, closure). Az elfogott változó akkor is él, ha az őt deklaráló metódus már visszatért: a fordító a háttérben egy rejtett osztály mezőjébe teszi. A LINQ is erre épül: a `Where`, `OrderBy` és `Select` műveletek `Func` delegáltakat kapnak, például `fruits.Where(f => f.Length <= 5)`.
+
+```csharp
+class IncrementFactory
+{
+    public Func<int, int> GetIncrementFunc(int delta)
+    {
+        return n => n + delta;   // a delta-t a lambda elfogja
+    }
+}
+
+// Használat:
+var increment = new IncrementFactory().GetIncrementFunc(20);
+Console.WriteLine(increment(100));   // 120
+```
+
+<ExamExample title="Delegálttal paraméterezett algoritmus">
+
+Írj egy generikus `CountIf` metódust, amely egy listából megszámolja azokat az elemeket, amelyekre egy paraméterként kapott feltétel igaz. A feltételt delegáltként adja át a hívó. Használd a metódust kétszer egy `List<Person>`-on: számold meg a 18 évnél idősebbeket, és azokat, akiknek a neve „B”-vel kezdődik!
+
+<Reveal title="Megoldás">
+
+A feltétel egy elemet kap és logikai értéket ad, ezért a típusa `Func<T, bool>` (vagy a beépített `Predicate<T>`). A metódus nem tudja, mit vizsgál: a logikát a hívó adja meg lambdaként.
+
+```csharp
+static int CountIf<T>(List<T> items, Func<T, bool> condition)
+{
+    int count = 0;
+    foreach (T item in items)
+        if (condition(item))
+            count++;
+    return count;
+}
+
+int adults = CountIf(people, p => p.Age > 18);
+int startsWithB = CountIf(people, p => p.Name.StartsWith("B"));
+```
+
+Ugyanez LINQ-kel: `people.Count(p => p.Age > 18)`. A lambda helyett névvel ellátott metódus is átadható, ha az aláírása `bool Metodus(Person p)`.
+
+</Reveal>
+
+</ExamExample>
+
+## Esemény (event)
+
+A legtöbb alkalmazás eseményvezérelt: egyes elemei eseményeket váltanak ki, például a felhasználó megnyom egy gombot, és erre az alkalmazás más részei reagálnak. A .NET eseménykezelése a publisher/subscriber (kiadó–előfizető) elvre, az Observer tervezési minta gondolatára épül. Tetszőleges osztály publikálhat eseményeket, amelyekre más osztályok objektumai feliratkozhatnak. Amikor a kiadó objektum elsüti az eseményt, minden feliratkozott objektum értesítést kap.
+
+Az esemény hátterében a delegált áll. A kiadó osztály egy multicast delegált típusú tagot vesz fel, és az `event` kulcsszóval eseménnyé teszi. Az esemény így közönséges nyelvi elem lett: egy osztálynak tagváltozói, metódusai, tulajdonságai és eseményei lehetnek. Minden eseménynek van típusa (a delegálttípus, amely az eseménykezelők aláírását rögzíti) és neve. Az előfizetők azon metódusait, amelyekkel az eseményre reagálnak, eseménykezelőknek nevezzük. Elsütéskor a kiadó végigmegy a híváslistán, és sorban meghívja a feliratkozott kezelőket, az esemény adatait paraméterként átadva.
+
+<Figure assetId="szoftvertechnikak-csharp-03-kiado-elofizetok" caption="Egy kiadó és három előfizető" alt="A publisher objektumnak evt1, evt2 és evt3 eseménye van. A subscriber1 evt1_handler és evt2_handler, a subscriber2 evt2_handler, a subscriber3 evt2_handler és evt3_handler metódusa iratkozik fel szaggatott nyíllal, így az evt2 híváslistáján három kezelő van." />
+
+<Figure assetId="szoftvertechnikak-csharp-04-esemeny-logger" caption="A Logger eseménye, feliratkozók és elsütés" alt="A log objektum Log eseményének híváslistáján az app.WriteConsole és a fileListener.WriteToFile áll. Az app.Process() a WriteLine-t hívja, az a Logger belsejéből süti el az eseményt, és a két kezelő sorban lefut. Alul: kívülről csak a += és a -= használható, a log.Log = null és a log.Log(...) fordítási hiba." />
+
+Az alábbi példában a `Logger` egy általános naplózó osztály `Log` eseménnyel. A `WriteLine` nem csinál mást, mint elsüti az eseményt. Az `App` a konstruktorában két kezelőt regisztrál `+=` operátorral: a saját konzolra író metódusát és egy `FileLogListener` objektum fájlba író metódusát. A `-=` operátorral iratkozik le. Elsütés előtt meg kell vizsgálni, van-e feliratkozó, mert anélkül az esemény értéke `null`. Ezt a `?.Invoke` egy lépésben elvégzi.
+
+```csharp
+public delegate void LogHandler(string msg);
+
+class Logger
+{
+    public event LogHandler Log;
+
+    public void WriteLine(string msg)
+    {
+        if (Log != null)     // van-e feliratkozó?
+            Log(msg);        // elsütés
+        // Tömörebben, C# 6-tól: Log?.Invoke(msg);
+    }
+}
+
+class App
+{
+    private readonly Logger log = new Logger();
+    private readonly FileLogListener fileListener = new FileLogListener();
+
+    public App()
+    {
+        log.Log += WriteConsole;                 // feliratkozás
+        log.Log += fileListener.WriteToFile;
+    }
+
+    public void Process() => log.WriteLine("Process begin...");
+
+    public void Cleanup()
+    {
+        log.Log -= WriteConsole;                 // leiratkozás
+        log.Log -= fileListener.WriteToFile;
+    }
+
+    private void WriteConsole(string msg) => Console.WriteLine(msg);
+}
+
+class FileLogListener
+{
+    public void WriteToFile(string msg) { /* fájlba írás */ }
+}
+```
+
+<EventAccessLab client:visible />
+
+### Miben más az esemény, mint a delegált?
+
+Egy delegált tagból az `event` kulcsszó tesz eseményt, és ez plusz védelmet ad a helytelen használat ellen.
+
+| Delegált | Esemény |
+| --- | --- |
+| Lehet lokális változó, paraméter, tagváltozó | Csak osztály (vagy interfész) tagja lehet |
+| Kívülről is használható rajta az `=` operátor | Kívülről csak `+=` és `-=` használható |
+| Bárki meghívhatja, akinek referenciája van rá | Csak a deklaráló osztály sütheti el |
+
+Az `=` tiltása miatt egy külső objektum nem tudja kitörölni a tőle független feliratkozókat a listáról, a kiváltás tiltása miatt pedig nem tud hamis értesítést küldeni a kiadó nevében. Egy osztály több eseményt is publikálhat, és egy eseményre tetszőleges számú előfizető iratkozhat fel.
+
+A .NET konvenciója szerint a kezelő aláírása `(object sender, TEventArgs e)`: a küldő objektum és az esemény adatai. Erre valók a beépített `EventHandler` és `EventHandler<TEventArgs>` delegálttípusok, saját adatosztály esetén az `EventArgs` leszármazottjával. Az elsütés szinkron: a kezelők a kiváltó szálon, egymás után futnak, nem külön szálakon. A feliratkozás hivatkozást jelent: egy hosszú életű kiadó eseménye életben tartja a rövid életű előfizetőt, amíg az le nem iratkozik.
+
+<ExamExample title="Eseménnyel jelző gyűjtemény">
+
+Egy `Collection` osztálynak eseménnyel kell jeleznie, ha megváltozott az elemszáma, és az esemény paramétereiben meg kell adnia a régi és az új elemszámot. Mely sorok kellenek az esemény megvalósításához és biztonságos elsütéséhez?
+
+```csharp
+if (LengthChangedDelegate != null)
+if (LengthChanged != null)
+public delegate LengthChangedDelegate LengthChanged;
+public LengthChangedDelegate LengthChanged;
+LengthChanged(oldValue, newValue);
+LengthChangedDelegate(oldValue, newValue);
+delegate void LengthChangedDelegate(int oldValue, int newValue);
+public LengthChangedDelegate LengthChanged(int oldValue, int newValue);
+public event LengthChangedDelegate LengthChanged;
+public event LengthChangedDelegate LengthChanged(int oldValue, int newValue);
+event void LengthChanged(int oldValue, int newValue);
+```
+
+<Reveal title="Megoldás">
+
+Négy sor kell: a delegálttípus, az eseménytag, a null-vizsgálat és az elsütés.
+
+```csharp
+delegate void LengthChangedDelegate(int oldValue, int newValue);
+
+class Collection
+{
+    public event LengthChangedDelegate LengthChanged;
+
+    private void OnLengthChanged(int oldValue, int newValue)
+    {
+        if (LengthChanged != null)
+            LengthChanged(oldValue, newValue);
+    }
+}
+```
+
+A null-vizsgálat az eseménytagon történik, nem a típuson. A `LengthChangedDelegate(oldValue, newValue)` típust hívna metódusként, ezért hibás. Az `event` után a delegálttípus és az eseménynév áll, paraméterlista nélkül: az aláírást a delegálttípus adja. Az `event` nélküli publikus delegált tag lefordulna, de nem eseményként védett: kívülről `=`-vel felülírható és bárki elsütheti.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Sebességkorlát-túllépés eseménnyel">
+
+Írj egy `Car` osztályt, amely eseménnyel jelzi, ha a sebessége meghalad egy konstruktorban megadott korlátot! Az esemény adja át az aktuális sebességet és azt, hogy hány százalékkal lépte túl a korlátot. Írj egy feliratkozót is, amely kiírja az értékeket.
+
+<Reveal title="Megoldás">
+
+A sebesség tulajdonság `set` ága a legjobb hely az elsütésre, mert minden sebességváltozás ezen megy át.
+
+```csharp
+delegate void SpeedLimitExceededDelegate(int speed, double percent);
+
+class Car
+{
+    private readonly int speedLimit;
+    private int speed;
+
+    public Car(int speedLimit) => this.speedLimit = speedLimit;
+
+    public event SpeedLimitExceededDelegate SpeedLimitExceeded;
+
+    public int Speed
+    {
+        get => speed;
+        set
+        {
+            speed = value;
+            if (speed > speedLimit && SpeedLimitExceeded != null)
+                SpeedLimitExceeded(speed, 100.0 * (speed - speedLimit) / speedLimit);
+        }
+    }
+}
+
+// Használat:
+var car = new Car(130);
+car.SpeedLimitExceeded += (s, p) => Console.WriteLine($"{s} km/h, +{p:F1}%");
+car.Speed = 120;   // nincs értesítés
+car.Speed = 150;   // értesítés: 150 km/h, kb. 15,4%-os túllépés
+```
+
+A kezelő aláírása (`int`, `double`, `void`) a delegálttípushoz igazodik, a lambda paramétertípusait a fordító ebből következteti ki. Az eseményt csak a `Car` sütheti el, a feliratkozó csak `+=`-vel és `-=`-vel férhet hozzá.
+
+</Reveal>
+
+</ExamExample>
 
 ## Attribútum és reflexió
 
-Az attribútum deklaratív metaadat. A forrásban szögletes zárójelben szerepel. Saját attribútumosztály a System.Attribute leszármazottja. Az AttributeUsage szabályozza a lehetséges célokat, az ismételhetőséget és az öröklési szabályt. A fordító a metaadatot az assemblybe írja. A fordító, egy keretrendszer vagy a program <Term name="Reflexió">reflexióval</Term> olvashatja és értelmezheti. Az attribútumhoz kapcsolt szabály a fogyasztóban válik tényleges viselkedéssé. A példa Label attribútuma önmagában nem módosítja a propertyt. <SourceLink id="sztech-m4">[M4]</SourceLink>
+Az attribútummal deklaratív módon metaadatot csatolunk a program egy eleméhez: osztályhoz, interfészhez, metódushoz, tulajdonsághoz, tagváltozóhoz, paraméterhez vagy a teljes szerelvényhez. Az attribútum maga is osztály, a `System.Attribute` leszármazottja. A forrásban szögletes zárójelben, az elem előtt adjuk meg, és az `Attribute` utótag elhagyható: a `[Serializable]` a `SerializableAttribute` osztályt jelenti. A Java annotációi felelnek meg neki, de ott `@` jelöli őket, C#-ban nem.
 
-## Futtatható példa. Kosár és eseménysorrend
+Az attribútum önmagában semmit sem csinál, csak a szerelvény metaadataiba kerül. Hatása annak a kódnak köszönhető, amely kiolvassa és értelmezi: lehet ez a fordító, a .NET egy beépített osztálya vagy a saját programunk. A futás közbeni kiolvasás eszköze a **reflexió**: a program lekérdezheti egy típus attribútumait, tagváltozóit, tulajdonságait és metódusait, és ezek attribútumait is.
 
 ```csharp
-using System;
+[Serializable]                 // az osztály sorosítható
+class User
+{
+    string name;
+
+    [NonSerialized]            // ezt a mezőt nem kell sorosítani
+    string password;
+
+    // Elavult: aki hívja, fordításkor figyelmeztetést kap
+    [Obsolete("This method is obsolete. Call DeleteUser2 instead.", false)]
+    public static void DeleteUser(int userId) { }
+
+    public static void DeleteUser2(int userId) { }
+}
+```
+
+Az `Obsolete`-et a fordító értelmezi, a `Serializable`-t és a `NonSerialized`-et a sorosító. A régi `BinaryFormatter` reflexióval nézte meg, mely mezőket kell elmentenie. Biztonsági okokból elavult, a mai .NET-ből eltávolították, új kódban célhoz illő formátumot (például JSON-t) és sorosítót használunk. Ezek is attribútumokkal hangolhatók.
+
+### Saját attribútum és kiolvasása
+
+Saját attribútumhoz a `System.Attribute` osztályból kell leszármazni. Az `AttributeUsage` attribútum adja meg, milyen elemekre tehető (`AttributeTargets`), többször is alkalmazható-e, és öröklődik-e. A konstruktor paraméterei a használat helyén pozíciós argumentumként adhatók meg. A kiolvasáshoz a `Type` objektumtól lekérjük a tagokat (`GetProperties`), majd mindegyiktől a keresett attribútumot (`GetCustomAttribute<T>`).
+
+```csharp
+using System.Reflection;
 
 [AttributeUsage(AttributeTargets.Property)]
 sealed class LabelAttribute : Attribute
 {
-    public readonly string Text;
-    public LabelAttribute(string text) { Text = text; }
+    public LabelAttribute(string text) => Text = text;
+    public string Text { get; }
 }
 
+class Product
+{
+    [Label("Megnevezés")]   public string Name { get; set; } = "";
+    [Label("Egységár (Ft)")] public int Price { get; set; }
+    public int InternalCode { get; set; }   // nincs címkéje
+}
+
+static void PrintWithLabels(object obj)
+{
+    foreach (PropertyInfo prop in obj.GetType().GetProperties())
+    {
+        LabelAttribute label = prop.GetCustomAttribute<LabelAttribute>();
+        if (label != null)
+            Console.WriteLine($"{label.Text}: {prop.GetValue(obj)}");
+    }
+}
+```
+
+<Reveal title="Mit ír ki egy 250 forintos, Toll nevű termékre?">
+
+Két sort: `Megnevezés: Toll` és `Egységár (Ft): 250`. Az `InternalCode`-nak nincs `Label` attribútuma, ezért a `GetCustomAttribute` `null`-t ad, és a tulajdonság kimarad. A `PrintWithLabels` semmit nem tud a `Product` osztályról: bármely objektummal működik, amelynek tulajdonságain van címke.
+
+</Reveal>
+
+<Figure assetId="szoftvertechnikak-csharp-05-attributum-reflexio" caption="Attribútum: forráskód, metaadat, reflexiós kiolvasás" alt="A Product Name és Price tulajdonságán lévő Label attribútum a fordítás után a szerelvény metaadataiba kerül, az InternalCode-on nincs attribútum. Futáskor a PrintWithLabels reflexióval kiolvassa őket, és a Megnevezés: Toll és Egységár (Ft): 250 sorokat írja ki, az InternalCode kimarad." />
+
+<ExamExample title="Hosszkorlát saját attribútummal">
+
+Készíts egy `MaxLength` attribútumot, amely sztring típusú tulajdonságokra tehető, és megadja a megengedett legnagyobb hosszt! Írj hozzá egy `Validate(object obj)` metódust, amely reflexióval végignézi az objektum tulajdonságait, és visszaadja a hosszkorlátot megsértő tulajdonságok nevét.
+
+<Reveal title="Megoldás">
+
+Az attribútum csak adatot hordoz (a hosszt), az ellenőrzés logikája a validátorban van, amely reflexióval olvassa ki.
+
+```csharp
+[AttributeUsage(AttributeTargets.Property)]
+sealed class MaxLengthAttribute : Attribute
+{
+    public MaxLengthAttribute(int length) => Length = length;
+    public int Length { get; }
+}
+
+class Customer
+{
+    [MaxLength(20)] public string Name { get; set; } = "";
+    [MaxLength(4)]  public string ZipCode { get; set; } = "";
+}
+
+static List<string> Validate(object obj)
+{
+    var errors = new List<string>();
+    foreach (PropertyInfo prop in obj.GetType().GetProperties())
+    {
+        var max = prop.GetCustomAttribute<MaxLengthAttribute>();
+        if (max != null && prop.GetValue(obj) is string s && s.Length > max.Length)
+            errors.Add(prop.Name);
+    }
+    return errors;
+}
+```
+
+Egy `Customer { Name = "Kiss Anna", ZipCode = "11173" }` esetén az eredmény `["ZipCode"]`, mert az irányítószám öt karakter. Új korláthoz csak az attribútumot kell a tulajdonságra tenni, a validátor változatlan marad.
+
+</Reveal>
+
+</ExamExample>
+
+## Kidolgozott példa: a kosár
+
+Az alábbi program a négy eszközt együtt használja. A `Count` tulajdonság `set` ága validál, és csak tényleges változásnál süti el a `CountChanged` eseményt, amelynek típusa a beépített `Action<int>` delegált. Két lambda iratkozik fel, majd az egyik leiratkozik. A végén a program reflexióval kiolvassa a tulajdonságra tett `Label` attribútumot (az előző szakasz `LabelAttribute` osztálya).
+
+```csharp
 sealed class Basket
 {
     private int count;
@@ -97,146 +551,217 @@ sealed class Basket
     [Label("Darabszám")]
     public int Count
     {
-        get { return count; }
+        get => count;
         set
         {
-            if (value < 0)
-                throw new ArgumentOutOfRangeException("value");
-            if (value == count) return;
+            if (value < 0) throw new ArgumentOutOfRangeException(nameof(value));
+            if (value == count) return;   // nincs változás, nincs értesítés
             count = value;
-            Action<int> handlers = CountChanged;
-            if (handlers != null) handlers(count);
+            CountChanged?.Invoke(count);
         }
     }
 }
 
-static class Program
+// Használat:
+var basket = new Basket();
+Action<int> screen = n => Console.WriteLine("A " + n);
+Action<int> audit = n => Console.WriteLine("B " + n);
+basket.CountChanged += screen;
+basket.CountChanged += audit;
+basket.Count = 2;
+basket.Count = 2;
+basket.CountChanged -= screen;
+basket.Count = 3;
+var label = typeof(Basket).GetProperty("Count").GetCustomAttribute<LabelAttribute>();
+Console.WriteLine(label.Text);
+```
+
+<Reveal title="Kimenet és magyarázat">
+
+A kimenet négy sora: `A 2`, `B 2`, `B 3`, `Darabszám`. Az első értékadásnál mindkét kezelő lefut, a feliratkozás sorrendjében. A második `Count = 2` nem okoz értesítést, mert a `set` az értékegyezésnél még az elsütés előtt visszatér. A leiratkozás után a 3-at már csak B kapja meg. Az attribútum nem változtat a tulajdonság működésén, csak a reflexiós kiolvasás látja.
+
+</Reveal>
+
+## Érték- és referenciatípusok, generikusok
+
+A .NET-ben minden típus vagy értéktípus, vagy referenciatípus, és ettől függ a viselkedése. Az **értéktípusú** változó magát az értéket tartalmazza. Ide tartoznak az egyszerű típusok (`int`, `double`, `bool`, `char`, `decimal`), valamint a `struct` és `enum` kulcsszóval definiált típusok. Összetett típusban helyben (inline) foglalnak helyet, lokális változóként a vermen, paraméterátadáskor másolat készül róluk. Nem örökölhetnek és nem származtatható belőlük, de interfészt megvalósíthatnak. Kis méretű adatokra valók, mint a `Point`, `Complex` vagy `DateTime`.
+
+A **referenciatípusú** változó két részből áll: egy hivatkozásból (alapértéke `null`) és a felügyelt halmon lévő objektumból, amelyet `new`-val hozunk létre, és a szemétgyűjtő szabadít fel. Ide tartozik minden `class`, az interfészek, a tömbök és a `string`. Ha `Person` osztály, a `new Person[10]` csak tíz `null` referenciát foglal, az objektumokat egyenként kell létrehozni. Ha `Person` struktúra, mind a tíz érték azonnal létrejön a tömbben.
+
+| Szempont | Értéktípus | Referenciatípus |
+| --- | --- | --- |
+| Tárolás | verem, illetve helyben a tartalmazó objektumban | felügyelt halom |
+| Alapérték | típusfüggő (0, `false`) | `null` |
+| Értékadás, paraméterátadás | az érték másolódik | a referencia másolódik |
+| Öröklés | nem támogatott | támogatott |
+| Felszabadítás | nem kell GC | a GC végzi |
+
+Ha értéktípust `object`-ként kezelünk, **boxing** (bedobozolás) történik: a futtatókörnyezet a halmon egy objektumba másolja az értéket, és erre ad referenciát. Az **unboxing** (kidobozolás) explicit típuskonverzió, és csak az eredeti értéktípusra működik: egy dobozolt `int`-ből `(int)` adja vissza az értéket, a `(long)` futásidejű kivételt dob.
+
+```csharp
+struct Reading { public int Value; }
+sealed class Box { public int Value; }
+
+var a = new Reading { Value = 6 };
+var b = a;               // értékmásolat
+b.Value = 9;
+
+var first = new Box { Value = 6 };
+var second = first;      // ugyanarra az objektumra mutat
+second.Value = 9;
+
+object saved = a.Value;  // boxing: a pillanatnyi érték dobozba kerül
+a.Value = 11;
+
+Console.WriteLine($"{a.Value} {b.Value}");
+Console.WriteLine($"{first.Value} {second.Value}");
+Console.WriteLine((int)saved);   // unboxing
+```
+
+<Reveal title="Kimenet és magyarázat">
+
+A kimenet: `11 9`, `9 9` és `6`. A `b` önálló másolat, ezért a módosítása nem hat `a`-ra. A `first` és a `second` ugyanazt az objektumot nevezi meg, így mindkettőn keresztül 9 látszik. A `saved` a dobozolás pillanatában vett 6-ot őrzi, a későbbi `a.Value = 11` a dobozt nem érinti.
+
+</Reveal>
+
+<Figure assetId="szoftvertechnikak-csharp-06-ertek-referencia" caption="Érték, referencia és boxing a memóriában" alt="A vermen az a és a b két önálló Reading érték (11 és 9). A first és a second ugyanarra a halmon lévő Box objektumra mutat, amelynek Value-ja 9. A saved egy halmon lévő dobozolt int-re mutat, amely a boxing pillanatában vett 6-ot őrzi." />
+
+### Generikus típusok
+
+Az `object`-alapú általános tárolóknak (például a régi `ArrayList`-nek) négy gondja van: kasztolni kell, a típushiba csak futáskor derül ki, semmi sem akadályozza meg a különböző típusú elemek keveredését, és értéktípusoknál minden elem be- és kidobozolódik, ami nagyságrenddel lassabb és több memóriát foglal, mint egy `int[]`. A **generikus típusok** mindegyikre megoldást adnak: a típusparamétert a használatkor adjuk meg, így a `List<int>` típusbiztos, és dobozolás nélkül, közvetlenül tárolja az `int` értékeket.
+
+<Figure assetId="szoftvertechnikak-csharp-07-object-int-tomb" caption="object[] és int[] tárolás" alt="Felül az object[] items elemei (elem1, elem2, elem3) object referenciák, amelyek külön-külön bedobozolt int objektumokra (12, 24, 32) mutatnak. Alul az int[] items tömbben a 12, 24 és 32 egymás mellett, közvetlenül áll." />
+
+Generikus lehet osztály, struktúra, interfész, metódus és delegált (például `Stack<T>`, `IList<T>`, `Swap<T>`, `Predicate<T>`, `Func<T, TResult>`). A C++ sablonokkal szemben a .NET generikus típusai a buildkor IL-re fordulnak, nem minden használatkor fejtődnek ki. Ezért a hibák a generikus kód fordításakor kiderülnek, a forráskódnak nem kell a felhasználónál rendelkezésre állnia, és nincs kódburjánzás: értéktípusokhoz a futtatókörnyezet külön kódot készít, de minden referenciatípus közös kódot használ. Ennek ára, hogy a fordító a típusparaméteren csak a minden típusra értelmezett (az `object`-ben definiált) műveleteket engedi meg, hacsak egy **kényszer** (`where`) nem szűkíti a lehetséges típusokat.
+
+```csharp
+class SortableCollection<T> where T : IComparable<T>
 {
-    static void Main()
+    private readonly List<T> items = new();
+
+    public void Add(T item) => items.Add(item);
+
+    public void Sort()
     {
-        Basket basket = new Basket();
-        Action<int> screen = n => Console.WriteLine("A " + n);
-        Action<int> audit = n => Console.WriteLine("B " + n);
-        basket.CountChanged += screen;
-        basket.CountChanged += audit;
-        basket.Count = 2;
-        basket.Count = 2;
-        basket.CountChanged -= screen;
-        basket.Count = 3;
-        var property = typeof(Basket).GetProperty("Count");
-        var label = (LabelAttribute)Attribute.GetCustomAttribute(
-            property, typeof(LabelAttribute));
-        Console.WriteLine(label.Text);
+        for (int i = 1; i < items.Count; i++)
+            for (int j = items.Count - 1; j >= i; j--)
+                if (items[j].CompareTo(items[j - 1]) < 0)   // a kényszer miatt fordul
+                    (items[j], items[j - 1]) = (items[j - 1], items[j]);
     }
 }
 ```
 
-<Block id="sztech-csharp-bekezdes-02">
+A kényszer lehet alaposztály vagy interfész (akár több is), `new()` (legyen alapértelmezett konstruktora), `struct` (csak értéktípus) vagy `class` (csak referenciatípus).
 
-A kimenet négy sora: A 2, B 2, B 3, Darabszám. Az első módosítás után a kezelők már 2-t kapnak. Az ismételt értéknél nincs értesítés. A leiratkozás után a 3-at csak B kapja meg. A végén a program a tulajdonság metaadatából olvassa ki a felirat értékét. A példa egyetlen szálon fut. Többszálú módosításhoz a mező és az értesítési sorrend külön szinkronizációt kíván.
+<ExamExample title="C++ sablon és .NET generikus típus">
 
-</Block>
-
-<Block id="sztech-csharp-bekezdes-03">
-
-**Gyakori hiba.** Eseményt kiváltani és feliratkozni két külön művelet. A második értékadás elmaradó értesítése ebben a példában az értékegyezést vizsgáló feltétel következménye.
-
-</Block>
-
-<Summary>
-
-A property hozzáférést szabályoz egy logikai értékhez. A delegate típusos hivatkozás egy vagy több hívható műveletre. Az event korlátozza az értesítési felületet a feliratkozásra és leiratkozásra. Az attribútum metaadat, amelyet egy fogyasztó értelmez.
-
-</Summary>
-
-## Típusos visszahívás, eseménylista és attribútum
-
-A property a hozzáférő műveleteken keresztül ad szerződést. Egy csak olvasható propertyhez hívó kódból értéket rendelni fordítási hiba. Egy írható property setterében üzleti érvényességi vizsgálat futhat, és a hibás érték futásidejű kivételt okozhat. Ugyanaz a rendező algoritmus különböző összehasonlító delegáltakat kaphat, például egységár vagy mennyiség szerint rendezhet. Az összehasonlító művelethez a típusos `Comparison<T>` szerződés rögzíti a két argumentum típusát és a negatív, nulla vagy pozitív eredmény jelentését. <SourceLink id="sztech-c2">[C2, 3–8. o.]</SourceLink>
-
-<ExamExample title="Leiratkozás és a híváslista">
-
-Egy kiadó eseményére sorrendben A, B, A kezelőt regisztrálunk. Ezután ugyanazzal az A delegálttal egyszer leiratkozunk, és a kiadó kiváltja az eseményt. Mi a sorrend? Mi történik, ha az első kezelő kivétellel kilép?
+Add meg a natív C++ sablonok három lényeges negatív jellemzőjét, amellyel a .NET generikus típusai már nem rendelkeznek!
 
 <Reveal title="Megoldás">
 
-Az egyszeri eltávolítás az utolsó egyező előfordulást veszi ki, ezért a lista [A, B]. Normál esetben A fut, utána B. Ha A kivétellel kilép, a szokásos közvetlen multicast hívás megszakad. A függetlenül működő kezelők külön hibakezeléséhez tételes bejárás és explicit döntés kell a hibák kezeléséről. <SourceLink id="sztech-mslearn-17">[M17]</SourceLink>
+1. A sablon csak a felhasználáskor fejtődik ki, ezért egy nem használt sablon bizonyos hibái fordításkor ki sem derülnek.
+2. Minden sablonparaméter-kombinációra külön kód generálódik, ez kódburjánzáshoz (code bloat) vezethet.
+3. A sablon forráskódjának a felhasználó fordításakor rendelkezésre kell állnia, így a forráskód védelme nem megoldott.
+
+A .NET generikus típusai a buildkor IL-re fordulnak, a referenciatípusok közös kódot használnak, és a szerelvény lefordított formában terjeszthető.
 
 </Reveal>
 
 </ExamExample>
 
-Az attribútum a program eleméhez rendelt metaadat. A feldolgozó határozza meg, mit kezd vele. Az Obsolete attribútumnál a fordító a hívás helyén jelez. Egy saját, például egységet leíró attribútumot a reflexió olvashat be. A régi diasor BinaryFormatter és PrincipalPermission példája történeti környezetben magyarázza a metaadat fogyasztását. Új programban a BinaryFormatter helyett célhoz illő adatformátumot és szerializálót válasszunk, a hozzáférés-ellenőrzést pedig az alkalmazás erre kijelölt rétegében végezzük. <SourceLink id="sztech-c2">[C2, 9–10. o.]</SourceLink> <SourceLink id="sztech-mslearn-18">[M18]</SourceLink>
+<Summary>
 
-## Futtatható példa. Értékmásolat, közös objektum és boxing
+- A tulajdonság metódusként futó `get` és `set` ágat ad mezőszerű szintaxissal: validálhat, számolhat, és az ágak láthatósága külön szabályozható. Validáció nélküli esetben elég az automatikus tulajdonság.
+- A delegált típusos, objektumorientált metódusreferencia, amely több metódusra is mutathat. Vele algoritmusnak adhatunk át logikát, legtömörebben lambdakifejezéssel és a beépített `Func` és `Action` típusokkal.
+- Az esemény az `event` kulcsszóval védett delegált tag: kívülről csak `+=` és `-=` használható, elsütni csak a deklaráló osztály tudja, a kezelők szinkron, sorban futnak.
+- Az attribútum deklaratív metaadat, amelyet a fordító, a keretrendszer vagy a saját kódunk reflexióval olvas ki és értelmez. Saját attribútum a `System.Attribute` leszármazottja.
+- Az értéktípus másolódik, a referenciatípus megosztott objektumra mutat. A boxing értéket csomagol objektumba, a generikus típusok ezt és a kasztolást is feleslegessé teszik.
 
-Értéktípusú változó hozzárendelése értéket másol. Referenciatípusú változó hozzárendelése objektumreferenciát másol. A két referencia ettől ugyanarra az objektumra mutathat. Boxing esetén az értéktípus pillanatnyi értékéből dobozolt objektum készül. Az unboxing az eredeti értéktípusra történik. <SourceLink id="sztech-c2">[C2, 10–11. o.]</SourceLink> <SourceLink id="sztech-mslearn-19">[M19]</SourceLink>
+</Summary>
 
-Kövesd az `a`, `b`, `first`, `second` és `saved` állapotát. Melyik három sort írja ki a program?
+## Fejezetvégi önellenőrzés
 
-```csharp
-using System;
+<ExamExample title="Igaz vagy hamis: property, delegate, event, attribute">
 
-struct Reading
-{
-    public int Value;
-}
+Döntsd el az állításokról, igazak-e!
 
-sealed class Box
-{
-    public int Value;
-}
-
-static class Sample
-{
-    static void Main()
-    {
-        var a = new Reading { Value = 6 };
-        var b = a;
-        b.Value = 9;
-
-        var first = new Box { Value = 6 };
-        var second = first;
-        second.Value = 9;
-
-        object saved = a.Value;
-        a.Value = 11;
-
-        Console.WriteLine("{0} {1}", a.Value, b.Value);
-        Console.WriteLine("{0} {1}", first.Value, second.Value);
-        Console.WriteLine((int)saved);
-    }
-}
-```
-
-<Reveal title="Kimenet és magyarázat">
-
-A kimenet sorrendben 11 9, 9 9 és 6. A b egy önálló értékmásolat, a first és second ugyanazt az objektumot nevezik meg. A saved mezőnyi értéket dobozolta, ezért a későbbi 11 nem írja át a dobozban lévő 6-ot.
-
-</Reveal>
-
-**Önellenőrzés.** Ha a `saved` dobozolt `int`, milyen lépésekben kaphatsz belőle `long` értéket?
-
-<Reveal title="Az önellenőrzés megoldása">
-
-Ha a saved dobozolt int, a `(long)saved` közvetlen unboxing hibás. Előbb `(int)saved` formában kell kibontani, utána lehet longgá konvertálni.
-
-</Reveal>
-
-## Önellenőrzés megoldással
-
-<Block id="sztech-csharp-bekezdes-04">
-
-Mi történik, ha az első A kezelő az első meghívásakor kivételt dob, és a Main nem kapja el? Az első értékadás sikeresen módosítja a belső mezőt 2-re, majd A kivétele miatt B nem fut le, és a program nem jut el a további sorokhoz. A változtatás és az értesítések teljes lefutása külön állítás.
-
-</Block>
-
-<ExamExample title="Írásbeli gyakorlókérdés">
-
-A kosárpéldában milyen kimenet tartozik a Count = 2 ismételt hívásához?
+1. Egy property definíciójához mindig kötelezően tartozik egy `get` és egy `set` ág.
+2. Egy delegáltobjektum több metódusra is hivatkozhat.
+3. Egy C# delegáltobjektum átadható függvényparaméterként.
+4. Delegálttípus definíciójára szintaktikailag helyes példa: `delegate int CompareDelegate(object a, object b);`
+5. C# eseményre az `=` operátorral lehet feliratkozni.
+6. C# attribútum alkalmazásakor a neve elé `@` karaktert kell tenni.
+7. Attribútumokkal deklaratív módon információt csatolhatunk többek között tagváltozókhoz, metódusokhoz és osztályokhoz.
+8. Esemény elsütésekor a kezelők a hatékonyság érdekében külön szálakon hívódnak meg.
+9. Egy esemény értéke az osztályon belül `null`, ha nincs rá feliratkozó.
 
 <Reveal title="Megoldás">
 
-Nincs új értesítés, mert az érték már 2. A setter értékegyezéskor még az eseményhívás előtt visszatér.
+1. Hamis: elhagyható bármelyik ág, például a csak olvasható tulajdonságnak nincs `set` ága.
+2. Igaz: multicast delegált.
+3. Igaz: például a rendező algoritmus így kapja meg az összehasonlítást.
+4. Igaz.
+5. Hamis: `+=` operátorral, leiratkozni `-=` operátorral lehet.
+6. Hamis: szögletes zárójelbe tesszük, a `@` a Java annotációk jelölése.
+7. Igaz.
+8. Hamis: szinkron, a kiváltó szálon, egymás után futnak.
+9. Igaz: ezért kell elsütés előtt null-vizsgálat vagy `?.Invoke`.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kattintásesemény sorai">
+
+Egy `Rectangle` osztálynak eseménnyel kell jeleznie, ha a felhasználó az egérrel rákattintott, és paraméterben át kell adnia az egérkoordinátákat. Mely sorokra van szükség?
+
+```csharp
+public MouseClickedHandler MouseClicked(int x, int y);
+delegate void MouseClickedHandler(int x, int y);
+public event MouseClickedHandler MouseClicked;
+public event MouseClickedHandler MouseClicked (int x, int y);
+public delegate MouseClickedHandler MouseClicked;
+MouseClicked (x, y);
+if (MouseClickedHandler != null)
+event void MouseClicked(int x, int y);
+MouseClickedHandler(x, y);
+if (MouseClicked != null)
+public MouseClickedHandler MouseClicked;
+```
+
+<Reveal title="Megoldás">
+
+A `delegate void MouseClickedHandler(int x, int y);` a delegálttípus, a `public event MouseClickedHandler MouseClicked;` az esemény, az elsütés pedig `if (MouseClicked != null)` és `MouseClicked(x, y);`. Az `event` után nem állhat paraméterlista, a null-vizsgálat és a hívás az eseménytagra vonatkozik, nem a típusra. A `public MouseClickedHandler MouseClicked;` lefordulna, de csak publikus delegált mező lenne, az esemény védelmei nélkül.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis: események">
+
+Döntsd el az állításokról, igazak-e a C# eseményekre!
+
+1. Az események működésének hátterében a delegáltak állnak.
+2. Egy osztály több eseményt is publikálhat.
+3. Egy eseménytag felvételekor a tag elé a `delegate` kulcsszót kell írni.
+4. Egy eseményre egyszerre csak egy előfizető iratkozhat fel.
+5. A `delegate` kulcsszóval típust vezetünk be, amelyből akár lokális változó is létrehozható.
+
+<Reveal title="Megoldás">
+
+1. Igaz. 2. Igaz. 3. Hamis: az `event` kulcsszót kell írni, a `delegate` a típus definíciójához kell. 4. Hamis: a híváslista tetszőleges számú kezelőt tartalmazhat. 5. Igaz: delegált lehet lokális változó, esemény viszont nem.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kivétel az első eseménykezelőben">
+
+A kosárpéldában mi történik az első `basket.Count = 2` értékadásnál, ha a `screen` kezelő kivételt dob, és a hívó nem kapja el?
+
+<Reveal title="Megoldás">
+
+A `set` ág a `count` mezőt már 2-re állította, mielőtt elsütötte az eseményt. A `screen` kivétele megszakítja a multicast hívást, ezért az `audit` nem fut le, a kivétel pedig a `set` ágon át a hívóig jut, és a program a további sorokhoz nem ér el. Az állapot megváltozása és az értesítések teljes lefutása tehát két külön dolog.
 
 </Reveal>
 
@@ -246,11 +771,16 @@ Nincs új értesítés, mert az érték már 2. A setter értékegyezéskor még
 
 ## A fejezet forrásai
 
-- <SourceLink id="sztech-c2" />
+- <SourceLink id="sztech-ea2a" />
+- <SourceLink id="sztech-ea2b" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
+- <SourceLink id="sztech-x2" />
+- <SourceLink id="sztech-m3" />
+- <SourceLink id="sztech-m4" />
+- <SourceLink id="sztech-mslearn-event" />
 - <SourceLink id="sztech-mslearn-17" />
 - <SourceLink id="sztech-mslearn-18" />
 - <SourceLink id="sztech-mslearn-19" />
-- <SourceLink id="sztech-m3" />
-- <SourceLink id="sztech-m4" />
 
 </Sources>

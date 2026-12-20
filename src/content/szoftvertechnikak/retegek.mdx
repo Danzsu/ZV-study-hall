@@ -1,181 +1,218 @@
 ---
-title: "Két- és háromrétegű információs rendszerek"
-n: "05"
-order: 5
-minutes: 26
-objectives: ["Azonosítsd a felület, a tartományi szabály és a tartós állapot felelősét."]
+title: "Információs rendszerek többrétegű architektúrái"
+n: "06"
+order: 6
+minutes: 32
+objectives: ["Hasonlítsd össze a két- és háromrétegű architektúrát, és helyezd el az üzleti logikát a megfelelő rétegben."]
 ---
 
-## Felelősség, függés és telepítés
+## A rétegzés alapgondolata
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+A rétegelés a legalapvetőbb szervezési elv: a kódot egymásra épülő rétegekbe szervezzük. Akkor érdemes, ha a rendszer alacsony és magasabb szintű funkciók keveréke. Ismert példa a hálózati protokollkészlet, a gép szoftverrétegei (eszközmeghajtók, operációs rendszer, .NET vagy Java futtatókörnyezet, alkalmazás), és a vállalati információs rendszerek, amelyek adatbázisban tárolják az adataikat (például a Neptun vagy a Moodle).
 
-<Term name="Felelősségi határ" variant="highlight">Felelősségi határ</Term>. Rajzold fel a logikai függést és utána a fizikai telepítést. Az, hogy két komponens azonos gépen fut, nem indokolja a felelősségeik összevonását.
+Akárhány réteg lehet. Egy réteg szolgáltatásokat nyújt a felette levő rétegnek, és a saját szolgáltatásait az alatta levő réteg szolgáltatásaira építve valósítja meg. A lényeg a függőség iránya: egy réteg csak az alatta levőtől függ, fordítva nincs függőség. A rétegeket egyszerű dobozokkal vagy UML-ben csomagokkal jelöljük, a függőséget szaggatott nyíl mutatja lefelé.
 
-</Callout>
+<Figure assetId="szoftvertechnikak-retegek-01-harom-reteg" caption="Három réteg és a függőség iránya" alt="Három egymás alatti UML-csomag: 3. réteg, 2. réteg, 1. réteg; szaggatott függőségi nyilak mindig a felső csomagtól az alatta levő felé mutatnak." />
 
-A megjelenítés a bemenetet fogadja és az eredményt mutatja. Az alkalmazási logika a használati eset lépéseit szervezi, a tartományi logika az üzleti szabályokat érvényesíti. Az adatkezelési oldal megvalósítja a tartós állapot írását és olvasását. A <Term name="Logikai réteg">réteg</Term> (layer) logikai felelősségi határ. A <Term name="Fizikai szint">fizikai szint</Term> (tier) külön telepített vagy folyamatközi határon elérhető egység. Három logikai réteg is futhat kevesebb fizikai egységben. Vizsgán add meg, melyikről állítasz valamit: a rajzon az üzleti felelősség helyét és a kommunikációs határt jelöld. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-m10">[M10]</SourceLink>
+A rétegzés a felelősségi körök szétválasztásának (SoC) elve architektúraszinten. Az információs rendszerekben három technikai felelősségi kör jelenik meg. A **felhasználói felület** (UI) lehetővé teszi, hogy a felhasználó interakcióba lépjen az alkalmazással (ablakok, vezérlők, weboldalak, parancssor), megjeleníti az adatokat, fogadja a lekérdező és módosító kéréseket, és elvégzi a megadott adatok első körös validálását. Az **adathozzáférés** az adatok lekérdezése és mentése, vagyis a perzisztencia; rétegként Data Access Layernek, röviden DAL-nak (Java világában inkább Persistence-nek) nevezzük. Az **üzleti logika** az üzleti és validációs szabályokat és a folyamatokat tartalmazza.
 
-A BME AUT diasora két logikai rétegnél a felületet és az adathozzáférési réteget (DAL) választja szét. A DAL olvas és ment, a felület kezeli a bevitelt és a megjelenítést. Az egyszerű példában a szükséges üzleti szabály valamelyik meglévő komponensbe kerül. Három logikai rétegnél külön üzleti logikai réteg (BLL) kerül a felület és a DAL közé. Az üzleti szabályok és folyamatok a BLL-ben érvényesülnek. Külön fizikai telepítésben tipikus két szint a kliens és az adatbázis-kiszolgáló, három szint pedig a kliens, az alkalmazáskiszolgáló és az adatbázis-kiszolgáló. <SourceLink id="sztech-b13">[B13]</SourceLink> <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-t2">[T2]</SourceLink>
+## A rétegzés előnyei és költségei
 
-<Diagram kind="mermaid" title="9. ábra. Két és három logikai réteg" description="Két rétegnél a felület az adathozzáférési réteget használja. Három rétegnél a két felület közös üzleti rétegen át éri el a DAL-t. Az adattárat az adathozzáférési réteg kezeli." code={"flowchart TB\n  subgraph TWO[\"Két logikai réteg\"]\n    A[\"Felület A / B\"] --> D[\"Adathozzáférési réteg\"]\n  end\n  D --> T[\"Adattár\"]\n  subgraph THREE[\"Három logikai réteg\"]\n    C[\"Felület A\"] --> S[\"Közös üzleti réteg\"]\n    E[\"Felület B\"] --> S\n    S --> L[\"Adathozzáférési réteg\"]\n  end\n  L --> U[\"Adattár\"]"} />
+A rétegzés előnyei a SoC előnyei a rétegekre vetítve. Ha túl komplex a feladat, új absztrakciós szintet (új réteget) vezetünk be, és a megoldást erre építjük. Egy réteg működése önmagában is megérthető, nem kell a többit is megérteni. Az interfészek kialakítása után a rétegek párhuzamosan, egymástól függetlenül fejleszthetők, és mivel eltérő technológiai tudást igényelnek (UI-fejlesztő, adatszakértő), nem kell mindenkinek mindenhez értenie. Egy rétegre több szolgáltatás is építhető, egy réteg mögött a többi réteg kicserélhető vagy bővíthető, így ugyanahhoz az üzleti logikai réteghez asztali és webes felület is készíthető. Az egyes rétegek automatikus unit tesztelése általában könnyebben megoldható.
 
-Két fizikai szintnél kevesebb a kommunikációs közbenső pont, így egyszerűbb lehet egyetlen kliensfajtájú rendszert telepíteni. Ha az üzleti szabály a kliensben él, új klienssel duplikálódhat. Ha tárolt eljárás tartalmazza, közösíthető, de erősebb kötést vállalunk az adatbázis technológiájához és sémájához. Külön üzleti rétegben a szabály több felületről is felhasználható. A DAL szerződésének megtartásával a tartós tárolás részletei cserélhetők. A közbeiktatott fizikai szint új hibapont, és távoli telepítésnél hálózati késleltetést, verziózási és üzemeltetési feladatot hoz. <SourceLink id="sztech-m10">[M10]</SourceLink>
+A rétegzésnek ára is van. Egyszerűbb feladatnál felesleges komplexitás. A változások sok esetben kaszkádoltan végigvonulnak az összes rétegen: ha felveszünk egy új adatbázismezőt, a felület és az adatbázis között minden réteget módosítani kell. Végül a rétegeken átmenő hívások a teljesítményt is ronthatják.
 
-## Megoldott példa. Kedvezmény és készletfoglalás
+## Logikai réteg és fizikai szint
 
-<Block id="sztech-retegek-bekezdes-01">
+A „réteg” szó két különböző dolgot jelölhet, amelyeket gyakran a gyakorlott fejlesztők is összekevernek. A **logikai réteg** (layer) felelősségi határ a kódban. Ezt tervezzük meg először, és célszerű lehet külön modulba (.NET-szerelvénybe, Java-csomagba) kitenni. A **fizikai szint** (tier) a telepítés egysége: a fizikai rétegek külön gépen futnak, és hálózaton kommunikálnak. A logikai rétegekre utólag mondjuk meg, hogy mely gépeken fussanak.
 
-A szabály szerint legalább 5 darabnál 10% kedvezmény jár. Egységár 1 200 Ft, készlet 8 darab. A kliens 5 darabot kér. A szolgáltatás először érvényesíti, hogy a darabszám pozitív. Ezután foglalható készletet ellenőriz, és az árazás lépéseit rögzíti.
+Egy szinten több logikai réteg is futhat: egy asztali alkalmazás egy folyamatban futtathatja a felületet, az üzleti logikát és a DAL-t, miközben az adatbázis-kiszolgáló a második fizikai szint. Az, hogy a kódot három projektbe osztottuk, még nem mond semmit a fizikai szintek számáról. A kódszervezés esetfüggő; .NET-ben névterekkel, mappákkal és szerelvényekkel, Javában csomagokkal választhatjuk szét a rétegeket. Webes rendszerekben a szétosztás adott, és előnye a központi telepítés és karbantartás.
 
-</Block>
+## Kétrétegű architektúra
+
+A kétrétegű architektúra (gyakori nevén kliens–szerver) két részből áll: a megosztott adatbázisból (fájlokból vagy adatbázis-kezelő rendszerből) és az azt közvetlenül elérő kliensalkalmazásokból. Alapgondolata, hogy az adat megosztott, a feldolgozás és a megjelenítés pedig a kliensek között elosztott: több kliensalkalmazás, akár több adatbázist is, közvetlenül használ. Logikai rétegként a felhasználói felület (UI) és az adathozzáférési réteg (DAL) válik szét, a felület a DAL-tól függ.
+
+A diasor webshop-példájában először csak funkcionálisan választjuk szét a modulokat (vevő, számlázás, fizetés, rendelés, kosár), majd minden modulon belül a felületet és az adathozzáférést is. A kétrétegű webshop ezeket két rétegbe csoportosítja: felül a User Interface réteg (Customer UI, Invoicing UI, Payment UI, Order UI, ShoppingBasket UI), alul a Data Access réteg a megfelelő adathozzáférési komponensekkel. A rétegek belül tovább partícionálhatók, például a UI rétegben MVVM-mel (nézetek, nézetmodellek és modellek).
+
+<Figure assetId="szoftvertechnikak-retegek-02-ketretegu-webshop" caption="Kétrétegű webshop" alt="A User Interface csomagban Customer, Invoicing, Payment, Order és ShoppingBasket UI, a Data Access csomagban az öt megfelelő adathozzáférési komponens; szaggatott függőségi nyíl mutat a User Interface csomagtól a Data Access felé." />
+
+A kétrétegű architektúra alapkérdése, hogy hova tegyük az üzleti logikát (adatintegritás, üzleti szabályok, számítások, validálás). Az egyik lehetőség a **vastag kliens** (fat client): a kliensalkalmazás a felület mellett a feldolgozási logikát is tartalmazza, a szerver elsősorban tárol. A másik a **vastag szerver** (fat server): a logika az adatbázisban fut, **tárolt eljárások** (stored procedure), triggerek és nézetek formájában, a kliens csak megjelenít és adatot küld vagy fogad. A gyakorlatban a logika gyakran a felületbe kerül.
+
+### A kétrétegű architektúra előnyei és hátrányai
+
+A meglévő adatok több szempontból is megjeleníthetők, vagyis ugyanahhoz az adatbázishoz több kliensalkalmazás írható, és az adatkarbantartás elkülöníthető az alkalmazásoktól. Kevés komponensből áll, ezért egyszerű, gyorsan fejleszthető, a kliens és az adatbázis közvetlen kapcsolata miatt kicsi a késleltetés. A fejlesztőeszközök kiválóan támogatják (adatkötés, gyors alkalmazásfejlesztés), ezért nagyon népszerű volt. Ha a perzisztencia módját (fájl, XML, SQL-adatbázis) le kell cserélni, csak a DAL-t kell cserélni.
+
+A hátrányok mind az üzleti logika helyéből következnek. Ha a logika a kliensben van, több alkalmazás esetén duplikálódik és több helyen kell karbantartani, keveredik a felülettel, és az adatbázis szerkezete a régi alkalmazásokkal való kompatibilitás miatt nem változtatható meg. Ugyanahhoz a logikához ekkor nem lehet egyszerűen különböző frontendet (web, asztali, mobil) írni, mert az üzleti és a kliensoldali logika nincs különválasztva. Ha a logika tárolt eljárásokban van, nem minden adatkezelő támogatja, és ahol igen, ott sem objektumorientált, korlátozottak a lehetőségek, és szorosan kötődünk az adatbázis-technológiához. Az alkalmazásnak az adatbázis fizikai felépítését is ismernie kell, pedig csak a szemantikára volna szüksége; a teljesítmény miatti denormalizálás például a kliensben is megjelenik. A kliens közvetlenül éri el az adatbázist, ami biztonsági kockázat, minden kliens külön kapcsolatot igényel, a rendszer nehezen skálázható, és vastag kliensnél minden módosítás újratelepítést igényel.
+
+A két réteg akkor elég, ha az alkalmazás tipikusan egyszerű CRUD-adatműveleteket (létrehozás, olvasás, módosítás, törlés) végez, nincs benne komolyabb üzleti, feldolgozási vagy validációs logika, gyorsan kell egy egyszerű vagy prototípus-alkalmazás, és a logikát nem akarjuk több alkalmazásban felhasználni. Egyszerűbb alkalmazásoknál bátran használjuk: ott nem éri meg extra rétegeket bevezetni.
+
+## Háromrétegű architektúra
+
+A háromrétegű architektúra a kétrétegűt egy üzleti logikai réteggel (Business Logic Layer, BLL) bővíti, amely a felhasználói felület és az adathozzáférési réteg közé kerül. Ha az alkalmazásban jelentős az üzleti logika, azt a SoC alapján sem a felületbe, sem az adathozzáférési rétegbe nem praktikus tenni: más a felelősségi kör, és a logika nem lenne megérthető, tesztelhető, bővíthető és újrafelhasználható a felület vagy a DAL nélkül. A függőség felülről lefelé halad: a UI a BLL-től, a BLL a DAL-tól függ.
+
+<Figure assetId="szoftvertechnikak-retegek-03-haromretegu-webshop" caption="Háromrétegű webshop" alt="Három csomag egymás alatt: User Interface öt UI-komponenssel, Business Logic az öt modul üzleti logikájával, Data Access az öt adathozzáférési komponenssel; szaggatott függőségi nyilak a User Interface-től a Business Logic, onnan a Data Access felé." />
+
+A **megjelenítési réteg** kezeli a felhasználóval való interakciót: megjeleníti az adatokat, fogadja a kéréseket, és elvégzi az első körös, kliensoldali validálást (például űrlapellenőrzést). Az **üzleti logikai réteg** független a megjelenítéstől, és üzleti szabályokat, validációs szabályokat és folyamatokat tartalmaz. Egyszerű validációs szabály, hogy egy árucikk neve nem maradhat üres, vagy hogy a születési dátum nem lehet a jövőben. Logikai szabály, hogy egy számlán legalább egy tételnek kell lennie, a végösszegnek egyeznie kell a tételek összegével, a bruttó ár a nettóból számítható, a kedvezmény az összegtől vagy a vevőtől függ, és két hallgató Neptun-kódja nem lehet azonos. Folyamat, hogy egy online megrendelést előbb-utóbb ki kell szállítani és ki kell számlázni, vagy ha nincs készleten az áru, törölni kell. Ide tartozhat a tranzakció- és jogosultságkezelés is. Az **adathozzáférési réteg** végzi a CRUD-műveleteket, a perzisztálást, és elrejti a felsőbb rétegek elől az adatbázis-kezelő rendszertől (például SQL Server, Oracle) való függést.
+
+A webshop-ábra egyszerűsít: a rétegeken belül gyakran nincs ilyen egyszerű, egymás mellé rendelt szerkezet. A nettó-bruttó számítás szabályai például közösek a rendelés és a számlázás üzleti logikájában, ezért érdemes külön kódba kiszervezni, amelyet mindkét modul felhasznál.
+
+### A háromrétegű modell szereplői
+
+A Microsoft által leírt, de minden környezetben megjelenő háromrétegű modell a rétegeken belüli szereplőket is megnevezi. A megjelenítési rétegben a **felhasználói felület komponensei** (űrlapok, ablakok a vezérlőkkel és a GUI-logikával) és a ritkábban használt **felhasználói folyamat komponensek** vannak; utóbbiak a bonyolultabb interakciókat vezénylik, például azt, hogy mely ablakok vagy űrlapok jelenjenek meg egymás után.
+
+Az üzleti rétegben a **szolgáltatásinterfész** vékony réteg: a kliensek csak ezen keresztül érik el az üzleti szolgáltatásokat, így az üzleti komponensek és munkafolyamatok szabadon átszervezhetők a kliensek módosítása nélkül. Az **üzleti munkafolyamatok** a bonyolultabb üzleti folyamatok lépéseit definiálják és vezénylik. Az **üzleti komponensek** valósítják meg az üzleti logikát (megrendelés felvétele, listázás, üzleti számítások). Az **üzleti entitások** adatokat reprezentálnak (megrendelés, vásárló), amelyek az üzleti komponensek között mozgathatók.
+
+Az adatrétegben az **adathozzáférési logika** (DAL) rejti el az adatforrások sajátosságait, a **szolgáltatásügynökök** pedig a külső rendszerekkel (például fizetési vagy szállítási szolgáltatással) kommunikálnak.
+
+<Figure assetId="szoftvertechnikak-retegek-04-szereplok" caption="A háromrétegű modell szereplői" alt="A felhasználó a felhasználói felület komponenseivel érintkezik. Alattuk a felhasználói folyamat komponensek, a szolgáltatásinterfészek, egy sorban az üzleti munkafolyamatok, üzleti komponensek és üzleti entitások, legalul az adathozzáférési logika és a szolgáltatásügynökök, amelyek az adatforrásokkal, illetve a külső szolgáltatásokkal kommunikálnak." />
+
+### A háromrétegű architektúra előnyei és hátrányai
+
+Az előnyök a SoC előnyei az üzleti logika vonatkozásában. Az üzleti logika nincs duplikálva az alkalmazásokban, mint a kétrétegűnél, és nincs szétszórva a kliensben vagy a felületen. Önmagában megérthető, fejleszthető, bővíthető és tesztelhető, és mivel független a felülettől, újrafelhasználható: ugyanarra a logikára webes, asztali és mobil frontend is épülhet, és egy rendszer több modulja is használhatja ugyanazt a logikát (a nettó-bruttó számítást a rendelés és a számlázás is). Az alkalmazás kevésbé függ a fizikai adatszerkezettől és az adatbázisok helyétől, így az adatbázis az alkalmazásoktól függetlenül átszervezhető, a referenciális integritás alkalmazásfüggetlenül kezelhető, a középső réteg pedig gyorsítótárazhatja az adatokat. Külön fizikai szinten futtatva rétegenként skálázható, és biztonságosabb, mert a kliens nem éri el közvetlenül az adatbázist.
+
+Hátránya a megnövekedett komplexitás és többletmunka (egy extra réteg), a nagyobb erőforrásigény, és hogy az üzleti objektumokat le kell képezni a relációs modellre, ami nem triviális. Ha a rétegek külön gépen futnak, a hálózati kommunikáció késleltetést, a több kiszolgáló pedig magasabb kezdeti költséget és üzemeltetési feladatot hoz.
+
+## A két- és a háromrétegű architektúra összehasonlítása
+
+| Szempont | Kétrétegű | Háromrétegű |
+| --- | --- | --- |
+| Logikai rétegek | felület, adathozzáférés | felület, üzleti logika, adathozzáférés |
+| Az üzleti logika helye | a kliensben vagy tárolt eljárásokban | a középső, üzleti logikai rétegben |
+| Több kliens ugyanahhoz az adathoz | igen, de a logika duplikálódik | igen, közös logikával |
+| Új frontend (web, mobil) meglévő logikához | nehézkes | egyszerű |
+| Adatbázisséma átszervezése | nehéz, a kliensek a fizikai sémát látják | a klienstől függetlenül megoldható |
+| Komplexitás, fejlesztési idő | kisebb, gyorsabb | nagyobb, lassabb |
+| Skálázhatóság, biztonság | korlátozott | jobb, rétegenként skálázható |
+| Tipikus felhasználás | egyszerű CRUD, prototípus, kis belső rendszer | jelentős üzleti logika, sok kliens és felhasználó |
+
+A kétrétegű architektúra nem elavult: egyszerű alkalmazásnál ma is helyes választás. A háromrétegű akkor térül meg, ha jelentős üzleti logika van, vagy több felületnek ugyanazt a logikát kell követnie.
+
+<ExamExample title="Igaz-hamis állítások a két- és háromrétegű architektúráról">
+
+Melyik állítás igaz?
+
+1. A kétrétegű architektúra lehetővé teszi, hogy ugyanahhoz az adatbázishoz több kliensalkalmazást készítsünk.
+2. A háromrétegű architektúra előnye a kétrétegűvel szemben, hogy az adatbázis sémája a kliensalkalmazástól függetlenül egyszerűbben átszervezhető.
+3. A háromrétegű architektúra előnye a kétrétegűvel szemben, hogy kevésbé komplex, gyorsabban kifejleszthető.
+4. A kétrétegű architektúra lehetővé teszi, hogy meglévő üzleti logikához egyszerűen készítsünk különböző frontendeket (asztali, web, mobil).
+5. A kétrétegű architektúrát a háromrétegű előnyei miatt ma már soha nem használjuk.
+6. A háromrétegű architektúra lehetővé teszi, hogy adott üzleti logikához egyszerűen készítsünk különböző frontendeket.
+
+<Reveal title="Megoldás">
+
+Igaz: 1, 2, 6. Hamis: 3 (a háromrétegű a komplexebb, egy extra réteg többletmunkájával), 4 (kétrétegűnél a logika a kliensben vagy tárolt eljárásban van, nincs különválasztva a kliensoldali logikától; ez a háromrétegű előnye), 5 (egyszerű CRUD-alkalmazásoknál és prototípusoknál ma is bátran használjuk).
+
+</Reveal>
+
+</ExamExample>
+
+## Fizikai elosztás és alkalmazásszerver
+
+A logikai rétegek fizikai elhelyezése külön döntés. Kétszintű telepítésnél a kliensgépen fut a felület (vastag kliensnél az üzleti logika és az adathozzáférés is), a második szint az adatbázis-kiszolgáló. Háromszintű telepítésnél a kliens és az adatbázis-kiszolgáló közé egy **alkalmazásszerver** kerül, amelyen az üzleti logikai réteg (és tipikusan az adathozzáférési réteg) fut, és amely szolgáltatásokat, például webes API-t nyújt a kliensek felé. A kliens ekkor csak az alkalmazásszervert hívja, az adatbázist közvetlenül nem éri el.
+
+Az alkalmazásszerver hozza a háromszintű telepítés tipikus előnyeit: több példányban futtatható, a példányok között terheléselosztás valósítható meg, a logika frissítéséhez nem kell minden klienst újratelepíteni, és webes kliensnél a telepítés és karbantartás központi. Cserébe minden közbeiktatott fizikai szint új hibapont, hálózati késleltetést, verziózási és üzemeltetési feladatot hoz.
+
+<ExamExample title="Rétegek és szintek száma">
+
+Egy asztali alkalmazás egy folyamatban futtatja a felületet, az üzleti logikát és a DAL-t, az adatbázis külön gépen van. Később az üzleti logika és a DAL egy alkalmazásszerverre költözik, amelyet a kliens hálózaton hív. Hány logikai réteg és hány fizikai szint van a két változatban?
+
+<Reveal title="Megoldás">
+
+Mindkét változatban három logikai réteg van (UI, BLL, DAL), mert a felelősségi határok nem változtak. Az első változatban két fizikai szint van (kliens, adatbázis-kiszolgáló), a másodikban három (kliens, alkalmazásszerver, adatbázis-kiszolgáló). A logikai rétegek számát a kód szerkezete, a fizikai szintekét a telepítés határozza meg.
+
+</Reveal>
+
+</ExamExample>
+
+## Megoldott példa: kedvezmény a közös üzleti rétegben
+
+Egy webshopban 5 darabtól 10% kedvezmény jár, az egységár 1 200 Ft, a készlet 8 darab. Kétrétegű megoldásban a kedvezményszámítás az asztali kliensben lenne; ha később mobilkliens is készül, a szabályt abban is meg kellene írni, és az egyik frissítésnél könnyen eltérhet a két határ. Háromrétegű megoldásban a szabály egyetlen helyen, az üzleti rétegben él: a felület beolvassa a mennyiséget és megjeleníti az árat, a DAL a készletet kezeli.
 
 $$
 B=5\cdot 1200=6000,\quad K=0{,}10\cdot 6000=600,\quad F=B-K=5400 \text{ Ft}
 $$
 
-Egy sikeres foglalással 3 darab marad. Ha az ellenőrzés és a készletmódosítás között egy másik kérés is foglalhatna, a párhuzamos foglalások logikáját egy atomi műveletben vagy DB-tranzakcióval védd. A konkrét adatbázis-protokoll részlete az Adatbázisok tárgyhoz kapcsolódik. Az első kliens és egy másik felület ugyanazt a szolgáltatást hívhatja. Az adatbázis csak a szolgáltatásnak adja a tartós műveletet. <SourceLink id="sztech-b4">[B4]</SourceLink>
+<Figure assetId="szoftvertechnikak-retegek-05-foglalas" caption="A rendelés foglalási szekvenciája" alt="A Kliens Foglal(5)-öt hív a Rendelési szolgáltatáson, amely 5400 Ft-ot számol, majd a Készlettárnál foglal; a készlet 8-ról 3-ra csökken, és a siker 5400 Ft-tal visszajut a kliensig." />
 
-<Callout kind="definition" title="Melyik felelősség marad, ha új kliens érkezik?">
-
-A <Term name="Logikai réteg">logikai réteg</Term> felelősséget jelöl. Gondold végig, melyik egység számolja ki a kedvezményt, ha a böngészős kliens mellett parancssoros kliens is használja ugyanazt a rendelési szolgáltatást.
-
-</Callout>
-
-<Reveal title="Ellenőrizd a kliens és a szolgáltatás szerepét">
-
-A szolgáltatás üzleti logikája ugyanaz marad. A két kliens a saját felületét kezeli, és ugyanattól a szolgáltatástól kapja az árat.
-
-</Reveal>
-
-<Diagram kind="mermaid" title="10. ábra. A rendelés foglalási szekvenciája" description="Öt darab foglalása sikeres, a készlet 8-ról 3-ra csökken, a szolgáltatás 5400 forintos árat ad." code={"sequenceDiagram\n  participant C as Kliens\n  participant S as Rendelési szolgáltatás\n  participant D as Készlettár\n  C->>S: Foglal(5)\n  Note over S: 5400 Ft\n  S->>D: Foglal, ha van legalább 5\n  Note over D: 8 → 3\n  D-->>S: siker\n  S-->>C: siker, 5400 Ft"} />
-
-Adathozzáférési kitekintés: ADO.NET esetén a kapcsolat, parancs és olvasó elkülönült szerepeket visz. A DbProviderFactory családazonos kapcsolatot, parancsot és paramétert adhat. A provider konkrét SQL-dialektusát és paraméterezési szabályait ettől még kezelni kell. Az erőforrásokat using segítségével rendezetten szabadítjuk fel. A felhasználói értékeket paraméterként add át. A minta vizsgakapcsolata az Abstract Factory és a rétegek szerepe. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-b12">[B12]</SourceLink>
-
-## Futtatható C#-minta. Két kliens és egy közös rendelési szolgáltatás
+Az alábbi kódban a `Reservations` az üzleti réteg szolgáltatása, az `IStock` az adathozzáférési réteg szerződése, a `Main` két hívása pedig két különböző kliens hívási helyét szemlélteti. Az árazási szabály csak a szolgáltatásban szerepel.
 
 ```csharp
-using System;
+var service = new Reservations(new MemoryStock(available: 8));
+Console.WriteLine("Web, 5 db: " + service.Reserve(5));
+Console.WriteLine("Mobil, 4 db: " + service.Reserve(4));
+Console.WriteLine("Mobil, 2 db: " + service.Reserve(2));
 
 interface IStock { bool TryReserve(int quantity); }
 
-sealed class MemoryStock : IStock
+sealed class MemoryStock(int available) : IStock
 {
-    private readonly object gate = new object();
-    private int available = 8;
-
+    private readonly object gate = new();
     public bool TryReserve(int quantity)
     {
         lock (gate)
         {
-            if (quantity <= 0 || available < quantity) return false;
+            if (available < quantity) return false;
             available -= quantity;
             return true;
         }
     }
 }
 
-sealed class Reservations
+sealed class Reservations(IStock stock)
 {
-    private readonly IStock stock;
-
-    public Reservations(IStock stock) { this.stock = stock; }
-
     public string Reserve(int quantity)
     {
         if (quantity <= 0) return "Érvénytelen mennyiség";
         decimal rate = quantity >= 5 ? 0.90m : 1m;
         decimal total = 1200m * quantity * rate;
-        if (!stock.TryReserve(quantity)) return "Nincs készlet";
-        return string.Format("{0:F0} Ft", total);
-    }
-}
-
-static class Program
-{
-    static void Main()
-    {
-        var service = new Reservations(new MemoryStock());
-        Console.WriteLine("Web, 5 db: " + service.Reserve(5));
-        Console.WriteLine("Kliens, 4 db: " + service.Reserve(4));
-        Console.WriteLine("Kliens, 2 db: " + service.Reserve(2));
+        return stock.TryReserve(quantity) ? $"{total:F0} Ft" : "Nincs készlet";
     }
 }
 ```
 
-<Block id="sztech-retegek-bekezdes-02">
+<Reveal title="Kimenet és magyarázat">
 
-Kimeneti sorrend 5400 Ft, Nincs készlet, 2400 Ft. A készlet állapota 8 → 3 → 3 → 1. A memóriaimplementációban a vizsgálat és a foglalás ugyanazon lock alatt történik. Távoli vagy több kiszolgálópéldányos rendszerben az atomi foglalást az egyetlen közös készletforrás biztosítja. A két kliens az egyetlen programban két hívási helyet szemléltet.
+```text
+Web, 5 db: 5400 Ft
+Mobil, 4 db: Nincs készlet
+Mobil, 2 db: 2400 Ft
+```
 
-</Block>
+A készlet 8 → 3 → 3 → 1. A második kérés elutasított, mert a készlettár a kért mennyiséget egyben vizsgálja és foglalja, részfoglalásra nincs szabály. Ha a DAL-t adatbázisra cseréljük, csak egy új `IStock`-megvalósítás kell; a vizsgálatot és a foglalást ekkor egyetlen atomi műveletben vagy tranzakcióban kell elvégezni.
 
-<Block id="sztech-retegek-bekezdes-03">
-
-**Gyakori hiba.** Attól, hogy három projektbe osztottuk a kódot, még nem állapítható meg a fizikai szintek száma. A kliensben megkettőzött kedvezmény üzleti szabály.
-
-</Block>
+</Reveal>
 
 <Summary>
 
-Két logikai rétegnél a felület és az adathozzáférés különül el. Három logikai rétegnél közös üzleti réteg kerül közéjük. Az árazást ebben érdemes érvényesíteni, ha több felületnek is ugyanazt a szabályt kell követnie. A fizikai szintek száma attól függ, hol futnak ezek a komponensek.
+- A rétegzésben minden réteg a felette levőnek nyújt szolgáltatást, és csak az alatta levőtől függ; ára a többletkomplexitás, a rétegeken végigvonuló változások és a teljesítmény.
+- A logikai réteg (layer) felelősségi határ a kódban, a fizikai szint (tier) a telepítés egysége; a két fogalmat nem szabad összekeverni.
+- Kétrétegű (kliens–szerver) architektúrában a felület közvetlenül az adathozzáférésre épül; az üzleti logika a vastag kliensbe vagy tárolt eljárásokba kerül, ami duplikációhoz és szoros adatbázis-kötéshez vezet, de egyszerű CRUD-alkalmazásnál ez a jó választás.
+- Háromrétegű architektúrában a UI és a DAL közé üzleti logikai réteg kerül (szolgáltatásinterfész, munkafolyamatok, üzleti komponensek és entitások); a logika így közös, tesztelhető, több frontendről használható, és az adatbázis a kliensektől függetlenül átszervezhető, nagyobb komplexitás árán.
+- Háromszintű telepítésben az üzleti logika alkalmazásszerveren fut, amely skálázható és központilag karbantartható, de új hálózati határt és hibapontot hoz.
 
 </Summary>
 
-## Két forrásmodell. Kliens–szerver és logikai rétegek
+## Fejezetvégi önellenőrzés
 
-A csatolt, információs rendszerekről szóló előadás kétrétegű példájában az alkalmazások közvetlenül használják a megosztott adatbázist. A háromrétegű példában az alkalmazás és az adatbázis közé kerül a tartomány. Az alkalmazás a kliensnek szükséges külső nézetet használja, a tartomány a fogalmi modellt és az üzleti szabályokat hordozza, az adattár a belső fizikai sémát kezeli. Az AUT másik, UI–DAL–BLL szóhasználatú példája logikai komponenseket nevez meg. A vizsgaválaszban nevezd meg, melyik bontást rajzolod, és külön add meg, mely egységek futnak más folyamatban vagy más gépen. <SourceLink id="sztech-c5">[C5, 7–16., 20. o.]</SourceLink> <SourceLink id="sztech-b13">[B13]</SourceLink>
+<ExamExample title="Hova kerüljön a szabály?">
 
-A nagyobb példában a DAL elfedi az adattár implementációját. A szolgáltatásinterfész egy használati esethez ad stabil belépési pontot. A munkafolyamat a műveletek sorrendjét vezényli, az üzleti komponensek az egyes szabályokat alkalmazzák, az üzleti entitások a tartomány állapotát hordozzák. Külső fizetési vagy szállítási rendszerhez külön kliens, az előadás szóhasználatával szolgáltatásügynök tartozhat. <SourceLink id="sztech-c5">[C5, 17–19. o.]</SourceLink>
-
-<Diagram kind="mermaid" title="5A. ábra. Egy rendelés külső nézete, fogalmi modellje és belső adatsémája. Saját ábra." description="A külső nézet két tételt és végösszeget mutat. A fogalmi modell rendelést, tételeket és árképzési szabályt tartalmaz. A tárolási séma rendelés- és tételrekordokat használ." code={"flowchart TD\n  A[\"Külső nézet · 2 tétel és végösszeg\"] --> B[\"Fogalmi modell · rendelés, tételek, árképzés\"]\n  B --> C[\"Belső reprezentáció · rendelés- és tételrekordok\"]"} />
-
-<ExamExample title="Rétegek és szintek száma">
-
-Egy asztali alkalmazás egy folyamatban futtatja a felületet, az üzleti logikát és a DAL-t. Az adatbázis külön gépen van. Később az üzleti logika és a DAL külön alkalmazásszerverre kerül. Hány logikai réteg és hány fizikai szint látható a két változatban?
+Egy háromrétegű számlázó rendszerben az alábbi szabályokat kell elhelyezni: (a) a vevő neve nem maradhat üres az űrlapon; (b) a számlán legalább egy tételnek kell lennie; (c) a bruttó árat a nettóból kell számolni, és ezt a rendelés és a számlázás modul is használja; (d) a számlák egy SQL Server-táblában tárolódnak. Melyik réteg felel az egyes szabályokért?
 
 <Reveal title="Megoldás">
 
-Három logikai réteg mindkét változatban. Először két fizikai szint van, a kliens és az adatbázis-kiszolgáló. A második elhelyezés három fizikai szintet ad, a kliens, az alkalmazáskiszolgáló és az adatbázis-kiszolgáló már külön egység.
+(a) Első körös validálásként a megjelenítési rétegben, de mivel üzleti szabály is, az üzleti réteg is ellenőrzi. (b) Az üzleti logikai rétegben, logikai szabályként. (c) Az üzleti logikai rétegben, a két modul által közösen használt, kiszervezett komponensben. (d) Az adathozzáférési rétegben, amely elrejti az SQL Server-függést a felsőbb rétegek elől.
 
 </Reveal>
 
 </ExamExample>
 
-<ExamExample title="Eltérő kedvezményhatár két kliensen">
+<ExamExample title="A kétrétegű architektúra korlátai">
 
-A telefonos és az asztali kliens egyaránt 5 darabtól ad 10% kedvezményt, de az egyik frissítés után 4 darabtól számol. Milyen szerkezeti változás csökkenti a hibát? Mi marad a felületen és a DAL-ban?
-
-<Reveal title="Megoldás">
-
-A kedvezményszabályt egy közös üzleti komponens számítsa ki, a két kliens a szolgáltatást hívja. A felület beolvassa a mennyiséget és megjeleníti az árat, a DAL a készlet és a rendelés tartós adatait kezeli. A kedvezményhatár tesztelhető a szolgáltatás szerződésén át. Például 1 200 Ft-os egységárnál 4 darab 4 800 Ft, 5 darab pedig 5 400 Ft.
-
-</Reveal>
-
-</ExamExample>
-
-**Önellenőrzés.** Mikor rejthet el a DAL egy oszlopátnevezést, és mi változik, ha az azonosító jelentése is megváltozik?
-
-<Reveal title="Az önellenőrzés megoldása">
-
-Ha az adatbázis egy tételtábla oszlopát átnevezi, és a DAL változatlan tartományi szerződést biztosít, a kliens számára az átnevezés elrejthető. Ha megváltozik a felületnek átadott termékazonosító jelentése, a szerződés és több réteg is érintett lehet.
-
-</Reveal>
-
-## Önellenőrzés megoldással
-
-<Block id="sztech-retegek-bekezdes-04">
-
-A fenti sikeres foglalás után a második kliens 4 darabot kér. Hol derül ki az eredmény és milyen állapot marad? A szolgáltatás a tartós foglalási művelet eredményéből látja, hogy 3 darab kevés. A kérés elutasított, a készlet 3 marad. Ha ugyanettől a kezdőállapottól 2 darabot kérne, sikeres lenne 2 400 Ft-ért, és 1 darab maradna.
-
-</Block>
-
-<ExamExample title="Írásbeli gyakorlókérdés">
-
-Sikeres ötdarabos foglalás után marad 3 darab. Mennyit foglalhat a program a négy darabot kérő, teljes egészében végrehajtandó kérésre?
+Egy kétrétegű asztali alkalmazás a kedvezményszámítást a kliensben végzi, közvetlenül SQL-lel éri el az adatbázist. Webes felületet kell készíteni ugyanehhez a működéshez, és az adatbázisban az egyik táblát kettébontanák. Milyen problémák merülnek fel, és mi a háromrétegű megoldás?
 
 <Reveal title="Megoldás">
 
-Nullát, a készlet 3 marad. A készlettár a kért mennyiséget együtt vizsgálja és módosítja. Részfoglalásra nincs szabály.
+A webes kliensben újra meg kellene írni a kedvezményszámítást, így a logika duplikálódik, és a két változat eltérhet. A táblaszerkezet változása minden kliensben SQL-módosítást igényel, mert a kliensek a fizikai sémát ismerik, ezért a séma a régi kliensek miatt nehezen változtatható. Tárolt eljárásba költöztetve a logika közös lenne, de adatbázis-specifikus és nem objektumorientált. Háromrétegű megoldásban a kedvezmény az üzleti rétegbe kerül, amelyet mindkét felület (szolgáltatásinterfészen át) hív, a táblák szerkezetét pedig a DAL rejti el, így a séma a kliensek módosítása nélkül átszervezhető.
 
 </Reveal>
 
@@ -185,12 +222,10 @@ Nullát, a készlet 3 marad. A készlettár a kért mennyiséget együtt vizsgá
 
 ## A fejezet forrásai
 
+- <SourceLink id="sztech-ea45" />
 - <SourceLink id="sztech-c5" />
-- <SourceLink id="sztech-b13" />
-- <SourceLink id="sztech-b4" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
 - <SourceLink id="sztech-m10" />
-- <SourceLink id="sztech-t2" />
-- <SourceLink id="sztech-b7" />
-- <SourceLink id="sztech-b12" />
 
 </Sources>

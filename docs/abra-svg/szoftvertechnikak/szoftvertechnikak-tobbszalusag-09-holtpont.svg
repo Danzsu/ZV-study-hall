@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="gx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38536A"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g><rect x="146.0" y="93.5" width="48.0" height="7.5" rx="3.0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/><rect x="150.5" y="99.5" width="39.0" height="51.0" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/><line x1="150.5" y1="109.7" x2="189.5" y2="114.2" stroke="#2F7F72" stroke-width="1"/><line x1="150.5" y1="119.9" x2="189.5" y2="124.4" stroke="#2F7F72" stroke-width="1"/><line x1="150.5" y1="130.1" x2="189.5" y2="134.6" stroke="#2F7F72" stroke-width="1"/><line x1="150.5" y1="140.3" x2="189.5" y2="144.8" stroke="#2F7F72" stroke-width="1"/><rect x="146.0" y="149.0" width="48.0" height="7.5" rx="3.0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/></g>
+<text x="170" y="185" font-size="19" text-anchor="middle">Szál1</text>
+<text x="170" y="207" font-size="15" text-anchor="middle" fill="#38536A" font-family="Consolas, 'Courier New', monospace">RunA</text>
+<g><rect x="706.0" y="93.5" width="48.0" height="7.5" rx="3.0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/><rect x="710.5" y="99.5" width="39.0" height="51.0" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/><line x1="710.5" y1="109.7" x2="749.5" y2="114.2" stroke="#2F7F72" stroke-width="1"/><line x1="710.5" y1="119.9" x2="749.5" y2="124.4" stroke="#2F7F72" stroke-width="1"/><line x1="710.5" y1="130.1" x2="749.5" y2="134.6" stroke="#2F7F72" stroke-width="1"/><line x1="710.5" y1="140.3" x2="749.5" y2="144.8" stroke="#2F7F72" stroke-width="1"/><rect x="706.0" y="149.0" width="48.0" height="7.5" rx="3.0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/></g>
+<text x="730" y="185" font-size="19" text-anchor="middle">Szál2</text>
+<text x="730" y="207" font-size="15" text-anchor="middle" fill="#38536A" font-family="Consolas, 'Courier New', monospace">RunB</text>
+<rect x="365" y="48" width="170" height="70" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="450" y="80" font-size="20" text-anchor="middle" font-weight="700">EF1</text>
+<text x="450" y="103" font-size="15" text-anchor="middle" fill="#38536A" font-family="Consolas, 'Courier New', monospace">syncObjectA</text>
+<rect x="365" y="168" width="170" height="70" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="450" y="200" font-size="20" text-anchor="middle" font-weight="700">EF2</text>
+<text x="450" y="223" font-size="15" text-anchor="middle" fill="#38536A" font-family="Consolas, 'Courier New', monospace">syncObjectB</text>
+<path d="M200,105 C240,80 300,80 361,82" fill="none" stroke="#1F3146" stroke-width="2.2" marker-end="url(#ax)"/>
+<path d="M198,150 C240,190 300,204 361,204" fill="none" stroke="#38536A" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#gx)"/>
+<path d="M700,105 C660,80 600,80 539,82" fill="none" stroke="#38536A" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#gx)"/>
+<path d="M702,150 C660,190 600,204 539,204" fill="none" stroke="#1F3146" stroke-width="2.2" marker-end="url(#ax)"/>
+<line x1="250" y1="290" x2="320" y2="290" stroke="#1F3146" stroke-width="2.2" marker-end="url(#ax)"/>
+<text x="334" y="296" font-size="16" text-anchor="start">birtokolja</text>
+<line x1="500" y1="290" x2="570" y2="290" stroke="#38536A" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#gx)"/>
+<text x="584" y="296" font-size="16" text-anchor="start">vár rá</text>
+<text x="450" y="336" font-size="16" text-anchor="middle" fill="#B4473C">A várakozási gráfban kör: Szál1 → EF2 → Szál2 → EF1 → Szál1</text>
+</g>
+</svg>

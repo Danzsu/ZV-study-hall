@@ -1,0 +1,831 @@
+---
+title: "Diagramok olvasása: osztály- és szekvenciadiagram"
+n: "01"
+order: 1
+minutes: 40
+objectives: ["Olvasd ki egy minta vagy architektúra osztály- és szekvenciadiagramjából, ki örököl kitől, ki kit ismer, hoz létre és hív, és írd fel hozzá a C#-vázat."]
+---
+
+## Miért kell diagramot olvasni?
+
+A tervezési mintáknak nincs saját leírónyelvük. A katalógus minden mintát szöveggel és két UML-diagrammal ír le: az osztálydiagram a statikus nézetet adja (milyen osztályok vannak, ki kitől származik, ki kit ismer), a szekvenciadiagram a dinamikus nézetet (futás közben melyik objektum melyiket hívja, milyen sorrendben). Az architektúrák, a Dokumentum–Nézet, a csővezeték és a rétegek is így szerepelnek a diákon. Aki nem tudja biztosan, melyik oldalon van az üres háromszög és mit jelent egy `0..*` a vonal végén, az a mintát sem tudja felrajzolni, és egy kész ábráról sem tudja megmondani, melyik mintát látja.
+
+Az UML (Unified Modeling Language) szabványos jelölésrendszer, de az előadás ábrái részben régebbi modellezőeszközzel (Rational Rose) készültek. Ezért néhol eltérnek a mai szabványos alaktól: az absztrakt osztályt `<<abstract>>` felirat jelöli dőlt betű helyett, a statikus tagot `<<static>>` felirat aláhúzás helyett, és a szekvenciadiagram hívásai nyitott nyílheggyel szerepelnek. Ez a fejezet minden elemnél megmutatja a szabványos és a diákon látható változatot is.
+
+A fejezet csak azzal a két diagramtípussal foglalkozik, amelyekkel a minták és az architektúrák leírása dolgozik, és csak olyan mélységben, amennyi az olvasásukhoz kell. A teljes UML-jelölésrendszert (használati eset, állapotgép, aktivitás, kommunikációs diagram) a Szoftvertechnológia ábratára tárgyalja: <LessonLink id="szofttech-uml-abratar" anchor="hogyan-olvass-egy-uml-ábrát">UML-ábratár: hogyan olvass egy UML-ábrát</LessonLink>.
+
+Egy osztálydiagram olvasásakor öt kérdést érdemes sorban feltenni. Melyik doboz absztrakt és melyik konkrét? Ki kitől örököl? Ki kit ismer, vagyis kinél van hivatkozás a másikra? Ki hoz létre kit? Végül a megjegyzésekből és a szekvenciadiagramból: futás közben ki kit hív, és milyen sorrendben? A következő szakaszok minden jelnél megmondják, melyik kérdésre felel.
+
+## Az osztály doboza
+
+<Figure assetId="szoftvertechnikak-diagramok-01-osztalydoboz" caption="Az osztály dobozának részei" alt="Az «abstract» Shape osztály doboza három rekesszel: név, attribútumok és műveletek. A feliratok megmutatják a sztereotípiát, a dőlt absztrakt nevet és műveletet, az aláhúzott statikus Count mezőt és a tagok előtti láthatósági jeleket (+, #, -, ~)." />
+
+Az osztályt téglalap jelöli, amelyet vízszintes vonalak három rekeszre osztanak. Felül a név, középen az attribútumok (adattagok), alul a műveletek (metódusok). Csak a név kötelező. A minták ábráin az attribútumrekesz gyakran üres, és a műveleteknek is csak a mintához lényeges része szerepel. Az üres rekesz tehát nem azt jelenti, hogy az osztálynak nincs adattagja, csak azt, hogy ezen az ábrán nem fontos.
+
+Az attribútum teljes alakja `láthatóság név : Típus [multiplicitás] = kezdőérték`, például `- views : View [0..*]`. A műveleté `láthatóság Név(irány paraméter : Típus, …) : Visszatérési típus`, például `+ GetChild(in i : int) : Graphic`. A paraméter iránya `in`, `out` vagy `inout` lehet, ez C#-ban az érték szerinti, az `out` és a `ref` paraméternek felel meg. A típusokat a diák többnyire elhagyják.
+
+A C#-osztály tagjai egy az egyben a dobozba kerülnek: a mezők az attribútumrekeszbe, a metódusok és a tulajdonságok a műveletrekeszbe.
+
+```csharp
+public abstract class Shape
+{
+    public static int Count;                    // + Count : int (aláhúzva)
+    protected string name = "";                 // # name : string
+    private int x, y;                           // - x : int, - y : int
+    internal int zIndex;                        // ~ zIndex : int
+
+    public abstract int Area();                 // dőlt vagy <<abstract>>
+    public virtual void Move(int dx, int dy) { x += dx; y += dy; }
+    public void Rename(string newName) => name = newName;
+}
+```
+
+<Reveal title="Ugyanez UML-dobozként">
+
+```text
+            «abstract»
+              Shape                    (szabványosan: dőlt név)
+ ------------------------------------
+  + Count : int                        (aláhúzva: statikus)
+  # name : string
+  - x : int
+  - y : int
+  ~ zIndex : int
+ ------------------------------------
+  + Area() : int                       (dőlt: absztrakt)
+  + Move(dx : int, dy : int)
+  + Rename(newName : string)
+```
+
+</Reveal>
+
+### Láthatóság
+
+A tag neve előtti jel a láthatóságot adja meg.
+
+| Jel | UML-név | Ki éri el? | C#-megfelelő |
+| --- | --- | --- | --- |
+| `+` | public | mindenki | `public` |
+| `-` | private | csak az osztály maga | `private` |
+| `#` | protected | az osztály és a leszármazottai | `protected` |
+| `~` | package | az azonos csomag elemei | legközelebb az `internal` (azonos szerelvény) |
+
+Ha a jel hiányzik, a láthatóság nincs megadva, ez nem jelent automatikusan privátot. A Rose-stílusú diákon (például a Strategy általános osztálydiagramján) jelek helyett kis ikonok állnak a műveletek előtt, a lila rombusz a publikus műveletet jelöli. A láthatósági jel a kapcsolatok szerepneve előtt is megjelenhet: a Dokumentum–Nézet ábráján a `-views` azt mondja, hogy a `views` mező privát.
+
+### Statikus és absztrakt tagok
+
+A statikus (osztályszintű) tagot aláhúzás jelöli: az egész osztályhoz egy példány tartozik belőle, nem objektumonként egy. A Singleton diáján az aláhúzás helyett `<<static>>` felirat áll: `<<static>> - uniqueInstance` és `<<static>> + Instance()`.
+
+Az absztrakt osztály neve dőlt betűs, vagy a név alatt `{abstract}` tulajdonság áll. Absztrakt osztályt nem lehet példányosítani, csak a leszármazottait. Az absztrakt művelet szintén dőlt: csak a fejléce adott, a törzsét a leszármazott írja meg. A diák mindkettőt `<<abstract>>` felirattal jelölik: a név fölött az osztálynál, a művelet előtt a műveletnél. A Composite-példa `<<virtual>> Add(...)` jelölése nem szabványos UML: virtuális, alapértelmezett törzzsel rendelkező műveletet jelent, amelyet a leszármazott felüldefiniálhat. Ha egy művelet a gyerekosztály dobozában újra szerepel, a gyerek felüldefiniálja (`override`).
+
+A két jelölés C#-ban a `static`, `abstract`, `virtual` és `override` kulcsszavaknak felel meg.
+
+```csharp
+public sealed class Singleton
+{
+    private static Singleton? uniqueInstance;           // <<static>> - uniqueInstance
+    private int singletonData;                           // - singletonData
+
+    private Singleton() { }
+
+    public static Singleton Instance =>                  // <<static>> + Instance()
+        uniqueInstance ??= new Singleton();
+
+    public int GetSingletonData() => singletonData;      // + GetSingletonData()
+}
+
+public abstract class Graphic                            // <<abstract>> Graphic
+{
+    public abstract void Draw();                         // + <<abstract>> Draw()
+    public virtual void Add(Graphic g) { }               // + <<virtual>> Add(in g : Graphic)
+}
+```
+
+Tipikus hiba, hogy a doboz egyik művelete dőlt, a doboz neve viszont nem. Ha egy osztálynak van absztrakt művelete, maga az osztály is absztrakt. Kézzel rajzolva a dőlt betű nem látszik, ezért papíron mindig írd ki: `{abstract}` vagy «abstract».
+
+### Interfész és sztereotípiák
+
+Az interfész olyan doboz, amelynek a neve fölött «interface» felirat áll, és csak műveleteket tartalmaz (C#-ban `interface`, a név szokás szerint I-vel kezdődik). Van rövid jelölése is: egy kis kör („nyalóka”) egy vonal végén, az osztályhoz kötve, azt jelenti, hogy az osztály ezt az interfészt nyújtja. A félkör („foglalat”) azt, hogy az osztály igényli, használja az interfészt. A minták diáin a doboz alak a szokásos.
+
+A francia idézőjelek közé írt szó, például «interface», sztereotípia: a modellelem fajtáját pontosítja. Kézzel `<<interface>>` alakban írjuk. Dobozon és vonalon is állhat. A tárgy ábráin a leggyakoribbak: «interface», «abstract», «static» a dobozokon, «create» és «use» a függőségi vonalakon.
+
+### Megjegyzés
+
+A megjegyzés egy behajtott (szamárfüles) sarkú téglalap, amelyet szaggatott vonal köt ahhoz az elemhez, amelyre vonatkozik, gyakran egyetlen művelethez. A minták diáin a megjegyzésben pszeudokód áll: a művelet törzse. A Composite ábráján például `Operation() { for each g in children g.Operation(); }`, a Proxyén `Request() { … realSubject->Request(); … }`.
+
+Ez a minta lényege. A dobozok és a vonalak csak azt mutatják, ki kit ismer, a megjegyzés mondja meg, hogy a vonal mentén ki kit hív. A pszeudokód C++-stílusú, a `->` C#-ban egyszerű `.`. A megjegyzés annak az osztálynak a műveletét írja le, amelyikhez a szaggatott vonal fut, nem annak, amelyikre a kódban hivatkozik.
+
+## Kapcsolatok az osztályok között
+
+Az osztálydiagram hatféle kapcsolatot használ. Mindegyiket két dolog különbözteti meg: a vonal (folytonos vagy szaggatott) és a vonal végén álló jel (üres háromszög, nyitott nyílhegy, üres vagy teli rombusz). A folytonos vonal szerkezeti kapcsolat: öröklés vagy tárolt hivatkozás. A szaggatott gyengébb kapcsolatot jelöl: interfész megvalósítását vagy alkalmi használatot. A két vonal- és a négy végjel összes kombinációja egy helyen: <LessonLink id="szofttech-uml-abratar" anchor="vonalak-és-nyílhegyek-egy-táblázatban">UML-ábratár: vonalak és nyílhegyek egy táblázatban</LessonLink>.
+
+Az irányra egyetlen ökölszabály elég: **a vonal abból az osztályból indul, amelynek a kódjában a másik osztály neve szerepel.** A gyerek kódja nevezi meg az őst (`class LineG : Graphic`), a hivatkozó osztály kódjában van a mező (`private Strategy strategy`), a használó kódjában a `new`. A háromszög és a nyitott nyílhegy ezért mindig a megnevezett, ismert osztálynál van: a szülőnél, az interfésznél, a hivatkozott vagy a használt osztálynál.
+
+A rombusz nem nyílhegy. Az egész (a tartalmazó) oldalán ül, vagyis éppen annál az osztálynál, amelyik a mezőt tartja, és a vonal túlsó végén lehet egy nyitott nyílhegy is. A Strategy általános ábráján a Context felől egy rombusz, a Strategy felől egy nyílhegy áll ugyanazon a vonalon, és mindkettő ugyanazt mondja: a Context tartja a Strategyt.
+
+### Általánosítás (öröklés)
+
+<Figure assetId="szoftvertechnikak-diagramok-02-altalanositas" caption="Jelkártya: általánosítás" alt="A LineG doboztól folytonos vonal fut a dőlt nevű Graphic dobozig, a vonal végén, a Graphicnál üres háromszög. Oldalt nyíl jelzi, hogy a kapcsolat a gyerektől a szülő felé olvasandó: a LineG egy Graphic." />
+
+Az általánosítást folytonos vonal jelöli, amelynek a végén üres háromszög van. A háromszög a **szülőnél** (az általánosabb osztálynál) áll, a nyíl tehát a gyerektől a szülő felé mutat. Ha egy szülőnek több gyereke van, a vonalak egyetlen közös háromszögbe futhatnak össze, ahogy a minták ábráin is.
+
+A jelentése: a gyerek egy szülő („is-a” kapcsolat). Örökli a szülő tagjait, és bárhol használható, ahol szülő típusú objektumot várnak. A kapcsolatot így mondjuk ki: „a LineG egy Graphic”, „a ConcreteCreator egy Creator”.
+
+C#-ban az öröklés a gyerek deklarációjában, a kettőspont után szerepel. A szülő kódja nem tud a gyerekeiről, ezért mutat a nyíl felfelé.
+
+```csharp
+public abstract class Graphic
+{
+    public abstract void Draw();
+}
+
+public class LineG : Graphic
+{
+    public override void Draw() => Console.WriteLine("vonal");
+}
+```
+
+Tipikus hiba a háromszöget a gyereknél rajzolni, mert „a szülő adja tovább a tagjait a gyereknek”. A nyíl nem az öröklött tagok útját mutatja, hanem azt, hogy ki ismer kit. Ugyanígy hiba a teli háromszög vagy a nyitott nyílhegy: az asszociációt jelent, nem öröklést.
+
+### Interfész megvalósítása
+
+<Figure assetId="szoftvertechnikak-diagramok-03-megvalositas" caption="Jelkártya: interfész megvalósítása" alt="A FahrenheitSensorAdapter dobozától szaggatott vonal fut az «interface» ITemperatureSensor dobozig, a végén, az interfésznél üres háromszög. Jobbra ugyanez nyalóka-jelöléssel: az osztályhoz folytonos vonallal kötött kis kör ITemperatureSensor felirattal." />
+
+Az interfész megvalósítását (realizációját) szaggatott vonal és üres háromszög jelöli, a háromszög az **interfésznél** áll. Ugyanaz a forma, mint az öröklésnél, csak szaggatott vonallal. Egyes eszközök szaggatott, nyitott hegyű nyilat rajzolnak «realize» vagy «implements» felirattal, a nyalóka-jelölésnél pedig egyszerű folytonos vonal köti az osztályt a körhöz.
+
+A jelentése: az osztály vállalja az interfész szerződését, és megvalósítja minden műveletét. Kimondva: „a FahrenheitSensorAdapter megvalósítja az ITemperatureSensor interfészt”.
+
+C#-ban az öröklés és az interfész-megvalósítás ugyanazzal a kettősponttal íródik, előbb az ősosztály, utána az interfészek. A diagramon a különbség látszik: az alábbi osztályadapter egy folytonos vonallal a `FahrenheitProbe`-ra, egy szaggatottal az `ITemperatureSensor`-ra mutat.
+
+```csharp
+public interface ITemperatureSensor
+{
+    double ReadCelsius();
+}
+
+public class FahrenheitProbe
+{
+    public virtual double ReadFahrenheit() => 77.0;
+}
+
+public class FahrenheitProbeClassAdapter : FahrenheitProbe, ITemperatureSensor
+{
+    public double ReadCelsius() => (ReadFahrenheit() - 32) * 5 / 9;
+}
+```
+
+Tipikus hiba, hogy a megvalósítás folytonos vonalat kap, vagy az öröklés szaggatottat. A diákon a Target, a Subject és a Component legtöbbször `<<abstract>>` osztály, ezért ott folytonos vonal áll. Ha a C#-megoldásban ugyanezt interfészként írod meg, a vonal szaggatottra vált.
+
+### Asszociáció
+
+<Figure assetId="szoftvertechnikak-diagramok-04-asszociacio" caption="Jelkártya: asszociáció szerepnévvel és multiplicitással" alt="Document és View között két irányított asszociáció. A View felé mutató vonal View-végén -views és 0..*, a Document felé mutatóén -document és 1 áll. Alatta az olvasat: egy dokumentumhoz 0..* nézet, egy nézethez pontosan 1 dokumentum." />
+
+Az asszociációt két osztály közötti folytonos vonal jelöli. A végén álló nyitott nyílhegy a navigálhatóságot mutatja: a nyílhegy felőli osztály a másikból elérhető, vagyis a túloldali osztály hivatkozást tárol rá. Egy kis x a vonal végén azt jelenti, hogy arra nem navigálható. Ha egyik végén sincs jel, a navigálhatóság nincs megadva, ezt rendszerint kétirányúnak olvassuk. A minták ábráin a `Client` és az absztrakt szerep közötti nyíl is ilyen irányított asszociáció: a kliens hivatkozást tart rá.
+
+A vonal végére írt név a szerepnév. Azt mondja meg, milyen néven éri el a túloldali osztály ezt a végét, a kódban tehát a túloldali osztály mezőjének a neve. A Proxy ábráján a `realSubject` a RealSubject mellett áll, de a Proxy mezője. Előtte állhat láthatósági jel (`-views`, `+children`).
+
+A szerepnév mellé írt szám vagy tartomány a multiplicitás: **a túloldali osztály egy példányához hány ilyen végi példány tartozik**. A `Document` és a `View` között a View-végen álló `0..*` azt jelenti, hogy egy dokumentumhoz akárhány nézet tartozhat, a Document-végen álló `1` pedig azt, hogy egy nézet pontosan egy dokumentumhoz tartozik. A szám tehát annál az osztálynál áll, amelyiknek a darabszámáról szól, de a túlsó oldal egy példányára vonatkozik.
+
+| Multiplicitás | Olvasata | C#-megfelelő |
+| --- | --- | --- |
+| `1` | pontosan egy | egyszerű hivatkozás, konstruktorban kapja |
+| `0..1` | legfeljebb egy | nullázható hivatkozás (`Strategy?`) |
+| `*` vagy `0..*` | akárhány, nulla is | gyűjtemény (`List<View>`) |
+| `1..*` | legalább egy | nem üres gyűjtemény |
+| `2..4` | kettő és négy között | gyűjtemény ellenőrzött mérettel |
+
+Ha nincs multiplicitás a vonalvégen, nincs rögzítve, a diák ilyenkor általában egyet értenek alatta. A navigálható vég C#-ban mező a túloldali osztályban: a `1` egyszerű hivatkozás, a `*` gyűjtemény. A Dokumentum–Nézet két asszociációja két mezőt ad, egyet-egyet mindkét osztályban.
+
+```csharp
+interface IView
+{
+    void Update();
+}
+
+class Document
+{
+    private readonly List<IView> views = new();        // -views 0..*
+    public void AddView(IView view) => views.Add(view);
+}
+
+class TableView : IView
+{
+    private readonly Document document;                 // -document 1
+    public TableView(Document document) => this.document = document;
+    public void Update() { /* újrarajzolás a dokumentum adatai alapján */ }
+}
+```
+
+Tipikus hiba a multiplicitást a rossz végre írni: „egy dokumentumnak sok nézete van, tehát a `*` a Documenthez kerül”. A `*` a View-végre kerül, hiszen a nézetek darabszámáról szól. Hasonló hiba a szerepnevet a tartalmazó osztály mellé írni. A nyílhegy azt sem jelenti, hogy „hívás történik”: statikus kapcsolat, amely a hivatkozást mutatja. A hívás ennek mentén történik, de azt a megjegyzés vagy a szekvenciadiagram mutatja meg.
+
+<ExamExample title="Olvasd ki a multiplicitásokat">
+
+Az Observer minta osztálydiagramján a Subject felől egy nyitott hegyű vonal fut az Observer felé, az Observer-végen `observers` szerepnév és `0..*` multiplicitás áll. A ConcreteObserver felől egy másik nyitott hegyű vonal fut a ConcreteSubject felé, a ConcreteSubject-végen `subject` szerepnév és `1` multiplicitás áll.
+
+1. Hány megfigyelője lehet egy alanynak, és hány alanyt figyel egy ConcreteObserver?
+2. Melyik osztályban van gyűjtemény, és mi a neve?
+3. Melyik osztály tud a másikról csak az absztrakt típuson keresztül?
+4. Írd fel a két mezőt C#-ban!
+
+<Reveal title="Megoldás">
+
+1. Egy alanynak akárhány, nulla is lehet (a `0..*` az Observer-végen áll, és egy Subjectre vonatkozik). Egy ConcreteObserver pontosan egy ConcreteSubjectet figyel.
+2. A Subjectben, `observers` néven: a szerepnév mindig a túloldali osztály mezője.
+3. A Subject: az ő mezője az absztrakt Observer típusú, ezért nem függ a konkrét megfigyelőktől. A ConcreteObserver viszont a konkrét ConcreteSubjectre hivatkozik, mert annak a `GetState` műveletét hívja.
+4. A Subjectben `private readonly List<IObserver> observers = new();`, a ConcreteObserverben `private readonly ConcreteSubject subject;`.
+
+</Reveal>
+
+</ExamExample>
+
+### Aggregáció
+
+<Figure assetId="szoftvertechnikak-diagramok-05-aggregacio" caption="Jelkártya: aggregáció" alt="Context és Strategy között folytonos vonal, a Context-végen üres rombusz, a Strategy-végen nyitott nyílhegy és strategy szerepnév. A Context tartalmaz egy Strategyt, amely nélküle is létezhet." />
+
+Az aggregációt folytonos vonal jelöli, amelynek az egyik végén üres rombusz áll. A rombusz az **egész** (a tartalmazó) oldalán van, a túlsó végen a rész, ott lehet nyílhegy, szerepnév és multiplicitás. A diákon három helyen látszik: a Strategy ábráján Context ◇→ Strategy, a Composite ábráján Composite ◇→ Component `children 0..*` szerepnévvel, a Mementóén Caretaker ◇→ Memento.
+
+A jelentése laza rész–egész kapcsolat: az egész a részeket tartja, de a rész nélküle is létezhet, más egészhez is tartozhat, és az életciklusuk független. Kimondva: „a Picture Graphic elemeket tartalmaz, amelyek nélküle is léteznek”.
+
+C#-ban az aggregáció ugyanúgy mező vagy gyűjtemény, mint az asszociáció. A különbség a szándékban van: az egész kívülről kapja a részt (konstruktorban vagy egy `Add` művelettel), nem ő hozza létre, és nem is ő felel a megszüntetéséért.
+
+```csharp
+abstract class Graphic
+{
+    public abstract void Draw();
+}
+
+class Picture : Graphic
+{
+    private readonly List<Graphic> items = new();    // ◇ items 0..* Graphic
+
+    public void Add(Graphic g) => items.Add(g);       // kívülről kapja
+
+    public override void Draw()
+    {
+        foreach (Graphic g in items)
+            g.Draw();
+    }
+}
+```
+
+Tipikus hiba a rombuszt a rész oldalára rajzolni. Kódból az aggregáció és a sima asszociáció sokszor nem különböztethető meg. Ha a feladat nem kéri kifejezetten, egy irányított asszociáció sem hiba, de a minták ábráin a diák jelölését érdemes követni.
+
+### Kompozíció
+
+<Figure assetId="szoftvertechnikak-diagramok-06-kompozicio" caption="Jelkártya: kompozíció" alt="Invoice és InvoiceLine között folytonos vonal, az Invoice-végen teli rombusz és 1, az InvoiceLine-végen -lines és 1..*. A tételek a számlával együtt jönnek létre és szűnnek meg." />
+
+A kompozíciós kapcsolatot teli (fekete) rombusz jelöli, szintén az **egész** oldalán. Az egész oldali multiplicitás legfeljebb 1 lehet (`1` vagy `0..1`), mert egy rész egyszerre csak egy egészhez tartozhat. Ritkábban a részt az egész dobozába rajzolják bele.
+
+<Figure assetId="szoftvertechnikak-diagramok-12-kompozicio-pelda" caption="Kompozíció több résszel: a Néző és a kártyái" alt="Bal oldalt a Hitelkártya és a Bónuszkártya egy-egy folytonos vonallal kapcsolódik a Néző osztályhoz, a Néző-végen teli rombusz, a kártyák végén 0..1. A Néző név attribútuma Név típusú, {composite} jelöléssel, a Név osztály külön dobozban áll. Jobb oldalt ugyanez beágyazva: a Néző dobozán belül a Név, a Hitelkártya és a Bónuszkártya." />
+
+A jelentése erős, kizárólagos tartalmazás közös életciklussal. Az egész hozza létre (vagy veszi át) a részt, más nem birtokolhatja, és ha az egész megszűnik, a rész is megszűnik vele. Kimondva: „a számla tételekből áll”. A különbség az aggregációhoz képest egy kérdéssel eldönthető: túléli-e a rész az egész megszűnését? Ha nem, kompozíció; ha igen, aggregáció.
+
+C#-ban a szemétgyűjtő miatt nincs kifejezett törlés. A kompozíciót az mutatja, hogy az egész a saját kódjában hozza létre a részeket, és nem adja ki rájuk a hivatkozást, így rajta kívül senki nem tartja életben őket. Ha a rész `IDisposable`, az egész `Dispose` metódusa szabadítja fel.
+
+```csharp
+class InvoiceLine
+{
+    public InvoiceLine(string product, decimal price) { Product = product; Price = price; }
+    public string Product { get; }
+    public decimal Price { get; }
+}
+
+class Invoice
+{
+    private readonly List<InvoiceLine> lines = new();       // ◆ lines 1..*
+
+    public void AddLine(string product, decimal price) =>
+        lines.Add(new InvoiceLine(product, price));         // az egész hozza létre
+
+    public decimal Total() => lines.Sum(line => line.Price);
+}
+```
+
+Tipikus hiba a teli rombusz ott, ahol a rész kívülről érkezik és cserélhető. A Strategy stratégiája kívülről jön, futás közben cserélhető, és más Context is használhatja, ezért aggregáció. Hiba az is, ha a kompozíció egész oldalán `*` áll.
+
+### Függőség
+
+<Figure assetId="szoftvertechnikak-diagramok-07-fuggoseg" caption="Jelkártya: függőség" alt="A MyApplication dobozától szaggatott, «create» feliratú vonal fut a MyDocument felé, a végén nyitott nyílheggyel. Alatta figyelmeztetés: szaggatott vonal üres háromszöggel megvalósítás, nyitott nyílheggyel függőség." />
+
+A függőségi kapcsolatot szaggatott vonal és nyitott nyílhegy jelöli, a használó (kliens) felől a **használt** osztály felé. A fajtáját sztereotípia pontosíthatja: «create» (példányt hoz létre), «use» (használja). A minták diáin a sztereotípia idézőjelek nélkül, egyszerű `Create` feliratként szerepel. Csomagok, rétegek között is ez a jel áll: a felső réteg függ az alsótól.
+
+A jelentése a leggyengébb kapcsolat: az egyik osztály használja a másikat, de nem tárol rá hivatkozást. Paraméterként kapja, helyi változóban tartja, visszatérési típusként adja vissza, `new`-val létrehozza vagy statikus műveletét hívja. Ha a használt osztály felülete változik, a használónak is változnia kellhet. Kimondva: „a MyApplication létrehoz egy MyDocument objektumot”.
+
+C#-ban a függőség a metódusok törzsében és fejlécében látszik, mezőben nem.
+
+```csharp
+abstract class Document { }
+
+class MyDocument : Document { }
+
+abstract class Application
+{
+    protected abstract Document CreateDocument();
+}
+
+class MyApplication : Application
+{
+    protected override Document CreateDocument() => new MyDocument();   // «create»
+}
+```
+
+A szaggatott vonal végén álló jel két kapcsolatot különböztet meg, ezért figyelni kell rá: szaggatott vonal üres háromszöggel interfész-megvalósítás, szaggatott vonal nyitott hegyű nyíllal függőség. Gyakori hiba a fordított irány is (a létrehozott felől a létrehozó felé), és az, hogy mezőben tárolt hivatkozást függőségként rajzolunk. Ha az osztály mezőben tartja, az asszociáció.
+
+### A kapcsolatok egy táblázatban
+
+<Figure assetId="szoftvertechnikak-diagramok-08-hat-kapcsolat" caption="A hat kapcsolat jele egy lapon" alt="Hat sor, mindegyikben egy X és egy Y doboz a kapcsolat jelével: általánosítás, megvalósítás, asszociáció, aggregáció, kompozíció, függőség. A jelet hordozó doboz kiemelt, mellette a mondatminta és a C#-megfelelő." />
+
+A mondatmintákban X az az osztály, amelynek a kódjában a másik, Y neve szerepel. Az öröklésnél ez a gyerek, a rombuszos kapcsolatoknál az egész.
+
+| Kapcsolat | Rajzjel | Hol a jel? | Mondatminta | C# |
+| --- | --- | --- | --- | --- |
+| Általánosítás | folytonos vonal, üres háromszög | a szülőnél (Y) | „X egy Y” | `class X : Y` |
+| Megvalósítás | szaggatott vonal, üres háromszög | az interfésznél (Y) | „X megvalósítja Y-t” | `class X : IY` |
+| Asszociáció | folytonos vonal, nyitott nyílhegy | a hivatkozottnál (Y) | „X ismeri Y-t a szerepnéven” | mező: `private Y y;` |
+| Aggregáció | folytonos vonal, üres rombusz | az egésznél (X) | „X tartalmaz Y-okat, amelyek nélküle is élnek” | kívülről kapott mező vagy lista |
+| Kompozíció | folytonos vonal, teli rombusz | az egésznél (X) | „X Y-okból áll, ezek vele élnek és halnak” | belül létrehozott, ki nem adott mező |
+| Függőség | szaggatott vonal, nyitott nyílhegy | a használtnál (Y) | „X használja vagy létrehozza Y-t” | paraméter, helyi változó, `new Y()` |
+
+<ExamExample title="Rajzold fel kódból az osztálydiagramot">
+
+Rajzolja fel az alábbi kódnak megfelelő UML-osztálydiagramot! Minden kapcsolatnál adja meg a vonal fajtáját, a végjelet, a szerepnevet és a multiplicitást.
+
+```csharp
+interface IObserver { void Update(); }
+
+abstract class Subject
+{
+    private readonly List<IObserver> observers = new();
+    public void Attach(IObserver o) => observers.Add(o);
+    protected void Notify() { foreach (var o in observers) o.Update(); }
+}
+
+class Clock : Subject
+{
+    private readonly Ticker ticker = new();
+    public int Time { get; private set; }
+    public void Tick() { Time++; ticker.Count(); Notify(); }
+}
+
+class Ticker { public void Count() { } }
+
+class DigitalDisplay : IObserver
+{
+    private readonly Clock clock;
+    public DigitalDisplay(Clock clock) => this.clock = clock;
+    public void Update() => Console.WriteLine(Format(clock.Time));
+    private static string Format(int t) => $"{t / 60:00}:{t % 60:00}";
+}
+```
+
+<Reveal title="Megoldás">
+
+- `IObserver`: «interface» doboz a `+ Update()` művelettel. `Subject`: absztrakt osztály (dőlt név vagy «abstract»), `- observers`, `+ Attach(o : IObserver)`, `# Notify()`.
+- Subject → IObserver: folytonos vonal, a Subject-végen üres rombusz (aggregáció, mert a megfigyelők kívülről érkeznek), az IObserver-végen nyitott nyílhegy, `-observers` szerepnév, `0..*` multiplicitás. Sima irányított asszociáció is elfogadható.
+- Clock → Subject: folytonos vonal, üres háromszög a Subjectnél (öröklés).
+- Clock → Ticker: folytonos vonal, teli rombusz a Clocknál (kompozíció: a Clock hozza létre és senkinek nem adja ki), a Ticker-végen `-ticker` és `1`.
+- DigitalDisplay → IObserver: szaggatott vonal, üres háromszög az IObservernél (megvalósítás).
+- DigitalDisplay → Clock: folytonos vonal, nyitott nyílhegy a Clocknál, `-clock` szerepnév, `1` multiplicitás (asszociáció).
+- A `Format` aláhúzott (statikus), privát művelet: `- Format(t : int) : string`. A `Time` tulajdonság attribútumként (`+ Time : int`) vagy műveletként is felvehető.
+
+A kész ábra az Observer minta: a Clock a ConcreteSubject, a DigitalDisplay a ConcreteObserver.
+
+</Reveal>
+
+</ExamExample>
+
+## A szekvenciadiagram elemei
+
+A szekvenciadiagram egyetlen forgatókönyvet mutat: egy konkrét futás során melyik objektum melyiknek milyen üzenetet küld, és milyen sorrendben. Vízszintesen az objektumok állnak (nem az osztályok), függőlegesen lefelé telik az idő. A sorrend számít, a távolság nem: két nyíl közti hely semmit nem mond az eltelt időről. Az összes üzenetfajta és operátor: <LessonLink id="szofttech-uml-abratar" anchor="szekvenciadiagram">UML-ábratár: szekvenciadiagram</LessonLink>.
+
+<Figure assetId="szoftvertechnikak-diagramok-09-szekvencia-elemek" caption="A szekvenciadiagram elemei" alt="Három életvonal (c : Client, doc1 : Document, v : View) a szekvenciadiagram elemeivel: fejdoboz, életvonal, aktivációs sáv, «create» üzenet a lejjebb kezdődő v fejdobozába, SetData(x) szinkron hívás teli heggyel, UpdateAllViews() önhívás beágyazott sávval, Update() és GetData(), szaggatott data válasz, SaveAsync() aszinkron üzenet nyitott heggyel, végül Dispose() és X a v életvonalán." />
+
+### Életvonal és aktivációs sáv
+
+Minden résztvevőnek egy fejdoboz és alatta egy függőleges szaggatott vonal, az életvonal felel meg. A fejdobozban `objektumnév : Osztály` áll, például `doc1 : ExcelDocument`. Ha a név nem fontos, elmaradhat, ilyenkor `: Originator` alakú. A diák a régebbi szokás szerint aláhúzzák a fejdoboz szövegét (példányt jelöl), az UML 2 ezt már nem kéri. A résztvevők sorrendje szabad, de szokás balra tenni azt, amelyik a forgatókönyvet elindítja.
+
+Az aktivációs sáv keskeny téglalap az életvonalon. Azt mutatja, hogy az objektumnak éppen fut egy művelete, vagyis rajta van a hívási vermen. Ebbe az az idő is beletartozik, amíg ő maga egy általa hívott műveletre vár. Ha egy sávon belül egy kicsit jobbra tolt második sáv kezdődik, ugyanazon az objektumon újabb művelet fut, mielőtt az előző visszatért volna. Ez történik önhívásnál, és akkor is, amikor egy másik objektum visszahívja. A Dokumentum–Nézet szekvenciadiagramján az `UpdateAllViews` ilyen beágyazott sáv a `SetData` sávján belül.
+
+### Üzenetek
+
+| Üzenet | Rajz | Jelentés | C# |
+| --- | --- | --- | --- |
+| Szinkron hívás | folytonos vonal, teli nyílhegy, felirata `Művelet(argumentumok)` | a hívó megvárja, amíg a hívott művelet visszatér | sima metódushívás: `doc.SetData(x)` |
+| Aszinkron üzenet | folytonos vonal, nyitott (vonalas) nyílhegy | a küldő nem vár, folytatja a munkát | esemény sorba tétele, `Task.Run`, üzenetsor |
+| Válasz | szaggatott vonal, nyitott nyílhegy, vissza a hívóhoz, felirata a visszaadott érték | a hívott művelet visszatér | `return data;` |
+| Önhívás | a saját életvonalára visszakanyarodó nyíl, új beágyazott sávval | az objektum a saját műveletét hívja | `UpdateAllViews();` |
+
+A nyíl mindig a küldőtől a fogadóig tart, és a felirata a **fogadó** egy művelete. A válasznyíl elhagyható: ha nincs, az aktivációs sáv vége jelzi a visszatérést. A Dokumentum–Nézet diáin nincsenek válasznyilak, a csővezeték diáin vannak, szaggatott vonallal. A Rose-stílusú Observer-dián minden hívás nyitott hegyű nyíllal szerepel. Ez az eszköz rajzolási szokása, nem aszinkron üzenetet jelent: az `Update()` és a `GetState()` közönséges szinkron hívás. A Memento diáján az üzenetek sorszámot is kapnak (`1 : CreateMemento()`, `2 : new`, `3 : SetState()`), így a sorrend akkor is egyértelmű, ha a nyilak közel vannak egymáshoz.
+
+### Létrehozás és megszüntetés
+
+Az objektum létrehozását olyan üzenet jelöli, amely nem az életvonalra, hanem a létrejövő objektum fejdobozába fut. A fejdoboz ezért nem a diagram tetején áll, hanem lejjebb, a létrehozás magasságában, mert előtte az objektum még nem létezik. A felirat «create» vagy `new`, a szabványos alak szaggatott vonal nyitott nyílheggyel. A Memento diáján a `2 : new` üzenet így hozza létre az `m : Memento` objektumot az Originator sávjából.
+
+A megszüntetést egy nagy X jelöli az életvonal végén, alatta az életvonal nem folytatódik. C#-ban a memóriát a szemétgyűjtő szabadítja fel. Az X ott annyit jelent, hogy az objektumot többé senki nem használja, vagy hogy lefutott a `Dispose`. A tárgy ábráin ritkán szerepel.
+
+### Kombinált fragmentumok
+
+A feltételes és az ismételt részeket kombinált fragmentum, egy keret jelöli, amelynek a bal felső sarkában az operátor neve áll. Az operandusokat szaggatott vízszintes vonal választja el, mindegyik szögletes zárójeles őrfeltétellel indul.
+
+- **alt** (alternatívák): több operandus, mindegyik a saját feltételével, az utolsó lehet `[else]`. Az `if`–`else` megfelelője.
+- **opt** (opcionális): egyetlen operandus, amely csak a feltétel teljesülésekor fut le. Egy `else` nélküli `if`.
+- **loop** (ciklus): a tartalma ismétlődik, amíg a feltétel teljesül, vagy `loop(min, max)` alakban adott számú alkalommal. `for`, `foreach`, `while`.
+- Ritkábban: **ref** egy máshol részletezett interakcióra hivatkozik, **par** párhuzamosan futó részeket fog össze, **break** megszakítja a befoglaló interakciót.
+
+Az alábbi Subject kódjában egy opt és egy loop fragmentum rejlik. A szekvenciadiagramon a `SetState` sávjában egy opt keret állna `[value != state]` feltétellel, benne a `Notify` önhívással, azon belül pedig egy loop keret az `Update` hívásokkal.
+
+```csharp
+interface IObserver { void Update(); }
+
+class Subject
+{
+    private readonly List<IObserver> observers = new();
+    private int state;
+
+    public void Attach(IObserver o) => observers.Add(o);
+    public int GetState() => state;
+
+    public void SetState(int value)
+    {
+        if (value != state)                   // opt [value != state]
+        {
+            state = value;
+            Notify();                         // önhívás
+        }
+    }
+
+    private void Notify()
+    {
+        foreach (IObserver o in observers)    // loop [minden regisztrált megfigyelőre]
+            o.Update();
+    }
+}
+```
+
+<Figure assetId="szoftvertechnikak-diagramok-11-opt-loop" caption="Az opt és a loop fragmentum a Subject kódjához" alt="c : Client SetState(value) hívást küld az s : Subjectnek. Ezen belül egy opt keret [value != state] feltétellel tartalmazza a Notify() önhívást, abban pedig egy loop keret [minden regisztrált megfigyelőre] az o : IObserver felé küldött Update() hívást." />
+
+### A szekvenciadiagram és a kód
+
+A szekvenciadiagram és a kód között néhány egyszerű szabály teremt kapcsolatot.
+
+1. Minden nyíl, amely egy életvonalra érkezik, a **fogadó** osztályának egy művelete. A `SetData` nyíl a `doc1` felé mutat, tehát az `ExcelDocument` művelete, nem a nézeté.
+2. Egy aktivációs sávból induló nyilak annak a műveletnek a törzsében lévő hívások, fentről lefelé a kód sorrendjében.
+3. Ha egy sáv egy másikon belül kezdődik és ér véget, a hívás be van ágyazva: a külső művelet csak a belső visszatérése után folytatódik.
+4. A hívónak el kell érnie a hívottat. Az osztálydiagramon ezért ebben az irányban asszociációnak kell lennie közöttük, vagy a hívó paraméterként kapja meg a hívottat. A két ábrát érdemes egymáshoz mérni.
+5. A szekvenciadiagram objektumokat mutat, és nem fejezi ki, milyen típusú hivatkozáson keresztül hívják egymást. Hogy a dokumentum csak az absztrakt nézettípust ismeri, az csak az osztálydiagramról derül ki. Ezt az Observer diája külön meg is jegyzi.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-02-memento-szekvencia" caption="Példa: a Memento minta szekvenciadiagramja" alt="Mentés: a Caretaker meghívja az Originator CreateMemento műveletét (1), az Originator létrehozza az m Mementót (2) és beállítja az állapotát (3). Visszavonás: a Caretaker átadja m-et a SetMemento műveletnek (4), az Originator GetState-tel kiolvassa az állapotot (5)." />
+
+A Memento diáján a mentés és a visszaállítás öt üzenete pontosan a lenti kódnak felel meg. A diák osztálydiagramja a CareTaker és az Originator között nem rajzol vonalat, a szekvenciadiagramon a CareTaker mégis hívja az Originatort, tehát valahonnan ismernie kell. Az egyszerűsített ábrák ilyen hiányait a kód pótolja.
+
+```csharp
+class Memento
+{
+    private string state = "";
+    public string GetState() => state;
+    public void SetState(string value) => state = value;
+}
+
+class Originator
+{
+    private string state = "Hello";
+
+    public Memento CreateMemento()
+    {
+        var m = new Memento();                  // 2 : new → m : Memento
+        m.SetState(state);                      // 3 : SetState()
+        return m;                               // válasz a Caretakernek
+    }
+
+    public void SetMemento(Memento m) =>
+        state = m.GetState();                   // 5 : GetState()
+}
+
+class Caretaker
+{
+    private readonly Originator originator;
+    private Memento? memento;
+
+    public Caretaker(Originator originator) => this.originator = originator;
+
+    public void Save() => memento = originator.CreateMemento();      // 1 : CreateMemento()
+
+    public void Undo()
+    {
+        if (memento != null)
+            originator.SetMemento(memento);                          // 4 : SetMemento(m)
+    }
+}
+```
+
+<Reveal title="Melyik sáv hol kezdődik?">
+
+A `1 : CreateMemento()` hívással az Originatoron sáv nyílik. Ezen belül indul a `2 : new`, amely létrehozza az `m : Memento` objektumot (a fejdoboza itt jelenik meg), és a `3 : SetState()`, amely a Mementón nyit rövid sávot. Az Originator sávja a `return m` után zárul. A `4 : SetMemento(m)` új sávot nyit az Originatoron, ebből indul az `5 : GetState()` a Mementóra.
+
+</Reveal>
+
+<ExamExample title="Olvasd ki a hívási sorrendet">
+
+Az Observer minta szekvenciadiagramján három életvonal áll: `cs : ConcreteSubject`, `ob1 : ConcreteObserver`, `ob2 : ConcreteObserver`. Az üzenetek fentről lefelé: ob1 → cs `Attach()`, ob2 → cs `Attach()`, ob1 → cs `SetState()`, cs → cs `Notify()`, cs → ob1 `Update()`, ob1 → cs `GetState()`, cs → ob2 `Update()`, ob2 → cs `GetState()`.
+
+<Figure assetId="szoftvertechnikak-viselkedesi-mintak-06-observer-szekvencia" caption="Példa: az Observer minta szekvenciadiagramja" alt="Az ob1 és az ob2 megfigyelő Attach-csal regisztrál a cs alanynál (1–2), majd ob1 meghívja a SetState műveletet (3). A cs Notify önhívása (4) sorban Update-et küld ob1-nek (5) és ob2-nek (7), és mindkettő GetState-tel lekérdezi az állapotot (6, 8)." />
+
+1. Melyik osztálynak melyik művelete szerepel a diagramon?
+2. Ki indítja az értesítést, és kapja-e értesítést a változtató ob1?
+3. Melyik aktivációs sávok vannak egymásba ágyazva a `SetState` alatt?
+4. Írja fel a `Notify` törzsét!
+
+<Reveal title="Megoldás">
+
+1. A ConcreteSubject (illetve az ősosztálya) műveletei az `Attach`, a `SetState`, a `Notify` és a `GetState`, mert ezek a nyilak a `cs` felé mutatnak. A ConcreteObserveré az `Update`.
+2. A módosítást ob1 kezdeményezi a `SetState` hívással, az értesítést viszont a `cs` indítja a saját `Notify` műveletével. Az ob1 is megkapja az `Update` hívást, hiszen ő is regisztrált megfigyelő.
+3. A `cs` sávján a `SetState` sávja, abban a `Notify` önhívás beágyazott sávja. Ebből indul az `Update` ob1 felé, és ob1 `Update` sávjából a `GetState` vissza a `cs`-re, amely egy harmadik szinten ágyazódik be a `cs` életvonalán. Ugyanez ismétlődik ob2-vel. Közben ob1 `SetState` sávja végig nyitva van, mert ob1 még a `SetState` visszatérésére vár.
+4. `foreach (IObserver o in observers) o.Update();` A diagram ezt két külön nyíllal mutatja, loop keret is írható köré.
+
+</Reveal>
+
+</ExamExample>
+
+## Minták és architektúrák ábráinak olvasása
+
+A mintákat nem kell a diagramról újratanulni: a szerepeket, a szándékot és a kódot a Létrehozási minták, a Szerkezeti minták és a Viselkedési minták fejezet tárgyalja, az architektúrákat a Szoftverarchitektúrák és a Többrétegű architektúrák fejezet. Ez a szakasz azt mutatja meg, hogyan érdemes egy ilyen ábrát végigolvasni, és mire figyeljünk az egyes mintáknál.
+
+### Az absztrakt szerep felismerése
+
+Minden minta ábráján először azt az osztályt érdemes megkeresni, amelyiket a többiek ismernek. Ennek a jelei: «abstract», «interface» vagy dőlt név; az öröklési fa csúcsán áll, a háromszögek felé mutatnak; a `Client` vonala hozzá fut, nem a konkrét osztályokhoz. Ez az interfészre programozás képe: a kliens csak az absztrakt szerepet ismeri, a konkrét osztályt futás közben kapja meg.
+
+| Minta | Absztrakt szerep | Konkrét szerepek |
+| --- | --- | --- |
+| Abstract Factory | AbstractFactory, AbstractProductA és B | ConcreteFactory1 és 2, ProductA1, B1… |
+| Factory Method | Creator, Product | ConcreteCreator, ConcreteProduct |
+| Adapter | Target | Adapter, Adaptee (a hierarchián kívül) |
+| Composite | Component | Leaf, Composite |
+| Proxy | Subject | RealSubject, Proxy |
+| Observer | Subject, Observer | ConcreteSubject, ConcreteObserver |
+| Strategy | Strategy | ConcreteStrategyA és B, Context |
+| Singleton, Memento | nincs | Singleton; Originator, Memento, Caretaker |
+
+Az absztrakt nem azt jelenti, hogy üres. Az Observer Subjectje maga valósítja meg az `Attach`, `Detach` és `Notify` műveletet, a Factory Method Creatorja az `AnOperation`-t. Az absztrakt szerepet az teszi absztrakttá, hogy a többiek rá hivatkoznak, és hogy van legalább egy absztrakt művelete.
+
+### Hol a polimorf hívás?
+
+A polimorf hívás onnan ismerhető fel, hogy egy művelet a szülő dobozában absztrakt (vagy virtuális), a gyerekek dobozában újra szerepel, és egy megjegyzés szülő típusú hivatkozáson át hívja. Hogy melyik változat fut le, az a hivatkozott objektum tényleges típusától függ.
+
+- **Composite:** a Composite `Operation` megjegyzésében `g.Operation()` minden gyerekre. A `g` lehet levél vagy újabb Composite, így a hívás rekurzívan bejárja a fát.
+- **Factory Method:** a Creator `AnOperation` megjegyzésében `product = FactoryMethod()`. A hívás a `this` objektumra megy, és a ConcreteCreator felüldefiniált változata fut le.
+- **Observer:** a `Notify` minden megfigyelőn `Update()`-et hív, a konkrét megfigyelő a saját frissítését végzi.
+- **Strategy:** a Context a tárolt stratégián hívja az `AlgorithmInterface()` műveletet.
+- **Proxy és Adapter:** a kliens a Subjecten, illetve a Targeten hívja a `Request()`-et, és a Proxy, illetve az Adapter változata fut.
+
+Ha a megjegyzés előtag nélkül hív egy, a saját osztályában absztrakt műveletet, a hívás lefelé, a leszármazott felé megy (Factory Method). Ha egy szerepnéven, vagyis egy mezőn keresztül hív, a hívás egy másik objektumnak szól: ez a delegálás.
+
+### Ki delegál kinek?
+
+A delegálás az ábrán egy irányított asszociáció (vagy aggregáció) és egy megjegyzés párosa. A vonal a delegálótól a címzett felé mutat, a megjegyzés a szerepnéven keresztül hívja a címzettet. **A nyílhegy iránya itt egyben a hívás iránya is.**
+
+| Minta | Delegáló | Címzett | Szerepnév | A hívás |
+| --- | --- | --- | --- | --- |
+| Adapter (objektumadapter) | Adapter | Adaptee | `adaptee` | `adaptee->SpecificRequest()` |
+| Proxy | Proxy | RealSubject | `realSubject` | `realSubject->Request()` |
+| Strategy | Context | Strategy | `strategy` | `strategy.AlgorithmInterface()` |
+| Composite | Composite | Component (gyerekek) | `children` | `g.Operation()` minden gyerekre |
+| Observer | Subject | Observer | `observers` | `o.Update()` minden megfigyelőre |
+
+A hasonló szerkezetű minták a címzett helyéről különböztethetők meg. A Proxy címzettje ugyanabból az absztrakt szerepből származik, mint a Proxy (testvérek a Subject alatt), ezért a felületük azonos. Az Adapter címzettje kívül esik a Target hierarchiáján, ezért a felülete más. Az osztályadapternél nincs delegáló vonal: az Adapterből két öröklési vonal indul, egy a Targethez, egy az Adaptee-hez, a `Request` pedig az örökölt `SpecificRequest`-et hívja. Egy háromszög és egy asszociáció tehát objektumadapter, két háromszög osztályadapter.
+
+<ExamExample title="Írd fel a diagramnak megfelelő C#-vázat">
+
+A Proxy minta osztálydiagramja: a `Client` irányított asszociációval hivatkozik a `<<abstract>> Subject` osztályra, amelynek egyetlen művelete `<<abstract>> + Request()`. A `RealSubject` és a `Proxy` is a Subjectből származik (üres háromszögek a Subjectnél), mindkettőben `+ Request()` szerepel. A Proxy felől folytonos vonal fut a RealSubject felé nyitott nyílheggyel, a RealSubject-végen `+realSubject` szerepnév áll. A Proxy `Request()` műveletéhez kötött megjegyzés: `Request() { … realSubject->Request(); … }`. Írja fel a diagramnak megfelelő C# osztályvázat!
+
+<Reveal title="Megoldás">
+
+```csharp
+abstract class Subject
+{
+    public abstract void Request();
+}
+
+class RealSubject : Subject
+{
+    public override void Request() => Console.WriteLine("valódi munka");
+}
+
+class Proxy : Subject
+{
+    public RealSubject? realSubject;            // +realSubject: publikus mező a diagram szerint
+
+    public override void Request()
+    {
+        // … előtte saját feladat (például jogosultság-ellenőrzés vagy késleltetett létrehozás)
+        realSubject ??= new RealSubject();
+        realSubject.Request();
+        // … utána saját feladat
+    }
+}
+
+class Client
+{
+    private readonly Subject subject;
+    public Client(Subject subject) => this.subject = subject;
+    public void Run() => subject.Request();
+}
+```
+
+A két háromszögből a `: Subject` öröklés és az `override`, az asszociációból a Proxy `realSubject` mezője, a megjegyzésből a `Request` törzse lesz. A szerepnév előtti `+` publikus mezőt jelent, a gyakorlatban privát mező is elfogadható. Ha a Proxy maga hozza létre a RealSubjectet, egy «create» függőség is rajzolható a Proxytól a RealSubject felé.
+
+</Reveal>
+
+</ExamExample>
+
+### A Composite rekurzív szerkezete
+
+<Figure assetId="szoftvertechnikak-diagramok-10-composite-ket-vonal" caption="A Composite két vonala kiemelve" alt="A Composite minta szerkezete a dia alapján: Client → «abstract» Component, alatta Leaf és Composite öröklési vonallal. Kiemelve a Composite és a Component közti öröklés (a Composite egy Component) és a Compositenál üres rombusszal induló, a Componenthez +children 0..* végű aggregáció (a Composite Componenteket tartalmaz). A Composite Operation() megjegyzése minden gyereken meghívja az Operation()-t." />
+
+A Composite ábráján ugyanazt a két dobozt két vonal is összeköti, és ez a minta kulcsa. Az egyik az öröklés a Compositetól a Componentig: „a Composite egy Component”. A másik egy aggregáció, amely a Compositetól visszafut a Componenthez, a rombusz a Compositenál, a `children 0..*` a Component-végen: „a Composite akárhány Componentet tartalmaz”. A kettőből együtt következik a rekurzió. A gyerek Component típusú, tehát lehet levél, de lehet újabb Composite is, amelynek szintén vannak gyerekei.
+
+Tipikus hiba az aggregációt a Leafhez húzni (akkor csak leveleket tartalmazhatna, egymásba ágyazás nélkül), a rombuszt a Componenthez tenni, vagy két külön listát rajzolni a leveleknek és az összetett elemeknek. A Decorator ábrája nagyon hasonló, de ott a visszafutó vonal multiplicitása 1: egyetlen becsomagolt elem van, nem gyerekek sora.
+
+### Létrehozási minták: a Create függőség
+
+A létrehozási minták ábráin a Create függőség mondja meg, ki melyik konkrét osztályt példányosítja. A szaggatott, nyitott hegyű nyíl mindig a létrehozótól a létrehozott felé mutat, soha fordítva.
+
+A Factory Method ábráján két párhuzamos öröklési fa áll: balra a Product és a ConcreteProduct, jobbra a Creator és a ConcreteCreator. A Create nyíl a ConcreteCreatortól a ConcreteProduct felé fut, mert a felüldefiniált `FactoryMethod()` törzse `return new ConcreteProduct()`. A Creator a Productot csak a `FactoryMethod()` visszatérési típusán keresztül ismeri, ezt a diák nem is rajzolják külön vonallal. Egyes összefoglalók a «create» nyilat az absztrakt szinten, a Creatortól a Product felé húzzák. Ez egyszerűsítés, az irány ott is a létrehozótól a létrehozott felé mutat.
+
+Az Abstract Factory ábráján minden ConcreteFactoryból a saját családjának termékeihez fut Create nyíl: a ConcreteFactory1-ből a ProductA1-hez és a ProductB1-hez, a ConcreteFactory2-ből a másik kettőhöz. A Client vonalai kizárólag az AbstractFactoryhoz és az absztrakt termékekhez futnak. Ha a Client egy konkrét termékhez vagy gyárhoz kapcsolódna, a minta lényege veszne el. A Singletonnak egyetlen doboza van, vonal nélkül: az egyetlen példányra mutató hivatkozás a statikus `uniqueInstance` mező. A Mementónál az Originatortól a Memento felé fut a Create nyíl.
+
+<ExamExample title="Mi a hiba ezen a Factory Method-ábrán?">
+
+Egy hallgató így rajzolta fel a Factory Method szerkezetét:
+
+- `Creator` doboz dőlt betű és sztereotípia nélkül, benne `+ FactoryMethod()` dőlt betűvel és `+ AnOperation()`.
+- A `ConcreteCreator` felől szaggatott vonal fut a Creator felé, a végén nyitott nyílheggyel.
+- A `<<interface>> Product` és a `ConcreteProduct` között szaggatott vonal fut nyitott nyílheggyel a Product felé.
+- A `ConcreteProduct` felől `«create»` feliratú szaggatott nyíl mutat a `ConcreteCreator` felé.
+
+Keresse meg a hibákat, és adja meg a helyes jelölést!
+
+<Reveal title="Megoldás">
+
+1. A Creatornak absztrakt műveletet tartalmaz (`FactoryMethod`), tehát maga is absztrakt: a neve legyen dőlt, vagy kapjon «abstract», illetve `{abstract}` jelölést.
+2. A ConcreteCreator a Creatorból származik: folytonos vonal kell, a Creatornál üres háromszöggel. A szaggatott vonal nyitott heggyel függőséget jelentene.
+3. A ConcreteProduct megvalósítja a Product interfészt: szaggatott vonal, de üres háromszöggel a Productnál, nem nyitott nyílheggyel.
+4. A «create» függőség iránya fordított: a létrehozótól (ConcreteCreator) mutat a létrehozott (ConcreteProduct) felé.
+
+Érdemes egy megjegyzést is felvenni: `AnOperation() { … product = FactoryMethod(); … }` és `FactoryMethod() { return new ConcreteProduct(); }`, mert ezek mutatják meg a minta működését.
+
+</Reveal>
+
+</ExamExample>
+
+### Observer és Dokumentum–Nézet: kétirányú kapcsolat
+
+Az Observer és a Dokumentum–Nézet osztálydiagramján két ellentétes irányú asszociáció áll, de nem ugyanazon a szinten. A Subject felől az absztrakt Observer felé fut az `observers 0..*` vonal: az alany csak a közös felületet ismeri, ezért tud tetszőleges megfigyelőt értesíteni. A ConcreteObserver felől a konkrét ConcreteSubject felé fut a `subject` vonal, mert a megfigyelőnek a konkrét lekérdező műveletet (`GetState`) kell hívnia. A Dokumentum–Nézet ábráján ugyanez `-views` (`*`) a Document felől a View felé, és `-document` (`1`) visszafelé. Ez az aszimmetria a lényeg: az értesítés az absztrakción keresztül megy, a lekérdezés a konkrét osztályhoz.
+
+A szekvenciadiagramon a hívások iránya váltakozik. A `view1` `SetData`-t hív a dokumentumon. A dokumentum önhívással `UpdateAllViews`-t futtat, abból `Update`-et hív a `view1`-en, a `view1` pedig `GetData`-val visszahív a dokumentumba, amelynek a `SetData` sávja még nyitva van, ezért a `GetData` beágyazott sávként jelenik meg. Ugyanez ismétlődik `view2`-vel. A nézetek soha nem hívják egymást, és az `Update` nem visz adatot: a nézet maga kéri le.
+
+### Csővezeték: ki hív kit, és merre megy az adat?
+
+A csővezeték szekvenciadiagramjain először azt érdemes megkeresni, ki az aktív elem. Az aktív elem sávja kezdődik a legkorábban, nincs hozzá érkező nyíl, és az egész forgatókönyvet átfogja. A diák a résztvevők nevében is jelzik: „(toló)” vagy „(húzó)”.
+
+Az adatforrás által vezérelt (toló) forgatókönyvben a bal szélső forrás aktív. `Write(data)` hívással adja át az adatot az első szűrőnek, amely egy önhívással (`f1`) feldolgozza, majd `Write(data)`-val továbbadja a másodiknak, az pedig `f2` után a nyelőnek. A sávok egymásba vannak ágyazva: az egész lánc a forrás hívási vermén fut, és a szaggatott válaszok jobbról balra térnek vissza, amikor a nyelő végzett. A hívás és az adat iránya egybeesik, balról jobbra.
+
+Az adatnyelő által vezérelt (húzó) forgatókönyvben a jobb szélső nyelő aktív. `Read` hívással kér a második szűrőtől, az `Read`-del az elsőtől, az a forrástól. Az adat a szaggatott válasznyilakon érkezik vissza (`data`), és a szűrők a visszaúton dolgoznak: az első szűrő az `f1`-et a forrástól kapott adaton futtatja, mielőtt visszaadná. A hívás tehát jobbról balra megy, az adat balról jobbra jön, a válaszokon. Itt a leggyakoribb hiba, hogy az adat útját a hívásnyilakon keresik.
+
+### Rétegek: csomagok és függőségek
+
+A rétegeket UML-csomagok jelölik. A csomag egy mappára emlékeztető téglalap, a bal felső sarkán kis füllel, a neve a fülön vagy a téglalapban áll. A rétegek között szaggatott, nyitott hegyű függőségi nyilak futnak, mindig a felső rétegtől az alatta levő felé: a megjelenítés függ az üzleti logikától, az az adateléréstől. A diák alapelve ugyanez kicsiben: a felhasználói felülettől szaggatott nyíl mutat a logika felé, fordítva nincs.
+
+A függőségi nyíl nem az adatfolyamot mutatja. Az adat mindkét irányba halad (a kérés lefelé, az eredmény felfelé), a függőség viszont csak lefelé. Ha egy alsó rétegnek értesítenie kell a felsőt, azt eseménnyel vagy interfészen keresztül teszi (Observer), így az ábrán továbbra sincs felfelé mutató nyíl.
+
+## Hogyan rajzolj vizsgán?
+
+Egy minta vagy egy feladatleírás osztálydiagramját érdemes mindig ugyanabban a sorrendben felépíteni.
+
+1. Írd össze a szerepeket: absztrakt osztályok, interfészek, konkrét osztályok. Az absztraktokat rajzold felülre, a leszármazottakat alájuk, így minden háromszög felfelé mutat.
+2. Jelöld egyértelműen az absztraktot («abstract» vagy `{abstract}`) és az interfészt («interface»), mert a dőlt betű kézírásban nem látszik.
+3. Csak a mintához lényeges tagokat írd be: a kulcsműveleteket a láthatóságukkal és a hivatkozó mezőket. A hivatkozó mezőket inkább szerepnévként, a vonal végére írd.
+4. Húzd be az öröklési vonalakat (háromszög a szülőnél) és a megvalósításokat (szaggatott vonal).
+5. Húzd be a hivatkozásokat: asszociáció a hivatkozott felé mutató nyílheggyel, a tartalmazásnál rombusz az egész oldalán. A túlsó végre írd a szerepnevet és a multiplicitást.
+6. Vedd fel a Create függőségeket a létrehozótól a létrehozott felé.
+7. Írd megjegyzésbe a kulcsműveletek törzsét: a delegálást, a polimorf hívást, a ciklust a gyerekeken.
+8. A Clientet a végén rajzold be, és az absztrakt szerephez kösd.
+
+Szekvenciadiagramnál balra kerül a forgatókönyvet elindító objektum, a fejdobozokba `név : Osztály`. A hívásokat a kód sorrendjében rajzold, aktivációs sávval, az önhívásnál beágyazott sávval. Válasznyilat ott rajzolj, ahol a visszaadott érték fontos (például a húzó csővezetékben).
+
+### Gyakori hibák
+
+Az alábbi lista a leggyakoribb hibákat gyűjti össze. Egy hosszabb ellenőrzőlista: <LessonLink id="szofttech-uml-abratar" anchor="tipikus-hibák-és-gyors-ellenőrzőlista">UML-ábratár: tipikus hibák és gyors ellenőrzőlista</LessonLink>.
+
+- Az öröklés háromszöge a gyereknél áll a szülő helyett.
+- Az öröklés és az interfész-megvalósítás vonala összekeveredik (folytonos és szaggatott).
+- A szaggatott vonal végén nyitott nyílhegy áll üres háromszög helyett, ami függőséget jelent megvalósítás helyett.
+- A rombusz a rész oldalán áll az egész helyett, vagy teli rombusz áll ott, ahol a rész kívülről érkezik és cserélhető.
+- A multiplicitás és a szerepnév a rossz végen van.
+- Az osztálydiagramon teli nyílhegy szerepel. Az osztálydiagram nyílhegye nyitott, a teli hegy a szekvenciadiagram szinkron hívásáé.
+- A Client egy konkrét osztályhoz kapcsolódik az absztrakt szerep helyett.
+- A szekvenciadiagram egy műveletet a hívó osztályához köt, nem a fogadóéhoz.
+- A szekvenciadiagram olyan objektumot hív, amelyre az osztálydiagram szerint nincs hivatkozás.
+- A húzó csővezetékben az adat útját a hívásnyilakon keresik a válaszok helyett.
+
+<Summary>
+
+- Az osztálydiagram a statikus nézet: dobozok (név, attribútumok, műveletek láthatósági jellel, aláhúzott statikus és dőlt vagy «abstract» absztrakt tagokkal) és a köztük futó kapcsolatok. A megjegyzés a művelet törzsét adja meg, és megmutatja, ki kit hív.
+- A vonal abból az osztályból indul, amelynek a kódjában a másik neve szerepel. Az üres háromszög a szülőnél, illetve az interfésznél, a nyitott nyílhegy a hivatkozott vagy használt osztálynál, a rombusz az egésznél áll. A folytonos vonal öröklés vagy tárolt hivatkozás, a szaggatott megvalósítás vagy alkalmi használat.
+- A multiplicitás és a szerepnév a vonal túlsó végén áll: a szám a túloldali egy példányhoz tartozó darabszámot adja, a szerepnév a túloldali osztály mezőjének a neve.
+- A szekvenciadiagram egy forgatókönyv objektumokkal: a nyíl a fogadó műveletét jelöli, a sávból induló nyilak a művelet törzsének hívásai sorrendben. Teli hegy a szinkron hívás, szaggatott vonal a válasz, beágyazott sáv az önhívás vagy a visszahívás.
+- Egy minta ábráján először az absztrakt szerepet keresd meg, aztán a delegáló vonalakat és a megjegyzéseket. A Composite két vonala, a Create függőségek iránya, az Observer aszimmetrikus kétirányú kapcsolata és a csővezeték aktív eleme a legfontosabb olvasási pontok.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Melyik vonal, melyik végjel, melyik oldalon?">
+
+Adja meg mindegyik helyzethez a kapcsolat nevét, a vonal fajtáját, a végjelet és azt, hogy a végjel melyik osztálynál áll!
+
+1. `class Knight : Character`
+2. `class BowBehavior : IWeaponBehavior`
+3. `class Character { private IWeaponBehavior weapon; public void SetWeapon(IWeaponBehavior w) => weapon = w; }`
+4. `class Car { private readonly Engine engine = new(); }`, és az `Engine` hivatkozását senki nem kapja meg.
+5. `class ReportPrinter { public void Print(Report r) { … } }`
+6. `class MyApplication { Document CreateDocument() => new MyDocument(); }`
+
+<Reveal title="Megoldás">
+
+1. Általánosítás: folytonos vonal, üres háromszög a `Character`-nél.
+2. Interfész-megvalósítás: szaggatott vonal, üres háromszög az `IWeaponBehavior`-nál.
+3. Aggregáció (vagy irányított asszociáció): folytonos vonal, üres rombusz a `Character`-nél, nyitott nyílhegy az `IWeaponBehavior`-nál, `-weapon` szerepnévvel. A fegyver kívülről érkezik és cserélhető, ezért nem kompozíció.
+4. Kompozíció: folytonos vonal, teli rombusz a `Car`-nál, a túlsó végen `-engine` és `1`.
+5. Függőség («use»): szaggatott vonal, nyitott nyílhegy a `Report`-nál, mert a `Report` csak paraméter, nincs mezőben tárolva.
+6. Függőség («create»): szaggatott vonal, nyitott nyílhegy a `MyDocument`-nél.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis? Jelölések">
+
+1. Az öröklési nyíl üres háromszöge a leszármazott osztálynál áll.
+2. A `Document` és a `View` közötti asszociáció View-végén álló `0..*` azt jelenti, hogy egy dokumentumhoz akárhány nézet tartozhat.
+3. Az aggregáció rombusza a rész oldalán áll.
+4. A szaggatott vonal üres háromszöggel interfész megvalósítását jelenti.
+5. A szekvenciadiagramon a nyíl felirata annak az objektumnak a művelete, amelyik a nyilat küldi.
+6. Az aktivációs sávon belül kezdődő újabb sáv ugyanazon az objektumon beágyazott hívást (például önhívást) jelöl.
+7. A szekvenciadiagramból kiolvasható, hogy a Subject a megfigyelőket csak az Observer interfészen keresztül ismeri.
+8. A rétegek közötti függőségi nyíl a felső rétegtől az alsó felé mutat.
+
+<Reveal title="Megoldás">
+
+Igaz a 2., a 4., a 6. és a 8. Az 1. hamis: a háromszög a szülőnél áll. A 3. hamis: a rombusz az egésznél. Az 5. hamis: a felirat a fogadó művelete. A 7. hamis: a szekvenciadiagram csak objektumokat mutat, a hivatkozás típusát az osztálydiagram adja meg.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A húzó csővezeték hívási sorrendje">
+
+Egy húzó csővezetékben egy forrás, két szűrő (Szűrő1, Szűrő2) és egy aktív nyelő van. Sorolja fel a szekvenciadiagram üzeneteit fentről lefelé, és adja meg, melyik objektum sávján fut az `f1` és az `f2`! Merre halad az adat, és merre a hívás?
+
+<Reveal title="Megoldás">
+
+1. Nyelő → Szűrő2: `Read`
+2. Szűrő2 → Szűrő1: `Read`
+3. Szűrő1 → forrás: `Read`
+4. Forrás → Szűrő1: `data` (szaggatott válasz)
+5. Szűrő1 → Szűrő1: `f1` (önhívás, beágyazott sáv)
+6. Szűrő1 → Szűrő2: `data` (válasz)
+7. Szűrő2 → Szűrő2: `f2`
+8. Szűrő2 → nyelő: `data` (válasz)
+
+Az `f1` a Szűrő1, az `f2` a Szűrő2 sávján fut, mindkettő a visszaúton, miután az adat megérkezett. A hívások a nyelőtől a forrás felé (jobbról balra) haladnak, az adat a válaszokon a forrástól a nyelő felé (balról jobbra). Az egész lánc a nyelő hívási vermén fut.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Mondd ki a Strategy ábráját">
+
+A Strategy általános osztálydiagramján a Context felől folytonos vonal fut a Strategy felé, a Context-végen üres rombusszal, a Strategy-végen nyitott nyílheggyel. A Strategy dobozában `<<abstract>> AlgorithmInterface()`, a ConcreteStrategyA és a ConcreteStrategyB üres háromszöggel kapcsolódik a Strategyhez, mindkettőben `AlgorithmInterface()`. Mondja ki minden vonalra a kapcsolatot egy mondatban, és adja meg, hol a polimorf hívás!
+
+<Reveal title="Megoldás">
+
+- Context ◇→ Strategy: „A Context tartalmaz egy Strategyt (aggregáció), amelyet kívülről kap, és amely nélküle is létezhet.” A Context-oldali rombusz és a Strategy-oldali nyílhegy együtt azt mondja, hogy a hivatkozás a Contextben van.
+- ConcreteStrategyA → Strategy és ConcreteStrategyB → Strategy: „A ConcreteStrategyA egy Strategy”, és ugyanígy a B. Az `AlgorithmInterface` a gyerekekben újra szerepel, tehát felüldefiniálják.
+
+A polimorf hívás a Contextben van: a tárolt Strategy típusú hivatkozáson keresztül hívja az `AlgorithmInterface()` műveletet, és a beállított konkrét stratégia változata fut le. Ez delegálás is, mert a hívás a szerepnéven, egy mezőn keresztül megy egy másik objektumnak.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-ea6" />
+- <SourceLink id="sztech-ea45" />
+- <SourceLink id="sztech-c4" />
+- <SourceLink id="sztech-diagramok-1" />
+- <SourceLink id="sztech-b14" />
+
+</Sources>
