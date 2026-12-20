@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="672" viewBox="0 0 944 672">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="944" height="672" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="392" y="24" width="160" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="472.0" y="51.3" text-anchor="middle" font-size="18" font-weight="700">Szoftver-</text><text x="472.0" y="73.3" text-anchor="middle" font-size="18" font-weight="700">tesztelés</text>
+<line x1="472" y1="88" x2="472" y2="112" stroke="#1F3146" stroke-width="2"/>
+<line x1="104" y1="112" x2="840" y2="112" stroke="#1F3146" stroke-width="2"/>
+<line x1="104" y1="112" x2="104" y2="136" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="136" width="160" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="104.0" y="163.4" text-anchor="middle" font-size="17">Tesztelési</text><text x="104.0" y="184.4" text-anchor="middle" font-size="17">folyamat</text>
+<line x1="288" y1="112" x2="288" y2="136" stroke="#1F3146" stroke-width="2"/>
+<rect x="208" y="136" width="160" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="288.0" y="163.4" text-anchor="middle" font-size="17">Tesztelési</text><text x="288.0" y="184.4" text-anchor="middle" font-size="17">szintek</text>
+<line x1="472" y1="112" x2="472" y2="136" stroke="#1F3146" stroke-width="2"/>
+<rect x="392" y="136" width="160" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="472.0" y="173.9" text-anchor="middle" font-size="17">Teszttípusok</text>
+<line x1="656" y1="112" x2="656" y2="136" stroke="#1F3146" stroke-width="2"/>
+<rect x="576" y="136" width="160" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="656.0" y="163.4" text-anchor="middle" font-size="17">Teszttervezési</text><text x="656.0" y="184.4" text-anchor="middle" font-size="17">technikák</text>
+<line x1="840" y1="112" x2="840" y2="136" stroke="#1F3146" stroke-width="2"/>
+<rect x="760" y="136" width="160" height="64" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="840.0" y="163.4" text-anchor="middle" font-size="17">Tesztelés az</text><text x="840.0" y="184.4" text-anchor="middle" font-size="17">életciklusban</text>
+<rect x="72" y="228" width="180" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="162.0" y="255.6" text-anchor="middle" font-size="16">Tervezés és</text><text x="162.0" y="275.6" text-anchor="middle" font-size="16">Irányítás</text>
+<line x1="44" y1="260.0" x2="72" y2="260.0" stroke="#1F3146" stroke-width="2"/>
+<rect x="72" y="312" width="180" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="162.0" y="339.6" text-anchor="middle" font-size="16">Analízis és</text><text x="162.0" y="359.6" text-anchor="middle" font-size="16">Tervezés</text>
+<line x1="44" y1="344.0" x2="72" y2="344.0" stroke="#1F3146" stroke-width="2"/>
+<rect x="72" y="396" width="180" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="162.0" y="423.6" text-anchor="middle" font-size="16">Megvalósítás és</text><text x="162.0" y="443.6" text-anchor="middle" font-size="16">Végrehajtás</text>
+<line x1="44" y1="428.0" x2="72" y2="428.0" stroke="#1F3146" stroke-width="2"/>
+<rect x="72" y="480" width="180" height="84" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="162.0" y="507.6" text-anchor="middle" font-size="16">Kilépési feltétel</text><text x="162.0" y="527.6" text-anchor="middle" font-size="16">ellenőrzés és</text><text x="162.0" y="547.6" text-anchor="middle" font-size="16">Jelentés</text>
+<line x1="44" y1="522.0" x2="72" y2="522.0" stroke="#1F3146" stroke-width="2"/>
+<rect x="72" y="584" width="180" height="64" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="162.0" y="611.6" text-anchor="middle" font-size="16">Tesztelés</text><text x="162.0" y="631.6" text-anchor="middle" font-size="16">lezárása</text>
+<line x1="44" y1="616.0" x2="72" y2="616.0" stroke="#1F3146" stroke-width="2"/>
+<line x1="44" y1="200" x2="44" y2="616.0" stroke="#1F3146" stroke-width="2"/>
+</g>
+</svg>

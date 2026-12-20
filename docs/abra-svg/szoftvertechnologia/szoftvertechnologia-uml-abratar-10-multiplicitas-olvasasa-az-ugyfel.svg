@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="420" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="40" y="170" width="180" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="130" y="195.76" font-size="18" text-anchor="middle" font-weight="700">Ügyfél</text>
+<rect x="410" y="170" width="180" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="195.76" font-size="18" text-anchor="middle" font-weight="700">Rendelés</text>
+<rect x="780" y="170" width="180" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="870" y="195.76" font-size="18" text-anchor="middle" font-weight="700">Termék</text>
+<line x1="220" y1="190" x2="410" y2="190" stroke="#1F3146" stroke-width="2"/>
+<line x1="590" y1="190" x2="780" y2="190" stroke="#1F3146" stroke-width="2"/>
+<text x="230" y="214" font-size="17" font-weight="700">1</text>
+<text x="400" y="181" font-size="17" text-anchor="end" font-weight="700">0..*</text>
+<text x="600" y="214" font-size="17" font-weight="700">0..*</text>
+<text x="770" y="181" font-size="17" text-anchor="end" font-weight="700">1..*</text>
+<text x="315" y="181" font-size="14" text-anchor="middle">asszociáció</text>
+<path d="M130,166 C130,80 372,80 380,160.0" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="255" y="74" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">egy Ügyfélhez → 0..* Rendelés</text>
+<path d="M500,166 C500,80 742,80 750,160.0" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<text x="625" y="74" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">egy Rendeléshez → 1..* Termék</text>
+<path d="M500,214 C500,316 250,316 238,224" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="368" y="318" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">egy Rendeléshez → 1 Ügyfél</text>
+<path d="M870,214 C870,316 620,316 610,224" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="738" y="318" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">egy Termékhez → 0..* Rendelés</text>
+<text x="500" y="366" font-size="15" text-anchor="middle" font-weight="700">A szám a másik végen álló osztály EGY példányára vonatkozik.</text>
+<text x="500" y="390" font-size="14" text-anchor="middle">Az asszociáció végei tulajdonságok (Property): a Rendelés felőli vég Rendelés, a Termék felőli vég Termék típusú.</text>
+</g>
+</svg>

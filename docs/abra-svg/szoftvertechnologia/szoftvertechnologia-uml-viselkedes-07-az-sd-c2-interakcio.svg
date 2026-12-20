@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="330" viewBox="0 0 940 330">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="330" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<!-- sd c2 keret -->
+<rect x="24" y="24" width="892" height="282" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M24,58 H104 L118,44 V24" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="66" y="47" text-anchor="middle" font-weight="700">sd c2</text>
+<!-- életvonalak -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="110" y1="120" x2="110" y2="290" stroke-dasharray="7 5"/>
+<line x1="350" y1="120" x2="350" y2="290" stroke-dasharray="7 5"/>
+<rect x="60" y="78" width="100" height="42" rx="4" fill="#EDF6F6"/>
+<rect x="300" y="78" width="100" height="42" rx="4" fill="#EDF6F6"/>
+<line x1="110" y1="166" x2="350" y2="166" marker-end="url(#o)"/>
+<line x1="350" y1="216" x2="110" y2="216" marker-end="url(#o)"/>
+<line x1="110" y1="266" x2="350" y2="266" marker-end="url(#o)"/>
+</g>
+<text x="110" y="105" text-anchor="middle">a : A</text><text x="350" y="105" text-anchor="middle">b : B</text>
+<text x="230" y="156" text-anchor="middle">m1</text><text x="230" y="206" text-anchor="middle">m2</text><text x="230" y="256" text-anchor="middle">m3</text>
+<!-- jegyzet a minősítendő lefutásokkal -->
+<path d="M440,48 H876 L896,68 V290 H440 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M876,48 V68 H896" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="458" y="78">Are the following traces valid, invalid or</text>
+<text x="458" y="100">inconclusive?</text>
+<g font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="17">
+<text x="458" y="146">!m1.?m1.!m2.?m2.!m3.?m3<tspan fill="#B23B3B">.!m1.?m1</tspan></text>
+<text x="458" y="186">!m1.?m1<tspan fill="#B23B3B">.!m4.?m4</tspan>.!m2.?m2.!m3.?m3</text>
+<text x="458" y="226">!m1.?m1<tspan fill="#B23B3B">.!m3.?m3</tspan>.!m2.?m2.!m3.?m3</text>
+<text x="458" y="266"><tspan fill="#B23B3B">!m1.?m1.</tspan>!m1.?m1.!m2.?m2.!m3.?m3</text>
+</g>
+</g>
+</svg>

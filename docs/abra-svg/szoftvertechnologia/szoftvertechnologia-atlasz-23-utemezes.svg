@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="318" viewBox="0 0 940 318">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker></defs>
+<rect width="940" height="318" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="96.0" y1="190.0" x2="272.0" y2="190.0" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<line x1="323.7" y1="179.3" x2="504.5" y2="97.5" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="326.0" y1="190.0" x2="622.0" y2="190.0" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<line x1="549.6" y1="103.0" x2="628.8" y2="171.7" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="676.0" y1="190.0" x2="842.0" y2="190.0" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<circle cx="70" cy="190" r="26" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="70" y="196" text-anchor="middle" font-weight="700" font-size="18">10</text>
+<text x="70" y="242" text-anchor="middle" font-size="15">0 / 0</text>
+<circle cx="300" cy="190" r="26" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="300" y="196" text-anchor="middle" font-weight="700" font-size="18">20</text>
+<text x="300" y="242" text-anchor="middle" font-size="15">2 / 2</text>
+<circle cx="530" cy="86" r="26" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="530" y="92" text-anchor="middle" font-weight="700" font-size="18">30</text>
+<text x="530" y="50" text-anchor="middle" font-size="15">5 / 6</text>
+<circle cx="650" cy="190" r="26" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="650" y="196" text-anchor="middle" font-weight="700" font-size="18">40</text>
+<text x="650" y="242" text-anchor="middle" font-size="15">6 / 6</text>
+<circle cx="870" cy="190" r="26" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="870" y="196" text-anchor="middle" font-weight="700" font-size="18">50</text>
+<text x="870" y="242" text-anchor="middle" font-size="15">8 / 8</text>
+<text x="185" y="216" text-anchor="middle" font-size="17" fill="#1D6365"><tspan font-weight="700">A</tspan> · t = 2 nap</text>
+<text x="475" y="216" text-anchor="middle" font-size="17" fill="#1D6365"><tspan font-weight="700">C</tspan> · t = 4 nap</text>
+<text x="760" y="216" text-anchor="middle" font-size="17" fill="#1D6365"><tspan font-weight="700">D</tspan> · t = 2 nap</text>
+<text x="398" y="118" text-anchor="end" font-size="17" fill="#1F3146"><tspan font-weight="700">B</tspan> · t = 3 nap</text>
+<rect x="430" y="145" width="150" height="26" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="505" y="163" text-anchor="middle" font-size="15">B tartaléka: 1 nap</text>
+<text x="606" y="124" font-size="15">látszat, t = 0</text>
+<text x="470" y="270" text-anchor="middle" font-size="17"><tspan font-weight="700" fill="#1D6365">Kritikus út: A → C → D.</tspan> Teljes idő: 8 nap.</text>
+<text x="470" y="298" text-anchor="middle" font-size="15">Csomópont: esemény a legkorábbi / legkésőbbi időpontjával (nap). Él: tevékenység és ideje.</text>
+</g></svg>

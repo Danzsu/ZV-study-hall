@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="496" viewBox="0 0 940 496">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="496" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M330,100.0 L420.0,140 L330,180.0 L240.0,140 Z" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/><text x="330" y="146" text-anchor="middle" font-size="17">1: a != b</text>
+<path d="M330,230.0 L420.0,270 L330,310.0 L240.0,270 Z" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/><text x="330" y="276" text-anchor="middle" font-size="17">2: a &gt; b</text>
+<rect x="100" y="375" width="180" height="50" rx="9" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/><text x="190.0" y="406.0" text-anchor="middle" font-size="17">3: a = a − b</text>
+<rect x="380" y="375" width="180" height="50" rx="9" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/><text x="470.0" y="406.0" text-anchor="middle" font-size="17">4: b = b − a</text>
+<rect x="560" y="116" width="180" height="48" rx="9" fill="#EDF6F6" stroke="#1D6365" stroke-width="2"/><text x="650.0" y="146.0" text-anchor="middle" font-size="17">5: return a</text>
+<line x1="236" y1="72" x2="283" y2="118" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M420,140 H558" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="489" y="128" text-anchor="middle" font-size="15">[a == b]</text>
+<path d="M330,180 V228" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="320" y="210" text-anchor="end" font-size="15">[a != b]</text>
+<path d="M240,270 H190 V373" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="180" y="330" text-anchor="end" font-size="15">[a &gt; b]</text>
+<path d="M420,270 H470 V373" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="480" y="330" text-anchor="start" font-size="15">[a &lt;= b]</text>
+<path d="M190,425 V470 H60 V140 H238" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<path d="M470,425 V470 H880 V60 H330 V98" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<rect x="600" y="214" width="250" height="120" rx="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="725" y="246" text-anchor="middle" font-size="17" font-weight="700">Ciklomatikus komplexitás</text>
+<text x="725" y="280" text-anchor="middle" font-size="22" font-style="italic">M = <tspan fill="#B23B3B" font-weight="700">E</tspan> − <tspan fill="#1D6365" font-weight="700">N</tspan> + 2</text>
+<text x="725" y="314" text-anchor="middle" font-size="18">= <tspan fill="#B23B3B" font-weight="700">6</tspan> − <tspan fill="#1D6365" font-weight="700">5</tspan> + 2 = 3</text>
+</g>
+</svg>

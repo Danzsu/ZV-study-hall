@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="740" viewBox="0 0 1060 740">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1060" height="740" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="250" y="30" width="520" height="290" rx="4" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="266" y="58" font-size="18" font-weight="700">Online könyváruház</text>
+<text x="756" y="58" font-size="15" text-anchor="end" fill="#1D6365">rendszerhatár</text>
+<circle cx="110" cy="129" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/><path d="M110,138 V162 M93,147 H127 M95,182 L110,162 L125,182" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="110" y="204" font-size="16" text-anchor="middle">Olvasó</text>
+<text x="110" y="228" font-size="15" text-anchor="middle" fill="#1D6365">elsődleges szereplő</text>
+<ellipse cx="490" cy="110" rx="130" ry="30" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="115.6" font-size="16" text-anchor="middle">Könyv keresése</text>
+<ellipse cx="490" cy="185" rx="130" ry="30" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="190.6" font-size="16" text-anchor="middle">Könyv rendelése</text>
+<ellipse cx="490" cy="265" rx="130" ry="30" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="270.6" font-size="16" text-anchor="middle">Fizetés bankkártyával</text>
+<line x1="128" y1="150" x2="372.748" y2="122.956" stroke="#1F3146" stroke-width="2"/>
+<line x1="128" y1="150" x2="370.098" y2="173.407" stroke="#1F3146" stroke-width="2"/>
+<line x1="128" y1="150" x2="413.596" y2="240.728" stroke="#1F3146" stroke-width="2"/>
+<text x="756" y="304" font-size="15" text-anchor="end" fill="#1D6365">használati eset (ellipszis)</text>
+<rect x="840" y="226" width="196" height="82" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="938" y="252" font-size="15" text-anchor="middle">«actor»</text>
+<text x="938" y="277" font-size="16" text-anchor="middle" font-weight="700">Bankkártya-társaság</text>
+<text x="938" y="297" font-size="16" text-anchor="middle" font-weight="700">API</text>
+<line x1="840" y1="267" x2="619.96" y2="265.743" stroke="#1F3146" stroke-width="2"/>
+<text x="938" y="330" font-size="15" text-anchor="middle" fill="#1D6365">másodlagos szereplő</text>
+<text x="150" y="118" font-size="15" fill="#1D6365">asszociáció</text>
+<line x1="24" y1="356" x2="1036" y2="356" stroke="#C9D3DE" stroke-width="1"/>
+<text x="40" y="386" font-size="15" font-weight="700" fill="#1D6365">Szereplő: pálcikaember vagy «actor» téglalap</text>
+<text x="560" y="386" font-size="15" font-weight="700" fill="#1D6365">Használati esetek kapcsolatai</text>
+<circle cx="150" cy="413" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/><path d="M150,422 V446 M133,431 H167 M135,466 L150,446 L165,466" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="488" font-size="16" text-anchor="middle">Operator</text>
+<circle cx="80" cy="549" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/><path d="M80,558 V582 M63,567 H97 M65,602 L80,582 L95,602" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="80" y="624" font-size="16" text-anchor="middle">Testing</text>
+<text x="80" y="644" font-size="16" text-anchor="middle">Engineer</text>
+<circle cx="220" cy="549" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/><path d="M220,558 V582 M203,567 H237 M205,602 L220,582 L235,602" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="220" y="624" font-size="16" text-anchor="middle">Driver</text>
+<line x1="80" y1="540" x2="80" y2="518" stroke="#1F3146" stroke-width="2"/>
+<line x1="220" y1="540" x2="220" y2="518" stroke="#1F3146" stroke-width="2"/>
+<line x1="80" y1="518" x2="220" y2="518" stroke="#1F3146" stroke-width="2"/>
+<line x1="150" y1="518" x2="150" y2="494" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<text x="172" y="512" font-size="14" fill="#1D6365">Generalization</text>
+<text x="80" y="680" font-size="14" text-anchor="middle" fill="#1D6365">lehet személy</text>
+<circle cx="360" cy="449" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/><path d="M360,458 V482 M343,467 H377 M345,502 L360,482 L375,502" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="360" y="524" font-size="16" text-anchor="middle">Maintenance</text>
+<text x="360" y="544" font-size="16" text-anchor="middle">Team</text>
+<text x="360" y="568" font-size="14" text-anchor="middle" fill="#1D6365">lehet csapat</text>
+<rect x="300" y="600" width="150" height="56" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="375" y="622" font-size="15" text-anchor="middle">«actor»</text>
+<text x="375" y="644" font-size="16" text-anchor="middle" font-weight="700">Telemetry DB</text>
+<text x="375" y="680" font-size="14" text-anchor="middle" fill="#1D6365">külső rendszer</text>
+<ellipse cx="680" cy="470" rx="105" ry="28" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="475.6" font-size="16" text-anchor="middle">Keep speed</text>
+<ellipse cx="925" cy="430" rx="105" ry="28" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="925" y="435.6" font-size="16" text-anchor="middle">Measure speed</text>
+<ellipse cx="680" cy="610" rx="105" ry="28" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="615.6" font-size="16" text-anchor="middle">Keep distance</text>
+<ellipse cx="925" cy="570" rx="105" ry="28" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="925" y="575.6" font-size="16" text-anchor="middle">Measure distance</text>
+<ellipse cx="925" cy="680" rx="105" ry="28" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="925" y="685.6" font-size="16" text-anchor="middle">Query LIDAR</text>
+<line x1="769.549" y1="455.38" x2="835.451" y2="444.62" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="812" y="414" font-size="15" text-anchor="end">«include»</text>
+<line x1="769.549" y1="595.38" x2="835.451" y2="584.62" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="812" y="554" font-size="15" text-anchor="end">«include»</text>
+<line x1="680" y1="582" x2="680" y2="498" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="670" y="545" font-size="15" text-anchor="end">«extend»</text>
+<line x1="925" y1="652" x2="925" y2="598" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<text x="935" y="630" font-size="14" fill="#1D6365">Specializálás</text>
+<text x="925" y="394" font-size="14" text-anchor="middle" fill="#1D6365">másik UC felhasználása</text>
+<text x="670" y="524" font-size="14" text-anchor="end" fill="#1D6365">különleges eset kezelése</text>
+</g>
+</svg>

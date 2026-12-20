@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="470" viewBox="0 0 940 470">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker></defs>
+<rect width="940" height="470" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="50.0" y="24" width="200" height="46" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="53" text-anchor="middle" font-weight="700" font-size="18">A : Kioszk</text>
+<line x1="150" y1="70" x2="150" y2="446" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="330.0" y="24" width="200" height="46" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="430" y="53" text-anchor="middle" font-weight="700" font-size="18">B : Kioszk</text>
+<line x1="430" y1="70" x2="430" y2="446" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="626.0" y="24" width="268" height="46" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="760" y="53" text-anchor="middle" font-weight="700" font-size="18">: Foglalási szolgáltatás</text>
+<line x1="760" y1="70" x2="760" y2="446" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="143" y="110" width="14" height="152" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="423" y="150" width="14" height="222" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="753" y="110" width="14" height="262" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="157" y1="110" x2="752" y2="110" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="600" y="101" text-anchor="middle" font-size="16">foglal(A, E21, 10–11)</text>
+<line x1="437" y1="150" x2="752" y2="150" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="600" y="141" text-anchor="middle" font-size="16">foglal(B, E21, 10–11)</text>
+<path d="M767,196 H824 V226 H775" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="774" y="187" font-size="15">atomi mentés(A)</text>
+<rect x="761" y="218" width="14" height="36" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="753" y1="262" x2="159" y2="262" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="600" y="253" text-anchor="middle" font-size="16" fill="#1D6365">siker, azonosító</text>
+<path d="M767,306 H824 V336 H775" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="774" y="297" font-size="15">atomi mentés(B)</text>
+<rect x="761" y="328" width="14" height="36" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="753" y1="372" x2="439" y2="372" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="600" y="363" text-anchor="middle" font-size="16" fill="#1D6365">foglalási ütközés</text>
+<path d="M470,394 H720 L734,408 V446 H470 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M720,394 V408 H734" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="734" y1="424" x2="760" y2="424" stroke="#1F3146" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="482" y="415" font-size="15">Adattár: egyetlen elfogadott</text>
+<text x="482" y="435" font-size="15">E21 foglalás az idősávban.</text>
+</g></svg>

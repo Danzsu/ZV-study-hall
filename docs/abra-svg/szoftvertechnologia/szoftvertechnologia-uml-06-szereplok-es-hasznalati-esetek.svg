@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="805" height="548" viewBox="0 0 805 548">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="dc" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker><marker id="da" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#fff" stroke="#1F3146" stroke-width="1"/></marker></defs>
+<rect width="805" height="548" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="40" y="52" font-size="24" font-weight="700">Adaptív sebességtartó (Adaptive Cruise Control – ACC)</text>
+<rect x="549" y="76" width="78" height="33" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="133" y="120" width="179" height="33" rx="4" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<rect x="402" y="120" width="197" height="33" rx="4" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<rect x="157" y="222" width="185" height="33" rx="4" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<rect x="436" y="222" width="196" height="33" rx="4" fill="#FFF3D9" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="66" y="324" width="173" height="33" rx="4" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<rect x="583" y="324" width="166" height="33" rx="4" fill="#FFF3D9" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="340" y="426" width="155" height="33" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="40" y="496" width="40" height="26" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="291" y="496" width="40" height="26" rx="4" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<rect x="503" y="496" width="40" height="26" rx="4" fill="#FFF3D9" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="40" y="100" font-size="22">Az ACC egy olyan részrendszer, ami alapesetben a </text>
+<text x="556" y="100" font-size="22">vezető</text>
+<text x="632" y="100" font-size="22"> által előre</text>
+<text x="40" y="144" font-size="22">beállított </text>
+<text x="140" y="144" font-size="22">sebességet tartja</text>
+<text x="317" y="144" font-size="22">. Képes </text>
+<text x="409" y="144" font-size="22">tartani a távolságot</text>
+<text x="604" y="144" font-size="22"> az előttünk</text>
+<text x="40" y="188" font-size="22">haladó járműhöz képest, szükség esetén beavatkozva (fékez, gyorsít).</text>
+<text x="40" y="246" font-size="22">Az aktuális </text>
+<text x="164" y="246" font-size="22">sebesség mérése</text>
+<text x="347" y="246" font-size="22"> a jármű </text>
+<text x="443" y="246" font-size="22">sebességmérőjétől</text>
+<text x="637" y="246" font-size="22"> kapott</text>
+<text x="40" y="290" font-size="22">információ segítségével történik.</text>
+<text x="40" y="348" font-size="22">A </text>
+<text x="73" y="348" font-size="22">távolság mérése</text>
+<text x="244" y="348" font-size="22"> többféle módon történhet, például </text>
+<text x="590" y="348" font-size="22">lézeres szenzor</text>
+<text x="40" y="392" font-size="22">(LIDAR) segítségével.</text>
+<text x="40" y="450" font-size="22">A fejlesztés során a funkciót a </text>
+<text x="347" y="450" font-size="22">tesztmérnökök</text>
+<text x="500" y="450" font-size="22"> próbálják ki.</text>
+<text x="92" y="515" font-size="18">elsődleges szereplő</text>
+<text x="343" y="515" font-size="18">használati eset</text>
+<text x="555" y="515" font-size="18">másodlagos szereplő</text>
+</g>
+</svg>

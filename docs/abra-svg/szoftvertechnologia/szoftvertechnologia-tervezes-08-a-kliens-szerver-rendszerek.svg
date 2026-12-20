@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468">
+<rect width="1000" height="468" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="24" width="292" height="46" rx="9" fill="#EDF6F6"/>
+<rect x="328" y="24" width="174" height="46" rx="9" fill="#EDF6F6"/>
+<rect x="514" y="24" width="462" height="46" rx="9" fill="#EDF6F6"/>
+<rect x="514" y="84" width="148" height="40" rx="9" fill="#F3F5FA"/>
+<rect x="671" y="84" width="148" height="40" rx="9" fill="#F3F5FA"/>
+<rect x="828" y="84" width="148" height="40" rx="9" fill="#F3F5FA"/>
+</g>
+<g text-anchor="middle">
+<text x="170" y="54" font-size="21" font-weight="700">Kliens</text>
+<text x="415" y="54" font-size="21" font-weight="700">Hálózat</text>
+<text x="745" y="54" font-size="21" font-weight="700">Szerver</text>
+<text x="588" y="110" font-size="18">Megjelenítés</text>
+<text x="745" y="110" font-size="18">Üzleti logika</text>
+<text x="902" y="110" font-size="18">Adat</text>
+</g>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<text x="100" y="140">Mobil-</text><text x="100" y="162">alkalmazás</text>
+<text x="104" y="268">Webalkalmazás</text><text x="104" y="290">(frontend)</text>
+<text x="100" y="378">Vastagkliens</text><text x="100" y="400">alkalmazás</text><text x="100" y="422">(desktop)</text>
+<text x="415" y="138">Internet</text>
+<text x="415" y="290">Vállalati</text><text x="415" y="312">hálózat</text>
+<text x="588" y="234">Web-</text><text x="588" y="256">kiszolgáló</text>
+<text x="745" y="230">Alkalmazás-</text><text x="745" y="252">kiszolgáló</text>
+<text x="902" y="160">Adatbázis</text>
+<text x="902" y="300">Fájl/objektum</text><text x="902" y="322">-tár</text>
+</g>
+<g stroke="#1F3146" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<!-- mobil: telefon és tablet -->
+<rect x="196" y="116" width="26" height="52" rx="4" fill="#F3F5FA"/><line x1="205" y1="161" x2="213" y2="161"/>
+<rect x="238" y="122" width="66" height="42" rx="5" fill="#F3F5FA"/><line x1="266" y1="160" x2="276" y2="160"/>
+<!-- böngészőablak -->
+<rect x="204" y="250" width="72" height="50" rx="3" fill="#F3F5FA"/><line x1="204" y1="262" x2="276" y2="262"/>
+<circle cx="256" cy="256" r="1" fill="#1F3146"/><circle cx="263" cy="256" r="1" fill="#1F3146"/><circle cx="270" cy="256" r="1" fill="#1F3146"/>
+<!-- asztali gép -->
+<rect x="190" y="370" width="66" height="46" rx="3" fill="#F3F5FA"/><line x1="223" y1="416" x2="223" y2="428"/><line x1="206" y1="430" x2="240" y2="430"/>
+<rect x="266" y="366" width="30" height="66" rx="3" fill="#F3F5FA"/><line x1="273" y1="378" x2="289" y2="378"/><line x1="273" y1="386" x2="289" y2="386"/><circle cx="281" cy="420" r="1.5" fill="#1F3146"/>
+<!-- internet: felhő csomópontokkal -->
+<path d="M396,212 H436 A13,13 0 0 0 434,186 A18,18 0 0 0 400,182 A15,15 0 0 0 396,212 Z" fill="#F3F5FA"/>
+<line x1="415" y1="174" x2="415" y2="164"/><circle cx="415" cy="160" r="3"/>
+<line x1="390" y1="194" x2="380" y2="194"/><circle cx="376" cy="194" r="3"/>
+<line x1="446" y1="200" x2="456" y2="200"/><circle cx="460" cy="200" r="3"/>
+<line x1="404" y1="212" x2="404" y2="224"/><circle cx="404" cy="228" r="3"/>
+<line x1="426" y1="212" x2="426" y2="224"/><circle cx="426" cy="228" r="3"/>
+<!-- vállalati hálózat: hierarchia -->
+<rect x="388" y="330" width="12" height="12" fill="#1F3146"/><rect x="388" y="352" width="12" height="12" fill="#1F3146"/><rect x="388" y="374" width="12" height="12" fill="#1F3146"/>
+<path d="M400,336 H414 V380 H400 M400,358 H432"/><rect x="432" y="352" width="12" height="12" fill="#1F3146"/>
+<!-- webkiszolgáló -->
+<rect x="568" y="284" width="32" height="70" rx="3" fill="#F3F5FA"/>
+<circle cx="604" cy="318" r="18" fill="#fff"/><ellipse cx="604" cy="318" rx="8" ry="18"/><line x1="586" y1="318" x2="622" y2="318"/><line x1="589" y1="308" x2="619" y2="308"/><line x1="589" y1="328" x2="619" y2="328"/>
+<!-- alkalmazáskiszolgáló -->
+<rect x="722" y="280" width="30" height="70" rx="3" fill="#F3F5FA"/>
+<rect x="742" y="306" width="48" height="40" fill="#fff"/><line x1="742" y1="316" x2="790" y2="316" stroke-width="5"/>
+<!-- adatbázis -->
+<path d="M876,180 V236 A26,8 0 0 0 928,236 V180" fill="#F3F5FA"/><ellipse cx="902" cy="180" rx="26" ry="8" fill="#F3F5FA"/>
+<path d="M876,199 A26,8 0 0 0 928,199 M876,218 A26,8 0 0 0 928,218"/>
+<!-- fájl- és objektumtár -->
+<rect x="874" y="338" width="56" height="14" rx="3" fill="#F3F5FA"/><rect x="874" y="356" width="56" height="14" rx="3" fill="#F3F5FA"/><rect x="874" y="374" width="56" height="14" rx="3" fill="#F3F5FA"/>
+<line x1="902" y1="388" x2="902" y2="402"/><line x1="872" y1="402" x2="932" y2="402"/>
+</g>
+<g fill="#1F3146"><circle cx="883" cy="345" r="1.6"/><circle cx="889" cy="345" r="1.6"/><circle cx="883" cy="363" r="1.6"/><circle cx="889" cy="363" r="1.6"/><circle cx="883" cy="381" r="1.6"/><circle cx="889" cy="381" r="1.6"/></g>
+</g>
+</svg>

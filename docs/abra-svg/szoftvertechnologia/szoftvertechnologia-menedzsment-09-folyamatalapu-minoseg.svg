@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="340" viewBox="0 0 1040 340">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="1040" height="340" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30" y="66" width="160" height="68" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="110" y="94.8" font-size="18" font-weight="700" text-anchor="middle">Folyamat</text>
+<text x="110" y="117.8" font-size="18" font-weight="700" text-anchor="middle">definiálása</text>
+<rect x="236" y="66" width="160" height="68" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="316" y="94.8" font-size="18" font-weight="700" text-anchor="middle">Termék</text>
+<text x="316" y="117.8" font-size="18" font-weight="700" text-anchor="middle">fejlesztése</text>
+<rect x="442" y="66" width="160" height="68" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="522" y="94.8" font-size="18" font-weight="700" text-anchor="middle">Termékminőség</text>
+<text x="522" y="117.8" font-size="18" font-weight="700" text-anchor="middle">értékelése</text>
+<polygon points="722,40 802,100 722,160 642,100" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="722" y="106" font-size="17" font-weight="700" text-anchor="middle">Megfelelő?</text>
+<rect x="850" y="66" width="160" height="68" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="930" y="94.8" font-size="18" font-weight="700" text-anchor="middle">Folyamat</text>
+<text x="930" y="117.8" font-size="18" font-weight="700" text-anchor="middle">szabványosítása</text>
+<rect x="442" y="236" width="160" height="68" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="522" y="264.8" font-size="18" font-weight="700" text-anchor="middle">Folyamat</text>
+<text x="522" y="287.8" font-size="18" font-weight="700" text-anchor="middle">javítása</text>
+<line x1="190" y1="100" x2="234" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="396" y1="100" x2="440" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="602" y1="100" x2="640" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="802" y1="100" x2="848" y2="100" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="825" y="88" font-size="15" font-weight="700" text-anchor="middle">igen</text>
+<path d="M722,160 V270 H604" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="732" y="205" font-size="15" font-weight="700">nem</text>
+<path d="M442,270 H316 V136" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+</g>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540">
+<defs>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+</defs>
+<rect width="1080" height="540" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" stroke-width="2">
+<!-- Analysis -->
+<text x="125" y="196" text-anchor="middle" font-size="18" font-weight="700">Analysis</text>
+<rect x="40" y="210" width="170" height="168" rx="4" fill="#EDF6F6" stroke="#1F3146"/>
+<line x1="40" y1="244" x2="210" y2="244" stroke="#1F3146"/>
+<line x1="40" y1="322" x2="210" y2="322" stroke="#1F3146"/>
+<text x="125" y="233" text-anchor="middle" font-size="17">Order</text>
+<text x="50" y="266" font-size="16">Placement Date</text>
+<text x="50" y="288" font-size="16">Delivery Date</text>
+<text x="50" y="310" font-size="16">Order Number</text>
+<text x="50" y="346" font-size="16">Calculate Total</text>
+<text x="50" y="368" font-size="16">Calculate Taxes</text>
+<!-- Design -->
+<text x="445" y="196" text-anchor="middle" font-size="18" font-weight="700">Design</text>
+<rect x="250" y="210" width="390" height="234" rx="4" fill="#EDF6F6" stroke="#1F3146"/>
+<line x1="250" y1="244" x2="640" y2="244" stroke="#1F3146"/>
+<line x1="250" y1="366" x2="640" y2="366" stroke="#1F3146"/>
+<text x="445" y="233" text-anchor="middle" font-size="17">Order</text>
+<text x="260" y="266" font-size="16">- deliveryDate: Date</text>
+<text x="260" y="288" font-size="16">- orderNumber: int</text>
+<text x="260" y="310" font-size="16">- placementDate: Date</text>
+<text x="260" y="332" font-size="16">- taxes: Currency</text>
+<text x="260" y="354" font-size="16">- total: Currency</text>
+<text x="260" y="390" font-size="16"># calculateTaxes(Country, State): Currency</text>
+<text x="260" y="412" font-size="16"># calculateTotal(): Currency</text>
+<text x="260" y="434" font-size="16">getTaxEngine() {visibility=implementation}</text>
+<!-- With Scaffolding -->
+<text x="867" y="128" text-anchor="middle" font-size="18" font-weight="700">With Scaffolding</text>
+<rect x="690" y="140" width="355" height="373" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="690" y1="170" x2="1045" y2="170" stroke="#1F3146"/>
+<line x1="690" y1="237" x2="1045" y2="237" stroke="#1F3146"/>
+<g font-size="14">
+<text x="867" y="161" text-anchor="middle" font-size="15">OrderItem</text>
+<text x="698" y="187"># numberOrdered: int</text>
+<text x="698" y="206">- item: Item</text>
+<text x="698" y="225">- order: Order</text>
+<text x="698" y="254">«constructor» + <tspan text-decoration="underline">OrderItem(Order)</tspan>: OrderItem</text>
+<text x="698" y="273">+ <tspan text-decoration="underline">findAllInstances()</tspan>: Vector</text>
+<text x="698" y="292">+ <tspan text-decoration="underline">findForItem(Item)</tspan>: Vector</text>
+<text x="698" y="311">+ <tspan text-decoration="underline">findForOrder(Order)</tspan>: Vector</text>
+<text x="698" y="330">+ getNumberOrdered(): int</text>
+<text x="698" y="349">+ getTotal(): Currency</text>
+<text x="698" y="368">+ setNumberOrdered(amount: int)</text>
+<text x="698" y="387"># calculateTaxes(Country, State): Currency</text>
+<text x="698" y="406"># calculateTotal(): Currency</text>
+<text x="698" y="425"># getItem(): Item</text>
+<text x="698" y="444"># getOrder(): Order</text>
+<text x="698" y="463">- getTaxEngine()</text>
+<text x="698" y="482">- setItem(Item)</text>
+<text x="698" y="501">- setOrder(Order)</text>
+</g>
+<!-- feliratok -->
+<text x="246" y="150" font-size="18" fill="#1D6365">láthatóság</text>
+<line x1="262" y1="158" x2="262" y2="254" stroke="#1D6365" marker-end="url(#t)"/>
+<text x="40" y="420" font-size="18" fill="#1D6365">Paraméterek</text>
+<text x="40" y="444" font-size="18" fill="#1D6365">és visszatérés</text>
+<line x1="156" y1="412" x2="248" y2="392" stroke="#1D6365" marker-end="url(#t)"/>
+<text x="280" y="500" font-size="18" fill="#1D6365">Megvalósításhoz illeszkedő nevek</text>
+<line x1="270" y1="482" x2="264" y2="440" stroke="#1D6365" marker-end="url(#t)"/>
+<rect x="860" y="24" width="200" height="84" rx="9" fill="#FFF3D9" stroke="#1F3146"/>
+<text x="960" y="50" text-anchor="middle" font-size="16">Ez a szint már</text>
+<text x="960" y="72" text-anchor="middle" font-size="16">ritkán kell</text>
+<text x="960" y="94" text-anchor="middle" font-size="16">(pl. getter/setter)</text>
+<line x1="1010" y1="108" x2="1010" y2="138" stroke="#1D6365" marker-end="url(#t)"/>
+</g>
+</svg>

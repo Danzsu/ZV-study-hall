@@ -1,8 +1,8 @@
 # Ábrajegyzék – Szoftvertechnológia
 
-A Szoftvertechnológia témaköreinek `Ábra helye: …` helyfoglalói, amelyeket a következő körben kell elkészíteni (Mermaid, egységes SVG vagy képgenerálás). Összesen 185 helyfoglaló. A feladatbank és a mélyítő jegyzet kész `<Figure>` és Mermaid ábrái nem szerepelnek itt.
+A Szoftvertechnológia témaköreinek 185 ábrája és forrásaik. Az ábrák elkészültek: PNG-ként a `public/media/`, SVG-forrásként az [`abra-svg/szoftvertechnologia/`](abra-svg/szoftvertechnologia/) mappában vannak, `<assetId>` néven, a jegyzet `<Figure>` elemmel hivatkozik rájuk. A feladatbank és a mélyítő jegyzet korábbi ábrái nem szerepelnek itt, de közülük az újrarajzolt tíznek (atlasz-09, -12, -15, -20, -23, mélyítő-29, -30, -33, -34, -36) az SVG-je is ugyanebben a mappában van.
 
-Az ábra címe megegyezik a jegyzetbeli Callout címével (`Ábra helye: <cím>`), így a helyfoglaló kereséssel megtalálható. A „saját példa” jelölésű soroknak nincs forrásábrája: az ábrát a jegyzet szövege alapján kell megrajzolni.
+Az első oszlop az egykori helyfoglaló címe; az ábra assetId-je ebből képzett (`szoftvertechnologia-<témakör>-<sorszám>-<a cím első szavai>`). A „saját példa” jelölésű soroknak nincs forrásábrája: ezek az ábrák a jegyzet szövege alapján készültek.
 
 A hivatkozott dia- és könyvoldalak képernyőképei az [`abra-forrasok/szoftvertechnologia/`](abra-forrasok/szoftvertechnologia/) mappában vannak, `<forrás>-p<oldal>.png` néven. A forrásrövidítések:
 
@@ -41,42 +41,42 @@ Az oldalszám mindig a PDF oldalszáma.
 
 | Ábra helye (a Callout címe) | Mit mutat | Forrásábra | Javasolt technika |
 | --- | --- | --- | --- |
-| Ábra helye: a hinta-karikatúra | Ugyanaz a hinta a megrendelő, elemző, tervező, programozó, üzemeltető szemével, és amire valójában szükség volt | `softeng04-p5.png` (SOFTENG 04, 5. dia) | képgenerálás |
-| Ábra helye: a követelmények forrásai | A „Követelmény” csomópontba mutató források: érintettek, korábbi rendszer, kényszerek, egyéb | `softeng04-p15.png` (SOFTENG 04, 15. dia) | egységes SVG |
-| Ábra helye: rendszer, kontextus és hatókör | Egymásba ágyazott ellipszisek: rendszer, hatókör, kontextus, alkalmazási terület, a világ többi része; rendszer- és kontextushatár | `softeng04-p16.png` (SOFTENG 04, 16. dia) | egységes SVG |
-| Ábra helye: a követelmények hierarchiája | Érintetti követelmény → rendszerkövetelmények → hardver- és szoftverkövetelmény fastruktúra | `softeng04-p34.png` (SOFTENG 04, 34. dia) | Mermaid |
-| Ábra helye: a követelménykezelés tevékenységei | Feltárás, dokumentálás, validáció és egyeztetés, menedzsment iteratív köre | `softeng04-p19.png` (SOFTENG 04, 19. dia) | Mermaid |
-| Ábra helye: a feltárás és elemzés spirálja | Sommerville spirálja: felderítés, osztályozás és szervezés, priorizálás és egyeztetés, dokumentálás | saját példa | egységes SVG |
-| Ábra helye: kockázatalapú priorizálási mátrix | 3×3 rács: érintett szerinti fontosság × kimaradás hatása, kritikus és nem kritikus sarok | `softeng04-p20.png` (SOFTENG 04, 20. dia) | egységes SVG |
-| Ábra helye: üzletifolyamat-leltár | TicketFirst négy üzleti folyamata a rendszerhatáron belül, körülötte a szereplők és a Partner-nyilvántartó rendszer | `tarczali-p21.png` (Tarczali, 4.2. ábra, 21. o.) | egységes SVG |
-| Ábra helye: az ISO/IEC/IEEE 29148 szerinti dokumentumszerkezet | A rendszerkövetelmény-specifikáció fejezetvázlata (bevezetés, hivatkozások, 13 követelmény-alpont, ellenőrzés, függelékek) | `softeng04-p26.png` (SOFTENG 04, 26. dia) | egységes SVG |
-| Ábra helye: a hibajavítás költsége az életciklus során | Fázisok szerint meredeken növő hibajavítási költség görbéje | `softeng04-p50.png` (SOFTENG 04, 50. dia) | egységes SVG |
-| Ábra helye: a felülvizsgálat folyamata | Tervezés, indítás, előkészítés, megbeszélés, átdolgozás, követés lépéssora | `softeng04-p53.png` (SOFTENG 04, 53. dia) | Mermaid |
-| Ábra helye: fázisonként talált javítások | NASA-adatok: fázisonként talált és halmozott javítások oszlopdiagramja | `softeng04-p55.png` (SOFTENG 04, 55. dia) | egységes SVG |
-| Ábra helye: a követelményváltozás kezelésének folyamata | Problémaelemzés és változásspecifikáció → változáselemzés és költségbecslés → megvalósítás, visszacsatolással | saját példa | Mermaid |
-| Ábra helye: előre és hátrafelé irányú követhetőség | Követelmény (R3.1, R3.2) – kód (switch) – teszt (TC101) oszlopok, előre és hátra nyíllal, követelmény nélküli kódrészlettel | `softeng04-p33.png` (SOFTENG 04, 33. dia) | egységes SVG |
+| A hinta-karikatúra | Ugyanaz a hinta a megrendelő, elemző, tervező, programozó, üzemeltető szemével, és amire valójában szükség volt | `softeng04-p5.png` (SOFTENG 04, 5. dia) | képgenerálás |
+| A követelmények forrásai | A „Követelmény” csomópontba mutató források: érintettek, korábbi rendszer, kényszerek, egyéb | `softeng04-p15.png` (SOFTENG 04, 15. dia) | egységes SVG |
+| Rendszer, kontextus és hatókör | Egymásba ágyazott ellipszisek: rendszer, hatókör, kontextus, alkalmazási terület, a világ többi része; rendszer- és kontextushatár | `softeng04-p16.png` (SOFTENG 04, 16. dia) | egységes SVG |
+| A követelmények hierarchiája | Érintetti követelmény → rendszerkövetelmények → hardver- és szoftverkövetelmény fastruktúra | `softeng04-p34.png` (SOFTENG 04, 34. dia) | Mermaid |
+| A követelménykezelés tevékenységei | Feltárás, dokumentálás, validáció és egyeztetés, menedzsment iteratív köre | `softeng04-p19.png` (SOFTENG 04, 19. dia) | Mermaid |
+| A feltárás és elemzés spirálja | Sommerville spirálja: felderítés, osztályozás és szervezés, priorizálás és egyeztetés, dokumentálás | saját példa | egységes SVG |
+| Kockázatalapú priorizálási mátrix | 3×3 rács: érintett szerinti fontosság × kimaradás hatása, kritikus és nem kritikus sarok | `softeng04-p20.png` (SOFTENG 04, 20. dia) | egységes SVG |
+| Üzletifolyamat-leltár | TicketFirst négy üzleti folyamata a rendszerhatáron belül, körülötte a szereplők és a Partner-nyilvántartó rendszer | `tarczali-p21.png` (Tarczali, 4.2. ábra, 21. o.) | egységes SVG |
+| Az ISO/IEC/IEEE 29148 szerinti dokumentumszerkezet | A rendszerkövetelmény-specifikáció fejezetvázlata (bevezetés, hivatkozások, 13 követelmény-alpont, ellenőrzés, függelékek) | `softeng04-p26.png` (SOFTENG 04, 26. dia) | egységes SVG |
+| A hibajavítás költsége az életciklus során | Fázisok szerint meredeken növő hibajavítási költség görbéje | `softeng04-p50.png` (SOFTENG 04, 50. dia) | egységes SVG |
+| A felülvizsgálat folyamata | Tervezés, indítás, előkészítés, megbeszélés, átdolgozás, követés lépéssora | `softeng04-p53.png` (SOFTENG 04, 53. dia) | Mermaid |
+| Fázisonként talált javítások | NASA-adatok: fázisonként talált és halmozott javítások oszlopdiagramja | `softeng04-p55.png` (SOFTENG 04, 55. dia) | egységes SVG |
+| A követelményváltozás kezelésének folyamata | Problémaelemzés és változásspecifikáció → változáselemzés és költségbecslés → megvalósítás, visszacsatolással | saját példa | Mermaid |
+| Előre és hátrafelé irányú követhetőség | Követelmény (R3.1, R3.2) – kód (switch) – teszt (TC101) oszlopok, előre és hátra nyíllal, követelmény nélküli kódrészlettel | `softeng04-p33.png` (SOFTENG 04, 33. dia) | egységes SVG |
 
 ## 03 Architekturális és részletes tervezés (`tervezes`)
 
 | Ábra helye (a Callout címe) | Mit mutat | Forrásábra | Javasolt technika |
 | --- | --- | --- | --- |
-| Ábra helye: a tervezési folyamat szintjei az ÚPR példáján | Követelmény → Rendszerterv → Architektúra → Komponens lépcső; architektúralap (Web UI, Felhasználókezelő, Adatbázis, Üzenetsor, Dokumentumtár) és a Felhasználókezelő modul két nyújtott interfésze | `softeng05-p8.png` (SOFTENG 05, 8. dia) | egységes SVG |
-| Ábra helye: absztrakciós szintek a fejlesztés során | Üzleti követelmény, Rendszerterv, Architektúra, Részletes modulterv, Programkód lépcső; azonos szint = csak átfordítás | `softeng05-p16.png` (SOFTENG 05, 16. dia) | egységes SVG |
-| Ábra helye: a kohézió és a csatolás négy kombinációja | 2×2 rács (kohézió × csatolás): rosszul megválasztott határok, isteni objektum, romboló szétcsatolás, ideális | `softeng05-p20.png` (SOFTENG 05, 20. dia) | egységes SVG |
-| Ábra helye: a 4+1 nézetmodell | Logikai, folyamat-, fejlesztési, fizikai nézet + forgatókönyvek középen, nézetenként a tipikus UML-ábra | saját példa | Mermaid / egységes SVG |
-| Ábra helye: a TicketFirst rendszer kontextusdiagramja | TicketFirst rendszer, BestParts rendszer és a szereplők (Személyzet, Partner szervezőiroda, Néző/Vásárló, Bónuszpartner) | `tarczali-p67.png` (Tarczali, 9.1. ábra, 67. o.) | egységes SVG |
-| Ábra helye: egyenrangú komponensek összekötése nyújtott és igényelt interfésszel | Montázsösszekötő gömbcsukló-jelöléssel («call»), alatta delegáló összekötők («delegate») egy komponens és része között | `tarczali-p80.png` (Tarczali, 10.8–10.9. ábra, 80. o.) | egységes SVG |
-| Ábra helye: termékek elhelyezése egy csomóponton | «device» Szerver → «executionEnvironment» Alkalmazásszerver → «artifact» Személyiakta, kétféle jelöléssel | `tarczali-p83.png` (Tarczali, 10.13. ábra, 83. o.) | egységes SVG |
-| Ábra helye: a kliens–szerver rendszerek alapelemei | Kliensek (mobil, webes frontend, vastagkliens), hálózat, szerveroldal (web-, alkalmazáskiszolgáló, adatbázis, fájltár), megjelenítés/üzleti logika/adat sávok | `softeng05-p23.png` (SOFTENG 05, 23. dia) | egységes SVG |
-| Ábra helye: tároló, kliens–szerver és rétegzett szerkezet egymás mellett | Három mini-ábra: közös adattár körüli alrendszerek; kliensek → szerverek; egymásra rakott rétegek lefelé mutató függőséggel | saját példa | egységes SVG |
-| Ábra helye: csővezeték és szűrők | Négy szűrő (beolvasás, ellenőrzés, átalakítás, kiírás) csövekkel összekötve | saját példa | Mermaid |
-| Ábra helye: monolit és mikroszolgáltatás-architektúra | Egy alkalmazás közös adatbázissal vs. négy szolgáltatás saját adatbázisokkal közös felület mögött | `softeng05-p29.png` (SOFTENG 05, 29. dia) | egységes SVG |
-| Ábra helye: oldalra skálázás terheléselosztóval | Kliensek → terheléselosztó → több webkiszolgáló → adatbázis, „állapot tárolása?” jelöléssel | `softeng05-p26.png` (SOFTENG 05, 26. dia) | Mermaid / egységes SVG |
-| Ábra helye: hibatűrés replikált adatbázissal | Kliensek → webkiszolgáló → elsődleges adatbázis, replikáció a másodlagosra, átállás | `softeng05-p28.png` (SOFTENG 05, 28. dia) | Mermaid / egységes SVG |
-| Ábra helye: pastebin-szerű szolgáltatás architektúrája | Kliens, DNS, CDN, terheléselosztó, webkiszolgálók, Write/Read API, Analytics, gyorsítótár, író főadatbázis, olvasó replikák, objektumtár | `softeng05-p31.png` (SOFTENG 05, 31. dia) | egységes SVG |
-| Ábra helye: a modern kódátvizsgálás folyamata | Megváltozott kód → 6 lépés (előkészítés, bírálók kiválasztása, értesítés, kódellenőrzés, interakció, döntés) → átdolgozás / elutasítás / elfogadás, visszacsatolással | `softeng06-p26.png` (SOFTENG 06, 26. dia) | Mermaid / egységes SVG |
-| Ábra helye: a minőségbiztosító lépések a fejlesztési munkafolyamatban | Fejlesztő (kódolási szabályok, statikus analízis), verziókezelő, felülvizsgáló, CI-kiszolgáló, tesztek, éles környezet, felügyelet | `softeng06-p4.png` (SOFTENG 06, 4. dia) | egységes SVG |
-| Ábra helye: hibaminta keresése az absztrakt szintaxisfában | Két String `==` összehasonlítása kódként és AST-ként (BinaryOperation, két VariableReference) | `softeng06-p34.png` (SOFTENG 06, 34. dia) | Mermaid / egységes SVG |
+| A tervezési folyamat szintjei az ÚPR példáján | Követelmény → Rendszerterv → Architektúra → Komponens lépcső; architektúralap (Web UI, Felhasználókezelő, Adatbázis, Üzenetsor, Dokumentumtár) és a Felhasználókezelő modul két nyújtott interfésze | `softeng05-p8.png` (SOFTENG 05, 8. dia) | egységes SVG |
+| Absztrakciós szintek a fejlesztés során | Üzleti követelmény, Rendszerterv, Architektúra, Részletes modulterv, Programkód lépcső; azonos szint = csak átfordítás | `softeng05-p16.png` (SOFTENG 05, 16. dia) | egységes SVG |
+| A kohézió és a csatolás négy kombinációja | 2×2 rács (kohézió × csatolás): rosszul megválasztott határok, isteni objektum, romboló szétcsatolás, ideális | `softeng05-p20.png` (SOFTENG 05, 20. dia) | egységes SVG |
+| A 4+1 nézetmodell | Logikai, folyamat-, fejlesztési, fizikai nézet + forgatókönyvek középen, nézetenként a tipikus UML-ábra | saját példa | Mermaid / egységes SVG |
+| A TicketFirst rendszer kontextusdiagramja | TicketFirst rendszer, BestParts rendszer és a szereplők (Személyzet, Partner szervezőiroda, Néző/Vásárló, Bónuszpartner) | `tarczali-p67.png` (Tarczali, 9.1. ábra, 67. o.) | egységes SVG |
+| Egyenrangú komponensek összekötése nyújtott és igényelt interfésszel | Montázsösszekötő gömbcsukló-jelöléssel («call»), alatta delegáló összekötők («delegate») egy komponens és része között | `tarczali-p80.png` (Tarczali, 10.8–10.9. ábra, 80. o.) | egységes SVG |
+| Termékek elhelyezése egy csomóponton | «device» Szerver → «executionEnvironment» Alkalmazásszerver → «artifact» Személyiakta, kétféle jelöléssel | `tarczali-p83.png` (Tarczali, 10.13. ábra, 83. o.) | egységes SVG |
+| A kliens–szerver rendszerek alapelemei | Kliensek (mobil, webes frontend, vastagkliens), hálózat, szerveroldal (web-, alkalmazáskiszolgáló, adatbázis, fájltár), megjelenítés/üzleti logika/adat sávok | `softeng05-p23.png` (SOFTENG 05, 23. dia) | egységes SVG |
+| Tároló, kliens–szerver és rétegzett szerkezet egymás mellett | Három mini-ábra: közös adattár körüli alrendszerek; kliensek → szerverek; egymásra rakott rétegek lefelé mutató függőséggel | saját példa | egységes SVG |
+| Csővezeték és szűrők | Négy szűrő (beolvasás, ellenőrzés, átalakítás, kiírás) csövekkel összekötve | saját példa | Mermaid |
+| Monolit és mikroszolgáltatás-architektúra | Egy alkalmazás közös adatbázissal vs. négy szolgáltatás saját adatbázisokkal közös felület mögött | `softeng05-p29.png` (SOFTENG 05, 29. dia) | egységes SVG |
+| Oldalra skálázás terheléselosztóval | Kliensek → terheléselosztó → több webkiszolgáló → adatbázis, „állapot tárolása?” jelöléssel | `softeng05-p26.png` (SOFTENG 05, 26. dia) | Mermaid / egységes SVG |
+| Hibatűrés replikált adatbázissal | Kliensek → webkiszolgáló → elsődleges adatbázis, replikáció a másodlagosra, átállás | `softeng05-p28.png` (SOFTENG 05, 28. dia) | Mermaid / egységes SVG |
+| Pastebin-szerű szolgáltatás architektúrája | Kliens, DNS, CDN, terheléselosztó, webkiszolgálók, Write/Read API, Analytics, gyorsítótár, író főadatbázis, olvasó replikák, objektumtár | `softeng05-p31.png` (SOFTENG 05, 31. dia) | egységes SVG |
+| A modern kódátvizsgálás folyamata | Megváltozott kód → 6 lépés (előkészítés, bírálók kiválasztása, értesítés, kódellenőrzés, interakció, döntés) → átdolgozás / elutasítás / elfogadás, visszacsatolással | `softeng06-p26.png` (SOFTENG 06, 26. dia) | Mermaid / egységes SVG |
+| A minőségbiztosító lépések a fejlesztési munkafolyamatban | Fejlesztő (kódolási szabályok, statikus analízis), verziókezelő, felülvizsgáló, CI-kiszolgáló, tesztek, éles környezet, felügyelet | `softeng06-p4.png` (SOFTENG 06, 4. dia) | egységes SVG |
+| Hibaminta keresése az absztrakt szintaxisfában | Két String `==` összehasonlítása kódként és AST-ként (BinaryOperation, két VariableReference) | `softeng06-p34.png` (SOFTENG 06, 34. dia) | Mermaid / egységes SVG |
 
 ## 04 UML-ábratár: elemek és jelölések (`uml-abratar`)
 
@@ -140,90 +140,90 @@ Az oldalszám mindig a PDF oldalszáma.
 
 | Ábra helye (a Callout címe) | Mit mutat | Forrásábra | Javasolt technika |
 | --- | --- | --- | --- |
-| Ábra helye: közös viselkedési elemek | Két példány viselkedéssel; üzenet küldése, eseménytárba kerülése, triggerként akció kiváltása | `softeng12-p10.png` (SOFTENG 12, 10. dia) | egységes SVG |
-| Ábra helye: lehetséges, elfogadott és konkrét lefutások | Egymásba ágyazott halmazok (összes / elfogadott / egy konkrét lefutás) és a definiált végrehajtások gráfja | `softeng12-p11.png` (SOFTENG 12, 11. dia) | egységes SVG |
-| Ábra helye: a viselkedési modellcsaládok egymás mellett | Állapotgép, aktivitás, valamint egy interakció szekvencia-, kommunikációs és időzítési nézete | `softeng12-p8.png`, `softeng12-p9.png` (SOFTENG 12, 8–9. dia) | egységes SVG |
-| Ábra helye: egyszálú híváslánc és elosztott üzenetváltás | Beágyazott szinkron hívásláncok egy szálon vs. több független szereplő aszinkron üzenetei | `softeng15-p27.png` (SOFTENG 15, 27. dia) | egységes SVG |
-| Ábra helye: gyenge sorrendezés mint részleges rendezés | A→B x, y üzenetek és a `!x`, `?x`, `!y`, `?y` happens-before gráfja | `softeng15-p24.png` (SOFTENG 15, 24. dia) | egységes SVG |
-| Ábra helye: üzenetsorszám aszinkron üzeneteknél | A, B, C életvonal, `1: m1` és `2: m2`, a küldések nem rendezettek | `softeng15-p25.png` (SOFTENG 15, 25. dia) | Mermaid (sequenceDiagram) |
-| Ábra helye: az sd c2 interakció és a vizsgált lefutások | a : A és b : B, m1, m2, m3 üzenetek; a négy minősítendő lefutás jegyzetben, eltérések kiemelve | `softeng15-p20.png` (SOFTENG 15, 20. dia) | Mermaid (sequenceDiagram) + szöveges jegyzet |
-| Ábra helye: a seq és a strict operátor különbsége | D és E interakció strict és seq összekapcsolása, előfordulás-sorrendekkel | `tarczali-p94.png` (Tarczali 11.11. ábra, 94. o.) | egységes SVG |
-| Ábra helye: a par és a critical (region) operátor lefutásai | par két ref operandussal (6 lefutás), region-nel szűkítve (3 lefutás) | `tarczali-p95.png` (Tarczali 11.13. ábra, 95. o.) | egységes SVG |
-| Ábra helye: interakcióhasználat és kapu | ref keretek, kapun belépő open üzenet, a kifejtett sd Establish Connection | `softeng15-p15.png` (SOFTENG 15, 15. dia) | egységes SVG |
-| Ábra helye: belépési folyamat interakciós áttekintő diagramon | ref interakciók vezérlési folyamba kötve döntéssel, összevonással | `tarczali-p96.png` (Tarczali 11.14. ábra, 96. o.) | egységes SVG |
-| Ábra helye: kommunikációs diagram hierarchikus számozással | m : Monster szereplőből induló 1, 2, 3, 4, 4.1, 4.1.1 számozású hívások | `softeng15-p18.png` (SOFTENG 15, 18. dia) | egységes SVG |
-| Ábra helye: a foglalás szekvencia- és kommunikációs diagramja | Kliens–Szolgáltatás–Szabályellenőrző–Tároló, alt ágakkal; kommunikációs nézet 1, 1.1, 1.2 | saját példa | Mermaid (sequenceDiagram) + egységes SVG |
-| Ábra helye: GPS-karóra hierarchikus állapotgépe | Off (OR) és On (AND, Sound és Image régió, Show belül Clock/NoClock), kiemelt konfiguráció | `softeng14-p21.png` (SOFTENG 14, 21. dia), `softeng14-p17.png` | egységes SVG |
-| Ábra helye: elektromos ajtó állapotgépe zárolással | Opened, Closed (benne Unlocked, Locked), close/motorClose, open/motorOpen, lock/unlock; eseménysor-táblázat | `peldatar-p51.png`, `peldatar-p52.png` (Példatár 5.1.1, 51–52. o.) | Mermaid (stateDiagram-v2) |
-| Ábra helye: tüzelési sorrend összetett átmenetnél | S1/S11 → kilépési pont → belépési pont → T1/T11/T111, sorrend `xS11, t1, xS1, t2, eT1, eT11, t3, eT111` | `softeng14-p33.png` (SOFTENG 14, 33. dia) | egységes SVG |
-| Ábra helye: egyrégiós összetett Vizsgálat állapot | Vizsgálat (Előkészítés → Ellenőrzés), Befejezett, lezárás/újranyitás, entry/exit akciókkal | saját példa | Mermaid (stateDiagram-v2) |
-| Ábra helye: konfliktus és prioritás összetett állapotgépben | s1 két ortogonális régióval, t1–t5 átmenetek, aktív `{s1, s111, s122}` | `softeng14-p31.png` (SOFTENG 14, 31. dia) | egységes SVG |
-| Ábra helye: sekély és mély történeti állapot | Összetett állapot H és H* pszeudoállapottal, szüneteltetés és visszatérés | `tarczali-p63.png` (Tarczali 8.14. ábra, 63. o.), `softeng14-p23.png` | egységes SVG |
-| Ábra helye: kliens–szerver protokoll-állapotgép | RequireService és ProvideService protokollszerepek, elő- és utófeltételes átmenetek | `tarczali-p61.png` (Tarczali 8.11. ábra, 61. o.) | egységes SVG |
-| Ábra helye: rendelésfeldolgozás tokenjátéka a fork után | Process Order aktivitás, vezérlési és Order/Invoice adattokenek a fork két ágán | `softeng13-p37.png`, `softeng13-p40.png` (SOFTENG 13, 37. és 40. dia) | egységes SVG (több állapotú, lépésenkénti) |
-| Ábra helye: folyam vége és aktivitás vége párhuzamos ágakban | Compile1/Compile2 párhuzamos ágak, az egyik folyam vége csomópontba fut | `softeng13-p16.png` (SOFTENG 13, 16. dia) | egységes SVG |
-| Ábra helye: fork és join a foglalási válasz előtt | Fork után A és B ág, join, C; második változatban merge | saját példa | Mermaid (flowchart) |
-| Ábra helye: döntés merge nélkül és döntés joinnal | Fizetési mód döntés két ága implicit, illetve explicit joinnal fut a Készlet csökkentésébe: holtpont | `softeng13-p51.png`, `softeng13-p54.png` (SOFTENG 13, 51. és 54. dia) | egységes SVG |
-| Ábra helye: jólstrukturált folyamatminták | Szekvencia, döntés, párhuzamosítás, ciklus, elemi és üres folyamat minták | `softeng13-p56.png` (SOFTENG 13, 56. dia) | egységes SVG |
-| Ábra helye: tesztfuttató keretrendszer aktivitása | Compile tests, döntés, Run tests, fork (XML; HTML → Publish HTML pinnel), join, merge, vég | `peldatar-p18.png` (Példatár 2.1, 18. o.) | Mermaid (flowchart) |
-| Ábra helye: kimeneti pin megosztása forkkal | Produce kimeneti pinje két fogyasztóhoz: versengés vs. forkkal szétosztás | `softeng13-p22.png` (SOFTENG 13, 22. dia) | egységes SVG |
-| Ábra helye: partíciók egy megfigyelő rendszer aktivitásában | Occupation Sensor, Camera, Positioning System partíció egy-egy akcióval | `softeng13-p26.png` (SOFTENG 13, 26. dia) | egységes SVG |
-| Ábra helye: megszakítható régió | Szaggatott keretes régió, villám alakú megszakító él, kívül eső ág érintetlen | `tarczali-p34.png` (Tarczali 5.13. ábra, 34. o.) | egységes SVG |
-| Ábra helye: kifejtési régiók három fajtája | iterative, parallel és stream kifejtési régió, kifejtési csomópontokkal | `tarczali-p36.png` (Tarczali 5.16. ábra, 36. o.) | egységes SVG |
-| Ábra helye: bónuszpont-jóváírás use case lefutása | Néző azonosítása, fork, jóváírás és státuszszámítás, join, partíciókkal | `tarczali-p28.png` (Tarczali 5.3. ábra, 28. o.) | Mermaid (flowchart) |
-| Ábra helye: automatikus build aktivitása partíciókkal | Forráskódtár, Build szerver, Fordító szerver partíciók; fork, fordítási ciklus, join, adatok | `peldatar-p19.png`, `peldatar-p21.png` (Példatár 2.2.1, 19. és 21. o.) | egységes SVG |
+| Közös viselkedési elemek | Két példány viselkedéssel; üzenet küldése, eseménytárba kerülése, triggerként akció kiváltása | `softeng12-p10.png` (SOFTENG 12, 10. dia) | egységes SVG |
+| Lehetséges, elfogadott és konkrét lefutások | Egymásba ágyazott halmazok (összes / elfogadott / egy konkrét lefutás) és a definiált végrehajtások gráfja | `softeng12-p11.png` (SOFTENG 12, 11. dia) | egységes SVG |
+| A viselkedési modellcsaládok egymás mellett | Állapotgép, aktivitás, valamint egy interakció szekvencia-, kommunikációs és időzítési nézete | `softeng12-p8.png`, `softeng12-p9.png` (SOFTENG 12, 8–9. dia) | egységes SVG |
+| Egyszálú híváslánc és elosztott üzenetváltás | Beágyazott szinkron hívásláncok egy szálon vs. több független szereplő aszinkron üzenetei | `softeng15-p27.png` (SOFTENG 15, 27. dia) | egységes SVG |
+| Gyenge sorrendezés mint részleges rendezés | A→B x, y üzenetek és a `!x`, `?x`, `!y`, `?y` happens-before gráfja | `softeng15-p24.png` (SOFTENG 15, 24. dia) | egységes SVG |
+| Üzenetsorszám aszinkron üzeneteknél | A, B, C életvonal, `1: m1` és `2: m2`, a küldések nem rendezettek | `softeng15-p25.png` (SOFTENG 15, 25. dia) | Mermaid (sequenceDiagram) |
+| Az sd c2 interakció és a vizsgált lefutások | a : A és b : B, m1, m2, m3 üzenetek; a négy minősítendő lefutás jegyzetben, eltérések kiemelve | `softeng15-p20.png` (SOFTENG 15, 20. dia) | Mermaid (sequenceDiagram) + szöveges jegyzet |
+| A seq és a strict operátor különbsége | D és E interakció strict és seq összekapcsolása, előfordulás-sorrendekkel | `tarczali-p94.png` (Tarczali 11.11. ábra, 94. o.) | egységes SVG |
+| A par és a critical (region) operátor lefutásai | par két ref operandussal (6 lefutás), region-nel szűkítve (3 lefutás) | `tarczali-p95.png` (Tarczali 11.13. ábra, 95. o.) | egységes SVG |
+| Interakcióhasználat és kapu | ref keretek, kapun belépő open üzenet, a kifejtett sd Establish Connection | `softeng15-p15.png` (SOFTENG 15, 15. dia) | egységes SVG |
+| Belépési folyamat interakciós áttekintő diagramon | ref interakciók vezérlési folyamba kötve döntéssel, összevonással | `tarczali-p96.png` (Tarczali 11.14. ábra, 96. o.) | egységes SVG |
+| Kommunikációs diagram hierarchikus számozással | m : Monster szereplőből induló 1, 2, 3, 4, 4.1, 4.1.1 számozású hívások | `softeng15-p18.png` (SOFTENG 15, 18. dia) | egységes SVG |
+| A foglalás szekvencia- és kommunikációs diagramja | Kliens–Szolgáltatás–Szabályellenőrző–Tároló, alt ágakkal; kommunikációs nézet 1, 1.1, 1.2 | saját példa | Mermaid (sequenceDiagram) + egységes SVG |
+| GPS-karóra hierarchikus állapotgépe | Off (OR) és On (AND, Sound és Image régió, Show belül Clock/NoClock), kiemelt konfiguráció | `softeng14-p21.png` (SOFTENG 14, 21. dia), `softeng14-p17.png` | egységes SVG |
+| Elektromos ajtó állapotgépe zárolással | Opened, Closed (benne Unlocked, Locked), close/motorClose, open/motorOpen, lock/unlock; eseménysor-táblázat | `peldatar-p51.png`, `peldatar-p52.png` (Példatár 5.1.1, 51–52. o.) | Mermaid (stateDiagram-v2) |
+| Tüzelési sorrend összetett átmenetnél | S1/S11 → kilépési pont → belépési pont → T1/T11/T111, sorrend `xS11, t1, xS1, t2, eT1, eT11, t3, eT111` | `softeng14-p33.png` (SOFTENG 14, 33. dia) | egységes SVG |
+| Egyrégiós összetett Vizsgálat állapot | Vizsgálat (Előkészítés → Ellenőrzés), Befejezett, lezárás/újranyitás, entry/exit akciókkal | saját példa | Mermaid (stateDiagram-v2) |
+| Konfliktus és prioritás összetett állapotgépben | s1 két ortogonális régióval, t1–t5 átmenetek, aktív `{s1, s111, s122}` | `softeng14-p31.png` (SOFTENG 14, 31. dia) | egységes SVG |
+| Sekély és mély történeti állapot | Összetett állapot H és H* pszeudoállapottal, szüneteltetés és visszatérés | `tarczali-p63.png` (Tarczali 8.14. ábra, 63. o.), `softeng14-p23.png` | egységes SVG |
+| Kliens–szerver protokoll-állapotgép | RequireService és ProvideService protokollszerepek, elő- és utófeltételes átmenetek | `tarczali-p61.png` (Tarczali 8.11. ábra, 61. o.) | egységes SVG |
+| Rendelésfeldolgozás tokenjátéka a fork után | Process Order aktivitás, vezérlési és Order/Invoice adattokenek a fork két ágán | `softeng13-p37.png`, `softeng13-p40.png` (SOFTENG 13, 37. és 40. dia) | egységes SVG (több állapotú, lépésenkénti) |
+| Folyam vége és aktivitás vége párhuzamos ágakban | Compile1/Compile2 párhuzamos ágak, az egyik folyam vége csomópontba fut | `softeng13-p16.png` (SOFTENG 13, 16. dia) | egységes SVG |
+| Fork és join a foglalási válasz előtt | Fork után A és B ág, join, C; második változatban merge | saját példa | Mermaid (flowchart) |
+| Döntés merge nélkül és döntés joinnal | Fizetési mód döntés két ága implicit, illetve explicit joinnal fut a Készlet csökkentésébe: holtpont | `softeng13-p51.png`, `softeng13-p54.png` (SOFTENG 13, 51. és 54. dia) | egységes SVG |
+| Jólstrukturált folyamatminták | Szekvencia, döntés, párhuzamosítás, ciklus, elemi és üres folyamat minták | `softeng13-p56.png` (SOFTENG 13, 56. dia) | egységes SVG |
+| Tesztfuttató keretrendszer aktivitása | Compile tests, döntés, Run tests, fork (XML; HTML → Publish HTML pinnel), join, merge, vég | `peldatar-p18.png` (Példatár 2.1, 18. o.) | Mermaid (flowchart) |
+| Kimeneti pin megosztása forkkal | Produce kimeneti pinje két fogyasztóhoz: versengés vs. forkkal szétosztás | `softeng13-p22.png` (SOFTENG 13, 22. dia) | egységes SVG |
+| Partíciók egy megfigyelő rendszer aktivitásában | Occupation Sensor, Camera, Positioning System partíció egy-egy akcióval | `softeng13-p26.png` (SOFTENG 13, 26. dia) | egységes SVG |
+| Megszakítható régió | Szaggatott keretes régió, villám alakú megszakító él, kívül eső ág érintetlen | `tarczali-p34.png` (Tarczali 5.13. ábra, 34. o.) | egységes SVG |
+| Kifejtési régiók három fajtája | iterative, parallel és stream kifejtési régió, kifejtési csomópontokkal | `tarczali-p36.png` (Tarczali 5.16. ábra, 36. o.) | egységes SVG |
+| Bónuszpont-jóváírás use case lefutása | Néző azonosítása, fork, jóváírás és státuszszámítás, join, partíciókkal | `tarczali-p28.png` (Tarczali 5.3. ábra, 28. o.) | Mermaid (flowchart) |
+| Automatikus build aktivitása partíciókkal | Forráskódtár, Build szerver, Fordító szerver partíciók; fork, fordítási ciklus, join, adatok | `peldatar-p19.png`, `peldatar-p21.png` (Példatár 2.2.1, 19. és 21. o.) | egységes SVG |
 
 ## 07 Verifikáció, validáció és tesztelés (`teszteles`)
 
 | Ábra helye (a Callout címe) | Mit mutat | Forrásábra | Javasolt technika |
 | --- | --- | --- | --- |
-| Ábra helye: a hibák bevitele, felfedezése és javítási költsége a fázisok mentén | Fázisok időtengelyen; a bevitt hibák, a felfedezett hibák és a hibánkénti javítási költség görbéje | `softeng07-p24.png` (SOFTENG 07, 24. dia) | egységes SVG |
-| Ábra helye: a felülvizsgálat folyamatának hat lépése | Tervezés → kick-off → előkészítés → megbeszélés → átdolgozás → követés, lépésenként két teendővel | `softeng04-p53.png` (SOFTENG 04, 53. dia) | Mermaid |
-| Ábra helye: a tévedéstől a meghibásodásig | Tévedés → hiba → hibás állapot → meghibásodás lánc a 3 napos kölcsönzési példával | saját példa | egységes SVG |
-| Ábra helye: a tesztelés alapfogalmai egy folyamatban | Specifikáció → tesztesetek → tesztvégrehajtás a SUT-on → orákulum → verdikt (pass, fail, error, inconclusive) | `softeng07-p11.png` (SOFTENG 07, 11. dia) | Mermaid |
-| Ábra helye: a tesztelési folyamat lépései | „Szoftvertesztelés” fa öt ággal; a folyamat ág alatt az öt ISTQB-lépés | `softeng07-p22.png` (SOFTENG 07, 22. dia) | Mermaid |
-| Ábra helye: felülről lefelé és alulról felfelé integráció csonkokkal és meghajtókkal | A→B, A→C, B→D hívási hierarchia kétszer: top-down csonkokkal, bottom-up meghajtókkal | saját példa | egységes SVG |
-| Ábra helye: V&V a V-modellben | V alakú fázisok (követelményelemzés … modulimplementáció … rendszervalidáció), tesztterv-kapcsolatok, fázisonkénti V&V-technikák | `softeng07-p51.png` (SOFTENG 07, 51. dia) | egységes SVG |
-| Ábra helye: agilis tesztelési kvadránsok | 2×2 mátrix (üzleti/technológiai × fejlesztést irányító/terméket kritizáló), Q1–Q4 tesztjei | `softeng07-p53.png` (SOFTENG 07, 53. dia) | egységes SVG |
-| Ábra helye: a teszttervezési technikák családfája | „Teszttervezési technikák” alatt öt ág: tapasztalat, specifikáció, struktúra, hibaalapú, valószínűségi | `softeng07-p45.png` (SOFTENG 07, 45. dia) | Mermaid |
-| Ábra helye: ekvivalenciaosztályok a csomagsúly számegyenesén | Számegyenes 0, 5, 10, 15 kg osztópontokkal, I1, V1–V3, I2? osztályokkal | `softeng08-p15.png` (SOFTENG 08, 15. dia) | egységes SVG |
-| Ábra helye: tipikus tesztadatok határértékeknél | Egy határ 3 tesztje, egy kétoldalú tartomány 5–7 tesztje nyilakkal a számegyenesen | `softeng08-p20.png` (SOFTENG 08, 20. dia) | egységes SVG |
-| Ábra helye: a bejelentkezés zárolásának állapotgépe | K0, K1, K2, B, Z állapotok; rossz jelszó, jó jelszó, kilépés, feloldás átmenetek | saját példa | Mermaid |
-| Ábra helye: a calc metódus vezérlési folyamgráfja | Hét csomópont (a=0 … return a), if-kerülő él és ciklus-visszaél | `gyak-teszt-p7.png` (Teszttervezési gyakorlat, 7. oldal) | Mermaid |
-| Ábra helye: ciklomatikus komplexitás egy ciklust és elágazást tartalmazó gráfon | while (a != b) és if (a > b) gráfja őrfeltételekkel, M = E − N + 2 buborék | `sz2024-p809.png` (Szoftech 2024 merged, 809. oldal) | egységes SVG |
-| Ábra helye: 100%-os utasításlefedettség hiányzó üres ággal | k=0, [a>0]/[a<=0] döntés, k=1, m=1/k; a hamis él kiemelve | `softeng08-p31.png` (SOFTENG 08, 31. dia) | Mermaid |
-| Ábra helye: 100%-os döntési lefedettség, mégis hiányzó feltételérték | safe(c) VAGY safe(b) döntés két éllel és kétsoros igazságtábla | `softeng08-p33.png` (SOFTENG 08, 33. dia) | egységes SVG |
-| Ábra helye: a kölcsönzési szabály 12 élű vezérlési gráfja | Belépés, S1, D1–D3, S2–S5, kilépés; 10 csomópont, 12 él | saját példa (a régi oldal `szoftvertechnologia-coverage` ábrája) | Mermaid |
-| Ábra helye: a vezérlésifolyam-alapú lefedettségi kritériumok hierarchiája | Tartalmazási nyilak: út → döntés; MCC → MC/DC → C/DC → döntés és feltétel; döntés → utasítás | saját példa | Mermaid |
-| Ábra helye: teszthelyettesítő a SUT függősége helyén | Setup–Exercise–Verify–Teardown, SUT, fixture, test double a DOC helyén | `softeng07-p41.png` (SOFTENG 07, 41. dia) | egységes SVG |
-| Ábra helye: a TDD ciklusa | Teszt írása (piros) → kód írása (zöld) → refaktorálás körben | `softeng02-p33.png` (SOFTENG 02, 33. dia) | egységes SVG |
-| Ábra helye: tesztelési piramis és fagylalttölcsér antiminta | Fagylalttölcsér (sok kézi és GUI-teszt) és ideális piramis (széles egységteszt-alap) egymás mellett | `softeng07-p43.png` (SOFTENG 07, 43. dia) | egységes SVG |
+| A hibák bevitele, felfedezése és javítási költsége a fázisok mentén | Fázisok időtengelyen; a bevitt hibák, a felfedezett hibák és a hibánkénti javítási költség görbéje | `softeng07-p24.png` (SOFTENG 07, 24. dia) | egységes SVG |
+| A felülvizsgálat folyamatának hat lépése | Tervezés → kick-off → előkészítés → megbeszélés → átdolgozás → követés, lépésenként két teendővel | `softeng04-p53.png` (SOFTENG 04, 53. dia) | Mermaid |
+| A tévedéstől a meghibásodásig | Tévedés → hiba → hibás állapot → meghibásodás lánc a 3 napos kölcsönzési példával | saját példa | egységes SVG |
+| A tesztelés alapfogalmai egy folyamatban | Specifikáció → tesztesetek → tesztvégrehajtás a SUT-on → orákulum → verdikt (pass, fail, error, inconclusive) | `softeng07-p11.png` (SOFTENG 07, 11. dia) | Mermaid |
+| A tesztelési folyamat lépései | „Szoftvertesztelés” fa öt ággal; a folyamat ág alatt az öt ISTQB-lépés | `softeng07-p22.png` (SOFTENG 07, 22. dia) | Mermaid |
+| Felülről lefelé és alulról felfelé integráció csonkokkal és meghajtókkal | A→B, A→C, B→D hívási hierarchia kétszer: top-down csonkokkal, bottom-up meghajtókkal | saját példa | egységes SVG |
+| V&V a V-modellben | V alakú fázisok (követelményelemzés … modulimplementáció … rendszervalidáció), tesztterv-kapcsolatok, fázisonkénti V&V-technikák | `softeng07-p51.png` (SOFTENG 07, 51. dia) | egységes SVG |
+| Agilis tesztelési kvadránsok | 2×2 mátrix (üzleti/technológiai × fejlesztést irányító/terméket kritizáló), Q1–Q4 tesztjei | `softeng07-p53.png` (SOFTENG 07, 53. dia) | egységes SVG |
+| A teszttervezési technikák családfája | „Teszttervezési technikák” alatt öt ág: tapasztalat, specifikáció, struktúra, hibaalapú, valószínűségi | `softeng07-p45.png` (SOFTENG 07, 45. dia) | Mermaid |
+| Ekvivalenciaosztályok a csomagsúly számegyenesén | Számegyenes 0, 5, 10, 15 kg osztópontokkal, I1, V1–V3, I2? osztályokkal | `softeng08-p15.png` (SOFTENG 08, 15. dia) | egységes SVG |
+| Tipikus tesztadatok határértékeknél | Egy határ 3 tesztje, egy kétoldalú tartomány 5–7 tesztje nyilakkal a számegyenesen | `softeng08-p20.png` (SOFTENG 08, 20. dia) | egységes SVG |
+| A bejelentkezés zárolásának állapotgépe | K0, K1, K2, B, Z állapotok; rossz jelszó, jó jelszó, kilépés, feloldás átmenetek | saját példa | Mermaid |
+| A calc metódus vezérlési folyamgráfja | Hét csomópont (a=0 … return a), if-kerülő él és ciklus-visszaél | `gyak-teszt-p7.png` (Teszttervezési gyakorlat, 7. oldal) | Mermaid |
+| Ciklomatikus komplexitás egy ciklust és elágazást tartalmazó gráfon | while (a != b) és if (a > b) gráfja őrfeltételekkel, M = E − N + 2 buborék | `sz2024-p809.png` (Szoftech 2024 merged, 809. oldal) | egységes SVG |
+| 100%-os utasításlefedettség hiányzó üres ággal | k=0, [a>0]/[a<=0] döntés, k=1, m=1/k; a hamis él kiemelve | `softeng08-p31.png` (SOFTENG 08, 31. dia) | Mermaid |
+| 100%-os döntési lefedettség, mégis hiányzó feltételérték | safe(c) VAGY safe(b) döntés két éllel és kétsoros igazságtábla | `softeng08-p33.png` (SOFTENG 08, 33. dia) | egységes SVG |
+| A kölcsönzési szabály 12 élű vezérlési gráfja | Belépés, S1, D1–D3, S2–S5, kilépés; 10 csomópont, 12 él | saját példa (a régi oldal `szoftvertechnologia-coverage` ábrája) | Mermaid |
+| A vezérlésifolyam-alapú lefedettségi kritériumok hierarchiája | Tartalmazási nyilak: út → döntés; MCC → MC/DC → C/DC → döntés és feltétel; döntés → utasítás | saját példa | Mermaid |
+| Teszthelyettesítő a SUT függősége helyén | Setup–Exercise–Verify–Teardown, SUT, fixture, test double a DOC helyén | `softeng07-p41.png` (SOFTENG 07, 41. dia) | egységes SVG |
+| A TDD ciklusa | Teszt írása (piros) → kód írása (zöld) → refaktorálás körben | `softeng02-p33.png` (SOFTENG 02, 33. dia) | egységes SVG |
+| Tesztelési piramis és fagylalttölcsér antiminta | Fagylalttölcsér (sok kézi és GUI-teszt) és ideális piramis (széles egységteszt-alap) egymás mellett | `softeng07-p43.png` (SOFTENG 07, 43. dia) | egységes SVG |
 
 ## 08 Projekt-, minőség- és konfigurációmenedzsment (`menedzsment`)
 
 | Ábra helye (a Callout címe) | Mit mutat | Forrásábra | Javasolt technika |
 | --- | --- | --- | --- |
-| Ábra helye: a projektháromszög | Háromszög hatókör–idő–költség csúcsokkal, középen a minőség, kétirányú nyilak | saját példa | egységes SVG |
-| Ábra helye: munkalebontási struktúra egy webáruház-projektre | WBS-fa: Webáruház 1.0 → fázisok → munkacsomagok ráfordítással és felelőssel, mérföldkövek rombusszal | saját példa | Mermaid |
-| Ábra helye: a négy függőségtípus | FS, SS, FF, SF sávpárok a megfelelő nyílvégekkel és szabállyal | `sz2024-p757.png` (Szoftech 2024 merged, 757. old.) | egységes SVG |
-| Ábra helye: PERT-háló eseményekkel és tevékenységélekkel | 10–50 események, A–F címkézett élek hónapban, a B–C és A–D–F kritikus utak kiemelve | `sz2024-p759.png` (Szoftech 2024 merged, 759. old.) | Mermaid / egységes SVG |
-| Ábra helye: Gantt-diagram kritikus úttal és tartalékkal | Feladattábla + időtengely, piros kritikus sávok, kék nem kritikus sávok tartalékvonallal, Start/Finish rombusz | `sz2024-p758.png` (Szoftech 2024 merged, 758. old.), `sz2024-p756.png` (756. old.) | egységes SVG |
-| Ábra helye: a kockázatkezelés négylépéses ciklusa | Azonosítás → Elemzés → Tervezés → Figyelés ciklus, mindegyik alatt a kimenete | saját példa | Mermaid |
-| Ábra helye: kockázati mátrix | 5 × 4-es valószínűség–hatás rács zöldtől pirosig, a K1–K3 kockázatok elhelyezve | saját példa | egységes SVG |
-| Ábra helye: earned value görbék | Költség–idő diagram BCWS (PV), ACWP (AC), BCWP (EV) görbékkel, CV és SV jelöléssel | `sz2024-p761.png` (Szoftech 2024 merged, 761. old.); az EAC-változatok: `sz2024-p762.png`, `sz2024-p763.png`, `sz2024-p764.png` | egységes SVG |
-| Ábra helye: folyamatalapú minőség | Folyamat definiálása → termék fejlesztése → minőség értékelése → döntés: javítás vagy szabványosítás | saját példa (Sommerville-féle folyamatalapú minőség) | Mermaid |
-| Ábra helye: az ISO 9126 minőségi modell | Középen ISO 9126, körülötte hat fő jellemző aljellemzőkkel, + Compliance | `sz2024-p797.png` (Szoftech 2024 merged, 797. old.) | egységes SVG |
-| Ábra helye: a minőség költségének összetevői | Fa: megfelelőség (megelőzés, értékelés) és nemmegfelelőség (belső, külső hiba) költsége példákkal | saját példa | Mermaid |
-| Ábra helye: a változáskezelési folyamat | Változáskérés → érvényesség → hatáselemzés → CCB-döntés → megvalósítás → tesztelés → új baseline, elutasító ágakkal és szerepekkel | saját példa (Sommerville-féle változáskezelési folyamat) | Mermaid |
-| Ábra helye: revíziók és variánsok a verziógráfban | v0 → v1 → v2a/v2b elágazás → v3, revízió és variáns felirattal | `softeng03-p8.png` (SOFTENG 03, 8. dia) | Mermaid |
-| Ábra helye: centralizált és elosztott verziókezelő | Központi szerver vékony kliensekkel vs. egyenrangú, teljes történetű gépek | `softeng03-p10.png` (SOFTENG 03, 10. dia) | egységes SVG |
-| Ábra helye: elágazás és konfliktus | C1 → C2 → C3 és C2 → B1, a fájltartalmak, B1 és C3 konfliktusba fut | `softeng03-p12.png` (SOFTENG 03, 12. dia), `softeng03-p11.png` (11. dia) | Mermaid / egységes SVG |
-| Ábra helye: a Git helyi tárhelyének részei és a fájlállapotok | Munkakönyvtár, érkeztető terület, .git add/commit/checkout nyilakkal; untracked–unmodified–modified–staged átmenetek | `softeng03-p19.png` (SOFTENG 03, 19. dia), `softeng03-p20.png` (20. dia) | egységes SVG |
-| Ábra helye: branch és HEAD mint mutatók | Commitlánc, main és testing címke, HEAD a main-re mutat | `softeng03-p22.png` (SOFTENG 03, 22. dia) | Mermaid (gitGraph) / egységes SVG |
-| Ábra helye: merge és rebase eredménye | Kiindulás, merge utáni kétszülős M commit, rebase utáni lineáris lánc F1′, F2′ commitokkal | saját példa | Mermaid (gitGraph) |
-| Ábra helye: feature branch és release branch | Mainline-ból induló és visszatérő feature ágak; leágazó release branch fix commitokkal és taggel | `softeng03-p35.png` (SOFTENG 03, 35. dia), `softeng03-p37.png` (37. dia), `softeng03-p36.png` (36. dia, integráció gyakorisága) | Mermaid (gitGraph) |
-| Ábra helye: GitHub Flow, GitFlow és trunk-based development | Három sáv: GitHub Flow feature ág + PR + review + deploy; GitFlow main/hotfix/release/develop/feature; trunk-based egyetlen trunk és release ágak | `softeng03-p40.png` (SOFTENG 03, 40. dia, GitHub Flow), `softeng03-p41.png` (41. dia, trunk-based); GitFlow: saját példa | Mermaid (gitGraph) / egységes SVG |
-| Ábra helye: a fejlesztési munkafolyamat CI-jal | Fejlesztő → VCS → CI-kiszolgáló → review → rendszer- és E2E teszt → éles → felügyelet, visszacsatolással | `softeng02-p51.png` (SOFTENG 02, 51. dia), `softeng02-p40.png` (40. dia, CI-támogatás), `softeng02-p46.png` (46. dia, delivery pipeline) | egységes SVG |
+| A projektháromszög | Háromszög hatókör–idő–költség csúcsokkal, középen a minőség, kétirányú nyilak | saját példa | egységes SVG |
+| Munkalebontási struktúra egy webáruház-projektre | WBS-fa: Webáruház 1.0 → fázisok → munkacsomagok ráfordítással és felelőssel, mérföldkövek rombusszal | saját példa | Mermaid |
+| A négy függőségtípus | FS, SS, FF, SF sávpárok a megfelelő nyílvégekkel és szabállyal | `sz2024-p757.png` (Szoftech 2024 merged, 757. old.) | egységes SVG |
+| PERT-háló eseményekkel és tevékenységélekkel | 10–50 események, A–F címkézett élek hónapban, a B–C és A–D–F kritikus utak kiemelve | `sz2024-p759.png` (Szoftech 2024 merged, 759. old.) | Mermaid / egységes SVG |
+| Gantt-diagram kritikus úttal és tartalékkal | Feladattábla + időtengely, piros kritikus sávok, kék nem kritikus sávok tartalékvonallal, Start/Finish rombusz | `sz2024-p758.png` (Szoftech 2024 merged, 758. old.), `sz2024-p756.png` (756. old.) | egységes SVG |
+| A kockázatkezelés négylépéses ciklusa | Azonosítás → Elemzés → Tervezés → Figyelés ciklus, mindegyik alatt a kimenete | saját példa | Mermaid |
+| Kockázati mátrix | 5 × 4-es valószínűség–hatás rács zöldtől pirosig, a K1–K3 kockázatok elhelyezve | saját példa | egységes SVG |
+| Earned value görbék | Költség–idő diagram BCWS (PV), ACWP (AC), BCWP (EV) görbékkel, CV és SV jelöléssel | `sz2024-p761.png` (Szoftech 2024 merged, 761. old.); az EAC-változatok: `sz2024-p762.png`, `sz2024-p763.png`, `sz2024-p764.png` | egységes SVG |
+| Folyamatalapú minőség | Folyamat definiálása → termék fejlesztése → minőség értékelése → döntés: javítás vagy szabványosítás | saját példa (Sommerville-féle folyamatalapú minőség) | Mermaid |
+| Az ISO 9126 minőségi modell | Középen ISO 9126, körülötte hat fő jellemző aljellemzőkkel, + Compliance | `sz2024-p797.png` (Szoftech 2024 merged, 797. old.) | egységes SVG |
+| A minőség költségének összetevői | Fa: megfelelőség (megelőzés, értékelés) és nemmegfelelőség (belső, külső hiba) költsége példákkal | saját példa | Mermaid |
+| A változáskezelési folyamat | Változáskérés → érvényesség → hatáselemzés → CCB-döntés → megvalósítás → tesztelés → új baseline, elutasító ágakkal és szerepekkel | saját példa (Sommerville-féle változáskezelési folyamat) | Mermaid |
+| Revíziók és variánsok a verziógráfban | v0 → v1 → v2a/v2b elágazás → v3, revízió és variáns felirattal | `softeng03-p8.png` (SOFTENG 03, 8. dia) | Mermaid |
+| Centralizált és elosztott verziókezelő | Központi szerver vékony kliensekkel vs. egyenrangú, teljes történetű gépek | `softeng03-p10.png` (SOFTENG 03, 10. dia) | egységes SVG |
+| Elágazás és konfliktus | C1 → C2 → C3 és C2 → B1, a fájltartalmak, B1 és C3 konfliktusba fut | `softeng03-p12.png` (SOFTENG 03, 12. dia), `softeng03-p11.png` (11. dia) | Mermaid / egységes SVG |
+| A Git helyi tárhelyének részei és a fájlállapotok | Munkakönyvtár, érkeztető terület, .git add/commit/checkout nyilakkal; untracked–unmodified–modified–staged átmenetek | `softeng03-p19.png` (SOFTENG 03, 19. dia), `softeng03-p20.png` (20. dia) | egységes SVG |
+| Branch és HEAD mint mutatók | Commitlánc, main és testing címke, HEAD a main-re mutat | `softeng03-p22.png` (SOFTENG 03, 22. dia) | Mermaid (gitGraph) / egységes SVG |
+| Merge és rebase eredménye | Kiindulás, merge utáni kétszülős M commit, rebase utáni lineáris lánc F1′, F2′ commitokkal | saját példa | Mermaid (gitGraph) |
+| Feature branch és release branch | Mainline-ból induló és visszatérő feature ágak; leágazó release branch fix commitokkal és taggel | `softeng03-p35.png` (SOFTENG 03, 35. dia), `softeng03-p37.png` (37. dia), `softeng03-p36.png` (36. dia, integráció gyakorisága) | Mermaid (gitGraph) |
+| GitHub Flow, GitFlow és trunk-based development | Három sáv: GitHub Flow feature ág + PR + review + deploy; GitFlow main/hotfix/release/develop/feature; trunk-based egyetlen trunk és release ágak | `softeng03-p40.png` (SOFTENG 03, 40. dia, GitHub Flow), `softeng03-p41.png` (41. dia, trunk-based); GitFlow: saját példa | Mermaid (gitGraph) / egységes SVG |
+| A fejlesztési munkafolyamat CI-jal | Fejlesztő → VCS → CI-kiszolgáló → review → rendszer- és E2E teszt → éles → felügyelet, visszacsatolással | `softeng02-p51.png` (SOFTENG 02, 51. dia), `softeng02-p40.png` (40. dia, CI-támogatás), `softeng02-p46.png` (46. dia, delivery pipeline) | egységes SVG |
 
 ## 09 Folyamatfejlesztés és mérés (`folyamatfejlesztes`)
 

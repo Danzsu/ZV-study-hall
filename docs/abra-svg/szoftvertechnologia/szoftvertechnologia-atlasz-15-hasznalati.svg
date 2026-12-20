@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="360" viewBox="0 0 940 360">
+<defs><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker></defs>
+<rect width="940" height="360" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="150" y="24" width="766" height="312" rx="4" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="172" y="52" font-weight="700" font-size="18">Eszközkölcsönző</text>
+<circle cx="78" cy="102" r="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M78,116 V160 M52,130 H104 M78,160 L58,194 M78,160 L98,194" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="78" y="220" text-anchor="middle" font-weight="700" font-size="17">Hallgató</text>
+<line x1="104" y1="130" x2="201" y2="136" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="330" cy="136" rx="130" ry="68" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="106" text-anchor="middle" font-weight="700" font-size="20">Foglalás</text>
+<line x1="204" y1="120" x2="456" y2="120" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="146" text-anchor="middle" font-weight="700" font-size="15">extension points:</text>
+<text x="330" y="168" text-anchor="middle" font-size="16">visszaigazolás</text>
+<ellipse cx="740" cy="104" rx="140" ry="38" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="740" y="110" text-anchor="middle" font-size="18">Jogosultság-ellenőrzés</text>
+<ellipse cx="740" cy="252" rx="130" ry="38" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="740" y="258" text-anchor="middle" font-size="18">Bizonylat nyomtatása</text>
+<line x1="459" y1="120" x2="600" y2="106" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#o)"/>
+<text x="528" y="98" text-anchor="middle" font-size="16" fill="#1D6365">«include»</text>
+<line x1="610" y1="250" x2="442" y2="172" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" fill="none" marker-end="url(#o)"/>
+<text x="566" y="200" text-anchor="middle" font-size="16" fill="#1D6365">«extend»</text>
+<path d="M236,262 H512 L526,276 V324 H236 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M512,262 V276 H526" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="466" y1="262" x2="526.0" y2="211.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="248" y="287" font-size="15">Condition: {a hallgató kéri}</text>
+<text x="248" y="310" font-size="15">Extension point: visszaigazolás</text>
+</g></svg>

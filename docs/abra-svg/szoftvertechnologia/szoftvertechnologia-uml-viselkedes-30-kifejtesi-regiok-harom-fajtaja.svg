@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="236" viewBox="0 0 940 236">
+<rect width="940" height="236" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<rect x="30" y="48" width="270" height="150" rx="18" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="60" y="38" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="82" y1="38" x2="82" y2="58" stroke="#1F3146" stroke-width="2"/>
+<line x1="104" y1="38" x2="104" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="204" y="38" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="226" y1="38" x2="226" y2="58" stroke="#1F3146" stroke-width="2"/>
+<line x1="248" y1="38" x2="248" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="132" y="188" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="154" y1="188" x2="154" y2="208" stroke="#1F3146" stroke-width="2"/>
+<line x1="176" y1="188" x2="176" y2="208" stroke="#1F3146" stroke-width="2"/>
+<text x="50" y="88" font-weight="700">«parallel»</text>
+<rect x="335" y="48" width="270" height="150" rx="18" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="365" y="38" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="387" y1="38" x2="387" y2="58" stroke="#1F3146" stroke-width="2"/>
+<line x1="409" y1="38" x2="409" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="509" y="38" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="531" y1="38" x2="531" y2="58" stroke="#1F3146" stroke-width="2"/>
+<line x1="553" y1="38" x2="553" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="437" y="188" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="459" y1="188" x2="459" y2="208" stroke="#1F3146" stroke-width="2"/>
+<line x1="481" y1="188" x2="481" y2="208" stroke="#1F3146" stroke-width="2"/>
+<text x="355" y="88" font-weight="700">«stream»</text>
+<rect x="640" y="48" width="270" height="150" rx="18" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="670" y="38" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="692" y1="38" x2="692" y2="58" stroke="#1F3146" stroke-width="2"/>
+<line x1="714" y1="38" x2="714" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="814" y="38" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="836" y1="38" x2="836" y2="58" stroke="#1F3146" stroke-width="2"/>
+<line x1="858" y1="38" x2="858" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="742" y="188" width="66" height="20" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="764" y1="188" x2="764" y2="208" stroke="#1F3146" stroke-width="2"/>
+<line x1="786" y1="188" x2="786" y2="208" stroke="#1F3146" stroke-width="2"/>
+<text x="660" y="88" font-weight="700">«iterative»</text>
+</g>
+</svg>

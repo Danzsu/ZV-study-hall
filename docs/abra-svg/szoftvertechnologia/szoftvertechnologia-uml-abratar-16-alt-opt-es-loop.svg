@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="or" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B23B3B" stroke-width="2"/></marker>
+</defs>
+<rect width="960" height="640" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="250" y="24" width="160" height="46" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="54" text-anchor="middle" font-size="18">: Client</text>
+<line x1="330" y1="70" x2="330" y2="616" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="550" y="24" width="160" height="46" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="630" y="54" text-anchor="middle" font-size="18">: Server</text>
+<line x1="630" y1="70" x2="630" y2="616" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<rect x="190" y="96" width="550" height="210" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M190,124 H234 L244,114 V96" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="200" y="115" font-size="16">alt</text>
+<text x="480.0" y="122" text-anchor="middle" font-size="17">[operation pending]</text>
+<text x="480.0" y="152" text-anchor="middle" font-size="17">request(data)</text>
+<line x1="330" y1="162" x2="629" y2="162" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="630" y1="196" x2="331" y2="196" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<path d="M190,218 H740" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="12 7"/>
+<text x="480.0" y="244" text-anchor="middle" font-size="17">[else]</text>
+<text x="480.0" y="274" text-anchor="middle" font-size="17">close</text>
+<line x1="330" y1="284" x2="629" y2="284" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<rect x="190" y="334" width="550" height="122" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M190,362 H278 L288,352 V334" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="200" y="353" font-size="16">loop(1,3)</text>
+<text x="480.0" y="360" text-anchor="middle" font-size="17">[timeout]</text>
+<text x="480.0" y="398" text-anchor="middle" font-size="17">request(data)</text>
+<line x1="330" y1="408" x2="629" y2="408" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="630" y1="436" x2="331" y2="436" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<rect x="190" y="484" width="550" height="106" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M190,512 H234 L244,502 V484" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="200" y="503" font-size="16">opt</text>
+<text x="480.0" y="510" text-anchor="middle" font-size="17">[keepAlive]</text>
+<text x="480.0" y="548" text-anchor="middle" font-size="17">ping</text>
+<line x1="330" y1="558" x2="629" y2="558" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="28" y="116" font-size="15" fill="#1D6365">Operátor fajtája</text>
+<line x1="150" y1="114" x2="194" y2="111" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="28" y="214" font-size="15" fill="#1D6365">Operandusok</text>
+<line x1="124" y1="204" x2="188" y2="160" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<line x1="124" y1="222" x2="188" y2="262" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="28" y="352" font-size="15" fill="#1D6365">Ciklus korlátja:</text>
+<text x="28" y="372" font-size="15" fill="#1D6365">min. 1, max. 3</text>
+<text x="772" y="126" font-size="15" fill="#1D6365">Őrfeltétel</text>
+<line x1="768" y1="121" x2="564.0" y2="117" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="772" y="214" font-size="15" fill="#1D6365">Operandus-</text>
+<line x1="768" y1="218" x2="744" y2="218" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+<text x="772" y="232" font-size="15" fill="#1D6365">elválasztó</text>
+<text x="772" y="272" font-size="15" fill="#1D6365">Combined</text>
+<text x="772" y="290" font-size="15" fill="#1D6365">Fragment</text>
+<line x1="768" y1="278" x2="744" y2="278" stroke="#1D6365" stroke-width="1.5" marker-end="url(#t)"/>
+</g>
+</svg>

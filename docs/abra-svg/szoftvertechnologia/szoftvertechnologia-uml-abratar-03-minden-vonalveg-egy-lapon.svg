@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="794" viewBox="0 0 1100 794">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="794" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<text x="406" y="46" font-size="16" font-weight="700">Kapcsolat</text>
+<text x="618" y="46" font-size="16" font-weight="700">Vonal és végjel</text>
+<text x="846" y="46" font-size="16" font-weight="700">Honnan → hová</text>
+<text x="209" y="46" font-size="16" text-anchor="middle" font-weight="700">Rajz</text>
+<line x1="32" y1="58" x2="1076" y2="58" stroke="#1F3146" stroke-width="2"/>
+<rect x="32" y="66" width="1044" height="28" rx="4" fill="#F3F5FA" stroke="#F3F5FA" stroke-width="1"/>
+<text x="42" y="86" font-size="16" font-weight="700" fill="#1D6365">Osztály- és komponensdiagram</text>
+<rect x="32" y="108" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="129" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="108" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="129" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="123" x2="326" y2="123" stroke="#1F3146" stroke-width="2"/>
+<text x="406" y="129" font-size="16" font-weight="700">Asszociáció</text>
+<text x="618" y="129" font-size="15">folytonos, végjel nélkül</text>
+<text x="846" y="129" font-size="15">nincs iránya</text>
+<line x1="32" y1="146" x2="1076" y2="146" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="154" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="175" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="154" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="175" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="169" x2="326" y2="169" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="406" y="175" font-size="16" font-weight="700">Navigálható asszociáció</text>
+<text x="618" y="175" font-size="15">folytonos, nyitott nyíl B-n</text>
+<text x="846" y="175" font-size="15">A → B: A eléri B-t</text>
+<line x1="32" y1="192" x2="1076" y2="192" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="200" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="221" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="200" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="221" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="215" x2="326" y2="215" stroke="#1F3146" stroke-width="2" marker-start="url(#dh)"/>
+<text x="406" y="221" font-size="16" font-weight="700">Megosztott aggregáció</text>
+<text x="618" y="221" font-size="15">folytonos, üres rombusz A-n</text>
+<text x="846" y="221" font-size="15">rész (B) → egész (A)</text>
+<line x1="32" y1="238" x2="1076" y2="238" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="246" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="267" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="246" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="267" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="261" x2="326" y2="261" stroke="#1F3146" stroke-width="2" marker-start="url(#df)"/>
+<text x="406" y="267" font-size="16" font-weight="700">Kompozíció</text>
+<text x="618" y="267" font-size="15">folytonos, teli rombusz A-n</text>
+<text x="846" y="267" font-size="15">rész (B) → egész (A)</text>
+<line x1="32" y1="284" x2="1076" y2="284" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="292" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="313" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="292" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="313" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="307" x2="326" y2="307" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<text x="406" y="313" font-size="16" font-weight="700">Általánosítás</text>
+<text x="618" y="313" font-size="15">folytonos, üres háromszög B-n</text>
+<text x="846" y="313" font-size="15">speciális A → általános B</text>
+<line x1="32" y1="330" x2="1076" y2="330" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="338" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="359" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="338" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="359" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="353" x2="326" y2="353" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<text x="406" y="359" font-size="16" font-weight="700">Interfészrealizáció</text>
+<text x="618" y="359" font-size="15">szaggatott, üres háromszög B-n</text>
+<text x="846" y="359" font-size="15">megvalósító A → interfész B</text>
+<line x1="32" y1="376" x2="1076" y2="376" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="384" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="405" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="384" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="405" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="399" x2="326" y2="399" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="209" y="391" font-size="14" text-anchor="middle">«use»</text>
+<text x="406" y="405" font-size="16" font-weight="700">Függőség («use»)</text>
+<text x="618" y="405" font-size="15">szaggatott, nyitott nyíl B-n</text>
+<text x="846" y="405" font-size="15">kliens A → szállító B</text>
+<line x1="32" y1="422" x2="1076" y2="422" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="424" width="1044" height="28" rx="4" fill="#F3F5FA" stroke="#F3F5FA" stroke-width="1"/>
+<text x="42" y="444" font-size="16" font-weight="700" fill="#1D6365">Használatieset-diagram</text>
+<g transform="translate(62.0,463) scale(0.58)"><circle cx="0" cy="9" r="9" fill="#fff" stroke="#1F3146" stroke-width="3"/><path d="M0,18 V42 M-17,27 H17 M-15,62 L0,42 L15,62" fill="none" stroke="#1F3146" stroke-width="3"/></g>
+<text x="82" y="487" font-size="15" font-weight="700">A</text>
+<ellipse cx="356" cy="481" rx="34" ry="16" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="486.25" font-size="15" text-anchor="middle" font-weight="700">B</text>
+<line x1="98" y1="481" x2="322" y2="481" stroke="#1F3146" stroke-width="2"/>
+<text x="406" y="487" font-size="16" font-weight="700">Szereplő–eset asszociáció</text>
+<text x="618" y="487" font-size="15">folytonos, végjel nélkül</text>
+<text x="846" y="487" font-size="15">nincs iránya</text>
+<line x1="32" y1="504" x2="1076" y2="504" stroke="#C9D3DE" stroke-width="1"/>
+<ellipse cx="62" cy="527" rx="34" ry="16" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="532.25" font-size="15" text-anchor="middle" font-weight="700">A</text>
+<ellipse cx="356" cy="527" rx="34" ry="16" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="532.25" font-size="15" text-anchor="middle" font-weight="700">B</text>
+<line x1="96" y1="527" x2="322" y2="527" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="209" y="519" font-size="14" text-anchor="middle">«include»</text>
+<text x="406" y="533" font-size="16" font-weight="700">«include»</text>
+<text x="618" y="533" font-size="15">szaggatott, nyitott nyíl B-n</text>
+<text x="846" y="533" font-size="15">alapeset A → beillesztett B</text>
+<line x1="32" y1="550" x2="1076" y2="550" stroke="#C9D3DE" stroke-width="1"/>
+<ellipse cx="62" cy="573" rx="34" ry="16" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="578.25" font-size="15" text-anchor="middle" font-weight="700">A</text>
+<ellipse cx="356" cy="573" rx="34" ry="16" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="578.25" font-size="15" text-anchor="middle" font-weight="700">B</text>
+<line x1="96" y1="573" x2="322" y2="573" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="209" y="565" font-size="14" text-anchor="middle">«extend»</text>
+<text x="406" y="579" font-size="16" font-weight="700">«extend»</text>
+<text x="618" y="579" font-size="15">szaggatott, nyitott nyíl B-n</text>
+<text x="846" y="579" font-size="15">kiterjesztő A → alapeset B</text>
+<line x1="32" y1="596" x2="1076" y2="596" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="598" width="1044" height="28" rx="4" fill="#F3F5FA" stroke="#F3F5FA" stroke-width="1"/>
+<text x="42" y="618" font-size="16" font-weight="700" fill="#1D6365">Interakciós diagramok</text>
+<rect x="32" y="640" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="661" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="640" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="661" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="655" x2="326" y2="655" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="209" y="647" font-size="14" text-anchor="middle">művelet()</text>
+<text x="406" y="661" font-size="16" font-weight="700">Szinkron üzenet</text>
+<text x="618" y="661" font-size="15">folytonos, teli nyílhegy</text>
+<text x="846" y="661" font-size="15">küldő A → fogadó B</text>
+<line x1="32" y1="678" x2="1076" y2="678" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="686" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="707" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="686" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="707" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="701" x2="326" y2="701" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="209" y="693" font-size="14" text-anchor="middle">jel</text>
+<text x="406" y="707" font-size="16" font-weight="700">Aszinkron üzenet</text>
+<text x="618" y="707" font-size="15">folytonos, nyitott nyílhegy</text>
+<text x="846" y="707" font-size="15">küldő A → fogadó B</text>
+<line x1="32" y1="724" x2="1076" y2="724" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="32" y="732" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="62" y="753" font-size="16" text-anchor="middle" font-weight="700">A</text>
+<rect x="326" y="732" width="60" height="30" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="356" y="753" font-size="16" text-anchor="middle" font-weight="700">B</text>
+<line x1="92" y1="747" x2="326" y2="747" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-start="url(#o)"/>
+<text x="209" y="739" font-size="14" text-anchor="middle">eredmény</text>
+<text x="406" y="753" font-size="16" font-weight="700">Válaszüzenet</text>
+<text x="618" y="753" font-size="15">szaggatott, nyitott nyílhegy</text>
+<text x="846" y="753" font-size="15">hívott B → hívó A</text>
+<line x1="32" y1="770" x2="1076" y2="770" stroke="#C9D3DE" stroke-width="1"/>
+</g>
+</svg>

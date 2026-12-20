@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="790" viewBox="0 0 1100 790">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="790" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<!-- SZEKVENCIANÉZET -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="120" y1="76" x2="120" y2="496" stroke-dasharray="7 5"/>
+<line x1="380" y1="76" x2="380" y2="496" stroke-dasharray="7 5"/>
+<line x1="680" y1="76" x2="680" y2="496" stroke-dasharray="7 5"/>
+<line x1="940" y1="76" x2="940" y2="496" stroke-dasharray="7 5"/>
+<rect x="50" y="30" width="140" height="46" rx="4" fill="#EDF6F6"/>
+<rect x="300" y="30" width="160" height="46" rx="4" fill="#EDF6F6"/>
+<rect x="584" y="30" width="192" height="46" rx="4" fill="#EDF6F6"/>
+<rect x="870" y="30" width="140" height="46" rx="4" fill="#EDF6F6"/>
+<!-- alt kombinált fragmentum -->
+<rect x="60" y="236" width="960" height="216" fill="none"/>
+<path d="M60,264 H104 L116,252 V236" fill="#fff"/>
+<line x1="60" y1="384" x2="1020" y2="384" stroke-dasharray="7 5"/>
+<!-- aktivációk -->
+<rect x="113" y="120" width="14" height="356" fill="#FFF3D9"/>
+<rect x="373" y="130" width="14" height="334" fill="#FFF3D9"/>
+<rect x="673" y="170" width="14" height="38" fill="#FFF3D9"/>
+<rect x="933" y="290" width="14" height="38" fill="#FFF3D9"/>
+</g>
+<g text-anchor="middle"><text x="120" y="59">: Kliens</text><text x="380" y="59">: Szolgáltatás</text><text x="680" y="59">: Szabályellenőrző</text><text x="940" y="59">: Tároló</text></g>
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)">
+<line x1="127" y1="130" x2="373" y2="130"/>
+<line x1="387" y1="170" x2="673" y2="170"/>
+<line x1="387" y1="290" x2="933" y2="290"/>
+</g>
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)">
+<line x1="673" y1="206" x2="387" y2="206"/>
+<line x1="933" y1="326" x2="387" y2="326"/>
+<line x1="373" y1="362" x2="127" y2="362"/>
+<line x1="373" y1="434" x2="127" y2="434"/>
+</g>
+<g text-anchor="middle">
+<text x="250" y="120">foglal</text>
+<text x="530" y="160">ellenőriz</text>
+<text x="530" y="198">eredmény</text>
+<text x="530" y="280">atomiMentés</text>
+<text x="530" y="318">foglalásazonosító</text>
+<text x="250" y="354">foglalásazonosító</text>
+<text x="250" y="426">elutasítás</text>
+</g>
+<text x="82" y="257" text-anchor="middle" font-weight="700" font-size="16">alt</text>
+<g font-size="16"><text x="396" y="256">[szabály rendben]</text><text x="396" y="406">[szabályhiba]</text></g>
+<line x1="24" y1="520" x2="1076" y2="520" stroke="#C9D3DE" stroke-width="2"/>
+<!-- KOMMUNIKÁCIÓS NÉZET (sikeres út) -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="210" y1="663" x2="400" y2="663"/>
+<line x1="570" y1="650" x2="760" y2="584"/>
+<line x1="570" y1="676" x2="790" y2="740"/>
+<rect x="60" y="640" width="150" height="46" rx="4" fill="#EDF6F6"/>
+<rect x="400" y="640" width="170" height="46" rx="4" fill="#EDF6F6"/>
+<rect x="760" y="560" width="200" height="46" rx="4" fill="#EDF6F6"/>
+<rect x="790" y="720" width="140" height="46" rx="4" fill="#EDF6F6"/>
+</g>
+<g text-anchor="middle"><text x="135" y="669">: Kliens</text><text x="485" y="669">: Szolgáltatás</text><text x="860" y="589">: Szabályellenőrző</text><text x="860" y="749">: Tároló</text></g>
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)">
+<line x1="262" y1="646" x2="342" y2="646"/>
+<line x1="631" y1="610" x2="687" y2="590"/>
+<line x1="646" y1="716" x2="704" y2="734"/>
+</g>
+<text x="302" y="634" text-anchor="middle">1: foglal</text>
+<text x="626" y="598" text-anchor="end">1.1: ellenőriz</text>
+<text x="652" y="752" text-anchor="end">1.2: atomiMentés</text>
+<text x="24" y="550" font-size="15" fill="#1D6365" font-weight="700">kommunikációs nézet (sikeres út)</text>
+</g>
+</svg>

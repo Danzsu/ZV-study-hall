@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="276" viewBox="0 0 1100 276">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1100" height="276" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="26" y="24" width="158" height="72" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="105.0" y="55.2" text-anchor="middle" font-size="15" font-weight="700">Követelmény-</text>
+<text x="105.0" y="75.2" text-anchor="middle" font-size="15" font-weight="700">specifikáció</text>
+<path d="M184,60 H202" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="204" y="24" width="158" height="72" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="283.0" y="55.2" text-anchor="middle" font-size="15" font-weight="700">Komponens-</text>
+<text x="283.0" y="75.2" text-anchor="middle" font-size="15" font-weight="700">elemzés</text>
+<path d="M362,60 H380" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="382" y="24" width="158" height="72" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="461.0" y="55.2" text-anchor="middle" font-size="15" font-weight="700">Követelmények</text>
+<text x="461.0" y="75.2" text-anchor="middle" font-size="15" font-weight="700">módosítása</text>
+<path d="M540,60 H558" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="560" y="24" width="158" height="72" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="639.0" y="55.2" text-anchor="middle" font-size="15" font-weight="700">Rendszertervezés</text>
+<text x="639.0" y="75.2" text-anchor="middle" font-size="15" font-weight="700">újrafelhasználással</text>
+<path d="M718,60 H736" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="738" y="24" width="158" height="72" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="817.0" y="55.2" text-anchor="middle" font-size="15" font-weight="700">Fejlesztés és</text>
+<text x="817.0" y="75.2" text-anchor="middle" font-size="15" font-weight="700">integráció</text>
+<path d="M896,60 H914" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="916" y="24" width="158" height="72" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="995.0" y="55.2" text-anchor="middle" font-size="15" font-weight="700">Rendszer-</text>
+<text x="995.0" y="75.2" text-anchor="middle" font-size="15" font-weight="700">validáció</text>
+<path d="M211.0,162 V236 A72,14 0 0 0 355.0,236 V162" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="283.0" cy="162" rx="72" ry="14" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="283.0" y="212" text-anchor="middle" font-size="16" font-weight="700">Komponenstár</text>
+<path d="M283.0,146 V98" fill="none" stroke="#1F3146" stroke-width="2" stroke-linejoin="round" marker-end="url(#a)"/>
+</g>
+</svg>

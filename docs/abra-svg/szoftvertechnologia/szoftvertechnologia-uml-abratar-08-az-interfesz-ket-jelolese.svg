@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="440" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="40" y="84" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="109.76" font-size="18" text-anchor="middle" font-weight="700">Navigátor</text>
+<rect x="400" y="40" width="200" height="136" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="63.3" font-size="15" text-anchor="middle">«interface»</text>
+<text x="500" y="85.76" font-size="18" text-anchor="middle" font-weight="700">ISensor</text>
+<line x1="400" y1="100" x2="600" y2="100" stroke="#1F3146" stroke-width="2"/>
+<line x1="400" y1="118" x2="600" y2="118" stroke="#1F3146" stroke-width="2"/>
+<text x="410" y="140" font-size="16">+ activate()</text>
+<text x="410" y="162" font-size="16">+ read()</text>
+<rect x="800" y="84" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="880" y="109.76" font-size="18" text-anchor="middle" font-weight="700">Radar</text>
+<line x1="200" y1="104" x2="400" y2="104" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="300" y="94" font-size="15" text-anchor="middle">«use»</text>
+<text x="300" y="130" font-size="14" text-anchor="middle" fill="#1D6365">használati függőség</text>
+<text x="300" y="148" font-size="14" text-anchor="middle" fill="#1D6365">(Navigátor → ISensor)</text>
+<line x1="800" y1="104" x2="600" y2="104" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<text x="700" y="130" font-size="14" text-anchor="middle" fill="#1D6365">interfészrealizáció</text>
+<text x="700" y="148" font-size="14" text-anchor="middle" fill="#1D6365">(Radar → ISensor)</text>
+<line x1="24" y1="214" x2="976" y2="214" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="40" y="250" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="275.76" font-size="18" text-anchor="middle" font-weight="700">Radar</text>
+<line x1="200" y1="270" x2="289" y2="270" stroke="#1F3146" stroke-width="2"/>
+<circle cx="300" cy="270" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="300" y="302" font-size="15" text-anchor="middle" font-weight="700">ISensor</text>
+<text x="326" y="275" font-size="14" fill="#1D6365">biztosított interfész (nyalóka)</text>
+<rect x="40" y="362" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="387.76" font-size="18" text-anchor="middle" font-weight="700">Navigátor</text>
+<line x1="200" y1="382" x2="283" y2="382" stroke="#1F3146" stroke-width="2"/>
+<path d="M300,365 A17,17 0 0 0 300,399" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="300" y="420" font-size="15" text-anchor="middle" font-weight="700">ISensor</text>
+<text x="326" y="387" font-size="14" fill="#1D6365">elvárt interfész (foglalat)</text>
+<rect x="560" y="312" width="150" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="635" y="337.76" font-size="18" text-anchor="middle" font-weight="700">Navigátor</text>
+<line x1="710" y1="332" x2="783" y2="332" stroke="#1F3146" stroke-width="2"/>
+<path d="M800,315 A17,17 0 0 0 800,349" fill="none" stroke="#1F3146" stroke-width="2"/>
+<circle cx="800" cy="332" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="811" y1="332" x2="856" y2="332" stroke="#1F3146" stroke-width="2"/>
+<rect x="856" y="312" width="120" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="916" y="337.76" font-size="18" text-anchor="middle" font-weight="700">Radar</text>
+<text x="800" y="304" font-size="15" text-anchor="middle" font-weight="700">ISensor</text>
+<text x="768" y="384" font-size="14" text-anchor="middle" fill="#1D6365">összeillesztve (assembly)</text>
+</g>
+</svg>

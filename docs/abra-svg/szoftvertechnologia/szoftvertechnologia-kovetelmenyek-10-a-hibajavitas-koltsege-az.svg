@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="416" viewBox="0 0 920 416">
+<rect width="920" height="416" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M110,28 V340 H870" fill="none" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M110,317 C350,318 560,290 700,240 C784,210 850,120 853,40" fill="none" stroke="#1D6365" stroke-width="3"/>
+<g text-anchor="middle" font-size="17">
+<text x="145" y="366">Concept</text>
+<text x="257" y="366">Design</text>
+<text x="369" y="366">Development</text>
+<text x="481" y="366">Testing</text>
+<text x="593" y="366">Commit</text>
+<text x="704" y="366">Integration</text>
+<text x="816" y="366">Production</text>
+</g>
+<g text-anchor="middle" font-size="15">
+<text x="145" y="388">(koncepció)</text>
+<text x="257" y="388">(tervezés)</text>
+<text x="369" y="388">(fejlesztés)</text>
+<text x="481" y="388">(tesztelés)</text>
+<text x="593" y="388">(commit)</text>
+<text x="704" y="388">(integráció)</text>
+<text x="816" y="388">(éles üzem)</text>
+</g>
+<text transform="translate(62 185) rotate(-90)" text-anchor="middle" font-size="18">Defect Cost</text>
+<text transform="translate(86 185) rotate(-90)" text-anchor="middle" font-size="15">(hibajavítás költsége)</text>
+</g>
+</svg>

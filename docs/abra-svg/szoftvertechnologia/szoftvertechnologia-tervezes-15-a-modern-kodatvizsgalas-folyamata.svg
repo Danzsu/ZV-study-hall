@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="728" height="806" viewBox="0 0 728 806">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker></defs>
+<rect width="728" height="806" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="170" y="44" width="530" height="566" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="200" y="30" width="470" height="30" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="435" y="51" font-size="16" font-weight="700" text-anchor="middle">Modern Code Review</text>
+<rect x="190" y="76" width="490" height="256" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="435" y="100" font-size="16" font-weight="700" text-anchor="middle">Review Planning and Setup</text>
+<rect x="190" y="346" width="490" height="250" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="435" y="370" font-size="16" font-weight="700" text-anchor="middle">Code Review</text>
+<circle cx="272" cy="132" r="15" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="272" y="138" font-size="16" font-weight="700" text-anchor="middle">1</text>
+<text x="272" y="170" font-size="15" font-weight="700" text-anchor="middle">Preparation</text>
+<circle cx="272" cy="226" r="20" fill="#1F3146"/><circle cx="272" cy="216" r="3" fill="#fff"/><rect x="269" y="222" width="6" height="16" fill="#fff"/>
+<text x="272" y="276" font-size="14" text-anchor="middle">Description of</text>
+<text x="272" y="293" font-size="14" text-anchor="middle">changed code</text>
+<circle cx="435" cy="132" r="15" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="435" y="138" font-size="16" font-weight="700" text-anchor="middle">2</text>
+<text x="435" y="170" font-size="15" font-weight="700" text-anchor="middle">Reviewer</text>
+<text x="435" y="188" font-size="15" font-weight="700" text-anchor="middle">Selection</text>
+<circle cx="417" cy="217" r="7" fill="#1F3146"/><path d="M405,238 C405,224 429,224 429,238 Z" fill="#1F3146"/>
+<circle cx="428" cy="236" r="7" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<path d="M424,236 L427,239 L432,233" fill="none" stroke="#1D6365" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="453" cy="217" r="7" fill="#1F3146"/><path d="M441,238 C441,224 465,224 465,238 Z" fill="#1F3146"/>
+<circle cx="464" cy="236" r="7" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<path d="M460,236 L463,239 L468,233" fill="none" stroke="#1D6365" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="435" y="276" font-size="14" text-anchor="middle">Selection of</text>
+<text x="435" y="293" font-size="14" text-anchor="middle">candidate</text>
+<text x="435" y="310" font-size="14" text-anchor="middle">reviewers</text>
+<circle cx="598" cy="132" r="15" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="598" y="138" font-size="16" font-weight="700" text-anchor="middle">3</text>
+<text x="598" y="170" font-size="15" font-weight="700" text-anchor="middle">Reviewer</text>
+<text x="598" y="188" font-size="15" font-weight="700" text-anchor="middle">Notification</text>
+<circle cx="584" cy="213" r="7" fill="#1F3146"/><path d="M572,234 C572,220 596,220 596,234 Z" fill="#1F3146"/>
+<circle cx="598" cy="209" r="7" fill="#1D6365"/><path d="M586,230 C586,216 610,216 610,230 Z" fill="#1D6365"/>
+<rect x="596" y="226" width="30" height="20" fill="#fff" stroke="#1F3146" stroke-width="1.8"/><path d="M596,226 L611,237 L626,226" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<text x="598" y="276" font-size="14" text-anchor="middle">Invitation of</text>
+<text x="598" y="293" font-size="14" text-anchor="middle">selected reviewers</text>
+<circle cx="272" cy="400" r="15" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="272" y="406" font-size="16" font-weight="700" text-anchor="middle">4</text>
+<text x="272" y="438" font-size="15" font-weight="700" text-anchor="middle">Code</text>
+<text x="272" y="456" font-size="15" font-weight="700" text-anchor="middle">Checking</text>
+<path d="M270,476 H288 L296,484 V508 H270 Z" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="283.0" y="497.0" font-size="14" text-anchor="middle">{ }</text>
+<circle cx="258" cy="492" r="13" fill="#F3F5FA" stroke="#1F3146" stroke-width="2.4"/><line x1="249" y1="501" x2="238" y2="512" stroke="#1F3146" stroke-width="4" stroke-linecap="round"/>
+<text x="272" y="544" font-size="14" text-anchor="middle">Manual checking</text>
+<circle cx="435" cy="400" r="15" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="435" y="406" font-size="16" font-weight="700" text-anchor="middle">5</text>
+<text x="435" y="438" font-size="15" font-weight="700" text-anchor="middle">Reviewer</text>
+<text x="435" y="456" font-size="15" font-weight="700" text-anchor="middle">Interaction</text>
+<path d="M422,480 H440 L448,488 V512 H422 Z" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="435.0" y="501.0" font-size="14" text-anchor="middle">{ }</text>
+<path d="M393,476 H415 V490 H401 L397,495 V490 H393 Z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="round"/><line x1="397" y1="481" x2="411" y2="481" stroke="#1F3146" stroke-width="1.2"/><line x1="397" y1="485" x2="409" y2="485" stroke="#1F3146" stroke-width="1.2"/>
+<path d="M453,468 H475 V482 H461 L457,487 V482 H453 Z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="round"/><line x1="457" y1="473" x2="471" y2="473" stroke="#1F3146" stroke-width="1.2"/><line x1="457" y1="477" x2="469" y2="477" stroke="#1F3146" stroke-width="1.2"/>
+<path d="M455,496 H477 V510 H463 L459,515 V510 H455 Z" fill="#fff" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="round"/><line x1="459" y1="501" x2="473" y2="501" stroke="#1F3146" stroke-width="1.2"/><line x1="459" y1="505" x2="471" y2="505" stroke="#1F3146" stroke-width="1.2"/>
+<text x="435" y="544" font-size="14" text-anchor="middle">Reviewers provide</text>
+<text x="435" y="561" font-size="14" text-anchor="middle">feedback and</text>
+<text x="435" y="578" font-size="14" text-anchor="middle">discuss the changes</text>
+<circle cx="598" cy="400" r="15" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="598" y="406" font-size="16" font-weight="700" text-anchor="middle">6</text>
+<text x="598" y="438" font-size="15" font-weight="700" text-anchor="middle">Review</text>
+<text x="598" y="456" font-size="15" font-weight="700" text-anchor="middle">Decision</text>
+<path d="M556,478 H574 L582,486 V510 H556 Z" fill="#fff" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="569.0" y="499.0" font-size="14" text-anchor="middle">{ }</text>
+<circle cx="594" cy="494" r="8" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<path d="M590,494 L593,497 L598,491" fill="none" stroke="#1D6365" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="613" cy="494" r="8" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<path d="M609.5,490.5 L616.5,497.5 M616.5,490.5 L609.5,497.5" stroke="#B23B3B" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="632" cy="494" r="8" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<path d="M636,493 A4.5,4.5 0 1 1 633,489.5" fill="none" stroke="#1D6365" stroke-width="2" stroke-linecap="round"/><path d="M632,487 L635,489.5 L632,492" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="598" y="544" font-size="14" text-anchor="middle">Reviewers accept,</text>
+<text x="598" y="561" font-size="14" text-anchor="middle">reject, or request</text>
+<text x="598" y="578" font-size="14" text-anchor="middle">rework</text>
+<circle cx="80" cy="130" r="54" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="80" y="126" font-size="16" font-weight="700" text-anchor="middle">Changed</text>
+<text x="80" y="146" font-size="16" font-weight="700" text-anchor="middle">code</text>
+<line x1="134" y1="130" x2="168" y2="130" stroke="#1F3146" stroke-width="3" marker-end="url(#a)"/>
+<line x1="598" y1="610" x2="598" y2="646" stroke="#1F3146" stroke-width="3" marker-end="url(#a)"/>
+<rect x="230" y="650" width="150" height="76" fill="#fff" stroke="#1F3146" stroke-width="2"/><line x1="230" y1="678" x2="380" y2="678" stroke="#1F3146" stroke-width="2"/>
+<text x="296" y="670" font-size="15" font-weight="700" text-anchor="middle">Rework</text>
+<circle cx="356" cy="664" r="8" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<path d="M360,663 A4.5,4.5 0 1 1 357,659.5" fill="none" stroke="#1D6365" stroke-width="2" stroke-linecap="round"/><path d="M356,657 L359,659.5 L356,662" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="305" y="698" font-size="14" text-anchor="middle">Adjust the</text>
+<text x="305" y="715" font-size="14" text-anchor="middle">changed code</text>
+<rect x="390" y="650" width="150" height="76" fill="#fff" stroke="#1F3146" stroke-width="2"/><line x1="390" y1="678" x2="540" y2="678" stroke="#1F3146" stroke-width="2"/>
+<text x="456" y="670" font-size="15" font-weight="700" text-anchor="middle">Reject</text>
+<circle cx="516" cy="664" r="8" fill="#fff" stroke="#B23B3B" stroke-width="2"/>
+<path d="M512.5,660.5 L519.5,667.5 M519.5,660.5 L512.5,667.5" stroke="#B23B3B" stroke-width="2.2" stroke-linecap="round"/>
+<text x="465" y="698" font-size="14" text-anchor="middle">Discard of</text>
+<text x="465" y="715" font-size="14" text-anchor="middle">changed code</text>
+<rect x="550" y="650" width="150" height="76" fill="#fff" stroke="#1F3146" stroke-width="2"/><line x1="550" y1="678" x2="700" y2="678" stroke="#1F3146" stroke-width="2"/>
+<text x="616" y="670" font-size="15" font-weight="700" text-anchor="middle">Accept</text>
+<circle cx="676" cy="664" r="8" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<path d="M672,664 L675,667 L680,661" fill="none" stroke="#1D6365" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="625" y="698" font-size="14" text-anchor="middle">Integration of</text>
+<text x="625" y="715" font-size="14" text-anchor="middle">changed code</text>
+<path d="M230,664 H94 Q80,664 80,650 V188" fill="none" stroke="#1D6365" stroke-width="3" marker-end="url(#g)"/>
+<line x1="686" y1="726" x2="686" y2="748" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="612" y="770" font-size="14" text-anchor="middle">Follows the software</text>
+<text x="612" y="787" font-size="14" text-anchor="middle">development process</text>
+</g>
+</svg>

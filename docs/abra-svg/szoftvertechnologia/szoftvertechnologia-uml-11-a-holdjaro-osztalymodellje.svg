@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="dc" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker><marker id="da" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="28" markerHeight="28" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#fff" stroke="#1F3146" stroke-width="1"/></marker></defs>
+<rect width="820" height="520" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="330" y="30" width="130" height="68" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="395" y="56.3" font-size="18" text-anchor="middle" font-weight="700">Rover</text>
+<line x1="330" y1="70" x2="460" y2="70" stroke="#1F3146" stroke-width="2"/>
+<line x1="330" y1="84" x2="460" y2="84" stroke="#1F3146" stroke-width="2"/>
+<rect x="40" y="196" width="150" height="88" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="115" y="222.3" font-size="18" text-anchor="middle" font-weight="700">Engine</text>
+<line x1="40" y1="236" x2="190" y2="236" stroke="#1F3146" stroke-width="2"/>
+<text x="50" y="258.9" font-size="17">power</text>
+<line x1="40" y1="270" x2="190" y2="270" stroke="#1F3146" stroke-width="2"/>
+<rect x="560" y="230" width="150" height="68" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="635" y="256.3" font-size="18" text-anchor="middle" font-weight="700" font-style="italic">Sensor</text>
+<line x1="560" y1="270" x2="710" y2="270" stroke="#1F3146" stroke-width="2"/>
+<line x1="560" y1="284" x2="710" y2="284" stroke="#1F3146" stroke-width="2"/>
+<rect x="250" y="420" width="130" height="68" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="315" y="446.3" font-size="18" text-anchor="middle" font-weight="700">Wheel</text>
+<line x1="250" y1="460" x2="380" y2="460" stroke="#1F3146" stroke-width="2"/>
+<line x1="250" y1="474" x2="380" y2="474" stroke="#1F3146" stroke-width="2"/>
+<rect x="450" y="420" width="130" height="68" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="515" y="446.3" font-size="18" text-anchor="middle" font-weight="700">Camera</text>
+<line x1="450" y1="460" x2="580" y2="460" stroke="#1F3146" stroke-width="2"/>
+<line x1="450" y1="474" x2="580" y2="474" stroke="#1F3146" stroke-width="2"/>
+<rect x="650" y="420" width="130" height="68" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="715" y="446.3" font-size="18" text-anchor="middle" font-weight="700">Radar</text>
+<line x1="650" y1="460" x2="780" y2="460" stroke="#1F3146" stroke-width="2"/>
+<line x1="650" y1="474" x2="780" y2="474" stroke="#1F3146" stroke-width="2"/>
+<line x1="344" y1="98" x2="155" y2="196" stroke="#1F3146" stroke-width="2" marker-start="url(#dc)"/>
+<text x="160" y="186" font-size="16" text-anchor="end">2</text>
+<line x1="395" y1="98" x2="345" y2="420" stroke="#1F3146" stroke-width="2" marker-start="url(#dc)"/>
+<text x="371" y="408" font-size="16" text-anchor="middle">4..8</text>
+<line x1="446" y1="98" x2="615" y2="230" stroke="#1F3146" stroke-width="2" marker-start="url(#dc)"/>
+<text x="622" y="222" font-size="16">1..*</text>
+<line x1="115" y1="284" x2="275" y2="420" stroke="#1F3146" stroke-width="2"/>
+<text x="118" y="306" font-size="16" text-anchor="end">1</text>
+<text x="250" y="414" font-size="16" text-anchor="end">1..*</text>
+<text x="176" y="358" font-size="16" text-anchor="end">controls</text>
+<line x1="535" y1="420" x2="605" y2="298" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<line x1="695" y1="420" x2="665" y2="298" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+</g>
+</svg>

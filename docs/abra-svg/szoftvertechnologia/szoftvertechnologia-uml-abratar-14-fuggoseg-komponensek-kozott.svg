@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="372" viewBox="0 0 940 372">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="372" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="60" y="44" font-size="16" font-weight="700" fill="#1D6365">Sima függőség</text>
+<!-- row 1 -->
+<rect x="60" y="62" width="240" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="270" y="74" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="265" y="78" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="265" y="86" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="180" y="112" text-anchor="middle" font-size="15">«component»</text>
+<text x="180" y="136" text-anchor="middle" font-weight="700" font-size="18">OrderService</text>
+<rect x="640" y="62" width="240" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="850" y="74" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="845" y="78" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="845" y="86" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="760" y="112" text-anchor="middle" font-size="15">«component»</text>
+<text x="760" y="136" text-anchor="middle" font-weight="700" font-size="18">EmailNotifier</text>
+<line x1="300" y1="110" x2="638" y2="110" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="470" y="98" text-anchor="middle" font-size="15">kliens → szállító</text>
+<line x1="40" y1="190" x2="900" y2="190" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="60" y="228" font-size="16" font-weight="700" fill="#1D6365">Ugyanez interfésszel: nyalóka és foglalat</text>
+<!-- row 2 -->
+<rect x="60" y="246" width="240" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="270" y="258" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="265" y="262" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="265" y="270" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="180" y="296" text-anchor="middle" font-size="15">«component»</text>
+<text x="180" y="320" text-anchor="middle" font-weight="700" font-size="18">OrderService</text>
+<rect x="640" y="246" width="240" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="850" y="258" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="845" y="262" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="845" y="270" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="760" y="296" text-anchor="middle" font-size="15">«component»</text>
+<text x="760" y="320" text-anchor="middle" font-weight="700" font-size="18">EmailNotifier</text>
+<!-- provided: lollipop from EmailNotifier -->
+<line x1="640" y1="294" x2="490" y2="294" stroke="#1F3146" stroke-width="2"/>
+<circle cx="480" cy="294" r="10" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<!-- required: socket from OrderService -->
+<line x1="300" y1="294" x2="463" y2="294" stroke="#1F3146" stroke-width="2"/>
+<path d="M480,277 A17,17 0 0,0 480,311" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="480" y="264" text-anchor="middle" font-size="17" font-weight="700">Notifier</text>
+<text x="400" y="330" text-anchor="middle" font-size="15" fill="#1D6365">foglalat: elvárja</text>
+<text x="565" y="330" text-anchor="middle" font-size="15" fill="#1D6365">nyalóka: biztosítja</text>
+</g>
+</svg>

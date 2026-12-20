@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="580" viewBox="0 0 940 580">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="580" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M712.0,60.0 A28.4,28.4 0 0 1 767.6,71.7 A30.3,30.3 0 0 1 817.8,105.8 A33.2,33.2 0 0 1 857.6,158.9 A35.8,35.8 0 0 1 883.2,225.8 A37.3,37.3 0 0 1 892.0,300.0 A37.3,37.3 0 0 1 883.2,374.2 A35.8,35.8 0 0 1 857.6,441.1 A33.2,33.2 0 0 1 817.8,494.2 A30.3,30.3 0 0 1 767.6,528.3 A28.4,28.4 0 0 1 712.0,540.0 A28.4,28.4 0 0 1 656.4,528.3 A30.3,30.3 0 0 1 606.2,494.2 A33.2,33.2 0 0 1 566.4,441.1 A35.8,35.8 0 0 1 540.8,374.2 A37.3,37.3 0 0 1 532.0,300.0 A37.3,37.3 0 0 1 540.8,225.8 A35.8,35.8 0 0 1 566.4,158.9 A33.2,33.2 0 0 1 606.2,105.8 A30.3,30.3 0 0 1 656.4,71.7 A28.4,28.4 0 0 1 712.0,60.0 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="40" y="150" width="220" height="56" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="140" y="186" text-anchor="middle" font-size="22">Setup</text>
+<rect x="40" y="206" width="220" height="56" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="140" y="242" text-anchor="middle" font-size="22">Exercise</text>
+<rect x="40" y="262" width="220" height="56" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="128" y="298" text-anchor="middle" font-size="22">Verify</text>
+<rect x="40" y="318" width="220" height="56" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="140" y="354" text-anchor="middle" font-size="22">Teardown</text>
+<path d="M222,276 C208,276 208,294 216,302 L220,310 H224 L228,302 C236,294 236,276 222,276 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="222" cy="318" r="5" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<line x1="260" y1="234" x2="418" y2="234" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="690" y="110" width="110" height="320" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="772" y="144" text-anchor="middle" font-size="20">DOC</text>
+<rect x="620" y="150" width="120" height="330" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="182" text-anchor="middle" font-size="20">Test</text>
+<text x="680" y="206" text-anchor="middle" font-size="20">Double</text>
+<text x="652" y="100" text-anchor="middle" font-size="21">Fixture</text>
+<rect x="420" y="176" width="140" height="120" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="247" text-anchor="middle" font-size="30" font-weight="700">SUT</text>
+<path d="M560,220 H604 Q620,220 620,236 Q620,252 604,252 H562" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="560" viewBox="0 0 860 560">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="860" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="210" y="24" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="360" y="24" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="510" y="24" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="660" y="24" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<text x="198" y="55.6" font-size="15" font-weight="700" text-anchor="end">nagyon magas</text>
+<text x="198" y="74.8" font-size="15" text-anchor="end">75% fölött</text>
+<rect x="210" y="96" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="360" y="96" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="510" y="96" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="660" y="96" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<text x="198" y="127.6" font-size="15" font-weight="700" text-anchor="end">magas</text>
+<text x="198" y="146.8" font-size="15" text-anchor="end">50–75%</text>
+<rect x="210" y="168" width="150" height="72" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="360" y="168" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="510" y="168" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="660" y="168" width="150" height="72" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<text x="198" y="199.7" font-size="15" font-weight="700" text-anchor="end">közepes</text>
+<text x="198" y="218.8" font-size="15" text-anchor="end">25–50%</text>
+<rect x="210" y="240" width="150" height="72" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="360" y="240" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="510" y="240" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="660" y="240" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<text x="198" y="271.7" font-size="15" font-weight="700" text-anchor="end">alacsony</text>
+<text x="198" y="290.9" font-size="15" text-anchor="end">10–25%</text>
+<rect x="210" y="312" width="150" height="72" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="360" y="312" width="150" height="72" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="510" y="312" width="150" height="72" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="660" y="312" width="150" height="72" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<text x="198" y="343.7" font-size="15" font-weight="700" text-anchor="end">nagyon alacsony</text>
+<text x="198" y="362.9" font-size="15" text-anchor="end">10% alatt</text>
+<rect x="210" y="24" width="600" height="360" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="285" y="408" font-size="15" font-weight="700" text-anchor="middle">jelentéktelen</text>
+<text x="435" y="408" font-size="15" font-weight="700" text-anchor="middle">elviselhető</text>
+<text x="585" y="408" font-size="15" font-weight="700" text-anchor="middle">súlyos</text>
+<text x="735" y="408" font-size="15" font-weight="700" text-anchor="middle">katasztrofális</text>
+<text x="510" y="438" font-size="18" font-weight="700" text-anchor="middle">Hatás →</text>
+<text x="36" y="204" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(-90 36 204.0)">Valószínűség →</text>
+<rect x="559" y="188" width="52" height="32" rx="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="585" y="210" font-size="17" font-weight="700" text-anchor="middle">K1</text>
+<rect x="559" y="260" width="52" height="32" rx="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="585" y="282" font-size="17" font-weight="700" text-anchor="middle">K2</text>
+<rect x="409" y="116" width="52" height="32" rx="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="435" y="138" font-size="17" font-weight="700" text-anchor="middle">K3</text>
+<rect x="40" y="455" width="30" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<text x="80" y="470" font-size="15">alacsony kockázat</text>
+<rect x="270" y="455" width="30" height="20" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<text x="310" y="470" font-size="15">közepes</text>
+<rect x="500" y="455" width="30" height="20" fill="#B23B3B" fill-opacity="0.22" stroke="#1F3146" stroke-width="1.5"/>
+<text x="540" y="470" font-size="15">magas</text>
+<text x="40" y="504" font-size="15">K1: a fizetési szolgáltató API-ja változik · K2: a vezető fejlesztő kilép ·</text>
+<text x="40" y="526" font-size="15">K3: a követelmények jelentősen változnak</text>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="718" viewBox="0 0 940 718">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="718" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="260" y="24" width="200" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="52.3" text-anchor="middle" font-size="18" font-weight="700">Belépés</text>
+<rect x="260" y="96" width="200" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="124.3" text-anchor="middle" font-size="18" font-weight="700">S1 · TILT</text>
+<path d="M360,168.0 L420.0,200 L360,232.0 L300.0,200 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="360" y="206" text-anchor="middle" font-size="17" font-weight="700">D1</text>
+<text x="288" y="205" text-anchor="end" font-size="15">Fiók inaktív?</text>
+<path d="M360,288.0 L420.0,320 L360,352.0 L300.0,320 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="360" y="326" text-anchor="middle" font-size="17" font-weight="700">D2</text>
+<text x="288" y="325" text-anchor="end" font-size="15">Nap kívül esik?</text>
+<path d="M360,408.0 L420.0,440 L360,472.0 L300.0,440 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="360" y="446" text-anchor="middle" font-size="17" font-weight="700">D3</text>
+<text x="288" y="445" text-anchor="end" font-size="15">Szabály enged?</text>
+<rect x="520" y="178" width="180" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="610.0" y="206.3" text-anchor="middle" font-size="18" font-weight="700">S2 · FIÓK</text>
+<rect x="520" y="298" width="180" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="610.0" y="326.3" text-anchor="middle" font-size="18" font-weight="700">S3 · NAP</text>
+<rect x="470" y="486" width="180" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="560.0" y="514.3" text-anchor="middle" font-size="18" font-weight="700">S4 · OK</text>
+<rect x="240" y="560" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="588.3" text-anchor="middle" font-size="18" font-weight="700">S5 · visszaadás</text>
+<rect x="240" y="650" width="240" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="678.3" text-anchor="middle" font-size="18" font-weight="700">Kilépés</text>
+<line x1="360" y1="68" x2="360" y2="94" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="140" x2="360" y2="166" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="420" y1="200" x2="518" y2="200" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="452" y="190" text-anchor="middle" font-size="16" font-weight="700">I</text>
+<line x1="420" y1="320" x2="518" y2="320" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="452" y="310" text-anchor="middle" font-size="16" font-weight="700">I</text>
+<line x1="360" y1="232" x2="360" y2="286" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="372" y="264" text-anchor="start" font-size="16" font-weight="700">H</text>
+<line x1="360" y1="352" x2="360" y2="406" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="372" y="384" text-anchor="start" font-size="16" font-weight="700">H</text>
+<path d="M420,440 H560 V484" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="452" y="430" text-anchor="middle" font-size="16" font-weight="700">I</text>
+<line x1="360" y1="472" x2="360" y2="558" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="372" y="520" text-anchor="start" font-size="16" font-weight="700">H</text>
+<path d="M560,530 V582 H482" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="360" y1="604" x2="360" y2="648" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700,320 H780 V664 H482" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M700,200 H840 V684 H482" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+</g>
+</svg>

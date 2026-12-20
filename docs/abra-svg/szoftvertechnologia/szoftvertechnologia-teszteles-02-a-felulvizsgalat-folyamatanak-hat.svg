@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="504" viewBox="0 0 840 504">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="840" height="504" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="200" y="28" width="616" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="24" width="210" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="129" y="64" text-anchor="middle" font-size="22" font-weight="700">Tervezés</text>
+<text x="254" y="52" text-anchor="start" font-size="16">• Dokumentumok, résztvevők, kritériumok meghatározása</text>
+<text x="254" y="76" text-anchor="start" font-size="16">• Feladatok elosztása</text>
+<rect x="200" y="106" width="616" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="102" width="210" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="129" y="142" text-anchor="middle" font-size="22" font-weight="700">Kick-off</text>
+<text x="254" y="130" text-anchor="start" font-size="16">• Folyamat ismertetése</text>
+<text x="254" y="154" text-anchor="start" font-size="16">• Vizsgálandó termékek (terv, táblázat, kód…) eljuttatása a felülvizsgálóhoz</text>
+<rect x="200" y="184" width="616" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="180" width="210" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="129" y="220" text-anchor="middle" font-size="22" font-weight="700">Előkészítés</text>
+<text x="254" y="208" text-anchor="start" font-size="16">• Termékek átvizsgálása</text>
+<text x="254" y="232" text-anchor="start" font-size="16">• Problémák feljegyzése</text>
+<rect x="200" y="262" width="616" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="258" width="210" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="129" y="298" text-anchor="middle" font-size="22" font-weight="700">Megbeszélés</text>
+<text x="254" y="286" text-anchor="start" font-size="16">• Problémák egyeztetése és rögzítése</text>
+<text x="254" y="310" text-anchor="start" font-size="16">• Javaslatok</text>
+<rect x="200" y="340" width="616" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="336" width="210" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="129" y="376" text-anchor="middle" font-size="22" font-weight="700">Átdolgozás</text>
+<text x="254" y="364" text-anchor="start" font-size="16">• Javítások elvégzése</text>
+<text x="254" y="388" text-anchor="start" font-size="16">• Módosítások rögzítése</text>
+<rect x="200" y="418" width="616" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="414" width="210" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="129" y="454" text-anchor="middle" font-size="22" font-weight="700">Követés</text>
+<text x="254" y="442" text-anchor="start" font-size="16">• Javítások ellenőrzése</text>
+<text x="254" y="466" text-anchor="start" font-size="16">• Kilépési feltétel ellenőrzése</text>
+</g>
+</svg>

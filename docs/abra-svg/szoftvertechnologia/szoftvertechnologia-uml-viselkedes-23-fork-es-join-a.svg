@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="486" viewBox="0 0 940 486">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="940" height="486" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<circle cx="235" cy="34" r="10" fill="#1F3146"/>
+<path d="M235,44 V66" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="75" y="68" width="320" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="235.0" y="97.0" text-anchor="middle">Foglalási azonosító előállítása</text>
+<path d="M235,114 V138" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="85" y="140" width="300" height="8" fill="#1F3146"/>
+<path d="M120,148 V178" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M350,148 V178" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="30" y="180" width="180" height="56" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120.0" y="204.0" text-anchor="middle">Visszaigazolás</text>
+<text x="120.0" y="224.0" text-anchor="middle">előkészítése (A)</text>
+<rect x="260" y="180" width="180" height="56" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="350.0" y="214.0" text-anchor="middle">Naplóbejegyzés (B)</text>
+<path d="M120,236 V276" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M350,236 V276" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="85" y="278" width="300" height="8" fill="#1F3146"/>
+<path d="M235,286 V318" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="125" y="320" width="220" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="235.0" y="349.0" text-anchor="middle">Válasz küldése (C)</text>
+<path d="M235,366 V392" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<circle cx="235" cy="408" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="235" cy="408" r="8" fill="#1F3146"/>
+<text x="235" y="460" text-anchor="middle" font-weight="700" font-size="18">(a) fork–join</text>
+<circle cx="705" cy="34" r="10" fill="#1F3146"/>
+<path d="M705,44 V66" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="545" y="68" width="320" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="705.0" y="97.0" text-anchor="middle">Foglalási azonosító előállítása</text>
+<path d="M705,114 V138" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="555" y="140" width="300" height="8" fill="#1F3146"/>
+<path d="M590,148 V178" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M820,148 V178" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="500" y="180" width="180" height="56" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="590.0" y="204.0" text-anchor="middle">Visszaigazolás</text>
+<text x="590.0" y="224.0" text-anchor="middle">előkészítése (A)</text>
+<rect x="730" y="180" width="180" height="56" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="820.0" y="214.0" text-anchor="middle">Naplóbejegyzés (B)</text>
+<path d="M705,264 L729,282 L705,300 L681,282 z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<path d="M590,236 V282 H679" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M820,236 V282 H731" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M705,300 V318" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="595" y="320" width="220" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="705.0" y="349.0" text-anchor="middle">Válasz küldése (C)</text>
+<path d="M705,366 V392" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<circle cx="705" cy="408" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="705" cy="408" r="8" fill="#1F3146"/>
+<text x="705" y="460" text-anchor="middle" font-weight="700" font-size="18">(b) fork–merge</text>
+<line x1="470" y1="30" x2="470" y2="440" stroke="#C9D3DE" stroke-width="2"/>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="560" viewBox="0 0 940 560">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="940" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="18">
+<!-- s1 (active) -->
+<rect x="30" y="30" width="530" height="430" rx="26" fill="#fff" stroke="#1D6365" stroke-width="4"/>
+<text x="52" y="60" font-weight="700" font-size="20">s1</text>
+<line x1="32" y1="74" x2="558" y2="74" stroke="#1F3146" stroke-width="2"/>
+<line x1="290" y1="74" x2="290" y2="458" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="270" y="104" text-anchor="end" font-weight="700">s11</text>
+<text x="540" y="104" text-anchor="end" font-weight="700">s12</text>
+<!-- region s11 -->
+<circle cx="62" cy="112" r="9" fill="#1F3146"/>
+<line x1="69" y1="118" x2="94" y2="139" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="90" y="134" width="150" height="62" rx="9" fill="#FFF3D9" stroke="#1D6365" stroke-width="4"/>
+<text x="165" y="171" text-anchor="middle">s111</text>
+<rect x="64" y="300" width="80" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="104" y="337" text-anchor="middle">s112</text>
+<rect x="184" y="300" width="80" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="224" y="337" text-anchor="middle">s113</text>
+<line x1="135" y1="198" x2="108" y2="298" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="132" y="258">t1</text>
+<line x1="198" y1="198" x2="220" y2="298" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="218" y="258">t2</text>
+<!-- region s12 -->
+<rect x="340" y="134" width="160" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="420" y="171" text-anchor="middle">s121</text>
+<rect x="340" y="300" width="160" height="62" rx="9" fill="#FFF3D9" stroke="#1D6365" stroke-width="4"/>
+<text x="420" y="337" text-anchor="middle">s122</text>
+<line x1="420" y1="298" x2="420" y2="198" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="432" y="255">t3</text>
+<circle cx="350" cy="418" r="9" fill="#1F3146"/>
+<line x1="356" y1="410" x2="371" y2="366" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<!-- t4 -->
+<line x1="562" y1="186" x2="678" y2="186" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="620" y="174" text-anchor="middle">t4</text>
+<!-- s2 -->
+<rect x="680" y="80" width="230" height="380" rx="22" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="890" y="112" text-anchor="end" font-weight="700" font-size="20">s2</text>
+<circle cx="710" cy="112" r="9" fill="#1F3146"/>
+<line x1="716" y1="119" x2="732" y2="139" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="720" y="142" width="160" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="800" y="179" text-anchor="middle">s21</text>
+<rect x="720" y="330" width="160" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="800" y="367" text-anchor="middle">s22</text>
+<line x1="800" y1="204" x2="800" y2="328" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="812" y="272">t5</text>
+<!-- legend -->
+<rect x="30" y="496" width="44" height="30" rx="7" fill="#FFF3D9" stroke="#1D6365" stroke-width="4"/>
+<text x="86" y="517" font-size="17">aktív konfiguráció: {s1, s111, s122}</text>
+<text x="910" y="517" text-anchor="end" font-size="17">minden t1–t5 átmenet triggere: e</text>
+</g>
+</svg>

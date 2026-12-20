@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="320" viewBox="0 0 940 320">
+<rect width="940" height="320" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="32" y="58" font-size="21"><tspan font-weight="700">PV</tspan> (BCWS)</text>
+<text x="32" y="82" font-size="16">tervezett érték</text>
+<rect x="250" y="39.0" width="459.99999999999994" height="46" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="720.0" y="69" font-weight="700" font-size="19">100</text>
+<text x="32" y="140" font-size="21"><tspan font-weight="700">EV</tspan> (BCWP)</text>
+<text x="32" y="164" font-size="16">teljesített érték</text>
+<rect x="250" y="121.0" width="368.0" height="46" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="628.0" y="151" font-weight="700" font-size="19">80</text>
+<text x="32" y="222" font-size="21"><tspan font-weight="700">AC</tspan> (ACWP)</text>
+<text x="32" y="246" font-size="16">tényleges költség</text>
+<rect x="250" y="203.0" width="552.0" height="46" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="812.0" y="233" font-weight="700" font-size="19">120</text>
+<line x1="250" y1="24" x2="250" y2="250" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="292" text-anchor="middle" font-size="18">SV = EV − PV = −20<tspan dx="16">•</tspan><tspan dx="16">CV = EV − AC = −40</tspan></text>
+</g></svg>

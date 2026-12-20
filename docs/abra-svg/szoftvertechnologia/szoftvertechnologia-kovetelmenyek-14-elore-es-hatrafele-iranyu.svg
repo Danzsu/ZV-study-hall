@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="576" viewBox="0 0 1000 576">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="1000" height="576" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g stroke="#1F3146" stroke-width="2.5" fill="none">
+<line x1="700" y1="34" x2="780" y2="34" stroke-dasharray="9 5" marker-end="url(#a)"/>
+<line x1="700" y1="70" x2="780" y2="70" stroke-dasharray="12 5 3 5" marker-end="url(#a)"/>
+</g>
+<text x="796" y="40" font-size="18">előrefelé</text>
+<text x="796" y="76" font-size="18">hátrafelé</text>
+<g fill="#F3F5FA" stroke="#1F3146" stroke-width="2">
+<rect x="24" y="100" width="952" height="116" rx="14"/>
+<rect x="24" y="232" width="952" height="198" rx="14"/>
+<rect x="24" y="446" width="952" height="106" rx="14"/>
+</g>
+<g fill="#EDF6F6" stroke="#1F3146" stroke-width="2">
+<rect x="38" y="113" width="218" height="90" rx="9"/>
+<rect x="38" y="285" width="218" height="90" rx="9"/>
+<rect x="38" y="454" width="218" height="90" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="22" font-weight="700">
+<text x="147" y="166">Követelmény</text>
+<text x="147" y="338">Megvalósítás</text>
+<text x="147" y="507">Tesztek</text>
+</g>
+<g fill="#fff" stroke="#1F3146" stroke-width="2">
+<rect x="273" y="113" width="322" height="90" rx="9"/>
+<rect x="633" y="113" width="327" height="90" rx="9"/>
+<rect x="378" y="244" width="425" height="174" rx="9"/>
+<rect x="274" y="454" width="590" height="90" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="20">
+<text x="434" y="151"><tspan font-weight="700">R3.1</tspan> Az ajtó nyitott</text>
+<text x="434" y="177">állapotában nem lehet…</text>
+<text x="796" y="151"><tspan font-weight="700">R3.2</tspan> Az ajtó csukott</text>
+<text x="796" y="177">állapotából ki lehet…</text>
+</g>
+<g fill="#EDF6F6" stroke="#1F3146" stroke-width="2">
+<rect x="430" y="281" width="217" height="61" rx="4"/>
+<rect x="427" y="352" width="218" height="58" rx="4"/>
+</g>
+<g font-family="Consolas, 'Courier New', monospace" font-size="18">
+<text x="394" y="270">switch (door_state){</text>
+<text x="444" y="304">case OPEN:</text>
+<text x="496" y="331">…</text>
+<text x="444" y="375">case JAMMED:</text>
+<text x="496" y="400">…</text>
+</g>
+<text x="855" y="294" text-anchor="middle" font-size="26" font-weight="700" fill="#B23B3B">??</text>
+<g font-size="18">
+<text x="290" y="480"><tspan font-weight="700">TC101</tspan></text>
+<text x="352" y="480">1. Nyissuk ki az ajtót.</text>
+<text x="352" y="504">2. Próbáljuk meg elfordítani a zárat.</text>
+<text x="352" y="528">3. Ellenőrizzük, hogy ki lehet-e húzni a kulcsot.</text>
+</g>
+<g stroke="#1F3146" stroke-width="2.5" fill="none">
+<path d="M319,205 C320,270 338,311 384,311 L428,311" stroke-dasharray="9 5" marker-end="url(#a)"/>
+<path d="M429,334 C380,336 328,366 323,420 L322,452" stroke-dasharray="9 5" marker-end="url(#a)"/>
+<path d="M647,381 C760,376 855,368 855,306" stroke-dasharray="12 5 3 5" marker-end="url(#a)"/>
+</g>
+</g>
+</svg>

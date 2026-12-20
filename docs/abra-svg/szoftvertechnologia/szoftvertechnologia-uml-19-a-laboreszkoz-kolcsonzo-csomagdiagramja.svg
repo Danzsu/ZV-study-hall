@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="620" viewBox="0 0 950 620">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="950" height="620" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" stroke-width="2">
+<!-- csomagok -->
+<g fill="#EDF6F6" stroke="#1F3146">
+<rect x="40" y="30" width="120" height="30"/><rect x="40" y="60" width="560" height="100"/>
+<rect x="40" y="220" width="180" height="30"/><rect x="40" y="250" width="560" height="150"/>
+<rect x="40" y="460" width="150" height="30"/><rect x="40" y="490" width="560" height="100"/>
+<rect x="680" y="220" width="110" height="30"/><rect x="680" y="250" width="240" height="170"/>
+</g>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<text x="100" y="51">Felület</text>
+<text x="130" y="241">Foglaláslogika</text>
+<text x="115" y="481">Adatelérés</text>
+<text x="735" y="241">Közös</text>
+</g>
+<!-- elemek -->
+<g fill="#F3F5FA" stroke="#1F3146">
+<rect x="220" y="88" width="200" height="44" rx="5"/>
+<rect x="70" y="290" width="230" height="50" rx="5"/>
+<rect x="380" y="280" width="200" height="60" rx="5"/>
+<rect x="375" y="518" width="210" height="44" rx="5"/>
+<rect x="705" y="268" width="190" height="56" rx="5"/>
+<rect x="705" y="342" width="190" height="56" rx="5"/>
+</g>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<text x="320" y="116">FoglalásNézet</text>
+<text x="185" y="321">FoglalásSzolgáltatás</text>
+<text x="480" y="324">FoglalásTároló</text>
+<text x="480" y="546">JdbcFoglalásTároló</text>
+<text x="800" y="312">Időszak</text>
+<text x="800" y="386">FoglalásÁllapot</text>
+</g>
+<g font-size="15" text-anchor="middle">
+<text x="480" y="302">«interface»</text>
+<text x="800" y="289">«dataType»</text>
+<text x="800" y="363">«enumeration»</text>
+</g>
+<!-- függőségek -->
+<g fill="none" stroke="#1F3146" stroke-dasharray="7 5">
+<line x1="320" y1="160" x2="320" y2="250" marker-end="url(#o)"/>
+<line x1="300" y1="315" x2="380" y2="315" marker-end="url(#o)"/>
+<line x1="480" y1="518" x2="480" y2="340" marker-end="url(#g)"/>
+<path d="M600,110 H800 V250" marker-end="url(#o)"/>
+<line x1="600" y1="333" x2="680" y2="333" marker-end="url(#o)"/>
+<path d="M600,540 H800 V420" marker-end="url(#o)"/>
+</g>
+</g>
+</svg>

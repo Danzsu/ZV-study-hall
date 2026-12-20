@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="486" viewBox="0 0 1080 486">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="1080" height="486" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="190" y1="130" x2="190" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="280" y1="130" x2="280" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="370" y1="130" x2="370" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="460" y1="130" x2="460" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="550" y1="130" x2="550" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="640" y1="130" x2="640" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="730" y1="130" x2="730" y2="362" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="40" y="166" font-size="19" font-weight="700" fill="#1F3146">Válaszidő</text>
+<line x1="190" y1="160" x2="884" y2="160" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="190" y1="155" x2="190" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="280" y1="155" x2="280" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="370" y1="155" x2="370" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="460" y1="155" x2="460" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="550" y1="155" x2="550" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="640" y1="155" x2="640" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="730" y1="155" x2="730" y2="165" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="760" y="152" width="12" height="16" fill="#fff"/>
+<line x1="756" y1="168" x2="764" y2="152" stroke="#1F3146" stroke-width="2"/>
+<line x1="768" y1="168" x2="776" y2="152" stroke="#1F3146" stroke-width="2"/>
+<text x="40" y="270" font-size="19" font-weight="700" fill="#1D6365">Medián</text>
+<line x1="190" y1="264" x2="884" y2="264" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<line x1="190" y1="259" x2="190" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<line x1="280" y1="259" x2="280" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<line x1="370" y1="259" x2="370" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<line x1="460" y1="259" x2="460" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<line x1="550" y1="259" x2="550" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<line x1="640" y1="259" x2="640" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<line x1="730" y1="259" x2="730" y2="269" stroke="#1D6365" stroke-width="1.5"/>
+<rect x="760" y="256" width="12" height="16" fill="#fff"/>
+<line x1="756" y1="272" x2="764" y2="256" stroke="#1D6365" stroke-width="2"/>
+<line x1="768" y1="272" x2="776" y2="256" stroke="#1D6365" stroke-width="2"/>
+<text x="40" y="360" font-size="19" font-weight="700" fill="#B23B3B">Átlag</text>
+<line x1="190" y1="354" x2="884" y2="354" stroke="#B23B3B" stroke-width="2" marker-end="url(#r)"/>
+<line x1="190" y1="349" x2="190" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<line x1="280" y1="349" x2="280" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<line x1="370" y1="349" x2="370" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<line x1="460" y1="349" x2="460" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<line x1="550" y1="349" x2="550" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<line x1="640" y1="349" x2="640" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<line x1="730" y1="349" x2="730" y2="359" stroke="#B23B3B" stroke-width="1.5"/>
+<rect x="760" y="346" width="12" height="16" fill="#fff"/>
+<line x1="756" y1="362" x2="764" y2="346" stroke="#B23B3B" stroke-width="2"/>
+<line x1="768" y1="362" x2="776" y2="346" stroke="#B23B3B" stroke-width="2"/>
+<rect x="208" y="142" width="72" height="36" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<line x1="244" y1="142" x2="244" y2="178" stroke="#1F3146" stroke-width="3"/>
+<line x1="208" y1="104" x2="208" y2="140" stroke="#1F3146" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="244" y1="104" x2="244" y2="140" stroke="#1F3146" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="280" y1="104" x2="280" y2="140" stroke="#1F3146" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="209" y1="114" x2="243" y2="114" stroke="#1F3146" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="245" y1="114" x2="279" y2="114" stroke="#1F3146" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="244" y="96" font-size="18" text-anchor="middle" font-weight="700">3 ms ± 2 ms</text>
+<text x="294" y="148" font-size="15">1000 mérés ~ U(1, 5)</text>
+<circle cx="830" cy="160" r="7" fill="#1F3146" stroke="none" stroke-width="2"/>
+<rect x="676" y="24" width="300" height="44" rx="9" fill="#FFF3D9" stroke="#B23B3B" stroke-width="2.5"/>
+<text x="826" y="53" font-size="18" text-anchor="middle" font-weight="700">1 új (hibás) adatpont: 20 s</text>
+<line x1="830" y1="68" x2="830" y2="150" stroke="#B23B3B" stroke-width="2" marker-end="url(#r)"/>
+<text x="830" y="386" font-size="15" text-anchor="middle">20 s</text>
+<text x="190" y="386" font-size="15" text-anchor="middle">0</text>
+<text x="280" y="386" font-size="15" text-anchor="middle">5</text>
+<text x="370" y="386" font-size="15" text-anchor="middle">10</text>
+<text x="460" y="386" font-size="15" text-anchor="middle">15</text>
+<text x="550" y="386" font-size="15" text-anchor="middle">20</text>
+<text x="640" y="386" font-size="15" text-anchor="middle">25</text>
+<text x="730" y="386" font-size="15" text-anchor="middle">30 ms</text>
+<rect x="190" y="196" width="420" height="34" rx="9" fill="#fff" stroke="#1D6365" stroke-width="2"/>
+<text x="400" y="219" font-size="16" text-anchor="middle" font-weight="700" fill="#1D6365">Új medián: sort(válaszidők)[501] = 3,02 ms</text>
+<circle cx="244" cy="264" r="10" fill="#fff" stroke="#1D6365" stroke-width="2.5"/>
+<circle cx="244.36" cy="264" r="5.5" fill="#1D6365" stroke="none" stroke-width="2"/>
+<path d="M900,262 L905,268 L914,254" fill="none" stroke="#1D6365" stroke-width="3"/>
+<text x="922" y="270" font-size="18" font-weight="700" fill="#1D6365">robusztus</text>
+<circle cx="244" cy="354" r="10" fill="#fff" stroke="#B23B3B" stroke-width="2.5"/>
+<circle cx="603.59" cy="354" r="7" fill="#B23B3B" stroke="none" stroke-width="2"/>
+<path d="M250,340 Q423.79320679320676,296 597.5864135864135,340" fill="none" stroke="#B23B3B" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#r)"/>
+<text x="423.79" y="304" font-size="15" text-anchor="middle" font-weight="700" fill="#B23B3B">kb. +20 ms</text>
+<path d="M900,347 L912,359 M912,347 L900,359" fill="none" stroke="#B23B3B" stroke-width="3"/>
+<text x="922" y="360" font-size="18" font-weight="700" fill="#B23B3B">nem robusztus</text>
+<rect x="190" y="402" width="420" height="34" rx="9" fill="#FFF3D9" stroke="#B23B3B" stroke-width="2"/>
+<text x="400" y="425" font-size="16" text-anchor="middle" font-weight="700" fill="#B23B3B">Új átlag: (2·10⁴ + 3·10³) / 1001 ≈ 23 ms</text>
+<circle cx="650" cy="419" r="8" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="666" y="424" font-size="15">előtte</text>
+<circle cx="730" cy="419" r="6" fill="#1F3146" stroke="none" stroke-width="2"/>
+<text x="744" y="424" font-size="15">a 20 s-os pont után</text>
+</g>
+</svg>

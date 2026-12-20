@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="640" viewBox="0 0 940 640">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="640" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="116" y="70" width="348" height="248" rx="18" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="132" y="98" text-anchor="start" font-size="18" font-weight="700" fill="#1D6365">Q2</text>
+<text x="290" y="140.9" text-anchor="middle" font-size="17">Functional examples</text><text x="290" y="166.9" text-anchor="middle" font-size="17">(expected behavior /</text><text x="290" y="192.9" text-anchor="middle" font-size="17">misbehaviors)</text><text x="290" y="218.9" text-anchor="middle" font-size="17">Examples – 3rd party</text><text x="290" y="244.9" text-anchor="middle" font-size="17">integrations</text><text x="290" y="270.9" text-anchor="middle" font-size="17">Contract testing (on APIs)</text>
+<rect x="476" y="70" width="348" height="248" rx="18" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="492" y="98" text-anchor="start" font-size="18" font-weight="700" fill="#1D6365">Q3</text>
+<text x="650" y="140.9" text-anchor="middle" font-size="17">Smoke tests on dev env.</text><text x="650" y="166.9" text-anchor="middle" font-size="17">Exploratory testing</text><text x="650" y="192.9" text-anchor="middle" font-size="17">Usability</text><text x="650" y="218.9" text-anchor="middle" font-size="17">Monitoring</text><text x="650" y="244.9" text-anchor="middle" font-size="17">Observability</text><text x="650" y="270.9" text-anchor="middle" font-size="17">Testing in Production</text>
+<rect x="116" y="330" width="348" height="248" rx="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="132" y="358" text-anchor="start" font-size="18" font-weight="700" fill="#1D6365">Q1</text>
+<text x="290" y="400.9" text-anchor="middle" font-size="17">Unit testing</text><text x="290" y="426.9" text-anchor="middle" font-size="17">Static analysis</text><text x="290" y="452.9" text-anchor="middle" font-size="17">Component integration</text><text x="290" y="478.9" text-anchor="middle" font-size="17">Test doubles for external</text><text x="290" y="504.9" text-anchor="middle" font-size="17">integrations</text><text x="290" y="531.0" text-anchor="middle" font-size="17">Data integrity</text>
+<rect x="476" y="330" width="348" height="248" rx="18" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="492" y="358" text-anchor="start" font-size="18" font-weight="700" fill="#1D6365">Q4</text>
+<text x="650" y="413.9" text-anchor="middle" font-size="17">Recoverability</text><text x="650" y="439.9" text-anchor="middle" font-size="17">Performance</text><text x="650" y="465.9" text-anchor="middle" font-size="17">Load / Stress / Reliability</text><text x="650" y="491.9" text-anchor="middle" font-size="17">Scalability, Safety</text><text x="650" y="518.0" text-anchor="middle" font-size="17">Infrastructure as code</text>
+<line x1="470" y1="64" x2="470" y2="584" stroke="#1F3146" stroke-width="2"/>
+<line x1="110" y1="324" x2="830" y2="324" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="44" text-anchor="middle" font-size="19" font-weight="700">Business Facing</text>
+<text x="470" y="616" text-anchor="middle" font-size="19" font-weight="700">Technology Facing</text>
+<text x="78" y="324" text-anchor="middle" font-size="19" font-weight="700" transform="rotate(-90 78 324)">Guide Development</text>
+<text x="862" y="324" text-anchor="middle" font-size="19" font-weight="700" transform="rotate(90 862 324)">Critique the Product</text>
+</g>
+</svg>

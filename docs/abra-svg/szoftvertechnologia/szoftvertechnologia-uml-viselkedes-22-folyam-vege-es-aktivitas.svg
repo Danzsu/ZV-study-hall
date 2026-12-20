@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="590" viewBox="0 0 1000 590">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="590" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<circle cx="40" cy="70" r="11" fill="#1F3146"/>
+<path d="M51,70 H76" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M76,70 L100,55 L124,70 L100,85 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M124,70 H170" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="172" y="46" width="140" height="48" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="234.0" y="76.0" text-anchor="middle" font-size="18">Compile</text>
+<path d="M294,70 V84 M287,84 V77 H301 V84" stroke="#1F3146" stroke-width="2" fill="none"/>
+<path d="M312,70 H368" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="370" y="46" width="110" height="48" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="425.0" y="76.0" text-anchor="middle" font-size="18">Link</text>
+<path d="M480,70 H544" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M544,70 L570,54 L596,70 L570,86 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M596,70 H782" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="690" y="58" text-anchor="middle">[no syntax errors]</text>
+<circle cx="800" cy="70" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="800" cy="70" r="9" fill="#1F3146"/>
+<path d="M570,86 V150 H422" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="582" y="124">[syntax errors]</text>
+<rect x="312" y="126" width="110" height="48" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="367.0" y="156.0" text-anchor="middle" font-size="18">Edit</text>
+<path d="M312,150 H100 V87" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="110" y="214" width="860" height="352" rx="26" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="246" font-weight="700" font-size="18">Compile</text>
+<circle cx="176" cy="390" r="11" fill="#1F3146"/>
+<path d="M187,390 H222" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="224" y="300" width="8" height="180" fill="#1F3146"/>
+<path d="M232,330 L298,300" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M300,300 L330,283 L360,300 L330,317 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M330,283 V250 H398" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="392" y="240" text-anchor="end">[modified]</text>
+<rect x="400" y="226" width="160" height="48" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="480.0" y="256.0" text-anchor="middle" font-size="18">Compile1</text>
+<path d="M560,250 H600 V281" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M570,300 L600,283 L630,300 L600,317 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M330,317 V340 H600 V319" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="465" y="332" text-anchor="middle">[unmodified]</text>
+<path d="M630,300 H682" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<circle cx="700" cy="300" r="16" fill="#FFF3D9" stroke="#1D6365" stroke-width="3"/><path d="M691.9,291.9 L708.1,308.1 M691.9,308.1 L708.1,291.9" stroke="#1D6365" stroke-width="2"/>
+<path d="M232,450 L298,480" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M300,480 L330,463 L360,480 L330,497 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M330,463 V430 H398" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="392" y="420" text-anchor="end">[modified]</text>
+<rect x="400" y="406" width="160" height="48" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="480.0" y="436.0" text-anchor="middle" font-size="18">Compile2</text>
+<path d="M560,430 H600 V461" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<path d="M570,480 L600,463 L630,480 L600,497 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M330,497 V520 H600 V499" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="465" y="512" text-anchor="middle">[unmodified]</text>
+<path d="M630,480 H682" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<circle cx="700" cy="480" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/><path d="M691.9,471.9 L708.1,488.1 M691.9,488.1 L708.1,471.9" stroke="#1F3146" stroke-width="2"/>
+<text x="732" y="296" fill="#1D6365" font-weight="700">folyam vége: csak ezt</text>
+<text x="732" y="316" fill="#1D6365" font-weight="700">a tokent semmisíti meg</text>
+<text x="732" y="476" fill="#1D6365" font-weight="700">a Compile2 ág ettől</text>
+<text x="732" y="496" fill="#1D6365" font-weight="700">tovább fut</text>
+</g>
+</svg>

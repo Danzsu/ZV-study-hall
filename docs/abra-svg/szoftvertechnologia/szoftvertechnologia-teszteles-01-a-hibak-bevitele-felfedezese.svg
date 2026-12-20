@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="486" viewBox="0 0 940 486">
+<rect width="940" height="486" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="110" y="24" width="116.8" height="60" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="168.4" y="60" text-anchor="middle" font-size="16">Analysis</text>
+<rect x="226.8" y="24" width="129.4" height="60" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="291.5" y="50" text-anchor="middle" font-size="16">Conceptual</text><text x="291.5" y="70" text-anchor="middle" font-size="16">Design</text>
+<rect x="356.2" y="24" width="149.2" height="60" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="430.8" y="60" text-anchor="middle" font-size="16">Programming</text>
+<rect x="505.4" y="24" width="131.5" height="60" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="571.1" y="60" text-anchor="middle" font-size="16">Design Test</text>
+<rect x="636.9" y="24" width="132.3" height="60" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="703.0" y="60" text-anchor="middle" font-size="16">System Test</text>
+<rect x="769.2" y="24" width="130.8" height="60" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="834.6" y="60" text-anchor="middle" font-size="16">Operation</text>
+<rect x="110" y="110" width="790" height="320" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="92" y="435" text-anchor="end" font-size="15">0%</text>
+<text x="92" y="371" text-anchor="end" font-size="15">10%</text>
+<line x1="100" y1="366" x2="120" y2="366" stroke="#1F3146" stroke-width="2"/><line x1="890" y1="366" x2="910" y2="366" stroke="#1F3146" stroke-width="2"/>
+<text x="92" y="307" text-anchor="end" font-size="15">20%</text>
+<line x1="100" y1="302" x2="120" y2="302" stroke="#1F3146" stroke-width="2"/><line x1="890" y1="302" x2="910" y2="302" stroke="#1F3146" stroke-width="2"/>
+<text x="92" y="243" text-anchor="end" font-size="15">30%</text>
+<line x1="100" y1="238" x2="120" y2="238" stroke="#1F3146" stroke-width="2"/><line x1="890" y1="238" x2="910" y2="238" stroke="#1F3146" stroke-width="2"/>
+<text x="92" y="179" text-anchor="end" font-size="15">40%</text>
+<line x1="100" y1="174" x2="120" y2="174" stroke="#1F3146" stroke-width="2"/><line x1="890" y1="174" x2="910" y2="174" stroke="#1F3146" stroke-width="2"/>
+<text x="92" y="115" text-anchor="end" font-size="15">50%</text>
+<line x1="226.8" y1="420" x2="226.8" y2="440" stroke="#1F3146" stroke-width="2"/>
+<line x1="356.2" y1="420" x2="356.2" y2="440" stroke="#1F3146" stroke-width="2"/>
+<line x1="505.4" y1="420" x2="505.4" y2="440" stroke="#1F3146" stroke-width="2"/>
+<line x1="636.9" y1="420" x2="636.9" y2="440" stroke="#1F3146" stroke-width="2"/>
+<line x1="769.2" y1="420" x2="769.2" y2="440" stroke="#1F3146" stroke-width="2"/>
+<path d="M110.0,430.0 C114.5,426.5 124.1,421.3 137.2,409.1 C150.3,396.9 173.9,376.7 188.6,356.7 C203.3,336.8 210.7,314.4 225.4,289.4 C240.1,264.5 258.4,229.6 276.8,207.2 C295.2,184.8 314.8,167.3 335.6,154.8 C356.4,142.4 382.2,133.7 401.8,132.4 C421.4,131.2 439.7,138.6 453.2,147.4 C466.7,156.1 474.0,169.8 482.6,184.8 C491.2,199.7 497.3,215.9 504.6,237.1 C512.0,258.3 518.1,288.2 526.7,311.9 C535.3,335.5 545.1,363.6 556.1,379.2 C567.1,394.7 579.4,399.7 592.8,405.3 C606.3,410.9 618.6,411.2 636.9,412.8 C655.3,414.4 681.0,413.7 703.1,415.0 C725.1,416.4 736.4,418.5 769.2,421.0 C802.0,423.5 878.2,428.5 900.0,430.0" fill="none" stroke="#1F3146" stroke-width="2.5"/>
+<path d="M110.0,430.0 C123.1,427.8 163.3,420.0 188.6,416.5 C214.0,413.1 237.6,411.6 262.1,409.1 C286.6,406.6 311.1,404.7 335.6,401.6 C360.1,398.5 389.5,395.4 409.1,390.4 C428.7,385.4 437.3,383.5 453.2,371.7 C469.1,359.8 491.2,333.0 504.6,319.3 C518.1,305.6 521.8,300.6 534.0,289.4 C546.3,278.2 565.9,265.8 578.1,252.0 C590.4,238.3 597.7,223.4 607.5,207.2 C617.3,191.0 627.1,167.3 636.9,154.8 C646.7,142.4 655.3,138.0 666.3,132.4 C677.3,126.8 690.8,121.2 703.1,121.2 C715.3,121.2 728.8,124.3 739.8,132.4 C750.8,140.5 761.2,157.3 769.2,169.8 C777.2,182.3 781.5,191.0 787.6,207.2 C793.7,223.4 799.2,245.8 806.0,267.0 C812.7,288.2 820.6,317.5 828.0,334.3 C835.3,351.1 838.0,359.0 850.0,367.9 C862.0,376.9 891.7,384.8 900.0,388.1" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+<path d="M110.0,430.0 C147.6,429.8 269.8,429.9 335.6,428.5 C401.4,427.1 465.4,424.4 504.6,421.8 C543.8,419.2 550.0,417.4 570.8,412.8 C591.6,408.2 612.4,401.0 629.6,394.1 C646.7,387.3 661.4,379.2 673.7,371.7 C685.9,364.2 694.5,360.5 703.1,349.2 C711.6,338.0 717.8,320.6 725.1,304.4 C732.5,288.2 739.8,269.5 747.2,252.0 C754.5,234.6 760.6,217.2 769.2,199.7 C777.8,182.3 787.6,160.5 798.6,147.4 C809.6,134.3 823.1,126.8 835.3,121.2 C847.6,115.6 861.3,115.1 872.1,113.7 C882.9,112.4 895.4,113.1 900.0,113.0" fill="none" stroke="#1F3146" stroke-width="2.5" stroke-dasharray="9 6"/>
+<text x="215" y="148" text-anchor="middle" font-size="16">introduced</text><text x="215" y="168" text-anchor="middle" font-size="16">errors (in %)</text>
+<text x="555" y="140" text-anchor="middle" font-size="16" fill="#1D6365">detected</text><text x="555" y="160" text-anchor="middle" font-size="16" fill="#1D6365">errors (in %)</text>
+<text x="846" y="162" text-anchor="middle" font-size="15">cost of</text><text x="846" y="181" text-anchor="middle" font-size="15">correction</text><text x="846" y="200" text-anchor="middle" font-size="15">per error</text>
+<text x="900" y="464" text-anchor="end" font-size="16">Time (non-linear)</text>
+</g></svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="528" viewBox="0 0 940 528">
+<rect width="940" height="528" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g stroke="#1D6365" stroke-width="2">
+<line x1="376" y1="200" x2="268" y2="152"/><line x1="564" y1="200" x2="672" y2="152"/>
+<line x1="376" y1="328" x2="268" y2="376"/><line x1="564" y1="328" x2="672" y2="376"/>
+</g>
+<rect x="24" y="24" width="300" height="128" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="174" y="56" font-size="20" font-weight="700" text-anchor="middle">Logikai nézet</text>
+<text x="174" y="82" font-size="16" text-anchor="middle">a rendszer fő absztrakciói</text>
+<text x="174" y="104" font-size="16" text-anchor="middle">objektumokként, osztályokként</text>
+<line x1="24" y1="118" x2="324" y2="118" stroke="#1F3146" stroke-width="1.5"/>
+<text x="174" y="141" font-size="15" text-anchor="middle" fill="#1D6365">UML: osztály-, csomagdiagram</text>
+<rect x="616" y="24" width="300" height="128" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="766" y="56" font-size="20" font-weight="700" text-anchor="middle">Fejlesztési nézet</text>
+<text x="766" y="82" font-size="16" text-anchor="middle">bontás fejlesztési egységekre:</text>
+<text x="766" y="104" font-size="16" text-anchor="middle">komponensek, csomagok</text>
+<line x1="616" y1="118" x2="916" y2="118" stroke="#1F3146" stroke-width="1.5"/>
+<text x="766" y="141" font-size="15" text-anchor="middle" fill="#1D6365">UML: komponens-, csomagdiagram</text>
+<rect x="24" y="376" width="300" height="128" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="174" y="408" font-size="20" font-weight="700" text-anchor="middle">Folyamatnézet</text>
+<text x="174" y="434" font-size="16" text-anchor="middle">együttműködő folyamatok,</text>
+<text x="174" y="456" font-size="16" text-anchor="middle">párhuzamosság, kommunikáció</text>
+<line x1="24" y1="470" x2="324" y2="470" stroke="#1F3146" stroke-width="1.5"/>
+<text x="174" y="493" font-size="15" text-anchor="middle" fill="#1D6365">UML: szekvencia-, aktivitásdiagram</text>
+<rect x="616" y="376" width="300" height="128" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="766" y="408" font-size="20" font-weight="700" text-anchor="middle">Fizikai nézet</text>
+<text x="766" y="434" font-size="16" text-anchor="middle">a hardver és a komponensek</text>
+<text x="766" y="456" font-size="16" text-anchor="middle">elosztása a csomópontokon</text>
+<line x1="616" y1="470" x2="916" y2="470" stroke="#1F3146" stroke-width="1.5"/>
+<text x="766" y="493" font-size="15" text-anchor="middle" fill="#1D6365">UML: telepítési diagram</text>
+<rect x="320" y="200" width="300" height="128" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="232" font-size="20" font-weight="700" text-anchor="middle">+1: Forgatókönyvek</text>
+<text x="470" y="258" font-size="16" text-anchor="middle">használati esetek: összekötik</text>
+<text x="470" y="280" font-size="16" text-anchor="middle">és ellenőrzik a négy nézetet</text>
+<line x1="320" y1="294" x2="620" y2="294" stroke="#1F3146" stroke-width="1.5"/>
+<text x="470" y="317" font-size="15" text-anchor="middle" fill="#1D6365">UML: használatieset-diagram</text>
+</g>
+</svg>

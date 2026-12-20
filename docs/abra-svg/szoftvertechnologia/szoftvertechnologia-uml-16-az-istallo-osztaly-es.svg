@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="770" viewBox="0 0 860 770">
+<defs>
+<marker id="g" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="dc" viewBox="0 0 20 12" refX="19" refY="6" markerWidth="20" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L10,1 L19,6 L10,11 z" fill="#1F3146" stroke="#1F3146" stroke-width="1.5"/></marker>
+</defs>
+<rect width="860" height="770" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" stroke-width="2">
+<!-- osztálydiagram -->
+<g fill="none" stroke="#1F3146">
+<line x1="265" y1="74" x2="265" y2="150" marker-start="url(#dc)"/>
+<line x1="265" y1="194" x2="265" y2="270" marker-start="url(#dc)"/>
+<path d="M200,288 H120 V350 H232 V314"/>
+<line x1="330" y1="292" x2="560" y2="292"/>
+<line x1="580" y1="400" x2="620" y2="334" marker-end="url(#g)"/>
+<line x1="740" y1="400" x2="700" y2="334" marker-end="url(#g)"/>
+</g>
+<g font-size="15">
+<text x="275" y="108">1</text>
+<text x="275" y="142">1..2</text>
+<text x="275" y="228">1</text>
+<text x="275" y="262">1..*</text>
+<text x="132" y="280">right</text>
+<text x="132" y="306">0..1</text>
+<text x="224" y="336" text-anchor="end">left</text>
+<text x="242" y="336">0..1</text>
+<text x="176" y="372" text-anchor="middle">neighbor</text>
+<text x="340" y="284">1</text>
+<text x="548" y="284" text-anchor="end">0..1</text>
+</g>
+<rect x="200" y="30" width="130" height="44" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<text x="265" y="58" text-anchor="middle" font-size="18" font-weight="700">Stable</text>
+<rect x="200" y="150" width="130" height="44" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<text x="265" y="178" text-anchor="middle" font-size="18" font-weight="700">Row</text>
+<rect x="200" y="270" width="130" height="44" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<text x="265" y="298" text-anchor="middle" font-size="18" font-weight="700">Box</text>
+<rect x="560" y="250" width="200" height="84" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<line x1="560" y1="286" x2="760" y2="286" stroke="#1F3146"/>
+<line x1="560" y1="320" x2="760" y2="320" stroke="#1F3146"/>
+<text x="660" y="275" text-anchor="middle" font-size="18"><tspan font-weight="700">Horse</tspan> {abstract}</text>
+<text x="572" y="309" font-size="16">name : String</text>
+<rect x="520" y="400" width="120" height="44" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<text x="580" y="428" text-anchor="middle" font-size="18" font-weight="700">Mare</text>
+<rect x="680" y="400" width="120" height="44" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<text x="740" y="428" text-anchor="middle" font-size="18" font-weight="700">Stallion</text>
+<line x1="40" y1="462" x2="820" y2="462" stroke="#C9D3DE"/>
+<!-- példánymodell -->
+<g stroke="#1F3146">
+<line x1="190" y1="550" x2="190" y2="610"/>
+<line x1="260" y1="620" x2="360" y2="526"/>
+<line x1="260" y1="630" x2="360" y2="610"/>
+<line x1="260" y1="640" x2="360" y2="694"/>
+<line x1="425" y1="540" x2="425" y2="590"/>
+<line x1="425" y1="630" x2="425" y2="680"/>
+<line x1="490" y1="520" x2="600" y2="497"/>
+<line x1="490" y1="700" x2="600" y2="687"/>
+</g>
+<g font-size="16" text-anchor="middle">
+<rect x="120" y="510" width="140" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="190" y="536" text-decoration="underline">s : Stable</text>
+<rect x="120" y="610" width="140" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="190" y="636" text-decoration="underline">r : Row</text>
+<rect x="360" y="500" width="130" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="425" y="526" text-decoration="underline">b1 : Box</text>
+<rect x="360" y="590" width="130" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="425" y="616" text-decoration="underline">b2 : Box</text>
+<rect x="360" y="680" width="130" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="425" y="706" text-decoration="underline">b3 : Box</text>
+<rect x="600" y="480" width="200" height="68" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="600" y1="514" x2="800" y2="514" stroke="#1F3146"/>
+<text x="700" y="503" text-decoration="underline">: Stallion</text>
+<text x="700" y="537">name = "Kapitány"</text>
+<rect x="600" y="670" width="200" height="68" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="600" y1="704" x2="800" y2="704" stroke="#1F3146"/>
+<text x="700" y="693" text-decoration="underline">: Mare</text>
+<text x="700" y="727">name = "Suhanó"</text>
+</g>
+</g>
+</svg>

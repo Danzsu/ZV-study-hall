@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="660" viewBox="0 0 1060 660">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="1060" height="660" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="260" y="24" width="220" height="66" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="53.4" font-size="19" font-weight="700" text-anchor="middle">munkakönyvtár</text>
+<text x="370" y="74.8" font-size="16" text-anchor="middle">[working directory]</text>
+<line x1="370" y1="90" x2="370" y2="290" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="510" y="24" width="220" height="66" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="620" y="53.4" font-size="19" font-weight="700" text-anchor="middle">érkeztető terület</text>
+<text x="620" y="74.8" font-size="16" text-anchor="middle">[staging area]</text>
+<line x1="620" y1="90" x2="620" y2="290" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="760" y="24" width="220" height="66" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="870" y="53.4" font-size="19" font-weight="700" text-anchor="middle">.git könyvtár</text>
+<text x="870" y="74.8" font-size="16" text-anchor="middle">(tárhely)</text>
+<line x1="870" y1="90" x2="870" y2="290" stroke="#C9D3DE" stroke-width="2"/>
+<line x1="868" y1="142" x2="372" y2="142" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="620" y="130" font-size="18" text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke"><tspan font-family="Consolas, 'Courier New', monospace">checkout</tspan> vagy <tspan font-family="Consolas, 'Courier New', monospace">switch</tspan></text>
+<line x1="372" y1="208" x2="618" y2="208" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="495" y="196" font-size="18" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">add</text>
+<line x1="622" y1="262" x2="868" y2="262" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="745" y="250" font-size="18" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">commit</text>
+<rect x="24" y="112" width="214" height="108" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="131" y="142.4" font-size="15" text-anchor="middle">Aktuális állapot, amin</text>
+<text x="131" y="161.6" font-size="15" text-anchor="middle">dolgozunk. Ebben</text>
+<text x="131" y="180.8" font-size="15" text-anchor="middle">változtathatók a</text>
+<text x="131" y="200" font-size="15" text-anchor="middle">fájlok, könyvtárak!</text>
+<line x1="238" y1="140" x2="300" y2="90" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="886" y="160" width="150" height="108" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="961" y="190.4" font-size="15" text-anchor="middle">Teljes történet,</text>
+<text x="961" y="209.6" font-size="15" text-anchor="middle">összes változás</text>
+<text x="961" y="228.8" font-size="15" text-anchor="middle">(speciális</text>
+<text x="961" y="248" font-size="15" text-anchor="middle">adatstruktúrák)</text>
+<line x1="940" y1="160" x2="930" y2="90" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="24" y1="312" x2="1036" y2="312" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="120" y="336" width="160" height="42" rx="5" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="200" y="363.3" font-size="18" font-weight="700" text-anchor="middle">Untracked</text>
+<line x1="200" y1="378" x2="200" y2="636" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="350" y="336" width="160" height="42" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="430" y="363.3" font-size="18" font-weight="700" text-anchor="middle">Unmodified</text>
+<line x1="430" y1="378" x2="430" y2="636" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="580" y="336" width="160" height="42" rx="5" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="660" y="363.3" font-size="18" font-weight="700" text-anchor="middle">Modified</text>
+<line x1="660" y1="378" x2="660" y2="636" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="810" y="336" width="160" height="42" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="890" y="363.3" font-size="18" font-weight="700" text-anchor="middle">Staged</text>
+<line x1="890" y1="378" x2="890" y2="636" stroke="#C9D3DE" stroke-width="2"/>
+<line x1="202" y1="424" x2="888" y2="424" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="545" y="414" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke">Add the file</text>
+<line x1="432" y1="480" x2="658" y2="480" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="545" y="470" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke">Edit the file</text>
+<line x1="662" y1="536" x2="888" y2="536" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="775" y="526" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke">Stage the file</text>
+<line x1="428" y1="536" x2="202" y2="536" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="315" y="526" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke">Remove the file</text>
+<line x1="888" y1="600" x2="432" y2="600" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="660" y="590" font-size="16" text-anchor="middle" stroke="#fff" stroke-width="7" paint-order="stroke">Commit</text>
+</g>
+</svg>

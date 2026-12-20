@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="590" viewBox="0 0 1040 590">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker></defs>
+<rect width="1040" height="590" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- panel labels -->
+<text x="112" y="36" font-size="18" font-weight="700">Hardver: kádgörbe</text>
+<text x="640" y="36" font-size="18" font-weight="700">Szoftver</text>
+
+<!-- ===== hardware bathtub ===== -->
+<g font-size="15" font-weight="700" text-anchor="middle">
+<text x="191" y="72">Decreasing</text><text x="191" y="90">Failure Rate</text>
+<text x="350" y="72">Constant</text><text x="350" y="90">Failure Rate</text>
+<text x="488" y="72">Increasing</text><text x="488" y="90">Failure Rate</text>
+</g>
+<line x1="270" y1="104" x2="270" y2="458" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<line x1="430" y1="104" x2="430" y2="458" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- constant random failures -->
+<line x1="113" y1="400" x2="540" y2="400" stroke="#1D6365" stroke-width="2.5"/>
+<!-- early infant mortality -->
+<path d="M114,250 C140,330 180,385 270,415 C350,438 450,442 535,440" fill="none" stroke="#B23B3B" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+<!-- wear out -->
+<path d="M114,450 C250,445 350,432 440,412 C490,398 515,340 535,262" fill="none" stroke="#1D6365" stroke-width="3" stroke-dasharray="2 5" stroke-linecap="round"/>
+<!-- observed -->
+<path d="M114,170 C150,260 200,300 270,310 C330,318 380,318 430,308 C470,298 500,240 520,150" fill="none" stroke="#1F3146" stroke-width="3"/>
+<!-- curve labels -->
+<g font-size="14" font-weight="700" text-anchor="middle">
+<text x="350" y="276">Observed Failure</text><text x="350" y="293">Rate</text>
+<text x="350" y="366" fill="#1D6365">Constant (Random)</text><text x="350" y="383" fill="#1D6365">Failures</text>
+<text x="474" y="332" fill="#1D6365">Wear Out</text><text x="474" y="349" fill="#1D6365">Failures</text>
+<text x="196" y="136" fill="#B23B3B">Early „Infant</text><text x="196" y="153" fill="#B23B3B">Mortality” Failure</text>
+</g>
+<line x1="160" y1="160" x2="132" y2="290" stroke="#B23B3B" stroke-width="1.5"/>
+<!-- axes -->
+<line x1="112" y1="460" x2="112" y2="112" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="112" y1="460" x2="552" y2="460" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="330" y="486" text-anchor="middle" font-size="16" font-weight="700">Time</text>
+<text transform="translate(94 286) rotate(-90)" text-anchor="middle" font-size="16" font-weight="700">Failure Rate</text>
+<rect x="60" y="504" width="492" height="62" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="306" y="530" text-anchor="middle" font-size="15">Feltételezés: kellően kitesztelt, gyártási hibáktól</text>
+<text x="306" y="552" text-anchor="middle" font-size="15">mentes eszköznél konstans meghibásodási ráta</text>
+
+<!-- ===== software ===== -->
+<!-- legend -->
+<line x1="860" y1="124" x2="900" y2="124" stroke="#1F3146" stroke-width="3"/>
+<text x="910" y="129" font-size="15">tényleges görbe</text>
+<line x1="860" y1="150" x2="900" y2="150" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="910" y="155" font-size="15">idealizált görbe</text>
+<!-- idealized -->
+<path d="M642,170 C690,330 740,380 1000,385" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- actual with spikes -->
+<path d="M642,170 C670,280 700,350 735,370 L745,285 C760,330 790,355 825,358 L835,265 C850,315 880,340 915,345 L925,245 C940,300 975,325 1005,330" fill="none" stroke="#1F3146" stroke-width="3" stroke-linejoin="round"/>
+<!-- change markers -->
+<g font-size="15" font-weight="700" fill="#1D6365" text-anchor="middle">
+<text x="745" y="200">változás</text><text x="835" y="200">változás</text><text x="925" y="200">változás</text>
+</g>
+<g stroke="#1D6365" stroke-width="2">
+<line x1="745" y1="208" x2="745" y2="279" marker-end="url(#t)"/>
+<line x1="835" y1="208" x2="835" y2="259" marker-end="url(#t)"/>
+<line x1="925" y1="208" x2="925" y2="239" marker-end="url(#t)"/>
+</g>
+<!-- axes -->
+<line x1="640" y1="460" x2="640" y2="112" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="640" y1="460" x2="1016" y2="460" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="828" y="486" text-anchor="middle" font-size="16" font-weight="700">Idő</text>
+<text transform="translate(622 286) rotate(-90)" text-anchor="middle" font-size="16" font-weight="700">Meghibásodási ráta</text>
+<rect x="600" y="504" width="416" height="62" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="808" y="530" text-anchor="middle" font-size="15">Sok a külső függőség (pl. Log4J),</text>
+<text x="808" y="552" text-anchor="middle" font-size="15">és változhat a futtatási környezet</text>
+</g>
+</svg>

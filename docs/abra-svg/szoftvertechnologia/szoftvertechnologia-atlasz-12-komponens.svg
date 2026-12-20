@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="196" viewBox="0 0 1040 196">
+<rect width="1040" height="196" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="30" y="54" width="230" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="230" y="66" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="225" y="70" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="225" y="78" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="145.0" y="104" text-anchor="middle" font-size="15">«component»</text>
+<text x="145.0" y="128" text-anchor="middle" font-weight="700" font-size="18">Kioszk</text>
+<rect x="405" y="54" width="230" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="605" y="66" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="600" y="70" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="600" y="78" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="520.0" y="104" text-anchor="middle" font-size="15">«component»</text>
+<text x="520.0" y="128" text-anchor="middle" font-weight="700" font-size="18">Foglalási szolgáltatás</text>
+<rect x="780" y="54" width="230" height="96" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="980" y="66" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="975" y="70" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="975" y="78" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="895.0" y="104" text-anchor="middle" font-size="15">«component»</text>
+<text x="895.0" y="128" text-anchor="middle" font-weight="700" font-size="18">Küldő adapter</text>
+<line x1="260" y1="102.0" x2="316.5" y2="102.0" stroke="#1F3146" stroke-width="2"/>
+<path d="M332.5,86.0 A16,16 0 0 0 332.5,118.0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="405" y1="102.0" x2="341.5" y2="102.0" stroke="#1F3146" stroke-width="2"/>
+<circle cx="332.5" cy="102.0" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="332.5" y="72.0" text-anchor="middle" font-weight="700" font-size="17">FoglalásAPI</text>
+<text x="324.5" y="142.0" text-anchor="end" font-size="14" fill="#1D6365">igényelt</text>
+<text x="340.5" y="142.0" font-size="14" fill="#1D6365">nyújtott</text>
+<line x1="635" y1="102.0" x2="691.5" y2="102.0" stroke="#1F3146" stroke-width="2"/>
+<path d="M707.5,86.0 A16,16 0 0 0 707.5,118.0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="780" y1="102.0" x2="716.5" y2="102.0" stroke="#1F3146" stroke-width="2"/>
+<circle cx="707.5" cy="102.0" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="707.5" y="72.0" text-anchor="middle" font-weight="700" font-size="17">Értesítés</text>
+<text x="699.5" y="142.0" text-anchor="end" font-size="14" fill="#1D6365">igényelt</text>
+<text x="715.5" y="142.0" font-size="14" fill="#1D6365">nyújtott</text>
+</g></svg>

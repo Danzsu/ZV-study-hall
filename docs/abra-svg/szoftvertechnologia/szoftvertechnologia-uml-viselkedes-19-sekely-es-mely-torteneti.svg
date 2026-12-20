@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="15">
+<rect x="46" y="66" width="150" height="26" rx="3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="56" y="85" font-weight="700">K/SZ protokoll</text>
+<rect x="30" y="92" width="290" height="380" rx="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M214,92 C214,54 270,54 270,90" stroke="#1D6365" stroke-width="2" fill="none" marker-end="url(#ot)"/>
+<text x="242" y="46" text-anchor="middle" fill="#1D6365">szüneteltet / vár(1mp)</text>
+<circle cx="74" cy="126" r="9" fill="#1F3146"/>
+<line x1="74" y1="135" x2="74" y2="166" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="52" y="168" width="246" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="175" y="194" text-anchor="middle" font-weight="700" font-size="16">Használatban</text>
+<text x="175" y="224" text-anchor="middle">újraindítás / defer</text>
+<rect x="242" y="243" width="13" height="10" rx="4" fill="none" stroke="#1F3146" stroke-width="1.6"/><rect x="265" y="243" width="13" height="10" rx="4" fill="none" stroke="#1F3146" stroke-width="1.6"/><line x1="255" y1="248" x2="265" y2="248" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="74" y1="264" x2="74" y2="408" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="82" y="340">ki /</text>
+<circle cx="74" cy="422" r="12" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="74" cy="422" r="6" fill="#1F3146"/>
+<line x1="150" y1="264" x2="150" y2="396" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="130" y="398" width="168" height="48" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="214" y="428" text-anchor="middle" font-weight="700" font-size="16">Üzemen kívül</text>
+<line x1="278" y1="398" x2="278" y2="266" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="270" y="340" text-anchor="end">Újraindítás /</text>
+<text x="175" y="506" text-anchor="middle" font-size="16" font-weight="700">history nélkül:</text>
+<text x="175" y="528" text-anchor="middle" font-size="16">újra a kezdőállapotból</text>
+<rect x="381" y="66" width="150" height="26" rx="3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="391" y="85" font-weight="700">K/SZ protokoll′</text>
+<rect x="365" y="92" width="290" height="380" rx="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M549,92 C549,54 605,54 605,110" stroke="#1D6365" stroke-width="2" fill="none" marker-end="url(#ot)"/>
+<circle cx="605" cy="126" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="605" y="132" text-anchor="middle" font-weight="700" font-size="16">H</text>
+<line x1="605" y1="142" x2="605" y2="166" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="577" y="46" text-anchor="middle" fill="#1D6365">szüneteltet / vár(1mp)</text>
+<circle cx="409" cy="126" r="9" fill="#1F3146"/>
+<line x1="409" y1="135" x2="409" y2="166" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="387" y="168" width="246" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="510" y="194" text-anchor="middle" font-weight="700" font-size="16">Használatban</text>
+<text x="510" y="224" text-anchor="middle">újraindítás / defer</text>
+<rect x="577" y="243" width="13" height="10" rx="4" fill="none" stroke="#1F3146" stroke-width="1.6"/><rect x="600" y="243" width="13" height="10" rx="4" fill="none" stroke="#1F3146" stroke-width="1.6"/><line x1="590" y1="248" x2="600" y2="248" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="409" y1="264" x2="409" y2="408" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="417" y="340">ki /</text>
+<circle cx="409" cy="422" r="12" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="409" cy="422" r="6" fill="#1F3146"/>
+<line x1="485" y1="264" x2="485" y2="396" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="465" y="398" width="168" height="48" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="549" y="428" text-anchor="middle" font-weight="700" font-size="16">Üzemen kívül</text>
+<line x1="613" y1="398" x2="613" y2="266" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="605" y="340" text-anchor="end">Újraindítás /</text>
+<text x="510" y="506" text-anchor="middle" font-size="16" font-weight="700">H (sekély): csak a felső</text>
+<text x="510" y="528" text-anchor="middle" font-size="16">szintet állítja vissza</text>
+<rect x="716" y="66" width="150" height="26" rx="3" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="726" y="85" font-weight="700">K/SZ protokoll″</text>
+<rect x="700" y="92" width="290" height="380" rx="18" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M884,92 C884,54 940,54 940,110" stroke="#1D6365" stroke-width="2" fill="none" marker-end="url(#ot)"/>
+<circle cx="940" cy="126" r="16" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="940" y="132" text-anchor="middle" font-weight="700" font-size="16">H*</text>
+<line x1="940" y1="142" x2="940" y2="166" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="912" y="46" text-anchor="middle" fill="#1D6365">szüneteltet / vár(1mp)</text>
+<circle cx="744" cy="126" r="9" fill="#1F3146"/>
+<line x1="744" y1="135" x2="744" y2="166" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="722" y="168" width="246" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="845" y="194" text-anchor="middle" font-weight="700" font-size="16">Használatban</text>
+<text x="845" y="224" text-anchor="middle">újraindítás / defer</text>
+<rect x="912" y="243" width="13" height="10" rx="4" fill="none" stroke="#1F3146" stroke-width="1.6"/><rect x="935" y="243" width="13" height="10" rx="4" fill="none" stroke="#1F3146" stroke-width="1.6"/><line x1="925" y1="248" x2="935" y2="248" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="744" y1="264" x2="744" y2="408" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="752" y="340">ki /</text>
+<circle cx="744" cy="422" r="12" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="744" cy="422" r="6" fill="#1F3146"/>
+<line x1="820" y1="264" x2="820" y2="396" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="800" y="398" width="168" height="48" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="884" y="428" text-anchor="middle" font-weight="700" font-size="16">Üzemen kívül</text>
+<line x1="948" y1="398" x2="948" y2="266" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="940" y="340" text-anchor="end">Újraindítás /</text>
+<text x="845" y="506" text-anchor="middle" font-size="16" font-weight="700">H* (mély): a teljes</text>
+<text x="845" y="528" text-anchor="middle" font-size="16">konfigurációt állítja vissza</text>
+</g>
+</svg>

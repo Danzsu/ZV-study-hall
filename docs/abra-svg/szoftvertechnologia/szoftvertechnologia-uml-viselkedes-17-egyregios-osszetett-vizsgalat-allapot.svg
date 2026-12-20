@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="352" viewBox="0 0 1000 352">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="1000" height="352" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<!-- top-level initial -->
+<circle cx="120" cy="30" r="9" fill="#1F3146"/>
+<line x1="120" y1="39" x2="120" y2="62" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<!-- Vizsgálat composite -->
+<rect x="40" y="64" width="580" height="264" rx="14" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="64" y="94" font-weight="700" font-size="20">Vizsgálat</text>
+<text x="64" y="120">entry / NYIT</text>
+<text x="64" y="144">exit / ZÁR</text>
+<line x1="40" y1="158" x2="620" y2="158" stroke="#1F3146" stroke-width="2"/>
+<!-- inner initial -->
+<circle cx="70" cy="248" r="8" fill="#1F3146"/>
+<line x1="78" y1="248" x2="98" y2="248" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<!-- Előkészítés -->
+<rect x="100" y="200" width="170" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="185" y="226" text-anchor="middle" font-weight="700" font-size="18">Előkészítés</text>
+<line x1="100" y1="238" x2="270" y2="238" stroke="#1F3146" stroke-width="2"/>
+<text x="114" y="262">entry / E1</text>
+<text x="114" y="284">exit / E2</text>
+<!-- Ellenőrzés -->
+<rect x="430" y="200" width="170" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="515" y="226" text-anchor="middle" font-weight="700" font-size="18">Ellenőrzés</text>
+<line x1="430" y1="238" x2="600" y2="238" stroke="#1F3146" stroke-width="2"/>
+<text x="444" y="262">entry / K1</text>
+<text x="444" y="284">exit / K2</text>
+<line x1="270" y1="248" x2="428" y2="248" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="350" y="238" text-anchor="middle">futtatás / FUT</text>
+<!-- Befejezett -->
+<rect x="800" y="176" width="160" height="96" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="880" y="202" text-anchor="middle" font-weight="700" font-size="18">Befejezett</text>
+<line x1="800" y1="214" x2="960" y2="214" stroke="#1F3146" stroke-width="2"/>
+<text x="814" y="238">entry / B1</text>
+<text x="814" y="260">exit / B2</text>
+<line x1="620" y1="196" x2="798" y2="196" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="186" text-anchor="middle">lezárás / NAPLÓ</text>
+<line x1="800" y1="252" x2="622" y2="252" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="710" y="276" text-anchor="middle">újranyitás / ÚJ</text>
+</g>
+</svg>

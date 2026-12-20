@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="560" viewBox="0 0 1100 560">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="1100" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="440" y="24" width="220" height="66" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="550" y="54.5" font-size="22" font-weight="700" text-anchor="middle">Webáruház 1.0</text>
+<text x="550" y="76.7" font-size="16" text-anchor="middle">78 embernap</text>
+<line x1="550" y1="90" x2="550" y2="117" stroke="#1F3146" stroke-width="2"/>
+<line x1="130" y1="117" x2="970" y2="117" stroke="#1F3146" stroke-width="2"/>
+<line x1="130" y1="117" x2="130" y2="142" stroke="#1F3146" stroke-width="2"/>
+<rect x="30" y="142" width="200" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="130" y="169" font-size="16" font-weight="700" text-anchor="middle">1. Követelmények</text>
+<text x="130" y="188.5" font-size="15" text-anchor="middle">16 embernap</text>
+<rect x="55" y="230" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="143.5" y="252" font-size="15" font-weight="700" text-anchor="middle">1.1 Igényfelmérés</text>
+<text x="143.5" y="271.2" font-size="15" text-anchor="middle">6 embernap</text>
+<text x="143.5" y="290.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">elemző</text>
+<rect x="55" y="316" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="143.5" y="338.1" font-size="15" font-weight="700" text-anchor="middle">1.2 Specifikáció</text>
+<text x="143.5" y="357.2" font-size="15" text-anchor="middle">10 embernap</text>
+<text x="143.5" y="376.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">elemző</text>
+<polygon points="69,427 80,438 69,449 58,438" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
+<text x="85" y="443" font-size="15">Követelmény-baseline</text>
+<line x1="43" y1="204" x2="43" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="43" y1="266" x2="55" y2="266" stroke="#1F3146" stroke-width="2"/>
+<line x1="43" y1="352" x2="55" y2="352" stroke="#1F3146" stroke-width="2"/>
+<line x1="43" y1="438" x2="58" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="340" y1="117" x2="340" y2="142" stroke="#1F3146" stroke-width="2"/>
+<rect x="240" y="142" width="200" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="340" y="169" font-size="16" font-weight="700" text-anchor="middle">2. Tervezés</text>
+<text x="340" y="188.5" font-size="15" text-anchor="middle">10 embernap</text>
+<rect x="265" y="230" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="353.5" y="252" font-size="15" font-weight="700" text-anchor="middle">2.1 Architektúra</text>
+<text x="353.5" y="271.2" font-size="15" text-anchor="middle">6 embernap</text>
+<text x="353.5" y="290.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">architekt</text>
+<rect x="265" y="316" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="353.5" y="338.1" font-size="15" font-weight="700" text-anchor="middle">2.2 Adatmodell</text>
+<text x="353.5" y="357.2" font-size="15" text-anchor="middle">4 embernap</text>
+<text x="353.5" y="376.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">architekt</text>
+<polygon points="279,427 290,438 279,449 268,438" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
+<text x="295" y="443" font-size="15">Tervezési review</text>
+<line x1="253" y1="204" x2="253" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="253" y1="266" x2="265" y2="266" stroke="#1F3146" stroke-width="2"/>
+<line x1="253" y1="352" x2="265" y2="352" stroke="#1F3146" stroke-width="2"/>
+<line x1="253" y1="438" x2="268" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="550" y1="117" x2="550" y2="142" stroke="#1F3146" stroke-width="2"/>
+<rect x="450" y="142" width="200" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="550" y="169" font-size="16" font-weight="700" text-anchor="middle">3. Megvalósítás</text>
+<text x="550" y="188.5" font-size="15" text-anchor="middle">30 embernap</text>
+<rect x="475" y="230" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="563.5" y="252" font-size="15" font-weight="700" text-anchor="middle">3.1 Termékkatalógus</text>
+<text x="563.5" y="271.2" font-size="15" text-anchor="middle">12 embernap</text>
+<text x="563.5" y="290.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">fejlesztő A</text>
+<rect x="475" y="316" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="563.5" y="338.1" font-size="15" font-weight="700" text-anchor="middle">3.2 Kosár modul</text>
+<text x="563.5" y="357.2" font-size="15" text-anchor="middle">10 embernap</text>
+<text x="563.5" y="376.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">fejlesztő B</text>
+<rect x="475" y="402" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="563.5" y="424.1" font-size="15" font-weight="700" text-anchor="middle">3.3 Fizetési adapter</text>
+<text x="563.5" y="443.2" font-size="15" text-anchor="middle">8 embernap</text>
+<text x="563.5" y="462.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">fejlesztő C</text>
+<line x1="463" y1="204" x2="463" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="463" y1="266" x2="475" y2="266" stroke="#1F3146" stroke-width="2"/>
+<line x1="463" y1="352" x2="475" y2="352" stroke="#1F3146" stroke-width="2"/>
+<line x1="463" y1="438" x2="475" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="760" y1="117" x2="760" y2="142" stroke="#1F3146" stroke-width="2"/>
+<rect x="660" y="142" width="200" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="760" y="169" font-size="16" font-weight="700" text-anchor="middle">4. Tesztelés</text>
+<text x="760" y="188.5" font-size="15" text-anchor="middle">11 embernap</text>
+<rect x="685" y="230" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="773.5" y="252" font-size="15" font-weight="700" text-anchor="middle">4.1 Integrációs teszt</text>
+<text x="773.5" y="271.2" font-size="15" text-anchor="middle">6 embernap</text>
+<text x="773.5" y="290.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">tesztelő</text>
+<rect x="685" y="316" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="773.5" y="338.1" font-size="15" font-weight="700" text-anchor="middle">4.2 Elfogadási teszt</text>
+<text x="773.5" y="357.2" font-size="15" text-anchor="middle">5 embernap</text>
+<text x="773.5" y="376.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">tesztelő</text>
+<polygon points="699,427 710,438 699,449 688,438" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
+<text x="715" y="443" font-size="15">Elfogadás</text>
+<line x1="673" y1="204" x2="673" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="673" y1="266" x2="685" y2="266" stroke="#1F3146" stroke-width="2"/>
+<line x1="673" y1="352" x2="685" y2="352" stroke="#1F3146" stroke-width="2"/>
+<line x1="673" y1="438" x2="688" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="970" y1="117" x2="970" y2="142" stroke="#1F3146" stroke-width="2"/>
+<rect x="870" y="142" width="200" height="62" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="970" y="169" font-size="16" font-weight="700" text-anchor="middle">5. Projektmenedzsment</text>
+<text x="970" y="188.5" font-size="15" text-anchor="middle">11 embernap</text>
+<rect x="895" y="230" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="983.5" y="252" font-size="15" font-weight="700" text-anchor="middle">5.1 Ütemezés</text>
+<text x="983.5" y="271.2" font-size="15" text-anchor="middle">8 embernap</text>
+<text x="983.5" y="290.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">projektmenedzser</text>
+<rect x="895" y="316" width="177" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="983.5" y="338.1" font-size="15" font-weight="700" text-anchor="middle">5.2 Kockázatkezelés</text>
+<text x="983.5" y="357.2" font-size="15" text-anchor="middle">3 embernap</text>
+<text x="983.5" y="376.4" font-size="15" text-anchor="middle" fill="#1D6365" font-style="italic">projektmenedzser</text>
+<polygon points="909,427 920,438 909,449 898,438" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
+<text x="925" y="443" font-size="15">Éles indulás</text>
+<line x1="883" y1="204" x2="883" y2="438" stroke="#1F3146" stroke-width="2"/>
+<line x1="883" y1="266" x2="895" y2="266" stroke="#1F3146" stroke-width="2"/>
+<line x1="883" y1="352" x2="895" y2="352" stroke="#1F3146" stroke-width="2"/>
+<line x1="883" y1="438" x2="898" y2="438" stroke="#1F3146" stroke-width="2"/>
+<polygon points="40,516 49,525 40,534 31,525" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
+<text x="56" y="530" font-size="15">mérföldkő</text>
+<rect x="160" y="514" width="26" height="20" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="194" y="530" font-size="15">munkacsomag: ráfordítás és felelős</text>
+</g>
+</svg>
