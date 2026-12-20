@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="404" viewBox="0 0 1040 404">
+<defs>
+<marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+</defs>
+<rect width="1040" height="404" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<!-- sd keret -->
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<rect x="24" y="24" width="992" height="356"/>
+<path d="M24,56 H206 L222,40 V24"/>
+</g>
+<text x="34" y="46" font-size="17"><tspan font-weight="700">sd</tspan> Felvételi kérés</text>
+<!-- magyarázó címkék (felül) -->
+<g stroke="#1D6365" stroke-width="2">
+<rect x="250" y="72" width="220" height="56" rx="9" fill="#FFF3D9"/>
+<rect x="590" y="72" width="290" height="56" rx="9" fill="#FFF3D9"/>
+<line x1="380" y1="128" x2="368" y2="186"/>
+<line x1="650" y1="128" x2="644" y2="176"/>
+</g>
+<g fill="#1D6365"><circle cx="368" cy="189" r="4"/><circle cx="644" cy="179" r="4"/></g>
+<g font-size="15">
+<text x="264" y="95">A kis nyíl az üzenet iránya,</text>
+<text x="264" y="117">teli hegy: szinkron hívás.</text>
+<text x="604" y="95">1.1: beágyazott sorszám, az 1-es hívás</text>
+<text x="604" y="117">kiszolgálása közben indított hívás.</text>
+</g>
+<!-- linkek -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="186" y1="213" x2="422" y2="213"/>
+<line x1="607" y1="213" x2="883" y2="213"/>
+</g>
+<!-- életvonalak (szereplők) -->
+<g stroke="#1F3146" stroke-width="2" fill="#EDF6F6">
+<rect x="56" y="190" width="130" height="46" rx="3"/>
+<rect x="422" y="190" width="185" height="46" rx="3"/>
+<rect x="883" y="190" width="100" height="46" rx="3"/>
+</g>
+<g text-anchor="middle" font-weight="700" font-size="17"><text x="121" y="219">k : Kioszk</text><text x="514" y="219">s : Szolgáltatás</text><text x="933" y="219">t : Tár</text></g>
+<!-- sorszámozott üzenetek a linkek mentén -->
+<text x="219" y="198">1: felvétel(kérés)</text>
+<text x="633" y="198">1.1: atomiMentés(kérés)</text>
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#f)">
+<line x1="349" y1="192" x2="389" y2="192"/>
+<line x1="817" y1="192" x2="857" y2="192"/>
+</g>
+<!-- magyarázó címkék (alul) -->
+<g stroke="#1D6365" stroke-width="2">
+<rect x="150" y="282" width="220" height="56" rx="9" fill="#FFF3D9"/>
+<rect x="470" y="282" width="200" height="56" rx="9" fill="#FFF3D9"/>
+<rect x="760" y="282" width="180" height="56" rx="9" fill="#FFF3D9"/>
+<line x1="280" y1="282" x2="280" y2="217"/>
+<line x1="540" y1="282" x2="540" y2="240"/>
+</g>
+<g fill="#1D6365"><circle cx="280" cy="215" r="4"/><circle cx="540" cy="238" r="4"/></g>
+<g font-size="15">
+<text x="164" y="305">Link: a két szereplő ismeri</text>
+<text x="164" y="327">egymást, ezen mehet üzenet.</text>
+<text x="484" y="305">Életvonal: név : Típus</text>
+<text x="484" y="327">(szerep, nincs aláhúzva).</text>
+<text x="774" y="305">Nincs k–t link: a kioszk</text>
+<text x="774" y="327">nem hívja a tárat.</text>
+</g>
+</g>
+</svg>

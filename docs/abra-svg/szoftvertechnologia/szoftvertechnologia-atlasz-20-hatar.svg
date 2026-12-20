@@ -1,8 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="940" height="300" viewBox="0 0 940 300">
-<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
-<rect width="940" height="300" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="336" viewBox="0 0 940 336">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+</defs>
+<rect width="940" height="336" fill="#fff"/>
 <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
-<line x1="60" y1="60" x2="462" y2="60" stroke="#1D6365" stroke-width="3"/>
+<line x1="60" y1="60" x2="461" y2="60" stroke="#1D6365" stroke-width="3"/>
 <circle cx="470" cy="60" r="8" fill="#fff" stroke="#1D6365" stroke-width="2.5"/>
 <text x="265" y="44" text-anchor="middle" font-weight="700" font-size="17" fill="#1D6365">Érvényes: t &lt; 12:00:00</text>
 <line x1="470" y1="108" x2="880" y2="108" stroke="#B23B3B" stroke-width="3"/>
@@ -12,21 +16,26 @@
 <text x="900" y="186" text-anchor="end" font-size="16" font-style="italic">t</text>
 <line x1="330" y1="153" x2="330" y2="167" stroke="#1F3146" stroke-width="2"/>
 <text x="330" y="146" text-anchor="middle" font-size="16">11:59:59</text>
-<line x1="330" y1="230" x2="330" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="330" y="254" text-anchor="middle" font-weight="700" font-size="16" fill="#1D6365">engedélyezett</text>
-<text x="330" y="276" text-anchor="middle" font-size="15">határ alatt</text>
 <line x1="470" y1="153" x2="470" y2="167" stroke="#1F3146" stroke-width="2"/>
 <text x="470" y="146" text-anchor="middle" font-size="16" font-weight="700">12:00:00</text>
-<line x1="470" y1="230" x2="470" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="470" y="254" text-anchor="middle" font-weight="700" font-size="16" fill="#B23B3B">elutasított</text>
-<text x="470" y="276" text-anchor="middle" font-size="15">határon</text>
 <line x1="610" y1="153" x2="610" y2="167" stroke="#1F3146" stroke-width="2"/>
 <text x="610" y="146" text-anchor="middle" font-size="16">12:00:01</text>
-<line x1="610" y1="230" x2="610" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
-<text x="610" y="254" text-anchor="middle" font-weight="700" font-size="16" fill="#B23B3B">elutasított</text>
-<text x="610" y="276" text-anchor="middle" font-size="15">határ felett</text>
-<circle cx="48" cy="249" r="7" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
-<text x="64" y="254" font-size="15">végpont benne van</text>
-<circle cx="48" cy="271" r="7" fill="#fff" stroke="#1F3146" stroke-width="2"/>
-<text x="64" y="276" font-size="15">végpont kizárva</text>
+<line x1="330" y1="232" x2="330" y2="171" stroke="#1D6365" stroke-width="3" marker-end="url(#ok)"/>
+<text x="330" y="256" text-anchor="middle" font-weight="700" font-size="16" fill="#1D6365">engedélyezett</text>
+<text x="330" y="278" text-anchor="middle" font-size="15">határ alatt</text>
+<line x1="470" y1="232" x2="470" y2="171" stroke="#B23B3B" stroke-width="3" marker-end="url(#no)"/>
+<text x="470" y="256" text-anchor="middle" font-weight="700" font-size="16" fill="#B23B3B">elutasított</text>
+<text x="470" y="278" text-anchor="middle" font-size="15">határon</text>
+<line x1="610" y1="232" x2="610" y2="171" stroke="#B23B3B" stroke-width="3" marker-end="url(#no)"/>
+<text x="610" y="256" text-anchor="middle" font-weight="700" font-size="16" fill="#B23B3B">elutasított</text>
+<text x="610" y="278" text-anchor="middle" font-size="15">határ felett</text>
+<path d="M310,298 V306 H630 V298" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<text x="470" y="326" text-anchor="middle" font-size="15">egy határérték = 3 teszt</text>
+<circle cx="704" cy="216" r="7" fill="#1F3146" stroke="#1F3146" stroke-width="2"/>
+<text x="720" y="221" font-size="15">végpont benne van</text>
+<circle cx="704" cy="242" r="7" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="720" y="247" font-size="15">végpont kizárva</text>
+<line x1="704" y1="282" x2="704" y2="260" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="720" y="270" font-size="15">tesztpont; színe és</text>
+<text x="720" y="289" font-size="15">felirata az eredmény</text>
 </g></svg>

@@ -2,6 +2,8 @@
 
 A Szoftvertechnológia témaköreinek 185 ábrája és forrásaik. Az ábrák elkészültek: PNG-ként a `public/media/`, SVG-forrásként az [`abra-svg/szoftvertechnologia/`](abra-svg/szoftvertechnologia/) mappában vannak, `<assetId>` néven, a jegyzet `<Figure>` elemmel hivatkozik rájuk. A feladatbank és a mélyítő jegyzet korábbi ábrái nem szerepelnek itt, de közülük az újrarajzolt tíznek (atlasz-09, -12, -15, -20, -23, mélyítő-29, -30, -33, -34, -36) az SVG-je is ugyanebben a mappában van.
 
+A 2026. december 20-i forrásösszevetés után újrarajzoltuk a feladatbank és a mélyítő jegyzet kifogásolt ábráit (atlasz-09–20, -22, -23, mélyítő-25, -26, -29, -33, -36), valamint a `teszteles-17` és az `uml-viselkedes-13` ábrát. Négy új ábra is készült: `uml-24` (a használatieset-diagram jelölései), `uml-viselkedes-33` (a szekvenciadiagram alapelemei), `melyito-35b` (hibák fázis szerint) és a visszakerült `szoftvertechnologia-state` (a Foglalás állapotgépe). Az összevetés oldala a `tools/source-compare-szoftvertechnologia/`, a hozzá tartozó új diaképek is az `abra-forrasok/szoftvertechnologia/` mappában vannak.
+
 Az első oszlop az egykori helyfoglaló címe; az ábra assetId-je ebből képzett (`szoftvertechnologia-<témakör>-<sorszám>-<a cím első szavai>`). A „saját példa” jelölésű soroknak nincs forrásábrája: ezek az ábrák a jegyzet szövege alapján készültek.
 
 A hivatkozott dia- és könyvoldalak képernyőképei az [`abra-forrasok/szoftvertechnologia/`](abra-forrasok/szoftvertechnologia/) mappában vannak, `<forrás>-p<oldal>.png` néven. A forrásrövidítések:

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="500" viewBox="0 0 1020 500">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="callout" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+</defs>
+<rect width="1020" height="500" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- state machine frame with name tab -->
+<rect x="30" y="30" width="940" height="330" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M30,30 H262 V50 L250,62 H30" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="42" y="52" font-size="16"><tspan font-weight="700">state machine</tspan> Foglalás</text>
+<!-- initial pseudostate -->
+<circle cx="80" cy="200" r="10" fill="#1F3146"/>
+<line x1="90" y1="200" x2="120" y2="200" stroke="#1F3146" stroke-width="2" marker-end="url(#open)"/>
+<!-- states -->
+<rect x="120" y="175" width="140" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="190" y="206" text-anchor="middle" font-weight="700" font-size="18">Aktív</text>
+<rect x="600" y="85" width="170" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="685" y="116" text-anchor="middle" font-weight="700" font-size="18">Lemondott</text>
+<rect x="600" y="265" width="170" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="685" y="296" text-anchor="middle" font-weight="700" font-size="18">Lejárt</text>
+<!-- final state -->
+<circle cx="880" cy="200" r="15" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="880" cy="200" r="8" fill="#1F3146"/>
+<!-- transitions: trigger [guard] / effect -->
+<path d="M190,175 V110 H598" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#open)"/>
+<text x="400" y="98" text-anchor="middle" font-size="16">lemond [kérelmező = tulajdonos]</text>
+<path d="M190,225 V290 H598" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#open)"/>
+<text x="400" y="278" text-anchor="middle" font-size="16">at(lejárat)</text>
+<path d="M770,110 H880 V183" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#open)"/>
+<path d="M770,290 H880 V217" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#open)"/>
+<!-- callouts -->
+<g stroke="#1D6365" stroke-width="2" fill="none">
+<line x1="80" y1="372" x2="80" y2="213" marker-end="url(#callout)"/>
+<line x1="685" y1="372" x2="685" y2="318" marker-end="url(#callout)"/>
+<line x1="400" y1="372" x2="400" y2="294" marker-end="url(#callout)"/>
+<line x1="950" y1="372" x2="896" y2="207" marker-end="url(#callout)"/>
+</g>
+<g fill="#1D6365" font-size="15" text-anchor="middle">
+<text x="80" y="390">kezdőállapot</text>
+<text x="80" y="408">[initial]</text>
+<text x="685" y="390">állapot</text>
+<text x="400" y="390">átmenet</text>
+<text x="950" y="390">végállapot</text>
+<text x="950" y="408">[final]</text>
+</g>
+<!-- legend -->
+<text x="30" y="452" font-size="15"><tspan font-weight="700">Átmenet címkéje:</tspan> trigger [őrfeltétel] / effekt</text>
+<text x="30" y="476" font-size="15"><tspan font-weight="700">Időesemény:</tspan> at(lejárat) a lejárat időpontjában következik be.</text>
+</g>
+</svg>

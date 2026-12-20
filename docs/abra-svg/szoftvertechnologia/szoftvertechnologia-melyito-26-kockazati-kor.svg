@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="714" viewBox="0 0 1000 714">
+<rect width="1000" height="714" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="150" y="60" width="180.0" height="180.0" fill="#FFF3D9"/>
+<rect x="330.0" y="60" width="180.0" height="180.0" fill="#F2C4C0"/>
+<rect x="150" y="240.0" width="180.0" height="180.0" fill="#E3F1EA"/>
+<rect x="330.0" y="240.0" width="180.0" height="180.0" fill="#F9DCC8"/>
+<line x1="222" y1="420" x2="222" y2="60" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="150" y1="348" x2="510" y2="348" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="294" y1="420" x2="294" y2="60" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="150" y1="276" x2="510" y2="276" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="366" y1="420" x2="366" y2="60" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="150" y1="204" x2="510" y2="204" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="438" y1="420" x2="438" y2="60" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="150" y1="132" x2="510" y2="132" stroke="#C9D3DE" stroke-width="1"/>
+<text x="160" y="84" text-anchor="start" font-size="16" font-weight="700">P3 – közepes</text>
+<text x="500" y="84" text-anchor="end" font-size="16" font-weight="700">P1 – kritikus</text>
+<text x="160" y="408" text-anchor="start" font-size="16" font-weight="700">P4 – alacsony</text>
+<text x="500" y="408" text-anchor="end" font-size="16" font-weight="700">P2 – magas</text>
+<line x1="330.0" y1="420" x2="330.0" y2="60" stroke="#1F3146" stroke-width="3"/>
+<line x1="150" y1="240.0" x2="510" y2="240.0" stroke="#1F3146" stroke-width="3"/>
+<rect x="150" y="60" width="360" height="360" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="150" y1="420" x2="150" y2="427" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="446" text-anchor="middle" font-size="15">0</text>
+<line x1="143" y1="420" x2="150" y2="420" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="425" text-anchor="end" font-size="15">0</text>
+<line x1="222" y1="420" x2="222" y2="427" stroke="#1F3146" stroke-width="2"/>
+<text x="222" y="446" text-anchor="middle" font-size="15">1</text>
+<line x1="143" y1="348" x2="150" y2="348" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="353" text-anchor="end" font-size="15">1</text>
+<line x1="294" y1="420" x2="294" y2="427" stroke="#1F3146" stroke-width="2"/>
+<text x="294" y="446" text-anchor="middle" font-size="15">2</text>
+<line x1="143" y1="276" x2="150" y2="276" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="281" text-anchor="end" font-size="15">2</text>
+<line x1="366" y1="420" x2="366" y2="427" stroke="#1F3146" stroke-width="2"/>
+<text x="366" y="446" text-anchor="middle" font-size="15">3</text>
+<line x1="143" y1="204" x2="150" y2="204" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="209" text-anchor="end" font-size="15">3</text>
+<line x1="438" y1="420" x2="438" y2="427" stroke="#1F3146" stroke-width="2"/>
+<text x="438" y="446" text-anchor="middle" font-size="15">4</text>
+<line x1="143" y1="132" x2="150" y2="132" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="137" text-anchor="end" font-size="15">4</text>
+<line x1="510" y1="420" x2="510" y2="427" stroke="#1F3146" stroke-width="2"/>
+<text x="510" y="446" text-anchor="middle" font-size="15">5</text>
+<line x1="143" y1="60" x2="150" y2="60" stroke="#1F3146" stroke-width="2"/>
+<text x="136" y="65" text-anchor="end" font-size="15">5</text>
+<text x="330.0" y="474" text-anchor="middle" font-size="16" font-weight="700">Impact (hatás)</text>
+<text transform="translate(100,240.0) rotate(-90)" text-anchor="middle" font-size="16" font-weight="700">Probability of Failure (valószínűség)</text>
+<circle cx="438" cy="204" r="16" fill="#1F3146"/>
+<text x="438" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R1</text>
+<circle cx="438" cy="132" r="16" fill="#1F3146"/>
+<text x="438" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R2</text>
+<circle cx="510" cy="276" r="16" fill="#1F3146"/>
+<text x="510" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R3</text>
+<circle cx="294" cy="204" r="16" fill="#1F3146"/>
+<text x="294" y="209" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R4</text>
+<circle cx="294" cy="276" r="16" fill="#1F3146"/>
+<text x="294" y="281" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R5</text>
+<text x="560" y="66" font-size="17" font-weight="700">Kockázat szintje = hatás × valószínűség</text>
+<text x="560" y="90" font-size="15">becslés 1–5 skálán: (hatás, valószínűség) → szint</text>
+<circle cx="576" cy="134" r="16" fill="#1F3146"/>
+<text x="576" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R1</text>
+<text x="602" y="132" font-size="15">Közvetlen olvasóillesztés hibázik</text>
+<text x="602" y="152" font-size="15">(18/20 sikeres próba) <tspan font-weight="700">(4, 3) → P1</tspan></text>
+<circle cx="576" cy="196" r="16" fill="#1F3146"/>
+<text x="576" y="201" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R2</text>
+<text x="602" y="194" font-size="15">Új olvasótípus, nem támogatott</text>
+<text x="602" y="214" font-size="15">meghajtó (16/20 sikeres próba) <tspan font-weight="700">(4, 4) → P1</tspan></text>
+<circle cx="576" cy="258" r="16" fill="#1F3146"/>
+<text x="576" y="263" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R3</text>
+<text x="602" y="256" font-size="15">Versengő kérések csúcsidőben:</text>
+<text x="602" y="276" font-size="15">kettős foglalás <tspan font-weight="700">(5, 2) → P2</tspan></text>
+<circle cx="576" cy="320" r="16" fill="#1F3146"/>
+<text x="576" y="325" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R4</text>
+<text x="602" y="318" font-size="15">A kioszk használhatósága</text>
+<text x="602" y="338" font-size="15">rosszabb a vártnál <tspan font-weight="700">(2, 3) → P3</tspan></text>
+<circle cx="576" cy="382" r="16" fill="#1F3146"/>
+<text x="576" y="387" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">R5</text>
+<text x="602" y="380" font-size="15">Környezeteltérés a próbán</text>
+<text x="602" y="400" font-size="15">(4/40 próbahiba) <tspan font-weight="700">(2, 2) → P4</tspan></text>
+<rect x="30" y="494" width="462" height="88" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="48" y="533.0" font-size="15" font-weight="700">P3 – Medium Impact: Can be tested if</text>
+<text x="48" y="553.0" font-size="15">budget and schedule permits</text>
+<rect x="520" y="494" width="462" height="88" rx="9" fill="#F2C4C0" stroke="#1F3146" stroke-width="2"/>
+<text x="538" y="523.0" font-size="15" font-weight="700">P1 – Critical Impact: Must be tested;</text>
+<text x="538" y="543.0" font-size="15">ideal candidate for automation</text>
+<text x="538" y="563.0" font-size="15">(candidate for automated smoke testing)</text>
+<rect x="30" y="598" width="462" height="88" rx="9" fill="#E3F1EA" stroke="#1F3146" stroke-width="2"/>
+<text x="48" y="627.0" font-size="15" font-weight="700">P4 – Low Impact: May not be tested;</text>
+<text x="48" y="647.0" font-size="15">no impact on application and</text>
+<text x="48" y="667.0" font-size="15">no need of automation</text>
+<rect x="520" y="598" width="462" height="88" rx="9" fill="#F9DCC8" stroke="#1F3146" stroke-width="2"/>
+<text x="538" y="647.0" font-size="15" font-weight="700">P2 – High Impact: Should be tested</text>
+</g></svg>
