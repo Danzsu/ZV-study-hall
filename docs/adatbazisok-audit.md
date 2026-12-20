@@ -159,7 +159,7 @@ Jelmagyarázat: **lefedett** = definíció és példa is van; **vékony** = van,
 
 | Altéma | Állapot | Vizsgakérdés | Teendő |
 | --- | --- | --- | --- |
-| ACID, ütemezés, soros/sorosítható, anomáliák | lefedett | K-p1, K-p7, K-p19 | [1]-definíciók; P/Q: sorosíthatóság ≠ fantommentesség, pattmentesség. |
+| ACID, ütemezés, soros/sorosítható, anomáliák | lefedett | K-p1, K-p7, K-p19 | [1]-definíciók; P/Q: a [1] szerint a sorosítható ütemezésben nincs fantom olvasás (a soros ekvivalens miatt), a pattmentességet nem garantálja. |
 | Zárak, legális ütemezés, patt, várakozási gráf, éhezés | lefedett | K-p32, P-35 | Csapda: sorosítható ütemezésben is lehet kör a várakozási gráfban. |
 | Egyszerű és RLOCK/WLOCK modell, sorosítási gráf, soros ekvivalensek | vékony | K-p31 | Ábra + `SerializationGraphLab`; a [1] 173. oldali példája (8 soros ekvivalens). |
 | 2PL, zárpont | lefedett | K-p17, K-p30 | P/Q: a 2PL sorosít, de nem véd lavina és rendszerhiba ellen. |

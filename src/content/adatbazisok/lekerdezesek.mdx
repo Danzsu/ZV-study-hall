@@ -724,6 +724,18 @@ M − 2 = 10. C(A,B) = 50 + 5 × 240 = 1 250. C(B,A) = 240 + 24 × 50 = 1 440. A
 
 </Reveal>
 
+<ExamExample title="A kanonikus alak műveletei (kérdésbank)">
+
+Egy relációalgebrai kifejezés kanonikus alakjában milyen műveletek és milyen sorrendben szerepelnek? (a) szelekció, projekció, természetes illesztés; (b) projekció, szelekció, Descartes-szorzat; (c) projekció, szelekció, természetes illesztés; (d) szelekció, projekció, Théta-illesztés; (e) szelekció, projekció, Descartes-szorzat.
+
+<Reveal title="Megoldás">
+
+A (b). A tankönyv szerint a kanonikus alak Descartes-szorzatokat, szelekciókat és projekciókat tartalmaz, ebben a végrehajtási sorrendben: $\pi_L(\sigma_F(R_1\times\dots\times R_n))$. Leírva, kívülről befelé olvasva ez projekció, szelekció, Descartes-szorzat. Illesztés nincs benne, azt a heurisztikus optimalizálás hozza létre a szorzatból és a szelekcióból.
+
+</Reveal>
+
+</ExamExample>
+
 ### Próbáld ki más memóriakerettel is
 
 <Block id="adatbazisok-optimalizalas-bekezdes-09">
@@ -1425,6 +1437,20 @@ Miért legális a fa protokollban a LOCK A, LOCK B, UNLOCK A, LOCK E sorozat, é
 A fa protokoll csak azt kéri, hogy a szülőn (E-nél B-n) éppen zár legyen, a felszabadításra nincs szabálya. A figyelmeztető protokoll kétfázisú, így az első UNLOCK után már nem jöhet LOCK vagy WARN.
 
 </Reveal>
+
+<ExamExample title="Sorosíthatóság és fantom olvasás (kérdésbank)">
+
+P: A sorosíthatóság az izoláció megvalósításának szükséges és elégséges feltétele, … Q: … ezért sorosítható ütemezés esetén nem kell tartani a fantom olvasástól.
+
+<Reveal title="Megoldás">
+
+P igaz, Q igaz és van összefüggés. A tankönyv gondolatmenete: a soros ütemezésekben a felsorolt problémák (köztük a fantom olvasás) fel sem merülnek. Az izolációs elv szerint a korrekt eredmény az, amit más tranzakció futása nélkül kapnánk, és egy ütemezés pontosan akkor korrekt, ha sorosítható. A sorosítható ütemezés hatása egy soros ütemezésével azonos, ezért abban sem lép fel fantom olvasás.
+
+A gyakorlatban ez csak akkor teljesül, ha a sorosíthatóságot a beszúrt és törölt rekordokra is biztosítjuk (például a teljes táblát vagy a feltételnek megfelelő tartományt zároljuk). Csak az egyes rekordokra vett zárakkal a fantom átcsúszhat. Vizsgán a tankönyvi válasz érvényes.
+
+</Reveal>
+
+</ExamExample>
 
 ## Fejezetvégi önellenőrzés
 

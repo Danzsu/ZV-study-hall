@@ -342,6 +342,18 @@ Minden állapotot figyelembe véve csak a Rába marad. Az SQL-fixture-ben a Tisz
 
 </Reveal>
 
+<ExamExample title="Legnagyobb vagy legkisebb elem (kérdésbank)">
+
+Adott az R(A) séma és a rá illeszkedő $r_1$ reláció, $r_2=r_1$. Mit fejez ki az $r_1\setminus\pi_{r_1.A}\,\sigma_{r_1.A<r_2.A}(r_1\times r_2)$ kifejezés? (a) $r_1$ legnagyobb és legkisebb elemének halmazát; (b) üres relációt; (c) $r_1$ legkisebb elemét; (d) $r_1$ legnagyobb elemét.
+
+<Reveal title="Megoldás">
+
+A (d). A szelekció azokat a párokat tartja meg, amelyekben az első elemnél van nagyobb. A vetület ezért minden olyan elem, amelynél létezik nagyobb, vagyis a legnagyobb kivételével mindegyik. Ezt $r_1$-ből kivonva csak a legnagyobb elem marad. Ha a vetület $r_2.A$-ra szólna, vagy a jel $>$ volna, a legkisebb elem jönne ki.
+
+</Reveal>
+
+</ExamExample>
+
 ## Relációs sématervezés ER-diagramból
 
 
@@ -908,6 +920,30 @@ Egyetlen rekord esetén bármely két kiválasztott sor azonos, így minden $X\t
 A séma függősége minden megengedett példányra üzleti szabály. Egy pillanatnyilag egysoros mérési táblán az eszköz azonosítója és a mért hőmérséklet kölcsönösen meghatározza egymást a mintában. Ebből nem következik, hogy új mérések után azonos hőmérséklethez csak egy eszköz tartozhat.
 
 </Block>
+
+<ExamExample title="Érdemi és eseti függések halmaza (kérdésbank)">
+
+Adott egy R séma és a sémára illeszkedő r(R) reláció. P: Mivel az R attribútumai között fennálló érdemi funkcionális függések halmaza mindig tartalmazza az eseti funkcionális függéseket is, … Q: … ezért az érdemi funkcionális függőségek segítségével teljeskörűen megállapíthatjuk, hogy melyik attribútumokban fordulhat elő redundáns adattárolás funkcionális függés következtében.
+
+<Reveal title="Megoldás">
+
+P hamis, Q igaz. A tankönyv szerint fordított a viszony: az eseti függőségek összessége csak bővebb lehet, mint az érdemieké, hiszen minden érdemi függés minden relációban, így az adott r-ben is teljesül. A Q a tervezés oldaláról igaz: a valóság modellezése az érdemi függőségekkel történik, ezek írják le, milyen redundancia léphet fel a séma bármely relációjában.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Eseti függések az adatok elemzésében (kérdésbank)">
+
+Adott egy R séma és a sémára illeszkedő r(R) reláció. P: Mivel az r-n fennálló eseti funkcionális függések halmaza mindig tartalmazza az érdemi funkcionális függéseket is, … Q: … ezért az eseti funkcionális függőségek segítségével további megállapításokat tehetünk, hogy melyik attribútumokban fordulhat még elő redundáns adattárolás.
+
+<Reveal title="Megoldás">
+
+P igaz, Q igaz és van összefüggés. Az eseti függések halmaza bővebb, mint az érdemieké (P). A tankönyv szerint egy működő rendszer adatainak elemzésében az eseti függőségeknek lehet nagyobb szerepe: a többlet eseti függések az adott relációban további redundanciára mutatnak, éppen azért, mert a halmazuk bővebb (Q).
+
+</Reveal>
+
+</ExamExample>
 
 ## Fejezetvégi önellenőrzés
 
