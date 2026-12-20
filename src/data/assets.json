@@ -29,10 +29,10 @@
  },
  "adatbazisok-blokkos-join-pufferek": {
   "src": "media/adatbazisok-blokkos-join-pufferek.png",
-  "alt": "Bal oldalon az r és az s reláció blokkjai. A külső ciklus r blokkjait (b_r olvasás), a belső s blokkjait (b_r · b_s olvasás) olvassa a memóriába, ahol egyszerre egy r- és egy s-blokk van. A két blokk minden (t_r, t_s) párján fut a θ teszt, a teljesülő párok t_r ∗ t_s alakban az eredménybe kerülnek. Jobb oldalon a blokkpárok rácsa: minden r-blokkhoz s összes blokkja újra sorra kerül, a legrosszabb eset költsége b_r + b_r · b_s.",
+  "alt": "Két párhuzamos panel ugyanazzal az r és s relációval (blokkok, bennük rekordcellák) és egy-egy memóriabeli r- és s-blokkal. A bal oldali nested loopnál a külső ciklus egyetlen t_r rekordot vesz, ezt veti össze az s-blokk minden t_s rekordjával, s-et n_r-szer olvassuk végig, a legrosszabb költség b_r + n_r · b_s. A jobb oldali block nested loopnál a külső ciklus egy teljes r-blokkot vesz, a két blokk minden (t_r, t_s) párját I/O nélkül vizsgálja, s-et b_r-szer olvassuk végig, a költség b_r + b_r · b_s; alul a közös kedvező eset, b_r + b_s.",
   "mime": "image/png",
-  "width": 1180,
-  "height": 476
+  "width": 1120,
+  "height": 846
  },
  "adatbazisok-idobelyeg-verziok": {
   "src": "media/adatbazisok-idobelyeg-verziok.png",
@@ -384,10 +384,10 @@
  },
  "szoftvertechnologia-atlasz-19-aktivitas": {
   "src": "media/szoftvertechnologia-atlasz-19-aktivitas.png",
-  "alt": "UML-aktivitásdiagram két függőleges partícióval (Kölcsönzési szolgáltatás, Dokumentumkezelő), fejlécükben a nevükkel. A kezdőcsomópontból egy vastag elágazó vonal [fork] indítja az A. Tartozékállapot mentése és a B. Bizonylat készítése akciót a saját sávjukban, majd egy vastag egyesítő vonal [join] mindkettőt bevárja, és csak utána jön a C. Értesítés és az aktivitás vége. Feliratok jelölik a kezdőcsomópontot, a forkot, a joint, az akciót, a partíciót és az aktivitás végét.",
+  "alt": "Két egyenlő szélességű partíció (Kölcsönzési szolgáltatás és Dokumentumkezelő) közös kerettel és fejléccel. A bal sáv kezdőcsomópontjából egy vastag fork-sáv két ágra bont: A. Tartozékállapot mentése a bal, B. Bizonylat készítése a jobb sávban; mindkettő egy join-sávba fut, ahonnan a C. Értesítés után az aktivitás vége következik. A vezérlési folyamok folytonos, nyitott hegyű nyilak; feliratos buborékok jelölik a partíciót, a forkot és a joint.",
   "mime": "image/png",
-  "width": 1030,
-  "height": 570
+  "width": 940,
+  "height": 536
  },
  "szoftvertechnologia-atlasz-20-hatar": {
   "src": "media/szoftvertechnologia-atlasz-20-hatar.png",
@@ -1966,7 +1966,7 @@
  },
  "szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12": {
   "src": "media/szoftvertechnologia-teszteles-17-a-kolcsonzesi-szabaly-12.png",
-  "alt": "Belépési ponttól (teli kör) S1, majd a D1, D2, D3 döntés (rombusz) jön; a döntési éleken őrfeltétel áll, például [nem aktív], [napok ≤ 3 vagy hosszabbíthat], illetve [else]. D3 else ága és S4 egy kis összefutási rombuszban (M1) találkozik, onnan S5 következik; S5, S3 és S2 egy második összefutásba (M2) fut, abból vezet él a kilépésbe (célkör). Az e1–e14 élek szaggatottak, M = 14 − 12 + 2 = 4. Alatta a T1–T5 tesztek bemenete, D1–D3 kimenete és bejárt élei, valamint a lefedettség összefoglalása.",
+  "alt": "Középső függőleges gerinc: belépés (teli kör), S1, majd a D1, D2, D3 döntés (rombusz), az M1 összefutás, S5, az M2 összefutás és alatta a kilépés (célkör). D1 [nem aktív] ága jobbra S2-be, D2 [napok kisebb mint 1 vagy nagyobb mint 7] ága balra S3-ba, D3 [napok ≤ 3 vagy hosszabbíthat] ága jobbra S4-be visz, amely az M1-be tér vissza; S3 a bal, S2 a jobb szélső sávon fut le az M2-be. Az e1–e14 élek szaggatottak, a jobb felső szövegbuborék szerint M = 14 − 12 + 2 = 4; alatta a T1–T5 tesztek táblázata és a lefedettség összefoglalása.",
   "mime": "image/png",
   "width": 1100,
   "height": 1150
@@ -2614,5 +2614,12 @@
   "mime": "image/png",
   "width": 1100,
   "height": 330
+ },
+ "szoftvertechnologia-melyito-39-devops-hurok": {
+  "src": "media/szoftvertechnologia-melyito-39-devops-hurok.png",
+  "alt": "Végtelenjel alakú, nyolc szakaszra osztott sáv. A bal (fejlesztési) hurok sötét szakaszai PLAN, CODE, BUILD és TEST, az óramutatóval ellentétes irányban; a kereszteződésben a piros kerettel kiemelt RELEASE, majd a jobb (üzemeltetési) hurok világos szakaszai DEPLOY, OPERATE és MEASURE az óramutató irányában, a nyílhegyes szakaszvégek a haladás irányát mutatják. Alul jegyzet: a V5 → V4 visszaállás itt történik, a kiadásnak azonosítható buildből kell jönnie.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 548
  }
 }

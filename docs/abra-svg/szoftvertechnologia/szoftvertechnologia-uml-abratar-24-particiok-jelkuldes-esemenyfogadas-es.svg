@@ -19,11 +19,11 @@
 <text x="806.6750000000001" y="60" text-anchor="middle" font-size="18" font-weight="700">Positioning System</text>
 <text x="806.6750000000001" y="84" text-anchor="middle" font-size="16">Pozicionáló rendszer</text>
 <circle cx="500.005" cy="130" r="11" fill="#1F3146"/>
-<line x1="500.005" y1="141" x2="500.005" y2="172" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="500.005" y1="141" x2="500.005" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <rect x="123.33500000000001" y="174" width="753.34" height="8" fill="#1F3146"/>
-<line x1="193.335" y1="182" x2="193.335" y2="224" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<line x1="500.005" y1="182" x2="500.005" y2="224" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
-<line x1="806.6750000000001" y1="182" x2="806.6750000000001" y2="224" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="193.335" y1="182" x2="193.335" y2="224" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="500.005" y1="182" x2="500.005" y2="224" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="806.6750000000001" y1="182" x2="806.6750000000001" y2="224" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <rect x="93.33500000000001" y="226" width="200" height="62" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
 <text x="193.335" y="253.0" text-anchor="middle" font-size="17">Monitor</text>
 <text x="193.335" y="274.0" text-anchor="middle" font-size="17">occupation</text>
@@ -33,27 +33,27 @@
 <rect x="706.6750000000001" y="226" width="200" height="62" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
 <text x="806.6750000000001" y="253.0" text-anchor="middle" font-size="17">Follow</text>
 <text x="806.6750000000001" y="274.0" text-anchor="middle" font-size="17">position</text>
-<line x1="193.335" y1="288" x2="193.335" y2="334" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="193.335" y1="288" x2="193.335" y2="334" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <path d="M113.33500000000001,336 H245.335 L275.33500000000004,366 L245.335,396 H113.33500000000001 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
 <text x="185.335" y="372" text-anchor="middle" font-size="17">Occupied</text>
 <text x="205.335" y="428" font-size="15" fill="#1D6365">jelküldés</text>
-<line x1="193.335" y1="396" x2="193.335" y2="470" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="193.335" y1="396" x2="193.335" y2="470" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <circle cx="193.335" cy="484" r="12" fill="#fff" stroke="#1F3146" stroke-width="2"/>
 <line x1="184.84980000000002" y1="475.5148" x2="201.8202" y2="492.4852" stroke="#1F3146" stroke-width="2"/>
 <line x1="184.84980000000002" y1="492.4852" x2="201.8202" y2="475.5148" stroke="#1F3146" stroke-width="2"/>
 <path d="M420.005,336 H580.005 V396 H420.005 L450.005,366 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
 <text x="512.005" y="372" text-anchor="middle" font-size="17">Occupied</text>
 <text x="512.005" y="428" font-size="15" fill="#1D6365">eseményfogadás</text>
-<line x1="500.005" y1="396" x2="500.005" y2="466" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="500.005" y1="396" x2="500.005" y2="466" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <rect x="400.005" y="468" width="200" height="62" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
 <text x="492.005" y="505.0" text-anchor="middle" font-size="17">Record video</text>
 <path d="M582.005,506 V522 M575.005,522 V514 H589.005 V522" fill="none" stroke="#1F3146" stroke-width="1.8"/>
 <text x="500.005" y="556" text-anchor="middle" font-size="15" fill="#1D6365">hívó akció</text>
-<line x1="806.6750000000001" y1="288" x2="806.6750000000001" y2="334" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="806.6750000000001" y1="288" x2="806.6750000000001" y2="334" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <path d="M789.6750000000001,336 H823.6750000000001 L789.6750000000001,386 H823.6750000000001 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
 <text x="834.6750000000001" y="368" font-size="17">after(5 s)</text>
 <text x="834.6750000000001" y="392" font-size="15" fill="#1D6365">időesemény</text>
-<line x1="806.6750000000001" y1="386" x2="806.6750000000001" y2="466" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<line x1="806.6750000000001" y1="386" x2="806.6750000000001" y2="466" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
 <rect x="706.6750000000001" y="468" width="200" height="62" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
 <text x="806.6750000000001" y="505.0" text-anchor="middle" font-size="17">Report position</text>
 </g>

@@ -53,19 +53,21 @@
 <main id="list"></main>
 <dialog id="zoom"></dialog>
 <script>
-// Each review round has its own generated data file defining window.FIGURES; ?kor=3 opens round 3.
+// Each review round has its own generated data file defining window.FIGURES; ?kor=3 or ?kor=4 opens that round.
 // A plain <script> (not fetch) keeps the page working from file:// too.
 const ROUNDS = {
   2: { data: 'figures.js', old: 'Régi (feat/subject-content)', note: 'A megjegyzésed:', store: 'source-compare-szoftvertechnologia-verdicts' },
   3: { data: 'figures-3.js', old: 'Előző (2. kör)', note: 'Miért került ide:', store: 'source-compare-szoftvertechnologia-verdicts-3' },
+  4: { data: 'figures-4.js', old: 'Előző (3. kör)', note: 'A 3. köri döntésed:', store: 'source-compare-szoftvertechnologia-verdicts-4' },
 }
-const round = new URLSearchParams(location.search).get('kor') === '3' ? 3 : 2
+const requested = Number(new URLSearchParams(location.search).get('kor'))
+const round = requested in ROUNDS ? requested : 2
 document.write(`<script src="${ROUNDS[round].data}"><\/script>`)
 </script>
 <script>
 const ROOT = '../../'
 const STORE = ROUNDS[round].store
-document.getElementById('title').textContent = `Ábrajavítások, ${round}. kör · ${round === 3 ? 'előző' : 'régi'} ↔ új ↔ forrás`
+document.getElementById('title').textContent = `Ábrajavítások, ${round}. kör · ${round > 2 ? 'előző' : 'régi'} ↔ új ↔ forrás`
 const verdicts = JSON.parse(localStorage.getItem(STORE) ?? '{}')
 const figures = window.FIGURES
 const escape = text => String(text ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
