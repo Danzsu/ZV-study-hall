@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="468" viewBox="0 0 1000 468">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="1000" height="468" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="24" y="52" width="160" height="64" rx="14" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="28" y="40" font-weight="700" font-size="18">Üres folyamat</text>
+<circle cx="64" cy="84" r="11" fill="#1F3146"/>
+<path d="M75,84 H129" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="144" cy="84" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="144" cy="84" r="7" fill="#1F3146"/>
+<rect x="204" y="52" width="316" height="64" rx="14" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="208" y="40" font-weight="700" font-size="18">Elemi tevékenység</text>
+<circle cx="236" cy="84" r="11" fill="#1F3146"/>
+<path d="M247,84 H280" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="282" y="57.0" width="150" height="54" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="357.0" y="80" text-anchor="middle">Tevékenység/</text>
+<text x="357.0" y="100" text-anchor="middle">Alfolyamat</text>
+<path d="M432,84 H469" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="484" cy="84" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="484" cy="84" r="7" fill="#1F3146"/>
+<rect x="24" y="170" width="496" height="64" rx="14" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="28" y="158" font-weight="700" font-size="18">Szekvencia</text>
+<circle cx="56" cy="202" r="11" fill="#1F3146"/>
+<path d="M67,202 H98" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="100" y="180.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="165.0" y="208" text-anchor="middle">Alfolyamat</text>
+<path d="M230,202 H274" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="276" y="180.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="341.0" y="208" text-anchor="middle">Alfolyamat</text>
+<path d="M406,202 H469" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="484" cy="202" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="484" cy="202" r="7" fill="#1F3146"/>
+<rect x="24" y="288" width="496" height="156" rx="14" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="28" y="276" font-weight="700" font-size="18">Ciklus</text>
+<circle cx="56" cy="340" r="11" fill="#1F3146"/>
+<path d="M67,340 H98" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M100,340 L120,322 L140,340 L120,358 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M140,340 H178" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="180" y="318.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="245.0" y="346" text-anchor="middle">Alfolyamat</text>
+<path d="M310,340 H358" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M360,340 L380,322 L400,340 L380,358 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M400,340 H469" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="484" cy="340" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="484" cy="340" r="7" fill="#1F3146"/>
+<path d="M380,358 V400 H120 V360" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="550" y="52" width="426" height="182" rx="14" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="554" y="40" font-weight="700" font-size="18">Döntés</text>
+<circle cx="582" cy="143" r="11" fill="#1F3146"/>
+<path d="M593,143 H618" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M620,143 L640,125 L660,143 L640,161 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M640,125 V98 H704" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="706" y="76.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="771.0" y="104" text-anchor="middle">Alfolyamat</text>
+<path d="M640,161 V188 H704" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="706" y="166.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="771.0" y="194" text-anchor="middle">Alfolyamat</text>
+<path d="M872,143 L892,125 L912,143 L892,161 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M836,98 H892 V123" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M836,188 H892 V163" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M912,143 H933" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="948" cy="143" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="948" cy="143" r="7" fill="#1F3146"/>
+<rect x="550" y="288" width="426" height="156" rx="14" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+<text x="554" y="276" font-weight="700" font-size="18">Párhuzamosítás</text>
+<circle cx="582" cy="366" r="11" fill="#1F3146"/>
+<path d="M593,366 H622" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="624" y="318" width="8" height="96" fill="#1F3146"/>
+<path d="M632,330 H704" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="706" y="308.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="771.0" y="336" text-anchor="middle">Alfolyamat</text>
+<path d="M632,402 H704" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="706" y="380.0" width="130" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="771.0" y="408" text-anchor="middle">Alfolyamat</text>
+<path d="M836,330 H878" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M836,402 H878" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="880" y="318" width="8" height="96" fill="#1F3146"/>
+<path d="M888,366 H933" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="948" cy="366" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="948" cy="366" r="7" fill="#1F3146"/>
+</g>
+</svg>

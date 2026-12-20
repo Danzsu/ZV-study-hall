@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="1000" height="640" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="24" y="34" font-size="18" font-weight="700" fill="#1D6365">Feature branching</text>
+<text x="196" y="75.6" font-size="15" text-anchor="end">Scarlett's repo</text>
+<text x="196" y="94.8" font-size="15" font-weight="700" text-anchor="end">feature branch</text>
+<text x="196" y="165.7" font-size="15" text-anchor="end">Scarlett's repo</text>
+<text x="196" y="184.8" font-size="15" font-weight="700" text-anchor="end">master</text>
+<text x="196" y="255.7" font-size="15" text-anchor="end">shared repo</text>
+<text x="196" y="274.9" font-size="15" font-weight="700" text-anchor="end">master</text>
+<line x1="234" y1="80" x2="950" y2="80" stroke="#1D6365" stroke-width="5"/>
+<line x1="234" y1="170" x2="960" y2="170" stroke="#1D6365" stroke-width="5"/>
+<line x1="220" y1="260" x2="960" y2="260" stroke="#C9D3DE" stroke-width="7"/>
+<circle cx="234" cy="80" r="9" fill="#1D6365"/>
+<circle cx="234" cy="170" r="9" fill="#1D6365"/>
+<rect x="270" y="70" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="308" y="70" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="345" y="70" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="382" y="70" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="581" y="70" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="619" y="70" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<polygon points="525.3,88.4 513.4,100.3 496.6,100.3 484.7,88.4 484.7,71.6 496.6,59.7 513.4,59.7 525.3,71.6" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<polygon points="736.0,85.0 729.0,92.0 719.0,92.0 712.0,85.0 712.0,75.0 719.0,68.0 729.0,68.0 736.0,75.0" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<rect x="439.0" y="159" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="463.0" y="159" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="680.0" y="159" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="745" y="159" width="106" height="22" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="281.0" y="249" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="342.0" y="249" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="570.0" y="249" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="818" y="249" width="107" height="22" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="234" y1="246" x2="234" y2="184" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="453" y1="246" x2="453" y2="184" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="688" y1="246" x2="688" y2="184" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="234" y1="156" x2="234" y2="94" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="507" y1="156" x2="507" y2="106" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="725" y1="156" x2="725" y2="97" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="798" y1="88" x2="798" y2="156" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<line x1="869" y1="184" x2="869" y2="246" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<rect x="28" y="303" width="12" height="20" rx="2" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<text x="48" y="318" font-size="15">saját commit</text>
+<rect x="162.0" y="302" width="16" height="22" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="186" y="318" font-size="15">más fejlesztő commitja</text>
+<polygon points="394.2,317.2 388.2,323.2 379.8,323.2 373.8,317.2 373.8,308.8 379.8,302.8 388.2,302.8 394.2,308.8" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="402" y="318" font-size="15">a mainline befésülése a feature ágba</text>
+<rect x="670" y="302" width="30" height="22" rx="3" fill="#1D6365" stroke="#1F3146" stroke-width="1.5"/>
+<text x="710" y="318" font-size="15">a kész funkció visszaintegrálása</text>
+<line x1="24" y1="350" x2="976" y2="350" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="24" y="384" font-size="18" font-weight="700" fill="#1D6365">Release branch</text>
+<text x="230" y="410" font-size="16" font-weight="700">mainline</text>
+<line x1="230" y1="440" x2="860" y2="440" stroke="#C9D3DE" stroke-width="7"/>
+<rect x="256" y="426" width="44" height="28" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="278" y="446" font-size="15" font-weight="700" text-anchor="middle">M1</text>
+<rect x="328" y="426" width="44" height="28" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="350" y="446" font-size="15" font-weight="700" text-anchor="middle">M2</text>
+<rect x="400" y="426" width="44" height="28" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="422" y="446" font-size="15" font-weight="700" text-anchor="middle">M3</text>
+<rect x="472" y="426" width="44" height="28" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="494" y="446" font-size="15" font-weight="700" text-anchor="middle">M4</text>
+<rect x="544" y="426" width="44" height="28" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="566" y="446" font-size="15" font-weight="700" text-anchor="middle">M5</text>
+<rect x="616" y="426" width="44" height="28" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<text x="638" y="446" font-size="15" font-weight="700" text-anchor="middle">F1</text>
+<rect x="688" y="426" width="44" height="28" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.5"/>
+<text x="710" y="446" font-size="15" font-weight="700" text-anchor="middle">M6</text>
+<rect x="760" y="426" width="44" height="28" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="1.5"/>
+<text x="782" y="446" font-size="15" font-weight="700" text-anchor="middle">F2</text>
+<circle cx="460" cy="540" r="10" fill="#1D6365"/>
+<line x1="460" y1="540" x2="880" y2="540" stroke="#1D6365" stroke-width="5"/>
+<line x1="458" y1="456" x2="458" y2="526" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="448" y="496" font-size="15" font-weight="700" text-anchor="end">M1–3</text>
+<line x1="638" y1="456" x2="638" y2="528" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="628" y="496" font-size="15" font-weight="700" text-anchor="end" fill="#1D6365">F1</text>
+<ellipse cx="638" cy="540" rx="16" ry="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<line x1="782" y1="456" x2="782" y2="528" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="772" y="496" font-size="15" font-weight="700" text-anchor="end" fill="#1D6365">F2</text>
+<ellipse cx="782" cy="540" rx="16" ry="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<circle cx="782" cy="540" r="24" fill="none" stroke="#1D6365" stroke-width="2.5"/>
+<text x="782" y="588" font-size="15" font-weight="700" text-anchor="middle" fill="#1D6365">tag: v2.2</text>
+<text x="440" y="535.4" font-size="16" font-weight="700" text-anchor="end" fill="#1D6365">release</text>
+<text x="440" y="555.8" font-size="16" font-weight="700" text-anchor="end" fill="#1D6365">branch</text>
+<rect x="40" y="504" width="230" height="72" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="155" y="535.4" font-size="16" text-anchor="middle">Kiadandó</text>
+<text x="155" y="555.8" font-size="16" text-anchor="middle">szoftververzió</text>
+<line x1="270" y1="540" x2="368" y2="540" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="870" y="394" width="106" height="92" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="923" y="426.4" font-size="16" font-weight="700" text-anchor="middle">F: Fix</text>
+<text x="923" y="445.9" font-size="15" text-anchor="middle">(mindenképp</text>
+<text x="923" y="465.1" font-size="15" text-anchor="middle">javítandó)</text>
+<line x1="870" y1="420" x2="806" y2="434" stroke="#1F3146" stroke-width="1.2"/>
+</g>
+</svg>

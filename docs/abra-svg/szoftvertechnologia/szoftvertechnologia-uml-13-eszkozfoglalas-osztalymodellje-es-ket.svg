@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1096" height="676" viewBox="0 0 1096 676">
+<rect width="1096" height="676" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" stroke-width="2">
+<!-- osztálydiagram -->
+<line x1="110" y1="104" x2="110" y2="180" stroke="#1F3146"/>
+<line x1="110" y1="308" x2="110" y2="400" stroke="#1F3146"/>
+<text x="120" y="124" font-size="15">1</text>
+<text x="120" y="172" font-size="15">0..*</text>
+<text x="120" y="330" font-size="15">0..*</text>
+<text x="120" y="392" font-size="15">1</text>
+<rect x="40" y="60" width="170" height="44" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<text x="125" y="88" text-anchor="middle" font-size="18" font-weight="700">Hallgató</text>
+<rect x="40" y="180" width="260" height="128" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<line x1="40" y1="224" x2="300" y2="224" stroke="#1F3146"/>
+<text x="170" y="208" text-anchor="middle" font-size="18" font-weight="700">Foglalás</text>
+<text x="52" y="248" font-size="16">kezdet : DateTime</text>
+<text x="52" y="272" font-size="16">vég : DateTime</text>
+<text x="52" y="296" font-size="16">állapot : FoglalásÁllapot</text>
+<rect x="40" y="400" width="230" height="84" rx="5" fill="#EDF6F6" stroke="#1F3146"/>
+<line x1="40" y1="444" x2="270" y2="444" stroke="#1F3146"/>
+<text x="155" y="428" text-anchor="middle" font-size="18" font-weight="700">Eszköz</text>
+<text x="52" y="468" font-size="16">forgalomban : Boolean</text>
+<rect x="330" y="160" width="180" height="162" rx="5" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="330" y1="218" x2="510" y2="218" stroke="#1F3146"/>
+<text x="420" y="184" text-anchor="middle" font-size="15">«enumeration»</text>
+<text x="420" y="206" text-anchor="middle" font-size="17" font-weight="700">FoglalásÁllapot</text>
+<text x="342" y="242" font-size="16">aktív</text>
+<text x="342" y="264" font-size="16">lejárt</text>
+<text x="342" y="286" font-size="16">lemondott</text>
+<text x="342" y="308" font-size="16">lezárt</text>
+<line x1="155" y1="484" x2="155" y2="520" stroke="#1F3146" stroke-dasharray="7 5"/>
+<path d="M40,520 H364 L380,536 V652 H40 Z" fill="#F3F5FA" stroke="#1F3146"/>
+<path d="M364,520 V536 H380" fill="none" stroke="#1F3146"/>
+<text x="56" y="546" font-size="15">context Eszkoz</text>
+<text x="56" y="568" font-size="15">inv legfeljebbEgyAktiv:</text>
+<text x="56" y="590" font-size="15">self.foglalas-&gt;select(f |</text>
+<text x="76" y="612" font-size="15">f.allapot = FoglalasAllapot::aktiv)</text>
+<text x="76" y="634" font-size="15">-&gt;size() &lt;= 1</text>
+<line x1="525" y1="30" x2="525" y2="652" stroke="#C9D3DE"/>
+<!-- 1. pillanatkép -->
+<text x="545" y="50" font-size="16" font-weight="700">1. pillanatkép: megfelel</text>
+<g stroke="#1F3146">
+<line x1="680" y1="140" x2="720" y2="106"/><line x1="680" y1="156" x2="720" y2="190"/>
+<line x1="890" y1="106" x2="930" y2="140"/><line x1="890" y1="190" x2="930" y2="156"/>
+</g>
+<rect x="545" y="128" width="135" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="612.5" y="154" text-anchor="middle" font-size="16" text-decoration="underline">H07 : Hallgató</text>
+<rect x="720" y="74" width="170" height="64" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="720" y1="106" x2="890" y2="106" stroke="#1F3146"/>
+<text x="805" y="96" text-anchor="middle" font-size="16" text-decoration="underline">F55 : Foglalás</text>
+<text x="732" y="128" font-size="16">állapot = lejárt</text>
+<rect x="720" y="158" width="170" height="64" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="720" y1="190" x2="890" y2="190" stroke="#1F3146"/>
+<text x="805" y="180" text-anchor="middle" font-size="16" text-decoration="underline">F82 : Foglalás</text>
+<text x="732" y="212" font-size="16">állapot = aktív</text>
+<rect x="930" y="128" width="130" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="995" y="154" text-anchor="middle" font-size="16" text-decoration="underline">E19 : Eszköz</text>
+<!-- 2. pillanatkép -->
+<text x="545" y="278" font-size="16" font-weight="700">2. pillanatkép: F90 felvétele után</text>
+<g stroke="#1F3146">
+<line x1="680" y1="406" x2="720" y2="332"/><line x1="680" y1="404" x2="720" y2="404"/><line x1="680" y1="426" x2="720" y2="500"/>
+<line x1="890" y1="332" x2="930" y2="406"/><line x1="890" y1="404" x2="930" y2="404"/><line x1="890" y1="500" x2="930" y2="426"/>
+</g>
+<rect x="545" y="396" width="135" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="612.5" y="422" text-anchor="middle" font-size="16" text-decoration="underline">H07 : Hallgató</text>
+<rect x="720" y="300" width="170" height="64" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<line x1="720" y1="332" x2="890" y2="332" stroke="#1F3146"/>
+<text x="805" y="322" text-anchor="middle" font-size="16" text-decoration="underline">F55 : Foglalás</text>
+<text x="732" y="354" font-size="16">állapot = lejárt</text>
+<rect x="720" y="384" width="170" height="64" rx="4" fill="#FFF3D9" stroke="#1F3146"/>
+<line x1="720" y1="416" x2="890" y2="416" stroke="#1F3146"/>
+<text x="805" y="406" text-anchor="middle" font-size="16" text-decoration="underline">F82 : Foglalás</text>
+<text x="732" y="438" font-size="16">állapot = aktív</text>
+<rect x="720" y="468" width="170" height="64" rx="4" fill="#FFF3D9" stroke="#1F3146"/>
+<line x1="720" y1="500" x2="890" y2="500" stroke="#1F3146"/>
+<text x="805" y="490" text-anchor="middle" font-size="16" text-decoration="underline">F90 : Foglalás</text>
+<text x="732" y="522" font-size="16">állapot = aktív</text>
+<rect x="930" y="396" width="130" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146"/>
+<text x="995" y="422" text-anchor="middle" font-size="16" text-decoration="underline">E19 : Eszköz</text>
+<rect x="920" y="386" width="150" height="60" rx="9" fill="none" stroke="#B23B3B"/>
+<text x="995" y="470" text-anchor="middle" font-size="15" fill="#B23B3B" font-weight="700">invariáns sérül:</text>
+<text x="995" y="490" text-anchor="middle" font-size="15" fill="#B23B3B" font-weight="700">2 aktív foglalás</text>
+</g>
+</svg>

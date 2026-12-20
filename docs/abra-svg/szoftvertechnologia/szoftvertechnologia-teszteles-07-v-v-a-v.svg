@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="546" viewBox="0 0 1100 546">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="546" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="189.0" y="110" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="264.0" y="131.8" text-anchor="middle" font-size="15" font-weight="700">Requirement</text><text x="264.0" y="150.8" text-anchor="middle" font-size="15" font-weight="700">analysis</text>
+<rect x="495.0" y="110" width="150" height="52" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="570.0" y="131.8" text-anchor="middle" font-size="15" font-weight="700">System val.</text><text x="570.0" y="150.8" text-anchor="middle" font-size="15" font-weight="700">design</text>
+<rect x="801.0" y="110" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="876.0" y="131.8" text-anchor="middle" font-size="15" font-weight="700">System</text><text x="876.0" y="150.8" text-anchor="middle" font-size="15" font-weight="700">validation</text>
+<line x1="339.0" y1="136.0" x2="493.0" y2="136.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="645.0" y1="136.0" x2="799.0" y2="136.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="233.0" y="200" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="308.0" y="221.8" text-anchor="middle" font-size="15" font-weight="700">System</text><text x="308.0" y="240.8" text-anchor="middle" font-size="15" font-weight="700">specification</text>
+<rect x="495.0" y="200" width="150" height="52" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="570.0" y="221.8" text-anchor="middle" font-size="15" font-weight="700">System test</text><text x="570.0" y="240.8" text-anchor="middle" font-size="15" font-weight="700">design</text>
+<rect x="757.0" y="200" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="832.0" y="221.8" text-anchor="middle" font-size="15" font-weight="700">System</text><text x="832.0" y="240.8" text-anchor="middle" font-size="15" font-weight="700">verification</text>
+<line x1="383.0" y1="226.0" x2="493.0" y2="226.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="645.0" y1="226.0" x2="755.0" y2="226.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="273.0" y="290" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="348.0" y="311.8" text-anchor="middle" font-size="15" font-weight="700">Architecture</text><text x="348.0" y="330.8" text-anchor="middle" font-size="15" font-weight="700">design</text>
+<rect x="495.0" y="290" width="150" height="52" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="570.0" y="311.8" text-anchor="middle" font-size="15" font-weight="700">Integration test</text><text x="570.0" y="330.8" text-anchor="middle" font-size="15" font-weight="700">design</text>
+<rect x="717.0" y="290" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="792.0" y="311.8" text-anchor="middle" font-size="15" font-weight="700">System</text><text x="792.0" y="330.8" text-anchor="middle" font-size="15" font-weight="700">integration</text>
+<line x1="423.0" y1="316.0" x2="493.0" y2="316.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="645.0" y1="316.0" x2="715.0" y2="316.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="310.0" y="380" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="385.0" y="401.8" text-anchor="middle" font-size="15" font-weight="700">Module</text><text x="385.0" y="420.8" text-anchor="middle" font-size="15" font-weight="700">design</text>
+<rect x="495.0" y="380" width="150" height="52" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="570.0" y="401.8" text-anchor="middle" font-size="15" font-weight="700">Module test</text><text x="570.0" y="420.8" text-anchor="middle" font-size="15" font-weight="700">design</text>
+<rect x="680.0" y="380" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="755.0" y="401.8" text-anchor="middle" font-size="15" font-weight="700">Module</text><text x="755.0" y="420.8" text-anchor="middle" font-size="15" font-weight="700">verification</text>
+<line x1="460.0" y1="406.0" x2="493.0" y2="406.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<line x1="645.0" y1="406.0" x2="678.0" y2="406.0" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<rect x="495.0" y="470" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="570.0" y="491.8" text-anchor="middle" font-size="15" font-weight="700">Module</text><text x="570.0" y="510.8" text-anchor="middle" font-size="15" font-weight="700">implementation</text>
+<rect x="801.0" y="24" width="150" height="52" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="876.0" y="45.8" text-anchor="middle" font-size="15" font-weight="700">Operation,</text><text x="876.0" y="64.8" text-anchor="middle" font-size="15" font-weight="700">maintenance</text>
+<line x1="264" y1="162" x2="308" y2="198" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="832" y1="200" x2="876" y2="164" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="308" y1="252" x2="348" y2="288" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="792" y1="290" x2="832" y2="254" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="348" y1="342" x2="385" y2="378" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="755" y1="380" x2="792" y2="344" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="385" y1="432" x2="566" y2="468" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="574" y1="470" x2="755" y2="434" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="876" y1="110" x2="876" y2="78" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="24" y="108" width="150" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="99.0" y="131.6" text-anchor="middle" font-size="16">Ellenőrző listák</text><text x="99.0" y="151.6" text-anchor="middle" font-size="16">FMEA</text>
+<rect x="64" y="198" width="150" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="139.0" y="221.6" text-anchor="middle" font-size="16">Átvizsgálás</text><text x="139.0" y="241.6" text-anchor="middle" font-size="16">Szimuláció</text>
+<rect x="124" y="288" width="130" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="189.0" y="311.6" text-anchor="middle" font-size="16">Hibafa</text><text x="189.0" y="331.6" text-anchor="middle" font-size="16">ETA, RBD</text>
+<rect x="136" y="378" width="160" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="216.0" y="401.6" text-anchor="middle" font-size="16">Modellellenőrzés</text><text x="216.0" y="421.6" text-anchor="middle" font-size="16">Gyors prototípus</text>
+<rect x="290" y="466" width="180" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="380.0" y="489.6" text-anchor="middle" font-size="16">Kódolási ajánlások</text><text x="380.0" y="509.6" text-anchor="middle" font-size="16">Statikus analízis</text>
+<rect x="670" y="466" width="210" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="775.0" y="489.6" text-anchor="middle" font-size="16">Teszttervezés (EP, BVA)</text><text x="775.0" y="509.6" text-anchor="middle" font-size="16">Kód lefedettség</text>
+<rect x="885" y="288" width="150" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="960.0" y="321.6" text-anchor="middle" font-size="16">SIL / HIL / PIL</text>
+<rect x="965" y="108" width="111" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="1020.5" y="131.6" text-anchor="middle" font-size="16">Elfogadási</text><text x="1020.5" y="151.6" text-anchor="middle" font-size="16">teszt</text>
+<rect x="965" y="22" width="111" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="1020.5" y="45.6" text-anchor="middle" font-size="16">Monitorozás</text><text x="1020.5" y="65.6" text-anchor="middle" font-size="16">Hibatűrés</text>
+</g>
+</svg>

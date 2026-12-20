@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="566" viewBox="0 0 1100 566">
+<defs><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker></defs>
+<rect width="1100" height="566" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- components -->
+<rect x="40" y="120" width="230" height="100" rx="3" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="234" y="132" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="229" y="136" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="229" y="144" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="155" y="163" text-anchor="middle" font-size="15">«component»</text>
+<text x="155" y="190" text-anchor="middle" font-weight="700" font-size="18">Kioszk</text>
+<rect x="430" y="120" width="250" height="100" rx="3" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="644" y="132" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="639" y="136" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="639" y="144" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="555" y="163" text-anchor="middle" font-size="15">«component»</text>
+<text x="555" y="190" text-anchor="middle" font-weight="700" font-size="18">Foglalási szolgáltatás</text>
+<rect x="840" y="120" width="220" height="100" rx="3" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<rect x="1024" y="132" width="16" height="20" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="1019" y="136" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="1019" y="144" width="10" height="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="950" y="163" text-anchor="middle" font-size="15">«component»</text>
+<text x="950" y="190" text-anchor="middle" font-weight="700" font-size="18">Küldő adapter</text>
+<!-- assembly 1: Kioszk requires, Foglalási szolgáltatás provides FoglalásAPI -->
+<line x1="270" y1="170" x2="334" y2="170" stroke="#1F3146" stroke-width="2"/>
+<path d="M350,154 A16,16 0 0 0 350,186" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="430" y1="170" x2="359" y2="170" stroke="#1F3146" stroke-width="2"/>
+<circle cx="350" cy="170" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="350" y="138" text-anchor="middle" font-weight="700" font-size="17">FoglalásAPI</text>
+<!-- assembly 2: Foglalási szolgáltatás requires, Küldő adapter provides Értesítés -->
+<line x1="680" y1="170" x2="744" y2="170" stroke="#1F3146" stroke-width="2"/>
+<path d="M760,154 A16,16 0 0 0 760,186" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="840" y1="170" x2="769" y2="170" stroke="#1F3146" stroke-width="2"/>
+<circle cx="760" cy="170" r="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="760" y="138" text-anchor="middle" font-weight="700" font-size="17">Értesítés</text>
+<!-- «interface» classifier -->
+<rect x="580" y="350" width="400" height="120" rx="2" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="780" y="374" text-anchor="middle" font-size="15">«interface»</text>
+<text x="780" y="398" text-anchor="middle" font-weight="700" font-size="18">Értesítés</text>
+<line x1="580" y1="410" x2="980" y2="410" stroke="#1F3146" stroke-width="2"/>
+<text x="780" y="430" text-anchor="middle" font-size="14">operations</text>
+<text x="596" y="456" font-size="15">enqueue(eseményAzonosító, címzett, tartalom)</text>
+<!-- «use» dependency and realization -->
+<line x1="640" y1="220" x2="640" y2="349" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="652" y="306" font-size="15">«use»</text>
+<line x1="940" y1="220" x2="940" y2="349" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#g)"/>
+<g fill="#1D6365" font-size="15">
+<!-- callouts -->
+<text x="140" y="62" text-anchor="middle">komponens</text>
+<text x="140" y="81" text-anchor="middle">[component]</text>
+<line x1="186" y1="88" x2="230" y2="128" stroke="#1D6365" stroke-width="1.5"/>
+<text x="175" y="264" text-anchor="middle">igényelt (elvárt) interfész</text>
+<text x="175" y="283" text-anchor="middle">[required interface]</text>
+<text x="175" y="302" text-anchor="middle">„foglalat” [socket]</text>
+<line x1="262" y1="248" x2="337" y2="184" stroke="#1D6365" stroke-width="1.5"/>
+<text x="530" y="264" text-anchor="middle">nyújtott interfész</text>
+<text x="530" y="283" text-anchor="middle">[provided interface]</text>
+<text x="530" y="302" text-anchor="middle">„nyalóka” [lollipop]</text>
+<line x1="458" y1="248" x2="357" y2="178" stroke="#1D6365" stroke-width="1.5"/>
+<text x="790" y="264" text-anchor="middle">montázsösszekötő</text>
+<text x="790" y="283" text-anchor="middle">[assembly connector]:</text>
+<text x="790" y="302" text-anchor="middle">nyalóka a foglalatban</text>
+<line x1="776" y1="248" x2="763" y2="191" stroke="#1D6365" stroke-width="1.5"/>
+<text x="952" y="296">megvalósítás</text>
+<text x="952" y="315">[realization]</text>
+<text x="540" y="374" text-anchor="end">Interfész: nyilvános, összetartozó</text>
+<text x="540" y="393" text-anchor="end">„szerződés” [interface]</text>
+<line x1="548" y1="381" x2="578" y2="381" stroke="#1D6365" stroke-width="1.5"/>
+<text x="540" y="446" text-anchor="end">Műveletek, attribútumok,</text>
+<text x="540" y="465" text-anchor="end">viselkedések…</text>
+<line x1="548" y1="452" x2="578" y2="452" stroke="#1D6365" stroke-width="1.5"/>
+<text x="40" y="512">Kifejtett, egyenértékű jelölés: a «use» függőség az igényelt,</text>
+<text x="40" y="532">a megvalósítás (szaggatott vonal, üres háromszög) a nyújtott interfész.</text>
+</g>
+<rect x="640" y="496" width="420" height="46" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="850" y="525" text-anchor="middle" font-weight="700" font-size="17">Újrahasznosíthatóság és laza csatolás!</text>
+</g></svg>

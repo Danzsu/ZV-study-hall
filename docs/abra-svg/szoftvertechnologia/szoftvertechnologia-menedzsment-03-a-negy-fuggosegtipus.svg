@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="540" viewBox="0 0 940 540">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="940" height="540" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="36" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="59.3" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="290" y="36" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="59.3" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<line x1="204" y1="53" x2="288" y2="53" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="452" y1="53" x2="518" y2="53" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="520" y="30" width="380" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="710" y="60.8" font-size="18" font-weight="700" text-anchor="middle">Finish – Start (FS)</text>
+<text x="710" y="81.9" font-size="16" text-anchor="middle">B csak akkor kezdődhet,</text>
+<text x="710" y="102.4" font-size="16" text-anchor="middle">ha A befejeződött</text>
+<rect x="40" y="164" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="187.3" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="290" y="164" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="187.3" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<path d="M40,198 V242 H245 V181 H288" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="452" y1="181" x2="518" y2="181" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="520" y="158" width="380" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="710" y="188.8" font-size="18" font-weight="700" text-anchor="middle">Start – Start (SS)</text>
+<text x="710" y="209.9" font-size="16" text-anchor="middle">B csak akkor kezdődhet,</text>
+<text x="710" y="230.4" font-size="16" text-anchor="middle">ha A elkezdődött</text>
+<rect x="40" y="292" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="315.3" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="290" y="292" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="315.3" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<path d="M200,309 H245 V370 H448 V328" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="452" y1="309" x2="518" y2="309" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="520" y="286" width="380" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="710" y="316.8" font-size="18" font-weight="700" text-anchor="middle">Finish – Finish (FF)</text>
+<text x="710" y="337.9" font-size="16" text-anchor="middle">B csak akkor fejeződhet be,</text>
+<text x="710" y="358.4" font-size="16" text-anchor="middle">ha A befejeződött</text>
+<rect x="40" y="420" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="443.3" font-size="18" font-weight="700" text-anchor="middle">A</text>
+<rect x="290" y="420" width="160" height="34" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="370" y="443.3" font-size="18" font-weight="700" text-anchor="middle">B</text>
+<path d="M40,454 V498 H448 V456" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="452" y1="437" x2="518" y2="437" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="520" y="414" width="380" height="90" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="710" y="444.8" font-size="18" font-weight="700" text-anchor="middle">Start – Finish (SF)</text>
+<text x="710" y="465.9" font-size="16" text-anchor="middle">B csak akkor fejeződhet be,</text>
+<text x="710" y="486.4" font-size="16" text-anchor="middle">ha A elkezdődött</text>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="612" viewBox="0 0 940 612">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+</defs>
+<rect width="940" height="612" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<!-- sd D -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="24" width="438" height="176" fill="none"/>
+<path d="M24,54 H76 L88,42 V24" fill="#fff"/>
+<line x1="120" y1="108" x2="120" y2="188" stroke-dasharray="7 5"/>
+<line x1="366" y1="108" x2="366" y2="188" stroke-dasharray="7 5"/>
+<rect x="60" y="64" width="120" height="44" rx="4" fill="#EDF6F6"/>
+<rect x="306" y="64" width="120" height="44" rx="4" fill="#EDF6F6"/>
+<line x1="125" y1="150" x2="361" y2="150" marker-end="url(#a)"/>
+<rect x="115" y="145" width="10" height="10" fill="#fff"/><rect x="361" y="145" width="10" height="10" fill="#fff"/>
+</g>
+<text x="52" y="45" text-anchor="middle" font-weight="700">sd D</text>
+<text x="120" y="92" text-anchor="middle">A</text><text x="366" y="92" text-anchor="middle">B</text>
+<text x="243" y="140" text-anchor="middle">a</text>
+<!-- sd E -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="478" y="24" width="438" height="176" fill="none"/>
+<path d="M478,54 H530 L542,42 V24" fill="#fff"/>
+<line x1="574" y1="108" x2="574" y2="188" stroke-dasharray="7 5"/>
+<line x1="820" y1="108" x2="820" y2="188" stroke-dasharray="7 5"/>
+<rect x="514" y="64" width="120" height="44" rx="4" fill="#EDF6F6"/>
+<rect x="760" y="64" width="120" height="44" rx="4" fill="#EDF6F6"/>
+<line x1="579" y1="150" x2="815" y2="150" marker-end="url(#a)"/>
+<rect x="569" y="145" width="10" height="10" fill="#fff"/><rect x="815" y="145" width="10" height="10" fill="#fff"/>
+</g>
+<text x="506" y="45" text-anchor="middle" font-weight="700">sd E</text>
+<text x="574" y="92" text-anchor="middle">A</text><text x="820" y="92" text-anchor="middle">B</text>
+<text x="697" y="140" text-anchor="middle">b</text>
+<!-- strict -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="226" width="290" height="170" fill="none"/>
+<path d="M24,256 H86 L98,244 V226" fill="#fff"/>
+<rect x="56" y="264" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,290 H92 L102,280 V264" fill="#fff"/>
+<line x1="24" y1="324" x2="314" y2="324" stroke-dasharray="7 5"/>
+<rect x="56" y="336" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,362 H92 L102,352 V336" fill="#fff"/>
+</g>
+<text x="59" y="247" text-anchor="middle" font-weight="700">strict</text>
+<g font-size="15" font-weight="700"><text x="74" y="283" text-anchor="middle">ref</text><text x="74" y="355" text-anchor="middle">ref</text></g>
+<text x="190" y="294" text-anchor="middle">D</text><text x="190" y="366" text-anchor="middle">E</text>
+<!-- seq -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="420" width="290" height="170" fill="none"/>
+<path d="M24,450 H74 L86,438 V420" fill="#fff"/>
+<rect x="56" y="458" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,484 H92 L102,474 V458" fill="#fff"/>
+<line x1="24" y1="518" x2="314" y2="518" stroke-dasharray="7 5"/>
+<rect x="56" y="530" width="226" height="48" fill="#F3F5FA"/>
+<path d="M56,556 H92 L102,546 V530" fill="#fff"/>
+</g>
+<text x="52" y="441" text-anchor="middle" font-weight="700">seq</text>
+<g font-size="15" font-weight="700"><text x="74" y="477" text-anchor="middle">ref</text><text x="74" y="549" text-anchor="middle">ref</text></g>
+<text x="190" y="488" text-anchor="middle">D</text><text x="190" y="560" text-anchor="middle">E</text>
+<!-- strict: előfordulások sorrendje -->
+<g text-anchor="middle">
+<text x="400" y="278">SND(a)</text><text x="580" y="278">RCV(a)</text>
+<text x="580" y="362">SND(b)</text><text x="760" y="362">RCV(b)</text>
+</g>
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)">
+<line x1="436" y1="272" x2="542" y2="272"/>
+<line x1="580" y1="286" x2="580" y2="342"/>
+<line x1="616" y1="356" x2="722" y2="356"/>
+</g>
+<!-- seq: előfordulások sorrendje -->
+<g text-anchor="middle">
+<text x="400" y="472">SND(a)</text><text x="580" y="472">RCV(a)</text>
+<text x="580" y="556">SND(b)</text><text x="760" y="556">RCV(b)</text>
+</g>
+<g stroke="#1F3146" stroke-width="2" marker-end="url(#a)">
+<line x1="436" y1="466" x2="542" y2="466"/>
+<line x1="580" y1="480" x2="580" y2="536"/>
+<line x1="616" y1="550" x2="722" y2="550"/>
+<line x1="420" y1="482" x2="540" y2="532"/>
+<line x1="624" y1="476" x2="744" y2="530"/>
+</g>
+</g>
+</svg>

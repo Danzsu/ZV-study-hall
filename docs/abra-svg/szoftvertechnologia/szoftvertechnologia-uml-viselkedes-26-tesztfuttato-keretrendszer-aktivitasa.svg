@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="284" viewBox="0 0 1000 284">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="1000" height="284" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="15">
+<circle cx="38" cy="110" r="11" fill="#1F3146"/>
+<path d="M49,110 H68" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="70" y="86.0" width="100" height="48" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120.0" y="106" text-anchor="middle">Compile</text>
+<text x="120.0" y="124" text-anchor="middle">tests</text>
+<path d="M170,110 H180" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M182,110 L200,92 L218,110 L200,128 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M218,110 H308" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="264" y="100" text-anchor="middle">[success]</text>
+<rect x="310" y="86.0" width="100" height="48" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="360.0" y="115" text-anchor="middle">Run tests</text>
+<path d="M410,110 H438" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="440" y="34" width="8" height="152" fill="#1F3146"/>
+<path d="M448,58 H606" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="608" y="34.0" width="122" height="48" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="669.0" y="54" text-anchor="middle">Create XML</text>
+<text x="669.0" y="72" text-anchor="middle">report</text>
+<path d="M730,58 H828" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M448,160 H478" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="480" y="136.0" width="110" height="48" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="535.0" y="156" text-anchor="middle">Create HTML</text>
+<text x="535.0" y="174" text-anchor="middle">report</text>
+<rect x="590" y="154" width="12" height="12" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M602,160 H662" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="632" y="148" text-anchor="middle">report</text>
+<rect x="664" y="154" width="12" height="12" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="676" y="136.0" width="120" height="48" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="736.0" y="156" text-anchor="middle">Publish HTML</text>
+<text x="736.0" y="174" text-anchor="middle">report</text>
+<path d="M796,160 H828" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="830" y="34" width="8" height="152" fill="#1F3146"/>
+<path d="M838,110 H860" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M862,110 L880,92 L898,110 L880,128 z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M898,110 H940" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<circle cx="955" cy="110" r="13" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="955" cy="110" r="7" fill="#1F3146"/>
+<path d="M200,128 V246 H448" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="330" y="236" text-anchor="middle">[failed]</text>
+<rect x="450" y="224.0" width="140" height="44" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="520.0" y="251" text-anchor="middle">Write error log</text>
+<path d="M590,246 H880 V130" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)"/>
+</g>
+</svg>

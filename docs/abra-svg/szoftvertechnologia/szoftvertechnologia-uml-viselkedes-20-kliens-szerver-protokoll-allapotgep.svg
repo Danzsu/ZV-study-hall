@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="684" viewBox="0 0 1000 684">
+<defs><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="1000" height="684" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="15">
+<rect x="24" y="24" width="952" height="310" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M24,56 H272.2 L284.2,44 V24" stroke="#1F3146" stroke-width="2" fill="none"/>
+<text x="36" y="46" font-weight="700">stm Kliens (RequireService)</text>
+<circle cx="140" cy="100" r="9" fill="#1F3146"/>
+<line x1="140" y1="109" x2="140" y2="172" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="60" y="174" width="180" height="44" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="202" text-anchor="middle" font-weight="700" font-size="16">Kijelentkezve</text>
+<rect x="600" y="174" width="180" height="44" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="690" y="202" text-anchor="middle" font-weight="700" font-size="16">Bejelentkezve</text>
+<line x1="240" y1="186" x2="598" y2="186" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<line x1="600" y1="206" x2="242" y2="206" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="270" y="174" text-anchor="start">bejelentkezik() /</text>
+<text x="270" y="228" text-anchor="start">kijelentkezik() /</text>
+<path d="M700,174 V134 H750 V172" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="476" y="82" text-anchor="start">[true]</text>
+<text x="476" y="102" text-anchor="start">when(isAssigned(kérés))/</text>
+<text x="476" y="122" text-anchor="start">[feldolgozandóKérések = feldolgozandóKérések@pre+1]</text>
+<path d="M700,218 V258 H750 V220" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="476" y="280" text-anchor="start">[feldolgozandóKérések &gt; 1]</text>
+<text x="476" y="300" text-anchor="start">kapottEredmények(szám,paraméter)/</text>
+<text x="476" y="320" text-anchor="start">[feldolgozandóKérések = feldolgozandóKérések@pre-1]</text>
+<rect x="24" y="350" width="952" height="310" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M24,382 H280.79999999999995 L292.79999999999995,370 V350" stroke="#1F3146" stroke-width="2" fill="none"/>
+<text x="36" y="372" font-weight="700">stm Szerver (ProvideService)</text>
+<circle cx="140" cy="426" r="9" fill="#1F3146"/>
+<line x1="140" y1="435" x2="140" y2="498" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<rect x="60" y="500" width="180" height="44" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="528" text-anchor="middle" font-weight="700" font-size="16">Leállítva</text>
+<rect x="600" y="500" width="180" height="44" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="690" y="528" text-anchor="middle" font-weight="700" font-size="16">Elindítva</text>
+<line x1="240" y1="512" x2="598" y2="512" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<line x1="600" y1="532" x2="242" y2="532" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="270" y="460" text-anchor="start">[true]</text>
+<text x="270" y="480" text-anchor="start">start</text>
+<text x="270" y="500" text-anchor="start">/[várakozásiSor.isEmpty()]</text>
+<text x="270" y="554" text-anchor="start">[várakozásiSor.isEmpty()]</text>
+<text x="270" y="574" text-anchor="start">stop/</text>
+<path d="M700,500 V460 H750 V498" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="476" y="408" text-anchor="start">[true]</text>
+<text x="476" y="428" text-anchor="start">szolgáltatásMeghívása(kérés)/</text>
+<text x="476" y="448" text-anchor="start">[várakozásiSor.last() = kérés]</text>
+<path d="M700,544 V584 H750 V546" stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#o)"/>
+<text x="476" y="606" text-anchor="start">[not várakozásiSor.isEmpty]</text>
+<text x="476" y="626" text-anchor="start">when(új_job_ütemezve)/</text>
+<text x="476" y="646" text-anchor="start">[várakozásiSor.length() = várakozásiSor@pre.length() - 1]</text>
+</g>
+</svg>

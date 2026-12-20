@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+</defs>
+<rect width="1100" height="330" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="20">
+<!-- bal: A és B, x majd y -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="105" y1="90" x2="105" y2="300" stroke-dasharray="7 5"/>
+<line x1="295" y1="90" x2="295" y2="300" stroke-dasharray="7 5"/>
+<rect x="30" y="30" width="150" height="60" rx="4" fill="#EDF6F6"/>
+<rect x="220" y="30" width="150" height="60" rx="4" fill="#EDF6F6"/>
+<line x1="105" y1="170" x2="295" y2="170" marker-end="url(#o)"/>
+<line x1="105" y1="240" x2="295" y2="240" marker-end="url(#o)"/>
+</g>
+<text x="105" y="67" text-anchor="middle" font-size="22">A</text><text x="295" y="67" text-anchor="middle" font-size="22">B</text>
+<text x="200" y="158" text-anchor="middle">x</text><text x="200" y="228" text-anchor="middle">y</text>
+<!-- közép: ugyanez seq kombinált fragmentumként -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="525" y1="90" x2="525" y2="310" stroke-dasharray="7 5"/>
+<line x1="715" y1="90" x2="715" y2="310" stroke-dasharray="7 5"/>
+<rect x="450" y="30" width="150" height="60" rx="4" fill="#EDF6F6"/>
+<rect x="640" y="30" width="150" height="60" rx="4" fill="#EDF6F6"/>
+<rect x="420" y="110" width="410" height="192" fill="none"/>
+<path d="M420,140 H476 L486,130 V110" fill="#fff"/>
+<line x1="420" y1="210" x2="830" y2="210" stroke-dasharray="14 8"/>
+<line x1="525" y1="165" x2="715" y2="165" marker-end="url(#o)"/>
+<line x1="525" y1="265" x2="715" y2="265" marker-end="url(#o)"/>
+</g>
+<text x="525" y="67" text-anchor="middle" font-size="22">A</text><text x="715" y="67" text-anchor="middle" font-size="22">B</text>
+<text x="448" y="132" text-anchor="middle" font-size="17">seq</text>
+<text x="620" y="153" text-anchor="middle">x</text><text x="620" y="253" text-anchor="middle">y</text>
+<g fill="#1D6365"><circle cx="525" cy="165" r="6"/><circle cx="715" cy="165" r="6"/><circle cx="525" cy="265" r="6"/><circle cx="715" cy="265" r="6"/></g>
+<g font-size="17" font-weight="700" fill="#1D6365">
+<text x="513" y="190" text-anchor="end">!x</text><text x="727" y="190">?x</text>
+<text x="513" y="290" text-anchor="end">!y</text><text x="727" y="290">?y</text>
+</g>
+<!-- jobb: happens-before részleges rendezés -->
+<g font-size="17" font-weight="700" text-anchor="middle"><text x="985" y="54">Partial orderings:</text><text x="985" y="76">(happens-before)</text></g>
+<g font-weight="700" fill="#1D6365" text-anchor="middle">
+<text x="985" y="128">!x</text><text x="930" y="208">?x</text><text x="1040" y="208">!y</text><text x="985" y="288">?y</text>
+</g>
+<g stroke="#1D6365" stroke-width="2" stroke-dasharray="6 4 2 4" marker-end="url(#t)">
+<line x1="972" y1="134" x2="942" y2="184"/>
+<line x1="998" y1="134" x2="1028" y2="184"/>
+<line x1="942" y1="214" x2="972" y2="264"/>
+<line x1="1028" y1="214" x2="998" y2="264"/>
+</g>
+</g>
+</svg>

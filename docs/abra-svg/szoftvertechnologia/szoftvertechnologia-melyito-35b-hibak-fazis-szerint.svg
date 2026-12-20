@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1058" height="1048" viewBox="0 0 1058 1048">
+<rect width="1058" height="1048" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="32" y="56" width="1002" height="804" rx="9" fill="#F3F5FA" stroke="#C9D3DE" stroke-width="2"/>
+<text x="577.0" y="34" text-anchor="middle" font-size="18" font-weight="700">Phase.Applicable <tspan font-size="15" font-weight="400">(a hiba keletkezési fázisa)</tspan></text>
+<text transform="translate(18,467.0) rotate(-90)" text-anchor="middle" font-size="18" font-weight="700" dy="6">Activity <tspan font-size="15" font-weight="400">(a hibát feltáró tevékenység)</tspan></text>
+<text x="202.0" y="92" text-anchor="middle" font-size="15">1.Requirements</text>
+<text x="352.0" y="92" text-anchor="middle" font-size="15">2.Design</text>
+<text x="502.0" y="92" text-anchor="middle" font-size="15">3.Implementation</text>
+<text x="652.0" y="92" text-anchor="middle" font-size="15">5.UT/IT</text>
+<text x="802.0" y="92" text-anchor="middle" font-size="15">6.System Tests</text>
+<text x="952.0" y="92" text-anchor="middle" font-size="15">7.Operation</text>
+<text transform="translate(66,171.0) rotate(-90)" text-anchor="middle" font-size="15"><tspan x="0" dy="0">1.Requirements</tspan><tspan x="0" dy="19">verification</tspan></text>
+<rect x="132.0" y="112" width="19.8" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="151.8" y="112" width="89.1" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="240.9" y="112" width="31.1" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="132" y="112" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="202.0" y="249" text-anchor="middle" font-size="14">14 / 63 / 22 %</text>
+<rect x="282" y="112" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="432" y="112" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="582" y="112" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="732" y="112" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="882" y="112" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<text transform="translate(66,319.0) rotate(-90)" text-anchor="middle" font-size="15"><tspan x="0" dy="0">2.Design</tspan><tspan x="0" dy="19">verification</tspan></text>
+<rect x="132.0" y="260" width="19.6" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="151.6" y="260" width="49.0" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="200.6" y="260" width="71.4" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="132" y="260" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="202.0" y="397" text-anchor="middle" font-size="14">14 / 35 / 51 %</text>
+<rect x="282.0" y="260" width="14.0" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="296.0" y="260" width="113.4" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="409.4" y="260" width="12.6" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="282" y="260" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="352.0" y="397" text-anchor="middle" font-size="14">10 / 81 / 9 %</text>
+<rect x="432" y="260" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="582" y="260" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="732" y="260" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="882" y="260" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<text transform="translate(66,467.0) rotate(-90)" text-anchor="middle" font-size="15"><tspan x="0" dy="0">3.Code</tspan><tspan x="0" dy="19">verification</tspan></text>
+<rect x="132.0" y="408" width="9.8" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="141.8" y="408" width="102.2" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="244.0" y="408" width="28.0" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="132" y="408" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="202.0" y="545" text-anchor="middle" font-size="14">7 / 73 / 20 %</text>
+<rect x="282.0" y="408" width="4.2" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="286.2" y="408" width="51.8" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="338.0" y="408" width="84.0" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="282" y="408" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="352.0" y="545" text-anchor="middle" font-size="14">3 / 37 / 60 %</text>
+<rect x="432.0" y="408" width="15.2" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="447.2" y="408" width="74.9" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="522.1" y="408" width="49.9" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="432" y="408" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="502.0" y="545" text-anchor="middle" font-size="14">11 / 54 / 36 %</text>
+<rect x="582.0" y="408" width="70.0" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="652.0" y="408" width="70.0" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="582" y="408" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="652.0" y="545" text-anchor="middle" font-size="14">0 / 50 / 50 %</text>
+<rect x="732" y="408" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="882" y="408" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<text transform="translate(66,615.0) rotate(-90)" text-anchor="middle" font-size="15"><tspan x="0" dy="0">4.Test</tspan><tspan x="0" dy="19">verification</tspan></text>
+<rect x="132.0" y="556" width="120.4" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="252.4" y="556" width="19.6" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="132" y="556" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="202.0" y="693" text-anchor="middle" font-size="14">0 / 86 / 14 %</text>
+<rect x="282" y="556" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="432.0" y="556" width="106.4" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="538.4" y="556" width="33.6" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="432" y="556" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="502.0" y="693" text-anchor="middle" font-size="14">76 / 24 / 0 %</text>
+<rect x="582.0" y="556" width="17.0" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="599.0" y="556" width="110.3" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="709.3" y="556" width="12.7" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="582" y="556" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="652.0" y="693" text-anchor="middle" font-size="14">12 / 78 / 9 %</text>
+<rect x="732.0" y="556" width="26.6" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="758.6" y="556" width="107.8" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="866.4" y="556" width="5.6" height="118" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="732" y="556" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="802.0" y="693" text-anchor="middle" font-size="14">19 / 77 / 4 %</text>
+<rect x="882" y="556" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<text transform="translate(66,763.0) rotate(-90)" text-anchor="middle" font-size="15"><tspan x="0" dy="0">5.Operation</tspan><tspan x="0" dy="19">monitoring</tspan></text>
+<rect x="132.0" y="704" width="140.0" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="132" y="704" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="202.0" y="841" text-anchor="middle" font-size="14">0 / 100 / 0 %</text>
+<rect x="282.0" y="704" width="140.0" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="282" y="704" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="352.0" y="841" text-anchor="middle" font-size="14">0 / 100 / 0 %</text>
+<rect x="432" y="704" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="582" y="704" width="140" height="118" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<rect x="732.0" y="704" width="28.0" height="118" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="760.0" y="704" width="112.0" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="732" y="704" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="802.0" y="841" text-anchor="middle" font-size="14">20 / 80 / 0 %</text>
+<rect x="882.0" y="704" width="140.0" height="118" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="882" y="704" width="140" height="118" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="952.0" y="841" text-anchor="middle" font-size="14">0 / 100 / 0 %</text>
+<rect x="643.5" y="107" width="384.5" height="186.0" rx="6" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="952.0" y="157.0" text-anchor="middle" font-size="14" fill="#1D6365" font-style="italic">a dián egy</text>
+<text x="952.0" y="176.0" text-anchor="middle" font-size="14" fill="#1D6365" font-style="italic">felugró ablak</text>
+<text x="952.0" y="195.0" text-anchor="middle" font-size="14" fill="#1D6365" font-style="italic">takarja</text>
+<text x="32" y="898" font-size="16" font-weight="700">Barchart(Classification) <tspan font-weight="400" font-size="15">(a hiba besorolása)</tspan></text>
+<text x="230" y="937" text-anchor="end" font-size="15">1.Major (súlyos)</text>
+<rect x="242" y="920" width="65" height="24" fill="#C94040" stroke="#1F3146" stroke-width="1.5"/>
+<text x="230" y="973" text-anchor="end" font-size="15">2.Minor (kisebb)</text>
+<rect x="242" y="956" width="300" height="24" fill="#B98BC9" stroke="#1F3146" stroke-width="1.5"/>
+<text x="230" y="1009" text-anchor="end" font-size="15">3.Comment (megjegyzés)</text>
+<rect x="242" y="992" width="107" height="24" fill="#A9D27A" stroke="#1F3146" stroke-width="1.5"/>
+<text x="588" y="936" font-size="15">Egy cella: balról jobbra Major / Minor / Comment,</text>
+<text x="588" y="958" font-size="15">a szélesség a hibák aránya. A cella alatti számok</text>
+<text x="588" y="980" font-size="15">a dia sávjaiból mért százalékok.</text>
+<text x="588" y="1002" font-size="15">Üres cella: abban a párosításban nem volt hiba.</text>
+</g></svg>

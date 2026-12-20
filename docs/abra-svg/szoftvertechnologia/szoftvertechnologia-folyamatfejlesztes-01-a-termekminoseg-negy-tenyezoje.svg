@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="500" viewBox="0 0 940 500">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="940" height="500" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="40" width="270" height="76" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="175" y="72" font-size="19" text-anchor="middle" font-weight="700">Fejlesztési technológia</text>
+<text x="175" y="97" font-size="15" text-anchor="middle">eszközök, nyelvek, módszerek</text>
+<line x1="310" y1="78" x2="400.3" y2="132.75" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="630" y="40" width="270" height="76" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="765" y="72" font-size="19" text-anchor="middle" font-weight="700">Folyamatminőség</text>
+<text x="765" y="97" font-size="15" text-anchor="middle">definiált, ismételhető, ellenőrzött</text>
+<line x1="630" y1="78" x2="539.7" y2="132.75" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="40" y="234" width="270" height="76" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="175" y="266" font-size="19" text-anchor="middle" font-weight="700">Az emberek minősége</text>
+<text x="175" y="291" font-size="15" text-anchor="middle">tapasztalat, szakértelem, csapat</text>
+<line x1="310" y1="272" x2="400.3" y2="217.25" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="630" y="234" width="270" height="76" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="765" y="266" font-size="19" text-anchor="middle" font-weight="700">Költség, idő, ütemezés</text>
+<text x="765" y="291" font-size="15" text-anchor="middle">reális-e a keret</text>
+<line x1="630" y1="272" x2="539.7" y2="217.25" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<ellipse cx="470" cy="175" rx="125" ry="50" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="183" font-size="22" text-anchor="middle" font-weight="700">Termékminőség</text>
+<path d="M150,346 L790,346 L150,426 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<path d="M790,346 L790,426 L150,426 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="164" y="374" font-size="16" font-weight="700">az emberek súlya nagyobb</text>
+<text x="776" y="412" font-size="16" text-anchor="end" font-weight="700">a folyamat súlya nagyobb</text>
+<line x1="150" y1="452" x2="800" y2="452" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="150" y1="446" x2="150" y2="458" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="478" font-size="15">kis projekt, kis csapat</text>
+<text x="790" y="478" font-size="15" text-anchor="end">nagy, sokszereplős rendszer</text>
+<text x="470" y="478" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">projektméret</text>
+</g>
+</svg>

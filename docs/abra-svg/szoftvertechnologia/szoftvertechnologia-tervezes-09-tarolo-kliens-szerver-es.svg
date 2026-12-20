@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="364" viewBox="0 0 980 364">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker></defs>
+<rect width="980" height="364" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="334" y1="28" x2="334" y2="340" stroke="#C9D3DE" stroke-width="2"/>
+<line x1="654" y1="28" x2="654" y2="340" stroke="#C9D3DE" stroke-width="2"/>
+<text x="174" y="44" font-size="18" font-weight="700" text-anchor="middle">Tároló modell</text>
+<rect x="24" y="70" width="120" height="40" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="84.0" y="96.0" font-size="16" text-anchor="middle">Szerkesztő</text>
+<rect x="204" y="70" width="120" height="40" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="264.0" y="96.0" font-size="16" text-anchor="middle">Fordító</text>
+<rect x="24" y="296" width="120" height="40" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="84.0" y="322.0" font-size="16" text-anchor="middle">Hibakereső</text>
+<rect x="204" y="296" width="120" height="40" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="264.0" y="322.0" font-size="16" text-anchor="middle">Tervező</text>
+<path d="M122,180 V226 A52,9 0 0 0 226,226 V180" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><ellipse cx="174" cy="180" rx="52" ry="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="174" y="208" font-size="16" text-anchor="middle">Közös</text>
+<text x="174" y="228" font-size="16" text-anchor="middle">adattár</text>
+<line x1="96" y1="112" x2="134" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)" />
+<line x1="252" y1="112" x2="214" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)" />
+<line x1="96" y1="294" x2="134" y2="240" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)" />
+<line x1="252" y1="294" x2="214" y2="240" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)" />
+<text x="494" y="44" font-size="18" font-weight="700" text-anchor="middle">Kliens–szerver modell</text>
+<rect x="350" y="80" width="92" height="38" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="396.0" y="105.0" font-size="16" text-anchor="middle">Kliens 1</text>
+<line x1="442" y1="99" x2="468" y2="99" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" />
+<rect x="350" y="184" width="92" height="38" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="396.0" y="209.0" font-size="16" text-anchor="middle">Kliens 2</text>
+<line x1="442" y1="203" x2="468" y2="203" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" />
+<rect x="350" y="288" width="92" height="38" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="396.0" y="313.0" font-size="16" text-anchor="middle">Kliens 3</text>
+<line x1="442" y1="307" x2="468" y2="307" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" />
+<rect x="470" y="70" width="40" height="264" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="0" y="0" font-size="16" text-anchor="middle" transform="translate(496,202) rotate(-90)">Hálózat</text>
+<rect x="548" y="120" width="96" height="40" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="596.0" y="146.0" font-size="16" text-anchor="middle">Szerver A</text>
+<line x1="510" y1="140" x2="546" y2="140" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" />
+<rect x="548" y="244" width="96" height="40" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="596.0" y="270.0" font-size="16" text-anchor="middle">Szerver B</text>
+<line x1="510" y1="264" x2="546" y2="264" stroke="#1F3146" stroke-width="2" marker-end="url(#a)" />
+<text x="812" y="44" font-size="18" font-weight="700" text-anchor="middle">Rétegzett modell</text>
+<rect x="692" y="70" width="240" height="54" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="812.0" y="103.0" font-size="17" text-anchor="middle">Megjelenítés</text>
+<rect x="692" y="174" width="240" height="54" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="812.0" y="207.0" font-size="17" text-anchor="middle">Üzleti logika</text>
+<rect x="692" y="278" width="240" height="54" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="812.0" y="311.0" font-size="17" text-anchor="middle">Adatelérés</text>
+<line x1="812" y1="124" x2="812" y2="172" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<line x1="812" y1="228" x2="812" y2="276" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="826" y="154" font-size="14" fill="#1D6365" text-anchor="start">használja</text>
+<text x="826" y="258" font-size="14" fill="#1D6365" text-anchor="start">használja</text>
+</g>
+</svg>

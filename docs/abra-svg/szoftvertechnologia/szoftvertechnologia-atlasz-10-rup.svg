@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="1080" height="340" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- row labels -->
+<g font-size="17" font-weight="700">
+<text x="24" y="86">Fázisok</text>
+<text x="24" y="184">Iterációk</text>
+<text x="24" y="236">Mérföldkövek</text>
+</g>
+<!-- phases: English name, Hungarian name, focus -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="154" y="24" width="122" height="118" rx="9" fill="#EDF6F6"/>
+<rect x="284" y="24" width="212" height="118" rx="9" fill="#EDF6F6"/>
+<rect x="504" y="24" width="292" height="118" rx="9" fill="#EDF6F6"/>
+<rect x="804" y="24" width="178" height="118" rx="9" fill="#EDF6F6"/>
+</g>
+<g text-anchor="middle" font-size="19" font-weight="700">
+<text x="215" y="54">Inception</text>
+<text x="390" y="54">Elaboration</text>
+<text x="650" y="54">Construction</text>
+<text x="893" y="54">Transition</text>
+</g>
+<g text-anchor="middle" font-size="15" fill="#1D6365">
+<text x="215" y="76">Indítás</text>
+<text x="390" y="76">Kidolgozás</text>
+<text x="650" y="76">Építés</text>
+<text x="893" y="76">Átadás</text>
+</g>
+<g text-anchor="middle" font-size="15">
+<text x="215" y="104">üzleti cél,</text>
+<text x="215" y="124">hatókör</text>
+<text x="390" y="104">fő kockázatok,</text>
+<text x="390" y="124">megvalósítható architektúra</text>
+<text x="650" y="104">inkrementumok</text>
+<text x="893" y="104">üzembe helyezés,</text>
+<text x="893" y="124">felhasználói elfogadás</text>
+</g>
+<!-- iterations -->
+<g stroke="#1F3146" stroke-width="2" fill="#F3F5FA">
+<rect x="154" y="160" width="122" height="36" rx="9"/>
+<rect x="284" y="160" width="102" height="36" rx="9"/>
+<rect x="394" y="160" width="102" height="36" rx="9"/>
+<rect x="504" y="160" width="92" height="36" rx="9"/>
+<rect x="604" y="160" width="92" height="36" rx="9"/>
+<rect x="704" y="160" width="92" height="36" rx="9"/>
+<rect x="804" y="160" width="87" height="36" rx="9"/>
+<rect x="899" y="160" width="83" height="36" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="16" font-weight="700">
+<text x="215" y="184">I1</text>
+<text x="335" y="184">E1</text>
+<text x="445" y="184">E2</text>
+<text x="550" y="184">C1</text>
+<text x="650" y="184">C2</text>
+<text x="750" y="184">C3</text>
+<text x="847.5" y="184">T1</text>
+<text x="940.5" y="184">T2</text>
+</g>
+<!-- time axis with milestones at phase ends -->
+<g stroke="#C9D3DE" stroke-width="2" stroke-dasharray="7 5">
+<line x1="280" y1="146" x2="280" y2="220"/>
+<line x1="500" y1="146" x2="500" y2="220"/>
+<line x1="800" y1="146" x2="800" y2="220"/>
+<line x1="990" y1="146" x2="990" y2="220"/>
+</g>
+<line x1="150" y1="230" x2="1050" y2="230" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="1050" y="218" text-anchor="end" font-size="15">idő</text>
+<g fill="#FFF3D9" stroke="#1F3146" stroke-width="2">
+<path d="M280,219 L291,230 L280,241 L269,230 Z"/>
+<path d="M500,219 L511,230 L500,241 L489,230 Z"/>
+<path d="M800,219 L811,230 L800,241 L789,230 Z"/>
+<path d="M990,219 L1001,230 L990,241 L979,230 Z"/>
+</g>
+<g text-anchor="middle" font-size="15" font-weight="700">
+<text x="280" y="266">Lifecycle</text>
+<text x="280" y="285">Objectives</text>
+<text x="500" y="266">Lifecycle</text>
+<text x="500" y="285">Architecture</text>
+<text x="800" y="266">Initial Operational</text>
+<text x="800" y="285">Capability</text>
+<text x="990" y="266">Product</text>
+<text x="990" y="285">Release</text>
+</g>
+<g text-anchor="middle" font-size="14" fill="#1D6365">
+<text x="280" y="306">életciklus-célok</text>
+<text x="500" y="306">életciklus-architektúra</text>
+<text x="800" y="306">kezdeti működőképesség</text>
+<text x="990" y="306">termékkiadás</text>
+</g>
+</g>
+</svg>

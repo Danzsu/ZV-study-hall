@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="680" viewBox="0 0 1100 680">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="680" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<!-- sd keret -->
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<rect x="24" y="24" width="1052" height="632"/>
+<path d="M24,56 H258 L274,40 V24"/>
+</g>
+<text x="34" y="46" font-size="17"><tspan font-weight="700">sd</tspan> Két kioszk, egy idősáv</text>
+<!-- életvonalak -->
+<g stroke="#1F3146" stroke-width="2">
+<g stroke-dasharray="7 5">
+<line x1="130" y1="118" x2="130" y2="636"/>
+<line x1="420" y1="118" x2="420" y2="636"/>
+<line x1="680" y1="118" x2="680" y2="636"/>
+</g>
+<rect x="50" y="72" width="160" height="46" rx="3" fill="#EDF6F6"/>
+<rect x="340" y="72" width="160" height="46" rx="3" fill="#EDF6F6"/>
+<rect x="546" y="72" width="268" height="46" rx="3" fill="#EDF6F6"/>
+</g>
+<g text-anchor="middle" font-weight="700" font-size="18"><text x="130" y="101">A : Kioszk</text><text x="420" y="101">B : Kioszk</text><text x="680" y="101">: Foglalási szolgáltatás</text></g>
+<!-- megjegyzések horgonyvonalai -->
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" fill="none">
+<line x1="200" y1="214" x2="138" y2="249"/>
+<line x1="350" y1="214" x2="412" y2="289"/>
+<line x1="770" y1="266" x2="688" y2="270"/>
+<line x1="840" y1="385" x2="696" y2="385"/>
+<line x1="770" y1="578" x2="681" y2="578"/>
+</g>
+<!-- futási specifikációk -->
+<g stroke="#1F3146" stroke-width="2" fill="#FFF3D9">
+<rect x="123" y="250" width="14" height="160"/>
+<rect x="413" y="290" width="14" height="230"/>
+<rect x="673" y="250" width="14" height="270"/>
+<rect x="681" y="362" width="14" height="36"/>
+<rect x="681" y="472" width="14" height="36"/>
+</g>
+<!-- üzenetek -->
+<g stroke="#1F3146" stroke-width="2" fill="none" marker-end="url(#a)">
+<line x1="137" y1="250" x2="672" y2="250"/>
+<line x1="427" y1="290" x2="672" y2="290"/>
+<path d="M687,340 H744 V370 H696"/>
+<path d="M687,450 H744 V480 H696"/>
+</g>
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)">
+<line x1="673" y1="410" x2="138" y2="410"/>
+<line x1="673" y1="520" x2="428" y2="520"/>
+</g>
+<g text-anchor="middle">
+<text x="550" y="240">foglal(A, E21, 10–11)</text>
+<text x="550" y="280">foglal(B, E21, 10–11)</text>
+<text x="550" y="400" font-size="15">elfogadás, foglalásazonosító</text>
+<text x="550" y="510">foglalási ütközés</text>
+</g>
+<g font-size="15"><text x="702" y="331">atomi mentés(A)</text><text x="702" y="441">atomi mentés(B)</text></g>
+<!-- megjegyzések -->
+<g stroke="#1F3146" stroke-width="2">
+<path d="M150,134 H384 L400,150 V214 H150 Z" fill="#FFF3D9"/>
+<path d="M384,134 V150 H400" fill="none"/>
+<path d="M770,226 H1044 L1060,242 V306 H770 Z" fill="#FFF3D9"/>
+<path d="M1044,226 V242 H1060" fill="none"/>
+<path d="M840,330 H1052 L1068,346 V410 H840 Z" fill="#F3F5FA"/>
+<path d="M1052,330 V346 H1068" fill="none"/>
+<path d="M770,548 H1052 L1068,564 V612 H770 Z" fill="#F3F5FA"/>
+<path d="M1052,548 V564 H1068" fill="none"/>
+</g>
+<g font-size="15">
+<text x="162" y="157">A két küldés között nincs</text>
+<text x="162" y="178">sorrend: két független</text>
+<text x="162" y="199">életvonal, nincs közös idő.</text>
+<text x="782" y="249">Csak a fogadások sorrendje</text>
+<text x="782" y="270">rögzített: ?foglal(A) előbb,</text>
+<text x="782" y="291">mint ?foglal(B), ezért A nyer.</text>
+<text x="852" y="353">Atomi mentés önüzenettel;</text>
+<text x="852" y="374">a tranzakciós szabály</text>
+<text x="852" y="395">dönti el, ki nyer.</text>
+<text x="782" y="574">Adattár: pontosan egy elfogadott</text>
+<text x="782" y="596">E21 foglalás az idősávban (A-é).</text>
+</g>
+</g>
+</svg>

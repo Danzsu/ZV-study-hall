@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="330" viewBox="0 0 1100 330">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><pattern id="free" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#fff"/><line x1="0" y1="0" x2="0" y2="9" stroke="#C9D3DE" stroke-width="3"/></pattern></defs>
+<rect width="1100" height="330" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="24" y="44" font-size="18" font-weight="700"><tspan>memória: M = 12 pufferlap</tspan></text>
+<text x="1076" y="44" font-size="14" font-style="italic" text-anchor="end"><tspan>a lap példája (nem a jegyzet ábrája)</tspan></text>
+<rect x="24" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="64.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>1</tspan></text>
+<rect x="111" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="151.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>2</tspan></text>
+<rect x="198" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="238.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>3</tspan></text>
+<rect x="285" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="325.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>4</tspan></text>
+<rect x="372" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="412.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>5</tspan></text>
+<rect x="459" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="499.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>6</tspan></text>
+<rect x="546" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="586.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>7</tspan></text>
+<rect x="633" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="673.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>8</tspan></text>
+<rect x="720" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="760.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>9</tspan></text>
+<rect x="807" y="62" width="81" height="56" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="847.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>10</tspan></text>
+<rect x="894" y="62" width="81" height="56" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="934.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>11</tspan></text>
+<rect x="981" y="62" width="81" height="56" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="1021.5" y="97" font-size="19" font-weight="700" text-anchor="middle"><tspan>12</tspan></text>
+<path d="M24,132 V140 H888 V132" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="456.0" y="165" font-size="17" font-weight="700" text-anchor="middle"><tspan>M − 2 = 10 pufferlap: r aktuális külső adagja</tspan></text>
+<path d="M894,132 V140 H975 V132" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="934.5" y="165" font-size="17" font-weight="700" text-anchor="middle"><tspan>1 belső</tspan></text>
+<text x="934.5" y="186" font-size="16" text-anchor="middle"><tspan>s lapja</tspan></text>
+<path d="M981,132 V140 H1062 V132" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="1021.5" y="165" font-size="17" font-weight="700" text-anchor="middle"><tspan>1 kimenet</tspan></text>
+<line x1="24" y1="214" x2="1076" y2="214" stroke="#C9D3DE" stroke-width="2"/>
+<text x="24" y="244" font-size="17"><tspan>r = R (külső), b</tspan><tspan font-size="13" dy="5">r</tspan><tspan dy="-5"> = 120 blokk;   s = S (belső), b</tspan><tspan font-size="13" dy="5">s</tspan><tspan dy="-5"> = 80 blokk</tspan></text>
+<text x="24" y="274" font-size="17"><tspan>Minden új r-adaghoz s-et újra végigolvassuk: b</tspan><tspan font-size="13" dy="5">r</tspan><tspan dy="-5"> + ⌈b</tspan><tspan font-size="13" dy="5">r</tspan><tspan dy="-5"> / (M − 2)⌉ · b</tspan><tspan font-size="13" dy="5">s</tspan><tspan dy="-5"> = 120 + 12 · 80 = </tspan><tspan font-weight="700">1 080 I/O</tspan></text>
+<text x="24" y="304" font-size="17"><tspan>Egylapos adaggal (M − 2 = 1) ugyanez a jegyzet képlete: b</tspan><tspan font-size="13" dy="5">r</tspan><tspan dy="-5"> + b</tspan><tspan font-size="13" dy="5">r</tspan><tspan dy="-5"> · b</tspan><tspan font-size="13" dy="5">s</tspan><tspan dy="-5">&#8203;</tspan></text>
+</g>
+</svg>

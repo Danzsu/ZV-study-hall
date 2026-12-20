@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="540" viewBox="0 0 980 540">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="980" height="540" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<text x="150" y="150" font-size="22" text-anchor="middle" font-weight="700">UML nyelv</text>
+<text x="420" y="150" font-size="22" text-anchor="middle" font-weight="700">Modell</text>
+<text x="800" y="150" font-size="22" text-anchor="middle" font-weight="700">Diagram 1</text>
+<rect x="70" y="180" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="205.76" font-size="18" text-anchor="middle" font-weight="700">Class</text>
+<rect x="70" y="340" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="150" y="365.76" font-size="18" text-anchor="middle" font-weight="700">Property</text>
+<line x1="150" y1="220" x2="150" y2="340" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="200" font-size="17" xml:space="preserve"><tspan font-weight="700">Person </tspan><tspan fill="#1D6365">[Class]</tspan></text>
+<text x="356" y="227" font-size="17" xml:space="preserve">Name <tspan fill="#1D6365">[Property]</tspan></text>
+<text x="356" y="254" font-size="17" xml:space="preserve">Age <tspan fill="#1D6365">[Property]</tspan></text>
+<text x="330" y="295" font-size="17" xml:space="preserve"><tspan font-weight="700">Address </tspan><tspan fill="#1D6365">[Class]</tspan></text>
+<text x="356" y="322" font-size="17" xml:space="preserve">City <tspan fill="#1D6365">[Property]</tspan></text>
+<text x="356" y="349" font-size="17" xml:space="preserve">ZIP <tspan fill="#1D6365">[Property]</tspan></text>
+<text x="330" y="390" font-size="17" xml:space="preserve"><tspan font-weight="700">Country </tspan><tspan fill="#1D6365">[Class]</tspan></text>
+<text x="356" y="417" font-size="17" xml:space="preserve">Capital <tspan fill="#1D6365">[Property]</tspan></text>
+<rect x="720" y="180" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="800" y="205.76" font-size="18" text-anchor="middle" font-weight="700">Person</text>
+<text x="800" y="300" font-size="22" text-anchor="middle" font-weight="700">Diagram 2</text>
+<rect x="720" y="326" width="160" height="98" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="800" y="351.76" font-size="18" text-anchor="middle" font-weight="700">Address</text>
+<line x1="720" y1="366" x2="880" y2="366" stroke="#1F3146" stroke-width="2"/>
+<text x="730" y="388" font-size="16">City</text>
+<text x="730" y="410" font-size="16">ZIP</text>
+<path d="M668,24 H950 Q958,24 958,32 V92 Q958,100 950,100 H790 L770,124 L768,100 H668 Q660,100 660,92 V32 Q660,24 668,24 z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="809" y="56" font-size="16" text-anchor="middle">Egy diagramon a modell</text>
+<text x="809" y="80" font-size="16" text-anchor="middle">elemeinek egy része jelenik meg</text>
+<rect x="330" y="470" width="320" height="50" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="490" y="503" font-size="22" text-anchor="middle" font-weight="700">modell ≠ diagram</text>
+</g>
+</svg>

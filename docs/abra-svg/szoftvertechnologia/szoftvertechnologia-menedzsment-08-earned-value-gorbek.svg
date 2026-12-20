@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="610" viewBox="0 0 980 610">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="980" height="610" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="110" y1="120" x2="880" y2="120" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="100" y="125" font-size="15" text-anchor="end">1000</text>
+<line x1="110" y1="272" x2="495" y2="272" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="100" y="277" font-size="15" text-anchor="end">600</text>
+<line x1="110" y1="310" x2="495" y2="310" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="100" y="315" font-size="15" text-anchor="end">500</text>
+<line x1="110" y1="348" x2="495" y2="348" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="100" y="353" font-size="15" text-anchor="end">400</text>
+<text x="124" y="110" font-size="15">Tervezett költség (BAC) = 1000</text>
+<line x1="110" y1="500" x2="110" y2="56" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="110" y1="500" x2="920" y2="500" stroke="#1F3146" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="110" y="44" font-size="18" font-weight="700" text-anchor="middle">Költség</text>
+<text x="920" y="528" font-size="18" font-weight="700" text-anchor="end">Idő</text>
+<line x1="495" y1="92" x2="495" y2="500" stroke="#1D6365" stroke-width="3"/>
+<text x="495" y="84" font-size="15" text-anchor="middle" fill="#1D6365">vizsgált időpont</text>
+<path d="M110.0,500.0 L122.8,499.7 L135.7,498.8 L148.5,497.2 L161.3,495.2 L174.2,492.5 L187.0,489.4 L199.8,485.7 L212.7,481.5 L225.5,476.9 L238.3,471.9 L251.2,466.4 L264.0,460.5 L276.8,454.2 L289.7,447.6 L302.5,440.6 L315.3,433.3 L328.2,425.8 L341.0,417.9 L353.8,409.8 L366.7,401.5 L379.5,392.9 L392.3,384.2 L405.2,375.3 L418.0,366.2 L430.8,357.1 L443.7,347.8 L456.5,338.4 L469.3,329.0 L482.2,319.5 L495.0,310.0 L507.8,300.5 L520.7,291.0 L533.5,281.6 L546.3,272.2 L559.2,262.9 L572.0,253.8 L584.8,244.7 L597.7,235.8 L610.5,227.1 L623.3,218.5 L636.2,210.2 L649.0,202.1 L661.8,194.2 L674.7,186.7 L687.5,179.4 L700.3,172.4 L713.2,165.8 L726.0,159.5 L738.8,153.6 L751.7,148.1 L764.5,143.1 L777.3,138.5 L790.2,134.3 L803.0,130.6 L815.8,127.5 L828.7,124.8 L841.5,122.8 L854.3,121.2 L867.2,120.3 L880.0,120.0" fill="none" stroke="#1D6365" stroke-width="3"/>
+<path d="M110.0,500.0 L116.4,499.7 L122.8,499.0 L129.2,498.1 L135.7,497.0 L142.1,495.7 L148.5,494.3 L154.9,492.7 L161.3,490.9 L167.8,489.0 L174.2,487.0 L180.6,484.9 L187.0,482.6 L193.4,480.3 L199.8,477.8 L206.2,475.2 L212.7,472.5 L219.1,469.7 L225.5,466.8 L231.9,463.8 L238.3,460.7 L244.8,457.5 L251.2,454.2 L257.6,450.8 L264.0,447.4 L270.4,443.8 L276.8,440.2 L283.2,436.5 L289.7,432.6 L296.1,428.8 L302.5,424.8 L308.9,420.7 L315.3,416.6 L321.8,412.4 L328.2,408.1 L334.6,403.7 L341.0,399.3 L347.4,394.8 L353.8,390.2 L360.2,385.6 L366.7,380.8 L373.1,376.0 L379.5,371.1 L385.9,366.2 L392.3,361.2 L398.8,356.1 L405.2,351.0 L411.6,345.7 L418.0,340.5 L424.4,335.1 L430.8,329.7 L437.2,324.2 L443.7,318.7 L450.1,313.0 L456.5,307.4 L462.9,301.6 L469.3,295.8 L475.8,290.0 L482.2,284.0 L488.6,278.0 L495.0,272.0" fill="none" stroke="#B23B3B" stroke-width="3"/>
+<path d="M110.0,500.0 L116.4,500.0 L122.8,499.8 L129.2,499.6 L135.7,499.3 L142.1,498.9 L148.5,498.5 L154.9,497.9 L161.3,497.3 L167.8,496.6 L174.2,495.8 L180.6,494.9 L187.0,493.9 L193.4,492.9 L199.8,491.7 L206.2,490.5 L212.7,489.2 L219.1,487.8 L225.5,486.3 L231.9,484.8 L238.3,483.1 L244.8,481.4 L251.2,479.6 L257.6,477.7 L264.0,475.7 L270.4,473.6 L276.8,471.5 L283.2,469.2 L289.7,466.9 L296.1,464.5 L302.5,462.0 L308.9,459.4 L315.3,456.8 L321.8,454.0 L328.2,451.2 L334.6,448.3 L341.0,445.3 L347.4,442.2 L353.8,439.0 L360.2,435.8 L366.7,432.4 L373.1,429.0 L379.5,425.5 L385.9,421.9 L392.3,418.3 L398.8,414.5 L405.2,410.7 L411.6,406.7 L418.0,402.7 L424.4,398.6 L430.8,394.4 L437.2,390.2 L443.7,385.8 L450.1,381.4 L456.5,376.9 L462.9,372.3 L469.3,367.6 L475.8,362.8 L482.2,358.0 L488.6,353.0 L495.0,348.0" fill="none" stroke="#1F3146" stroke-width="3"/>
+<text x="780" y="186" font-size="18" font-weight="700" fill="#1D6365">BCWS (PV)</text>
+<text x="481" y="258" font-size="18" font-weight="700" text-anchor="end" fill="#B23B3B">ACWP (AC)</text>
+<text x="481" y="452" font-size="18" font-weight="700" text-anchor="end">BCWP (EV)</text>
+<path d="M503,272.0 Q515,272.0 515,282.0 V302.0 Q515,310.0 527,310.0 Q515,310.0 515,318.0 V338.0 Q515,348.0 503,348.0" fill="none" stroke="#1F3146" stroke-width="2.5"/>
+<text x="535" y="316" font-size="17" font-weight="700">CV = −200</text>
+<path d="M625,310.0 Q637,310.0 637,320.0 V321.0 Q637,329.0 649,329.0 Q637,329.0 637,337.0 V338.0 Q637,348.0 625,348.0" fill="none" stroke="#1F3146" stroke-width="2.5"/>
+<text x="657" y="335" font-size="17" font-weight="700">SV = −100</text>
+<rect x="660" y="24" width="300" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="810" y="48.6" font-size="15" text-anchor="middle">Tervezett költség</text>
+<text x="810" y="67.8" font-size="15" text-anchor="middle">(Budgeted Cost of Work)</text>
+<line x1="800" y1="82" x2="800" y2="128" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="140" y="150" width="250" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="265" y="174.7" font-size="15" text-anchor="middle">Aktuális költség</text>
+<text x="265" y="193.8" font-size="15" text-anchor="middle">(Actual Cost of Work)</text>
+<line x1="340" y1="208" x2="412" y2="240" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="90" y="540" width="420" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="300" y="564.6" font-size="15" text-anchor="middle">Az elvégzett munka tervezett költsége</text>
+<text x="300" y="583.9" font-size="15" text-anchor="middle">(Budgeted Cost of Work Performed)</text>
+<line x1="330" y1="540" x2="420" y2="458" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="680" y="380" width="280" height="79" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="820" y="405.6" font-size="15" text-anchor="middle">Az eltelt idő és az elvégzett</text>
+<text x="820" y="424.8" font-size="15" text-anchor="middle">munka alapján számolt eltérés</text>
+<text x="820" y="443.9" font-size="15" text-anchor="middle">(Schedule Variance)</text>
+<line x1="700" y1="380" x2="690" y2="344" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="560" y="540" width="400" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="760" y="564.6" font-size="15" text-anchor="middle">Az elvégzett munka alapján</text>
+<text x="760" y="583.9" font-size="15" text-anchor="middle">kalkulált eltérés (Cost Variance)</text>
+<line x1="700" y1="540" x2="566" y2="330" stroke="#1F3146" stroke-width="1.2"/>
+</g>
+</svg>

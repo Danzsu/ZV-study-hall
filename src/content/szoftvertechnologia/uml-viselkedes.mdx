@@ -44,11 +44,7 @@ Az átmeneteket kiváltó explicit eseményfajták:
 
 Az **aktív objektum** önállóan cselekszik: létrehozása után elindul a saját viselkedése (classifierBehavior), és jelzéseket fogadhat. Amíg a rendszerben egyetlen aktív objektum (egy végrehajtási szál) van, a viselkedés viszonylag könnyen áttekinthető. Több aktív objektum esetén konkurens viselkedések futnak, és megjelennek a klasszikus konkurenciaproblémák (versenyhelyzet, holtpont). Ezeket teszteléssel utólag nagyon nehéz megtalálni, mert ritka ütemezésben jönnek elő, ezért itt különösen megéri a tervezés és a modellezés.
 
-<Callout kind="figure" title="Ábra helye: közös viselkedési elemek">
-
-Két példány (slotokkal) és a hozzájuk tartozó viselkedés; az egyik viselkedés akciója üzenetet küld (küldési előfordulás), az üzenet a másik példány eseménytárába kerül (fogadási előfordulás), onnan triggerként vált ki akciót, amely a példány állapotát változtathatja.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-01-kozos-viselkedesi-elemek" caption="1. ábra. Közös viselkedési elemek. A tárgy előadásdiája alapján." />
 
 ### Lefutások halmaza
 
@@ -62,11 +58,7 @@ A modell felhasználásai ugyanezt a halmazt vizsgálják más-más kérdéssel:
 - **Szimuláció**: adott bemenetre mi a modell egy lefutása (párhuzamosság vagy nemdeterminizmus esetén az egyik lehetséges)?
 - **Verifikáció**: mi az összes lehetséges lefutás, és előállítható-e olyan bemenetsorozat, amely egy veszélyes állapotba visz?
 
-<Callout kind="figure" title="Ábra helye: lehetséges, elfogadott és konkrét lefutások">
-
-Egymásba ágyazott halmazok: az összes lehetséges végrehajtás, benne a viselkedési modell által elfogadott végrehajtások, benne egy kiemelt konkrét lefutás; mellette a definiált végrehajtások gráfja (állapottér) nyilakkal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-02-lehetseges-elfogadott-es-konkret" caption="2. ábra. Lehetséges, elfogadott és konkrét lefutások. A tárgy előadásdiája alapján." />
 
 ### Mikor melyik viselkedési modell
 
@@ -87,11 +79,7 @@ Az interakciós diagramtípusok fókusza:
 
 Egy aktivitás különböző végrehajtásai külön szekvenciadiagramokon ábrázolhatók (például a normál lefutás az egyiken, az érvénytelen bemenet kezelése a másikon). Állapotgép és aktivitás tehát a teljes viselkedést specifikálja, az interakció ennek példáit.
 
-<Callout kind="figure" title="Ábra helye: a viselkedési modellcsaládok egymás mellett">
-
-Bal oldalon egy állapotgép (állapotok buborékként, eseménnyel címkézett nyilak), középen egy aktivitás (akciók, döntés, fork), jobb oldalon ugyanannak az interakciónak szekvencia-, kommunikációs és időzítési nézete, felirattal: „Mindegyik Interaction-t ábrázol”.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-03-a-viselkedesi-modellcsaladok-egymas" caption="3. ábra. A viselkedési modellcsaládok egymás mellett. A tárgy előadásdiája alapján." />
 
 ## Interakciók szemantikája
 
@@ -111,11 +99,9 @@ Az **életvonal** (lifeline) egy interakció egy résztvevőjét jelöli. Szerep
 
 Az üzenetek fajtái szemantikailag: a **szinkron hívás** blokkolja a hívót, és válaszüzenet tartozhat hozzá; az **aszinkron üzenet** (aszinkron hívás vagy jelzés) nem blokkol. A **létrehozó és törlő üzenet** másik szereplő életciklusát indítja vagy zárja. Az **elveszett üzenet** (lost) küldése ismert, fogadása nem (a cél a leírás hatókörén kívül esik); a **talált üzenet** (found) fogadása ismert, küldése nem. A **futási specifikáció** (execution specification) azt jelzi, mikor aktív egy szereplő (dolgozik vagy válaszra vár); egyszálú híváslánchoz hasznos, több aktív szereplő esetén félrevezető lehet. A nyilak és sávok rajzolata az UML-ábratárban szerepel.
 
-<Callout kind="figure" title="Ábra helye: egyszálú híváslánc és elosztott üzenetváltás">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-33-a-szekvenciadiagram-alapelemei" caption="4. ábra. A szekvenciadiagram alapelemei és a részleges rendezés. A tárgy előadásdiája alapján." />
 
-Bal oldalon egy szinkron hívásokból álló, egymásba ágyazott híváslánc egyetlen végrehajtási szállal (Move hívás és további hívásai); jobb oldalon több független szereplő aszinkron üzenetei, ahol az üzenetek sorrendje többféle lehet.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-04-egyszalu-hivaslanc-es-elosztott" caption="5. ábra. Egyszálú híváslánc és elosztott üzenetváltás. A tárgy előadásdiája alapján." />
 
 ### Eseményelőfordulások és részleges rendezés
 
@@ -132,23 +118,11 @@ Az alapértelmezett összekapcsolás a **gyenge sorrendezés** (weak sequencing,
 
 Több eszköz sorszámot ír az üzenetekre. Aszinkron kommunikációnál ez félrevezető: ha A küldi `1: m1`-et B-nek, és C küldi `2: m2`-t B-nek, a két küldés között nincs rendezés, tehát érvényes lefutás az is, amelyben m2-t küldik először. A sorszám nem írja felül a részleges rendezést. Elosztott rendszerek viselkedését modellezni elméletileg is nehéz.
 
-<Callout kind="figure" title="Ábra helye: gyenge sorrendezés mint részleges rendezés">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-05-gyenge-sorrendezes-mint-reszleges" caption="6. ábra. Gyenge sorrendezés mint részleges rendezés. A tárgy előadásdiája alapján." />
 
-Bal oldalon A és B életvonal, A egymás után küldi x-et és y-t B-nek; jobb oldalon a négy előfordulás (`!x`, `?x`, `!y`, `?y`) happens-before gráfja: nyilak `!x`-ből `?x`-be és `!y`-ba, `?x`-ből `?y`-ba, `!y`-ból `?y`-ba; `?x` és `!y` között nincs nyíl.
+<Figure assetId="szoftvertechnologia-uml-viselkedes-06-uzenetsorszam-aszinkron-uzeneteknel" caption="7. ábra. Üzenetsorszám aszinkron üzeneteknél. A tárgy előadásdiája alapján." />
 
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: üzenetsorszám aszinkron üzeneteknél">
-
-A, B és C életvonal; A küldi `1: m1`-et B-nek, C küldi `2: m2`-t B-nek. Kiemelés: a két küldés között nincs sorrendezés, a számozás ellenére m2 küldése is lehet az első.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: az sd c2 interakció és a vizsgált lefutások">
-
-`sd c2` keret, `a : A` és `b : B` életvonal; m1 a-ból b-be, m2 b-ből a-ba, m3 a-ból b-be; mellette jegyzetben a négy minősítendő lefutás, az eltérő részek pirossal kiemelve.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-07-az-sd-c2-interakcio" caption="8. ábra. Az sd c2 interakció és a vizsgált lefutások. A tárgy előadásdiája alapján." />
 
 <ExamExample title="Érvényes, érvénytelen vagy nem meggyőző lefutás?">
 
@@ -193,17 +167,9 @@ A fragmentumok **egymásba ágyazhatók**: egy operandus maga is tartalmazhat ko
 
 A `seq` és a `strict` különbsége akkor látszik, ha az operandusok életvonalai nem esnek egybe. Ha a D operandus az a üzenetet, az E operandus a b üzenetet küldi különböző életvonalak között, `strict` mellett D minden előfordulása megelőzi E első előfordulását, `seq` mellett viszont E küldése megtörténhet, mielőtt a elérné a címzettjét.
 
-<Callout kind="figure" title="Ábra helye: a seq és a strict operátor különbsége">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-08-a-seq-es-a" caption="9. ábra. A seq és a strict operátor különbsége. Tarczali Tünde UML-jegyzete alapján." />
 
-Két interakció, D (a üzenet) és E (b üzenet) összekapcsolva egyszer `strict`, egyszer `seq` operátorral; alattuk az előfordulások sorrendje (`SND(a)`, `RCV(a)`, `SND(b)`, `RCV(b)`): strict esetén D összes előfordulása E előtt, seq esetén csak az azonos életvonalon lévők rendezettek.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: a par és a critical (region) operátor lefutásai">
-
-Felül `par` két operandussal (`ref D`, `ref E`) és a hat lehetséges összefésült lefutás; alul ugyanez úgy, hogy E egy `region` (critical) keretben van, és csak három lefutás marad, amelyekben `SND(b)` és `RCV(b)` közé nem ékelődik más.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-09-a-par-es-a" caption="10. ábra. A par és a critical (region) operátor lefutásai. Tarczali Tünde UML-jegyzete alapján." />
 
 <ExamExample title="Lefutások felsorolása seq, strict, par és alt mellett">
 
@@ -245,17 +211,9 @@ A **kapu** (gate) egy interakció vagy interakcióhasználat határán lévő po
 
 Az **interakciós áttekintő diagram** a nagyobb interakciógyűjtemény áttekinthetőségét szolgálja: az aktivitásdiagram vezérlési elemeivel (kezdő- és végpont, döntés, összevonás, fork, join) köti össze az interakciókat és interakcióhasználatokat, mintha akciók lennének. Elágazást és összevonást zárójelezett (jólstrukturált) formában használ, formális leírása nem teljes, ezért inkább informális áttekintésre való.
 
-<Callout kind="figure" title="Ábra helye: interakcióhasználat és kapu">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-10-interakciohasznalat-es-kapu" caption="11. ábra. Interakcióhasználat és kapu. A tárgy előadásdiája alapján." />
 
-Client és Server életvonal, rajtuk két `ref` keret (Send request, Establish Connection); egy open üzenet kapun keresztül lép be az Establish Connection hivatkozásba; mellette a kifejtett `sd Establish Connection`, ahol a Server fogadja az open-t és register üzenetet küld.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: belépési folyamat interakciós áttekintő diagramon">
-
-Aktivitásdiagram-szerű vezérlési folyam, amelynek csomópontjai `ref` interakciók (jegy behelyezése, néző azonosítása, csomagellenőrzés); döntés és összevonás köti össze őket kezdő- és végponttal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-11-belepesi-folyamat-interakcios-attekinto" caption="12. ábra. Belépési folyamat interakciós áttekintő diagramon. Tarczali Tünde UML-jegyzete alapján." />
 
 ### Szekvencia- és kommunikációs diagram: egy interakció két nézete
 
@@ -274,11 +232,7 @@ A kommunikációs diagramon a sorrendet az **üzenetek sorszáma** adja. A hiera
 
 Átírás szekvenciadiagramról kommunikációsra: minden életvonalból egy szereplődoboz lesz; ahol két szereplő között üzenet megy, oda link kerül; az üzeneteket a linkek mellé írjuk, a sorszámot pedig a hívási egymásba ágyazás szerint adjuk (ami egy futási specifikáción belül keletkezik, az annak alszáma). Visszafelé az életvonalakat bármilyen sorrendben fel lehet rajzolni, a függőleges sorrendet a számok lexikografikus sorrendje adja. A szekvenciadiagram fragmentumai (alt, loop, par) nem vihetők át; egy `alt` minden ágához külön kommunikációs diagram kell.
 
-<Callout kind="figure" title="Ábra helye: kommunikációs diagram hierarchikus számozással">
-
-Egy m : Monster szereplőből induló hívások: 1 művelethívás egy másik szereplőn, 2 válasz, 3 újabb hívás, majd 4, 4.1, 4.1.1 egymásba ágyazott hívások egészen a legbelső die műveletig; a linkek mentén nyilakkal és sorszámokkal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-12-kommunikacios-diagram-hierarchikus-szamozassal" caption="13. ábra. Kommunikációs diagram hierarchikus számozással. A tárgy előadásdiája alapján." />
 
 <ExamExample title="Visitor-hívássorozat átírása kommunikációs diagramra">
 
@@ -326,11 +280,7 @@ Ehhez néhány konzisztenciaszabály tartozik:
 
 Kevés szereplőjű, egyszerű interakció táblázatban is leírható: egyik oszlopban a szereplő lépései, a másikban a rendszer válaszai.
 
-<Callout kind="figure" title="Ábra helye: a foglalás szekvencia- és kommunikációs diagramja">
-
-Kliens, Szolgáltatás, Szabályellenőrző és Tároló. Szekvencianézet: a Kliens foglalást kér, a Szolgáltatás szabályellenőrzést kér, majd `alt [szabály rendben]` ágban atomi mentést kér a Tárolótól, a foglalásazonosító visszajut a Klienshez; `[szabályhiba]` ágban elutasítás. Kommunikációs nézet ugyanerre a sikeres útra: `1: foglal`, `1.1: ellenőriz`, `1.2: atomiMentés` a linkek mentén.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-13-a-foglalas-szekvencia-es" caption="14. ábra. A foglalás szekvencia- és kommunikációs diagramja. Saját ábra." />
 
 A foglalási példában a Kliens foglalást kér a Szolgáltatástól, a Szolgáltatás a Szabályellenőrzőtől engedélyt kér, majd sikeres ellenőrzés után a Tárolónál atomi mentést kezdeményez. Két `alt` döntés van: az egyik a szabályellenőrzés eredményén, a másik a mentés eredményén. Válaszd ki egymás után a három kimenetet. Szabályhibánál figyeld meg, melyik résztvevő marad ki teljesen a lefutásból. Foglalási ütközésnél nézd meg, melyik válasz változik a sikeres úthoz képest. Mindhárom kimenet egy-egy lefutás: a szekvenciadiagram ezeket egyetlen ábrán fedi le, kommunikációs diagramon három külön ábra kellene.
 
@@ -399,11 +349,7 @@ A régiókba két módon lehet belépni. **Alapértelmezett belépésnél** az �
 
 Ha egy összetett állapot minden régiója végállapotba ér, befejeződési esemény keletkezik, és a trigger nélküli kimenő átmenet tüzelhet. Ha viszont egy triggerrel ellátott átmenet hagyja el az összetett állapotot, a régiók futása megszakad, és a vezérlés más célba juthat: egy `B` összetett állapot normál befejeződése `A`-ba, az `X` esemény miatti elhagyása `C`-be vihet.
 
-<Callout kind="figure" title="Ábra helye: GPS-karóra hierarchikus állapotgépe">
-
-`Off` (OR-finomítás: `Standby`, `Disconnected`, in/out átmenetekkel) és `On` (két ortogonális régió: `Sound` a `SoundOn`/`SoundOff` állapottal, `Image` a `Show` és `Coordinates` állapottal, a `Show` belül `Clock`/`NoClock`), turnOn/turnOff átmenetekkel; kiemelve az aktív konfiguráció `{On, SoundOn, Show, Clock}`.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-14-gps-karora-hierarchikus-allapotgepe" caption="15. ábra. GPS-karóra hierarchikus állapotgépe. A tárgy előadásdiája alapján." />
 
 ### Entry, exit, do és a végrehajtási sorrend
 
@@ -431,23 +377,11 @@ Az átmenet fajtája határozza meg, mi hagyja el és mi lépi be az állapotot:
 
 Ezért kell óvatosan bánni az összetett állapot hurokátmenetével. Ha egy elektromos ajtó `Closed` állapotán belül `Unlocked` és `Locked` alállapot van, egy `Closed`-ra rajzolt külső hurok kilépne a `Closed`-ból, majd újra belépne, így a kezdőállapot miatt akaratlanul `Unlocked`-ba váltana. Ilyen esetben belső átmenet kell, vagy a hurkot el kell hagyni.
 
-<Callout kind="figure" title="Ábra helye: elektromos ajtó állapotgépe zárolással">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-15-elektromos-ajto-allapotgepe-zarolassal" caption="16. ábra. Elektromos ajtó állapotgépe zárolással. A tárgy UML-példatára alapján." />
 
-`Opened` és `Closed` állapot `close / motorClose` és `open / motorOpen` átmenettel; a `Closed` összetett, benne `Unlocked` (kezdő) és `Locked`, köztük `lock` és `unlock`; mellette a `open, close, lock, lock` eseménysor konfigurációinak táblázata.
+<Figure assetId="szoftvertechnologia-uml-viselkedes-16-tuzelesi-sorrend-osszetett-atmenetnel" caption="17. ábra. Tüzelési sorrend összetett átmenetnél. A tárgy előadásdiája alapján." />
 
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: tüzelési sorrend összetett átmenetnél">
-
-S állapot régiójában S1 (exit/xS1, benne S11 exit/xS11) és T1 (entry/eT1, benne T11 entry/eT11, abban T111 entry/eT111); `sig/t1` az S11-ből egy kilépési pontra, onnan `/t2` egy belépési pontra, onnan `/t3` T111-be; alatta a sorrend: `xS11, t1, xS1, t2, eT1, eT11, t3, eT111`.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: egyrégiós összetett Vizsgálat állapot">
-
-`Vizsgálat` összetett állapot (entry NYIT, exit ZÁR), benne kezdőállapotból `Előkészítés` (E1/E2), onnan `futtatás / FUT` átmenet `Ellenőrzés`-be (K1/K2); `lezárás / NAPLÓ` a `Vizsgálat` határáról a `Befejezett` állapotba (B1/B2), `újranyitás / ÚJ` vissza a `Vizsgálat` határára.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-17-egyregios-osszetett-vizsgalat-allapot" caption="18. ábra. Egyrégiós összetett Vizsgálat állapot entry/exit akciókkal. Saját ábra." />
 
 <ExamExample title="Egy eseménysor, két állapotszint">
 
@@ -484,11 +418,7 @@ Egy lépés menete:
 
 Mivel ortogonális régiók átmenetei egy lépésben együtt tüzelhetnek, a kimeneti akcióik egymáshoz képesti sorrendje nem feltétlenül meghatározott, és ugyanez igaz az egyidejűleg keletkező befejeződési eseményekre. A modellező feladata, hogy nemdeterminizmus csak ott maradjon, ahol szándékos.
 
-<Callout kind="figure" title="Ábra helye: konfliktus és prioritás összetett állapotgépben">
-
-`s1` két ortogonális régióval (`s11`: `s111`-ből t1 `s112`-be és t2 `s113`-ba; `s12`: `s122`-ből t3 `s121`-be), t4 `s1` határáról `s2`-be (benne `s21`-ből t5 `s22`-be); kiemelt aktív konfiguráció `{s1, s111, s122}`, minden átmenet az e eseményre triggerelődik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-18-konfliktus-es-prioritas-osszetett" caption="19. ábra. Konfliktus és prioritás összetett állapotgépben. A tárgy előadásdiája alapján." />
 
 <ExamExample title="Engedélyezés, prioritás, kiválasztás az e eseményre">
 
@@ -518,11 +448,7 @@ Alapesetben egy összetett állapotba visszalépve a régió a kezdőállapotáb
 
 A történeti állapot akkor kell, ha a visszatéréskor emlékezni kell valamire, ami a belső állapotban van tárolva. Egy okosotthon-lámparendszerben például a nappali módban azt tárolja egy alállapot, hogy be van-e állítva éjszakai időzítés. Éjszakai módból visszatérve ezt meg kell őrizni, ezért a nappali mód régiójába sekély `H` kerül; a vészhelyzeti állapotból a normál működésbe való visszatéréshez pedig, hogy minden szint megmaradjon, mély `H*`.
 
-<Callout kind="figure" title="Ábra helye: sekély és mély történeti állapot">
-
-Összetett állapot két szinttel (üzemben, alállapotokkal; üzemen kívül), jobb felső sarkában bekarikázott `H`, illetve `H*`; a szüneteltet esemény kivisz, a visszatérő átmenet a történeti pszeudoállapotra mutat. Felirat: `H` csak a felső szintet, `H*` a teljes konfigurációt állítja vissza.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-19-sekely-es-mely-torteneti" caption="20. ábra. Sekély (H) és mély (H*) történeti állapot. Tarczali Tünde UML-jegyzete alapján." />
 
 <ExamExample title="Visszatérés history nélkül, H-val és H*-gal">
 
@@ -581,11 +507,7 @@ A protokoll-állapotgépben a triggerek a modellezett osztály nyilvános művel
 
 Az állapotgépek **specializálhatók** is: egy kiterjesztett (`{extended}`) állapotgép az örökölt állapotokat és átmeneteket megtartja, újakat vehet fel, és a nem módosított elemeket szaggatott vonal jelzi. Ami nem terjeszthető ki, azt `{final}` jelöli. Így a közös részek (például egy jegyolvasó működése automata és személyzeti jegykezelésnél) egyszer modellezhetők.
 
-<Callout kind="figure" title="Ábra helye: kliens–szerver protokoll-állapotgép">
-
-Két protokollszerep (RequireService és ProvideService) állapotgépe, az átmeneteken `[előfeltétel] művelet / [utófeltétel]` alakú feliratokkal (szolgáltatásMeghívása, kapottEredmény), effektusok nélkül.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-20-kliens-szerver-protokoll-allapotgep" caption="21. ábra. Kliens–szerver protokoll-állapotgép (RequireService és ProvideService). Tarczali Tünde UML-jegyzete alapján." />
 
 ## Aktivitások szemantikája
 
@@ -625,11 +547,7 @@ A csomópont fajtája határozza meg, mit csinál a tokenekkel. Az akcióra vona
 
 Egy rendelésfeldolgozásban a kezdőcsomópont vezérlési tokenje és a `Requested Order` paraméter Order-tokenje együtt teszi végrehajthatóvá a `Receive Order` akciót. Utána a döntés a rendelés alapján választ (például elfogadott ág), lefut a `Fill Order`, majd egy fork mindkét kimenetére tokent tesz: a `Ship Order` és a `Send Invoice` ág konkurens, bármelyik léphet előbb. A `Send Invoice` és az `Accept Payment` Invoice-típusú pinjei között objektumtoken mozog. A join megvárja mindkét ágat, a merge pedig szinkronizáció nélkül továbbadja a tokent a `Close Order` felé. Ez egy lehetséges lefutás a sok közül.
 
-<Callout kind="figure" title="Ábra helye: rendelésfeldolgozás tokenjátéka a fork után">
-
-Process Order aktivitás: Receive Order, döntés (accepted/rejected), Fill Order, fork, Ship Order és Send Invoice → Make Payment → Accept Payment ágak, join, merge, Close Order; színes korongok jelölik a vezérlési tokent és az Order-, illetve Invoice-adattokent a fork két kimenetén.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-21-rendelesfeldolgozas-tokenjateka-a-fork" caption="22. ábra. Rendelésfeldolgozás tokenjátéka a fork után. A tárgy előadásdiája alapján." />
 
 ### Vezérlési csomópontok szemantikája
 
@@ -653,17 +571,9 @@ A **fork** egy folyamot több konkurens folyamra bont, a **join** több folyamot
 
 Az **aktivitás vége** és a **folyam vége** különbsége párhuzamos ágaknál döntő. Ha a `Compile1` ág folyam végére fut, a `Compile2` ág tovább futhat; ha aktivitás végére, mindkettő leáll, mert a teljes aktivitás véget ér. Folyam vége kell tehát egy olyan mellékágra (például egy értesítő levél elküldésére), amelynek befejeződése nem zárhatja le a főfolyamatot.
 
-<Callout kind="figure" title="Ábra helye: folyam vége és aktivitás vége párhuzamos ágakban">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-22-folyam-vege-es-aktivitas" caption="23. ábra. Folyam vége és aktivitás vége párhuzamos ágakban. A tárgy előadásdiája alapján." />
 
-Edit, Compile (kifejtve: fork után Compile1 és Compile2 ág, mindegyikben modified/unmodified döntés), Link; az egyik ág folyam vége csomópontba (áthúzott kör) fut, kiemelve, hogy a másik ág ettől tovább fut.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: fork és join a foglalási válasz előtt">
-
-A foglalási azonosító előállítása után fork; egyik ág: visszaigazolás előkészítése (A), másik ág: naplóbejegyzés (B); join, majd válasz küldése (C). Második változatban a join helyén merge áll.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-23-fork-es-join-a" caption="24. ábra. Fork és join, illetve fork és merge a foglalási válasz előtt. Saját ábra." />
 
 <ExamExample title="Párhuzamossági minta: join vagy merge">
 
@@ -698,23 +608,11 @@ Az ilyen hibák nagy része elkerülhető **jólstrukturált folyamatmodellel**,
 
 További ajánlások: a folyamat a bal felső sarokból induljon; az őrfeltételek fedjék a teljes tartományt és ne lapolódjanak át; tegyük ki a pineket, ha nem egyértelmű egy él jellege. Ha egy akcióból több vezérlési él megy ki, döntsük el: választani kell közülük (akkor döntés kell), vagy párhuzamosan megyünk tovább (akkor fork).
 
-<Callout kind="figure" title="Ábra helye: döntés merge nélkül és döntés joinnal">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-24-dontes-merge-nelkul-es" caption="25. ábra. Döntés merge nélkül és döntés joinnal: holtpont. A tárgy előadásdiája alapján." />
 
-Két változat: a Fizetési mód? döntés Bankkártya ága Kártyás fizetéshez, Készpénz ága Kasszakezeléshez visz, a két ág (a) közvetlenül, (b) join csomóponton át fut a Készlet csökkentése akcióba; mindkettő mellett „DEADLOCK” felirat.
+<Figure assetId="szoftvertechnologia-uml-viselkedes-25-jolstrukturalt-folyamatmintak" caption="26. ábra. Jólstrukturált folyamatminták. A tárgy előadásdiája alapján." />
 
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: jólstrukturált folyamatminták">
-
-A megengedett minták: elemi tevékenység, szekvencia, döntés (decision–merge), párhuzamosítás (fork–join), ciklus és üres folyamat, mindegyik belsejében egy behelyettesíthető alfolyamat-dobozzal.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: tesztfuttató keretrendszer aktivitása">
-
-Compile tests, döntés `[success]` és `[failed]` ággal; a sikeres ágon Run tests, fork, Create XML report, illetve Create HTML report → (report pin) → Publish HTML report, join; a hibás ágon Write error log; a két ág merge-ben találkozik, majd aktivitás vége.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-26-tesztfuttato-keretrendszer-aktivitasa" caption="27. ábra. Tesztfuttató keretrendszer aktivitása. A tárgy UML-példatára alapján." />
 
 <ExamExample title="Tokenszimuláció a tesztfuttató aktivitáson">
 
@@ -759,21 +657,13 @@ A **kimeneti pin alapesetben egy adatelemet termel**. Ha ugyanazt a kimeneti pin
 
 Az objektumcsomópontnak további tulajdonságai lehetnek: **típus** (csak adott osztály objektumait fogadja), **állapot** (csak adott állapotú objektumokat, például `Foglalás [befoglalt]`), **felső korlát** (upperBound, kapacitás, amely felett blokkolja a folyamot; alapesetben végtelen), és **sorrendezés** (rendezetlen, rendezett, LIFO, FIFO). Az objektumfolyam-élnek lehet **súlya** (hány token kell az átvitelhez), kiválasztási viselkedése (`«selection»`) és transzformációja (`«transformation»`).
 
-<Callout kind="figure" title="Ábra helye: kimeneti pin megosztása forkkal">
-
-Bal oldalon a Produce akció egyetlen kimeneti pinje két élen köt Consume1 és Consume2 bemeneti pinjéhez (versengés); jobb oldalon a pin után fork áll, és mindkét fogyasztó tokent kap, „Nem feltétlen másolat” felirattal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-27-kimeneti-pin-megosztasa-forkkal" caption="28. ábra. Kimeneti pin megosztása: versengés és fork. A tárgy előadásdiája alapján." />
 
 ### Partíciók és aktivitáshívás
 
 A **partíció** (activity partition, swimlane, „úszósáv”) a csomópontokat szereplőhöz rendeli: kinek a felelőssége az adott viselkedés. Szereplő lehet osztály, példány, tulajdonság, akár külső szereplő is. Más szempont szerinti összetartozás is jelölhető vele (ugyanaz a szervezeti egység, közös futtatókörnyezet). A partíciók függőlegesen és vízszintesen is futhatnak, ahogy olvashatóbb.
 
-<Callout kind="figure" title="Ábra helye: partíciók egy megfigyelő rendszer aktivitásában">
-
-Három partíció (Occupation Sensor, Camera, Positioning System), mindegyikben egy akció (Monitor occupation, Observe environment, Follow position), a partíciók határát átlépő vezérlési élekkel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-28-particiok-egy-megfigyelo-rendszer" caption="29. ábra. Partíciók egy megfigyelő rendszer aktivitásában. A tárgy előadásdiája alapján." />
 
 Ha a diagram túl bonyolult lenne, a részleteket külön aktivitásba szervezhetjük, és a hívó helyre **aktivitáshívást** (call behavior action) teszünk; jelölése a jobb alsó sarokban egy kis villa (gereblye). Így az aktivitások hierarchikusan finomíthatók: a `Compile` lépés belsejében egy másik diagram fejti ki a párhuzamos fordítást. Az élösszekötő (connector) csak jelölésbeli egyszerűsítés hosszú vagy keresztező nyilakra, a modellt nem változtatja.
 
@@ -789,17 +679,9 @@ A természetes lefutástól eltérő helyzetek modellezésére külön elemek va
 
 **Kifejtési régió** (expansion region): azonos típusú elemekből álló gyűjteményt dolgoz fel elemenként. A régió határán lévő kifejtési csomópontok veszik át és adják ki a gyűjteményt; a feldolgozás módja `iterative` (egymás után), `parallel` (párhuzamosan) vagy `stream` (folyamként, egy végrehajtásban).
 
-<Callout kind="figure" title="Ábra helye: megszakítható régió">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-29-megszakithato-regio" caption="30. ábra. Megszakítható régió. Tarczali Tünde UML-jegyzete alapján." />
 
-Szaggatott keretes régió több akcióval; a régión belüli eseményfogadásból villám alakú megszakító él vezet ki egy kezelő akcióhoz; a régión kívüli ág nem szakad meg.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: kifejtési régiók három fajtája">
-
-Három kifejtési régió egymás mellett `iterative`, `parallel` és `stream` kulcsszóval; a régiók határán a gyűjteményt fogadó és kiadó kifejtési csomópontok (kis négyzetsorok).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-30-kifejtesi-regiok-harom-fajtaja" caption="31. ábra. Kifejtési régiók három fajtája. Tarczali Tünde UML-jegyzete alapján." />
 
 ### Use case lefutása aktivitással és BPMN
 
@@ -820,17 +702,9 @@ Szöveges folyamatleírásból az aktivitás elemei módszeresen kinyerhetők:
 
 A **BPMN** (Business Process Model and Notation) üzleti folyamatokra továbbfejlesztett, az UML-től függetlenül fejlődő jelölésrendszer (jelenleg 2.0), alapja az aktivitásdiagram. Feladatokból (task), eseményekből (például üzenetküldés), átjárókból (gateway) és adatobjektumokból épül, a résztvevőket medencék (pool) és sávok (lane) választják el; egy pizzarendelésben a megrendelő és a pizzéria tevékenységei külön medencébe kerülnek, köztük üzenetek mennek.
 
-<Callout kind="figure" title="Ábra helye: bónuszpont-jóváírás use case lefutása">
+<Figure assetId="szoftvertechnologia-uml-viselkedes-31-bonuszpont-jovairas-use-case" caption="32. ábra. Bónuszpont-jóváírás használati eset lefutása. Tarczali Tünde UML-jegyzete alapján." />
 
-A Néző azonosítása után fork két szálra: Bónuszpontok jóváírása és Státusz kiszámolása; join után közös folytatás és végállapot; partíciók a résztvevő alrendszerekhez.
-
-</Callout>
-
-<Callout kind="figure" title="Ábra helye: automatikus build aktivitása partíciókkal">
-
-Három partíció (Forráskódtár, Build szerver, Fordító szerver): Push fogadása, döntés a változásra, Forráskód letöltése, fork, Statikus analízis → Jelentés, illetve fájlfordítás ciklusban (merge, döntés) és Projekt linkelése → Bináris, join, Tömörítés → Archívum, Digitális aláírás, továbbítás a fejlesztőnek.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-uml-viselkedes-32-automatikus-build-aktivitasa-particiokkal" caption="33. ábra. Automatikus build aktivitása partíciókkal. A tárgy UML-példatára alapján." />
 
 <ExamExample title="Szöveges build-folyamatból aktivitás">
 

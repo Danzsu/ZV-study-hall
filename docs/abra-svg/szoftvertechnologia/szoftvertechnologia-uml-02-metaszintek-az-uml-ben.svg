@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="524" viewBox="0 0 1090 524">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="dc" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker><marker id="da" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#fff" stroke="#1F3146" stroke-width="1"/></marker></defs>
+<rect width="1090" height="524" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="24" y1="220" x2="800" y2="220" stroke="#1F3146" stroke-width="2"/>
+<line x1="24" y1="380" x2="800" y2="380" stroke="#1F3146" stroke-width="2"/>
+<text x="32" y="206" font-size="17" font-weight="700">M2</text>
+<text x="32" y="246" font-size="17" font-weight="700">M1</text>
+<text x="32" y="366" font-size="17" font-weight="700">M1</text>
+<text x="32" y="406" font-size="17" font-weight="700">M0</text>
+<rect x="190" y="24" width="140" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="52" font-size="17" text-anchor="middle">Class</text>
+<rect x="560" y="24" width="240" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="52" font-size="17" text-anchor="middle">InstanceSpecification</text>
+<rect x="190" y="128" width="140" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="156" font-size="17" text-anchor="middle" text-decoration="underline">: Class</text>
+<rect x="560" y="128" width="240" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="156" font-size="17" text-anchor="middle" text-decoration="underline">: InstanceSpecification</text>
+<rect x="190" y="290" width="140" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="318" font-size="17" text-anchor="middle">X</text>
+<rect x="615" y="290" width="130" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="318" font-size="17" text-anchor="middle" text-decoration="underline">: anX</text>
+<rect x="190" y="450" width="140" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="260" y="478" font-size="17" text-anchor="middle">X.java</text>
+<rect x="615" y="450" width="130" height="44" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="478" font-size="17" text-anchor="middle">anX</text>
+<line x1="560" y1="46" x2="330" y2="46" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="344" y="37" font-size="16">+classifier</text>
+<line x1="560" y1="150" x2="330" y2="150" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="344" y="141" font-size="16">+classifier</text>
+<line x1="260" y1="128" x2="260" y2="68" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="270" y="104" font-size="16">«instanceOf»</text>
+<line x1="680" y1="128" x2="680" y2="68" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="690" y="104" font-size="16">«instanceOf»</text>
+<line x1="260" y1="172" x2="260" y2="290" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="250" y="253" font-size="16" text-anchor="end">“interpretation”</text>
+<line x1="680" y1="172" x2="680" y2="290" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="670" y="253" font-size="16" text-anchor="end">“interpretation”</text>
+<line x1="260" y1="334" x2="260" y2="450" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="250" y="418" font-size="16" text-anchor="end">“interpretation”</text>
+<line x1="680" y1="334" x2="680" y2="450" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="670" y="418" font-size="16" text-anchor="end">“interpretation”</text>
+<line x1="615" y1="312" x2="330" y2="312" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="530" y="302" font-size="16" text-anchor="middle">«instanceOf»</text>
+<line x1="615" y1="472" x2="330" y2="472" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="530" y="462" font-size="16" text-anchor="middle">“instance of”</text>
+<line x1="420" y1="150" x2="420" y2="312" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="430" y="208" font-size="16">“interpretation”</text>
+<line x1="420" y1="312" x2="420" y2="472" stroke="#1F3146" stroke-width="2" marker-end="url(#o)" stroke-dasharray="7 5"/>
+<text x="430" y="368" font-size="16">“interpretation”</text>
+<rect x="828" y="52" width="238" height="96" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="947" y="82" font-size="16" text-anchor="middle">Metamodell: UML nyelv</text>
+<text x="947" y="105" font-size="16" text-anchor="middle">modellje</text>
+<text x="947" y="128" font-size="16" text-anchor="middle">(Class, Property…)</text>
+<rect x="828" y="252" width="238" height="96" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="947" y="282" font-size="16" text-anchor="middle">Modell: UML nyelven</text>
+<text x="947" y="305" font-size="16" text-anchor="middle">létrehozott modell</text>
+<text x="947" y="328" font-size="16" text-anchor="middle">(konkrét osztályok)</text>
+<rect x="828" y="410" width="238" height="96" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="947" y="440" font-size="16" text-anchor="middle">Semantic domain: amit a</text>
+<text x="947" y="463" font-size="16" text-anchor="middle">mi modellünk leír</text>
+<text x="947" y="486" font-size="16" text-anchor="middle">(„valóság”, Java program…)</text>
+</g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="760" height="620" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="17">
+<g stroke="#1F3146" stroke-width="2">
+<rect x="24" y="24" width="712" height="572" fill="none"/>
+<path d="M24,56 H246 L258,44 V24" fill="#fff"/>
+<!-- ref interakciók -->
+<rect x="80" y="116" width="260" height="64" fill="#EDF6F6"/>
+<path d="M80,142 H116 L126,132 V116" fill="#fff"/>
+<rect x="80" y="214" width="260" height="64" fill="#EDF6F6"/>
+<path d="M80,240 H116 L126,230 V214" fill="#fff"/>
+<rect x="410" y="402" width="270" height="64" fill="#EDF6F6"/>
+<path d="M410,428 H446 L456,418 V402" fill="#fff"/>
+<!-- döntés, összevonás -->
+<path d="M210,308 L232,330 L210,352 L188,330 Z" fill="#F3F5FA"/>
+<path d="M210,498 L232,520 L210,542 L188,520 Z" fill="#F3F5FA"/>
+<!-- vezérlési folyam -->
+<g fill="none" marker-end="url(#o)">
+<line x1="210" y1="89" x2="210" y2="114"/>
+<line x1="210" y1="180" x2="210" y2="212"/>
+<line x1="210" y1="278" x2="210" y2="306"/>
+<path d="M232,330 C420,318 540,340 545,400"/>
+<line x1="210" y1="352" x2="210" y2="496"/>
+<path d="M545,466 C545,512 420,520 234,520"/>
+<line x1="210" y1="542" x2="210" y2="555"/>
+</g>
+<circle cx="210" cy="567" r="11" fill="#fff"/>
+</g>
+<circle cx="210" cy="80" r="9"/>
+<circle cx="210" cy="567" r="6"/>
+<text x="135" y="46" text-anchor="middle" font-weight="700" font-size="16">sd Koncertlebonyolítás</text>
+<g font-size="15" font-weight="700" text-anchor="middle"><text x="98" y="135">ref</text><text x="98" y="233">ref</text><text x="428" y="421">ref</text></g>
+<g text-anchor="middle"><text x="222" y="160">Jegyellenőrzés</text><text x="222" y="258">Néző azonosítása</text><text x="555" y="446">Csomagellenőrzés</text></g>
+</g>
+</svg>

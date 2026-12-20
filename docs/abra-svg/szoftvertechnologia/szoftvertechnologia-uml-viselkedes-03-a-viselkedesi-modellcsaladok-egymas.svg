@@ -1,0 +1,334 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1794" viewBox="0 0 1100 1794">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="s" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+</defs>
+<rect width="1100" height="1794" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="14">
+<g transform="translate(24,24)">
+<rect x="0" y="0" width="540" height="476" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M0,26 H196 L206,16 V0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="10" y="18"><tspan font-weight="700">state machine</tspan> Bank ATM</text>
+<circle cx="60" cy="67" r="8" fill="#1F3146"/>
+<path d="M68,67 H108" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="110" y="48" width="90" height="38" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="155.0" y="72.0" text-anchor="middle" font-weight="700">Off</text>
+<rect x="238" y="124" width="100" height="38" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="288.0" y="148.0" text-anchor="middle" font-weight="700">Self Test</text>
+<rect x="100" y="206" width="124" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="162.0" y="231.0" text-anchor="middle" font-weight="700">Idle</text>
+<rect x="296" y="206" width="100" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="346.0" y="231.0" text-anchor="middle" font-weight="700">Maintenance</text>
+<rect x="446" y="198" width="82" height="54" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="487.0" y="221.5" text-anchor="middle" font-weight="700">Out of</text>
+<text x="487.0" y="238.5" text-anchor="middle" font-weight="700">Service</text>
+<path d="M125,206 V88" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="117" y="156" text-anchor="end" font-size="14">turn off</text>
+<text x="117" y="174" text-anchor="end">/ shutDown</text>
+<path d="M180,86 V143 H236" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="190" y="114">turn on / startup</text>
+<path d="M252,162 V184 H205 V204" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M224,226 H294" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="259" y="218" text-anchor="middle">service</text>
+<path d="M372,206 V150 H340" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M338,134 H487 V196" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="412" y="126" text-anchor="middle">failure</text>
+<path d="M396,216 H444" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="421" y="208" text-anchor="middle">failure</text>
+<path d="M446,238 H398" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="421" y="258" text-anchor="middle">service</text>
+<path d="M512,198 V60 H202" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="356" y="52" text-anchor="middle">turn off / shutDown</text>
+<rect x="40" y="296" width="490" height="160" rx="16" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="285" y="315" text-anchor="middle" font-weight="700">Serving Customer</text>
+<line x1="40" y1="323" x2="530" y2="323" stroke="#1F3146" stroke-width="2"/>
+<text x="52" y="341">entry / readCard</text>
+<text x="52" y="358">exit / ejectCard</text>
+<line x1="40" y1="366" x2="530" y2="366" stroke="#1F3146" stroke-width="2"/>
+<path d="M110,246 V294" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="103" y="276" text-anchor="end">cardInserted</text>
+<path d="M150,296 V248" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="158" y="276">cancel</text>
+<path d="M205,296 V248" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M487,296 V254" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="480" y="284" text-anchor="end">failure</text>
+<circle cx="62" cy="410" r="8" fill="#1F3146"/>
+<path d="M70,410 H82" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="84" y="378" width="124" height="64" rx="8" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="146.0" y="406.5" text-anchor="middle" font-weight="700">Customer</text>
+<text x="146.0" y="423.5" text-anchor="middle" font-weight="700">Authentication</text>
+<path d="M208,410 H240" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="242" y="378" width="108" height="64" rx="8" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="296.0" y="406.5" text-anchor="middle" font-weight="700">Selecting</text>
+<text x="296.0" y="423.5" text-anchor="middle" font-weight="700">Transaction</text>
+<path d="M350,410 H378" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="380" y="378" width="98" height="64" rx="8" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="429.0" y="415.0" text-anchor="middle" font-weight="700">Transaction</text>
+<path d="M478,410 H498" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="511" cy="410" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="511" cy="410" r="6" fill="#1F3146"/>
+<circle cx="186" cy="433" r="4" fill="#fff" stroke="#1F3146" stroke-width="1.6"/><circle cx="198" cy="433" r="4" fill="#fff" stroke="#1F3146" stroke-width="1.6"/><line x1="190" y1="433" x2="194" y2="433" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="456" cy="433" r="4" fill="#fff" stroke="#1F3146" stroke-width="1.6"/><circle cx="468" cy="433" r="4" fill="#fff" stroke="#1F3146" stroke-width="1.6"/><line x1="460" y1="433" x2="464" y2="433" stroke="#1F3146" stroke-width="1.6"/>
+</g>
+<text x="294" y="530" text-anchor="middle" font-weight="700" font-size="18">Állapotgép [state machine]</text>
+<text x="294" y="552" text-anchor="middle" fill="#1D6365" font-size="15">Rendszer diszkrét állapotai (~főnév), eseményre vár;</text>
+<text x="294" y="571" text-anchor="middle" fill="#1D6365" font-size="15">külső eseményekre adott válasz és állapotváltozás</text>
+<g transform="translate(580,24)">
+<rect x="0" y="0" width="496" height="476" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M0,26 H180 L190,16 V0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="10" y="18"><tspan font-weight="700">sd</tspan> Online_Bookshop</text>
+<text x="110" y="50" text-anchor="middle" font-weight="700">:Web Customer</text>
+<g stroke="#1F3146" stroke-width="2" fill="none"><circle cx="110" cy="66" r="8" fill="#fff"/><line x1="110" y1="74" x2="110" y2="96"/><line x1="96" y1="82" x2="124" y2="82"/><line x1="110" y1="96" x2="99" y2="112"/><line x1="110" y1="96" x2="121" y2="112"/></g>
+<rect x="330" y="44" width="130" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="395.0" y="65.5" text-anchor="middle" font-weight="700">:Online</text>
+<text x="395.0" y="82.5" text-anchor="middle" font-weight="700">Bookshop</text>
+<g stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"><line x1="110" y1="118" x2="110" y2="462"/><line x1="395" y1="94" x2="395" y2="462"/></g>
+<rect x="40" y="130" width="420" height="200" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M40,154 H82 L92,144 V130" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="64" y="148" text-anchor="middle" font-weight="700">loop</text>
+<rect x="50" y="214" width="390" height="48" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M50,236 H84 L94,226 V214" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="70" y="231" text-anchor="middle" font-weight="700">opt</text>
+<rect x="50" y="272" width="390" height="48" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M50,294 H84 L94,284 V272" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="70" y="289" text-anchor="middle" font-weight="700">opt</text>
+<rect x="104" y="150" width="12" height="220" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<rect x="389" y="170" width="12" height="26" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<rect x="389" y="246" width="12" height="12" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<rect x="389" y="304" width="12" height="12" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<path d="M116,170 H389" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="252" y="163" text-anchor="middle">search inventory</text>
+<path d="M389,196 H116" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="252" y="190" text-anchor="middle">search results</text>
+<path d="M116,246 H389" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="260" y="240" text-anchor="middle">view book description</text>
+<path d="M116,304 H389" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="260" y="298" text-anchor="middle">add to shopping cart</text>
+<rect x="40" y="350" width="420" height="96" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M40,372 H74 L84,362 V350" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="60" y="367" text-anchor="middle" font-weight="700">opt</text>
+<rect x="70" y="378" width="370" height="52" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M70,400 H102 L112,390 V378" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="89" y="395" text-anchor="middle" font-weight="700">ref</text>
+<text x="255" y="410" text-anchor="middle">Checkout</text>
+</g>
+<text x="828" y="530" text-anchor="middle" font-weight="700" font-size="18">Szekvencia diagram [sequence diagram]</text>
+<text x="828" y="552" text-anchor="middle" fill="#1D6365" font-size="15">Egy/több lehetséges lefutás ábrázolása</text>
+<g transform="translate(24,600)">
+<rect x="0" y="0" width="1052" height="440" rx="14" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="14" y="22" font-weight="700" font-size="15">Online Shopping</text>
+<circle cx="31" cy="58" r="8" fill="#1F3146"/>
+<path d="M36,64 L71,105" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="31" cy="164" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="31" y="169" text-anchor="middle" font-weight="700">B</text>
+<path d="M31,152 V115 H65" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M81,101 L95,115 L81,129 L67,115 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M81,101 V67 H152" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="89" y="90">[search]</text>
+<path d="M81,129 V158 H152" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="89" y="146">[browse]</text>
+<path d="M168,53 L182,67 L168,81 L154,67 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M168,144 L182,158 L168,172 L154,158 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M182,67 H220" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="222" y="47" width="90" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="267.0" y="63.5" text-anchor="middle">Search</text>
+<text x="267.0" y="80.5" text-anchor="middle">Items</text>
+<path d="M182,158 H220" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="222" y="138" width="90" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="267.0" y="154.5" text-anchor="middle">Browse</text>
+<text x="267.0" y="171.5" text-anchor="middle">Items</text>
+<path d="M312,67 H372" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M388,53 L402,67 L388,81 L374,67 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M402,67 H452 V99" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="410" y="59">[found]</text>
+<path d="M388,81 V115 H97" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="108" text-anchor="end">[not found]</text>
+<path d="M312,158 H452 V131" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M452,101 L466,115 L452,129 L438,115 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M466,115 H513" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="515" y="95" width="72" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="551.0" y="111.5" text-anchor="middle">View</text>
+<text x="551.0" y="128.5" text-anchor="middle">Item</text>
+<path d="M587,115 H630" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M646,101 L660,115 L646,129 L632,115 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M646,101 V30 H168 V51" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M646,129 V200 H168 V174" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M660,115 H764 V145" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="668" y="107">[made decision]</text>
+<rect x="714" y="147" width="100" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="764.0" y="163.5" text-anchor="middle">Add to</text>
+<text x="764.0" y="180.5" text-anchor="middle">Shopping Cart</text>
+<path d="M764,187 V216" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M764,218 L778,232 L764,246 L750,232 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M750,232 H608 V351" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="744" y="224" text-anchor="end">[proceed]</text>
+<path d="M764,246 V284" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="756" y="270" text-anchor="end">[view cart]</text>
+<rect x="859" y="268" width="100" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="909.0" y="284.5" text-anchor="middle">Update</text>
+<text x="909.0" y="301.5" text-anchor="middle">Shopping Cart</text>
+<path d="M909,268 V232 H780" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="695" cy="300" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="695" y="305" text-anchor="middle" font-weight="700">A</text>
+<path d="M706,300 H748" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M764,286 L778,300 L764,314 L750,300 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M764,314 V343" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="714" y="345" width="100" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="764.0" y="361.5" text-anchor="middle">View</text>
+<text x="764.0" y="378.5" text-anchor="middle">Shopping Cart</text>
+<path d="M814,365 H893" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M909,351 L923,365 L909,379 L895,365 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M909,351 V310" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="901" y="326" text-anchor="end">[update</text>
+<text x="901" y="342" text-anchor="end">needed]</text>
+<path d="M923,365 C960,365 978,372 978,394" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="934" y="341">[done with</text>
+<text x="934" y="357">shopping]</text>
+<circle cx="978" cy="407" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="978" y="412" text-anchor="middle" font-weight="700">C</text>
+<path d="M909,379 V415 H608 V383" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="901" y="404" text-anchor="end">[more shopping]</text>
+<path d="M608,353 L622,367 L608,381 L594,367 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M594,367 H553" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="540" cy="367" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="540" y="372" text-anchor="middle" font-weight="700">B</text>
+<path d="M36,218 H186 L198,230 V262 H36 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/><path d="M186,218 V230 H198" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="46" y="236">Shopping cart can be</text>
+<text x="46" y="254">checked at any time</text>
+<line x1="110" y1="262" x2="120" y2="278" stroke="#1F3146" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M81,278 H205 V318 H81 L97,298.0 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="151.0" y="294.5" text-anchor="middle">Check</text>
+<text x="151.0" y="311.5" text-anchor="middle">Shopping Cart</text>
+<path d="M205,298 H261" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="274" cy="298" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="274" y="303" text-anchor="middle" font-weight="700">A</text>
+<path d="M81,340 H205 V380 H81 L97,360.0 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="151.0" y="356.5" text-anchor="middle">Proceed to</text>
+<text x="151.0" y="373.5" text-anchor="middle">Checkout</text>
+<path d="M205,360 H237" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M253,346 L267,360 L253,374 L239,360 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M267,360 H308" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="310" y="340" width="110" height="40" rx="8" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="365.0" y="365.0" text-anchor="middle">Checkout</text>
+<path d="M420,360 C440,360 444,374 444,382" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="444" cy="395" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/><circle cx="444" cy="395" r="6" fill="#1F3146"/>
+<circle cx="253" cy="414" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="253" y="419" text-anchor="middle" font-weight="700">C</text>
+<path d="M253,403 V376" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+</g>
+<text x="550" y="1068" text-anchor="middle" font-weight="700" font-size="18">Aktivitás [activity]</text>
+<text x="550" y="1090" text-anchor="middle" fill="#1D6365" font-size="15">Lépések: akciók (~ige), elemi viselkedés, állapotot változtathat; nyilak: függőség és sorrendezés megadása</text>
+<g transform="translate(24,1126)">
+<rect x="0" y="0" width="490" height="500" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M0,26 H230 L240,16 V0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="10" y="18"><tspan font-weight="700">interaction</tspan> Online Bookshop</text>
+<g stroke="#1F3146" stroke-width="2" fill="none"><circle cx="40" cy="196" r="8" fill="#fff"/><line x1="40" y1="204" x2="40" y2="228"/><line x1="26" y1="212" x2="54" y2="212"/><line x1="40" y1="228" x2="29" y2="244"/><line x1="40" y1="228" x2="51" y2="244"/></g>
+<g stroke="#1F3146" stroke-width="2"><line x1="58" y1="214" x2="170" y2="214"/><line x1="250" y1="190" x2="305" y2="90"/><line x1="290" y1="208" x2="380" y2="200"/><line x1="282" y1="240" x2="386" y2="316"/><line x1="236" y1="240" x2="256" y2="340"/></g>
+<rect x="170" y="190" width="120" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="230.0" y="211.5" text-anchor="middle" font-weight="700">:Online</text>
+<text x="230.0" y="228.5" text-anchor="middle" font-weight="700">Bookshop</text>
+<rect x="258" y="50" width="110" height="40" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="313.0" y="75.0" text-anchor="middle" font-weight="700">:Inventory</text>
+<rect x="380" y="180" width="90" height="40" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="425.0" y="205.0" text-anchor="middle" font-weight="700">:Book</text>
+<rect x="386" y="300" width="96" height="48" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="434.0" y="320.5" text-anchor="middle" font-weight="700">:Shopping</text>
+<text x="434.0" y="337.5" text-anchor="middle" font-weight="700">Cart</text>
+<rect x="212" y="340" width="90" height="40" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="257.0" y="365.0" text-anchor="middle" font-weight="700">:Order</text>
+<path d="M96,200 H136" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="115" y="189" text-anchor="middle">1 *: find_books()</text>
+<path d="M96,228 H136" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#a)"/>
+<text x="115" y="250" text-anchor="middle" fill="#1D6365">2: checkout()</text>
+<path d="M250,152 L264,126" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="244" y="138" text-anchor="end">1.1: search()</text>
+<path d="M290,156 L304,130" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#a)"/>
+<text x="312" y="108" fill="#1D6365">2.3 [order complete]:</text>
+<text x="312" y="125" fill="#1D6365">update_inventory()</text>
+<path d="M316,186 L350,183" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="404" y="154" text-anchor="middle">1.2 [interested]:</text>
+<text x="404" y="170" text-anchor="middle">view_book()</text>
+<path d="M318,250 L348,272" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="356" y="238">1.3 [decided to buy]:</text>
+<text x="356" y="255">add_to_cart()</text>
+<path d="M304,274 L334,296" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#a)"/>
+<text x="310" y="366" fill="#1D6365">2.1: get_books()</text>
+<path d="M232,272 L240,310" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#a)"/>
+<text x="226" y="286" text-anchor="end" fill="#1D6365">2.2 [not empty(cart)]:</text>
+<text x="226" y="303" text-anchor="end" fill="#1D6365">make_order()</text>
+</g>
+<text x="269" y="1654" text-anchor="middle" font-weight="700" font-size="18">Kommunikációs diagram</text>
+<text x="269" y="1676" text-anchor="middle" fill="#1D6365" font-size="15">[communication diagram]</text>
+<text x="269" y="1695" text-anchor="middle" fill="#1D6365" font-size="15">Egy egyszerűbb lefutás ábrázolása</text>
+<g transform="translate(530,1126)">
+<rect x="0" y="0" width="546" height="500" rx="0" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M0,26 H160 L170,16 V0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="10" y="18"><tspan font-weight="700">sd</tspan> Website Timing</text>
+<text x="8" y="46" font-weight="700">:JSP</text>
+<text x="14" y="75">Processing</text>
+<text x="14" y="93">Sending Response</text>
+<text x="14" y="111">Waiting</text>
+<line x1="0" y1="118" x2="546" y2="118" stroke="#1F3146" stroke-width="2"/>
+<text x="8" y="134" font-weight="700">:Data Access</text>
+<text x="14" y="169">Processing</text>
+<text x="14" y="187">Waiting</text>
+<line x1="0" y1="192" x2="546" y2="192" stroke="#1F3146" stroke-width="2"/>
+<text x="8" y="208" font-weight="700">:Servlet</text>
+<text x="14" y="231">Processing</text>
+<text x="14" y="249">Waiting</text>
+<line x1="0" y1="256" x2="546" y2="256" stroke="#1F3146" stroke-width="2"/>
+<text x="8" y="272" font-weight="700">:DNS Resolver</text>
+<text x="14" y="301">Processing</text>
+<text x="14" y="319">Idle</text>
+<line x1="0" y1="336" x2="546" y2="336" stroke="#1F3146" stroke-width="2"/>
+<text x="8" y="352" font-weight="700">:Web Browser</text>
+<text x="14" y="373">Waiting</text>
+<text x="14" y="391">Processing</text>
+<text x="14" y="409">Idle</text>
+<line x1="0" y1="416" x2="546" y2="416" stroke="#1F3146" stroke-width="2"/>
+<text x="8" y="432" font-weight="700">:Web User</text>
+<text x="14" y="453">Viewing</text>
+<text x="14" y="471">Waiting</text>
+<text x="14" y="489">Idle</text>
+<polyline points="132,106 376,106 376,70 409,70 409,88 455,88 455,106 481,106" fill="none" stroke="#1F3146" stroke-width="2"/>
+<polyline points="229,182 283,182 283,164 317,164 317,182 334,182" fill="none" stroke="#1F3146" stroke-width="2"/>
+<polyline points="229,244 258,244 258,226 283,226 283,244 332,244 332,226 359,226" fill="none" stroke="#1F3146" stroke-width="2"/>
+<polyline points="140,314 178,314 178,296 212,296 212,314 254,314" fill="none" stroke="#1F3146" stroke-width="2"/>
+<polyline points="145,404 153,404 153,386 166,386 166,368 229,368 229,386 245,386 245,368 455,368 455,386 481,386 481,404 514,404" fill="none" stroke="#1F3146" stroke-width="2"/>
+<polyline points="132,484 145,484 145,466 497,466 497,448 535,448" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M147,466 L152,406" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="158" y="446">URL</text>
+<path d="M166,386 L177,298" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="166" y="330" text-anchor="end">resolve URL</text>
+<path d="M212,298 L228,366" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<path d="M245,386 L257,246" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="264" y="300">HTTP request</text>
+<text x="264" y="322">{50..200 ms}</text>
+<path d="M283,226 L283,184" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="277" y="212" text-anchor="end">get data</text>
+<path d="M317,164 L331,242" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<path d="M359,226 L375,108" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="382" y="214">«forward»</text>
+<path d="M440,88 L455,366" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="436" y="276" text-anchor="end">HTTP response</text>
+<path d="M481,404 L496,464" fill="none" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+<text x="476" y="436" text-anchor="end">show page</text>
+<path d="M376,56 H409" stroke="#1F3146" stroke-width="1.6" marker-start="url(#s)" marker-end="url(#s)"/>
+<line x1="376" y1="50" x2="376" y2="62" stroke="#1F3146" stroke-width="1.6"/><line x1="409" y1="50" x2="409" y2="62" stroke="#1F3146" stroke-width="1.6"/>
+<text x="350" y="48" text-anchor="middle">{10..100 ms}</text>
+<path d="M409,56 H455" stroke="#1F3146" stroke-width="1.6" marker-start="url(#s)" marker-end="url(#s)"/>
+<line x1="409" y1="50" x2="409" y2="62" stroke="#1F3146" stroke-width="1.6"/><line x1="455" y1="50" x2="455" y2="62" stroke="#1F3146" stroke-width="1.6"/>
+<text x="484" y="48" text-anchor="middle">{100..500 ms}</text>
+<path d="M283,150 H317" stroke="#1F3146" stroke-width="1.6" marker-start="url(#s)" marker-end="url(#s)"/>
+<line x1="283" y1="144" x2="283" y2="156" stroke="#1F3146" stroke-width="1.6"/><line x1="317" y1="144" x2="317" y2="156" stroke="#1F3146" stroke-width="1.6"/>
+<text x="300.0" y="142" text-anchor="middle">{200..700 ms}</text>
+<path d="M178,284 H212" stroke="#1F3146" stroke-width="1.6" marker-start="url(#s)" marker-end="url(#s)"/>
+<line x1="178" y1="278" x2="178" y2="290" stroke="#1F3146" stroke-width="1.6"/><line x1="212" y1="278" x2="212" y2="290" stroke="#1F3146" stroke-width="1.6"/>
+<text x="186" y="276" text-anchor="middle">{0..500 ms}</text>
+</g>
+<text x="803" y="1654" text-anchor="middle" font-weight="700" font-size="18">Időzítési diagram [timing diagram]</text>
+<text x="803" y="1676" text-anchor="middle" fill="#1D6365" font-size="15">Időzítés ábrázolása: belső és külső változásra is</text>
+<rect x="130" y="1726" width="840" height="44" rx="9" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="550" y="1755" text-anchor="middle" font-weight="700" fill="#1D6365" font-size="17">Szekvencia, kommunikációs és időzítési diagram: mindegyik Interaction-t ábrázol!</text>
+</g>
+</svg>

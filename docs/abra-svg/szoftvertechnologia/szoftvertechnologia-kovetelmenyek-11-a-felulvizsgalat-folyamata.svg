@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="496" viewBox="0 0 1000 496">
+<rect width="1000" height="496" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g fill="#F3F5FA">
+<rect x="250" y="28" width="726" height="56" rx="9"/>
+<rect x="250" y="104" width="726" height="56" rx="9"/>
+<rect x="250" y="180" width="726" height="56" rx="9"/>
+<rect x="250" y="256" width="726" height="56" rx="9"/>
+<rect x="250" y="332" width="726" height="56" rx="9"/>
+<rect x="250" y="408" width="726" height="56" rx="9"/>
+</g>
+<g fill="#EDF6F6" stroke="#1F3146" stroke-width="2">
+<rect x="24" y="24" width="240" height="64" rx="9"/>
+<rect x="24" y="100" width="240" height="64" rx="9"/>
+<rect x="24" y="176" width="240" height="64" rx="9"/>
+<rect x="24" y="252" width="240" height="64" rx="9"/>
+<rect x="24" y="328" width="240" height="64" rx="9"/>
+<rect x="24" y="404" width="240" height="64" rx="9"/>
+</g>
+<g text-anchor="middle" font-size="22" font-weight="700">
+<text x="144" y="64">Tervezés</text>
+<text x="144" y="131">Kick-off</text>
+<text x="144" y="216">Előkészítés</text>
+<text x="144" y="292">Megbeszélés</text>
+<text x="144" y="368">Átdolgozás</text>
+<text x="144" y="444">Követés</text>
+</g>
+<text x="144" y="153" text-anchor="middle" font-size="15">(indítás)</text>
+<g font-size="16">
+<text x="282" y="51">• Dokumentumok, résztvevők, kritériumok meghatározása</text>
+<text x="282" y="74">• Feladatok elosztása</text>
+<text x="282" y="127">• Folyamat ismertetése</text>
+<text x="282" y="150">• Vizsgálandó termékek (terv, táblázat, kód…) eljuttatása a felülvizsgálóhoz</text>
+<text x="282" y="203">• Termékek átvizsgálása</text>
+<text x="282" y="226">• Problémák feljegyzése</text>
+<text x="282" y="279">• Problémák egyeztetése és rögzítése</text>
+<text x="282" y="302">• Javaslatok</text>
+<text x="282" y="355">• Javítások elvégzése</text>
+<text x="282" y="378">• Módosítások rögzítése</text>
+<text x="282" y="431">• Javítások ellenőrzése</text>
+<text x="282" y="454">• Kilépési feltétel ellenőrzése</text>
+</g>
+</g>
+</svg>

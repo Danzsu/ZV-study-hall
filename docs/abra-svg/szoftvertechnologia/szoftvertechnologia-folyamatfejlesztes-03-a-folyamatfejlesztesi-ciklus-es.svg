@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="430" viewBox="0 0 940 430">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="940" height="430" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M91.22,222.6 A125,125 0 0 1 134.65,144.24" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M295.35,144.24 A125,125 0 0 1 338.78,222.6" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M291.96,338.5 A125,125 0 0 1 138.04,338.5" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="153" y="93" width="124" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="215" y="121" font-size="18" text-anchor="middle" font-weight="700">Elemzés</text>
+<rect x="261.25" y="280.5" width="124" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="323.25" y="308.5" font-size="18" text-anchor="middle" font-weight="700">Módosítás</text>
+<rect x="44.75" y="280.5" width="124" height="44" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="106.75" y="308.5" font-size="18" text-anchor="middle" font-weight="700">Mérés</text>
+<text x="215" y="236" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">folyamat-</text>
+<text x="215" y="255" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">fejlesztési ciklus</text>
+<path d="M700,240 L575,240 A125,125 0 0 1 700,115 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="646.97" y="186.97" font-size="19" text-anchor="middle" font-weight="700">Act</text>
+<text x="646.97" y="205.97" font-size="14" text-anchor="middle">beavatkozás</text>
+<path d="M700,240 L700,115 A125,125 0 0 1 825,240 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="753.03" y="186.97" font-size="19" text-anchor="middle" font-weight="700">Plan</text>
+<text x="753.03" y="205.97" font-size="14" text-anchor="middle">tervezés</text>
+<path d="M700,240 L825,240 A125,125 0 0 1 700,365 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="753.03" y="293.03" font-size="19" text-anchor="middle" font-weight="700">Do</text>
+<text x="753.03" y="312.03" font-size="14" text-anchor="middle">végrehajtás</text>
+<path d="M700,240 L700,365 A125,125 0 0 1 575,240 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="646.97" y="293.03" font-size="19" text-anchor="middle" font-weight="700">Check</text>
+<text x="646.97" y="312.03" font-size="14" text-anchor="middle">ellenőrzés</text>
+<circle cx="700" cy="240" r="30" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M683.09,233.84 A18,18 0 1 1 684.41,249" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)"/>
+<path d="M215,93 V56 H760 V128.34" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<line x1="385.25" y1="296.5" x2="582.25" y2="192.42" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<path d="M323.25,324.5 V404 H760 V351.66" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<path d="M106.75,324.5 V380 H315.25" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M315.25,380 A8,8 0 0 1 331.25,380" fill="none" stroke="#1D6365" stroke-width="2"/>
+<path d="M331.25,380 H640 V351.66" fill="none" stroke="#1D6365" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="470" y="44" font-size="15" text-anchor="middle" font-weight="700" fill="#1D6365">megfelelő lépések</text>
+</g>
+</svg>

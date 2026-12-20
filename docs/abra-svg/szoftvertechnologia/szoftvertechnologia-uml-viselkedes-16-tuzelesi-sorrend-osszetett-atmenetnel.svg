@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="552" viewBox="0 0 1100 552">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="552" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<g stroke="#1F3146" stroke-width="2">
+<!-- S -->
+<rect x="24" y="24" width="776" height="396" rx="30" fill="#fff"/>
+<line x1="24" y1="68" x2="800" y2="68"/>
+<!-- S1 és S11 -->
+<rect x="70" y="140" width="260" height="250" rx="24" fill="#EDF6F6"/>
+<line x1="70" y1="180" x2="330" y2="180"/><line x1="70" y1="222" x2="330" y2="222"/>
+<rect x="100" y="270" width="140" height="80" rx="14" fill="#FFF3D9"/>
+<line x1="100" y1="306" x2="240" y2="306"/>
+<!-- T1, T11, T111 -->
+<rect x="420" y="90" width="360" height="310" rx="24" fill="#F3F5FA"/>
+<line x1="420" y1="130" x2="780" y2="130"/><line x1="420" y1="172" x2="780" y2="172"/>
+<rect x="500" y="200" width="260" height="185" rx="24" fill="#fff"/>
+<line x1="500" y1="238" x2="760" y2="238"/><line x1="500" y1="280" x2="760" y2="280"/>
+<rect x="580" y="296" width="165" height="74" rx="14" fill="#F3F5FA"/>
+<line x1="580" y1="330" x2="745" y2="330"/>
+<!-- átmenetek -->
+<g fill="none" marker-end="url(#o)">
+<path d="M240,334 C262,334 262,320 316,320"/>
+<line x1="343" y1="320" x2="486" y2="320"/>
+<line x1="513" y1="322" x2="578" y2="333"/>
+</g>
+<!-- kilépési és belépési pont -->
+<circle cx="330" cy="320" r="13" fill="#fff"/>
+<line x1="321" y1="311" x2="339" y2="329"/><line x1="339" y1="311" x2="321" y2="329"/>
+<circle cx="500" cy="320" r="13" fill="#fff"/>
+</g>
+<!-- aktív állapot kiemelése -->
+<rect x="90" y="260" width="160" height="100" rx="6" fill="none" stroke="#1D6365" stroke-width="3"/>
+<g font-weight="700" font-size="18" text-anchor="middle">
+<text x="412" y="53">S</text><text x="200" y="167">S1</text><text x="170" y="295">S11</text>
+<text x="600" y="117">T1</text><text x="630" y="226">T11</text><text x="662" y="320">T111</text>
+</g>
+<text x="84" y="208">exit/xS1</text>
+<text x="112" y="333">exit/xS11</text>
+<text x="434" y="158">entry/eT1</text>
+<text x="514" y="266">entry/eT11</text>
+<text x="592" y="357">entry/eT111</text>
+<text x="284" y="299" text-anchor="middle">sig/t1</text>
+<text x="382" y="308" text-anchor="middle">/t2</text>
+<text x="545" y="309" text-anchor="middle">/t3</text>
+<!-- a végrehajtott elemek aláhúzása -->
+<g stroke="#1D6365" stroke-width="2.5">
+<line x1="84" y1="214" x2="150" y2="214"/>
+<line x1="112" y1="339" x2="186" y2="339"/>
+<line x1="434" y1="164" x2="507" y2="164"/>
+<line x1="514" y1="272" x2="596" y2="272"/>
+<line x1="592" y1="363" x2="682" y2="363"/>
+<line x1="260" y1="305" x2="308" y2="305"/>
+<line x1="370" y1="314" x2="394" y2="314"/>
+<line x1="533" y1="315" x2="557" y2="315"/>
+</g>
+<!-- jegyzet -->
+<path d="M850,90 H1056 L1076,110 V190 H850 Z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M1056,90 V110 H1076" fill="none" stroke="#1F3146" stroke-width="2"/>
+<g font-size="15"><text x="862" y="122">The Region of State S is</text><text x="862" y="146">the least common</text><text x="862" y="170">ancestor of S11 and T111</text></g>
+<line x1="900" y1="190" x2="801" y2="290" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<!-- tüzelés -->
+<rect x="24" y="444" width="776" height="84" rx="9" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="44" y="476" font-size="17">Állapotkonfiguráció: {S, S1, S11}<tspan x="420">Esemény: sig</tspan></text>
+<text x="44" y="510" font-size="17">Tüzelés végrehajtásának elemei: <tspan font-weight="700" fill="#1D6365">xS11, t1, xS1, t2, eT1, eT11, t3, eT111</tspan></text>
+</g>
+</svg>

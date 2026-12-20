@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="560" viewBox="0 0 1040 560">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="1040" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="992" height="140" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="24" width="120" height="140" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="84" y="99.6" font-size="16" text-anchor="middle" font-weight="700">Bejelentő</text>
+<rect x="24" y="164" width="992" height="170" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="164" width="120" height="170" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="84" y="244.6" font-size="16" text-anchor="middle" font-weight="700">Változtatási</text>
+<text x="84" y="264.6" font-size="16" text-anchor="middle" font-weight="700">bizottság</text>
+<rect x="24" y="334" width="992" height="140" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<rect x="24" y="334" width="120" height="140" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="84" y="409.6" font-size="16" text-anchor="middle" font-weight="700">Fejlesztő</text>
+<circle cx="172" cy="94" r="10" fill="#1F3146" stroke="none" stroke-width="2"/>
+<line x1="182" y1="94" x2="202" y2="94" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="202" y="68" width="136" height="52" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="270" y="90.1" font-size="16" text-anchor="middle">Kérelem</text>
+<text x="270" y="109.1" font-size="16" text-anchor="middle">benyújtása</text>
+<line x1="338" y1="94" x2="354" y2="94" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M356,62 H476 V118 Q446.0,104 416.0,118 T356,118 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="416" y="85.25" font-size="15" text-anchor="middle">Változtatási</text>
+<text x="416" y="103.25" font-size="15" text-anchor="middle">kérelem</text>
+<line x1="476" y1="94" x2="486" y2="94" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M510,70 L534,94 L510,118 L486,94 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<path d="M534,94 H600 V232" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="542" y="84" font-size="15">[normál]</text>
+<rect x="535" y="234" width="130" height="52" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="600" y="256.1" font-size="16" text-anchor="middle">Kérelem</text>
+<text x="600" y="275.1" font-size="16" text-anchor="middle">értékelése</text>
+<path d="M638,176 H788 L802,190 V220 H638 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<path d="M788,176 V190 H802" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="720" y="194.25" font-size="15" text-anchor="middle">előfeltétel:</text>
+<text x="720" y="212.25" font-size="15" text-anchor="middle">hatáselemzés kész</text>
+<line x1="720" y1="220" x2="720" y2="234" stroke="#1F3146" stroke-width="2" stroke-dasharray="3 4"/>
+<line x1="665" y1="260" x2="694" y2="260" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M720,236 L744,260 L720,284 L696,260 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="744" y1="260" x2="863" y2="260" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="752" y="250" font-size="15">[elutasítva]</text>
+<rect x="865" y="234" width="126" height="52" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="928" y="256.1" font-size="16" text-anchor="middle">Elutasítás</text>
+<text x="928" y="275.1" font-size="16" text-anchor="middle">indoklással</text>
+<line x1="928" y1="286" x2="928" y2="306" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="928" cy="318" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="928" cy="318" r="6" fill="#1F3146" stroke="none" stroke-width="2"/>
+<path d="M720,284 V354 H650 V378" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="728" y="310" font-size="15">[elfogadva]</text>
+<path d="M510,118 V404 H624" fill="none" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="500" y="204" font-size="15" text-anchor="end" font-weight="700" fill="#1D6365">kivételág:</text>
+<text x="500" y="223" font-size="15" text-anchor="end" fill="#1D6365">[sürgős biztonsági</text>
+<text x="500" y="242" font-size="15" text-anchor="end" fill="#1D6365">javítás]</text>
+<text x="500" y="261" font-size="15" text-anchor="end" fill="#1D6365" font-style="italic">nincs bizottsági döntés</text>
+<path d="M650,380 L674,404 L650,428 L626,404 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="674" y1="404" x2="690" y2="404" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="692" y="378" width="132" height="52" rx="14" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="758" y="400.1" font-size="16" text-anchor="middle">Változtatás</text>
+<text x="758" y="419.1" font-size="16" text-anchor="middle">megvalósítása</text>
+<line x1="824" y1="404" x2="846" y2="404" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M848,372 H952 V428 Q926.0,414 900.0,428 T848,428 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="900" y="395.25" font-size="15" text-anchor="middle">Módosított</text>
+<text x="900" y="413.25" font-size="15" text-anchor="middle">kód</text>
+<line x1="952" y1="404" x2="970" y2="404" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="983" cy="404" r="11" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="983" cy="404" r="6" fill="#1F3146" stroke="none" stroke-width="2"/>
+<rect x="40" y="492" width="44" height="28" rx="10" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="92" y="511" font-size="15">tevékenység</text>
+<path d="M200,490 H240 V514 Q230.0,500 220.0,514 T200,514 Z" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="220" y="506.25" font-size="15" text-anchor="middle"></text>
+<text x="248" y="511" font-size="15">termék</text>
+<path d="M330,492 L344,506 L330,520 L316,506 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="352" y="511" font-size="15">döntés / összefutás</text>
+<path d="M508,492 H530 L540,502 V520 H508 Z" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="550" y="511" font-size="15">feltétel</text>
+<line x1="630" y1="506" x2="680" y2="506" stroke="#1D6365" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#t)"/>
+<text x="690" y="511" font-size="15">kivétel</text>
+<circle cx="768" cy="506" r="9" fill="#1F3146" stroke="none" stroke-width="2"/>
+<circle cx="800" cy="506" r="10" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<circle cx="800" cy="506" r="5" fill="#1F3146" stroke="none" stroke-width="2"/>
+<text x="820" y="511" font-size="15">kezdet / vég</text>
+</g>
+</svg>

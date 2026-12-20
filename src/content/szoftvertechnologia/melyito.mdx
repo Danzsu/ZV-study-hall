@@ -14,11 +14,15 @@ Ez az oldal azokat a témákat bontja ki, ahol egy definíció után még dönte
 
 A folyamatmodell akkor segít dönteni, ha a saját projekt korlátaira alkalmazzuk. A szekvenciális megközelítés jól áttekinthető átadási pontokat ad stabil igénynél. A V-modell a specifikáció szintjeihez rendel ellenőrzési célokat. Az iteráció egy meglévő eredményt javít több nekifutással. Az inkrementum egy működő, integrált képességet ad hozzá. A spirális megközelítésben a következő lépés terjedelmét elsősorban az alakítja, hogy melyik kockázatot kell még csökkenteni. A két fogalom együtt is használható. Egy csapat iterációkban készíthet több inkrementumot, miközben a következő kört rendszeresen azonosított kockázatok alapján tervezi.
 
-<Figure assetId="szoftvertechnologia-melyito-25-modellvalasztas" caption="25. ábra. Három projekthelyzet és az indokolt első lépés. Saját összehasonlító ábra." />
+<Figure assetId="szoftvertechnologia-melyito-25-modellvalasztas" caption="25. ábra. A V-modell, a Scrum és a DevOps ábrája a tárgy diájáról, alattuk a projekthelyzet és az indokolt első lépés. A tárgy előadásdiája alapján." />
+
+Stabil átvételi feltételeknél a V-modell korai tesztterve, változó igénynél a Scrum rövid iterációja segít. Ha gyakran kell kiadni, a DevOps-hurok a mérvadó: minden kiadás azonosítható buildből készül, és visszaállítható.
 
 Az olvasó illesztésénél a műszaki bizonytalanság az első. A csapat három válaszlehetőséget vizsgál: meglévő olvasó közvetlen használata, adapter, illetve kézi azonosítás a bemutatón. A közvetlen megoldás 18 sikeres próbát ad 20-ból, az adapter 20-at. A próba eredménye támogatja az adapter választását a bemutatóhoz. Az üzemi kiadáshoz további ellenőrzés kell különböző eszközzel, hálózati állapottal és megszakított kérés után. A sikerküszöböt előre kell rögzíteni, különben könnyű a célértéket a megfigyelt eredményhez igazítani.
 
-<Figure assetId="szoftvertechnologia-melyito-26-kockazati-kor" caption="26. ábra. Egy kockázatvezérelt folyamatkör a cél kijelölésétől a következő döntésig. Saját ábra." />
+<Figure assetId="szoftvertechnologia-melyito-26-kockazati-kor" caption="26. ábra. Kockázatalapú tesztelés: a kioszkprojekt öt kockázata a hatás–valószínűség diagramon, a dia P1–P4 tesztelési prioritásaival. A tárgy előadásdiája alapján." />
+
+A mátrix pontszámai a csapat becslései egy 1–5 skálán, (hatás, valószínűség) alakban. A közvetlen olvasóillesztés (4, 3) és az új olvasótípus (4, 4) a P1 sávba esik, ezeket mindenképp tesztelni kell. A versengő kérések (5, 2) P2, a kioszk használhatósága (2, 3) P3, a próbakörnyezet eltérése (2, 2) P4.
 
 A hathetes szállítás példája. Az első héten az olvasót próbáljuk, az első használható inkrementum a 2. hét végén a készletlista. A 3–4. héten hozzáadjuk a foglalást, és két alkalommal reagálunk a próbahallgatók visszajelzésére. Az 5. héten a lemondás kerül be, a 6. héten a közös használati helyszínen ellenőrizzük a teljes folyamatot. Valamennyi inkrementumhoz tartozik ellenőrizhető kis cél. A 4. hétig a sikeres foglalási esetek végigfutnak, a 6. héten pedig a versengő kérések és a lemondás is. A review célja a termék működésének és az új igényeknek a megbeszélése, a retrospektíváé a csapat működésének javítása.
 
@@ -64,7 +68,7 @@ A p95 továbbra is 310 ms, mert a 19. érték marad. A p99 900 ms-ra nő. Ha 20-
 
 A rendszer nézetét az határozza meg, melyik kérdésre válaszolunk. A logikai nézetben a felelősség és függőség, a futásiban a végrehajtási sorrend és hibautak, a telepítésiben a komponenseket hordozó csomópontok látszanak. Ugyanaz a három logikai réteg egyetlen folyamattérben is futhat. Ha később külön folyamatokra kerülnek, a hibahatár, a késleltetés és a megfigyelés módja is megváltozik. Az interfészszerződés akkor használható tovább, ha a megfigyelhető viselkedés és a vállalt korlátok megmaradnak.
 
-<Figure assetId="szoftvertechnologia-melyito-28-architektura" caption="28. ábra. Logikai felelősségek és két lehetséges futtatási elrendezés. Saját ábra." />
+<Figure assetId="szoftvertechnologia-melyito-28-architektura" caption="28. ábra. Logikai felelősségek a kliens–hálózat–szerver sávokban, és ugyanazok két telepítési elrendezésben: egy folyamatban és külön folyamatokban. A tárgy előadásdiája alapján." />
 
 Döntési feljegyzés egy kérdéshez. Helyzet: a kioszk foglalási kérései időnként egyszerre érkeznek, az érvényes aktív rekordok számát meg kell szorítani. Lehetőség A: az alkalmazás külön olvas, majd ír. Lehetőség B: a tárolónál atomi feltételes írás vagy tranzakció. Döntés: B. Indok: a szabály érvényesítése ugyanabban a műveletben történik, amely az aktív rekordot létrehozza. Következmény: ütközésnél egy kérés elutasítandó, és az alkalmazásnak hibatípust kell közölnie. Ellenőrzés: két párhuzamos kérelem, pontosan egy siker, pontosan egy aktív rekord. Megfigyelés: az ütközés gyakorisága és válaszideje.
 
@@ -86,7 +90,7 @@ A mentés és a továbbítás legyen külön megfigyelhető állapot. Az egyik v
 
 Egy használati eset megmondja, milyen célja van egy szereplőnek. Az osztálydiagram szerint mely típusok és szerkezeti kapcsolatok léteznek. Az objektumdiagram egyetlen példánypillanatot mutat. A szekvenciadiagram egy együttműködési lefutás üzeneteit rendezi. Az állapotgép események szerint írja le egy objektum élettörténetét, az aktivitásdiagram a folyamat lépéseit és a vezérlés elágazásait. Ugyanazt a mondatot több nézet is használhatja, de mindegyik más ellenőrzési kérdést válaszol meg.
 
-<Figure assetId="szoftvertechnologia-melyito-29-uml-nezetek" caption="29. ábra. A kölcsönzési esemény hatása a különböző UML nézetekben. Saját ábra." />
+<Figure assetId="szoftvertechnologia-melyito-29-uml-nezetek" caption="29. ábra. Az UML diagramtípusainak hierarchiája; kiemelve a bekezdésben tárgyalt hat nézet. A tárgy előadásdiája alapján." />
 
 Szerkezetből konkrét példány. Az Eszköz vég multiplicitása 1, a Foglalás végé 0..*. Tegyük fel, hogy E21 kamera két foglalással rendelkezik: F50 lejárt, F51 aktív. Mindkét foglalás egyetlen eszközzel kapcsolódik, és az eszköz történetében kettő szerepel. Ha F51 egyidejűleg E22-höz is kapcsolódik, megsérül az Eszköz végnél olvasható 1. Ha F50 állapota aktívra vált, a multiplicitás teljesülhet, az aktívakra vonatkozó külön invariáns sérül. A másik vég számát mindig egyetlen, megnevezett objektumból kiindulva olvassuk.
 
@@ -112,7 +116,7 @@ A lemondás eredményéhez rendeld hozzá a modellt. „Mit kap vissza a kliens?
 
 A verifikáció munkaterméket ellenőriz a hozzá tartozó elvárás alapján. Egy követelmény felülvizsgálata, egy kódelemzés és egy futtatott teszt is lehet verifikáció. A validáció a rendeltetésszerű alkalmasságról ad bizonyítékot, például a kioszkot az eszköztár tényleges nyitvatartásában használva. A tesztalap lehet követelményszöveg, terv, állapotgép vagy megvalósított program. Az elvárt eredménynek az ellenőrizendő viselkedést kell megadnia. Az az állítás, hogy „lefutott az oldal”, kevés a foglalási szabály ellenőrzéséhez.
 
-<Figure assetId="szoftvertechnologia-melyito-30-teszttervezes" caption="30. ábra. Teszttervezés a tesztalaptól az ellenőrizhető elváráson át a visszamérésig. Saját ábra." />
+<Figure assetId="szoftvertechnologia-melyito-30-teszttervezes" caption="30. ábra. Teszttervezés a tesztalaptól az ellenőrizhető elváráson át az eredményig (pass/fail) és a visszamérésig. Saját ábra." />
 
 Ismételhető hibajelentés. K4 verzió, szintetikus E21 és H07 adatok, adott kliens és időpont. Két böngésző ugyanakkor küld foglalást. Várt: csak egy siker és egy aktív rekord. Tényleges: két siker és két aktív rekord. Bizonyíték: kérésazonosítók, állapotpillanatképek, időbélyegek a titkok és személyes adatok kihagyásával. A javítás ellenőrzése pontosan ezt az esetet futtatja újra, a regresszió külön megvizsgálja az egyedüli foglalást, a lemondást és a határidős lejáratot. A hibajegy rögzíti a súlyosságot (hatás), a javítás prioritását és a környezetet.
 
@@ -144,7 +148,7 @@ A projektterv az elvégzendő munka felosztásából indul. Egy munkacsomagnak l
 
 **Kapacitáskorlát.** Az A 2 napos követelmény után B 3 napos adapter és C 4 napos konfiguráció indulhat. D integrációja 2 nap, mindkettőt megvárja. Két külön készítő mellett a teljes idő 8 nap. Ha B és C ugyanarra az egy személyre van kiosztva, a két munkát a feltételezés szerint egymás után kell végezni. A teljes idő 2 + 3 + 4 + 2 = 11 nap. A vezető dönthet további kapacitás, tartalék vagy más sorrend mellett. A munkacsomag részleges párhuzamosításához fel kell bontani B-t vagy C-t, és az új függőségeket az ütemtervbe vezetni.
 
-<Figure assetId="szoftvertechnologia-melyito-33-evm" caption="33. ábra. Tervérték, teljesített érték és tényleges költség azonos státuszdátumon. Saját ábra." />
+<Figure assetId="szoftvertechnologia-melyito-33-evm" caption="33. ábra. Kumulált tervezett költség (BCWS), teljesített érték (BCWP) és tényleges költség (ACWP) a státusznapig, a CV és SV eltéréssel. A tárgy előadásdiája alapján." />
 
 **Projektállapot, kiegészítő számpélda.** A státusznapig a jóváhagyott terv 100 egység értékű munkát várt (PV), a ténylegesen befejezett, elfogadott munka költségvetési értéke 80 (EV), a tényleges költség 120 (AC). Ekkor SV = 80 − 100 = −20, CV = 80 − 120 = −40. Az ütemezési mutató SPI = 80/100 = 0,80, a költséghatékonysági mutató CPI = 80/120 ≈ 0,67. Az SV a költségvetési értékben mért elmaradást jelzi, a késést napokban az ütemterv és a kritikus út mutatja. A mutatók csak akkor összevethetők, ha ugyanahhoz a státusznaphoz és értékelési szabályhoz tartoznak.
 
@@ -175,6 +179,8 @@ Minőségköltség. Megelőzés a fejlesztői oktatás és a célzott szabályel
 **Mérési feladat.** Az előtte–utána összevetés ugyanazt az egységet és megfigyelési időszakot használja, és a rövidebb átfutás mellett a hibák számát vagy következményét is vizsgálja. A beavatkozás előtt a review-idők 7, 9, 8, 10 és 6 óra. A pilot alatt 6, 5, 4, 7 és 5 óra. Az értékeket először külön rendezzük. A medián 8 és 5, így az eltérés −3 óra, a relatív csökkenés 3/8 = 37,5%. A visszanyitott hibák mindkét időszakban 2 esetet jelentettek 20 vizsgált változtatásból. A pilot adatai támogatják a hipotézist. Nagyobb mintán érdemes külön megfigyelni a változtatások méretét, az eltérő terhelést és az azt követő hibák súlyosságát. Egyszerre változó körülményekből óvatosan következtetünk az okra.
 
 <Figure assetId="szoftvertechnologia-melyito-35-pareto" caption="35. ábra. Negyven próbahiba csökkenő gyakoriság szerint, kumulált arányokkal. Saját Pareto-ábra." />
+
+<Figure assetId="szoftvertechnologia-melyito-35b-hibak-fazis-szerint" caption="36. ábra. Milyen fázisban milyen hibák voltak: mozaikdiagram a hibát feltáró tevékenység (Activity) és a hiba keletkezési fázisa (Phase.Applicable) szerint, cellánként Major/Minor/Comment arányokkal; a százalékok a dia sávjainak szélességéből mérve. A tárgy előadásdiája alapján." />
 
 **Folyamatfejlesztési feladat.** 40 próbahibából 16 hiányos követelményből, 10 hibás tesztadatból, 8 időzítésből, 4 környezeteltérésből és 2 dokumentációs hibából származott. A két leggyakoribb ok 26/40 = 65%, az első három 34/40 = 85%. A gyakoriság segít az első vizsgálandó csoport kijelölésében. Ha a két dokumentációs hiba közül az egyik elfogadhatatlan működési kockázatot okoz, külön prioritást kell adni neki. A Pareto-sorrend a darabszám alapján készült. A súlyosságot az értékelési szabály határozza meg.
 
@@ -264,7 +270,7 @@ Két kioszk majdnem egyszerre próbálja lefoglalni az E21 eszközt a 10:00–11
 
 Az alapállapotban az idősáv még szabad. Indítsunk két külön felhasználói kérést külön kérésazonosítóval, az érkezés sorrendjét pedig tesztoldali szinkronizálással szabályozzuk. Mindkét kérés olvashatja ugyanazt a szabad állapotot. Atomi mentéskor döntsön a tároló vagy a foglalási szolgáltatás megfelelő tranzakciós szabálya. A szinkronizált futásban az A nyer: A elfogadást és új foglalásazonosítót kap, B ütközést. A teszt ellenőrzi, hogy E21-hez ebben az idősávban pontosan egy elfogadott foglalás tartozik, és az A azonosítójához kapcsolódik. Megfordított indulással is legyen futás, ahol B nyer. Ha a modellben szerepel hibaüzenet, annak a sikertelen mentés eredményéből kell következnie.
 
-<Figure assetId="szoftvertechnologia-melyito-36-parhuzamos-foglalas" caption="36. ábra. Két majdnem egyidejű kérés és az atomi foglalás két válasza. Saját szekvenciavázlat." />
+<Figure assetId="szoftvertechnologia-melyito-36-parhuzamos-foglalas" caption="37. ábra. Két majdnem egyidejű kérés, a szolgáltatás két atomi mentése és a két válasz. Saját ábra." />
 
 </Reveal>
 
@@ -278,7 +284,7 @@ A V5 kiadás után vissza kellene állni a V4 alkalmazásra. A produkciós adats
 
 Először azonosítsuk a V4 csomagot, az S5 sémát, a konfiguráció revízióját és a kiadás óta létrejött új adatok típusait. Lefuttatjuk a V4 olvasási és írási kompatibilitási próbáját S5-tel elkülönített, szintetikus mintában. Sikeres ellenőrzés esetén a jóváhagyott visszaállítás után rövid füstteszt igazolja a foglalást és a lemondást. Ha a próba elbukik, ellenőrizni kell a javító kiadást vagy a jóváhagyott adatséma-visszaállítás útját. Utóbbinál külön kérdés az új rekordok megőrzése és visszatöltése. Az S4 mentés puszta megléte önmagában kevés ehhez a döntéshez.
 
-<Diagram kind="mermaid" title="37. ábra. Visszaállhatunk a V4-re?" description="A V4 alkalmazásnak az S5 sémával kell olvasnia és írnia. Sikeres próba után jóváhagyással telepíthető a V4, majd füstteszt következik. Sikertelen próbánál javító kiadást vagy jóváhagyott séma-visszaállítást kell megvizsgálni. Az új adatokat mindkét esetben meg kell őrizni." code={"flowchart TD\n    P([\"V4 + S5 próba\"]) --> V[\"`**Siker**\nJóváhagyás\nV4 telepítése\nFüstteszt`\"]\n    P --> J[\"`**Hiba**\nJavító kiadás\nvagy séma-\nvisszaállítás`\"]\n    classDef route font-size:22px\n    class P,V,J route"} />
+<Figure assetId="szoftvertechnologia-melyito-38-visszaallitas" caption="38. ábra. Visszaállhatunk a V4-re? A visszaállási döntés tevékenységdiagramja: azonosítás, kompatibilitási próba, majd a sikeres és a sikertelen ág. Saját ábra." />
 
 A próba eredménye választja ki az ágat. Siker esetén jóváhagyás után telepítjük a V4-et, majd ellenőrizzük a foglalást és a lemondást. Hiba esetén a javító kiadást és a séma visszaállítását mérlegeljük, és mindkét úton megőrizzük az új rekordokat.
 

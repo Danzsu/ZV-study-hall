@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1068" height="352" viewBox="0 0 1068 352">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9.6" refY="5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9.6,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.4" stroke-linejoin="miter"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker><marker id="dc" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#1F3146" stroke="#1F3146" stroke-width="1"/></marker><marker id="da" viewBox="0 0 20 10" refX="19.5" refY="5" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.5,5 L10,1 L19.5,5 L10,9 z" fill="#fff" stroke="#1F3146" stroke-width="1"/></marker></defs>
+<rect width="1068" height="352" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="534" y="34" font-size="16" text-anchor="middle" fill="#1D6365">visszacsatolás: bármelyik lépésből vissza lehet térni egy korábbihoz (iteratív folyamat)</text>
+<rect x="40" y="96" width="172" height="92" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="126" y="137" font-size="18" text-anchor="middle" font-weight="700">1. Környezet</text>
+<text x="126" y="161" font-size="18" text-anchor="middle" font-weight="700">és használat</text>
+<line x1="126" y1="188" x2="126" y2="232" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="50" y="232" width="152" height="96" rx="6" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="126" y="264" font-size="16" text-anchor="middle">használatieset-</text>
+<text x="126" y="286" font-size="16" text-anchor="middle">diagram,</text>
+<text x="126" y="308" font-size="16" text-anchor="middle">környezeti modell</text>
+<line x1="212" y1="142" x2="244" y2="142" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M278,96 C278,52 178,52 178,96" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)" stroke-dasharray="7 5"/>
+<rect x="244" y="96" width="172" height="92" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="149" font-size="18" text-anchor="middle" font-weight="700">2. Architektúra</text>
+<line x1="330" y1="188" x2="330" y2="232" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="254" y="232" width="152" height="96" rx="6" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="330" y="275" font-size="16" text-anchor="middle">komponens- és</text>
+<text x="330" y="297" font-size="16" text-anchor="middle">csomagdiagram</text>
+<line x1="416" y1="142" x2="448" y2="142" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M482,96 C482,52 382,52 382,96" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)" stroke-dasharray="7 5"/>
+<rect x="448" y="96" width="172" height="92" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="534" y="137" font-size="18" text-anchor="middle" font-weight="700">3. Objektumok</text>
+<text x="534" y="161" font-size="18" text-anchor="middle" font-weight="700">azonosítása</text>
+<line x1="534" y1="188" x2="534" y2="232" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="458" y="232" width="152" height="96" rx="6" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="534" y="286" font-size="16" text-anchor="middle">osztálydiagram</text>
+<line x1="620" y1="142" x2="652" y2="142" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M686,96 C686,52 586,52 586,96" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)" stroke-dasharray="7 5"/>
+<rect x="652" y="96" width="172" height="92" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="738" y="137" font-size="18" text-anchor="middle" font-weight="700">4. Tervezési</text>
+<text x="738" y="161" font-size="18" text-anchor="middle" font-weight="700">modellek</text>
+<line x1="738" y1="188" x2="738" y2="232" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="662" y="232" width="152" height="96" rx="6" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="738" y="264" font-size="16" text-anchor="middle">szekvencia- és</text>
+<text x="738" y="286" font-size="16" text-anchor="middle">állapotgép-</text>
+<text x="738" y="308" font-size="16" text-anchor="middle">diagram</text>
+<line x1="824" y1="142" x2="856" y2="142" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M890,96 C890,52 790,52 790,96" fill="none" stroke="#1D6365" stroke-width="2" marker-end="url(#t)" stroke-dasharray="7 5"/>
+<rect x="856" y="96" width="172" height="92" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="942" y="137" font-size="18" text-anchor="middle" font-weight="700">5. Interfész-</text>
+<text x="942" y="161" font-size="18" text-anchor="middle" font-weight="700">specifikáció</text>
+<line x1="942" y1="188" x2="942" y2="232" stroke="#C9D3DE" stroke-width="2"/>
+<rect x="866" y="232" width="152" height="96" rx="6" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="942" y="264" font-size="16" text-anchor="middle">interfész</text>
+<text x="942" y="286" font-size="16" text-anchor="middle">(«interface»,</text>
+<text x="942" y="308" font-size="16" text-anchor="middle">nyalóka)</text>
+</g>
+</svg>

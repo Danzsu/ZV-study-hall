@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="710" viewBox="0 0 1200 710">
+<defs><marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="g" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L9.4,5 L0.6,9.4 z" fill="#fff" stroke="#1F3146" stroke-width="1.1"/></marker></defs>
+<rect width="1200" height="710" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<!-- diagram frame -->
+<rect x="24" y="24" width="1152" height="662" fill="none" stroke="#1F3146" stroke-width="2"/>
+<path d="M24,24 H452 V42 L438,56 H24" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="36" y="46" font-size="15"><tspan font-weight="700">uc</tspan> [Package] Adaptive Cruise Control [Use Cases]</text>
+<!-- subject / system boundary -->
+<rect x="360" y="84" width="610" height="576" rx="3" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="378" y="112" font-weight="700" font-size="17">Adaptive Cruise Control</text>
+<!-- primary actor and its specialisation -->
+<circle cx="140" cy="170" r="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M140,184 V228 M114,198 H166 M140,228 L120,262 M140,228 L160,262" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="140" y="286" text-anchor="middle" font-weight="700" font-size="17">Driver</text>
+<circle cx="140" cy="400" r="14" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M140,414 V458 M114,428 H166 M140,458 L120,492 M140,458 L160,492" fill="none" stroke="#1F3146" stroke-width="2"/>
+<text x="140" y="516" text-anchor="middle" font-weight="700" font-size="17">Testing Engineer</text>
+<line x1="140" y1="384" x2="140" y2="294" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<!-- secondary actor -->
+<rect x="1010" y="112" width="130" height="56" rx="2" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="1075" y="134" text-anchor="middle" font-size="14">«actor»</text>
+<text x="1075" y="157" text-anchor="middle" font-weight="700" font-size="16">Speedometer</text>
+<!-- use cases -->
+<ellipse cx="520" cy="230" rx="125" ry="64" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="520" y="202" text-anchor="middle" font-size="17">Keep speed</text>
+<line x1="399" y1="214" x2="641" y2="214" stroke="#1F3146" stroke-width="2"/>
+<text x="520" y="238" text-anchor="middle" font-weight="700" font-size="14">extension points:</text>
+<text x="520" y="260" text-anchor="middle" font-size="15">vehicle ahead</text>
+<ellipse cx="840" cy="140" rx="105" ry="34" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="840" y="146" text-anchor="middle" font-size="17">Measure speed</text>
+<ellipse cx="520" cy="450" rx="115" ry="36" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="520" y="456" text-anchor="middle" font-size="17">Keep distance</text>
+<ellipse cx="840" cy="450" rx="115" ry="36" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="840" y="456" text-anchor="middle" font-size="17">Measure distance</text>
+<ellipse cx="840" cy="590" rx="100" ry="34" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="840" y="596" text-anchor="middle" font-size="17">Query LIDAR</text>
+<!-- associations -->
+<line x1="166" y1="198" x2="395" y2="230" stroke="#1F3146" stroke-width="2"/>
+<line x1="945" y1="140" x2="1010" y2="140" stroke="#1F3146" stroke-width="2"/>
+<!-- «include»: base → included -->
+<line x1="616" y1="189" x2="741" y2="152" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="660" y="204" font-size="15">«include»</text>
+<line x1="635" y1="450" x2="724" y2="450" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="680" y="438" text-anchor="middle" font-size="15">«include»</text>
+<!-- «extend»: extending → base -->
+<line x1="520" y1="414" x2="520" y2="295" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#o)"/>
+<text x="508" y="358" text-anchor="end" font-size="15">«extend»</text>
+<path d="M560,316 H874 L890,332 V380 H560 Z" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<path d="M874,316 V332 H890" fill="none" stroke="#1F3146" stroke-width="2"/>
+<line x1="560" y1="348" x2="521" y2="348" stroke="#1F3146" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="574" y="342" font-size="15">Condition: {vehicle ahead detected}</text>
+<text x="574" y="366" font-size="15">Extension point: vehicle ahead</text>
+<!-- generalisation between use cases -->
+<line x1="840" y1="556" x2="840" y2="487" stroke="#1F3146" stroke-width="2" marker-end="url(#g)"/>
+<!-- explanatory labels -->
+<g fill="#1D6365" font-size="14">
+<text x="140" y="106" text-anchor="middle">elsődleges szereplő</text>
+<text x="140" y="124" text-anchor="middle">(tipikusan bal oldalt)</text>
+<text x="270" y="196" text-anchor="middle">asszociáció</text>
+<text x="282" y="244" text-anchor="middle">(kommunikációs út)</text>
+<text x="152" y="340">általánosítás</text>
+<text x="152" y="358">(speciális → általános)</text>
+<text x="1075" y="196" text-anchor="middle">másodlagos szereplő</text>
+<text x="1075" y="214" text-anchor="middle">(tipikusan jobb oldalt)</text>
+<text x="660" y="222">alap → beillesztett</text>
+<text x="652" y="266">← kiterjesztési pontok rekesze</text>
+<text x="520" y="510" text-anchor="middle">kiterjesztő → alap, feltételesen</text>
+<text x="828" y="516" text-anchor="end">általánosítás</text>
+<text x="828" y="534" text-anchor="end">(speciális → általános)</text>
+<text x="728" y="600" text-anchor="end">használati eset (ellipszis)</text>
+<text x="954" y="644" text-anchor="end">rendszerhatár (subject), neve bal felül</text>
+</g>
+</g></svg>

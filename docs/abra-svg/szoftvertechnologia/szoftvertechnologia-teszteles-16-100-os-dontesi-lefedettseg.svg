@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="328" viewBox="0 0 940 328">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="940" height="328" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="210" y="40" width="100" height="40" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="260.0" y="66.3" text-anchor="middle" font-size="18" font-weight="700">A2</text>
+<rect x="120" y="190" width="100" height="40" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="170.0" y="216.3" text-anchor="middle" font-size="18" font-weight="700">A4</text>
+<rect x="310" y="190" width="100" height="40" rx="9" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="360.0" y="216.3" text-anchor="middle" font-size="18" font-weight="700">A3</text>
+<line x1="245" y1="80" x2="180" y2="188" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="200" y="136" text-anchor="end" font-size="16">[safe(c) || safe(b)]</text>
+<line x1="275" y1="80" x2="345" y2="188" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="322" y="136" text-anchor="start" font-size="16">[else]</text>
+<rect x="440" y="40" width="44" height="44" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="462.0" y="68" text-anchor="middle" font-size="18" font-weight="700">#</text>
+<rect x="484" y="40" width="110" height="44" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="539.0" y="68" text-anchor="middle" font-size="18" font-weight="700">safe(c)</text>
+<rect x="594" y="40" width="110" height="44" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="649.0" y="68" text-anchor="middle" font-size="18" font-weight="700">safe(b)</text>
+<rect x="704" y="40" width="212" height="44" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="810.0" y="68" text-anchor="middle" font-size="18" font-weight="700">safe(c) || safe(b)</text>
+<rect x="440" y="84" width="44" height="44" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="462.0" y="112" text-anchor="middle" font-size="18">1</text>
+<rect x="484" y="84" width="110" height="44" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="539.0" y="112" text-anchor="middle" font-size="18">T</text>
+<rect x="594" y="84" width="110" height="44" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="649.0" y="112" text-anchor="middle" font-size="18">F</text>
+<rect x="704" y="84" width="212" height="44" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="810.0" y="112" text-anchor="middle" font-size="18">T</text>
+<rect x="440" y="128" width="44" height="44" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="462.0" y="156" text-anchor="middle" font-size="18">2</text>
+<rect x="484" y="128" width="110" height="44" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="539.0" y="156" text-anchor="middle" font-size="18">F</text>
+<rect x="594" y="128" width="110" height="44" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="649.0" y="156" text-anchor="middle" font-size="18">F</text>
+<rect x="704" y="128" width="212" height="44" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="810.0" y="156" text-anchor="middle" font-size="18">F</text>
+<rect x="480" y="204" width="436" height="100" rx="9" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<text x="500" y="242" text-anchor="start" font-size="18">100% döntési lefedettség</text>
+<text x="500" y="280" font-size="18">DE: <tspan fill="#B23B3B" font-weight="700">safe(b) = true eset hiányzik!</tspan></text>
+</g>
+</svg>

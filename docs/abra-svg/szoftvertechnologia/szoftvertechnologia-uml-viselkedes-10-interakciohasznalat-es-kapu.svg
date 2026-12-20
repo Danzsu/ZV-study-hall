@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="372" viewBox="0 0 1100 372">
+<defs>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1100" height="372" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="18">
+<!-- bal: interakcióhasználatok -->
+<g stroke="#1F3146" stroke-width="2">
+<line x1="300" y1="96" x2="300" y2="350" stroke-dasharray="7 5"/>
+<line x1="600" y1="96" x2="600" y2="350" stroke-dasharray="7 5"/>
+<rect x="220" y="40" width="160" height="56" rx="4" fill="#EDF6F6"/>
+<rect x="520" y="40" width="160" height="56" rx="4" fill="#EDF6F6"/>
+<rect x="470" y="168" width="270" height="68" fill="#fff"/>
+<path d="M470,196 H508 L520,184 V168" fill="#fff"/>
+<rect x="190" y="270" width="550" height="64" fill="#fff"/>
+<path d="M190,298 H228 L240,286 V270" fill="#fff"/>
+<line x1="300" y1="210" x2="464" y2="210" marker-end="url(#o)"/>
+<rect x="464" y="204" width="12" height="12" fill="#FFF3D9"/>
+</g>
+<g text-anchor="middle"><text x="300" y="74">: Client</text><text x="600" y="74">: Server</text></g>
+<g font-size="16" font-weight="700" text-anchor="middle"><text x="489" y="189">ref</text><text x="209" y="291">ref</text></g>
+<text x="620" y="219" text-anchor="middle" font-size="17">Establish Connection</text>
+<text x="465" y="310" text-anchor="middle" font-size="17">Send request</text>
+<text x="370" y="200" text-anchor="middle">open</text>
+<!-- buborékok -->
+<path d="M398,104 H502 Q510,104 510,112 V146 Q510,154 502,154 H462 L470,200 L440,154 H398 Q390,154 390,146 V112 Q390,104 398,104 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="450" y="135" text-anchor="middle" font-size="16">Kapu [Gate]</text>
+<path d="M32,190 H156 Q164,190 164,198 V238 Q164,246 156,246 H150 L190,270 L120,246 H32 Q24,246 24,238 V198 Q24,190 32,190 Z" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="94" y="224" text-anchor="middle" font-size="16">Interaction use</text>
+<!-- jobb: a kifejtett sd Establish Connection -->
+<g stroke="#1F3146" stroke-width="2">
+<rect x="780" y="24" width="296" height="326" fill="none"/>
+<path d="M780,56 H1004 L1016,44 V24" fill="#fff"/>
+<line x1="930" y1="136" x2="930" y2="336" stroke-dasharray="7 5"/>
+<rect x="850" y="80" width="160" height="56" rx="4" fill="#EDF6F6"/>
+<rect x="923" y="196" width="14" height="110" fill="#FFF3D9"/>
+<line x1="786" y1="198" x2="923" y2="198" marker-end="url(#o)"/>
+<rect x="774" y="192" width="12" height="12" fill="#FFF3D9"/>
+<path d="M937,236 H990 V266 H939" fill="none" marker-end="url(#o)"/>
+</g>
+<text x="892" y="46" text-anchor="middle" font-size="17" font-weight="700">sd Establish Connection</text>
+<text x="930" y="114" text-anchor="middle">: Server</text>
+<text x="850" y="188" text-anchor="middle">open</text>
+<text x="998" y="256" font-size="17">register</text>
+</g>
+</svg>

@@ -20,21 +20,13 @@ A tervezés iteratív, sok lépésből álló folyamat, három visszatérő tev�
 
 A tervezés több absztrakciós szinten halad. Az Új Pályázati Rendszer (ÚPR) példájában a követelményekből (regisztráció e-mail-címmel, pályázati nyilatkozat generálása, hitelesen aláírt dokumentum feltöltése) először rendszerterv készül: használati esetek és folyamatok. Ebben a fázisban még nem a technológiai megoldást keressük (melyik JavaScript-keretrendszer, hány szerver), hanem a funkciókat gondoljuk végig részletesebben. Ezután jön az architektúra: a webes felület mellett két nagy komponens, adatbázis, üzenetsor és dokumentumtár. Végül az egyes komponensek, például a felhasználókezelő modul részletes terve: interfészei (Regisztráció, FelhasználóLekérdezés) és adatai.
 
-<Callout kind="figure" title="Ábra helye: a tervezési folyamat szintjei az ÚPR példáján">
-
-Négy egymásra csúsztatott lap (Követelmény, Rendszerterv, Architektúra, Komponens), bal oldalon lefelé mutató nyilakkal; az architektúralapon Web UI, Felhasználókezelő, Adatbázis, Üzenetsor és Dokumentumtár, a komponenslapon a Felhasználókezelő két nyújtott interfésze és a Felhasználó osztály.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-01-a-tervezesi-folyamat-szintjei" caption="1. ábra. A tervezési folyamat szintjei az ÚPR példáján. A tárgy előadásdiája alapján." />
 
 Egy komponens részletes terve a bonyolultságtól függ. Egyszerű esetben elég az interfészt és az adatformátumot megadni, amely a többi komponenssel való együttműködéshez kell. Bonyolultabb esetben a belső működés kitalálása is komoly mérnöki munka, például ha a komponensnek több ezer tranzakciót kell feldolgoznia, vagy hardverhiba esetén sem veszhet el feldolgozott tranzakció.
 
 A szomszédos lépések között absztrakciós különbségnek kell lennie: üzleti követelmény, rendszerterv, architektúra, részletes modulterv, programkód. Ha két lépés ugyanazon a szinten van, akkor nincs tervezés, csak átfordítás.
 
-<Callout kind="figure" title="Ábra helye: absztrakciós szintek a fejlesztés során">
-
-Öt egymás alatti doboz (Üzleti követelmény, Rendszerterv, Architektúra, Részletes modulterv, Programkód), lefelé haladva egyre részletesebb, mellette figyelmeztetés: ha két szint egybeesik, a lépés csak átfordítás.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-02-absztrakcios-szintek-a-fejlesztes" caption="2. ábra. Absztrakciós szintek a fejlesztés során. A tárgy előadásdiája alapján." />
 
 ### Architektúra és részletes terv
 
@@ -89,11 +81,7 @@ A karbantarthatóságot a laza (alacsony) csatolás és az erős (magas) kohézi
 | **Erős kohézió** | Ideális: összetartozó elemek egy modulban, kevés kapcsolat a modulok között | Isteni objektum (god object): minden egy helyen, minden mindentől függ |
 | **Gyenge kohézió** | Romboló szétcsatolás (destructive decoupling): az összetartozó elemek szét vannak szórva, a modulok önmagukban értelmetlenek | Rosszul megválasztott határok: a modulok vegyes felelősségűek, és sűrűn hivatkoznak egymásra |
 
-<Callout kind="figure" title="Ábra helye: a kohézió és a csatolás négy kombinációja">
-
-Kétdimenziós rács (vízszintesen kohézió, függőlegesen csatolás) négy gráffal: rosszul megválasztott határok, isteni objektum, romboló szétcsatolás és az ideális eset, ahol a színes csomópontcsoportok belül sűrűn, egymással csak egy-két nyíllal kapcsolódnak.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-03-a-kohezio-es-a" caption="3. ábra. A kohézió és a csatolás négy kombinációja. A tárgy előadásdiája alapján." />
 
 A klasszikus strukturált tervezés fokozatokat is megkülönböztet. A csatolás a legszorosabbtól a leglazábbig: tartalmi (egy modul a másik belső adataiba nyúl), közös (globális adatokon osztoznak), külső (közös külső formátumon vagy eszközön osztoznak), vezérlési (egy jelzőparaméter irányítja a másik modul működését), adatszerkezet szerinti (egy egész rekordot adnak át, amelynek csak egy része kell) és adatcsatolás (csak a szükséges egyszerű adatokat adják át). A kohézió a leggyengébbtől a legerősebbig: véletlenszerű, logikai (hasonló jellegű, de független műveletek), időbeli (egy időben végrehajtott műveletek, például inicializálás), procedurális, kommunikációs (ugyanazon az adaton dolgoznak), szekvenciális (az egyik kimenete a másik bemenete) és funkcionális (minden elem egyetlen jól definiált feladatot szolgál).
 
@@ -179,11 +167,7 @@ Egyetlen ábra nem tudja a teljes architektúrát megmutatni. A tervezés során
 | Fizikai nézet | A hardver és a szoftverkomponensek elosztása a csomópontokon | Telepítési (kihelyezési) diagram |
 | +1: forgatókönyvek | Használati esetek, amelyek összekötik és ellenőrzik a négy nézetet | Használatieset-diagram |
 
-<Callout kind="figure" title="Ábra helye: a 4+1 nézetmodell">
-
-Négy doboz egy négyzet sarkaiban (logikai, fejlesztési, folyamat-, fizikai nézet), középen a forgatókönyveket jelölő ötödik doboz, amely mind a négyhez kapcsolódik; minden doboz alatt a hozzá tartozó UML-ábratípus.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-04-a-4-1-nezetmodell" caption="4. ábra. A 4+1 nézetmodell. Saját ábra." />
 
 Az ISO/IEC/IEEE 15289 szabvány szerint a rendszerarchitektúra leírásának:
 
@@ -209,27 +193,15 @@ A rendszer architektúráját és komponenseit strukturális nézőpontból töb
 
 A kontextusdiagram a rendszert és környezetét strukturális oldalról mutatja meg. Rajta a rendszerek téglalapok, a személyek és csoportok pálcikafigurák, és látszik, mi tartozik a projekt hatókörébe.
 
-<Callout kind="figure" title="Ábra helye: a TicketFirst rendszer kontextusdiagramja">
-
-A középen álló TicketFirst rendszer téglalapja, körülötte a BestParts partneradatbázis-rendszer és a szereplők (Személyzet, Partner szervezőiroda, Néző/Vásárló, Bónuszpartner), mindegyik vonallal kötve a rendszerhez.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-05-a-ticketfirst-rendszer-kontextusdiagramja" caption="5. ábra. A TicketFirst rendszer kontextusdiagramja. Tarczali Tünde UML-jegyzete alapján." />
 
 Az UML-ben a komponens egységbezárt, önálló, teljes és ezért cserélhető egység, amely függetlenül működtethető, telepíthető és más komponensekkel összekapcsolható. Ahhoz, hogy cserélhető legyen, a kontextusát és az interakcióit teljesen meg kell határozni. Két egyenrangú komponenst a montázsösszekötő köt össze: egy nyújtott és egy igényelt interfész gömbcsukló-jelöléssel. A komponens és a saját részei közötti kapcsolat a delegáló összekötő, amely a külső hívásokat a feldolgozó részhez továbbítja.
 
-<Callout kind="figure" title="Ábra helye: egyenrangú komponensek összekötése nyújtott és igényelt interfésszel">
-
-Két komponens egymás mellett, a bal oldaliból egy félkör (igényelt interfész) indul, a jobb oldaliból egy kör (nyújtott interfész), köztük szaggatott «call» nyíl; alatta egy komponens belső részével és két «delegate» összekötővel.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-06-egyenrangu-komponensek-osszekotese-nyujtott" caption="6. ábra. Egyenrangú komponensek összekötése és delegáló összekötők. Tarczali Tünde UML-jegyzete alapján." />
 
 A telepítési diagram a szoftver és a hardver összerendelését írja le. Ez a szoftver szerkezetét is meghatározza, hiszen egy adatbázis-kiszolgáló és egy alkalmazáskiszolgáló külön gépen is futhat, ami más kapcsolatokat kíván. A csomópontok (node) egymásba ágyazhatók: egy «device» csomópontban «executionEnvironment» futási környezet, abban «artifact» termékek, például fájlok, állományok vagy adatbázistáblák.
 
-<Callout kind="figure" title="Ábra helye: termékek elhelyezése egy csomóponton">
-
-Egy «device» Szerver csomópont, benne «executionEnvironment» Alkalmazásszerver, abban két «artifact» Személyiakta termék; mellette ugyanez listás jelöléssel, ahol a termékek nevei a futási környezet dobozába vannak írva.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-07-termekek-elhelyezese-egy-csomoponton" caption="7. ábra. Termékek elhelyezése egy csomóponton. Tarczali Tünde UML-jegyzete alapján." />
 
 ## Architekturális stílusok
 
@@ -249,19 +221,11 @@ A döntések három kérdés köré szerveződnek: hogyan strukturáljuk a rends
 
 A kliens lehet mobilalkalmazás (natív Android vagy iOS), webes frontend (HTML, CSS, JavaScript) vagy vastagkliens (natív asztali vagy többplatformos alkalmazás). A szerveroldal webkiszolgálóból, alkalmazáskiszolgálóból, adatbázisból és fájl- vagy objektumtárból állhat. A kliens és a szerver között internet vagy vállalati hálózat van. A felelősségek tipikusan három logikai rétegre oszlanak: megjelenítés, üzleti logika, adat. Ez a háromrétegű architektúra.
 
-<Callout kind="figure" title="Ábra helye: a kliens–szerver rendszerek alapelemei">
-
-Bal oldalon a kliensek (mobilalkalmazás, webes frontend, vastagkliens), középen a hálózat (internet, vállalati hálózat), jobb oldalon a szerveroldal (webkiszolgáló, alkalmazáskiszolgáló, adatbázis, fájl- és objektumtár), alul a megjelenítés, üzleti logika és adat réteg sávjai.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-08-a-kliens-szerver-rendszerek" caption="8. ábra. A kliens–szerver rendszerek alapelemei. A tárgy előadásdiája alapján." />
 
 **Rétegzett modell (absztrakt gép modell).** A rendszer egymásra épülő rétegekből áll, mindegyik réteg szolgáltatásokat nyújt a felette lévőnek, és csak az alatta lévőt használja. Tipikus példa egy információs rendszer megjelenítési, üzleti logikai és adatelérési rétege, vagy a hálózati protokollkészletek. Előnyei: inkrementális fejlesztést tesz lehetővé, egy réteg lecserélhető, amíg az interfésze megmarad, és a védettség rétegenként szervezhető. Hátrányai: a szerkezet néha mesterkélt (egy felső rétegnek közvetlenül alacsonyabb szintű szolgáltatás kellene), és a rétegeken átmenő hívások rontják a teljesítményt. A logikai rétegek száma és a telepített gépek száma két külön döntés: háromrétegű logikai szerkezet futhat egyetlen gépen is.
 
-<Callout kind="figure" title="Ábra helye: tároló, kliens–szerver és rétegzett szerkezet egymás mellett">
-
-Három kis ábra: középen egy közös adattár körül elhelyezett alrendszerek, kliensek nyilakkal hálózaton át szerverek felé, és egymásra rakott rétegek lefelé mutató függőségi nyilakkal.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-09-tarolo-kliens-szerver-es" caption="9. ábra. Tároló, kliens–szerver és rétegzett szerkezet egymás mellett. Saját ábra." />
 
 ### Vezérlési modellek
 
@@ -281,11 +245,7 @@ Az alrendszerek modulokra bontásának két fő módja:
 - **Objektumorientált felbontás:** lazán csatolt objektumok jól definiált interfészekkel, amelyek egymás szolgáltatásait hívják. Az objektumok laza csatolása miatt a megvalósítás könnyen módosítható, és az objektumok gyakran a valós világ entitásait képezik le. Hátránya, hogy a szolgáltatás használójának ismernie kell a hívott objektum nevét és interfészét, és az összetett entitások objektumként nehezen ábrázolhatók.
 - **Funkcióorientált csővezeték (pipeline, adatfolyam-modell):** a bemenetet funkcionális transzformációk (szűrők) sorban alakítják kimenetté, az adat csöveken áramlik az egyikből a másikba. Jól illik kötegelt feldolgozáshoz és adatfeldolgozó rendszerekhez (például a fordítóprogram lexikális elemzés, szintaktikus elemzés, kódgenerálás lépései). Előnyei: a transzformációk újrafelhasználhatók, a működés könnyen érthető, új transzformáció könnyen hozzáadható, és párhuzamosan is futtatható. Hátrányai: a transzformációknak közös adatformátumban kell megegyezniük, és az interaktív, eseményvezérelt rendszerekhez rosszul illik.
 
-<Callout kind="figure" title="Ábra helye: csővezeték és szűrők">
-
-Balról jobbra négy szűrődoboz (beolvasás, ellenőrzés, átalakítás, kiírás), köztük csöveket jelölő nyilak, amelyeken az adat egyik szűrőből a következőbe áramlik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-10-csovezetek-es-szurok" caption="10. ábra. Csővezeték és szűrők. Saját ábra." />
 
 ### Stílusok összevetése
 
@@ -303,11 +263,7 @@ A Szoftvertechnikák tárgy részletesen kidolgozza a Dokumentum–Nézet és a 
 
 A monolit és a mikroszolgáltatás-architektúra jól mutatja, hogy a választás helyzetfüggő, mindkettőnek van előnye és hátránya. Monolit esetben egy nagy alkalmazás van, és a különböző funkciók egy nagy, megosztott adatbázist használnak. Mikroszolgáltatás esetén az egyes üzleti funkciókat (rendelés, kedvezményszámítás, felhasználókezelés) külön, autonóm szolgáltatások valósítják meg, amelyek egymástól függetlenül fejleszthetők, telepíthetők és működtethetők. Hálózaton kommunikálnak, és jól definiált interfészük van (például OpenAPI-leírással). A rendszert ezért rendszeresen újra kell értékelni: ami egy kis csapatnak és kis terhelésnek megfelel, az a növekedéssel szűk keresztmetszetté válhat, és fordítva.
 
-<Callout kind="figure" title="Ábra helye: monolit és mikroszolgáltatás-architektúra">
-
-Bal oldalon egyetlen alkalmazásdoboz három funkcióval és alatta egy közös adatbázis három táblacsoporttal; jobb oldalon négy külön szolgáltatásdoboz, többségük saját adatbázissal, egy közös felületen át kiszolgálva a felhasználókat.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-11-monolit-es-mikroszolgaltatas-architektura" caption="11. ábra. Monolit és mikroszolgáltatás-architektúra. A tárgy előadásdiája alapján." />
 
 ### Szakterület-specifikus architektúrák
 
@@ -347,27 +303,15 @@ Maarten van Steen meghatározása szerint az elosztott rendszer (distributed sys
 
 Oldalra skálázásnál kérdés, hol tároljuk az állapotot: ha a webkiszolgálók állapotmentesek, bármelyikük kiszolgálhat bármely kérést.
 
-<Callout kind="figure" title="Ábra helye: oldalra skálázás terheléselosztóval">
-
-Bal oldalon kliensek, középen egy terheléselosztó, amely több párhuzamos webkiszolgálóhoz továbbítja a kéréseket, jobb oldalon egy közös adatbázis, kérdőjellel az állapot tárolásánál.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-12-oldalra-skalazas-terheleselosztoval" caption="12. ábra. Oldalra skálázás terheléselosztóval. A tárgy előadásdiája alapján." />
 
 **Hibatűrés.** Képes-e a rendszer szolgáltatást nyújtani hardver- vagy szoftverhiba esetén? Egy klasszikus megoldás az adatbázis replikálása: az adatokból több példány van, ezeket szinkronban tartjuk. Ha az elsődleges példány meghibásodik, ezt észlelni kell (hibadetektálás), majd át kell állni a másodlagos példányra. Jó esetben nem vész el adat, a kliensek csak annyit látnak, hogy egy kérés tovább tart, vagy újra kell próbálkozniuk.
 
-<Callout kind="figure" title="Ábra helye: hibatűrés replikált adatbázissal">
-
-Kliensek egy webkiszolgálóhoz kapcsolódnak, az egy elsődleges adatbázist használ, amelyből replikációs nyíl mutat a másodlagos adatbázisra; az elsődleges kiesésekor a webkiszolgáló a másodlagosra vált.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-13-hibatures-replikalt-adatbazissal" caption="13. ábra. Hibatűrés replikált adatbázissal. A tárgy előadásdiája alapján." />
 
 Egy összetett példa a pastebin.com-hoz hasonló szolgáltatás. A fő használati eset: a felhasználó megad egy hosszú szöveget, és kap hozzá egy generált linket. Az architektúra a fenti megoldásokat kombinálja: DNS és tartalomkézbesítő hálózat (CDN), terheléselosztó, több webkiszolgáló, külön író- és olvasó-API (az olvasás sokkal gyakoribb, ezért külön skálázható), memóriabeli gyorsítótár (cache) a gyakran olvasott szövegekhez, replikált SQL-adatbázisok (egy író főpéldány és olvasó replikák), objektumtár a szövegeknek, és külön analitikai komponens.
 
-<Callout kind="figure" title="Ábra helye: pastebin-szerű szolgáltatás architektúrája">
-
-Felülről lefelé: kliens, DNS és CDN, terheléselosztó, webkiszolgálók, majd Write API, Read API és Analytics, alattuk memóriagyorsítótár, végül író főadatbázis, olvasó replikák, analitikai adatbázis és objektumtár; kiemelve a terheléselosztó, a gyorsítótár és a replikált adatbázisok.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-14-pastebin-szeru-szolgaltatas-architekturaja" caption="14. ábra. Pastebin-szerű szolgáltatás architektúrája. A tárgy előadásdiája alapján." />
 
 Jó architektúra tervezéséhez ezeken az alapokon túl elméleti ismeretek (teljesítményelemzés, hibatűrésre tervezés, konzisztenciamodellek), platformismeret (relációs, NoSQL- és gráfadatbázisok, felhőinfrastruktúra, üzenetsorok, konténerizáció) és sok év tapasztalat kell jó és rossz rendszerekről.
 
@@ -703,19 +647,11 @@ A kódátvizsgálás két fő fajtája:
 
 A modern kódátvizsgálás folyamata két szakaszból áll. A tervezés és előkészítés során a szerző leírja a változtatást, kiválasztják és értesítik a bírálókat. Az átvizsgálás során a bírálók átnézik a kódot, megjegyzésekben visszajelzést adnak és megvitatják a változtatást, végül döntenek: elfogadják (a változás bekerül), elutasítják (eldobják), vagy átdolgozást kérnek (a szerző módosít, és a kör újraindul). Tipikusan kevés (1–3) bíráló dolgozik, a visszajelzés nyílt forráskódú projektben napok, céges csapatban jobb esetben órák alatt érkezik, és a részletes leírású változtatás nagyobb eséllyel kap gyors választ.
 
-<Callout kind="figure" title="Ábra helye: a modern kódátvizsgálás folyamata">
-
-Bal oldalon a megváltozott kód, amelyből nyíl vezet a hat számozott lépéshez (előkészítés, bírálók kiválasztása, értesítése; kódellenőrzés, bírálói interakció, döntés), alul a három kimenet (átdolgozás, elutasítás, elfogadás), az átdolgozásból visszanyíl a kiinduló kódhoz.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-15-a-modern-kodatvizsgalas-folyamata" caption="15. ábra. A modern kódátvizsgálás folyamata. A tárgy előadásdiája alapján." />
 
 Az ellenőrző lista a szempontok strukturált felsorolása, a kódolási irányelvekhez hasonló kategóriákkal: olvashatóság és karbantarthatóság, biztonság és sebezhetőség, teljesítmény, bevett programozási minták és gyakorlatok. Sokféle kész lista érhető el, de ami automatizálható (például a formázás), azt eszköz ellenőrizze: olyan kódot érdemes átolvastatni, amelyből az alapvető hibákat az eszközök már kiszűrték. Az eszközök a megjegyzéseket és párbeszédeket kódrészletekhez csatolják, és a fejlesztési folyamatba integrálódnak, például a GitHub pull requestjeinek átvizsgálásánál (megjegyzés, elfogadás, változtatás kérése).
 
-<Callout kind="figure" title="Ábra helye: a minőségbiztosító lépések a fejlesztési munkafolyamatban">
-
-A fejlesztő a funkció és a terv alapján dolgozik, nála kiemelve a kódolási szabályok és a statikus analízis; a verziókezelő rendszer felé küldött változtatást a kiemelt felülvizsgáló nézi át, utána a folytonos integrációs kiszolgáló teszteket futtat, végül éles környezet és felügyelet következik.
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-16-a-minosegbiztosito-lepesek-a" caption="16. ábra. A minőségbiztosító lépések a fejlesztési munkafolyamatban. A tárgy előadásdiája alapján." />
 
 Az MI-ágensek nagyságrendekkel több kódot írnak, ami új kérdéseket vet fel. Át tudják-e az emberek ezt olvasni, van-e értelme a generált kód átvizsgálásának, végezheti-e egy másik MI adott szempontok (biztonság, teljesítmény) szerint, és akkor ki a felelős? Ha a csapattagok nem vizsgálják át egymás kódját, elvész a kódátvizsgálás több mellékhatása is (a kódbázis megismerése, mentorálás, a jó gyakorlatok terjedése). Ezeket más tevékenységek is pótolhatják: páros programozás, a specifikációk átvizsgálása, közös tervezési megbeszélések.
 
@@ -784,11 +720,7 @@ public static double calcOrderTotal(Path orderFile) throws IOException {
 
 A mintázatalapú eszközök módszere az absztrakt szintaxisfa (Abstract Syntax Tree, AST) építése. A forráskódból egy elemző (parser) fát épít, amely a legfontosabb információkat tárolja (milyen utasítások vannak, hogyan kapcsolódnak), majd gráfbejáró algoritmusokkal hibamintákat keres benne. Példa a Sonar S4973 szabálya: sztringeket és becsomagolt típusokat `equals()`-szal kell összehasonlítani. A fában ez egy `==` operátorú bináris művelet, amelynek mindkét operandusa `String` típusú változóhivatkozás.
 
-<Callout kind="figure" title="Ábra helye: hibaminta keresése az absztrakt szintaxisfában">
-
-Bal oldalon egy rövid kód, amelyben két String paramétert `==` operátor hasonlít össze; jobb oldalon a hozzá tartozó fa: egy BinaryOperation csomópont (operátor ==, típus boolean), alatta két VariableReference levél (x és y, típus String).
-
-</Callout>
+<Figure assetId="szoftvertechnologia-tervezes-17-hibaminta-keresese-az-absztrakt" caption="17. ábra. Hibaminta keresése az absztrakt szintaxisfában. A tárgy előadásdiája alapján." />
 
 Néhány jellegzetes eszköz:
 

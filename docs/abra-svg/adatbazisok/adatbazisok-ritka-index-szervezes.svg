@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="480" viewBox="0 0 1010 480">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker></defs>
+<rect width="1010" height="480" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="292" y="36" font-size="17" text-anchor="middle" font-weight="700">indexállomány</text>
+<text x="108" y="102" font-size="15" text-anchor="end">indexblokk</text>
+<rect x="120" y="76" width="52" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="146.0" y="102" font-size="17" text-anchor="middle">10</text>
+<rect x="172" y="76" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<circle cx="189.0" cy="96.0" r="4" fill="#1F3146"/>
+<rect x="206" y="76" width="52" height="40" rx="0" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="232.0" y="102" font-size="17" text-anchor="middle" font-weight="700">30</text>
+<rect x="258" y="76" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<circle cx="275.0" cy="96.0" r="4" fill="#1F3146"/>
+<rect x="292" y="76" width="52" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="318.0" y="102" font-size="17" text-anchor="middle">55</text>
+<rect x="344" y="76" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<circle cx="361.0" cy="96.0" r="4" fill="#1F3146"/>
+<rect x="378" y="76" width="52" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="404.0" y="102" font-size="17" text-anchor="middle">81</text>
+<rect x="430" y="76" width="34" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<circle cx="447.0" cy="96.0" r="4" fill="#1F3146"/>
+<text x="739.0" y="36" font-size="17" text-anchor="middle" font-weight="700">adat (fő) állomány</text>
+<rect x="580" y="76" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="605.0" y="102" font-size="17" text-anchor="middle">30</text>
+<rect x="630" y="76" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="686" y="76" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="711.0" y="102" font-size="17" text-anchor="middle">39</text>
+<rect x="736" y="76" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="792" y="76" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="817.0" y="102" font-size="17" text-anchor="middle">47</text>
+<rect x="842" y="76" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="912" y="102" font-size="16" font-weight="700">P1 blokk</text>
+<rect x="580" y="146" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="605.0" y="172" font-size="17" text-anchor="middle">81</text>
+<rect x="630" y="146" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="686" y="146" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="711.0" y="172" font-size="17" text-anchor="middle">90</text>
+<rect x="736" y="146" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="792" y="146" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="817.0" y="172" font-size="17" text-anchor="middle">98</text>
+<rect x="842" y="146" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="912" y="172" font-size="16" font-weight="700">P3 blokk</text>
+<rect x="580" y="216" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="605.0" y="242" font-size="17" text-anchor="middle">10</text>
+<rect x="630" y="216" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="686" y="216" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="711.0" y="242" font-size="17" text-anchor="middle">18</text>
+<rect x="736" y="216" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="792" y="216" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="817.0" y="242" font-size="17" text-anchor="middle">24</text>
+<rect x="842" y="216" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="912" y="242" font-size="16" font-weight="700">P0 blokk</text>
+<rect x="580" y="286" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="605.0" y="312" font-size="17" text-anchor="middle">55</text>
+<rect x="630" y="286" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="686" y="286" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="711.0" y="312" font-size="17" text-anchor="middle">64</text>
+<rect x="736" y="286" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<rect x="792" y="286" width="50" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="817.0" y="312" font-size="17" text-anchor="middle">70</text>
+<rect x="842" y="286" width="56" height="40" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="912" y="312" font-size="16" font-weight="700">P2 blokk</text>
+<path d="M189.0,96.0 V182 Q189.0,190 197.0,190 H518 Q526,190 526,198 V228.0 Q526,236.0 534,236.0 H580" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M275.0,96.0 V166 Q275.0,174 283.0,174 H474 Q482,174 482,166 V104.0 Q482,96.0 490,96.0 H580" fill="none" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<path d="M361.0,96.0 V150 Q361.0,158 369.0,158 H540 Q548,158 548,166 V298.0 Q548,306.0 556,306.0 H580" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<path d="M447.0,96.0 V134 Q447.0,142 455.0,142 H496 Q504,142 504,150 V158.0 Q504,166.0 512,166.0 H580" fill="none" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="146.0" y="67" font-size="14" text-anchor="middle">kulcs</text>
+<text x="189.0" y="67" font-size="14" text-anchor="middle">mutató</text>
+<text x="605.0" y="67" font-size="14" text-anchor="middle">kulcs</text>
+<text x="636" y="67" font-size="14">többi mező</text>
+<text x="44" y="366" font-size="16">Adatblokkonként egy indexrekord: (a blokk legkisebb kulcsa, a blokk címe), kulcs szerint rendezve.</text>
+<text x="44" y="394" font-size="16">Az adatállomány rendezett: egy blokkba egy kulcsintervallum rekordjai kerülnek, a blokkok helye tetszőleges.</text>
+<text x="44" y="422" font-size="16">Keresés: bináris keresés az indexben (a keresettnél nem nagyobb legnagyobb kulcs), majd a blokkon belül.</text>
+<line x1="24" y1="449" x2="58" y2="449" stroke="#1D6365" stroke-width="3" marker-end="url(#t)"/>
+<text x="68" y="454" font-size="16">42 keresése: 30 ≤ 42 &lt; 55 → P1 blokk, abban nincs 42. 1 index- és 1 adatblokk-olvasás.</text>
+</g>
+</svg>

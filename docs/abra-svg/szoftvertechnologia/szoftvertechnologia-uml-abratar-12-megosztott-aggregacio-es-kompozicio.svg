@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="560" viewBox="0 0 1060 560">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1060" height="560" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="40" y="40" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="65.76" font-size="18" text-anchor="middle" font-weight="700">Csapat</text>
+<rect x="440" y="40" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="520" y="65.76" font-size="18" text-anchor="middle" font-weight="700">Játékos</text>
+<line x1="200" y1="60" x2="440" y2="60" stroke="#1F3146" stroke-width="2" marker-start="url(#dh)"/>
+<text x="234" y="50" font-size="16" font-weight="700">0..*</text>
+<text x="430" y="50" font-size="16" text-anchor="end" font-weight="700">0..*</text>
+<text x="214" y="88" font-size="14" fill="#1D6365">egész</text>
+<text x="430" y="88" font-size="14" text-anchor="end" fill="#1D6365">rész</text>
+<text x="640" y="38" font-size="16" font-weight="700">Megosztott aggregáció (üres rombusz)</text>
+<text x="640" y="62" font-size="15">Egy játékos több csapatban is lehet.</text>
+<text x="640" y="84" font-size="15">A csapat törlésekor a játékosok megmaradnak.</text>
+<rect x="40" y="150" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="120" y="175.76" font-size="18" text-anchor="middle" font-weight="700">Számla</text>
+<rect x="440" y="150" width="160" height="40" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="520" y="175.76" font-size="18" text-anchor="middle" font-weight="700">Tétel</text>
+<line x1="200" y1="170" x2="440" y2="170" stroke="#1F3146" stroke-width="2" marker-start="url(#df)"/>
+<text x="234" y="160" font-size="16" font-weight="700">1</text>
+<text x="430" y="160" font-size="16" text-anchor="end" font-weight="700">1..*</text>
+<text x="214" y="198" font-size="14" fill="#1D6365">egész</text>
+<text x="430" y="198" font-size="14" text-anchor="end" fill="#1D6365">rész</text>
+<text x="640" y="148" font-size="16" font-weight="700">Kompozíció (teli rombusz)</text>
+<text x="640" y="172" font-size="15">Egy tétel egyszerre csak egy számla része.</text>
+<text x="640" y="194" font-size="15">A számla törlésekor a tételei is törlődnek.</text>
+<line x1="24" y1="262" x2="1036" y2="262" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="210" y="310" width="130" height="39" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="275" y="334.94" font-size="17" text-anchor="middle" font-weight="700">Window</text>
+<rect x="40" y="470" width="110" height="39" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="95" y="494.94" font-size="17" text-anchor="middle" font-weight="700">Slider</text>
+<rect x="215" y="470" width="120" height="39" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="275" y="494.94" font-size="17" text-anchor="middle" font-weight="700">Header</text>
+<rect x="400" y="470" width="110" height="39" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="455" y="494.94" font-size="17" text-anchor="middle" font-weight="700">Panel</text>
+<line x1="232" y1="349" x2="110" y2="470" stroke="#1F3146" stroke-width="2" marker-start="url(#df)" marker-end="url(#o)"/>
+<line x1="275" y1="349" x2="275" y2="470" stroke="#1F3146" stroke-width="2" marker-start="url(#df)" marker-end="url(#o)"/>
+<line x1="318" y1="349" x2="440" y2="470" stroke="#1F3146" stroke-width="2" marker-start="url(#df)" marker-end="url(#o)"/>
+<text x="210" y="367" font-size="15" text-anchor="end">1</text>
+<text x="286" y="381" font-size="15">1</text>
+<text x="340" y="367" font-size="15">1</text>
+<text x="112" y="452" font-size="15" text-anchor="end">+scrollbar</text>
+<text x="140" y="464" font-size="15">2</text>
+<text x="266" y="456" font-size="15" text-anchor="end">+title</text>
+<text x="286" y="456" font-size="15">1</text>
+<text x="392" y="446" font-size="15" text-anchor="end">+body</text>
+<text x="446" y="458" font-size="15">1</text>
+<text x="196" y="336" font-size="14" text-anchor="end" fill="#1D6365">kompozit (composite)</text>
+<rect x="620" y="340" width="120" height="75" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="680" y="364.94" font-size="17" text-anchor="middle" font-weight="700">Room</text>
+<line x1="620" y1="379" x2="740" y2="379" stroke="#1F3146" stroke-width="2"/>
+<line x1="620" y1="397" x2="740" y2="397" stroke="#1F3146" stroke-width="2"/>
+<rect x="916" y="340" width="120" height="75" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="976" y="364.94" font-size="17" text-anchor="middle" font-weight="700">Wall</text>
+<line x1="916" y1="379" x2="1036" y2="379" stroke="#1F3146" stroke-width="2"/>
+<line x1="916" y1="397" x2="1036" y2="397" stroke="#1F3146" stroke-width="2"/>
+<line x1="740" y1="360" x2="916" y2="360" stroke="#1F3146" stroke-width="2" marker-start="url(#dh)"/>
+<text x="774" y="350" font-size="15">0..*</text>
+<text x="906" y="350" font-size="15" text-anchor="end">*</text>
+<text x="780" y="394" font-size="14" fill="#1D6365">megosztott (shared)</text>
+<text x="828" y="520" font-size="14" text-anchor="middle">„The distinction between aggregation and association</text>
+<text x="828" y="540" font-size="14" text-anchor="middle">is often a matter of taste”</text>
+</g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="498" viewBox="0 0 1060 498">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="g" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L19,10 L1,18.5 z" fill="#fff" stroke="#1F3146" stroke-width="2" stroke-linejoin="miter"/></marker>
+<marker id="dh" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#fff" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="df" viewBox="0 0 26 14" refX="25" refY="7" markerWidth="26" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L13,1 L25,7 L13,13 z" fill="#1F3146" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="x" viewBox="0 0 14 14" refX="19" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M2,2 L12,12 M2,12 L12,2" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="1060" height="498" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146" font-size="16">
+<rect x="40" y="36" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="95" y="60" font-size="17" text-anchor="middle" font-weight="700">A</text>
+<rect x="390" y="36" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="445" y="60" font-size="17" text-anchor="middle" font-weight="700">B</text>
+<line x1="150" y1="54" x2="390" y2="54" stroke="#1F3146" stroke-width="2" marker-start="url(#o)" marker-end="url(#o)"/>
+<text x="176" y="44" font-size="15">a</text>
+<text x="364" y="44" font-size="15" text-anchor="end">b</text>
+<text x="158" y="76" font-size="15">1..4</text>
+<text x="382" y="76" font-size="15" text-anchor="end">2..5</text>
+<text x="540" y="60" font-size="16" font-weight="700" fill="#1D6365">A, B: navigálható mindkét irányban</text>
+<line x1="40" y1="92" x2="1036" y2="92" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="40" y="110" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="95" y="134" font-size="17" text-anchor="middle" font-weight="700">C</text>
+<rect x="390" y="110" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="445" y="134" font-size="17" text-anchor="middle" font-weight="700">D</text>
+<line x1="150" y1="128" x2="390" y2="128" stroke="#1F3146" stroke-width="2" marker-start="url(#x)" marker-end="url(#x)"/>
+<text x="176" y="118" font-size="15">c</text>
+<text x="364" y="118" font-size="15" text-anchor="end">d</text>
+<text x="158" y="150" font-size="15">1..4</text>
+<text x="382" y="150" font-size="15" text-anchor="end">2..5</text>
+<text x="540" y="134" font-size="16" font-weight="700" fill="#B23B3B">C, D: egyik irányban sem navigálható</text>
+<line x1="40" y1="166" x2="1036" y2="166" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="40" y="184" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="95" y="208" font-size="17" text-anchor="middle" font-weight="700">E</text>
+<rect x="390" y="184" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="445" y="208" font-size="17" text-anchor="middle" font-weight="700">F</text>
+<line x1="150" y1="202" x2="390" y2="202" stroke="#1F3146" stroke-width="2"/>
+<text x="176" y="192" font-size="15">e</text>
+<text x="364" y="192" font-size="15" text-anchor="end">f</text>
+<text x="158" y="224" font-size="15">1..4</text>
+<text x="382" y="224" font-size="15" text-anchor="end">2..5</text>
+<text x="540" y="208" font-size="16">E, F: nem specifikált (de lehet, hogy navigálható)</text>
+<line x1="40" y1="240" x2="1036" y2="240" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="40" y="258" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="95" y="282" font-size="17" text-anchor="middle" font-weight="700">G</text>
+<rect x="390" y="258" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="445" y="282" font-size="17" text-anchor="middle" font-weight="700">H</text>
+<line x1="150" y1="276" x2="390" y2="276" stroke="#1F3146" stroke-width="2" marker-start="url(#x)" marker-end="url(#o)"/>
+<text x="176" y="266" font-size="15">g</text>
+<text x="364" y="266" font-size="15" text-anchor="end">h</text>
+<text x="158" y="298" font-size="15">1..4</text>
+<text x="382" y="298" font-size="15" text-anchor="end">2..5</text>
+<text x="540" y="271" font-size="16" font-weight="700" fill="#1D6365">G példányai elérik a hozzájuk tartozó H példányokat.</text>
+<text x="540" y="293" font-size="16" font-weight="700" fill="#B23B3B">H példányai nem érik el könnyen a megfelelő G példányokat.</text>
+<line x1="40" y1="314" x2="1036" y2="314" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="40" y="332" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="95" y="356" font-size="17" text-anchor="middle" font-weight="700">I</text>
+<rect x="390" y="332" width="110" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="445" y="356" font-size="17" text-anchor="middle" font-weight="700">J</text>
+<line x1="150" y1="350" x2="390" y2="350" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="176" y="340" font-size="15">i</text>
+<text x="364" y="340" font-size="15" text-anchor="end">j</text>
+<text x="158" y="372" font-size="15">1..4</text>
+<text x="382" y="372" font-size="15" text-anchor="end">2..5</text>
+<text x="540" y="345" font-size="16">Mint G–H, csak az x jelet az olvashatóság</text>
+<text x="540" y="367" font-size="16">kedvéért nem rajzolták ki.</text>
+<line x1="40" y1="388" x2="1036" y2="388" stroke="#C9D3DE" stroke-width="1"/>
+<text x="40" y="406" font-size="15" font-weight="700" fill="#1D6365">Navigációs útvonal</text>
+<rect x="40" y="420" width="100" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="90" y="444" font-size="17" text-anchor="middle" font-weight="700">A</text>
+<rect x="230" y="420" width="100" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="280" y="444" font-size="17" text-anchor="middle" font-weight="700">B</text>
+<rect x="420" y="420" width="100" height="36" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="470" y="444" font-size="17" text-anchor="middle" font-weight="700">C</text>
+<line x1="140" y1="438" x2="230" y2="438" stroke="#1F3146" stroke-width="2" marker-start="url(#x)"/>
+<line x1="330" y1="438" x2="420" y2="438" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="164" y="426" font-size="15">+a</text>
+<text x="222" y="428" font-size="15" text-anchor="end">+b</text>
+<text x="338" y="428" font-size="15">+b</text>
+<text x="412" y="428" font-size="15" text-anchor="end">+c</text>
+<text x="540" y="434" font-size="16">B felől C elérhető, B felől A nem: a B.a kifejezés nem érvényes.</text>
+<text x="540" y="456" font-size="16">Nyíl és x nélkül a navigálhatóság nincs korlátozva.</text>
+</g>
+</svg>

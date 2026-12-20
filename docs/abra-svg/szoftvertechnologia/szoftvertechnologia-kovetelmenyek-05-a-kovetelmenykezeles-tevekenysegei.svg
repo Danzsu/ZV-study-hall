@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="420" viewBox="0 0 940 420">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker></defs>
+<rect width="940" height="420" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<g fill="#EDF6F6" stroke="#1F3146" stroke-width="2">
+<rect x="100" y="40" width="700" height="60" rx="4"/>
+<rect x="136" y="136" width="664" height="60" rx="4"/>
+<rect x="136" y="232" width="664" height="60" rx="4"/>
+<rect x="100" y="328" width="700" height="60" rx="4"/>
+</g>
+<g stroke="#1F3146" stroke-width="2" fill="none">
+<line x1="111" y1="101" x2="124" y2="134" marker-end="url(#a)"/>
+<line x1="136" y1="198" x2="136" y2="228" marker-end="url(#a)"/>
+<line x1="124" y1="294" x2="111" y2="325" marker-end="url(#a)"/>
+</g>
+<g fill="#fff" stroke="#1F3146" stroke-width="2">
+<circle cx="100" cy="70" r="32"/>
+<circle cx="136" cy="166" r="32"/>
+<circle cx="136" cy="262" r="32"/>
+<circle cx="100" cy="358" r="32"/>
+</g>
+<g font-size="20">
+<text x="148" y="77"><tspan font-weight="700">Meghatározás, felmérés</tspan> (elicitation)</text>
+<text x="184" y="173"><tspan font-weight="700">Dokumentálás</tspan> (documentation)</text>
+<text x="184" y="269"><tspan font-weight="700">Validáció, egyeztetés</tspan> (validation, negotiation)</text>
+<text x="148" y="365"><tspan font-weight="700">Követelmények menedzsmentje</tspan> (management)</text>
+</g>
+<g stroke="#1D6365" stroke-width="2" fill="none" stroke-dasharray="7 5">
+<path d="M802,358 H858 V70 H806" marker-end="url(#t)"/>
+<path d="M802,166 H858"/>
+<path d="M802,262 H858"/>
+</g>
+<text x="0" y="0" transform="translate(886 214) rotate(-90)" text-anchor="middle" font-size="16" font-weight="700" fill="#1D6365">vissza a feltáráshoz</text>
+</g>
+</svg>

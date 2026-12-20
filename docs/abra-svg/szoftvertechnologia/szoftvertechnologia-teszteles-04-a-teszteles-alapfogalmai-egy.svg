@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="944" height="280" viewBox="0 0 944 280">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+</defs>
+<rect width="944" height="280" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="24" y="24" width="176" height="96" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="112" y="66" text-anchor="middle" font-size="17">Specification,</text>
+<text x="112" y="88" text-anchor="middle" font-size="17">requirements</text>
+<rect x="264" y="24" width="176" height="96" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="352" y="78" text-anchor="middle" font-size="17">Test cases</text>
+<rect x="504" y="24" width="176" height="96" rx="28" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="592" y="66" text-anchor="middle" font-size="17">Test</text>
+<text x="592" y="88" text-anchor="middle" font-size="17">execution</text>
+<rect x="744" y="24" width="176" height="96" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/>
+<text x="832" y="56" text-anchor="middle" font-size="17" font-weight="700">Verdicts</text>
+<text x="832" y="82" text-anchor="middle" font-size="15">pass / fail /</text>
+<text x="832" y="104" text-anchor="middle" font-size="15">error / inconclusive</text>
+<line x1="200" y1="72" x2="262" y2="72" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="440" y1="72" x2="502" y2="72" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="680" y1="72" x2="742" y2="72" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="504" y="184" width="176" height="72" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="592" y="214" text-anchor="middle" font-size="18" font-weight="700">SUT</text>
+<text x="592" y="240" text-anchor="middle" font-size="15">system under test</text>
+<rect x="744" y="184" width="176" height="72" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="832" y="214" text-anchor="middle" font-size="18" font-weight="700">Test oracle</text>
+<text x="832" y="240" text-anchor="middle" font-size="15">teszt-orákulum</text>
+<line x1="572" y1="120" x2="572" y2="182" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="612" y1="184" x2="612" y2="122" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="564" y="158" text-anchor="end" font-size="14">input</text>
+<text x="620" y="158" text-anchor="start" font-size="14">output</text>
+<line x1="680" y1="220" x2="742" y2="220" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="832" y1="184" x2="832" y2="122" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+</g>
+</svg>

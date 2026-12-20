@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker>
+<marker id="o" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="2"/></marker>
+<marker id="ot" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="2"/></marker>
+<marker id="or" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B23B3B" stroke-width="2"/></marker>
+</defs>
+<rect width="1000" height="440" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="190" y="180" width="160" height="80" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="270.0" y="226.0" text-anchor="middle" font-size="22">Link</text>
+<rect x="181.0" y="211.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M185,220 H195 M191,216 L195,220 L191,224" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="341.0" y="211.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M345,220 H355 M351,216 L355,220 L351,224" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="40" y1="220" x2="179" y2="220" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="359" y1="220" x2="456" y2="220" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="40" y="180" font-size="17">objs :</text>
+<text x="40" y="204" font-size="17">ObjectFile[*]</text>
+<text x="366" y="180" font-size="17">exe :</text>
+<text x="366" y="204" font-size="17">Executable</text>
+<text x="40" y="270" font-size="15" fill="#1D6365">bemeneti pin</text>
+<text x="366" y="270" font-size="15" fill="#1D6365">kimeneti pin</text>
+<line x1="490" y1="24" x2="490" y2="416" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<rect x="530" y="66" width="150" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="605.0" y="97.0" text-anchor="middle" font-size="18">Produce</text>
+<rect x="671.0" y="82.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M675,91 H685 M681,87 L685,91 L681,95" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="830" y="24" width="140" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="900.0" y="53.0" text-anchor="middle" font-size="18">Consume1</text>
+<rect x="821.0" y="38.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M825,47 H835 M831,43 L835,47 L831,51" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="830" y="112" width="140" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="900.0" y="141.0" text-anchor="middle" font-size="18">Consume2</text>
+<rect x="821.0" y="126.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M825,135 H835 M831,131 L835,135 L831,139" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="689" y1="91" x2="820" y2="50" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="689" y1="91" x2="820" y2="132" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="530" y="190" font-size="15" fill="#1D6365">Versengő fogyasztók: a tokent csak az egyik kapja meg</text>
+<rect x="530" y="280" width="150" height="50" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="605.0" y="311.0" text-anchor="middle" font-size="18">Produce</text>
+<rect x="671.0" y="296.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M675,305 H685 M681,301 L685,305 L681,309" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="736" y="240" width="8" height="130" fill="#1F3146"/>
+<line x1="689" y1="305" x2="734" y2="305" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<rect x="830" y="230" width="140" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="900.0" y="259.0" text-anchor="middle" font-size="18">Consume1</text>
+<rect x="821.0" y="244.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M825,253 H835 M831,249 L835,253 L831,257" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="830" y="334" width="140" height="46" rx="12" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<text x="900.0" y="363.0" text-anchor="middle" font-size="18">Consume2</text>
+<rect x="821.0" y="348.0" width="18" height="18" rx="0" fill="#fff" stroke="#1F3146" stroke-width="2"/>
+<path d="M825,357 H835 M831,353 L835,357 L831,361" fill="none" stroke="#1F3146" stroke-width="1.5"/>
+<line x1="744" y1="253" x2="819" y2="253" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<line x1="744" y1="357" x2="819" y2="357" stroke="#1F3146" stroke-width="2" marker-end="url(#o)"/>
+<text x="530" y="412" font-size="15" fill="#1D6365">Fork: mindkettő kap egy tokent (nem feltétlen másolat)</text>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8" stroke-linejoin="round"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A97A8"/></marker></defs>
+<rect width="1000" height="720" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="24" y="36" font-size="17" font-weight="700" fill="#1D6365">Kiindulás</text>
+<rect x="40" y="215" width="110" height="50" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="95" y="246" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">98ca9</text>
+<rect x="220" y="215" width="110" height="50" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="275" y="246" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">34ac2</text>
+<rect x="400" y="215" width="110" height="50" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="455" y="246" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">f30ab</text>
+<line x1="220" y1="240" x2="152" y2="240" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="400" y1="240" x2="332" y2="240" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="400" y="56" width="110" height="46" rx="5" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="455" y="85" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">HEAD</text>
+<rect x="400" y="132" width="110" height="46" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="455" y="161" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">master</text>
+<rect x="400" y="300" width="110" height="46" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="455" y="329" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">testing</text>
+<line x1="455" y1="102" x2="455" y2="130" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="455" y1="178" x2="455" y2="213" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="455" y1="300" x2="455" y2="267" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="570" y="36" width="400" height="79" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="770" y="61.6" font-size="15" font-weight="700" text-anchor="middle">HEAD: speciális mutató</text>
+<text x="770" y="80.8" font-size="15" text-anchor="middle">(hol áll épp a helyi munkaterület);</text>
+<text x="770" y="100" font-size="15" text-anchor="middle">új commit mozgatja</text>
+<line x1="570" y1="70" x2="512" y2="79" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="570" y="140" width="400" height="58" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="770" y="164.7" font-size="15" font-weight="700" text-anchor="middle">master: az init által létrehozott első branch</text>
+<text x="770" y="183.8" font-size="15" text-anchor="middle">(átállítható, pl. main)</text>
+<line x1="570" y1="160" x2="512" y2="155" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="570" y="290" width="400" height="37" rx="9" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/>
+<text x="770" y="313.8" font-size="15" font-weight="700" text-anchor="middle">Branch: mozgatható mutató egy commitra</text>
+<line x1="570" y1="308" x2="512" y2="318" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="24" y1="380" x2="976" y2="380" stroke="#C9D3DE" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="24" y="412" font-size="17" font-weight="700" fill="#1D6365">Új commit után (git commit a master ágon)</text>
+<rect x="40" y="595" width="110" height="50" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="95" y="626" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">98ca9</text>
+<rect x="220" y="595" width="110" height="50" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="275" y="626" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">34ac2</text>
+<rect x="400" y="595" width="110" height="50" rx="5" fill="#F3F5FA" stroke="#1F3146" stroke-width="2"/><text x="455" y="626" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">f30ab</text>
+<rect x="580" y="595" width="110" height="50" rx="5" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="635" y="626" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">87ab2</text>
+<line x1="220" y1="620" x2="152" y2="620" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="400" y1="620" x2="332" y2="620" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="580" y1="620" x2="512" y2="620" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<rect x="580" y="436" width="110" height="46" rx="5" fill="#FFF3D9" stroke="#1F3146" stroke-width="2"/><text x="635" y="465" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">HEAD</text>
+<rect x="580" y="512" width="110" height="46" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="635" y="541" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">master</text>
+<rect x="400" y="512" width="110" height="46" rx="5" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/><text x="455" y="541" font-size="18" font-weight="700" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">testing</text>
+<line x1="635" y1="482" x2="635" y2="510" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="635" y1="558" x2="635" y2="593" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<line x1="455" y1="558" x2="455" y2="593" stroke="#1F3146" stroke-width="2" marker-end="url(#a)"/>
+<text x="720" y="540" font-size="15">a master mutató előrelépett,</text>
+<text x="720" y="562" font-size="15">a testing a régi commiton maradt</text>
+</g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="950" height="780" viewBox="0 0 950 780">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="950" height="780" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<path d="M180,50 H306" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M166,70 C196,116 250,116 306,116" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M110,70 C110,150 240,130 240,181" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M392,136 L554,612" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M240,236 V288" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M226,342 C190,356 124,372 112,403" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M254,342 C290,356 300,372 308,403" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M92,454 C62,520 70,580 94,610" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M132,454 Q440,488 548,612" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M298,454 L252,512" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M322,454 C352,520 340,580 282,610" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M334,454 L552,610" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M548,456 L424,610" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M566,456 L562,610" fill="none" stroke="#1F3146" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M160,660 H196" fill="none" stroke="#1F3146" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="40.0" y="30.0" width="140" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="110" y="55" font-size="15" font-weight="700" text-anchor="middle">Client</text>
+<rect x="310.0" y="30.0" width="140" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="380" y="55" font-size="15" font-weight="700" text-anchor="middle">DNS</text>
+<rect x="310.0" y="96.0" width="140" height="40" rx="4" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="380" y="121" font-size="15" font-weight="700" text-anchor="middle">CDN</text>
+<rect x="177.0" y="195.0" width="150" height="50" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="171.0" y="189.0" width="150" height="50" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="165.0" y="183.0" width="150" height="50" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="240" y="213" font-size="15" font-weight="700" text-anchor="middle">Load Balancer</text>
+<rect x="177.0" y="301.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="171.0" y="295.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="165.0" y="289.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="240" y="319" font-size="15" font-weight="700" text-anchor="middle">Web Server</text>
+<rect x="47.0" y="415.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="41.0" y="409.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="35.0" y="403.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="110" y="433" font-size="15" font-weight="700" text-anchor="middle">Write API</text>
+<rect x="257.0" y="415.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="251.0" y="409.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="245.0" y="403.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="320" y="433" font-size="15" font-weight="700" text-anchor="middle">Read API</text>
+<rect x="507.0" y="415.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="501.0" y="409.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="495.0" y="403.0" width="150" height="50" rx="4" fill="#EDF6F6" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="570" y="433" font-size="15" font-weight="700" text-anchor="middle">Analytics</text>
+<rect x="177.0" y="525.0" width="150" height="50" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="171.0" y="519.0" width="150" height="50" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<rect x="165.0" y="513.0" width="150" height="50" rx="4" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="240" y="543" font-size="15" font-weight="700" text-anchor="middle">Memory Cache</text>
+<path d="M50.0,624 V688 A56.0,8 0 0 0 162.0,688 V624" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="106.0" cy="624" rx="56.0" ry="8" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M44.0,618 V682 A56.0,8 0 0 0 156.0,682 V618" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="100.0" cy="618" rx="56.0" ry="8" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="100" y="656" font-size="14" font-weight="700" text-anchor="middle">SQL Write</text>
+<text x="100" y="674" font-size="14" font-weight="700" text-anchor="middle">Master-Slave</text>
+<path d="M216.0,630 V694 A52.0,8 0 0 0 320.0,694 V630" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="268.0" cy="630" rx="52.0" ry="8" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M210.0,624 V688 A52.0,8 0 0 0 314.0,688 V624" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="262.0" cy="624" rx="52.0" ry="8" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M204.0,618 V682 A52.0,8 0 0 0 308.0,682 V618" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="256.0" cy="618" rx="52.0" ry="8" fill="#FFF3D9" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="256" y="656" font-size="14" font-weight="700" text-anchor="middle">SQL Read</text>
+<text x="256" y="674" font-size="14" font-weight="700" text-anchor="middle">Replicas</text>
+<path d="M368.0,618 V682 A52.0,8 0 0 0 472.0,682 V618" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="420.0" cy="618" rx="52.0" ry="8" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="420" y="656" font-size="14" font-weight="700" text-anchor="middle">SQL</text>
+<text x="420" y="674" font-size="14" font-weight="700" text-anchor="middle">Analytics</text>
+<path d="M510.0,618 V682 A52.0,8 0 0 0 614.0,682 V618" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<ellipse cx="562.0" cy="618" rx="52.0" ry="8" fill="#F3F5FA" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<text x="562" y="656" font-size="14" font-weight="700" text-anchor="middle">Object</text>
+<text x="562" y="674" font-size="14" font-weight="700" text-anchor="middle">Store</text>
+<path d="M716,178 H904 Q920,178 920,194 V234 Q920,250 904,250 H716 Q700,250 700,234 V222 L336,212 L700,196 V194 Q700,178 716,178 Z" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="810.0" y="210.0" font-size="20" text-anchor="middle">Terhelés-</text>
+<text x="810.0" y="232.0" font-size="20" text-anchor="middle">elosztó</text>
+<path d="M716,506 H904 Q920,506 920,522 V562 Q920,578 904,578 H716 Q700,578 700,562 V550 L336,540 L700,524 V522 Q700,506 716,506 Z" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="810.0" y="538.0" font-size="20" text-anchor="middle">Gyorsítótár</text>
+<text x="810.0" y="560.0" font-size="20" text-anchor="middle">[cache]</text>
+<path d="M716,690 H904 Q920,690 920,706 V746 Q920,762 904,762 H716 Q700,762 700,746 V732 L330,704 L700,708 V706 Q700,690 716,690 Z" fill="#FFF3D9" stroke="#1D6365" stroke-width="2"/>
+<text x="810.0" y="722.0" font-size="20" text-anchor="middle">Replikált</text>
+<text x="810.0" y="744.0" font-size="20" text-anchor="middle">adatbázisok</text>
+</g>
+</svg>

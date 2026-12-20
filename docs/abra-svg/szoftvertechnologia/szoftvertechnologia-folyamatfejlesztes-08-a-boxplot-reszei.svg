@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="548" viewBox="0 0 1030 548">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1D6365"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#B23B3B"/></marker><marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1F3146" stroke-width="1.8"/></marker><marker id="ot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#1D6365" stroke-width="1.8"/></marker></defs>
+<rect width="1030" height="548" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="435" y="52" font-size="17" text-anchor="middle" font-weight="700">ZH nagyfeladat pontszámok eloszlása</text>
+<rect x="250" y="66" width="370" height="410" rx="0" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<line x1="250" y1="448" x2="620" y2="448" stroke="#C9D3DE" stroke-width="1.5"/>
+<line x1="244" y1="448" x2="250" y2="448" stroke="#1F3146" stroke-width="1.5"/>
+<text x="238" y="453" font-size="15" text-anchor="end">0</text>
+<line x1="250" y1="308" x2="620" y2="308" stroke="#C9D3DE" stroke-width="1.5"/>
+<line x1="244" y1="308" x2="250" y2="308" stroke="#1F3146" stroke-width="1.5"/>
+<text x="238" y="313" font-size="15" text-anchor="end">5</text>
+<line x1="250" y1="168" x2="620" y2="168" stroke="#C9D3DE" stroke-width="1.5"/>
+<line x1="244" y1="168" x2="250" y2="168" stroke="#1F3146" stroke-width="1.5"/>
+<text x="238" y="173" font-size="15" text-anchor="end">10</text>
+<line x1="345" y1="252" x2="345" y2="154" stroke="#1F3146" stroke-width="2"/>
+<line x1="345" y1="322" x2="345" y2="406" stroke="#1F3146" stroke-width="2"/>
+<rect x="290" y="252" width="110" height="70" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="290" y1="294" x2="400" y2="294" stroke="#1F3146" stroke-width="4"/>
+<circle cx="345" cy="448" r="4.5" fill="#1F3146" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="434" r="4.5" fill="#1F3146" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="140" r="4.5" fill="#1F3146" stroke="none" stroke-width="2"/>
+<circle cx="345" cy="112" r="4.5" fill="#1F3146" stroke="none" stroke-width="2"/>
+<text x="345" y="498" font-size="16" text-anchor="middle" font-weight="700">F1</text>
+<line x1="525" y1="140" x2="525" y2="84" stroke="#1F3146" stroke-width="2"/>
+<line x1="525" y1="252" x2="525" y2="420" stroke="#1F3146" stroke-width="2"/>
+<rect x="470" y="140" width="110" height="112" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="2"/>
+<line x1="470" y1="196" x2="580" y2="196" stroke="#1F3146" stroke-width="4"/>
+<circle cx="525" cy="448" r="4.5" fill="#1F3146" stroke="none" stroke-width="2"/>
+<text x="525" y="498" font-size="16" text-anchor="middle" font-weight="700">F2</text>
+<text x="435" y="524" font-size="16" text-anchor="middle" font-weight="700">Feladat</text>
+<ellipse cx="345" cy="126" rx="46" ry="30" fill="none" stroke="#B23B3B" stroke-width="3"/>
+<ellipse cx="345" cy="441" rx="46" ry="22" fill="none" stroke="#B23B3B" stroke-width="3"/>
+<ellipse cx="525" cy="448" rx="42" ry="18" fill="none" stroke="#B23B3B" stroke-width="3"/>
+<text x="400" y="118" font-size="16" font-weight="700" fill="#B23B3B">outlierek</text>
+<rect x="130" y="66" width="90" height="410" rx="0" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<line x1="130" y1="448" x2="220" y2="448" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="130" y1="308" x2="220" y2="308" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="130" y1="168" x2="220" y2="168" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="130" y="420" width="3.2" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="392" width="3.2" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="364" width="11.2" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="336" width="27.2" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="308" width="54.4" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="280" width="73.6" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="252" width="54.4" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="224" width="43.2" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="196" width="22.4" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="168" width="11.2" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="140" width="6.4" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="112" width="1.6" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="130" y="84" width="1.6" height="28" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="130" y1="476" x2="130" y2="481" stroke="#1F3146" stroke-width="1.5"/>
+<text x="130" y="498" font-size="14" text-anchor="middle">0</text>
+<line x1="170" y1="476" x2="170" y2="481" stroke="#1F3146" stroke-width="1.5"/>
+<text x="170" y="498" font-size="14" text-anchor="middle">25</text>
+<line x1="210" y1="476" x2="210" y2="481" stroke="#1F3146" stroke-width="1.5"/>
+<text x="210" y="498" font-size="14" text-anchor="middle">50</text>
+<text x="175" y="530" font-size="15" text-anchor="middle" font-weight="700">F1 (db)</text>
+<text x="122" y="453" font-size="15" text-anchor="end">0</text>
+<text x="122" y="313" font-size="15" text-anchor="end">5</text>
+<text x="122" y="173" font-size="15" text-anchor="end">10</text>
+<rect x="648" y="66" width="66" height="410" rx="0" fill="#fff" stroke="#C9D3DE" stroke-width="1.5"/>
+<line x1="648" y1="448" x2="714" y2="448" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="648" y1="308" x2="714" y2="308" stroke="#C9D3DE" stroke-width="1"/>
+<line x1="648" y1="168" x2="714" y2="168" stroke="#C9D3DE" stroke-width="1"/>
+<rect x="648" y="434" width="3.6" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="406" width="3.6" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="378" width="3.6" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="350" width="7.2" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="336" width="7.2" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="322" width="10.8" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="308" width="14.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="294" width="18" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="280" width="21.6" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="266" width="32.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="252" width="39.6" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="238" width="43.2" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="224" width="43.2" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="210" width="46.8" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="196" width="50.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="182" width="54" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="168" width="50.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="154" width="50.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="140" width="50.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="126" width="50.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="112" width="46.8" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="98" width="43.2" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="84" width="32.4" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="648" y="70" width="21.6" height="14" rx="0" fill="#F3F5FA" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="648" y1="476" x2="648" y2="481" stroke="#1F3146" stroke-width="1.5"/>
+<text x="648" y="498" font-size="14" text-anchor="middle">0</text>
+<line x1="684" y1="476" x2="684" y2="481" stroke="#1F3146" stroke-width="1.5"/>
+<text x="684" y="498" font-size="14" text-anchor="middle">10</text>
+<text x="681" y="530" font-size="15" text-anchor="middle" font-weight="700">F2 (db)</text>
+<line x1="590" y1="84" x2="760" y2="84" stroke="#fff" stroke-width="7"/>
+<line x1="764" y1="84" x2="592" y2="84" stroke="#1D6365" stroke-width="2.5" marker-end="url(#t)"/>
+<text x="774" y="80" font-size="17" font-weight="700">Felső outlier határ:</text>
+<text x="774" y="102" font-size="17">Q3 + 1,5·IQR (vagy a max.)</text>
+<line x1="590" y1="140" x2="760" y2="140" stroke="#fff" stroke-width="7"/>
+<line x1="764" y1="140" x2="592" y2="140" stroke="#1D6365" stroke-width="2.5" marker-end="url(#t)"/>
+<text x="774" y="146" font-size="18" font-weight="700">Q3</text>
+<line x1="590" y1="196" x2="760" y2="196" stroke="#fff" stroke-width="7"/>
+<line x1="764" y1="196" x2="592" y2="196" stroke="#1D6365" stroke-width="2.5" marker-end="url(#t)"/>
+<text x="774" y="202" font-size="18" font-weight="700">Medián</text>
+<line x1="590" y1="252" x2="760" y2="252" stroke="#fff" stroke-width="7"/>
+<line x1="764" y1="252" x2="592" y2="252" stroke="#1D6365" stroke-width="2.5" marker-end="url(#t)"/>
+<text x="774" y="258" font-size="18" font-weight="700">Q1</text>
+<line x1="590" y1="420" x2="760" y2="420" stroke="#fff" stroke-width="7"/>
+<line x1="764" y1="420" x2="592" y2="420" stroke="#1D6365" stroke-width="2.5" marker-end="url(#t)"/>
+<text x="774" y="416" font-size="17" font-weight="700">Alsó outlier határ:</text>
+<text x="774" y="438" font-size="17">Q1 − 1,5·IQR (vagy a min.)</text>
+</g>
+</svg>

@@ -379,7 +379,11 @@ Legyen R 120 lap és 2 400 rekord, S 80 lap, M=12. A belső S indexkeresése át
 
 </Block>
 
-<Figure assetId="adatbazisok-blokkos-join-pufferek" caption="11. ábra. Tizenkét pufferlapból tíz a külső adag, egy a belső lap és egy a kimenet. A következő adag ugyanazt a belső állományt olvassa végig. Saját ábra." />
+<Figure assetId="adatbazisok-blokkos-join-pufferek" caption="11a. ábra. Blokkalapú egymásba ágyazott ciklikus illesztés: egy r- és egy s-blokk a memóriában, a blokkpárok bejárása. Az Adatbázisok 2019-es jegyzete alapján." />
+
+<Figure assetId="adatbazisok-blokkos-join-pszeudokod" caption="11b. ábra. A block nested loop join pszeudokódja és blokkműveleteinek száma. Az Adatbázisok 2019-es jegyzete alapján." />
+
+<Figure assetId="adatbazisok-blokkos-join-tobbpuffer" caption="11c. ábra. A lap példája: blokkos illesztés M = 12 pufferlappal, ebből 10 a külső adag. Saját ábra." />
 
 <Block id="adatbazisok-optimalizalas-bovites-08">
 
@@ -704,7 +708,7 @@ Tegyük fel, hogy ezután a 4-es tranzakció szeretne X-re írni. Ha elfogadnán
 
 </Block>
 
-<Figure assetId="adatbazisok-idobelyeg-verziok" caption="12. ábra. Balról jobbra az írási és olvasási időbélyegek. Az 5-ös olvasó a 2-es verziót, a 11-es a 9-es verziót választja. Egy később beérkező 4-es írás az 5-ös már megtörtént olvasását sértené. Saját ábra." />
+<Figure assetId="adatbazisok-idobelyeg-verziok" caption="12. ábra. Verzióválasztás és abort időbélyeggel: a lap példája és a forrás táblázatának kitöltése. Az Adatbázisok 2019-es jegyzete alapján." />
 
 <Block id="adatbazisok-tranzakciok-bovites-05">
 
