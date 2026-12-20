@@ -781,7 +781,7 @@ Az ER-modellben **nincs idegen kulcs**: a gyenge egyedhalmaz attribútumai köz�
 
 <Block id="adatbazisok-er-modell-bekezdes-04">
 
-**Specializáció**: egy egyedhalmaz minden eleme rendelkezik egy másik, általánosabb egyedhalmaz attribútumaival, és ezeken kívül továbbiakkal is. Ezt a viszonyt az **isa** („is a”) kapcsolat írja le. A tankönyvi példában a PILÓTA isa SZEMÉLYZET: a pilóta örökli a kódszámot, a beosztást és a fizetést, saját attribútuma a végzettség és a repülési engedély száma. Ez a kiterjesztett (EER) jelölés része. Az isa kapcsolat az objektumorientált modellekben kap kitüntetett szerepet.
+**Specializáció**: egy egyedhalmaz minden eleme rendelkezik egy másik, általánosabb egyedhalmaz attribútumaival, és ezeken kívül továbbiakkal is. Ezt a viszonyt az **isa** („is a”) kapcsolat írja le. A tankönyvi példában a PILÓTA isa SZEMÉLYZET: a pilóta örökli a kódszámot, a beosztást, a fizetést és a végzettséget, saját attribútuma a repülési engedély száma (rep_eng_száma). Ez a kiterjesztett (EER) jelölés része. Az isa kapcsolat az objektumorientált modellekben kap kitüntetett szerepet.
 
 **Kitekintés.** A nemzetközi EER-irodalom a specializációt két szempontból is jellemzi: a lefedés teljes vagy részleges (minden általános egyed tartozik-e altípusba), illetve diszjunkt vagy átfedő (egy egyed legfeljebb egy vagy több altípusba tartozhat). Ugyanez az isa viszony alulról is felépíthető: <Term name="Általánosítás" variant="highlight">általánosításkor</Term> közös tulajdonságú egyedhalmazokból emeljük ki a szupertípust. A tankönyv ezeket nem tárgyalja.
 

@@ -178,6 +178,17 @@ A külön véglegesített ALTER TABLE után az oszlop megmarad. A tranzakcióban
 
 </Block>
 
+```sql
+CREATE UNIQUE INDEX terem_nev_idx ON terem (nev);
+DROP INDEX terem_nev_idx;
+```
+
+<Block id="adatbazisok-sql-bekezdes-11">
+
+**Index, törlés, táblazár.** Indexet a `CREATE [UNIQUE] INDEX <név> ON <tábla> (<oszlop>, ...)` parancs hoz létre. Több oszlopra is lehet kombinált indexet építeni. A UNIQUE index kikényszeríti, hogy az indexelt oszlop értékei egyediek legyenek. Az indexet a rendszer minden módosításkor frissíti. A lekérdezésben nem látszik, hogy van-e index, csak a végrehajtás gyorsul tőle. Akkor éri meg, ha az oszlop gyakran szerepel keresési feltételben. Táblát, nézetet és indexet a `DROP [TABLE | VIEW | INDEX] <név>` töröl. A tankönyv táblaszintű zárat is bemutat: `LOCK TABLE <tábla> IN [SHARE | SHARE UPDATE | EXCLUSIVE] MODE [NOWAIT]`. SHARE módban mások olvashatják a táblát, SHARE UPDATE módban soronkénti kölcsönös kizárással módosíthatják is, EXCLUSIVE módban senki más nem fér hozzá. Ha a kért mód nem kompatibilis az érvényes zárral, a parancs vár. NOWAIT esetén azonnal visszatér, akár hibajelzéssel.
+
+</Block>
+
 ### Lekérdezésnyomkövetés és szűrt nézet
 
 <Block id="adatbazisok-sql-bovites-01">
