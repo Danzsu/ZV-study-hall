@@ -1,257 +1,445 @@
 ---
-title: "Dokumentum–nézet és csővezeték"
-n: "04"
-order: 4
-minutes: 42
-objectives: ["Különítsd el az adat- és vezérlési irányt, illetve a dokumentum és nézet felelősségét."]
+title: "Szoftverarchitektúrák: dokumentum–nézet és csővezeték"
+n: "05"
+order: 5
+minutes: 45
+objectives: ["Rajzold fel és magyarázd el a dokumentum–nézet és a csővezeték-architektúra szerkezetét és hívássorrendjét."]
 ---
 
 import { PipelineTimingLab } from '@/components/pipeline-timing-lab'
 
-## Dokumentum–nézet. Egy állapot, több megjelenítés
+## Architektúra és architekturális minta
 
-A Document kezeli a közös állapotot és a rajta érvényes műveleteket. A View megjeleníti a dokumentum egy vetületét, és ebben a szerkezetben felhasználói interakciót is kezelhet. Egy dokumentumhoz több, akár eltérő nézet tartozhat. A nézetek a dokumentum változási értesítéseire feliratkoznak. A dokumentum a nézetek közös felületét vagy az eseménykezelőket ismeri, így új nézetfajta hozzáadható a dokumentum üzleti kódjának módosítása nélkül. Egyszerű, ha a nézet értesítéskor lekéri a friss állapotot. Nagyobb állapotnál az esemény jelölheti az érintett részt vagy hordozhatja a változást. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-b11">[B11]</SourceLink>
+A szoftverarchitektúra a rendszer átfogó, magas szintű szerkezete: a rendszert alapvető strukturális elemekre bontjuk, és meghatározzuk ezek kapcsolatát, együttműködését. Csak azok az elemek tartoznak ide, amelyek a rendszer felépítése, teljesítménye vagy működésének megértése szempontjából meghatározók. A modulok belső felépítése, az algoritmusok és az implementációs részletek már nem architekturális kérdések. Az architektúrát a projekt elején, a magas szintű követelményekkel párhuzamosan tervezzük meg, mert egy rosszul választott szerkezetet később csak nagyon drágán lehet megváltoztatni.
 
-<Diagram kind="mermaid" title="3. ábra. A dokumentum és a nézetek szerkezete" description="A közös dokumentum fogadja a módosítást. A táblázat és a grafikon ugyanazt a nézetfelületet valósítja meg." code={"classDiagram\n  class Document {\n    Add(meres)\n    ReadSnapshot()\n  }\n  class IView {\n    Update()\n  }\n  class Tablazat\n  class Grafikon\n  Document --> \"0..*\" IView : regisztrál\n  IView <|.. Tablazat\n  IView <|.. Grafikon"} />
+A funkcionalitás és az architektúra egyensúlyára van szükség: a rendszer működjön jól, és közben legyen jól strukturált. Architektúra nélkül, ad hoc módon épített rendszer nehezen érthető, bővíthető, karbantartható és dokumentálható, és nem születnek benne újrafelhasználható modulok. Az esetek többségében nem intuícióból vagy saját módszerrel találjuk ki a szerkezetet, hanem a követelményekhez illő, már bevált architekturális mintát választunk. Ilyen minta a felhasználói felülethez kötődő Model–View–Controller (MVC), a dokumentum–nézet és az MVVM, az általános csővezeték (Pipes and Filters) és a rétegek, valamint az elosztott rendszerekhez a kliens–szerver, a háromrétegű, a szolgáltatásorientált és a mikroszolgáltatás-architektúra.
 
-<Diagram kind="mermaid" title="4. ábra. Egy változás két nézetben" description="A dokumentum 8-at fűz a [4, 6] listához. Mindkét nézet lekéri a [4, 6, 8] állapotot." code={"sequenceDiagram\n  participant U as Kezelő\n  participant V as Táblázat\n  participant D as Dokumentum\n  participant G as Grafikon\n  U->>V: új mérés, 8\n  V->>D: Add(8)\n  Note over D: [4, 6, 8]\n  D->>V: Update()\n  V->>D: ReadSnapshot()\n  D-->>V: [4, 6, 8]\n  D->>G: Update()\n  G->>D: ReadSnapshot()\n  D-->>G: [4, 6, 8]"} />
+Az architektúrát dobozokkal és a köztük húzott kapcsolatokkal vagy UML-diagramokkal írjuk le, több nézőpontból. A használatieset-nézet a funkcionális követelményeket, a logikai nézet a csomagokat, alrendszereket és osztályokat, az implementációs nézet a komponenseket (dll, exe, forráskód), a processznézet a szálakat, folyamatokat és a skálázhatóságot, a telepítési nézet pedig azt mutatja, mely számítási csomópontra kerülnek a futtatható komponensek.
 
-<Block id="sztech-architekturak-bekezdes-01">
+### A felelősségi körök szétválasztása
 
-A táblázat három sort mutat, a grafikon három pontot. Átlagot is megjeleníthet mindkettő, ugyanabból a konzisztens pillanatképből: (4 + 6 + 8) / 3 = 6. Ha a grafikon leiratkozott, az értesítési listában már csak a táblázat szerepel. A dokumentum továbbra is három mérést tartalmaz. A nézet duplikált helyi állapota elavulhat, a túl sok értesítés fölösleges újrarajzolást okozhat. Több szál esetén az állapotot és az értesítés végrehajtási szálát külön kezeld. Az MVC külön controller-szerepet nevesít az inputhoz. Itt a nézet a felhasználói műveletet a dokumentum metódusára fordítja.
+A legfontosabb általános tervezési elv a Separation of Concerns (SoC): a kódrészeket aszerint különítjük el, hogy milyen felelősségi körbe tartozó feladatot végeznek. Az ugyanazzal foglalkozó kód egy körbe kerül, a körök pedig minél kevésbé lapolódjanak át és függjenek egymástól. Ez egy körön belül nagy kohéziót, a körök között laza csatolást eredményez. Felelősségi kör lehet technikai (megjelenítés, bemenetkezelés, üzleti logika, adattárolás, naplózás) vagy funkcionális (egy webshopban a vevők, a rendelések, a fizetés kezelése).
 
-</Block>
+A tipikus példa a felhasználói felület és az alkalmazáslogika különválasztása: ne kódoljunk mindent az eseménykezelőkbe. A lényeg a függőség iránya: a felület függhet a logikától, a logika viszont legyen független a felülettől. Ennek előnye, hogy a részek önmagukban könnyebben megérthetők, párhuzamosan fejleszthetők, egymástól függetlenül bővíthetők és lecserélhetők (például új UI-technológiánál a logika változatlan maradhat), újrafelhasználhatók, és külön unit tesztelhetők. A SoC rokona az egyfelelősségű osztály elve (SRP); osztályszinten is érvényes, de architektúraszinten különösen fontos. A dokumentum–nézet, az MVC és a rétegzés mind ennek az elvnek a megvalósításai.
 
-## Csővezeték. Adatok és vezérlés iránya
+<Callout kind="figure" title="Ábra helye: A felület függ a logikától, fordítva nem">
 
-A <Term name="Csővezeték">csővezeték</Term> szűrője helyi transzformációt végez. A pipe átadja vagy puffereli az elemeket, és adott esetben szinkronizál. A forrásból a nyelő felé haladnak az adatok. A vezérlési hívás iránya attól függ, hogy ki indítja a következő lépést. A szűrők bemeneti és kimeneti szerződése adja a cserélhetőséget. A hibák kezeléséről, a lezárás továbbításáról és a sorrendről külön meg kell állapodni. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-b11">[B11]</SourceLink> <SourceLink id="sztech-m9">[M9]</SourceLink>
+Két doboz, a Felhasználói felület és a Logika, köztük egyetlen szaggatott függőségi nyíl a felülettől a logika felé.
 
-### Forrás által vezérelt push
+</Callout>
 
-<Block id="sztech-architekturak-bekezdes-02">
+## Dokumentum–nézet: szereplők és működés
 
-A forrás olvas, és meghívja az első szűrő Write műveletét. A szűrő továbbhív a következőre. Esemény vagy beérkező rekord indíthatja. A példában a forrás elküld egy értéket, a szűrő megduplázza, a nyelő eltárolja.
+Az alkalmazások többsége olyan adatokat jelenít meg, amelyeket a felhasználó módosíthat. A dokumentum–nézet (Document–View) architektúra az adatok kezeléséért felelős kódot választja külön az adatok megjelenítéséért felelős kódtól. Főleg dokumentumalapú asztali alkalmazásokban használatos (Word-, Excel-szerű programok), míg az MVC ma inkább a webalkalmazásokra jellemző.
 
-</Block>
+A **dokumentum** (Document) feladata az adatok tárolása és menedzselése. Olyan osztály, amely az adatokat tagváltozóiban tárolja, a rajtuk értelmezett műveleteket (például Load, Save, SetData) megvalósítja, és az adatokat lekérdező műveletekkel (például GetData) elérhetővé teszi más osztályok, elsősorban a nézetek számára. A **nézet** (View) feladata a dokumentum adatainak megjelenítése és a felhasználói interakciók (menü, egér, billentyűzet) kezelése. Interakció hatására a nézet általában a dokumentum tartalmát módosítja. Egy nézet tipikusan egy ablak, tabfül vagy panel.
 
-```pseudocode
-for item in source:
-    doubleFilter.write(item)
-doubleFilter.write(item): sink.write(2 * item)
+Az architektúra támogatja több dokumentum egyidejű megnyitását (Word-dokumentumok, böngészőfülek), és azt, hogy egy dokumentumhoz több, akár különböző fajtájú nézet kapcsolódjon: ugyanaz az x = 3, y = 4, z = 5 adathalmaz látszhat táblázatként, oszlopdiagramként és kördiagramként. Ezeket a nézeteket konzisztensen kell tartani: ha a felhasználó az egyiken módosít, a többinek is frissülnie kell.
+
+<Callout kind="figure" title="Ábra helye: Egy dokumentum három nézete">
+
+Középen a dokumentum (x = 3, y = 4, z = 5), felette három nézet: táblázat, oszlopdiagram és kördiagram, mindegyik kétirányú nyíllal kapcsolódik a dokumentumhoz.
+
+</Callout>
+
+Kézenfekvő, de rossz megoldás, ha minden nézet közvetlenül hívja a többit. Ekkor a táblázat függ az oszlop- és a kördiagram konkrét osztályától, új nézetnél minden meglévő nézetet módosítani kell, és mivel az adat a megjelenítéssel össze van nőve, a modell nem újrafelhasználható. A jó megoldás az Observer minta: az adatokat és a rajtuk értelmezett műveleteket kiemeljük a dokumentumba, a nézetek beregisztrálnak a dokumentumnál, és ha valamelyik nézet módosítja az adatot, a dokumentum értesíti az összes beregisztrált nézetet. Az értesítés hatására minden nézet lekérdezi a dokumentum állapotát, és frissíti magát. A dokumentum a nézeteket csak egy közös nézetinterfészen vagy ősosztályon keresztül ismeri. A dokumentum–nézet tehát az Observer minta alkalmazása: a dokumentum a Subject, a nézetek az Observerek. Az Observer minta bevezető példája éppen ez az architektúra volt.
+
+Az MVC a kódot három felelősségi körre bontja. A **Model** az adatokért és az üzleti logikáért felel, független a felülettől. A **View** az adatok megjelenítéséért felel. A **Controller** fogadja a felhasználói bemenetet, továbbítja a modellnek, kiválasztja a megfelelő nézetet, és átadja neki a modell adatait. A függőségek iránya: a View és a Controller függ a Modeltől, a Controller a View-tól, a Model viszont egyiktől sem. Egyszerűsítve a dokumentum a Modelnek felel meg, a nézet pedig az összevont View és Controller: a dokumentum–nézetben nincs külön Controller osztály, a felhasználói interakciót a nézet kezeli.
+
+## A dokumentum–nézet osztálydiagramja
+
+<Callout kind="figure" title="Ábra helye: A dokumentum–nézet osztálydiagramja (Excel-példa)">
+
+Document (UpdateAllViews), belőle származó ExcelDocument (data, SetData, GetData); View interfész vagy ős (Update) a TableView és PieChartView leszármazottakkal; Document –views→ View 0..* asszociáció és View –document→ Document 1 asszociáció, megjegyzésekkel a műveletek törzséről.
+
+</Callout>
+
+A **Document** osztály objektumai egy-egy dokumentumot reprezentálnak. A `views` listában tárolja a beregisztrált nézeteket, de csak a közös View típuson keresztül, így nem függ a konkrét nézetosztályoktól. A regisztrációt AddView (és a leiratkozást RemoveView) művelet végzi. Az UpdateAllViews végigmegy a listán, és minden nézetre meghívja az Update műveletet.
+
+Az **ExcelDocument** egy konkrét dokumentumosztály. A `data` tagváltozóban tárolja az adatokat (például a cellaértékeket), publikus lekérdező műveletet (GetData) ad a nézeteknek, és publikus módosító műveletet (SetData) is. A módosító művelet először átírja a tagváltozót, majd meghívja az UpdateAllViews-t. Az értesítést tehát a dokumentum indítja, nem a módosító nézet.
+
+A **View** a nézetek közös őse vagy interfésze, amely egységes kezelést tesz lehetővé, és hivatkozást tárol a dokumentumra. A **TableView**, **PieChartView** és a többi konkrét nézet a View-ból származik, és felüldefiniálja az Update műveletet: ebben a dokumentum aktuális állapota alapján újrarajzolja magát. Windows Forms alatt egy nézet tipikusan egy Form vagy UserControl, az Update pedig egy Invalidate hívás, az újrarajzolás a Paint eseménykezelőben történik.
+
+```csharp
+var document = new ExcelDocument();
+document.AddView(new TableView(document));
+document.AddView(new PieChartView(document));
+document.SetData(new[] { 3, 4, 8 });
+
+interface IView { void Update(); }
+
+class Document
+{
+    private readonly List<IView> views = new();
+    public void AddView(IView view) => views.Add(view);
+    public void RemoveView(IView view) => views.Remove(view);
+    protected void UpdateAllViews()
+    {
+        foreach (IView view in views) view.Update();
+    }
+}
+
+class ExcelDocument : Document
+{
+    private int[] data = { 3, 4, 5 };
+    public int[] GetData() => (int[])data.Clone();
+    public void SetData(int[] newData)
+    {
+        data = newData;
+        UpdateAllViews();
+    }
+}
+
+class TableView(ExcelDocument document) : IView
+{
+    public void Update() =>
+        Console.WriteLine("Táblázat: " + string.Join(", ", document.GetData()));
+}
+
+class PieChartView(ExcelDocument document) : IView
+{
+    public void Update() =>
+        Console.WriteLine("Kördiagram, összesen: " + document.GetData().Sum());
+}
 ```
 
-<Diagram kind="mermaid" title="5. ábra. Forrás által vezérelt push" description="A forrás továbbítja a 3-at, a duplázó a nyelőnek továbbítja a 6-ot." code={"sequenceDiagram\n  participant S as Forrás\n  participant F as Duplázó\n  participant T as Nyelő\n  S->>F: write(3)\n  F->>T: write(6)"} />
+<Reveal title="Kimenet és magyarázat">
 
-### Nyelő által vezérelt pull
-
-<Block id="sztech-architekturak-bekezdes-03">
-
-A nyelő kér egy eredményt. A szűrő visszafelé kér bemenetet, majd a nyelőnek adja vissza a feldolgozott értéket. Szűrésnél akár több bemenetet is felhasználhat egyetlen kimenethez. Akkor természetes, ha a felhasználó vagy fogyasztó adagolja az igényt.
-
-</Block>
-
-```pseudocode
-sink.readNext(): return doubleFilter.read()
-doubleFilter.read():
-    item = source.read()
-    return End if item is End else 2 * item
+```text
+Táblázat: 3, 4, 8
+Kördiagram, összesen: 15
 ```
 
-<Diagram kind="mermaid" title="6. ábra. Nyelő által vezérelt pull" description="A nyelő és a duplázó olvasást indít. A forrás 3-at, a duplázó 6-ot ad vissza." code={"sequenceDiagram\n  participant S as Forrás\n  participant F as Duplázó\n  participant T as Nyelő\n  T->>F: read()\n  F->>S: read()\n  S-->>F: 3\n  F-->>T: 6"} />
+A dokumentum csak `IView` listát ismer, így egy harmadik nézet (például oszlopdiagram) bevezetéséhez sem a dokumentumot, sem a meglévő nézeteket nem kell módosítani. A nézetek az értesítésben nem kapják meg az adatot, hanem a GetData hívással maguk kérdezik le.
 
-### Aktív szűrők, valamint aktív cső és passzív szűrő
+</Reveal>
 
-Az AUT diasora passzív szűrőkkel az adatforrás és az adatnyelő által vezérelt ágat tárgyalja. Az aktív esetet egy vagy több önálló szűrővel mutatja be. Egy aktív szűrő a hívásaival a szomszédos passzív elemeket mozgatja. Több aktív szűrő egymástól független ciklusban fut, az átadás ütemét a köztes cső és annak puffere hangolja össze. <SourceLink id="sztech-b13">[B13]</SourceLink>
+## A dokumentum–nézet szekvenciadiagramja
 
-<Block id="sztech-architekturak-bekezdes-04">
+<Callout kind="figure" title="Ábra helye: A dokumentum–nézet szekvenciadiagramja">
 
-Az aktív szűrő saját futó ciklusában olvas a bemeneti csőből és ír a kimenetibe. A két cső akár egymástól függetlenül futó szűrőket köt össze. Korlátos csőnél a megtelt puffer lassítja a termelőt. Üres pufferből a fogyasztó adat vagy lezárás után tud továbblépni.
+Életvonalak: doc1 : ExcelDocument, view1 : TableView, view2 : PieChartView. A view1 SetData-t hív a dokumentumon, a dokumentum önmagán UpdateAllViews-t hív, majd sorban view1-en és view2-n Update-et, és mindkét nézet GetData-val visszakérdez.
 
-</Block>
+</Callout>
 
-```pseudocode
-while input.tryReadOrWait(out item):
-    output.writeOrWait(2 * item)
-output.complete()
+A diagram a regisztráció utáni állapotból indul: korábban mindkét nézet beregisztrált a dokumentumnál (AddView), ezért a dokumentum `views` listájában view1 és view2 szerepel. A forgatókönyv lépései:
+
+1. A felhasználó a táblázatnézetben átír egy értéket. A **view1 : TableView** meghívja a dokumentum **SetData** műveletét.
+2. A **doc1 : ExcelDocument** eltárolja az új adatot, majd saját magán meghívja az **UpdateAllViews** műveletet (önhívás a diagramon).
+3. Az UpdateAllViews a lista sorrendjében először a **view1**-en hív **Update**-et. A view1 erre **GetData** hívással lekérdezi a dokumentum aktuális állapotát, és újrarajzolja magát. A módosító nézet is értesítést kap, nem frissíti magát külön úton.
+4. Ezután a **view2 : PieChartView** kap **Update** hívást, és szintén **GetData**-val kérdezi le az adatot.
+5. Az UpdateAllViews és a SetData visszatér, a vezérlés visszakerül a view1 eseménykezelőjéhez.
+
+A nézetek közvetlenül soha nem hívják egymást: minden értesítés a dokumentumon keresztül fut. Az UML-szekvenciadiagram csak objektumokat ábrázol, azt nem tudja kifejezni, hogy a dokumentum a közös View interfészen át hivatkozik a nézetekre, így a függetlenség az osztálydiagramról olvasható le.
+
+## A dokumentum–nézet előnyei és hátrányai
+
+A dokumentum–nézet megkapja a SoC minden előnyét. A dokumentum kódjában csak egy nézetlista van, így a dokumentum független a konkrét nézetosztályoktól, laza a csatolás, és a dokumentum (a modell) újrafelhasználható. Egyszerű mechanizmust kapunk arra, hogy minden nézet konzisztensen mutassa az adatokat. A rendszer könnyen bővíthető új nézetosztállyal: sem a dokumentumot, sem a többi nézetet nem kell hozzá módosítani, csak az új nézetet kell megírni és beregisztrálni.
+
+Hátránya a megnövekedett komplexitás: új absztrakciókat kell megérteni, és egy funkció kódja több osztály között oszlik meg. Ezért csak indokolt esetben használjuk, ha illeszkedik a feladathoz. Gyakorlati veszély még a túl sok értesítés miatti fölösleges újrarajzolás, és hogy a leiratkozott, de életben tartott nézet már nem frissül.
+
+<ExamExample title="A dokumentum–nézet szekvenciadiagramja">
+
+Egy diagramszerkesztőben a táblázatnézet és a kördiagram-nézet ugyanazt a dokumentumot mutatja. A felhasználó a táblázatban 4-ről 8-ra írja át az y értékét. Rajzolja fel és magyarázza el a dokumentum–nézet architektúra szekvenciadiagramját erre az esetre, és adja meg, mely osztály melyik műveletet valósítja meg!
+
+<Reveal title="Megoldás">
+
+Életvonalak: `doc : ExcelDocument`, `table : TableView`, `pie : PieChartView`. Előfeltétel: mindkét nézet AddView hívással beregisztrált.
+
+1. `table → doc: SetData(y = 8)`: a nézet módosítja a dokumentumot.
+2. `doc → doc: UpdateAllViews()`: a dokumentum értesítést indít.
+3. `doc → table: Update()`, majd `table → doc: GetData()`, a válasz x = 3, y = 8, z = 5.
+4. `doc → pie: Update()`, majd `pie → doc: GetData()`, ugyanazzal a válasszal.
+
+Az UpdateAllViews a Document ősosztály művelete (`foreach (View v in views) v.Update()`), a SetData és a GetData az ExcelDocumenté, az Update a közös View interfészé, amelyet a TableView és a PieChartView felüldefiniál. A nézetek egymást nem hívják, és az adatot nem paraméterben kapják, hanem lekérdezik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz-hamis állítások a dokumentum–nézetről">
+
+Melyik állítás igaz a dokumentum–nézet architektúrára?
+
+1. A dokumentumnak van egy listája a beregisztrált nézeteiről.
+2. A nézet módosítja a dokumentumot, majd a saját UpdateAllViews műveletével értesíti a többi nézetet, és paraméterben átadja nekik a megváltozott adatokat.
+3. A nézetnek van hivatkozása a dokumentumára, többek között azért, hogy lekérdezhesse a megjelenítendő adatokat.
+4. A felhasználói interakciókat a Controller osztály fogadja.
+5. Az architektúra az Observer minta koncepcióira épül.
+6. Új nézet bevezetésekor mindenképpen módosítani kell a dokumentumosztályt.
+7. A nézeteknek közös interfésze vagy közös őse van.
+8. Az architektúra több dokumentum egymással való konzisztens tartását támogatja.
+
+<Reveal title="Megoldás">
+
+Igaz: 1, 3, 5, 7. Hamis: 2 (az UpdateAllViews a dokumentum művelete, és a nézetek az Update hatására maguk kérdezik le az adatot), 4 (nincs Controller, az interakciót a nézet kezeli), 6 (a dokumentum csak a közös interfészt ismeri), 8 (egy dokumentum több nézetét tartja konzisztensen; több dokumentum egyidejű megnyitását támogatja, de azokat nem egymáshoz igazítja). Hamis az is, ha valaki a Composite minta alkalmazásának nevezi, vagy azt állítja, hogy egy nézethez tipikusan több dokumentum tartozik.
+
+</Reveal>
+
+</ExamExample>
+
+## Csővezeték: szűrők, csövek, forrás és nyelő
+
+A csővezeték (Pipes and Filters) architekturális minta adatfolyamot feldolgozó rendszereknek ad szerkezetet. Minden feldolgozási lépést egy szűrő (filter) végez el, a szűrőket csővezetékek (pipe) kötik össze, a lánc elején adatforrás, a végén adatnyelő áll. Mivel a szűrők többféleképpen kombinálhatók, ugyanazokból az elemekből több rendszer is összeállítható. Tipikus példa a videofolyam-feldolgozás (kontraszt-, világosság- és színmélység-állítás, átméretezés, formátumváltás, tömörítés) és a banki elektronikus jelentések feldolgozása (adattisztítás, normalizálás és további lépések). A Unix-parancsok `|` jellel összefűzött lánca is ilyen.
+
+<Callout kind="figure" title="Ábra helye: A csővezeték szerkezete">
+
+Négy doboz balról jobbra: Adatforrás → Szűrő1 → Szűrő2 → Adatnyelő, a dobozok között nyilak jelölik a csővezetékeket és az adatfolyam irányát.
+
+</Callout>
+
+A **szűrő** transzformációt hajt végre: bemenete és kimenete is egy-egy csővezeték. Két fajtája van. Az **aktív szűrő** saját vezérléssel, ciklusban várakozik: ha a bemenő csövön adat van, behúzza, feldolgozza, és a kimeneti csőre kitolja. A **passzív szűrő** nem kezdeményez: a bemenetén a szomszéd tolja be az adatot (Write hívással), vagy a kimenetén a szomszéd húzza ki (Read hívással). A **csővezeték** átviszi az adatot, pufferelheti (FIFO sorként), és aktív szűrők között szinkronizálhat: üres puffernél az olvasó, tele puffernél az író várakozik. Az **adatforrás** az adatfolyam kezdete (fájl, hálózat, kamera), az **adatnyelő** a vége (képernyő, fájl, adatbázis).
+
+A forgatókönyveket az különbözteti meg, hogy ki kezdeményezi a következő lépést. Toló (push) esetben a hívás a forrás felől a nyelő felé halad, és az adatot paraméterként viszi. Húzó (pull) esetben a kérés a nyelő felől indul visszafelé, az adat pedig visszatérési értékként halad előre. Az adat tehát mindig a forrástól a nyelő felé áramlik, csak a vezérlés iránya különbözik. A diasor négy forgatókönyvet tárgyal: passzív szűrőkkel az adatforrás által vezérelt és az adatnyelő által vezérelt esetet, aktív szűrőkkel az egy aktív szűrő által vezérelt és az aktív szűrők által vezérelt esetet.
+
+## Adatforrás által vezérelt forgatókönyv (push)
+
+A szűrők passzívak, a vezérlést az adatforrás tartja kézben: amikor adat keletkezik, meghívja az első szűrő Write műveletét. A szűrő feldolgozza az adatot, és a kapott eredménnyel meghívja a következő szűrő Write műveletét, egészen a nyelőig. Minden szűrő toló: csak a következő elemet ismeri.
+
+```csharp
+void Write(Data data)
+{
+    Data processedData = ProcessData(data);
+    nextFilter.Write(processedData);
+}
 ```
 
-<Diagram kind="mermaid" title="7. ábra. Aktív szűrő" description="A duplázó kezdeményez olvasást, majd az eredményt a kimeneti csőbe írja." code={"sequenceDiagram\n  participant I as Bemeneti cső\n  participant F as Duplázó\n  participant O as Kimeneti cső\n  F->>I: tryReadOrWait()\n  I-->>F: 3\n  F->>O: writeOrWait(6)"} />
+<Reveal title="Hogyan ismerjük fel?">
 
-Csővezeték által vezérelt változatban a cső aktív: az előző, passzív szűrőből húz, majd a következő passzív szűrőbe tol. A passzív szűrő reaktív művelete vagy tárolja a bemenetből képzett kimenetet, vagy a kéréskor adja vissza; nincs önálló továbbító ciklusa. A passzív szerep leírja, hogy melyik fél kezdeményez. Egy push-lánc szűrői is reaktívak lehetnek, miközben az egész forgatókönyv a forrás által vezérelt. <SourceLink id="sztech-t2">[T2]</SourceLink> <SourceLink id="sztech-b11">[B11]</SourceLink>
+A szűrőnek Write(data) bemeneti művelete van, és a végén továbbhív a `nextFilter.Write`-ra. Nincs ciklus és nincs visszatérési érték: a feldolgozást a beérkező hívás indítja. Ez az **adatforrás által vezérelt** forgatókönyv.
 
-```pseudocode
-while previous.canRead():
-    next.write(previous.read())
+</Reveal>
+
+<Callout kind="figure" title="Ábra helye: Adatforrás által vezérelt forgatókönyv szekvenciadiagramja">
+
+Életvonalak: Adatforrás (toló), Szűrő1 (toló), Szűrő2 (toló), Adatnyelő. Write(data) az adatforrástól Szűrő1-hez, ott f1 önhívás, Write(data) Szűrő2-höz, f2 önhívás, Write(data) a nyelőhöz, majd a visszatérések fordított sorrendben.
+
+</Callout>
+
+A szekvenciadiagramon a hívások egymásba ágyazódnak. Az adatforrás Write(data) hívására Szűrő1 elvégzi az f1 feldolgozást (a diagramon f1 és f2 jelöli a ProcessData-t), majd Write(data)-val továbbhív Szűrő2-re. Szűrő2 elvégzi az f2-t, és Write(data)-val átadja az eredményt a nyelőnek. A visszatérések ezután fordított sorrendben futnak vissza a nyelőtől a forrásig, a forrás csak ekkor küldheti a következő elemet. Az egész lánc egyetlen szálon, a forrás szálán fut.
+
+## Adatnyelő által vezérelt forgatókönyv (pull)
+
+A szűrők itt is passzívak, de a vezérlést az adatnyelő tartja kézben: amikor adatra van szüksége, meghívja az utolsó szűrő Read műveletét. A szűrő a saját bemenetéhez Read hívással kér adatot az előző elemtől, feldolgozza, és visszatérési értékként adja tovább. Minden szűrő húzó: csak az előző elemet ismeri.
+
+```csharp
+Data Read()
+{
+    Data data = prevFilter.Read();
+    Data processedData = ProcessData(data);
+    return processedData;
+}
 ```
 
-<Diagram kind="mermaid" title="8. ábra. Aktív cső, passzív szűrők" description="Ugyanaz az aktív cső kéri a 6-ot az előző szűrőtől, majd átadja a következőnek." code={"sequenceDiagram\n  participant A as Előző szűrő\n  participant P as Aktív cső\n  participant B as Következő szűrő\n  P->>A: read()\n  A-->>P: 6\n  P->>B: write(6)"} />
+<Reveal title="Hogyan ismerjük fel?">
 
-## Megoldott példa. Szűrés, transzformáció és áteresztés
+A szűrőnek Read() művelete van visszatérési értékkel, és az elején a `prevFilter.Read()` hívással húzza be az adatot. Ciklus itt sincs. Ez az **adatnyelő által vezérelt** forgatókönyv.
 
-<Block id="sztech-architekturak-bekezdes-05">
+</Reveal>
 
-A forrás [3, 4, 6], az első szűrő csak a páros értékeket engedi át, a második 5-öt ad hozzá. Az első köztes adatfolyam [4, 6], a végeredmény [9, 11]. Pull esetén a nyelő első kérésére a párosszűrő eldobja a 3-at, elfogadja a 4-et. A második kérésre elfogadja a 6-ot, a harmadikra végejelzést kap. A szűrést felcserélve a hozzáadással az új köztes sor [8, 9, 11], a végeredmény [8]. A típuskompatibilitás engedi a felcserélést, a feladat eredménye viszont megváltozik.
+<Callout kind="figure" title="Ábra helye: Adatnyelő által vezérelt forgatókönyv szekvenciadiagramja">
 
-</Block>
+Életvonalak: Adatforrás, Szűrő1 (húzó), Szűrő2 (húzó), Adatnyelő (húzó). Read a nyelőtől Szűrő2-höz, onnan Szűrő1-hez, onnan a forráshoz; a data visszatérés a forrástól Szűrő1-hez, f1, data Szűrő2-höz, f2, data a nyelőhöz.
 
-<Block id="sztech-architekturak-bekezdes-06">
+</Callout>
 
-Az egyenletes, egy elem be és egy elem ki esetben legyen a három, külön futó fokozat ideje 2, 5 és 3 ms, a csőköltség pedig zérus. Az első elem ideális késleltetése 2 + 5 + 3 = 10 ms. Telített csővezetékben a leglassabb fokozat miatt 5 ms-onként jöhet ki új elem, tehát a becsült <Term name="Áteresztés">áteresztés</Term> 200 elem/s. Négy elem ideje 10 + 3 × 5 = 25 ms. Ez az egyszerű számítás átfedhető fokozatokat feltételez. Szűrés, korlátos puffer, várható hibák és adatátadási költségek módosítják az eredményt.
+A szekvenciadiagramon a kérések jobbról balra, a nyelőtől a forrás felé haladnak: a nyelő Read hívása Szűrő2-ben újabb Read-et indít Szűrő1 felé, az pedig a forrás felé. Az adat ezután visszatérési értékként balról jobbra jön vissza: a forrás visszaadja az adatot Szűrő1-nek, az elvégzi az f1-et és visszaadja Szűrő2-nek, amely elvégzi az f2-t és visszaadja a nyelőnek. Egy szűrő egy kimeneti elemhez több bemeneti elemet is behúzhat, például egy kiválogató szűrő addig olvas, amíg megfelelő elemet nem talál.
 
-</Block>
+### Húzó lánc C# iterátorokkal
+
+C#-ban a húzó lánc természetes formája az iterátor. A `yield return`-ös metódus addig nem fut, amíg a fogyasztó (itt a `string.Join`) a következő elemet nem kéri. A fogyasztó a nyelő, az `Even` és az `AddFive` két húzó szűrő, a tömb az adatforrás.
+
+```csharp
+var source = new[] { 3, 4, 6 };
+Console.WriteLine(string.Join(", ", AddFive(Even(source))));
+Console.WriteLine(string.Join(", ", Even(AddFive(source))));
+
+static IEnumerable<int> Even(IEnumerable<int> input)
+{
+    foreach (int value in input)
+        if (value % 2 == 0) yield return value;
+}
+
+static IEnumerable<int> AddFive(IEnumerable<int> input)
+{
+    foreach (int value in input) yield return value + 5;
+}
+```
+
+<Reveal title="Kimenet és magyarázat">
+
+```text
+9, 11
+8
+```
+
+Az első láncban a párosszűrő az első kérésre két forráselemet vizsgál meg (a 3 kiesik, a 4 átmegy), a köztes folyam 4, 6, a végeredmény 9, 11. A második láncban előbb mindenhez 5-öt adunk (8, 9, 11), és csak a 8 páros. A szűrők típusa megengedi a cserét, de az eredmény megváltozik, tehát a sorrend a feladat része. Az iterátorok mind ugyanazon a szálon futnak.
+
+</Reveal>
+
+## Aktív szűrő által vezérelt forgatókönyv
+
+Ha a láncban egy aktív szűrő van, a forrás és a nyelő passzív, és a vezérlést ez az egy szűrő tartja kézben. Saját ciklusában, saját szálon húzza a forrásból az adatot (Read), feldolgozza, és a nyelőbe tolja (Write). Ez vegyes push–pull működés: a szűrő a bemenetén húzó, a kimenetén toló. A szűrő a diasor szerinti Run metódusban dolgozik: addig olvas, amíg van adat, és minden elemet feldolgozva továbbír.
+
+```csharp
+void Run()
+{
+    Data data;
+    while ((data = inputPipe.Read()) != null)
+    {
+        Data processedData = ProcessData(data);
+        outputPipe.Write(processedData);
+    }
+}
+```
+
+<Reveal title="Hogyan ismerjük fel?">
+
+A szűrőnek saját Run metódusa és benne ciklusa van, a ciklusban a bemenetről olvas és a kimenetre ír. Ezt a szűrő maga indítja, nem egy szomszéd hívása. Ez az **aktív szűrő által vezérelt** forgatókönyv. A diasor pszeudokódja `while (data = inputPipe.Read())` formában írja a ciklusfeltételt, itt a `null` jelzi az adatfolyam végét.
+
+</Reveal>
+
+<Callout kind="figure" title="Ábra helye: Egy aktív szűrő által vezérelt forgatókönyv szekvenciadiagramja">
+
+Életvonalak: Adatforrás (passzív), Szűrő (aktív, saját szálon), Adatnyelő (passzív). Ismétlődő ciklus: a szűrő Read-et hív a forráson, a forrás data-val tér vissza, a szűrő f önhívást végez, majd Write(data)-t hív a nyelőn.
+
+</Callout>
+
+Ha a szűrő a passzív forrásból és nyelőbe közvetlenül olvas és ír, a lánc összes hívását a szűrő ciklusa indítja: a tőle balra levő passzív elemektől Read hívással kér adatot, a tőle jobbra levőknek Write hívással adja tovább. A diasor megjegyzi, hogy további forgatókönyvek is léteznek. Ilyen például, ha maga a cső aktív: az előző passzív szűrőből húz, és a következő passzív szűrőbe tol.
+
+## Több aktív szűrő pufferelő csővezetékkel
+
+Ha több aktív szűrő van, mindegyik párhuzamosan, saját szálon fut, és a bemenetén megjelenő adatra várakozik. A szomszédos aktív szűrők között pufferelő csővezeték áll, amely FIFO sorként tárolja az elemeket és szinkronizálja a szálakat. Az adat kitolása nem blokkol, csak ha a kimeneti cső megtelt; az olvasás pedig addig vár, amíg a bemeneti csőbe adat érkezik. Minden szűrő ugyanazt a Run ciklust futtatja, mint az előző forgatókönyvben, csak a bemenete és a kimenete egy-egy puffer.
+
+<Callout kind="figure" title="Ábra helye: Több aktív szűrő szekvenciadiagramja">
+
+Két szál sávja. Az 1. szálon Szűrő1 Read-del húz az adatforrásból, f1, majd Write(data) a pufferelő csővezetékbe, és ezt ismétli. A 2. szálon Szűrő2 Read-del olvas a pufferből, f2, majd Write(data)-val ír az adatnyelőbe.
+
+</Callout>
+
+A diasor szekvenciadiagramján az első szál Szűrő1 ciklusát mutatja: Read-del húz egy elemet az adatforrásból, elvégzi az f1-et, és Write(data)-val a pufferelő csőbe írja; ezután azonnal a következő elemmel folytatja. A második szálon Szűrő2 a saját ütemében Read-del kiveszi az elemet a pufferből, elvégzi az f2-t, és Write(data)-val átadja a nyelőnek. A két szál csak a pufferen keresztül találkozik: Szűrő1 már a következő elemet dolgozza fel, miközben Szűrő2 az előzőt. Ebből jön a párhuzamos feldolgozás lehetősége.
+
+### Ütemezés és áteresztés
+
+Ha minden fokozat egy elemből egy elemet állít elő, és a csövek átadási költsége elhanyagolható, telített állapotban a leglassabb fokozat szabja meg az áteresztést. Legyen a három aktív fokozat (ellenőrzés, átalakítás, kiírás) ideje 2, 5 és 3 ms. Az első elem késleltetése 2 + 5 + 3 = 10 ms, utána 5 ms-onként jön ki új elem, ami 200 elem/s áteresztés. $k$ fokozat és $n$ elem esetén:
 
 $$
 T(n)=\sum_{i=1}^{k}t_i+(n-1)\max_{1\le i\le k}t_i,\quad n\ge 1
 $$
 
-<Block id="sztech-architekturak-bekezdes-07">
+Négy elemre 10 + 3 · 5 = 25 ms, szemben a soros 4 · 10 = 40 ms-mal. Egy fokozat akkor indulhat, ha az elem az előző fokozatból megérkezett, és a fokozat az előző elemmel már végzett:
 
-Az ütemezésben egy fokozat csak akkor indulhat, ha a rekord készen áll, és az előző rekord elhagyta az adott fokozatot. Az eredeti feladat teljes megoldása:
-
-</Block>
-
-| Rekord | Ellenőrzés | Átalakítás | Kiírás | Kimenet |
+| Elem | Ellenőrzés | Átalakítás | Kiírás | Kimenet |
 | --- | --- | --- | --- | --- |
 | 1. | 0–2 ms | 2–7 ms | 7–10 ms | 10 ms |
 | 2. | 2–4 ms | 7–12 ms | 12–15 ms | 15 ms |
 | 3. | 4–6 ms | 12–17 ms | 17–20 ms | 20 ms |
 | 4. | 6–8 ms | 17–22 ms | 22–25 ms | 25 ms |
 
-<Block id="sztech-architekturak-bekezdes-08">
-
-A második rekord ellenőrzése már 4 ms-nál elkészül, de az átalakító csak 7 ms-nál szabadul fel. Ha az átalakítást 2 ms-ra gyorsítjuk, az első rekord 7 ms-nál elkészül, majd a 3 ms-os kiírás szabja meg a 10, 13 és 16 ms-os további kimeneteket. A négy rekord soros ideje az eredeti változatban 40 ms, a gyorsítottban 28 ms.
-
-</Block>
-
-<Callout kind="theorem" title="Mi szabja meg a telített csővezeték ritmusát?">
-
-Az <Term name="Áteresztés" variant="highlight">áteresztést</Term> a példában a leglassabb fokozat korlátozza. Ha a három párhuzamosan működni képes fokozat ideje $t_1,t_2,t_3$, akkor ideális, telített állapotban a kimenetek közti idő $\max(t_1,t_2,t_3)$. A laborban gyorsítsd az átalakítást, és figyeld meg, melyik másik fokozat lesz a szűk keresztmetszet.
-
-</Callout>
+A második elem ellenőrzése 4 ms-nál kész, de az átalakító csak 7 ms-nál szabadul fel; addig az elem a pufferben vár. Ha az átalakítást 2 ms-ra gyorsítjuk, a 3 ms-os kiírás lesz a szűk keresztmetszet, és a kimenetek 7, 10, 13 és 16 ms-nál jönnek. A laborban a fokozatok idejét állítva megfigyelheted, hogyan vándorol a szűk keresztmetszet.
 
 <PipelineTimingLab client:visible />
 
-## Futtatható C#-minta. Ugyanaz a transzformáció pull sorrendben
+## A forgatókönyvek összevetése
+
+| Forgatókönyv | Ki kezdeményez? | A szűrő művelete | Szálak |
+| --- | --- | --- | --- |
+| Adatforrás által vezérelt | az adatforrás | `Write(data)`, továbbhív `nextFilter.Write`-ra | egy szál |
+| Adatnyelő által vezérelt | az adatnyelő | `Read()`, behív `prevFilter.Read`-re, visszatér az eredménnyel | egy szál |
+| Egy aktív szűrő által vezérelt | az aktív szűrő | `Run()`, ciklusban Read a bemenetről és Write a kimenetre | a szűrő szála |
+| Aktív szűrők által vezérelt | minden szűrő a saját ciklusában | `Run()`, pufferelő csövek között | szűrőnként egy szál |
+
+A vizsgafeladatokban a kódból kell felismerni a forgatókönyvet. A döntő jel: van-e saját ciklus, és a szűrő a következő elemet hívja (Write) vagy az előzőt (Read). A „passzív szűrő által vezérelt” nem forgatókönyv, hiszen passzív elem nem vezérel.
+
+<ExamExample title="Melyik forgatókönyv? Pull pszeudokód írása">
+
+a) Melyik forgatókönyvnek felel meg az alábbi szűrő-pszeudokód: adatforrás, aktív szűrő, passzív szűrő, adatnyelő vagy csővezeték által vezérelt?
 
 ```csharp
-using System;
-using System.Collections.Generic;
-
-static class Program
+void Write(Data data)
 {
-    static IEnumerable<int> Even(IEnumerable<int> input)
-    {
-        foreach (int value in input)
-            if (value % 2 == 0) yield return value;
-    }
-
-    static IEnumerable<int> AddFive(IEnumerable<int> input)
-    {
-        foreach (int value in input) yield return value + 5;
-    }
-
-    static void Main()
-    {
-        var source = new[] { 3, 4, 6 };
-        Console.WriteLine(string.Join(", ", AddFive(Even(source))));
-        Console.WriteLine(string.Join(", ", Even(AddFive(source))));
-    }
+    Data processedData = ProcessData(data);
+    nextFilter.Write(processedData);
 }
 ```
 
-<Block id="sztech-architekturak-bekezdes-09">
+b) Írja meg pszeudokóddal az adatnyelő által vezérelt forgatókönyv szűrőjét, és vázolja a két szűrőből álló lánc hívási sorrendjét!
 
-A string.Join bejárása kéri az értékeket. Az első sor 9, 11. A második sor 8. A yield miatt az adatok előállítása kérésenként folytatódik. Például az első kimenetért az Even két forráselemet vizsgál meg, mert 3 kiesik, 4 átmegy. Az iterátorok itt ugyanazon a szálon futnak.
+<Reveal title="Megoldás">
 
-</Block>
+a) **Adatforrás által vezérelt**: a szűrő passzív, a Write hívás érkezik hozzá, ő pedig továbbtolja az eredményt a következő szűrőnek.
 
-<Block id="sztech-architekturak-bekezdes-10">
+b) A szűrő:
 
-**Gyakori hiba.** Push és pull esetében is a forrástól a nyelőig haladnak az adatok. A hívás kezdeményezőjét kövesd. Azonos típusú szűrők sorrendje számíthat.
+```csharp
+Data Read()
+{
+    Data data = prevFilter.Read();
+    return ProcessData(data);
+}
+```
 
-</Block>
+Sorrend: `Nyelő → Szűrő2.Read()`, `Szűrő2 → Szűrő1.Read()`, `Szűrő1 → Forrás.Read()`; a forrás adatot ad vissza, Szűrő1 elvégzi az f1-et és visszaadja, Szűrő2 elvégzi az f2-t és visszaadja a nyelőnek. A kérés a nyelőtől a forrás felé, az adat a forrástól a nyelő felé halad. Ha a kód `while` ciklusban olvas a bemeneti csőből és ír a kimenetibe (Run), az aktív szűrő által vezérelt eset.
+
+</Reveal>
+
+</ExamExample>
+
+## A csővezeték előnyei és nehézségei
+
+A csővezeték legfőbb előnye a rugalmasság: a szűrők tetszőlegesen kombinálhatók, egyenként lecserélhetők és újrafelhasználhatók, mert mindegyik csak a bemenetét és a kimenetét ismeri. Aktív szűrők esetén lehetővé teszi a párhuzamos feldolgozást. Meglevő szűrőkből gyorsan készíthető prototípus (például Unix alatt sed és awk segítségével), és később csak a teljesítménykritikus szűrőket kell hatékonyabbra cserélni. Lehetőség van közbülső fájlok használatára is, de ez nem kötelező.
+
+A nehézségek közül az első a hibakezelés: ha egy szűrő hibázik, el kell dönteni, mi történjen, és honnan folytassuk a feldolgozást. Ehhez rögzíteni kell, hol nyugtázzuk az elemeket, honnan induljon az ismétlés, és hogyan kezeljük a kétszer előállított kimenetet. A második az adattranszformációs többletköltség: ha a csövek közös formátumot követelnek, minden szűrőnek oda-vissza kell konvertálnia. A Unix pipe szöveges folyamot visz, ezért a lebegőpontos számokat minden csövön ASCII-re és vissza kell alakítani, mert a sortörés darabolja az adatfolyamot.
 
 <Summary>
 
-Document–View esetén közös dokumentumállapotból több nézet frissül. A csővezeték egymásra kapcsolható szűrőkre bont egy adatfolyam-feldolgozást. A forgatókönyvet azonosítja, hogy a forrás, a nyelő, a szűrő vagy a cső kezdeményezi a következő műveletet.
+- Az architektúra a rendszer alapvető elemeire bontása és ezek kapcsolatának meghatározása; többnyire bevált architekturális mintából indulunk, a háttérben a felelősségi körök szétválasztásának (SoC) elvével.
+- A dokumentum–nézetben a dokumentum tárolja az adatot és egy közös View interfészen át a nézetek listáját; a módosító művelet (SetData) után az UpdateAllViews minden nézeten Update-et hív, a nézetek GetData-val kérdeznek vissza. Ez az Observer minta alkalmazása, a nézet egyben az MVC View-ja és Controllere.
+- A csővezetékben szűrők végzik a transzformációt, csövek kötik össze őket az adatforrás és az adatnyelő között; a passzív szűrőt a szomszédja hívja, az aktív saját ciklusban fut.
+- Négy forgatókönyv: adatforrás által vezérelt (Write, push), adatnyelő által vezérelt (Read, pull), egy aktív szűrő által vezérelt (Run ciklus) és több aktív szűrő pufferelő csövekkel, párhuzamos szálakon.
+- Mindkét minta laza csatolást és bővíthetőséget ad komplexitás árán; a csővezeték gyenge pontja a hibakezelés és az adatkonverzió többletköltsége.
 
 </Summary>
 
-## Dokumentum–nézet. A függés iránya és a frissítés helye
+## Fejezetvégi önellenőrzés
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+<ExamExample title="Igaz-hamis állítások a csővezetékről">
 
-<Term name="Dokumentum–nézet" variant="highlight">Dokumentum–nézet</Term>. Kövesd külön a módosítás kérését és az állapotváltozás értesítését. Ellenőrizd, hogy több nézetből ugyanazt a dokumentumot látjuk-e.
+Melyik állítás igaz a csővezeték (Pipes and Filters) architektúrára?
 
-</Callout>
-
-A Document egy dokumentumpéldány adatait és az adatokra érvényes műveleteket kezeli. A View közös szerződést mutat az Update híváshoz. A konkrét nézet tarthat Document-referenciát, hogy az értesítéskor adatot kérjen. A dokumentum a regisztrált objektumokat a View szerződésen át kezeli. Egy új grafikon bevezetésekor elegendő az új nézetet megvalósítani és regisztrálni. A táblázat, a grafikon és más nézet így egyazon dokumentum külön vetülete lehet. <SourceLink id="sztech-c4">[C4, 11–22. o.]</SourceLink>
-
-<ExamExample title="Két nézet frissítése">
-
-A táblázat és a diagram ugyanazt a mérési naplót figyeli. A táblázat 12-t 15-re módosít. Sorold fel, ki hív kit, és hol olvasható az új érték. Mi történik, ha a diagram előtte leiratkozik?
+1. Aktív szűrők esetében az adatok feldolgozása tipikusan egy ciklusban történik.
+2. Az architektúra előnye (aktív szűrők esetén), hogy támogatja a párhuzamos adatfeldolgozást.
+3. Az architektúra előnye, hogy a szűrők rugalmasan kombinálhatók és lecserélhetők.
+4. Adatnyelő által vezérelt esetben a szűrő egy ciklusban dolgozza fel a bemenetére érkező adatokat.
+5. Push esetben az adat a nyelőtől a forrás felé halad.
 
 <Reveal title="Megoldás">
 
-A táblázat a dokumentum módosító metódusát hívja. A dokumentum ellenőrzi és tárolja a 15-öt, utána értesíti az aktuális nézeteket. Mindkét regisztrált nézet lekéri a 15-öt. Leiratkozott diagramnál az állapot ugyanúgy megváltozik 15-re, csak a diagram nem kap frissítési értesítést. Az elengedett nézet eltávolítása a feliratkozói életciklus része.
+Igaz: 1, 2, 3. Hamis: 4 (a nyelő által vezérelt szűrő passzív, Read hívásonként egy kimenetet állít elő, ciklusa nincs) és 5 (az adat minden forgatókönyvben a forrástól a nyelő felé halad; pull esetben csak a kérés megy visszafelé).
 
 </Reveal>
 
 </ExamExample>
 
-## Aktív és passzív szűrők felismerése üzenetekből
+<ExamExample title="Két aktív szűrő és egyhelyes puffer">
 
-Push esetben a forrás indít Write hívást. Pull esetben a nyelő indít Read hívást. Egy aktív szűrő saját ciklusa húzza a bemeneti elemet és továbbtolja a kimenetet. Több aktív szűrő saját tempóban dolgozik, a köztes FIFO pedig átveszi az ideiglenes sebességkülönbséget. A négy forgatókönyvet a kezdeményező és az adatok haladási iránya alapján azonosítsd. <SourceLink id="sztech-c4">[C4, 23–38. o.]</SourceLink>
-
-<Diagram kind="mermaid" title="4A. ábra. A kezdeményező hívás és az adat útja egy kétszerező szűrőn. Saját ábra." description="Push esetben a forrás a 3-at, a szűrő a 6-ot küldi tovább Write-tal. Pull esetben a nyelő indít Read hívást, a szűrő visszaolvas a forrástól. A 3 és a 6 a forrástól a nyelő felé halad. Az aktív szűrő maga olvas az első FIFO-ból és ír a másodikba." code={"sequenceDiagram\n  participant F as Forrás\n  participant A as FIFO A\n  participant S as Szűrő\n  participant B as FIFO B\n  participant N as Nyelő\n  alt Push\n    F->>S: Write(3)\n    S->>N: Write(6)\n  else Pull\n    N->>S: Read()\n    S->>F: Read()\n    F-->>S: 3\n    S-->>N: 6\n  else Aktív szűrő\n    F->>A: Bemenet: 3\n    S->>A: Read()\n    A-->>S: 3\n    S->>B: Write(6)\n  end"} />
-
-<ExamExample title="Két aktív szűrő és egyhelyes FIFO">
-
-F1 kettővel szoroz, F2 hozzáad 1-et. A bemenet 2, 4, 6. Mennyi a kimenet? A két aktív szűrő között egyhelyes FIFO van. Mi történik, ha F2 még foglalt, F1 pedig már kiírta a 4-et és elkészítette a 8-at?
+Két aktív szűrő között egyhelyes pufferelő cső van. F1 kettővel szoroz, F2 egyet ad hozzá, a bemenet 2, 4, 6. Mi a kimenet? Mi történik, ha F1 már beírta a 4-et a csőbe és elkészítette a 8-at, de F2 még az előző elemmel foglalt? Melyik forgatókönyvről van szó?
 
 <Reveal title="Megoldás">
 
-F1 kimenete 4, 8, 12. F2 kimenete 5, 9, 13. Az egyhelyes csőben a 4 foglalja a helyet. F1 a 8 továbbadásánál vár, amíg F2 kiolvassa a 4-et. Ez a puffer által érvényesített visszanyomás. FIFO és egyenkénti feldolgozás mellett a várakozás a sorrendet nem módosítja.
+F1 kimenete 4, 8, 12, F2 kimenete 5, 9, 13. Az egyhelyes csőben a 4 foglalja a helyet, ezért F1 a 8 beírásakor blokkol, amíg F2 ki nem olvassa a 4-et; a tele puffer így lassítja a gyorsabb termelőt. A FIFO-sorrend miatt a várakozás a kimenet sorrendjét nem változtatja meg. Ez az aktív szűrők által vezérelt forgatókönyv, két szállal.
 
 </Reveal>
 
 </ExamExample>
 
-<ExamExample title="Hiba és ismétlés a csővezetékben">
+<ExamExample title="Új nézet a dokumentumhoz">
 
-Az alsó szűrő a feldolgozás közben hibázik. Melyik három dolgot rögzítenéd, hogy egy újrapróbálkozás működése meghatározott legyen?
-
-<Reveal title="Megoldás">
-
-Rögzítsd, hol nyugtázzuk a feldolgozást, honnan induljon az ismétlés, és hogyan kezeljük az esetleges ismételt kimenetet. Egy rekordazonosító és idempotens nyelő segíthet, hogy ugyanaz a rekord másodszor se hozzon létre új eredményt. Befejezéskor külön jelzés adható, hogy a nyelő megkülönböztesse az átmenetileg üres csövet a teljesen lezárt folyamtól.
-
-</Reveal>
-
-</ExamExample>
-
-**Önellenőrzés.** Melyik forgatókönyvben hajtja egyetlen saját `Run` ciklus a passzív forrás és nyelő közti feldolgozást? Mire utal két ciklus közti puffer?
-
-<Reveal title="Az önellenőrzés megoldása">
-
-Ha a forrás és a nyelő passzív, de a középső szűrő Run ciklusban olvas és ír, az egy aktív szűrős forgatókönyv. Két saját ciklus és a köztük lévő puffer több aktív szűrőre utal.
-
-</Reveal>
-
-## Önellenőrzés megoldással
-
-<Block id="sztech-architekturak-bekezdes-11">
-
-Egy szűrő ciklusában blokkoló Read hívással vesz ki adatot a bemeneti csőből, majd Write hívással a kimeneti csőbe ír. Mi a forgatókönyv? Aktív szűrő által vezérelt. Ha az ötösével bővülő sorból csak páratlan értéket kérnél a megoldott példában, a [8, 9, 11] köztes sorból [9, 11] maradna. Ez egy másik szűrőfeltétel, ezért külön fel kell tüntetni.
-
-</Block>
-
-<ExamExample title="Írásbeli gyakorlókérdés">
-
-Ki kezdeményezi a kimenet előállítását nyelő által vezérelt csővezetékben?
+Egy meglévő dokumentum–nézet alkalmazásban táblázat- és kördiagram-nézet van. Oszlopdiagram-nézetet kell bevezetni. Mely osztályokat kell módosítani vagy létrehozni, és mi a regisztráció szerepe? Mi történne, ha a nézetek közvetlenül hívnák egymást?
 
 <Reveal title="Megoldás">
 
-A nyelő olvasási kérése halad a forrás felé. Pull esetén a kérés visszafelé indul, az adat továbbra is előrefelé áramlik.
+Csak egy új ColumnChartView osztályt kell írni, amely megvalósítja a View interfészt (Update), és hivatkozik a dokumentumra. Létrehozáskor AddView hívással be kell regisztrálni a dokumentumnál, ettől kezdve az UpdateAllViews neki is küld Update-et, és a GetData-val olvassa az adatot. A dokumentumot és a meglévő nézeteket nem kell módosítani. Közvetlen hívásoknál a táblázatnak és a kördiagramnak is ismernie kellene az új osztályt, vagyis minden meglévő nézetet módosítani kellene, és az adat sem lenne a megjelenítéstől függetlenül újrafelhasználható.
 
 </Reveal>
 
@@ -261,11 +449,10 @@ A nyelő olvasási kérése halad a forrás felé. Pull esetén a kérés vissza
 
 ## A fejezet forrásai
 
+- <SourceLink id="sztech-ea45" />
 - <SourceLink id="sztech-c4" />
-- <SourceLink id="sztech-b13" />
-- <SourceLink id="sztech-b4" />
-- <SourceLink id="sztech-b11" />
-- <SourceLink id="sztech-b7" />
+- <SourceLink id="sztech-ea6" />
+- <SourceLink id="sztech-x1" />
 - <SourceLink id="sztech-m9" />
 - <SourceLink id="sztech-t2" />
 

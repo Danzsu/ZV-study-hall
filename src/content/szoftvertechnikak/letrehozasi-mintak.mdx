@@ -1,0 +1,566 @@
+---
+title: "Létrehozási minták"
+n: "08"
+order: 8
+minutes: 35
+objectives: ["Ismertesd az Abstract Factory, a Factory Method és a Singleton mintát szándékkal, osztálydiagrammal, C#-kóddal és következményekkel, és válaszd ki, melyik illik egy létrehozási problémára."]
+---
+
+## Mit oldanak meg a létrehozási minták?
+
+A `new KonkrétOsztály()` hívás a legszorosabb függőség, amit egy kódrészlet egy osztályhoz kialakíthat: a hívó nemcsak az interfészt, hanem a pontos típust és a konstruktor paramétereit is ismeri. Ha ilyen hívások szétszórva ülnek a programban, egy új változat bevezetésekor mindegyiket meg kell keresni és át kell írni. A létrehozási minták ezt a döntést zárják egy helyre: elrejtik, hogy pontosan melyik osztály példányosodik, ki dönt róla, mikor és hány példányban jön létre az objektum.
+
+A három vizsgaminta három különböző kérdésre felel. Az **Abstract Factory** egy külön gyárobjektumra bízza egy egész, egymáshoz illő termékcsalád létrehozását, így a családot a gyár cseréjével lehet cserélni. Objektumszintű minta, kompozícióra épül. A **Factory Method** egy felüldefiniálható metódusra bízza egyetlen termék létrehozását, és a leszármazott osztály dönti el, mi készül. Osztályszintű minta, öröklésre épül. A **Singleton** azt szabályozza, hogy egy osztályból csak egy példány létezhessen, és azt mindenki ugyanott érje el. A GoF-katalógus további két létrehozási mintája a Builder (összetett objektum lépésenkénti felépítése) és a Prototype (új objektum egy mintapéldány klónozásával).
+
+## Abstract Factory (Elvont gyár)
+
+### Szándék és motiváció
+
+Az Abstract Factory interfészt ad egymással összefüggő vagy egymásra épülő objektumok családjának létrehozására anélkül, hogy a konkrét osztályaikat meg kellene nevezni. A kliens csak az absztrakt gyárat és az absztrakt termékeket ismeri, a konkrét családot az dönti el, melyik gyárobjektumot kapta meg.
+
+A klasszikus példa egy ablakos felhasználói felület, amely több megjelenést (look-and-feel) támogat, régebben Motifot és Presentation Managert, ma mondjuk Windows- és macOS-stílust. Minden vezérlőelemből (ablak, görgetősáv, nyomógomb) minden megjelenéshez külön változat készül. Ha az alkalmazás kódjában szétszórva `new MotifWindow()` és `new MotifScrollBar()` hívások állnak, a megjelenés cseréjekor mindet át kell írni, és könnyen előfordulhat, hogy egy Motif-görgetősáv kerül egy Presentation Manager-ablakba. A megoldás az, hogy se a vezérlők létrehozását, se a használatukat ne drótozzuk bele az alkalmazásba. A létrehozást zárjuk egy gyárobjektumba, a vezérlőkre pedig csak absztrakt interfészen át hivatkozzunk.
+
+<Callout kind="figure" title="Ábra helye: A WidgetFactory példa osztálydiagramja">
+
+Az absztrakt `WidgetFactory` (`CreateScrollBar()`, `CreateWindow()`) leszármazottja a `MotifWidgetFactory` és a `PMWidgetFactory`. Mindkettő a saját `Window`- és `ScrollBar`-változatát hozza létre, a `Client` csak az absztrakt gyárat és az absztrakt termékeket ismeri.
+
+</Callout>
+
+A diák gyakorlati példája egy adatbázis-kezelőtől független adatelérési réteg. Az `IConnection` és az `ICommand` interfésznek van SQL Serveres, Oracle-ös és OleDb-s megvalósítása, és egy kapcsolathoz mindig ugyanannak a szolgáltatónak a parancsa kell. Egy `IDbFactory` interfész `CreateConnection()` és `CreateCommand()` művelettel, szolgáltatónként egy konkrét gyárral, pontosan ezt biztosítja. A .NET ezt beépítve is támogatja.
+
+Hétköznapi analógia egy tematikus estét tartó étterem konyhája. A pincér csak annyit mond, hogy „egy előételt, egy főételt és egy desszertet kérek”, és ha olasz est van, mindhárom fogás az olasz konyhából érkezik, japán estén mindhárom a japánból. A vendég sosem kap olasz előételt japán desszerttel, és a pincérnek nem kell ismernie a recepteket: a konyha (a gyár) garantálja, hogy a fogások egy családba tartoznak.
+
+### Szerkezet és együttműködés
+
+<Callout kind="figure" title="Ábra helye: Az Abstract Factory általános szerkezete">
+
+Az `AbstractFactory` `CreateProductA()` és `CreateProductB()` műveletét a `ConcreteFactory1` és a `ConcreteFactory2` valósítja meg. Az `AbstractProductA` és az `AbstractProductB` leszármazottai a `ProductA1`, `ProductA2`, `ProductB1` és `ProductB2`. A konkrét gyárakból „Create” függőség mutat a saját családjuk termékeire, a `Client` az absztrakt gyárra és az absztrakt termékekre hivatkozik.
+
+</Callout>
+
+A minta résztvevői:
+
+- **AbstractFactory**: interfész (vagy absztrakt osztály), amely a család minden termékéhez deklarál egy létrehozó műveletet. A diák példájában ez a `WidgetFactory`.
+- **ConcreteFactory**: megvalósítja a létrehozó műveleteket, és egy konkrét család termékeit adja vissza (`MotifWidgetFactory`, `PMWidgetFactory`).
+- **AbstractProduct**: egy termékfajta interfésze (`Window`, `ScrollBar`).
+- **ConcreteProduct** (ConcreteProductA1, A2…): a termék egy konkrét családhoz tartozó megvalósítása, amelyet a megfelelő konkrét gyár hoz létre (`MotifWindow`, `PMScrollBar`).
+- **Client**: csak az AbstractFactory és az AbstractProduct interfészeket használja.
+
+Futás közben általában egyetlen konkrét gyárpéldány létezik, amelyet az alkalmazás az indításkor, a konfiguráció vagy a környezet alapján hoz létre, és amellyel a klienst felkonfigurálja. A kliens a gyár egy műveletét hívja, a gyár létrehozza a családjához tartozó konkrét terméket, és absztrakt típusként adja vissza. A kliens kódjában konkrét gyár vagy termékosztály legfeljebb ezen a felkonfiguráló ponton szerepel, máshol sehol. Egy másik családhoz egy másik konkrét gyár kell.
+
+### Példa C#-ban
+
+Egy képfeltöltő szolgáltatás felhőben tárolja a képeket, és egy üzenetsorba jelzést küld a bélyegkép elkészítéséről. A tárhely és az üzenetsor mindig ugyanannak a felhőszolgáltatónak a terméke kell legyen, mert a hitelesítés és a hálózat szolgáltatónként közös. A két termékfajta az `IBlobStore` és az `IMessageQueue`, az absztrakt gyár az `ICloudFactory`.
+
+Szolgáltatónként egy konkrét gyár készül. Az `AzureFactory` csak Azure-os, az `AwsFactory` csak AWS-es termékeket ad, a visszatérési típus mégis az absztrakt termék.
+
+```csharp
+interface IBlobStore { void Upload(string name); }
+interface IMessageQueue { void Send(string message); }
+
+interface ICloudFactory
+{
+    IBlobStore CreateBlobStore();
+    IMessageQueue CreateQueue();
+}
+
+class AzureBlobStore : IBlobStore
+{
+    public void Upload(string name) => Console.WriteLine($"Azure Blob: {name}");
+}
+
+class AzureQueue : IMessageQueue
+{
+    public void Send(string message) => Console.WriteLine($"Azure Queue: {message}");
+}
+
+class AzureFactory : ICloudFactory
+{
+    public IBlobStore CreateBlobStore() => new AzureBlobStore();
+    public IMessageQueue CreateQueue() => new AzureQueue();
+}
+
+// Az AwsFactory ugyanígy egy S3-as tárolót és egy SQS-es sort ad vissza.
+```
+
+A kliens, az `ImageUploader`, a konstruktorában kapja meg a gyárat, és csak az interfészeket ismeri. Azt, hogy melyik szolgáltató dolgozik, egyetlen sor dönti el a program indításakor.
+
+```csharp
+class ImageUploader
+{
+    private readonly IBlobStore store;
+    private readonly IMessageQueue queue;
+
+    public ImageUploader(ICloudFactory factory)
+    {
+        store = factory.CreateBlobStore();
+        queue = factory.CreateQueue();
+    }
+
+    public void Upload(string file)
+    {
+        store.Upload(file);
+        queue.Send($"thumbnail:{file}");
+    }
+}
+```
+
+<Reveal title="Felkonfigurálás és kimenet">
+
+```csharp
+ICloudFactory factory = config.Provider == "aws" ? new AwsFactory() : new AzureFactory();
+var uploader = new ImageUploader(factory);
+uploader.Upload("cica.png");
+```
+
+Azure-os konfigurációval a kimenet `Azure Blob: cica.png`, majd `Azure Queue: thumbnail:cica.png`. AWS-es konfigurációval mindkét sor AWS-es lesz. Az `ImageUploader` egyetlen sora sem változik, és nem állhat elő olyan eset, hogy a kép az egyik felhőbe kerül, az értesítés a másikba.
+
+</Reveal>
+
+### Alkalmazhatóság és következmények
+
+Az Abstract Factory akkor jó választás, ha a rendszernek függetlennek kell lennie attól, hogyan jönnek létre a termékei (például a felületelemek), ha a rendszert több termékcsaláddal kell tudni működtetni, és ha szorosan összetartozó termékek családjával kell dolgozni, és ezt ki is akarjuk kényszeríteni. Egy Motif-görgetősávot ne lehessen Presentation Manager-ablakkal együtt használni.
+
+Előnyei:
+
+- **Elszigeteli a konkrét osztályokat.** A kliens csak interfészeket lát, a konkrét osztálynevek egyetlen helyen, a konkrét gyárban szerepelnek.
+- **A termékcsalád könnyen cserélhető.** A konkrét gyár csak egyszer, a felkonfiguráláskor jelenik meg, a csere egyetlen sor módosítása.
+- **Elősegíti a termékek közötti konzisztenciát.** Egy gyár csak a saját családjának termékeit adja.
+- Új család (új konkrét gyár és termékváltozatok) a kliens módosítása nélkül vezethető be.
+
+Hátrányai:
+
+- **Nehéz új termékfajtát hozzáadni.** Az absztrakt gyár interfésze rögzíti a létrehozható termékeket, ezért egy új termékfajta (például egy `CreateCache()` művelet) az absztrakt gyárat és az összes konkrét gyárat érinti. Ezt bizonyos esetekben ki lehet kerülni, például ha minden termék egy közös ősből származik, és a gyárnak egyetlen, paraméterrel vezérelt `Create(kind)` művelete van. Ennek ára, hogy a kliens csak a közös őst kapja vissza, és típusellenőrzés vagy kasztolás kell.
+- Sok új interfész és osztály kerül a kódba: termékfajták × családok darab termékosztály, plusz a gyárak.
+
+### Implementáció és kapcsolódó minták
+
+Mivel egy alkalmazásban családonként jellemzően egy gyár kell, a konkrét gyárat gyakran **Singletonként** valósítják meg. A konkrét gyár létrehozó műveletei a legtöbbször egyszerű **Factory Methodok**: mindegyik egy terméket ad vissza. A létrehozó műveletek Prototype-pal is megvalósíthatók, ekkor a gyár egy-egy mintapéldányt klónoz. A .NET-ben a `System.Data.Common` névtér `DbProviderFactory` osztálya pontosan a diák adatelérési példája: a `CreateConnection()`, `CreateCommand()` és `CreateParameter()` művelete szolgáltatófüggetlenül, `DbConnection`, `DbCommand` és `DbParameter` típusként adja vissza az objektumokat. Egy konkrét szolgáltató gyára, például a `SqlClientFactory`, a statikus `Instance` mezőn át érhető el, vagyis maga is egyke.
+
+A Builder rokon minta, de egyetlen összetett objektumot lépésenként épít fel, míg az Abstract Factory egy családból azonnal visszaadja a kért terméket. Ha a cél csak annyi, hogy egy alrendszer objektumainak létrehozását elrejtsük a kliens elől, az Abstract Factory a Facade alternatívája is lehet.
+
+<ExamExample title="Alakítsd át Abstract Factoryvá!">
+
+Egy játékban a `Game` osztály egy `GameElementProvider` objektumot használ harcosok (`Warrior`), fegyverek (`Weapon`) és épületek (`Building`) létrehozására a `NewWarrior()`, `NewWeapon()` és `NewBuilding()` művelettel. A létrehozott objektumok típusa jelenleg be van égetve. A cél az, hogy a `Game` a játékos szintjétől függően más-más típusú harcost, fegyvert és épületet hozzon létre. Melyik mintát választanád, és hogyan nézne ki az átalakított osztálydiagram? Két szinttel (kezdő és haladó) dolgozz!
+
+<Reveal title="Megoldás">
+
+Abstract Factory. A három termék egy családot alkot, és szintenként együtt kell cserélni őket.
+
+- Absztrakt gyár: `IGameElementFactory` interfész a `NewWarrior(): Warrior`, `NewWeapon(): Weapon` és `NewBuilding(): Building` művelettel.
+- Konkrét gyárak: `BeginnerElementFactory` és `ExpertElementFactory`, mindkettő megvalósítja (realizálja) az interfészt.
+- Absztrakt termékek: a `Warrior`, a `Weapon` és a `Building` absztrakt osztály vagy interfész lesz.
+- Konkrét termékek: például `Recruit`, `WoodenSword`, `Hut` (kezdő) és `Knight`, `SteelSword`, `Castle` (haladó). Mindegyik a megfelelő absztrakt termékből származik, és a saját konkrét gyárából „Create” függőség mutat rá.
+- A `Game` egy `IGameElementFactory` típusú, 1 multiplicitású asszociációval hivatkozik a gyárra (`provider`). Szintlépéskor a `Game` gyárobjektumot cserél, a saját kódja nem változik.
+
+</Reveal>
+
+</ExamExample>
+
+## Factory Method (Gyártófüggvény)
+
+### Szándék és motiváció
+
+A Factory Method interfészt definiál egy objektum létrehozására, de a leszármazott osztályra hagyja annak eldöntését, hogy konkrétan melyik osztályból kell példányt létrehozni. Az ősosztály tudja, **mikor** kell létrehozni a terméket, a leszármazott dönti el, **mit**. Más neve virtuális konstruktor, mert a létrehozás egy virtuális metódushíváson keresztül, a tényleges objektum típusától függően dől el.
+
+A tipikus környezet egy keretrendszer. Képzeljünk el egy olyat, amely egyszerre több dokumentum kezelését támogatja, mint a Visual Studio. Két kulcsosztálya az `Application` és a `Document`, mindkettő absztrakt, az alkalmazás fejlesztője származtat belőlük saját osztályt (`MyApplication`, `MyDocument`). Amikor a felhasználó az „Új” menüpontot választja, a keretrendszer az `Application.NewDocument()` metódust hívja. Ennek a törzsébe a keretrendszer írói nem írhatták be, hogy `new MyDocument()`, hiszen a keretrendszer megírásakor ez az osztály még nem létezett. A keretrendszer csak azt tudja, hogy mikor kell új dokumentumot létrehozni, azt nem, hogy milyet. A megoldás az, hogy a `NewDocument()` egy absztrakt `CreateDocument()` metódust hív, amelyet az alkalmazás fejlesztője úgy definiál felül, hogy `MyDocument` objektumot adjon vissza.
+
+<Callout kind="figure" title="Ábra helye: A dokumentumkezelő keretrendszer és az alkalmazás osztályai">
+
+A „Keretrendszer” sávban az absztrakt `Document` (`Open()`, `Close()`, `Save()`) és az absztrakt `Application` (absztrakt `CreateDocument()`, `NewDocument()`, `OpenDocument()`) áll, köztük 0..* `docs` aggregációval. Az „Alkalmazás” sávban a `MyDocument` és a `MyApplication` származik belőlük, a `MyApplication` „Create” függőséggel hozza létre a `MyDocument`-et. Megjegyzések mutatják a `NewDocument()` és a `CreateDocument()` törzsét.
+
+</Callout>
+
+Hétköznapi analógia egy rendezvényszervező cég forgatókönyve. A központ rögzíti a menetet: vendégfogadás, köszöntő, vacsora, zene. Azt, hogy a vacsorát melyik catering cég főzi, a forgatókönyv csak egy „itt rendeljük meg a vacsorát” lépésként jelöli, és mindig az adott rendezvény helyi szervezője tölti ki. A forgatókönyv (az ősosztály) változatlan, a konkrét szolgáltatót (a terméket) a helyi szervező (a leszármazott) választja.
+
+### Szerkezet és együttműködés
+
+<Callout kind="figure" title="Ábra helye: A Factory Method általános szerkezete">
+
+Az absztrakt `Creator` absztrakt `FactoryMethod()` és konkrét `AnOperation()` művelettel, belőle származik a `ConcreteCreator` felüldefiniált `FactoryMethod()`-dal. Az absztrakt `Product` leszármazottja a `ConcreteProduct`, a `ConcreteCreator`-ból „Create” függőség mutat rá. Megjegyzésekben: `AnOperation()` törzsében `product = FactoryMethod()`, a `FactoryMethod()` törzsében `return new ConcreteProduct()`.
+
+</Callout>
+
+A minta résztvevői:
+
+- **Product**: a gyártófüggvény által létrehozott objektumok közös interfésze (`Document`).
+- **ConcreteProduct**: a Product egy megvalósítása (`MyDocument`).
+- **Creator**: deklarálja a Product típussal visszatérő gyártófüggvényt, és a saját műveleteiben (`AnOperation()`, a példában `NewDocument()`) azt hívja a termék létrehozására. A gyártófüggvény absztrakt is lehet, de adhat alapértelmezett terméket is.
+- **ConcreteCreator**: felüldefiniálja a gyártófüggvényt, és egy ConcreteProduct példányt ad vissza (`MyApplication`).
+
+Az együttműködés lényege, hogy a Creator a leszármazottjaira bízza a gyártófüggvény megvalósítását, és a visszakapott terméket csak a Product interfészen át használja. A Creator fő felelőssége nem a létrehozás. Rendszerint valódi üzleti logikát tartalmaz, amelynek egy pontján terméket kell gyártani. A gyártófüggvény ezt a logikát választja le a konkrét termékosztályokról.
+
+### Példa C#-ban
+
+A keretrendszer oldalán az absztrakt `Application` rögzíti, mi történik egy új dokumentummal: létrehozza, felveszi a listájába és megnyitja. A létrehozás az egyetlen lépés, amelyet nem tud maga megírni, ezért a `CreateDocument()` absztrakt.
+
+```csharp
+abstract class Document
+{
+    public abstract void Open();
+}
+
+abstract class Application
+{
+    private readonly List<Document> docs = new();
+
+    // A gyártófüggvény: a leszármazott dönti el, milyen dokumentum készül.
+    protected abstract Document CreateDocument();
+
+    public Document NewDocument()
+    {
+        Document doc = CreateDocument();
+        docs.Add(doc);
+        doc.Open();
+        return doc;
+    }
+}
+```
+
+Az alkalmazás fejlesztője két osztályt ír: a saját dokumentumát és egy `Application`-leszármazottat, amely felüldefiniálja a gyártófüggvényt. A keretrendszer kódjához nem nyúl.
+
+```csharp
+class DrawingDocument : Document
+{
+    public override void Open() => Console.WriteLine("Üres rajzlap megnyitva");
+}
+
+class DrawingApplication : Application
+{
+    protected override Document CreateDocument() => new DrawingDocument();
+}
+```
+
+<Reveal title="Hívás és kimenet">
+
+```csharp
+Application app = new DrawingApplication();
+Document doc = app.NewDocument();   // kimenet: Üres rajzlap megnyitva
+```
+
+A `NewDocument()` az ősben van, a benne lévő `CreateDocument()` hívás viszont virtuális, ezért a tényleges objektum (`DrawingApplication`) felüldefiniált változata fut, és `DrawingDocument` jön létre. Egy `TextApplication` ugyanígy `TextDocument`-et adna, miközben a `NewDocument()` lépései változatlanok.
+
+</Reveal>
+
+### Alkalmazhatóság és következmények
+
+A Factory Methodot akkor használjuk, ha egy osztály nem látja előre azoknak az objektumoknak az osztályát, amelyeket létre kell hoznia, vagy ha egy osztály azt szeretné, hogy a leszármazottai határozzák meg, milyen objektumot hoz létre. Tipikusan keretrendszerek kiterjesztési pontja: a felhasználó a keretrendszer egy komponensét leszármaztatással bővíti, és a gyártófüggvény felüldefiniálásával mondja meg, hogy a keretrendszer a saját változatát használja. Akkor is hasznos, ha a létrehozás helyett néha egy meglévő objektumot kell visszaadni (gyorsítótárból, objektumkészletből). Ezt egy konstruktor nem tudja, mert az mindig új példányt ad, egy gyártófüggvény viszont igen.
+
+Előnyök:
+
+- A Creator nem függ a konkrét termékosztályoktól, csak a Product interfésztől, a létrehozás egyetlen helyre kerül.
+- Új terméktípus a meglévő kód módosítása nélkül, egy új ConcreteCreator-ral vezethető be.
+- Kiterjesztési pontot (hook) ad a leszármazottaknak: a termék létrehozása testre szabható úgy, hogy az ős algoritmusa változatlan marad.
+
+Hátrányok:
+
+- Csak azért, hogy egy másik terméket kapjunk, le kell származtatni a Creatort. Sok termékváltozatnál az osztályok száma gyorsan nő, és gyakran két párhuzamos hierarchia alakul ki (`Application`–`Document`, `DrawingApplication`–`DrawingDocument`).
+- A választás öröklésen alapul, ezért fordítási időben rögzül: egy objektum futás közben nem vált termékfajtát.
+
+### Implementáció és kapcsolódó minták
+
+A gyártófüggvény lehet absztrakt (ekkor minden leszármazottnak meg kell adnia), vagy virtuális egy alapértelmezett termékkel. Paraméterezett változatban egy argumentum (például `CreateDocument(kind)`) dönti el, melyik terméket kell visszaadni, a leszármazott pedig csak néhány esetet definiál felül. C#-ban a leszármaztatás helyett egy `Func<Document>` delegált is beadható, ez azonban már kompozíció, és a Strategy felé mozdítja el a megoldást. Fontos névütközés: a C#-ban gyakori statikus „gyártó” metódusok (például `Encoding.GetEncoding()` vagy egy `Create()` statikus metódus) nem GoF Factory Methodok, mert statikus metódust nem lehet felüldefiniálni, így a leszármazott nem választhat terméket.
+
+A Factory Methodot jellemzően egy **Template Method** hívja: az ős egy algoritmusvázat rögzít, amelynek egyik lépése a termék létrehozása. Az **Abstract Factory** konkrét gyárainak létrehozó műveletei is többnyire gyártófüggvények. Sok terv Factory Methoddal indul, mert egyszerűbb és leszármaztatással könnyen testre szabható, és később, ha a termékek száma nő, Abstract Factoryvá alakul.
+
+<ExamExample title="Ablakok létrehozása egy keretrendszerben">
+
+Egy ablakozós keretrendszert fejlesztünk. A keretrendszerben van egy absztrakt `Window` osztály, amelyből a ráépülő alkalmazások fejlesztői leszármaztatnak, és megvalósítják az alkalmazásspecifikus ablakviselkedést. A keretrendszer `WindowManager` osztályának feladata bizonyos feltételek esetén a `Window`-leszármazott objektumok létrehozása, tárolása és kezelése. A felületelemekből (`Button`, `Dropdown` stb.) az alkalmazásfejlesztőnek nem kell leszármaztatnia. Melyik mintával hozza létre a keretrendszer a `Window`-leszármazottakat úgy, hogy a lehető legkevesebb új osztályt kelljen bevezetni? Vázold a megoldást!
+
+<Reveal title="Megoldás">
+
+Factory Method. A `WindowManager` (Creator) kap egy absztrakt `CreateWindow(): Window` gyártófüggvényt, és az ablakkezelő logikájában ezt hívja, a kapott objektumot pedig `Window`-ként tárolja és kezeli. Az alkalmazás fejlesztője a saját `MyWindow` osztálya mellé egyetlen `MyWindowManager` leszármazottat ír, amely felüldefiniálja a `CreateWindow()`-t, és `new MyWindow()`-t ad vissza. Abstract Factory itt túlzás lenne: csak egyetlen termékfajta van (a felületelemeket nem kell cserélni), és egy külön gyárhierarchia több új osztályt igényelne.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Egészítsd ki a kódot!">
+
+A keretrendszer `ReportJob` osztálya a következő. Írj egy `CsvReportJob` osztályt, amely CSV-írót használ (a `CsvWriter : IReportWriter` osztály már létezik), és nevezd meg a mintát és a szerepeket!
+
+```csharp
+abstract class ReportJob
+{
+    protected abstract IReportWriter CreateWriter();
+
+    public void Run(IEnumerable<string> rows)
+    {
+        IReportWriter writer = CreateWriter();
+        foreach (var row in rows) writer.WriteRow(row);
+        writer.Close();
+    }
+}
+```
+
+<Reveal title="Megoldás">
+
+```csharp
+class CsvReportJob : ReportJob
+{
+    protected override IReportWriter CreateWriter() => new CsvWriter();
+}
+```
+
+Factory Method: a `ReportJob` a Creator, a `CreateWriter()` a gyártófüggvény, a `Run()` az ős algoritmusa (AnOperation), a `CsvReportJob` a ConcreteCreator, az `IReportWriter` a Product, a `CsvWriter` a ConcreteProduct. Egy `ReportJob` típusú változón át hívott `Run()` is CSV-t ír, mert a gyártófüggvény hívása virtuális.
+
+</Reveal>
+
+</ExamExample>
+
+## Factory Method vagy Abstract Factory?
+
+A két minta neve és célja is hasonló, mindkettő elrejti a kliens elől a konkrét termékosztályt. A különbség abban van, hogy ki hozza létre a terméket, és hogyan lehet a változatot kicserélni.
+
+| Szempont | Factory Method | Abstract Factory |
+| --- | --- | --- |
+| Mechanizmus | Öröklés: a leszármazott felüldefiniál egy metódust. | Kompozíció: a kliens egy gyárobjektumot kap, és annak delegálja a létrehozást. |
+| Mit hoz létre? | Egy terméket egy metódussal. | Egy összetartozó termékcsaládot, termékfajtánként egy művelettel. |
+| Ki dönt a változatról? | A Creator leszármazottja, fordítási időben. | Az, aki a konkrét gyárat a kliensnek átadja, akár futás közben. |
+| GoF-szint | Osztályszintű minta. | Objektumszintű minta. |
+| Hol él a létrehozó kód? | A termékeket használó osztály hierarchiájában (pl. `Application`). | Külön gyárosztályokban, a kliens hierarchiájától függetlenül. |
+| Mi nehéz? | Minden új termékhez új Creator-leszármazott kell. | Új termékfajtához az összes gyárat módosítani kell. |
+
+A két minta nem zárja ki egymást: egy konkrét gyár egyes létrehozó műveletei maguk is gyártófüggvények. Egyszerű ökölszabály: ha egyetlen termékről van szó, és a használó osztályt amúgy is leszármaztatják (keretrendszer), Factory Method kell. Ha több, egymáshoz illő termékfajtát kell együtt, a kliens módosítása nélkül cserélni, Abstract Factory.
+
+<ExamExample title="Melyik gyár kell?">
+
+Döntsd el mindhárom esetben, hogy Factory Method vagy Abstract Factory illik-e jobban, és indokold!
+
+1. Egy tesztkeretrendszer `TestRunner` ősosztálya minden teszt előtt naplózót hoz létre. A keretrendszer felhasználói saját naplózótípust szeretnének, és amúgy is saját `TestRunner`-leszármazottat írnak.
+2. Egy riportgenerátor PDF- és HTML-kimenetet tud. Mindkét formátumhoz külön fejléc-, táblázat- és lábléc-objektum tartozik, és egy riportban nem keveredhetnek.
+3. Egy grafikus szerkesztő futás közben, egy menüpontra vált sötét és világos témájú eszköztárak, panelek és ikonok között.
+
+<Reveal title="Megoldás">
+
+1. Factory Method. Egyetlen termék (a naplózó) van, és a felhasználó amúgy is leszármaztat: egy felüldefiniált `CreateLogger()` elég.
+2. Abstract Factory. Három összetartozó termékfajta van két családban, a gyár garantálja, hogy egy riportban csak egy formátum elemei legyenek.
+3. Abstract Factory. Egy egész családot kell együtt cserélni, ráadásul futás közben, és ezt egy másik gyárobjektum átadása teszi lehetővé. Öröklésen alapuló Factory Methoddal a választás fordítási időben rögzülne.
+
+</Reveal>
+
+</ExamExample>
+
+## Singleton (Egyke)
+
+### Szándék és motiváció
+
+A Singleton biztosítja, hogy egy osztályból csak egy példányt lehessen létrehozni, és ehhez az egy példányhoz globális hozzáférési pontot ad. Elég gyakran van rá szükség: egy rendszerben egy ablakkezelő, egy fájlrendszer-objektum, egy konfiguráció, egy naplózó vagy egy kapcsolatkészlet (connection pool) kell, és ezt a program bármely részének el kell érnie.
+
+Egy globális változó ezt nem oldja meg: bárhonnan elérhető, de semmi sem akadályozza meg, hogy valaki egy második példányt hozzon létre, vagy felülírja a változót. A konstruktor maga sem segít, mert egy konstruktorhívás mindig új objektumot ad. A megoldás az, hogy az egyetlen példányért **maga az osztály** legyen felelős: ő akadályozza meg a további példányok létrehozását, és ő adja ki a meglévőt. Ehhez a programozási nyelv segítsége kell, nevezetesen statikus tagok és korlátozott láthatóságú konstruktor.
+
+Hétköznapi analógia egy könyvtár kölcsönzési nyilvántartása. Hiába van több kölcsönzőpult, mindegyik ugyanazt az egy nyilvántartást kérdezi le és módosítja. Ha minden pult saját nyilvántartást vezetne, ugyanazt a könyvet két olvasónak is kiadhatnák.
+
+### Szerkezet és együttműködés
+
+<Callout kind="figure" title="Ábra helye: A Singleton osztálydiagramja">
+
+Egyetlen `Singleton` osztály: statikus, privát `uniqueInstance` és privát `singletonData` mezővel, statikus, publikus `Instance()` művelettel, valamint `SingletonOperation()` és `GetSingletonData()` példányművelettel. A megjegyzés szerint az `Instance()` törzse `return uniqueInstance`.
+
+</Callout>
+
+A minta egyetlen résztvevője maga a **Singleton** osztály. Megvalósításának kellékei:
+
+- egy **statikus tagváltozó**, amely az egyetlen példányt tárolja (`uniqueInstance`),
+- egy **statikus metódus vagy statikus tulajdonság**, amelyen át a példány elérhető, és amely szükség esetén létre is hozza (`Instance`),
+- egy **nem publikus konstruktor**, hogy kívülről ne lehessen `new`-val példányt létrehozni. A diákon védett (`protected`), C#-ban többnyire privát konstruktort és `sealed` osztályt használunk, mert egy leszármazott a védett konstruktoron át újabb példányokat hozhatna létre.
+
+Az együttműködés egyszerű: a kliensek kizárólag a statikus `Instance` tagon keresztül érik el a példányt, és az mindig ugyanazt az objektumot adja vissza. A hívás bárhonnan leírható: C++-ban `Singleton::Instance()`, Javában `Singleton.getInstance()`, C#-ban célszerűen tulajdonsággal, `Singleton.Instance` alakban.
+
+### Példa C#-ban
+
+A diák első C#-megoldása lusta létrehozást használ: a példány csak az `Instance` első lekérdezésekor jön létre. A konstruktor védett, ezért kívülről csak az `Instance` tulajdonságon át lehet hozzájutni.
+
+```csharp
+public class Singleton
+{
+    private static Singleton? instance;
+
+    protected Singleton() { }
+
+    public static Singleton Instance
+    {
+        get
+        {
+            if (instance == null)
+                instance = new Singleton();
+            return instance;
+        }
+    }
+
+    public void Print() => Console.WriteLine("Singleton");
+}
+```
+
+<Reveal title="Miért nem szálbiztos?">
+
+Két szál egyszerre hívja az `Instance`-et. Az első kiértékeli az `instance == null` feltételt (igaz), de mielőtt az értékadás lefutna, az ütemező átvált a második szálra, amely szintén `null`-t lát. Mindkét szál lefuttatja a `new Singleton()`-t, így két példány jön létre, és a két szál más-más objektummal dolgozik. A hiba ritkán és nem determinisztikusan jelentkezik, ezért nehéz tesztelni.
+
+</Reveal>
+
+A diák szálbiztos változata a statikus tagváltozó inicializálására bízza a létrehozást. A statikus mezők inicializálása az osztály első használatakor történik, és a futtatókörnyezet garantálja, hogy ez szálbiztosan, pontosan egyszer fusson le. Ha az osztálynak explicit statikus konstruktora is van, az inicializálás biztosan csak az első tényleges használatkor (első példány- vagy statikustag-hozzáféréskor) következik be. Nélküle a futtatókörnyezet korábban is elvégezheti.
+
+```csharp
+public sealed class AppConfig
+{
+    private static readonly AppConfig instance = new AppConfig();
+
+    // Az explicit statikus konstruktor miatt a típus az első használatkor inicializálódik.
+    static AppConfig() { }
+
+    private AppConfig() => Console.WriteLine("Konfiguráció betöltve");
+
+    public static AppConfig Instance => instance;
+
+    public string ConnectionString { get; } = "Server=.;Database=Shop";
+}
+```
+
+A modern C#-os megoldás a `Lazy<T>` típus. Alapértelmezett módjában (`LazyThreadSafetyMode.ExecutionAndPublication`) a megadott gyártófüggvény szálbiztosan, legfeljebb egyszer fut le, az első `Value` lekérdezéskor. A példány létrejöttének szálbiztonsága azonban nem jelenti azt, hogy a példány műveletei is szálbiztosak. A közös állapotot módosító műveleteket külön kell szinkronizálni.
+
+```csharp
+public sealed class Logger
+{
+    private static readonly Lazy<Logger> lazy = new(() => new Logger());
+    private readonly object sync = new();
+
+    private Logger() { }
+
+    public static Logger Instance => lazy.Value;
+
+    public void Write(string message)
+    {
+        lock (sync) Console.WriteLine($"{DateTime.Now:HH:mm:ss} {message}");
+    }
+}
+```
+
+<Reveal title="Használat">
+
+```csharp
+Logger.Instance.Write("Indulás");
+Console.WriteLine(ReferenceEquals(Logger.Instance, Logger.Instance)); // True
+```
+
+A `new Logger()` kívülről fordítási hibát okoz, mert a konstruktor privát. Bárhányszor és bárhány szálról kérjük le az `Instance`-et, mindig ugyanazt az objektumot kapjuk.
+
+</Reveal>
+
+### Alkalmazhatóság és következmények
+
+A Singletont akkor használjuk, ha egy osztályból pontosan egy példány kell, amelyet a kliensek egy jól ismert ponton érnek el, és ha szigorúbb ellenőrzést szeretnénk a globális változóknál. A globális változóval szemben a Singleton garantálja, hogy csak egy példány létezzen, és azt a saját osztályán kívül senki ne cserélhesse le.
+
+Előnyök:
+
+- Ellenőrzött hozzáférés az egyetlen példányhoz, az osztály maga felel érte.
+- Nem szennyezi globális változókkal a programot.
+- Lusta létrehozással a példány csak akkor jön létre, amikor először szükség van rá.
+- Ha később mégis több példány kell (például szálanként egy), elég az `Instance` törzsét módosítani, a kliensek változatlanok maradnak.
+
+Hátrányok:
+
+- Globális állapot: a kliensek rejtett függőséget kapnak, amely nem látszik a konstruktorukon. Ez elfedheti a rossz tervezést, amikor a komponensek túl sokat tudnak egymásról.
+- Nehezíti a unit tesztelést. Az egyke nem cserélhető le egy tesztváltozatra, és a tesztek egymás állapotát láthatják.
+- Két felelősséget visz egy osztályba: a saját feladatát és a példányszám szabályozását.
+- Többszálú környezetben külön figyelni kell a létrehozásra, és a példány műveleteinek szálbiztonsága ettől független, külön kérdés.
+
+### Implementáció és kapcsolódó minták
+
+A „csak egy példány” egy folyamaton (pontosabban egy .NET-alkalmazástartományon) belül érvényes. Ha a felhasználó kétszer indítja el a programot, két folyamat lesz, mindkettő saját egykével. Ha az egész alkalmazásnak egy példányban kell futnia, folyamatok közötti szinkronizáció kell, például egy nevesített `Mutex`, nem Singleton. Régebbi kódokban gyakori a „double-checked locking”: a `null`-vizsgálat egy `lock` előtt és után is megtörténik, a mezőt pedig `volatile`-nak kell jelölni. Ez helyesen megírva működik, de a `Lazy<T>` vagy a statikus inicializálás egyszerűbb és biztonságosabb. Modern .NET-alkalmazásokban az egyetlen példányt gyakran a függőséginjektáló konténer kezeli (`AddSingleton` élettartam). Ilyenkor az egyszeriséget a konténer biztosítja, a kliensek pedig interfészként, a konstruktorukban kapják meg a példányt, ami a tesztelhetőséget is megoldja.
+
+A kapcsolódó minták közül az **Abstract Factory** konkrét gyára, a Builder és a Prototype gyakran egyke, mert családonként egy példány elég belőlük. Egy Facade-objektumból is többnyire egy kell, ezért az is gyakran Singleton.
+
+<ExamExample title="A Singleton kellékei">
+
+Melyek a Singleton tervezési minta megvalósításának kellékei? Több helyes válasz is lehet.
+
+Globális pointer vagy referencia · Statikus tagváltozó · Absztrakt metódus · Globális változó · Védett destruktor · Virtuális metódus · Statikus metódus vagy statikus property · Védett konstruktor
+
+<Reveal title="Megoldás">
+
+Statikus tagváltozó (az egyetlen példány tárolására), statikus metódus vagy statikus property (a hozzáférési pont) és védett konstruktor (hogy kívülről ne lehessen példányt létrehozni, C#-ban gyakran privát). Globális változó vagy globális pointer nem kell: a globális hozzáférést a statikus tag adja. Absztrakt vagy virtuális metódus és védett destruktor nem része a mintának.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Csak egy példányban fusson az alkalmazás">
+
+Egy .NET-alkalmazást a felhasználók akár egyszerre többször is elindíthatnak a saját gépükön. Biztosítani kell, hogy az alkalmazás csak egy példányban fusson: egy újabb indítás érzékelje, hogy már fut egy példány, és lépjen ki. Megoldja-e ezt a Singleton minta? Ha nem, mi kell helyette?
+
+<Reveal title="Megoldás">
+
+Nem. A Singleton egy folyamaton belül garantál egyetlen objektumot, két elindított programpéldány viszont két külön folyamat, mindkettőben saját egykével. Folyamatok közötti szinkronizációs objektum kell: indításkor az alkalmazás létrehoz vagy megnyit egy nevesített `Mutex`-et. Ha a mutexet már egy másik folyamat birtokolja, az új példány kilép.
+
+</Reveal>
+
+</ExamExample>
+
+<Summary>
+
+- Az Abstract Factory egy gyárobjektumra bízza egy összetartozó termékcsalád létrehozását. A kliens csak az absztrakt gyárat és az absztrakt termékeket ismeri, a család cseréje a gyár cseréje. Új család könnyen jön, új termékfajta nehezen.
+- A Factory Method az ősben rögzíti, mikor kell terméket létrehozni, és egy felüldefiniálható metódusban a leszármazottra bízza, hogy milyet. Keretrendszerek tipikus kiterjesztési pontja, más néven virtuális konstruktor.
+- A Factory Method öröklésre épülő, egy terméket létrehozó osztályszintű minta, az Abstract Factory kompozícióra épülő, termékcsaládot létrehozó objektumszintű minta.
+- A Singleton kellékei a statikus tagváltozó, a statikus hozzáférési pont és a nem publikus konstruktor. C#-ban statikus inicializálással vagy `Lazy<T>`-vel lesz szálbiztos a létrehozás, a példány műveleteit külön kell védeni.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Rajzold meg az osztálydiagramot!">
+
+Egy riportgenerátor PDF- és HTML-formátumot támogat. Mindkét formátumhoz tartozik egy fejléc- és egy táblázatelem, és egy riportban csak azonos formátumú elemek szerepelhetnek. Rajzold meg az Abstract Factory szerinti osztálydiagramot, és nevezd meg minden osztály szerepét a mintában!
+
+<Reveal title="Megoldás">
+
+- AbstractFactory: `IReportFactory` a `CreateHeader(): IHeader` és `CreateTable(): ITable` művelettel.
+- ConcreteFactory: `PdfReportFactory` és `HtmlReportFactory`, mindkettő realizálja az `IReportFactory`-t.
+- AbstractProduct: `IHeader` és `ITable` (például `Render()` művelettel).
+- ConcreteProduct: `PdfHeader`, `PdfTable`, `HtmlHeader`, `HtmlTable`. Mindegyik realizálja a saját absztrakt termékét, és a saját formátuma gyárából „Create” (szaggatott, «create» sztereotípiás) függőség mutat rá.
+- Client: `ReportGenerator`, amely asszociációval hivatkozik az `IReportFactory`-ra, és függ az `IHeader`-től és az `ITable`-től. Konkrét osztályra nem hivatkozik.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Mit kell módosítani?">
+
+Az `ICloudFactory` példában (két konkrét gyár: `AzureFactory`, `AwsFactory`) mely osztályokat kell módosítani vagy létrehozni, ha (a) egy harmadik felhőszolgáltatót vezetünk be, (b) minden szolgáltatónál egy új termékfajta, egy gyorsítótár is kell?
+
+<Reveal title="Megoldás">
+
+(a) Új konkrét gyár (`GcpFactory`) és a két új konkrét termék (tárhely és üzenetsor) készül, a meglévő gyárak, interfészek és az `ImageUploader` változatlanok. Csak a felkonfiguráló sor bővül. (b) Új absztrakt termék (`ICache`), az `ICloudFactory` interfész új `CreateCache()` művelettel bővül, és ezért **minden** konkrét gyárat módosítani kell, valamint szolgáltatónként egy új konkrét termék kell. Ez az Abstract Factory fő hátránya.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Hányszor fut le a konstruktor?">
+
+A diák első, nem szálbiztos `Singleton` osztályának konstruktora kiírja, hogy „Létrehozva”. Két szál szinte egyszerre hívja először a `Singleton.Instance`-et. Hány „Létrehozva” sor jelenhet meg? És ha a mező `private static readonly Singleton instance = new Singleton();` alakú?
+
+<Reveal title="Megoldás">
+
+A lusta, zár nélküli változatnál egy vagy kettő: ha az egyik szál a `null`-vizsgálat és az értékadás között megszakad, a másik is `null`-t lát, és ő is létrehoz egy példányt. A statikus inicializálással pontosan egy, mert a futtatókörnyezet a típus inicializálását szálbiztosan, egyszer végzi el. Ugyanezt adja a `Lazy<T>` alapértelmezett módja is.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-ea6" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
+- <SourceLink id="sztech-t1" />
+- <SourceLink id="sztech-t3" />
+- <SourceLink id="sztech-t4" />
+- <SourceLink id="sztech-t5" />
+- <SourceLink id="sztech-letrehozasi-mintak-1" />
+- <SourceLink id="sztech-letrehozasi-mintak-2" />
+- <SourceLink id="sztech-letrehozasi-mintak-3" />
+- <SourceLink id="sztech-mslearn-named-mutex" />
+
+</Sources>

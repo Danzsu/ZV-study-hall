@@ -1,56 +1,291 @@
 ---
 title: "Többszálú alkalmazások .NET-ben"
-n: "03"
-order: 3
-minutes: 55
-objectives: ["Kövesd az ütemezést, a kölcsönös kizárást, a jelzést és a holtpont okát."]
+n: "04"
+order: 4
+minutes: 65
+objectives: ["Értsd a folyamat és a szál különbségét, és szinkronizáld helyesen a szálakat zárral, jelzéssel és holtpont nélkül."]
 ---
 
 import { CounterScheduleLab } from '@/components/counter-schedule-lab'
 import { PriorityInversionLab } from '@/components/priority-inversion-lab'
 
-## Folyamat, szál és ütemezés
+## Folyamat
 
-<Block id="sztech-tobbszalusag-bekezdes-01">
+Az alkalmazás (program) és a folyamat nem ugyanaz. Az alkalmazás a lemezen tárolt végrehajtható állomány, a folyamat (process) ennek egy memóriába betöltött, futó példánya. Ugyanabból a programból egyszerre több folyamat is futhat: ha kétszer indítjuk el a Jegyzettömböt, két külön `notepad.exe` folyamat jelenik meg a Feladatkezelőben.
 
-A folyamat egy futó program elkülönített erőforrás-környezete. Saját virtuális címtérrel, operációsrendszer-erőforrásokkal és legalább egy végrehajtási szállal dolgozik. Az azonos folyamatban lévő szálak megosztják a heapet, a statikus mezőket és a folyamat erőforrásait, miközben mindegyiknek saját végrehajtási állapota és verme van. A folyamatok saját címtérrel dolgoznak, ezért közösen használt adathoz explicit folyamatközi mechanizmus kell, például cső vagy engedélyezett megosztott memória. .NET-ben a Process.Start új folyamatot vagy az adott indítási mód szerint külső programot nyit meg. A Process osztály a folyamat állapotának megfigyelésére és a befejezés kivárására is szolgál. Egy Process objektum elengedése önmagában nem fejezi be a külső folyamatot.
+A folyamathoz tartozik egy saját virtuális címtartomány (private address space), az általa birtokolt rendszererőforrások (megnyitott fájlok, hálózati kapcsolatok, ablakok, szinkronizációs objektumok leírói), és legalább egy szál, amely a kódot végrehajtja. A folyamat elsősorban védelmi egység: a folyamatok el vannak szigetelve egymástól. Ha az egyik hibás címre ír, nem ronthatja el a másik memóriáját, az operációs rendszer is védett a felhasználói folyamatoktól, és egy folyamat (akár kényszerített) leállítása nem hat a többire. A futás és az ütemezés egysége viszont nem a folyamat, hanem a szál.
 
-</Block>
+A védelmet a virtuális memóriakezelés adja. Minden folyamat saját virtuális címeket lát (32 bites rendszeren kb. 2 GB-ot, mert a 4 GB-os címtér másik felét az OS tartja fenn magának; 64 bites rendszeren ennél nagyságrendekkel többet), a memóriamenedzser pedig ezeket fizikai címekre képezi le. Két folyamat ugyanazon virtuális címe más-más fizikai rekeszre mutat, ezért az egyik egyszerűen nem tudja megcímezni a másik adatait. A memória nem áll automatikusan rendelkezésre: a globális és statikus változók helye induláskor, a lokálisaké a veremben, a dinamikus adatoké `new` (C-ben `malloc`) hatására foglalódik le. Egy tetszőleges, le nem foglalt címre írás ("Access violation at address…") hibát okoz. .NET-ben a memóriát a futtatókörnyezet kezeli helyettünk.
 
-A futásra kész szálakról az operációs rendszer ütemezője dönt. Egy magon az egymással átlapolt futás jöhet létre időszeletekkel és ütemezési pontokon. Több magon egyidejű végrehajtás is lehetséges. A Thread.Priority az ütemezést befolyásoló kérés. A platform és az ütemező korlátozza a hatását, ezért sem sorrendet, sem kölcsönös kizárást nem szabad rá alapozni. A Thread startolható egyszer, Start után a futás időzítése az ütemezőé. A CurrentThread az aktuális szálat azonosítja, a ManagedThreadId programon belüli azonosító, az IsAlive jelzi, hogy a már elindított szál még fut-e vagy várakozik-e. A Sleep az aktuális szálat késlelteti. Sem eseményjelzést, sem állapotátadást nem helyettesít. <SourceLink id="sztech-b4">[B4]</SourceLink> <SourceLink id="sztech-m7">[M7]</SourceLink>
+<Callout kind="figure" title="Ábra helye: Két folyamat virtuális címtere és a fizikai memória">
 
-A kézzel létrehozott Thread alapból előtérszál. Az előtérszálak életben tartják a folyamat felügyelt végrehajtását. Ha elfogytak, a háttérszálak, köztük a ThreadPool szálai, nem akadályozzák a leállást. A Thread.Join blokkolja a hívót a célszál befejezéséig, időkorlátos változatánál ellenőrizd a visszatérési értéket. A rendezett leállítás általában együttműködő megszakítás. A vezérlő kéri a leállást, a munkás biztonságos ponton észleli és takarít, végül a vezérlő kivárja. A rendszeresen vizsgált CancellationToken ezt kényelmesen támogatja. A Thread.Abort a régi .NET Frameworkhez tartozó történeti API, a modern .NET-ben nem támogatott. <SourceLink id="sztech-m5">[M5]</SourceLink> <SourceLink id="sztech-m7">[M7]</SourceLink>
+Az A és a B folyamat 0-tól 2³²-ig terjedő virtuális címei különböző fizikai lapokra, illetve a lapozófájlba képződnek le, így egymás memóriáját nem érik el.
+
+</Callout>
+
+### A Process osztály
+
+.NET-ben a folyamatokat a `System.Diagnostics.Process` osztállyal kezeljük. A `Process.Start` új folyamatot indít (egy fájlnévvel vagy egy `ProcessStartInfo` leíróval, amelyben a parancssori argumentumok és az indítás módja is megadható), és visszaadja a hozzá tartozó `Process` objektumot. Ezen keresztül lekérdezhetők a folyamat tulajdonságai: `Id` (az OS-beli azonosító), `ProcessName`, `StartTime`, `HasExited`, `ExitCode`, `PriorityClass`. A `Process.GetCurrentProcess()` az aktuális, a `Process.GetProcessesByName` a megadott nevű futó folyamatokat adja vissza.
+
+A `WaitForExit` blokkolja a hívót, amíg a folyamat ki nem lép; időkorláttal hívva `bool` értékkel jelzi, hogy kilépett-e a megadott időn belül. Leállításra kétféle út van. A `CloseMainWindow` udvarias kérés: üzenetet küld a főablaknak, a program menthet és maga dönt a kilépésről. A `Kill` azonnal, kényszerítve megszünteti a folyamatot, takarítási lehetőség nélkül. A `Process.GetCurrentProcess().Kill()` tehát a saját folyamatunkat lövi le.
+
+A `Process` objektum `IDisposable`, mert natív leírót csomagol. Az objektum eldobása csak ezt a leírót engedi el, a külső folyamatot nem állítja le.
+
+```csharp
+using System.Diagnostics;
+
+var info = new ProcessStartInfo("notepad.exe", "jegyzet.txt");
+using Process proc = Process.Start(info)!;
+Console.WriteLine($"Elindult: {proc.ProcessName}, PID = {proc.Id}");
+
+if (!proc.WaitForExit(5000))        // legfeljebb 5 másodpercig várunk
+{
+    proc.CloseMainWindow();         // udvarias kérés az ablaknak
+    if (!proc.WaitForExit(2000))
+    {
+        proc.Kill();                // kényszerített leállítás
+        proc.WaitForExit();
+    }
+}
+Console.WriteLine($"Kilépési kód: {proc.ExitCode}");
+```
+
+## Szál és ütemezés
+
+A szál (thread) a futás és az ütemezés egysége: ez hajtja végre ténylegesen a programkódot, és az operációs rendszer szálakat ütemez, nem folyamatokat. Egy folyamat indulásakor automatikusan létrejön a fő szál (main thread). Az eddigi programjaink egyszálúak voltak; ha a fő szálból további szálakat indítunk, az alkalmazás többszálú (multithreaded) lesz. A szál tehát egy folyamaton belüli, önállóan ütemezett végrehajtási egység, saját utasításszámlálóval, regiszterállapottal és veremmel.
+
+Az ütemező a futásra kész szálak közül kiválaszt egyet, és hozzárendeli egy processzormaghoz. Egy magon egy időben csak egy szál fut, tehát egyszerre legfeljebb annyi szál fut valóban párhuzamosan, ahány mag van. Ha az ütemező átadja a magot egy másik szálnak, kontextusváltás történik: elmenti a futó szál állapotát, és betölti a következőét. Ez nem ingyenes, ezért a túl sok szál önmagában is lassít.
+
+Nem preemptív (kooperatív) ütemezésnél egy szál csak akkor veszti el a futási jogot, ha önként lemond róla. Ilyen volt például a Windows 3.1; egy rosszul megírt, le nem mondó szál az összes többit kiéheztette. Preemptív ütemezésnél az ütemező maga veszi el a futási jogot, ha lejárt a szál időszelete (nagyságrendileg néhányszor 10 ms), vagy ha egy nagyobb prioritású szál futásra késszé vált. A modern operációs rendszerek így működnek, ezért egyetlen magon is látszólag párhuzamosan haladnak a szálak. A Windows ütemezése emellett prioritásos: mindig a legnagyobb prioritású futásra kész szálak kapják a processzort, az azonos prioritásúak pedig időszeletenként váltják egymást.
+
+Egy szál alapvetően három állapotban lehet. Futó, ha éppen egy magon végrehajtódik. Futásra kész, ha csak az ütemezőre vár. Várakozó (felfüggesztett, blokkolt), ha valamilyen eseményre vár: I/O-művelet befejezésére, egy zár felszabadulására, egy jelzésre vagy egy másik szál végére. A várakozó szál nem kap processzoridőt, amíg a feltétele nem teljesül.
+
+<Callout kind="figure" title="Ábra helye: Két szál futása egy processzoron">
+
+Idővonal: Thread 1 és Thread 2 felváltva kapja a processzort; amíg az egyik I/O-ra vár, a másik fut, a végén mindkettő befejeződik.
+
+</Callout>
+
+## A többszálúság előnyei
+
+**Jobb CPU-kihasználás blokkoló I/O mellett.** Egy egyszálú program, amely lemezről vagy hálózatról olvas, az I/O idejére teljesen megáll, a processzor pedig közben tétlen. Ha az I/O-t egy külön szál végzi, az a várakozás alatt felfüggesztődik, és egy másik, futásra kész szál dolgozhat. A várakozások így átlapolódnak a hasznos munkával, és ez már egyetlen magon is gyorsulást ad.
+
+**Párhuzamos végrehajtás többmagos gépen.** Egy szál egyszerre csak egy magon futhat, így egy egyszálú alkalmazás a nyolcmagos gépen is legfeljebb egy magot használ ki. Ha egy nagy adathalmaz feldolgozását annyi részre bontjuk, ahány mag van, és mindegyik részt külön szál dolgozza fel, a futási idő ideális esetben a magok számával arányosan csökken. A gyakorlatban a soros részek és a szinkronizáció ezt korlátozzák (lásd lent).
+
+**Válaszkész felhasználói felület.** GUI-alkalmazásban a fő szál dolga a felhasználói események (kattintás, gépelés, újrarajzolás) feldolgozása. Ha egy hosszú, blokkoló műveletet ebben a szálban futtatunk, a felület "befagy", amíg a művelet tart. Ha a műveletet háttérszálba tesszük, a fő szál szabad marad és reagál. (Ugyanezt ma `Task`-okkal és `async`/`await`-tel elegánsabban is meg lehet oldani.)
+
+**Időzítésérzékeny feladatok.** Ha egy feladatnak időben le kell futnia (például egy ipari folyamat vezérlése), külön, magasabb prioritású szálba tehetjük, így nem kell kivárnia a kevésbé sürgős munkát.
+
+**Kiszolgálók kisebb átlagos válaszideje.** Egy egyszálú szerver a kéréseket sorban szolgálja ki, így egy sokáig tartó kérés feltartja az utána érkező, egyébként gyorsan kiszolgálható kéréseket is. Ha minden klienst külön szál szolgál ki, az időszeletes ütemezés miatt még egyetlen magon sem éhezik ki egyik kliens sem, és az átlagos válaszidő csökken.
+
+**Egyszerűbb logikai szerkezet.** Ha egy program több, egymástól független tevékenységet végez (adatgyűjtés, feldolgozás, megjelenítés), mindegyik megírható saját, egyszerű szekvenciális ciklusként egy külön szálban, ahelyett hogy egyetlen szálban kellene ezeket kézzel összefésülni és ütemezni.
+
+### Szinkron és aszinkron végrehajtás
+
+Szinkron végrehajtásnál a hívó a művelet befejezéséig várakozik (blokkolt). Aszinkron végrehajtásnál a hívó nem várja meg a befejezést, hanem folytatja a saját munkáját, a rendszer pedig valamilyen módon (visszahívással, eseménnyel, `Task`-kal) értesíti az eredményről. Aszinkron végrehajtás kétféleképpen valósítható meg. I/O-műveleteknél (fájl, hálózat) aszinkron I/O-val, ha az OS támogatja: ez a hardvermegszakításokra épül, és nem igényel külön szálat. Bármilyen műveletnél pedig úgy, hogy külön szálban futtatjuk; ez költségesebb, de nemcsak I/O-ra, hanem számításra is jó.
+
+Az egyszerű gyorsulási modellben (Amdahl-törvény) s a program soros, nem párhuzamosítható hányada, p a magok száma, a párhuzamosítás többletköltségét pedig elhanyagoljuk:
+
+$$
+S(p)=\frac{1}{s+\frac{1-s}{p}}
+$$
+
+Ha s = 0,25 és p = 4, a futási idő az egyszálú 0,25 + 0,75/4 = 0,4375-szöröse, a gyorsulás 16/7 ≈ 2,29. Végtelen sok maggal is legfeljebb 1/s = 4 lehetne. A párhuzamosítás tehát nem tesz minden programot arányosan gyorsabbá.
+
+## Szál és folyamat összehasonlítása
+
+Egy folyamat szálai közös címtérben futnak: mindegyik eléri a folyamat globális, statikus és dinamikusan foglalt (heapen lévő) adatait, ezért könnyen kommunikálnak. Ez egyben a legnagyobb veszélyforrás is, mert szinkronizáció nélkül elronthatják egymás adatait. Minden szálnak saját verme van, így a lokális változókat csak az adott szál látja.
+
+| Szempont | Folyamat | Szál |
+| --- | --- | --- |
+| Címtér | Saját, védett virtuális címtartomány | A folyamat közös címterében fut, csak a verme saját |
+| Erőforrások | Saját leírók, memória, biztonsági környezet | A folyamat erőforrásait használja, saját állapota a regiszterek és a verem |
+| Létrehozás költsége | Nagy (címtér, leírótábla, betöltés) | Sokkal kisebb, különösen Windows alatt |
+| Kontextusváltás | Lassabb (címtérváltás is) | Gyorsabb |
+| Kommunikáció | Nehéz, folyamatközi mechanizmus kell (cső, socket, megosztott memória, nevesített szinkronizációs objektum) | Könnyű, közös változókon keresztül, de szinkronizálni kell |
+| Hibaizoláció | Erős: egy folyamat összeomlása nem rántja magával a többit | Gyenge: egy szál hibás írása a többi szál adatait is elronthatja, egy kezeletlen kivétel az egész folyamatot leállítja |
+
+<Callout kind="figure" title="Ábra helye: Egyszálú és többszálú folyamat memóriája">
+
+Az 1. folyamatban csak a fő szál fut. A 2. folyamatban a fő szál, a Szál 1 és a Szál 2 mind saját veremmel rendelkezik, de közösen éri el a globális, statikus és dinamikus adatterületet.
+
+</Callout>
+
+## Szálak indítása
+
+Szálat a `System.Threading` névtér `Thread` osztályával indítunk. A konstruktor egy `ThreadStart` típusú delegate-et vár, vagyis egy `void` visszatérésű, paraméter nélküli metódust: ez a szálfüggvény. A `new Thread(...)` csak létrehozza az objektumot, az OS addig nem ütemezi a szálat, amíg meg nem hívjuk a `Start` műveletet. Amikor a szálfüggvény visszatér, a szál befejezi a futását. Egy `Thread` objektum csak egyszer indítható, a második `Start` `ThreadStateException` kivételt dob.
+
+Az alábbi programban a fő szál x-eket, az új szál y-okat ír. A kimenet keveredik (például `xxxxyyyyyxxyy…`), és a keveredés mintája futásról futásra más, mert azt az ütemező dönti el.
+
+```csharp
+static void Main()
+{
+    var t = new Thread(WriteY);   // ThreadStart: void, paraméter nélkül
+    t.Start();                    // innentől ütemezhető
+    for (int i = 0; i < 1000; i++) Console.Write("x");
+}
+
+static void WriteY()
+{
+    for (int i = 0; i < 1000; i++) Console.Write("y");
+}
+```
+
+A szálfüggvénynek adatot háromféleképpen adhatunk át. A `ParameterizedThreadStart` delegate-et elfogadó konstruktorral a szálfüggvény egy `object` paramétert kap, amelyet a `Start(object)` hívásban adunk meg; ilyenkor típuskényszerítés kell. Elegánsabb, ha egy objektum példánymetódusát adjuk át: a szál ekkor eléri az objektum mezőit. A legrugalmasabb a lambdakifejezés, amely tetszőleges, típusos paraméterekkel hívja a valódi munkametódust.
+
+Lambdánál vigyázni kell: a lambda a változót zárja be, nem az értékét. Ha egy `for` ciklus `i` változóját közvetlenül használjuk a lambdában, a szálak a már továbbszámolt értéket is láthatják. Ezért a ciklusban előbb egy lokális másolatot készítünk.
+
+```csharp
+var t1 = new Thread(WriteAny);              // ParameterizedThreadStart
+t1.Start("Z");                              // a paraméter object típusú
+
+var printer = new Printer("Q");
+var t2 = new Thread(printer.Write);         // példánymetódus: eléri a text mezőt
+t2.Start();
+
+for (int i = 0; i < 3; i++)
+{
+    int id = i;                             // saját másolat minden szálnak
+    new Thread(() => Console.Write(id)).Start();
+}
+
+static void WriteAny(object? param) => Console.Write(param);
+
+class Printer
+{
+    private readonly string text;
+    public Printer(string text) => this.text = text;
+    public void Write() => Console.Write(text);
+}
+```
+
+### Előtér- és háttérszálak
+
+A létrehozott szál alapértelmezésben előtérszál. Egy .NET-folyamat addig fut, amíg legalább egy előtérszála fut: ha a `Main` visszatér, de egy előtérszál még dolgozik, a program megvárja. A háttérszál (`IsBackground = true`) nem tartja életben a folyamatot: amikor az utolsó előtérszál is befejeződik, a futtatókörnyezet a háttérszálakat azonnal, takarítás nélkül leállítja (`finally` blokkjaik sem futnak le). A thread pool szálai mind háttérszálak.
+
+Ebből adódik a választás: előtérszál kell a félbe nem hagyható munkához (például adatmentéshez), háttérszál a kiegészítő tevékenységhez (figyelés, előtöltés), amelynek a program bezárásakor nem kell befejeződnie.
+
+<ExamExample title="Mit ír ki a program?">
+
+Mit ír ki az alábbi program, és mi változik, ha a `t.IsBackground = true;` sort töröljük?
+
+```csharp
+static void Main()
+{
+    var t = new Thread(ThreadFunc);
+    t.Start();
+    t.IsBackground = true;
+    Console.WriteLine("Én vagyok a főszál és végeztem...");
+}
+
+static void ThreadFunc()
+{
+    for (int i = 0; i < 5; i++)
+    {
+        Thread.Sleep(1000);
+        Console.WriteLine("Én vagyok a háttérszál: " + i);
+    }
+}
+```
+
+<Reveal title="Megoldás">
+
+A program csak a "Én vagyok a főszál és végeztem..." sort írja ki, és azonnal kilép. A `Main` vége után nem marad futó előtérszál (a `t` háttérszállá vált), ezért a folyamat befejeződik, a háttérszálat pedig a futtatókörnyezet leállítja, mielőtt az első egy másodperces `Sleep` letelne. Az `IsBackground` a már futó szálon is beállítható.
+
+Ha töröljük a sort, `t` előtérszál marad. A főszál kiírja a saját sorát, a folyamat azonban megvárja `t` befejezését, így még öt sor jelenik meg másodpercenként, 0-tól 4-ig.
+
+</Reveal>
+
+</ExamExample>
+
+### Kivétel a szálfüggvényben
+
+Ha bármelyik szálon kezeletlen kivétel keletkezik, az egész alkalmazás leáll. A kivétel abban a szálban keletkezik, amelyik a szálfüggvényt futtatja, ezért az indító szál nem kapja meg: a `Start` köré tett `try`–`catch` csak a szálindítás saját hibáit fogná meg, a szálfüggvényben dobottakat nem. A kivételt tehát a szálfüggvényen belül kell elkapni, ott naplózni, és ha kell, valamilyen módon jelezni az indítónak. (A `Task` ebben kényelmesebb: a hibát eltárolja, és a megváráskor továbbadja.)
+
+```csharp
+public static void Main()
+{
+    // Hiába tennénk köré try-catch blokkot: az csak a szálindítás
+    // kivételét kapná el, a szálfüggvényben dobottakat nem.
+    new Thread(ThreadFunc).Start();
+}
+
+static void ThreadFunc()
+{
+    try { throw new Exception("Test error"); }
+    catch (Exception ex)
+    {
+        Console.WriteLine("Hiba a szálban: " + ex.Message);   // naplózás, jelzés
+    }
+}
+```
+
+GUI-alkalmazásokban az eseménykezelőkben keletkező kezeletlen kivételek központilag is elkaphatók (WinUI-ban az `Application.UnhandledException`, Windows Formsban az `Application.ThreadException` eseménnyel), de ez csak a fő (UI-) szál kivételeit fedi le, a saját indítású szálakét nem.
+
+## Szálműveletek és állapotok
+
+A `Thread.CurrentThread` statikus tulajdonság az éppen futó szál `Thread` objektumát adja vissza. A `Name` tulajdonsággal nevet adhatunk a szálnak, ami a naplózást és a hibakeresést segíti (a Visual Studio szálablaka is ezt mutatja). A `ManagedThreadId` a szál egyedi azonosítója, az `IsAlive` azt mondja meg, hogy az elindított szál még nem fejeződött-e be, a `ThreadState` pedig a pontos állapotát.
+
+A `Thread.Sleep(ms)` vagy `Thread.Sleep(TimeSpan)` statikus művelet a hívó szálat altatja el a megadott ideig. Az alvó szál passzívan várakozik, nem használ processzoridőt. A `Join` egy másik szál befejezését várja meg: a hívó blokkolódik, amíg a célszál le nem fut. Időkorláttal (`Join(ms)`) a visszatérési érték mondja meg, hogy a szál befejeződött-e. A `Sleep` időzítésre jó, szálak közötti sorrend biztosítására nem; arra a `Join` vagy egy jelzés való.
+
+Az alábbi példában a `SayHello` metódust két szál futtatja: a fő szál és a „Worker” szál. A `Thread.CurrentThread.Name` a két esetben más értéket ad, mert más szál hajtja végre ugyanazt a kódot.
+
+```csharp
+static void Main()
+{
+    Thread.CurrentThread.Name = "Main";
+    var worker = new Thread(SayHello) { Name = "Worker" };
+    worker.Start();
+    SayHello();
+    worker.Join();
+}
+
+static void SayHello()
+{
+    for (int i = 0; i < 3; i++)
+    {
+        Console.WriteLine($"Hello {i} from thread {Thread.CurrentThread.Name}");
+        Thread.Sleep(1000);
+    }
+}
+```
+
+<Reveal title="Egy lehetséges kimenet">
+
+`Hello 0 from thread Main`, `Hello 0 from thread Worker`, `Hello 1 from thread Main`, `Hello 1 from thread Worker`, majd ugyanez 2-vel. A két szál egy-egy sorának sorrendje körönként felcserélődhet, mert az ütemező dönti el, melyik ébred előbb. Ha a főszál két munkásszálon hív `Join`-t, és csak utána ír ki valamit, az a sor biztosan a két munkásszál kimenete után jelenik meg; a munkásszálak egymáshoz képesti sorrendjét viszont a `Join` hívások sorrendje nem befolyásolja.
+
+</Reveal>
+
+A szál életútját a `ThreadState` írja le. Az új szál `Unstarted`, a `Start` után `Running`. Ha a szál blokkolódik (`Sleep`, `Join`, `lock`, `WaitOne`, `WaitAny`, `WaitAll` hatására), `WaitSleepJoin` állapotba kerül, a szálfüggvény végén pedig `Stopped` lesz. A blokkolt állapotból négy módon léphet ki: teljesül a várakozási feltétel, lejár a megadott időkorlát, egy másik szál `Thread.Interrupt` hívással megszakítja a várakozást, vagy (régen) a `Thread.Abort` megszakította.
+
+A `Thread.Interrupt` a célszálban `ThreadInterruptedException` kivételt vált ki, ha az éppen `WaitSleepJoin` állapotban van; ha nem, a kivétel akkor keletkezik, amikor legközelebb blokkolódna. A `Thread.Abort` bármilyen állapotban `ThreadAbortException` kivételt váltott ki a célszálban. Ez veszélyes volt, mert nem tudhattuk, éppen mit csinál a szál, ezért a .NET Core-tól a modern .NET-ben nem támogatott (`PlatformNotSupportedException` kivételt dob). A szálak leállításának helyes módjait lent külön tárgyaljuk.
+
+<Callout kind="figure" title="Ábra helye: A szál állapotai">
+
+Állapotgép: Unstarted → (Start) → Running; Running ↔ WaitSleepJoin (blokkolódik / felszabadul); Running → Stopped (a szál véget ér). Szürkén a régi Abort ág: AbortRequested → Aborted.
+
+</Callout>
 
 ### Szálprioritás és prioritásinverzió
 
-A `Thread.Priority` az ütemezőnek adott relatív jelzés. A .NET-ben létrehozott szál alapértéke `Normal`, az alkalmazás például `AboveNormal` vagy `BelowNormal` értéket állíthat be. A prioritás csak a futásra kész szálak kiválasztásánál számíthat. A zárra vagy eseményre váró szál attól még várakozik, hogy magas prioritást kapott. A tényleges ütemezés platformfüggő. <SourceLink id="sztech-m13">[M13]</SourceLink>
+Egy szál eredő prioritása 0 és 31 közötti szám, amelyet a folyamat prioritási osztálya és a szál relatív prioritása együtt határoz meg. A folyamatét a `ProcessPriorityClass` (`Idle`, `BelowNormal`, `Normal`, `AboveNormal`, `High`, `RealTime`), a szálét a `ThreadPriority` (`Lowest`, `BelowNormal`, `Normal`, `AboveNormal`, `Highest`) felsorolás adja meg; mindkettő alapértéke `Normal`. A pontos működés OS-függő; Windows például a GUI-alkalmazások aktív ablakának szálát kissé megemelheti.
 
-<Block id="sztech-tobbszalusag-bekezdes-02">
+```csharp
+Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.High;
+Thread.CurrentThread.Priority = ThreadPriority.Highest;
+```
 
-**Mintafeladat.** Egy egymagos, rögzített prioritású modellben A alacsony prioritású, és fogja a közös zárat. B magas prioritású, ezért amikor elkészül, megelőzi A-t, de ugyanarra a zárra vár. Ekkor C, a közepes prioritású, futásra kész szál kapja a processzort. Ki tudja felszabadítani a zárat, és miért késlelteti C a nála fontosabb B-t?
+A `RealTime` prioritás azt kéri az OS-től, hogy soha ne vegye el a futási jogot a szálainktól. Ez veszélyes: ha a program végtelen ciklusba kerül, még az OS sem kap processzoridőt, befagy az egér, és csak az újraindítás segít. A "garantált" válaszidőt igénylő feladatokat inkább szétválasztjuk: a vezérlés kerüljön nagy prioritású szálba, a megjelenítés kisebbe. A prioritás az ütemezőnek adott kérés, csak a futásra kész szálak közti választást befolyásolja. Sorrendet vagy kölcsönös kizárást nem szabad rá építeni.
 
-</Block>
+A prioritásinverzió akkor lép fel, ha egy magas prioritású szál egy alacsony prioritású szál által tartott zárra vár, közben pedig egy közepes prioritású, futásra kész szál folyamatosan megelőzi a zárat tartó szálat. Vegyünk egy egymagos, rögzített prioritású modellt. A alacsony prioritású, és fogja a közös zárat. B magas prioritású, de ugyanarra a zárra vár. C közepes prioritású, és nem kell neki a zár.
 
 | Szál | Helyzet | Következő lehetőség |
 | --- | --- | --- |
-| A | Birtokolja a zárat, futásra kész | Elengedi a zárat, amint visszakapja a processzort és befejezi a védett műveletet. |
+| A | Birtokolja a zárat, futásra kész | Elengedi a zárat, amint processzort kap és befejezi a védett műveletet. |
 | B | A zárra vár | A feloldás után folytathatja. |
-| C | Futhat és megelőzi A-t | Amíg C fut és A nem kap időt, a zár foglalt marad. |
+| C | Futhat, és megelőzi A-t | Amíg C fut és A nem kap időt, a zár foglalt marad. |
 
-**Megoldás.** A oldja fel a zárat. C A késleltetésén keresztül B-t is késlelteti. Ez prioritásinverzió. Egy prioritásöröklést támogató ütemező és zár átmenetileg megemelheti A effektív prioritását, hogy befejezze a védett műveletet. A .NET-kódban tartsd röviden a zár alatti munkát, és az eredmény átadásához használj explicit jelzést. A példában leírt sorrend a megadott ütemezési modellből következik. <SourceLink id="sztech-m14">[M14]</SourceLink>
-
-
-<Block id="sztech-tobbszalusag-bekezdes-03">
-
-A léptethető modellben A két, B egy, C három időegységnyi munkát végez. A 0. időpontban A már fogja a zárat, B vár rá, C futásra kész. A három alapprioritás rendre 1, 3 és 2. Öröklés nélkül az ütemezés C, C, C, A, A, B, így B 5 időegységet vár a zárra. Örökléssel A ideiglenesen B prioritásával fut. A sorrend A, A, B, C, C, C, így B 2 időegységet vár. A prioritása a zár feloldásakor visszaáll.
-
-</Block>
-
-<Callout kind="definition" title="Miért vár tovább a magas prioritású szál?" headingLevel="4">
-
-A <Term name="Prioritásinverzió" variant="highlight">prioritásinverzió</Term> példájában a magas prioritású B a zárat tartó A-ra vár. C nem vár a zárra, ezért öröklés nélkül megelőzheti A-t. A laborban futtasd le mindkét módot, és olvasd le, hány időegység után ér véget B várakozása, és mikor válik futásra késszé.
-
-</Callout>
+A zárat csak A oldhatja fel, de C megelőzi A-t, így C közvetve B-t is késlelteti, pedig B fontosabb nála. Ha a munkaigény A-nál 2, B-nél 1, C-nél 3 időegység, és a prioritások rendre 1, 3 és 2, akkor öröklés nélkül az ütemezés C, C, C, A, A, B, így B 5 időegységet vár. A prioritásöröklést támogató ütemező a zárat tartó A-t ideiglenesen B prioritására emeli: a sorrend A, A, B, C, C, C, és B csak 2 időegységet vár. A prioritása a zár elengedésekor visszaáll. Windows hasonló okból időnként megemeli a régóta éhező szálak prioritását. A saját kódunkban a legjobb védekezés, ha a zár alatti munkát rövidre fogjuk.
 
 <PriorityInversionLab client:visible headingLevel="4" />
 
@@ -60,406 +295,857 @@ A <Term name="Prioritásinverzió" variant="highlight">prioritásinverzió</Term
 
 </Reveal>
 
-## Előnyök és költségek
+## A kölcsönös kizárás problémája
 
-A felület reagálhat tovább, miközben egy munkás számol. A független CPU-feladatok több magon futhatnak. Egyes várakozások más műveletekkel átfedhetők. Cserébe nő az ütemezési és szinkronizációs költség, zajt okoz az erőforrás-verseny, és nehezebb reprodukálni a hibákat. A túl sok szál több memóriát és kontextusváltást igényel. I/O-várakozásnál egy valóban aszinkron művelet a várakozás alatt felszabadíthatja a munkásszálat. A Task egy művelet befejezését képviseli. Az await folytatási pontot jelöl, és önmagában nem rendel új szálat a feladathoz. Ez a TAP-hoz tartozó technikai kitekintés. <SourceLink id="sztech-b8">[B8]</SourceLink> <SourceLink id="sztech-m7">[M7]</SourceLink>
+Ha több szál ugyanahhoz a megosztott erőforráshoz (memóriában lévő változóhoz, objektumhoz, fájlhoz) fér hozzá, gondoskodni kell az adatok konzisztenciájáról. Még egyetlen magon sem tudjuk, mikor veszi el az ütemező a futási jogot egy száltól, hiszen az időszelete bármelyik két gépi utasítás között lejárhat. Ha két szál műveletei így összefésülődnek, és a végeredmény a pontos időzítéstől függ, versenyhelyzetről (race condition) beszélünk. A versenyhelyzet ritkán jelentkezik, de előbb-utóbb bekövetkezik.
 
-<Block id="sztech-tobbszalusag-bekezdes-04">
+Klasszikus példa egy verem, amelyben `pNext` az első szabad rekeszre mutat. A `Push` két lépésből áll: beírja az értéket oda, ahová `pNext` mutat, majd megnöveli `pNext`-et. Ha Szál 1 `Push(10)` hívásakor a beírás után, de a növelés előtt elveszti a futási jogot, és Szál 2 lefuttat egy teljes `Push(20)`-at, akkor a 20 ugyanabba a rekeszbe kerül, felülírva a 10-et. Szál 1 ezután megnöveli `pNext`-et, így a 20 utáni rekeszben egy korábbi, ismeretlen érték marad. Ugyanez a baj, ha több szál `Person` objektumokat ír egy fájlba mezőnként: Szál A félbehagyja o1 kiírását, Szál B kiírja o2-t, majd A befejezi o1-et, és a fájlban o2 adatai ékelődnek o1 két fele közé.
 
-Az egyszerű gyorsulási modellben s a soros időhányad, p az egyformán kihasználható feldolgozók száma, és a párhuzamosítás többletköltsége nulla.
+<Callout kind="figure" title="Ábra helye: Versenyhelyzet a verem Push műveletében">
 
-</Block>
+Az s1 verem memóriaképe (pFirst, pNext, size; 12, 24, x, …) és a két szál lépései: Szál 1 beírja a 10-et az x rekeszbe, Szál 2 felülírja 20-szal, majd mindkettő növeli pNext-et.
 
-$$
-S(p)=\frac{1}{s+\frac{1-s}{p}}
-$$
+</Callout>
 
-<Block id="sztech-tobbszalusag-bekezdes-05">
+A legkisebb ilyen művelet a `x++`. Ez sem atomi, hanem három lépés: a változó kiolvasása, a megnövelése és a visszaírása. Ha x értéke 2, T1 kiolvassa a 2-t és elveszti a futási jogot, T2 kiolvassa a 2-t, növeli és visszaírja (x = 3), majd T1 a korábban kiolvasott 2-t növeli és szintén 3-at ír vissza. Kétszer futott le a `x++`, mégis 4 helyett 3 lett az eredmény: ez az elveszett frissítés.
 
-Ha s = 0,25 és p = 4, a becsült futási idő 0,25 + 0,75/4 = 0,4375-szöröse az egyszálúnak. A gyorsulás 16/7 ≈ 2,29. Végtelen számú feldolgozó mellett is legfeljebb 4 lenne ebben a modellben. A képlet az előnyök értelmezésére szolgál.
+<Diagram kind="mermaid" title="Elveszett frissítés" description="Mindkét szál 0-t olvas. Mindkét visszaírás 1, így egy növelés elveszik." code={"sequenceDiagram\n  participant A as A szál\n  participant N as Közös n\n  participant B as B szál\n  A->>N: olvas\n  N-->>A: 0\n  B->>N: olvas\n  N-->>B: 0\n  A->>N: ír 1\n  B->>N: ír 1\n  Note over N: n = 1"} />
 
-</Block>
-
-## Versenyhelyzet, atomiság és memória
-
-<Block id="sztech-tobbszalusag-bekezdes-06">
-
-Két szál ugyanazt a nulláról induló számlálót növeli. A ++ műveletet gondolatban bontsd olvasásra, összeadásra és írásra. Az <Term name="Atomiság">atomiság</Term> kérdése, hogy egy másik szál beléphet-e e lépések közé.
-
-</Block>
-
-<Diagram kind="mermaid" title="2. ábra. Elveszett frissítés" description="Mindkét szál 0-t olvas. Mindkét visszaírás 1, így egy növelés elveszik." code={"sequenceDiagram\n  participant A as A szál\n  participant N as Közös n\n  participant B as B szál\n  A->>N: olvas\n  N-->>A: 0\n  B->>N: olvas\n  N-->>B: 0\n  A->>N: ír 1\n  B->>N: ír 1\n  Note over N: n = 1"} />
-
-A kritikus szakasz egy közös invariánst véd, például egy lista és elemszámláló együttes konzisztenciáját. A klasszikus C# lock azonos referenciaobjektum mellett kölcsönösen kizárja a belépést és kivétel esetén is felszabadítja a zárat. Referenciaobjektumnál a fordítás Monitor.Enter és a finally-ban futó Monitor.Exit műveletre vezethető vissza; a fordító a sikeres megszerzést is követi. Példányállapothoz a private readonly object gate = new object() bevett megoldás. A privát statikus gate is kizárhatja a hozzáféréseket, amikor minden érintett művelet ugyanazt használja: ilyenkor független példányokat is sorosít. Statikus, valóban közös állapothoz egyetlen közös gate kell. A zár objektumát ne cseréld ki. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-m6">[M6]</SourceLink>
-
-A Monitor.TryEnter időkorlátos vagy azonnali próbálkozásra alkalmas. A Monitor.Wait ugyanazon a monitoron ideiglenesen elengedi a zárat, visszatéréskor ismét birtokolja. A Pulse felébreszthet egy várakozót, de a feltételt ébredés után while ciklusban ellenőrizni kell, mert közben változhatott. A Mutex tulajdonossal bíró, nevesített alakja támogatott környezetben folyamatok között is használható. A Semaphore meghatározott számú belépőt enged. A SemaphoreSlim könnyebb folyamaton belüli változat, WaitAsync-kal is használható. A ReaderWriterLockSlim több olvasót vagy egy megfelelő kizáró írót enged. Az Interlocked egyetlen támogatott atomi módosításra jó, például Increment vagy CompareExchange. Több mező közös invariánsát egyetlen atomi számlálóművelet önmagában nem védi. <SourceLink id="sztech-m5">[M5]</SourceLink> <SourceLink id="sztech-m6">[M6]</SourceLink>
-
-A volatile mező olvasására és írására memóriasorrendi szabályok érvényesek. Egy megszakítási jel egyszerű mintájában lehet szerepe, de a volatile int n esetén az n++ továbbra is három lépésből áll. Az összetett művelethez zárat vagy megfelelő Interlocked műveletet használj. A szabályból arra sem következtethetsz, hogy az olvasás minden pillanatban garantáltan a valós időben legutolsó értéket látja. A vizsgaszerű klasszikus példa objektumzárat használ. A C# 13 és a .NET 9 esetén megjelenő System.Threading.Lock külön fordítói kezelést kap, és a régi mintapéldák megértéséhez nem szükséges. <SourceLink id="sztech-m6">[M6]</SourceLink> <SourceLink id="sztech-m7">[M7]</SourceLink> <SourceLink id="sztech-m12">[M12]</SourceLink>
-
-<ExamExample title="Ugyanaz a szál kétszer kéri ugyanazt a zárat">
-
-A klasszikus referenciaobjektumon végzett monitorzár újrabelépő (reentráns). Az alábbi C# kódban egyetlen szál hívja a `Publish` metódust. Mi lesz az eredmény, és mikor léphet be egy másik szál a gate mögé?
+Az atomiság azt jelenti, hogy egy műveletet más szál nem láthat félkész állapotban. C#-ban a 32 bites és kisebb típusok (`bool`, `char`, `byte`, `short`, `int`, `uint`, `float`) olvasása és írása, valamint a referenciák olvasása és írása atomi. A 64 bites típusoké (`long`, `double`) csak 64 bites folyamatban az. Az olvasás–módosítás–írás jellegű műveletek viszont (`x++`, `y += x`) sosem atomiak.
 
 ```csharp
-private readonly object gate = new object();
-private int count;
+static int x, y;
+static long z;
 
-public void Publish()
+static void Test(object a, object b)
 {
-    lock (gate)
-    {
-        Increase();
-    }
+    x = 3;      // atomi minden esetben
+    z = 3;      // 32 bites folyamatban nem atomi (z 64 bites)
+    a = b;      // referencia átállítása atomi
+    y += x;     // nem atomi: olvasás + módosítás + írás
+    x++;        // nem atomi: olvasás + módosítás + írás
 }
+```
 
-private void Increase()
+A megoldás a kölcsönös kizárás: biztosítani kell, hogy a megosztott erőforráshoz egy időben csak egy szál férjen hozzá. Első ötletként bevezethetnénk egy `flag` változót, amely jelzi, hogy foglalt-e az erőforrás: amíg foglalt, egy `while (flag);` ciklusban várunk, utána `flag = true`-val lefoglaljuk, a végén `false`-ra állítjuk. Ez nem működik. Ha Szál A éppen a `while` feltétel vizsgálata után, de a `flag = true` előtt veszti el a futási jogot, Szál B is szabadnak látja az erőforrást és lefoglalja, majd A visszatérve már túl van a vizsgálaton, így mindketten egyszerre használják. Ráadásul a `while (flag);` aktív várakozás: feleslegesen, akár 100%-ban terhel egy processzormagot.
+
+A helyes megoldáshoz oszthatatlan test-and-set utasítás kell, amely egyetlen, megszakíthatatlan lépésben vizsgálja és állítja be a jelzőt. Ezt a hardvernek kell támogatnia, és erre építve az OS és a .NET kínál zárolási konstrukciókat. Az a kódrészlet, amelyből a megosztott erőforráshoz hozzáférünk, a kritikus szakasz: ebben egyszerre legfeljebb egy szál tartózkodhat, így a benne lévő műveletek a többi szál számára atominak látszanak. A jó zár emellett passzívan várakoztat: a várakozó szál blokkolódik, és nem kap processzoridőt.
+
+Ugyanez a hiba egy egyszerűbb feladatban: két szál versenyez, és amelyik előbb ér célba, az írja ki, hogy „Winner”. Csak egy győztes lehet.
+
+```csharp
+class ThreadSafeClass
 {
-    lock (gate)
+    static bool done;   // közös erőforrás
+
+    static void Main()
     {
-        count++;
+        new Thread(Run).Start();
+        new Thread(Run).Start();
+    }
+
+    static void Run()
+    {
+        if (!done)
+        {
+            done = true;
+            Console.WriteLine("Winner");
+        }
     }
 }
 ```
 
-<Reveal title="A tulajdonos szál és a belépések száma">
+<Reveal title="Mi a hiba?">
 
-A Publish belépése után a szál egy zárszintet birtokol, az Increase belépése után kettőt. A számláló nő egyet. Az Increase végén még egy belépés aktív. Másik szálra csak a Publish külső blokkjának elhagyása után kerülhet sor. A két, külön szál által ellenkező sorrendben megszerzett eltérő zár ezzel szemben holtpontot is okozhat.
-
-<SourceLink id="sztech-mslearn-monitor-enter">Microsoft Learn, Monitor.Enter megjegyzések.</SourceLink>
+Ha Szál 1 megvizsgálja a `done` értékét, de még a `true`-ra állítás előtt lejár az időszelete, Szál 2 is `false`-nak látja, és kiírja a „Winner” szöveget. Szál 1 a visszatéréskor már túl van a feltételvizsgálaton, ezért ő is kiírja. Kis valószínűséggel, de hibásan működik a logika: a vizsgálat és a beállítás nem atomi. A javítás a következő szakaszban, `lock`-kal következik.
 
 </Reveal>
-
-</ExamExample>
-
-<ExamExample title="Folyamatonként egy példány vagy folyamatok között közös védelem?">
-
-Ugyanazon Windows munkamenetben az alkalmazás két példánya külön folyamatban indulhat. Egy közösen használt exportfájlhoz csak az egyik férhet hozzá. Megoldja-e ezt a folyamatonként deklarált `static readonly object gate`? Milyen mechanizmus használható?
-
-<Reveal title="Közös rendszerobjektum">
-
-A statikus mező az egyes folyamatokban külön él, ezért a két objektumzár nem közös. A két folyamat azonos nevű, megfelelő jogosultsággal elérhető rendszer-Mutexet nyithat meg. Sikeres `WaitOne` után a megszerző szálnak kell a `ReleaseMutex` műveletet meghívnia, például `finally` ágban. Sikertelen időkorlátos várakozásnál nincs feloldandó saját zár. Elhagyott mutex esetén a `WaitOne` megszerzi a tulajdonjogot és `AbandonedMutexException` kivételt jelez. A védett adat konzisztenciáját ilyenkor ellenőrizni kell, és a megszerzett mutex feloldásáról a hibakezelési úton is gondoskodni kell.
-
-<SourceLink id="sztech-mslearn-named-mutex">Microsoft Learn, Mutex, nevesített rendszerobjektum és száltulajdon.</SourceLink>
-
-</Reveal>
-
-</ExamExample>
 
 ### Kövesd a két szál növelését
 
-<Block id="sztech-tobbszalusag-bekezdes-07">
-
-Zárolás nélkül válaszd ki azt a lépést, amelytől már biztos az egyes végeredmény. Közös objektumzárral nézd meg, mit olvas a második szál, miután az első befejezte a teljes növelést.
-
-</Block>
-
-<Callout kind="definition" title="Melyik lépés írhatja felül az előző növelést?" headingLevel="4">
-
-Az <Term name="Atomiság" variant="underline">atomiság</Term> azt jelenti, hogy a növelés egyetlen műveletként látszik. A közös zár mellett a másik szál kaphat processzoridőt, de a védett részen várakoznia kell. Zár nélkül kövesd azt a sorrendet, amelyben a két szál ugyanazt az értéket olvassa. Közös zár esetén figyeld meg, mikor engedjük tovább a második olvasást.
-
-</Callout>
+Zárolás nélkül válaszd ki azt a lépést, amelytől már biztos, hogy egy lesz a végeredmény. Közös objektumzárral nézd meg, mit olvas a második szál, miután az első befejezte a teljes növelést: a másik szál ilyenkor is kaphat processzoridőt, de a védett részen várakoznia kell.
 
 <CounterScheduleLab client:visible headingLevel="4" />
 
-## Jelzés. WaitHandle és a két resetmód
+## Zárolás .NET-ben
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+A .NET a kölcsönös kizárásra több zárolási konstrukciót kínál. Az esetek többségében a `lock` a legjobb választás; a többi akkor kell, ha folyamatok között kell szinkronizálni, ha egyszerre több szálat is beengedhetünk, vagy ha az olvasások messze túlsúlyban vannak.
 
-<Term name="AutoResetEvent" variant="highlight">AutoResetEvent</Term>. Ha két szál vár, kövesd külön az első átengedést és a következő jelzést. Egyetlen jelzésből nem következik két átengedés.
+| Konstrukció | Cél | Folyamatok között? | Sebesség |
+| --- | --- | --- | --- |
+| `lock` (`Monitor.Enter`/`Exit`) | Egy erőforráshoz, kódrészhez egy időben egy szál férhet hozzá | nem | gyors |
+| `Mutex` | Mint a `lock`, de folyamatok között is (például egy alkalmazásból csak egy példány induljon) | igen | közepes |
+| `Semaphore` | Mint a `Mutex`, de legfeljebb N szálat enged be egyszerre | igen | közepes |
+| `SemaphoreSlim` | A `Semaphore` könnyűsúlyú, folyamaton belüli változata | nem | gyors |
+| `ReaderWriterLock`, `ReaderWriterLockSlim` | Olvasásra optimalizált: egyszerre több olvasó vagy egyetlen író | nem | közepes |
+
+### A lock működése
+
+A `lock` utasításnak egy objektumot adunk paraméterül. Ha az objektum nincs zárolva, a szál atomi módon (test-and-set jelleggel) zárolja, és belép a blokkba. Ha már zárolva van, a szál blokkolódik, amíg a zár fel nem szabadul; a várakozás nem használ processzoridőt, a várakozó szálak pedig sorba állnak, és nagyjából érkezési sorrendben jutnak be. A blokkból kilépve a szál feloldja a zárat. Ugyanazzal az objektummal zárolt blokkokban tehát egyszerre csak egy szál tartózkodhat; a Java `synchronized` blokkja ugyanezt tudja.
+
+A „Winner” feladat helyes megoldása: a vizsgálat és a beállítás egy kritikus szakaszba kerül. Hiába veszti el Szál 1 a futási jogot a blokkon belül, Szál 2 nem tud belépni, meg kell várnia, amíg Szál 1 beállítja a `done` értékét és elhagyja a blokkot. Így garantáltan egy győztes lesz.
+
+```csharp
+class ThreadSafeClass
+{
+    static bool done;
+    static readonly object syncObject = new object();
+
+    static void Run()
+    {
+        lock (syncObject)
+        {
+            if (!done)
+            {
+                done = true;
+                Console.WriteLine("Winner");
+            }
+        }
+    }
+}
+```
+
+A `lock` a `Monitor` osztály hívásaira fordul le: a blokk elején `Monitor.Enter`, egy `finally` ágban pedig `Monitor.Exit` fut. Emiatt a zár akkor is felszabadul, ha a kritikus szakaszban kivétel keletkezik, így egy hibás művelet nem hagyja örökre zárva az erőforrást. (A félig módosított adat ettől még inkonzisztens maradhat, ezt a kivételkezelésnek kell rendbe tennie.) A `Monitor.TryEnter` hasonló, de időkorlátot is megadhatunk, és `bool` értékkel jelzi, sikerült-e a zárat megszerezni.
+
+```csharp
+lock (syncObject)
+{
+    // kritikus szakasz
+}
+
+// A fordító lényegében ezt generálja:
+bool lockTaken = false;
+try
+{
+    Monitor.Enter(syncObject, ref lockTaken);
+    // kritikus szakasz
+}
+finally
+{
+    if (lockTaken) Monitor.Exit(syncObject);
+}
+```
+
+A `lock` újrahívható (reentráns): a zárat már birtokló szál ugyanazt a zárat ismét megszerezheti anélkül, hogy blokkolódna. A futtatókörnyezet számolja a belépéseket, és a zár csak akkor szabadul fel, amikor a szál ugyanannyiszor lépett ki, ahányszor belépett. Az alábbi példában a `Nest` belső `lock`-ja azonnal továbbengedi a szálat, a belső blokk vége után a zár még marad, és csak a `Main` külső blokkjának végén szabadul fel. Holtpont tehát nem alakul ki.
+
+```csharp
+static readonly object syncObject = new object();
+
+static void Main()
+{
+    lock (syncObject)
+    {
+        Console.WriteLine("locked");
+        Nest();
+        Console.WriteLine("still locked");
+    }   // itt szabadul fel a zár
+}
+
+static void Nest()
+{
+    lock (syncObject)
+    {
+        // ...
+    }   // a zár még marad
+}
+```
+
+### Mire zároljunk?
+
+A `lock` paramétere csak referencia típusú objektum lehet. Értéktípusra (`int`, `double`) a fordító hibát jelez. Ha ugyanezt `Monitor.Enter`-rel próbálnánk, minden hívás új dobozolt objektumot zárolna, így a kizárás nem jönne létre, és a `Monitor.Exit` kivételt dobna. A zárolás az objektumhoz kötődik, nem a változóhoz: a zárat egy erre a célra létrehozott, privát, csak olvasható objektumra érdemes tenni (`private readonly object syncObject = new object();`), és az objektumot nem szabad lecserélni.
+
+Kerülendő a `lock (this)`, a `lock (typeof(MyClass))` és a `lock ("valami")`. Ezek az objektumok kívülről is elérhetők: más kód (akár egy másik könyvtár) is zárolhat rájuk, ami váratlan várakozást vagy holtpontot okozhat, és a hibát a mi kódunkból nem is látjuk. A sztringliterálok internálódnak, így a program egészen más részén álló, azonos szövegű literál ugyanaz az objektum, a `Type` objektum pedig az egész alkalmazásban közös.
+
+A zár hatóköre igazodjon a védett adathoz. A nem statikus tagváltozókat nem statikus zárobjektummal védjük (objektumszintű zár), a statikusakat statikus zárobjektummal (osztályszintű zár). Ha egy statikus változót példányszintű zárral védünk, minden objektumnak saját zárja van, a változó viszont közös: két szál két különböző objektumon keresztül egyszerre is hozzáférhet, a kölcsönös kizárás tehát nem valósul meg. Fordított esetben, ha példányszintű adatot védünk statikus zárral, a kizárás működik, de feleslegesen szűk keresztmetszet jön létre: a különböző, egymástól független objektumokhoz sem férhet hozzá egyszerre két szál.
+
+```csharp
+class ThreadSafeClass
+{
+    long var1 = 0;                                       // példányadat
+    readonly object syncObject = new object();           // objektumszintű zár
+    void Increment() { lock (syncObject) { var1++; } }
+
+    static long var2 = 0;                                // osztályszintű adat
+    static readonly object staticSync = new object();    // osztályszintű zár
+    static void IncrementStatic() { lock (staticSync) { var2++; } }
+}
+```
+
+<Callout kind="figure" title="Ábra helye: Statikus változó példányszintű zárral, és fordítva">
+
+A) Szál1 az obj1, Szál2 az obj2 zárját szerzi meg, és mindketten egyszerre érik el a statikus var1-et. B) Egyetlen statikus zár miatt Szál2 akkor is blokkolódik, amikor Szál1 egy másik objektum var1-ét használja.
 
 </Callout>
 
-A WaitHandle közös alapja a jelzett állapotra váró primitíveknek. A WaitOne egy, a WaitAny több közül bármelyik, a WaitAll a megadottak együttes jelzésére vár. Időtúllépésnél ellenőrizd a bool eredményt vagy a WaitTimeout értéket. A várakozás blokkolja a hívót. A handle-t a résztvevők leállása után szabadítsd fel, például using blokkal. <SourceLink id="sztech-m5">[M5]</SourceLink>
+<ExamExample title="Szálbiztos-e a DataProcessor?">
 
-A ManualResetEvent kezdetben lehet nyitott vagy zárt. Set után a várakozók átmehetnek, és későbbi WaitOne hívások is átmennek a Reset-ig. Kapunyitáshoz vagy közös készültségjelzéshez illik. A Reset a további belépést zárja el, és nincs hatással a már folytatódó munkára. Az AutoResetEvent Set után egyetlen várakozót enged tovább, majd visszaáll. Várakozó híján a jelzett állapot megmarad az első fogyasztásig. Az ismételt Set hívások összeolvadhatnak, így darabszám vagy munkaelemek megőrzésére sor és számláló mechanizmus kell. <SourceLink id="sztech-m5">[M5]</SourceLink>
-
-## Futtatható példa. Két szál, egy közös verem és egy indulási kapu
+A .NET beépített `List<T>` osztályát használjuk, más osztállyal nem helyettesíthetjük. Szálbiztos-e az alábbi osztály, és tehető-e triviálisan hatékonyabbá? Mi a válasz, ha az `items` mező `static`, a `syncObject` viszont nem az?
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Threading;
-
-sealed class SafeStack
+class DataProcessor
 {
-    private readonly object gate = new object();
-    private readonly Stack<int> items = new Stack<int>();
+    List<int> items = new List<int>();
+    static object syncObject = new object();
 
-    public void Add(int item)
+    public int GetItem(int index)
     {
-        lock (gate) { items.Push(item); }
+        lock (syncObject) { return items[index]; }
     }
 
-    public bool TryTake(out int item)
+    public void AddItem(int n)
     {
-        lock (gate)
-        {
-            if (items.Count == 0) { item = 0; return false; }
-            item = items.Pop();
-            return true;
-        }
-    }
-}
-
-static class Program
-{
-    static void Main()
-    {
-        var stack = new SafeStack();
-        using (var start = new ManualResetEvent(false))
-        {
-            var a = new Thread(() => { start.WaitOne(); stack.Add(7); });
-            var b = new Thread(() => { start.WaitOne(); stack.Add(11); });
-            a.Start();
-            b.Start();
-            start.Set();
-            a.Join();
-            b.Join();
-        }
-        int count = 0, sum = 0, item;
-        while (stack.TryTake(out item)) { ++count; sum += item; }
-        Console.WriteLine(count + " elem, összeg: " + sum);
+        lock (syncObject) { items.Add(n); }
     }
 }
 ```
-
-<Block id="sztech-tobbszalusag-bekezdes-08">
-
-A kimenet 2 elem, összeg: 18. A két érték kivevési sorrendje a szálak tényleges belépési sorrendjétől függ. A ManualResetEvent akkor is működik, ha a Set előtt még nem hívta meg mindkét szál a WaitOne-t. A Join garantálja, hogy a kiolvasás előtt mindkét Add befejeződött. A TryTake a vizsgálatot és a kivételt egyetlen kritikus szakaszba helyezi.
-
-</Block>
-
-## Futtatható példa. Egy AutoResetEvent-jel elfogyasztása
-
-```csharp
-using System;
-using System.Threading;
-
-static class Program
-{
-    static void Main()
-    {
-        using (var work = new AutoResetEvent(false))
-        {
-            work.Set();
-            work.Set();
-            Console.WriteLine(work.WaitOne(0));
-            Console.WriteLine(work.WaitOne(0));
-        }
-    }
-}
-```
-
-<Block id="sztech-tobbszalusag-bekezdes-09">
-
-Az eredmény True, majd False. A két Set között semmi nem fogyasztotta el a jelzést. Egyetlen jel maradt, ezt az első nem blokkoló várakozás elfogyasztja. ManualResetEvent-tel, Reset nélkül mindkét WaitOne(0) True lenne.
-
-</Block>
-
-## ThreadPool és a WinForms-felület
-
-A ThreadPool futtatókörnyezet által karbantartott munkásszál-készlet. Új szál indítása és megszüntetése helyett újrahasznosítja a szálakat. Közvetlenül például a QueueUserWorkItem fogad munkát, a Task.Run tipikusan a ThreadPoolon ütemez CPU-munkát. A pool előnyös sok rövid feladathoz. Hosszan blokkoló munkákkal telítve más feladatok is sorban állnak. Kiszolgálón a kérésenként korlátlanul létrehozott szálak még több erőforrást fogyaszthatnak. Valóban aszinkron I/O esetén a várakozás alatti szálfoglalás kerülhető el. Hosszú, valóban külön vezérelt feladatnál indokolt lehet külön munkásszál. <SourceLink id="sztech-b7">[B7]</SourceLink> <SourceLink id="sztech-m7">[M7]</SourceLink>
-
-A Windows Forms vezérlőhöz a vezérlőt kezelő UI-szálról férj hozzá. Háttérszálról a Control.Invoke a megadott műveletet a UI-szálra továbbítja, és megvárja a lefutását. A BeginInvoke ütemezi és rögtön visszatér. A .NET 9-től elérhető InvokeAsync szintén külön verzióhoz kötött lehetőség. Az Invoke művelet támogatása a form életciklusától és az ablakfogantyútól is függ. A form bezárásakor a munkát le kell állítani vagy a hátramaradt frissítéseket le kell tiltani. <SourceLink id="sztech-m8">[M8]</SourceLink>
-
-```csharp
-// A már megjelenített form háttérszálán, a form élettartamán belül.
-statusLabel.Invoke((Action)(() => statusLabel.Text = "Kész"));
-```
-
-<Block id="sztech-tobbszalusag-bekezdes-10">
-
-Ha a UI-szál közben Join-nal vár ugyanarra a munkásszálra, egyik sem jut tovább. A munkás az Invoke befejezését várja, az Invoke végrehajtásához pedig a UI-szálnak feldolgoznia kellene a beütemezett hívást. Vizsgán rajzold fel mindkét várakozást, és nevezd meg a ciklust. A javítás egyik módja a felületen aszinkron módon kivárni az eredményt és utána a UI-szálon frissíteni.
-
-</Block>
-
-## Holtpont. Felismerés és elkerülés
-
-A klasszikus erőforrás-<Term name="Holtpont">holtpont</Term> négy együtt fennálló feltétele a kölcsönös kizárás, a foglalva várás, az erőforrás kényszerű elvételének hiánya és a körkörös várakozás. Példa: A szál birtokolja X zárat és Y-ra vár. B birtokolja Y-t és X-re vár. Ha mindenhol X, majd Y sorrendben veszed fel a zárakat, az ellenkező irányú él nem jöhet létre ebben a zárpárban. Csökkentheted a kritikus szakasz hosszát, elkerülheted a külső callbacket vagy a blokkoló UI-hívást záron belül, és meghatározott helyreállítással használhatsz időkorlátos próbálkozást. Az időtúllépés után engedd el a már megszerzett erőforrásokat. Puszta ismétléssel a szálak továbbra is egymást akadályozhatják. <SourceLink id="sztech-m7">[M7]</SourceLink>
-
-<Block id="sztech-tobbszalusag-bekezdes-11">
-
-**Gyakori hiba.** A lock csak azon műveletek között véd, amelyek ugyanazt a zárat használják. A prioritás, a Sleep és a volatile nem helyettesíti a kölcsönös kizárást.
-
-</Block>
-
-<Summary>
-
-Közös állapotot azonos zár véd. A Thread.Join egy szál befejezését várja. A ManualResetEvent nyitva marad Reset-ig, az AutoResetEvent egy várakozásra elfogy. A holtpont a várakozások ciklusa, amelyet például egységes zársorrenddel kerülünk el.
-
-</Summary>
-
-## Ütemezés és szálkivétel vizsgafeladatban
-
-A futásra kész szál CPU-ra vár. A blokkolt szál egy feltételre vár, például időzítőre, jelzésre vagy a másik szál végére. Preemptív ütemezésnél az operációs rendszer egy futó száltól is elveheti a futási jogot, például időszelet letelte miatt. Az egy szálon belül megadott utasítássorrendet el kell választani a két szál közötti végrehajtási sorrendtől. A prioritás az ütemezőt befolyásolja. A sorrendhez olyan szerződés kell, mint a Join vagy egy jelzés. <SourceLink id="sztech-c3">[C3, 10–26. o.]</SourceLink>
-
-<ExamExample title="Két munkásszál és a Join">
-
-A főszál elindít két munkásszálat. Az első a futása végén A-t, a második B-t ír ki. A főszál mindkettőn meghívja a Join-t, majd C-t ír ki. Melyik sorrend lehetséges, és miért?
 
 <Reveal title="Megoldás">
 
-ABC és BAC egyaránt lehetséges. C csak mindkét szál befejezése után jelenik meg. Az, hogy a főszál előbb az A-t író szálra vár, egyik munkásszál futási jogát sem korlátozza.
+Az eredeti változat szálbiztos, de a `syncObject` előtti `static` eltávolításával hatékonyabbá tehető. A lista példányszintű, a zár viszont osztályszintű, így a különböző `DataProcessor` objektumok listáihoz sem férhet hozzá egyszerre két szál, pedig ezek függetlenek.
+
+A fordított változat (statikus lista, példányszintű zár) nem szálbiztos: két objektumon keresztül két szál egyszerre hívhatja a közös lista `Add` műveletét. Akkor lesz szálbiztos, ha a `syncObject` elé is beírjuk a `static` kulcsszót.
+
+A `lock` egyik változatban sem hagyható el, a `GetItem`-ből sem: a `List<T>` nem szálbiztos, és egy olvasás, amely egy átméretezés közben fut, inkonzisztens belső állapotot láthat. A Java `synchronized` kulcsszava C#-ban nem létezik.
 
 </Reveal>
 
 </ExamExample>
 
-A Start meghívását körülvevő try–catch a hívó szálban keletkező hibát tudja kezelni. A munkásszál belsejében keletkező kivétel azon a szálon történik, ezért a feladat ott kezelheti és explicit módon jelezheti a hibát. A Join a szál végét várja meg. A Task hibája a Task állapotában tárolódik, és az await a megváráskor továbbadja. Régi Windows Forms előadásban az Application.ThreadException a felület üzenetkezeléséhez kapcsolódik. A munkásszálak hibajelzését külön kell megoldani. <SourceLink id="sztech-c3">[C3, 29–30. o.]</SourceLink> <SourceLink id="sztech-mslearn-20">[M20]</SourceLink>
+### Szálbiztos osztályok
 
-## Várakozás, megszakítás és rendezett leállítás
-
-A Thread.Interrupt a blokkoló várakozásból tudja kihozni a célszálat. Ha a szál éppen fut, a ThreadInterruptedException a következő megszakítható várakozásnál jön létre. A célszál saját kódjának kell ezt kezelnie. Olyan CPU-ciklusnál, amely soha nem vár, a kérés önmagában nem fejezi be a munkát. Ilyenkor kooperatív kilépési jel és ellenőrzési pont kell. A régi dián szereplő Thread.Abort történeti .NET Framework API, modern .NET-en nem támogatott. <SourceLink id="sztech-c3">[C3, 47., 55–58. o.]</SourceLink> <SourceLink id="sztech-mslearn-16">[M16]</SourceLink>
-
-<Diagram kind="mermaid" title="3A. ábra. A szál várakozásának, megszakításának és befejezésének egyszerűsített időrendje. Saját ábra." description="A futásra kész szál CPU-t kap, majd jelre vár. Jelzésre újra futásra kész, Interrupt esetén a kivétel a munkásszálon keletkezik. A rendezett leállítás sorrendje kilépési kérés, takarítás, a szál vége, majd a Join visszatérése." code={"flowchart TD\n  A[\"Futásra kész\"] --> B[\"CPU-n fut\"] --> C[\"Jelre vár\"]\n  C -->|Jelzés| A\n  C -->|Interrupt| D[\"Kivétel a munkásszálon\"]\n  E[\"Rendezett leállítás: kilépési kérés\"] --> F[\"Takarítás\"]\n  F --> G[\"A szál vége\"] --> H[\"A Join visszatér\"]"} />
-
-<ExamExample title="Leállítás blokkoló várakozásból">
-
-Egy munkásszál WaitOne-nál vár, a vezérlő pedig egy stop flaget ír át és utána Join-t hív. Mi hiányzik a biztos leállításhoz?
-
-<Reveal title="Megoldás">
-
-A várakozónak fel kell ébrednie, hogy észlelje a flaget. A munka és a leállítás külön jelzésre köthető, a munkás pedig WaitAny-jel várhat mindkettőre. Előre rögzítsük, melyik élvez elsőbbséget, ha egyszerre érkezik mindkettő. A vezérlő a kilépés után engedje el a közös wait handle-öket.
-
-</Reveal>
-
-</ExamExample>
-
-## Futtatható példa. Munka és leállítás prioritása
-
-A példa mindkét jelzést a munkaszál belépése előtt beállítja. A leállítás az index 0, ezért a WaitAny ebben a szándékosan előkészített helyzetben azt választja. Egy valós sorban a még fel nem dolgozott elemek sorsáról is dönteni kell. <SourceLink id="sztech-c3">[C3, 48–54. o.]</SourceLink> <SourceLink id="sztech-mslearn-21">[M21]</SourceLink>
-
-Melyik ágat választja a munkásszál, ha belépéskor mindkét jelzés aktív? Mikor jelenik meg a második sor?
+Egy osztály szálbiztos (thread-safe), ha többszálú környezetben is biztonságosan használható: maga garantálja a konzisztenciáját, a felhasználónak nem kell zárolnia. Az alábbi `Stack<T>` (az üres és tele állapot ellenőrzése nélkül) minden műveletét ugyanazzal a privát zárral védi, így a `Push` két lépése közé nem ékelődhet be egy másik `Push` vagy `Pop`.
 
 ```csharp
-using System;
-using System.Threading;
-
-static class Sample
+public class Stack<T>
 {
-    static void Main()
+    private readonly T[] items;
+    private int current = 0;
+    private readonly object syncObject = new object();
+
+    public Stack(int size) => items = new T[size];
+
+    public void Push(T item)
     {
-        using (var stop = new ManualResetEvent(false))
-        using (var work = new AutoResetEvent(false))
-        {
-            work.Set();
-            stop.Set();
+        lock (syncObject) { items[current++] = item; }
+    }
 
-            var worker = new Thread(() =>
-            {
-                var signals = new WaitHandle[] { stop, work };
-                int selected = WaitHandle.WaitAny(signals);
-                Console.WriteLine(selected == 0 ? "leállás" : "munka");
-            });
-
-            worker.Start();
-            worker.Join();
-            Console.WriteLine("a szál befejeződött");
-        }
+    public T Pop()
+    {
+        lock (syncObject) { return items[--current]; }
     }
 }
+```
+
+A szálbiztos osztály önmagában nem véd a műveletek közötti versenytől. Ha a hívó előbb egy szálbiztos `IsEmpty`, majd egy szálbiztos `Pop` műveletet hív, a kettő között egy másik szál kiveheti az utolsó elemet. Az ilyen „ellenőrzés, majd cselekvés” párokat egyetlen műveletbe kell foglalni (például `TryPop`), amely a vizsgálatot és a kivételt ugyanabban a kritikus szakaszban végzi.
+
+Nem érdemes minden osztályt szálbiztossá tenni, mert a zárolás időigényes, és a legtöbb osztályt egyszálú környezetben használják. Ilyenkor szükség esetén egy szálbiztos csomagolóosztály (wrapper) is írható köré, akár az eredetivel megegyező interfésszel. A .NET osztályai jellemzően csak a statikus tagjaikra szálbiztosak, a példánytagjaikra nem: a `List<T>` sem szálbiztos, ezt mindig a dokumentációban kell ellenőrizni.
+
+A thread-safe interface minta a felesleges, egymásba ágyazott zárolást kerüli el. Ha egy osztály műveletei hívják egymást, és mind zárol, a belső zárolás felesleges, hiszen a hívó szál már birtokolja a zárat. A megoldás: csak a publikus műveletek zárolnak, és a munkát privát implementációs metódusokra bízzák, amelyek nem zárolnak, mert feltételezik, hogy a hívó már megszerezte a zárat.
+
+```csharp
+public class ThreadSafeClass2
+{
+    private readonly List<int> list = new List<int>();
+    private readonly object syncObject = new object();
+
+    public void FunctA() { lock (syncObject) { functA(); } }
+    public void FunctB() { lock (syncObject) { functB(); } }
+
+    private void functA()   // nem zárol: a hívó már zárolt
+    {
+        list.Clear();
+        functB();
+    }
+
+    private void functB() => list.Add(1);
+}
+```
+
+### Atomi műveletek és további zárak
+
+Egyetlen változón végzett egyszerű műveletekhez a `lock` helyett az `Interlocked` osztály nemblokkoló atomi utasításai is használhatók. Ezek a hardver atomi utasításaira épülnek, ezért sokkal gyorsabbak a zárolásnál. Két mező közös invariánsát viszont egy-egy atomi művelet nem védi, ahhoz továbbra is zár kell.
+
+```csharp
+static long sum;
+
+static void Main()
+{
+    Interlocked.Increment(ref sum);                 // atomi ++
+    Interlocked.Decrement(ref sum);                 // atomi --
+    Interlocked.Add(ref sum, 3);                    // atomi +=
+    Console.WriteLine(Interlocked.Read(ref sum));   // 64 bites olvasás atomi módon
+    Console.WriteLine(Interlocked.Exchange(ref sum, 10));  // 3-at ír ki, sum 10 lesz
+    Interlocked.CompareExchange(ref sum, 123, 10);  // ha sum == 10, 123-at ír bele
+}
+```
+
+A `Mutex` a `lock`-hoz hasonlóan kölcsönös kizárást ad, de nevesítve különböző folyamatok szálai között is működik; cserébe néhány százszor lassabb. A `WaitOne` hívással foglaljuk le (atomi módon zárol, illetve blokkol, ha foglalt), és a `ReleaseMutex`-szel engedjük el. A `Mutex`-nek tulajdonosa van: csak az a szál engedheti el, amelyik megszerezte. Tipikus felhasználás, hogy egy alkalmazásból csak egy példány fusson.
+
+```csharp
+using var mutex = new Mutex(true, "ZvDemoApp.SingleInstance", out bool createdNew);
+if (!createdNew)
+{
+    Console.WriteLine("Az alkalmazás már fut.");
+    return;
+}
+// ... az alkalmazás futása ...
+mutex.ReleaseMutex();
+```
+
+A `Semaphore` egy számlálót tart karban, és egyszerre legfeljebb N szálat enged be. A `WaitOne` csökkenti a számlálót, ha van szabad hely, különben blokkol; a `Release` növeli. A `SemaphoreSlim` ennek gyorsabb, csak folyamaton belül használható változata. A `ReaderWriterLockSlim` (és a régebbi `ReaderWriterLock`) olyan erőforráshoz való, amelyet gyakran olvasunk és ritkán írunk, például egy gyorsítótárhoz: egyszerre több olvasó is bent lehet, az író viszont kizárólagos hozzáférést kap.
+
+```csharp
+static readonly SemaphoreSlim slots = new SemaphoreSlim(3);   // legfeljebb 3 egyszerre
+static readonly ReaderWriterLockSlim rw = new ReaderWriterLockSlim();
+static readonly Dictionary<string, string> cache = new();
+
+static void Download(string url)
+{
+    slots.Wait();
+    try { /* letöltés */ }
+    finally { slots.Release(); }
+}
+
+static string? Get(string key)
+{
+    rw.EnterReadLock();
+    try { return cache.TryGetValue(key, out var value) ? value : null; }
+    finally { rw.ExitReadLock(); }
+}
+
+static void Put(string key, string value)
+{
+    rw.EnterWriteLock();
+    try { cache[key] = value; }
+    finally { rw.ExitWriteLock(); }
+}
+```
+
+A kölcsönös kizárás problémája el is kerülhető megváltoztathatatlan (immutable) osztályokkal: ezek minden módosító művelete új objektumot hoz létre, így nincs mit elrontani. Ilyen a .NET `string` osztálya is, amelynek `Replace` művelete nem a meglévő sztringet módosítja, hanem újat ad vissza.
+
+## A volatile és a szálak leállítása
+
+A fordító és a processzor optimalizálás céljából átrendezheti a memóriaműveleteket, és egy változó értékét regiszterben tarthatja. Egy szálon belül ez nem látszik, más szálak felől viszont igen. Az alábbi példában a „szál 2” elvileg mindig 5-öt írna ki, hiszen amikor x már 1, y-nak már 5-nek kellene lennie. Ám a két írás sorrendje felcserélődhet, vagy y értéke a szál 2 számára egy régi, gyorsítótárazott érték lehet, így nem biztos, hogy 5-öt ír ki.
+
+```csharp
+class Foo
+{
+    public int x;
+    public int y;
+}
+
+// szál 1
+foo.y = 5;
+foo.x = 1;
+
+// szál 2
+if (foo.x == 1)
+    Console.WriteLine(foo.y);   // nem biztos, hogy 5
+```
+
+A megoldás a `volatile` kulcsszó: `public volatile int x;`. A `volatile` mező írása nem tehető későbbre, olvasása nem hozható előbbre, és az érték a memóriából olvasódik, illetve oda íródik, nem marad egy szál regiszterében. A `lock` használatakor nincs szükség `volatile`-ra, mert a blokkba belépéskor a változók friss értékei látszanak, kilépéskor pedig a módosítások kiíródnak a memóriába. A `volatile` atomivá sem tesz semmit: egy `volatile int` mezőn a `++` továbbra is három lépés. Tipikus felhasználása az egyszerű jelzőváltozó.
+
+A szálat kívülről nem „lőjük le”, hanem megkérjük, hogy lépjen ki, és megvárjuk. Az első módszer egy `bool` jelzőváltozó, amelyet a szál rendszeres időközönként megvizsgál, és ha be van állítva, rendezetten befejezi a munkáját. Mivel csak egy szál írja, egy `bool` írása pedig atomi, a hozzáférést nem kell zárolni, de a változót `volatile`-nak kell jelölni, hogy a munkásszál biztosan lássa a változást. A kilépés bevárására a `Thread.Join` szolgál.
+
+```csharp
+static volatile bool exit = false;
+
+static void Main()
+{
+    var thread = new Thread(Run);
+    thread.Start();
+    Thread.Sleep(2000);
+    exit = true;                    // kilépés kérése
+    thread.Join();                  // megvárjuk, amíg tényleg kilép
+    Console.WriteLine("Worker thread definitely has exited.");
+}
+
+static void Run()
+{
+    int counter = 0;
+    while (!exit)
+    {
+        Thread.Sleep(300);
+        Console.WriteLine(counter++);
+    }
+    Console.WriteLine("Exiting from worker thread.");
+}
+```
+
+A jelzőváltozó nem segít, ha a szál egy másik osztály metódusában blokkolódik (például egy jelzésre vár), és így nem jut el a flag vizsgálatáig. Ilyenkor a második módszer a `Thread.Interrupt`: a célszálban `ThreadInterruptedException` keletkezik, ha `WaitSleepJoin` állapotban van, egyébként a legközelebbi blokkolásakor. A szál a kivételt elkapva rendezetten kiléphet. Egy soha nem blokkoló `while (true)` ciklusból viszont az `Interrupt` nem léptet ki.
+
+```csharp
+var thread = new Thread(Run);
+thread.Start();
+Thread.Sleep(2000);
+thread.Interrupt();                 // jelzés a munkásszálnak
+thread.Join();                      // megvárjuk a kilépést
+
+static void Run()
+{
+    try
+    {
+        while (true)
+        {
+            string task = queue.GetTask();   // belül autoResetEvent.WaitOne(): blokkol
+            // ... feldolgozás ...
+        }
+    }
+    catch (ThreadInterruptedException) { }
+    Console.WriteLine("Exiting from worker thread.");
+}
+```
+
+A harmadik, történeti módszer a `Thread.Abort` volt, amely bármilyen állapotban `ThreadAbortException` kivételt váltott ki, így egy `while (true);` ciklusból is kiléptetett (a `finally` blokkok lefutottak). Nem tudhattuk azonban, éppen mit csinál a szál: ha például a `File.CreateText` és az utána következő `try` blokk között érkezett meg, a megnyitott fájlt soha senki nem zárta le. A modern .NET már nem is támogatja. Régen is csak az alkalmazásból való kilépéskor volt elfogadható, mert akkor a félbehagyott erőforrásokat úgyis felszabadította a folyamat vége. Mai kódban a kooperatív leállításhoz a `CancellationToken` a kényelmes, szabványos eszköz, amely ugyanezt a „kérés, ellenőrzés, kilépés” mintát követi.
+
+## Jelzés eseményekkel
+
+A `lock` megoldja a kölcsönös kizárást, de arra nem alkalmas, hogy egy szál jelezzen egy másiknak (például „a munka kezdhető”, „az adat elkészült”, „lépj ki”). Ha a várakozó szál egy ciklusban egy változót kérdezgetne, az aktív várakozás lenne. A jelzésre és a jelzésre való hatékony, passzív várakozásra az eseményobjektumok valók: az `AutoResetEvent` és a `ManualResetEvent` (folyamatok között is használhatók, közepes sebességűek), valamint a folyamaton belüli `Monitor.Wait`/`Monitor.Pulse`, amellyel tetszőleges blokkoló feltételre lehet várni.
+
+A `WaitHandle` az olyan osztályok absztrakt őse, amelyek objektumaira várakozni lehet. Közvetlen leszármazottja az `EventWaitHandle` (ebből származik az `AutoResetEvent` és a `ManualResetEvent`), a `Mutex` és a `Semaphore`. Egy `WaitHandle` natív OS-leírót csomagol, ezért `IDisposable`: ha már egyik szál sem használja, fel kell szabadítani.
+
+<Callout kind="figure" title="Ábra helye: A WaitHandle osztályhierarchiája">
+
+Osztálydiagram: WaitHandle (WaitOne, WaitAny, WaitAll) leszármazottai az EventWaitHandle (Set, Reset), a Mutex és a Semaphore; az EventWaitHandle-ből származik az AutoResetEvent és a ManualResetEvent.
+
+</Callout>
+
+### ManualResetEvent és AutoResetEvent
+
+Az eseményobjektumnak két állapota van: jelzett és nem jelzett; a kezdőállapotot a konstruktorban adjuk meg (`new AutoResetEvent(false)` nem jelzett). A `Set` jelzett állapotba állítja, így elenged várakozó szálat vagy szálakat. A `Set` nem számol: ha többször hívjuk, mielőtt bárki várna, az is csak egy jelzésnek számít. A `WaitOne` nem jelzett eseménynél blokkol (processzoridő nélkül), jelzett eseménynél továbbengedi a szálat; időkorlát is megadható, ilyenkor `bool` értékkel jelzi, hogy jelzés vagy időtúllépés miatt tért vissza. A `Reset` nem jelzett állapotba állítja az eseményt. Mindkét típusra ugyanígy, a `WaitOne` hívással kell várakozni.
+
+A két típus abban különbözik, hogy mi történik, amikor egy várakozó átjut. Az `AutoResetEvent` forgókapuként működik: egy várakozó átengedése után automatikusan visszaáll nem jelzettre, így egy `Set` pontosan egy szálat enged tovább. Ha éppen senki sem vár, a jelzett állapot megmarad, amíg az első `WaitOne` el nem fogyasztja. A `ManualResetEvent` kapuként működik: amíg jelzett, minden várakozó és minden később érkező szál is átmegy, egészen a `Reset` hívásáig. (Létezik `ManualResetEventSlim` változata is, amely kevesebb erőforrást igényel, de csak folyamaton belül használható.)
+
+| | `AutoResetEvent` | `ManualResetEvent` |
+| --- | --- | --- |
+| Hasonlat | forgókapu | kapu |
+| Egy `Set` hatása, ha 3 szál vár | 1 szál megy át, az esemény visszaáll nem jelzettre | mind a 3 átmegy, az esemény jelzett marad |
+| Később érkező `WaitOne` | blokkol (a jelzés elfogyott) | azonnal átmegy, amíg nincs `Reset` |
+| Mikor lesz újra nem jelzett? | automatikusan, az első átengedett szál után | csak explicit `Reset` hívásra |
+| Tipikus használat | „van egy új munkaelem”: pontosan egy feldolgozó ébredjen | „indulhattok”, „kész az inicializálás”, „lépjetek ki”: mindenki ébredjen |
+
+A különbség egy konkrét forgatókönyvön: három szál ugyanarra az eseményre vár, a fő szál egyszer hívja meg a `Set`-et. `AutoResetEvent`-tel egyetlen sor jelenik meg (hogy melyik szálé, azt az ütemező dönti el), a másik két szál tovább vár. `ManualResetEvent`-tel mindhárom sor megjelenik.
+
+```csharp
+static void Demo(EventWaitHandle gate)
+{
+    for (int i = 1; i <= 3; i++)
+    {
+        int id = i;
+        new Thread(() =>
+        {
+            gate.WaitOne();
+            Console.WriteLine($"{id}. szál átjutott");
+        }) { IsBackground = true }.Start();
+    }
+    Thread.Sleep(500);   // feltételezzük: mindhárom szál már a WaitOne-nál vár
+    gate.Set();
+    Thread.Sleep(500);
+}
+
+Demo(new AutoResetEvent(false));     // egyetlen sor
+Demo(new ManualResetEvent(false));   // három sor
+```
+
+A legegyszerűbb eset: egy szál a hálózatról olvas, egy másik szál az olvasott adatot dolgozná fel, de addig hatékonyan, processzoridő nélkül várnia kell. A feldolgozó a `WaitOne`-nál blokkolódik, az olvasó pedig, amikor kész, `Set`-tel felébreszti.
+
+```csharp
+static AutoResetEvent wh = new AutoResetEvent(false);   // kezdetben nem jelzett
+
+static void Main()
+{
+    new Thread(Run).Start();
+    Thread.Sleep(1000);   // „adat olvasása”
+    wh.Set();             // ébresztő
+}
+
+static void Run()
+{
+    Console.WriteLine("Várunk értesítésre ...");
+    wh.WaitOne();         // passzív várakozás
+    Console.WriteLine("Az értesítés megérkezett.");
+}
+```
+
+Az `AutoResetEvent` jellemző alkalmazása a termelő–fogyasztó sor. Egy háttérszál a soros portról vagy a hálózatról olvas, az adatokból üzeneteket állít elő, és egy sorba teszi őket, egy vagy több fogyasztó szál pedig feldolgozza azokat. Ez kiegyenlíti a terhelést (a hullámokban érkező feladatokat sem kell azonnal feldolgozni), és skálázható, mert több fogyasztó párhuzamosan dolgozhat. Mivel a `Set` nem számol, a munkaelemeket magukat egy zárral védett sorban kell tárolni, az esemény csak az ébresztést végzi.
+
+Hogy a `Set` nem számol, egy várakozó nélküli, nem blokkoló próbával is látszik. Mit ír ki az alábbi kód?
+
+```csharp
+using var work = new AutoResetEvent(false);
+work.Set();
+work.Set();
+Console.WriteLine(work.WaitOne(0));
+Console.WriteLine(work.WaitOne(0));
 ```
 
 <Reveal title="Kimenet és magyarázat">
 
-A sorrend leállás, majd a szál befejeződött. A ManualResetEvent és az AutoResetEvent itt a WaitAny előtt már jelzett. Ha a stop.Set elmarad, a kijelölt ág a munka, és az AutoResetEvent-jelzést elfogyasztja az eredményes várakozás.
+Az eredmény `True`, majd `False`. A két `Set` között senki sem fogyasztotta el a jelzést, így egyetlen jelzett állapot maradt, és ezt az első, nem blokkoló `WaitOne(0)` elfogyasztja. `ManualResetEvent`-tel, `Reset` nélkül mindkét hívás `True` lenne.
 
 </Reveal>
 
-## Műveletválasztás és újabb zárolási feladat
+<ExamExample title="Melyik eseményt válasszuk?">
 
-A lock akkor alkalmas, ha ugyanazt a közös invariánst több művelet őrzi. Egyetlen számláló növelésére az Interlocked.Increment atomiságot ad. A két művelet közti határ is számít. A szálbiztos IsEmpty és a szálbiztos Pop külön-külön helyes lehet, miközben az IsEmpty után egy másik szál kiveszi az utolsó elemet. A TryPop egy műveletbe fogja az ellenőrzést és a kivételt. A régi ReaderWriterLock és a modern ReaderWriterLockSlim külön típus. Mindkettő a több olvasó és a kizáró író mintáját szemlélteti. <SourceLink id="sztech-c3">[C3, 32–46. o.]</SourceLink>
+a) Egy szál ciklusban adatblokkokat készít elő. Ha egy blokk elkészült, jelez a várakozó feldolgozó szálaknak, amelyek közül csak az egyik dolgozza fel a blokkot (sorba tenni nem kell). Melyik eszköz a legcélszerűbb: `lock`, `Mutex`, `ReaderWriterLock`, `ManualResetEvent`, `AutoResetEvent`?
 
-<ExamExample title="Kivétel a kritikus szakaszban">
+b) Egy szerver az indulásakor öt munkásszálat hoz létre, de ezek csak a konfiguráció betöltése után kezdhetik el a munkát. Melyik eseményt használnánk, és mi történne a másikkal?
 
-Egy klasszikus referenciaobjektumon végzett lock belsejében a feldolgozás kivételt dob. Melyik rész biztosítja a zár felszabadítását? Miért kell jelölni, hogy a belépés sikerült?
+c) Igaz-e: „A `ManualResetEvent` objektum `Set` művelete lezárja az objektumot, így a többi szál várakozni kényszerül.”
 
 <Reveal title="Megoldás">
 
-A fordító Monitor.Enter és Monitor.Exit műveletekkel, try–finally blokkal gondoskodik a felszabadításról. Az Enter által beállított sikerjelző alapján a finally csak megszerzett monitorra hív Exit-et. Egy bekeretezett kritikus szakasz alól ne hívjunk ismeretlen vagy blokkoló callbacket, mert az várakozási ciklust hozhat létre.
+a) `AutoResetEvent`: egy `Set` pontosan egy várakozó feldolgozót enged tovább. A `lock`, a `Mutex` és a `ReaderWriterLock` kölcsönös kizárásra való, nem jelzésre, a `ManualResetEvent` pedig az összes várakozót átengedné.
+
+b) `ManualResetEvent`: a munkásszálak a `WaitOne`-nál várnak, a konfiguráció betöltése után egyetlen `Set` mind az ötöt elindítja, és a később érkezők is azonnal átmennek. `AutoResetEvent`-tel egy `Set` csak egy szálat engedne át; ötször hívva sem lenne biztos, hiszen a jelzések nem számolódnak, ha éppen senki sem vár.
+
+c) Hamis. A `Set` jelzett állapotba állítja, azaz kinyitja a kaput, és minden várakozó szál továbbmehet. Lezárni (nem jelzettre állítani) a `Reset` hívással lehet. A `ManualResetEvent` jelzésre való, nem kölcsönös kizárásra.
 
 </Reveal>
 
 </ExamExample>
 
-**Önellenőrzés.** Melyik szinkronizációs eszközt választanád három egyidejű belépéshez, két mező közös invariánsához és egy egész számláló növeléséhez?
+### WaitAny, WaitAll, Mutex és Semaphore
 
-<Reveal title="Az önellenőrzés megoldása">
+A `WaitHandle.WaitAny` statikus művelet egyszerre több leíróra vár, és nem blokkol, ha bármelyik jelzett (illetve szabad); a visszatérési értéke az első ilyen leíró indexe. A `WaitHandle.WaitAll` akkor tér vissza, ha mind jelzett, illetve szabad; ritkábban használjuk. A `Mutex` és a `Semaphore` is `WaitHandle`, így ugyanígy lehet rájuk várni, és szerepelhetnek a `WaitAny`/`WaitAll` tömbjében is.
 
-Három egyidejű belépéshez három engedélyes szemafor, két mező közös invariánsához azonos zár, egy egyszerű egész számláló növeléséhez Interlocked.Increment illik. Az atomi hozzárendelés önmagában nem védi az olvasás–módosítás–írás sorozatot.
+A `WaitAny` jól kombinálja a munkát és a leállítást. Ha a munkásszál egy `AutoResetEvent`-re vár, a leállítás pedig egy `ManualResetEvent` jelzése, a munkás mindkettőre várhat egyszerre, így blokkolt állapotból is azonnal észleli a kilépési kérést, `Interrupt` nélkül. Ha egyszerre mindkettő jelzett, a kisebb indexű nyer, ezért a leállítást tesszük az első helyre. Az alábbi példában mindkét jelzés már a munkásszál indulása előtt be van állítva.
+
+```csharp
+using var stop = new ManualResetEvent(false);
+using var work = new AutoResetEvent(false);
+work.Set();
+stop.Set();
+
+var worker = new Thread(() =>
+{
+    var signals = new WaitHandle[] { stop, work };
+    int selected = WaitHandle.WaitAny(signals);
+    Console.WriteLine(selected == 0 ? "leállás" : "munka");
+});
+worker.Start();
+worker.Join();
+Console.WriteLine("a szál befejeződött");
+```
+
+<Reveal title="Kimenet és magyarázat">
+
+A sorrend: „leállás”, majd „a szál befejeződött”. A `WaitAny` több jelzett leíró közül a legkisebb indexűt választja, ez a `stop`. Ha a `stop.Set()` elmarad, a kiválasztott ág a „munka”, és a sikeres várakozás elfogyasztja az `AutoResetEvent` jelzését. A második sor csak a `Join` visszatérése, vagyis a munkásszál befejeződése után jelenhet meg.
 
 </Reveal>
 
-### Több egymást kiegészítő szinkronizációs módosítás
+## Szálak és a felhasználói felület
 
-<Callout kind="tip" title="Mire figyelj a feladatban?">
+A GUI-elemeket (vezérlőket, ablakokat) csak az a szál érheti el, amelyik létrehozta őket; ez szinte mindig a fő szál, a UI-szál. Egy munkásszálból tehát nem szabad közvetlenül vezérlőtulajdonságot állítani vagy vezérlőműveletet hívni: Windows Formsban ez hibakereséskor `InvalidOperationException` kivételt („Cross-thread operation not valid”) dob, egyébként pedig kiszámíthatatlan hibákat okoz. Ha egy háttérszál a felületet akarja frissíteni, a frissítő kódot át kell juttatnia a UI-szálra.
 
-<Term name="Kritikus szakasz" variant="highlight">Kritikus szakasz</Term>. Az összes olvasót és írót sorold fel. Külön jelöld, hogy a példányok közös vagy külön állapotot védenek, és milyen műveletnek kell atomikusan együtt lefutnia.
+Windows Formsban erre a `Control.Invoke` és a `Control.BeginInvoke` szolgál. Mindkettő a paraméterként kapott delegate-et a vezérlőt létrehozó szálon, annak üzenetsorán keresztül futtatja le. Az `Invoke` szinkron: megvárja, amíg a UI-szál végrehajtja a hívást. A `BeginInvoke` aszinkron: beütemezi a hívást, és azonnal visszatér. A `Control.InvokeRequired` tulajdonság `true`, ha a hívó nem a vezérlő szálán fut, vagyis ha `Invoke` kell.
 
-</Callout>
-
-<Block id="sztech-tobbszalusag-kozos-zar-invarians">
-
-**Feladat.** Egy feldolgozó több termelőtől üzenetet fogad. A lezárás után új üzenet elutasítandó, a korábban elfogadottakat továbbra is ki kell tudni venni. A sor példányonként külön állapot. Mely műveletek tartoznak ugyanabba a kritikus szakaszba?
+Az alábbi gombkezelő háttérszálban végez egy hosszú számítást, és közben egy folyamatjelzőt frissít. Az `UpdateProgress` mindkét szálról hívható: ha nem a UI-szálon fut, önmagát hívja meg újra az `Invoke`-on keresztül.
 
 ```csharp
-public sealed class Inbox
+private void startButton_Click(object sender, EventArgs e)
 {
-    private readonly object gate = new object();
-    private readonly Queue<string> messages = new Queue<string>();
-    private bool closed;
+    var worker = new Thread(DoWork) { IsBackground = true };
+    worker.Start();
+}
 
-    public bool TryAdd(string message)
+private void DoWork()
+{
+    for (int i = 0; i <= 100; i++)
     {
-        lock (gate)
-        {
-            if (closed) return false;
-            messages.Enqueue(message);
-            return true;
-        }
+        Thread.Sleep(50);          // a hosszú számítás egy lépése
+        UpdateProgress(i);
+    }
+}
+
+private void UpdateProgress(int value)
+{
+    if (progressBar.InvokeRequired)
+        progressBar.Invoke(new Action<int>(UpdateProgress), value);
+    else
+        progressBar.Value = value;
+}
+```
+
+Más felületi keretrendszerekben ugyanez a szabály, csak más az eszköz neve. WPF-ben a `Dispatcher.Invoke`/`BeginInvoke`, WinUI-ban a `DispatcherQueue.TryEnqueue` futtatja a delegate-et a vezérlőt létrehozó szálon: `this.DispatcherQueue.TryEnqueue(() => progressBar.Value = i);`.
+
+A szinkron `Invoke` holtpontot is okozhat. Ha a UI-szál `Join`-nal vár a munkásszálra, a munkásszál pedig közben `Invoke`-ot hív, egyik sem jut tovább: a munkás az `Invoke` befejezésére vár, az `Invoke` végrehajtásához viszont a UI-szálnak fel kellene dolgoznia az üzenetsort. Ugyanez történik, ha a munkásszál egy zár birtokában hív `Invoke`-ot, a UI-n futó kód pedig ugyanazt a zárat kéri. A UI-szál tehát ne blokkoljon munkásszálra, a munkás pedig a zárat elengedve frissítse a felületet, vagy használjon `BeginInvoke`-ot.
+
+<ExamExample title="Folyamatjelző frissítése háttérszálból">
+
+Egy Windows Forms űrlapon egy `statusLabel` címke és egy `Start` gomb van. A gomb hatására egy háttérszál tíz lépésben dolgozik (lépésenként `Thread.Sleep(500)`), és minden lépés után a címkébe írja: „3/10 kész”. Írja meg a gomb eseménykezelőjét és a háttérszál függvényét! Miért nem írhatja a háttérszál közvetlenül a `statusLabel.Text` tulajdonságot?
+
+<Reveal title="Megoldás">
+
+A vezérlőt csak az őt létrehozó UI-szál érheti el, ezért a háttérszál a `Control.Invoke` (vagy `BeginInvoke`) segítségével juttatja át a frissítést a UI-szálra. A szálat háttérszálnak jelöljük, hogy az ablak bezárása után ne tartsa életben a folyamatot.
+
+```csharp
+private void startButton_Click(object sender, EventArgs e)
+{
+    startButton.Enabled = false;
+    new Thread(Work) { IsBackground = true }.Start();
+}
+
+private void Work()
+{
+    for (int step = 1; step <= 10; step++)
+    {
+        Thread.Sleep(500);
+        int done = step;   // a lambda saját másolatot zár be
+        statusLabel.Invoke(new Action(() => statusLabel.Text = $"{done}/10 kész"));
+    }
+    statusLabel.BeginInvoke(new Action(() => startButton.Enabled = true));
+}
+```
+
+A közvetlen `statusLabel.Text = ...` hívás kivételt dobna („Cross-thread operation not valid”), mert nem a vezérlőt létrehozó szálon fut. Az `Invoke` megvárja a frissítést, a `BeginInvoke` csak beütemezi. Itt mindkettő helyes, de a gombkezelő nem várhat `Join`-nal a munkásszálra, mert akkor az `Invoke` miatt holtpont alakulna ki.
+
+</Reveal>
+
+</ExamExample>
+
+## Thread pool
+
+Egy kiszolgáló alkalmazásnak sok kérést kell párhuzamosan kiszolgálnia. Az első ötlet, hogy minden beérkező kéréshez új szálat indítunk, két okból rossz. Nagyszámú párhuzamos kérésnél túl sok szál fut (folyamatonként nagyjából száznál több szál már nem célszerű), és a rendszer ideje nagy részét a köztük való váltással tölti. Ráadásul a szál indítása és leállítása viszonylag költséges, és ha a szálfüggvény gyorsan lefut, ez jelentős relatív veszteség.
+
+A megoldás a thread pool (szálkészlet). Előre elindítunk néhány szálat, és a kéréseket ezekkel szolgáljuk ki. A kiszolgálás végeztével a szál nem szűnik meg, hanem visszakerül a készletbe, és új kérést szolgálhat ki. Ha nincs szabad szál, a készlet újat indít, ha pedig már túl sok van (a magok számának néhányszorosa), a munka sorban áll, amíg fel nem szabadul egy szál. Így megspóroljuk a sok szálindítás és -leállítás költségét, és a szálak száma is kordában marad.
+
+.NET-ben minden folyamathoz automatikusan tartozik egy készlet, amelyet a `ThreadPool` statikus osztállyal érünk el. A `QueueUserWorkItem` egy `WaitCallback` delegate-et (egy `object` paramétert kapó `void` metódust) tesz a sorba, amelyet a készlet egyik szála futtat le. A készlet szálai háttérszálak, és nincs rájuk `Join`, ezért a befejezést például egy `ManualResetEvent` jelzi.
+
+```csharp
+class Test
+{
+    static ManualResetEvent doneEvent = new ManualResetEvent(false);
+
+    public static void Main()
+    {
+        ThreadPool.QueueUserWorkItem(Run);
+        Console.WriteLine("Waiting for threads to complete...");
+        doneEvent.WaitOne();
+        Console.WriteLine("Worker has ended!");
     }
 
-    public void Close()
+    public static void Run(object? state)
     {
-        lock (gate)
-        {
-            closed = true;
-        }
-    }
-
-    public bool TryTake(out string? message)
-    {
-        lock (gate)
-        {
-            return messages.TryDequeue(out message);
-        }
+        Console.WriteLine("Started...");
+        Thread.Sleep(1000);
+        Console.WriteLine("Ended");
+        doneEvent.Set();
     }
 }
 ```
 
-Az elfogadás ellenőrzése és a beszúrás egy egység. A lezárás ugyanazt a zárat fogja, így egy beszúrás vagy teljesen megelőzi, vagy már elutasítást ad. A kivétel ugyanazzal a zárral védi a sor olvasását és módosítását. A hívó a kivett üzenetet már a záron kívül dolgozza fel. Várakozós változatnál a várakozásnak át kell engednie a zárat a termelőnek és a lezárónak, a felébredés után pedig újra ellenőrizni kell a feltételt.
+A thread pool rövid műveletekhez való. Ne blokkoljuk hosszan a szálait, mert hamar kimerítjük a készletet, és a többi feladat is sorban áll. Kiléptetésre a `Thread.Interrupt` itt nem használható (a szálat nem mi birtokoljuk, és lehet, hogy már egy másik feladatot futtat); helyette jelzőváltozó, esetleg `ManualResetEvent` kell. A hosszan futó, külön vezérelt feladatnak inkább saját szálat indítunk. A magasabb szintű `Task` és a `Task.Run` is a thread poolon futtatja a munkát.
 
-Ha a sor vagy cache `static`, a minden példányra közös állapot védelméhez közös `static readonly` zártárgy kell. Egy példányonkénti zár csak az adott példány hívásait sorosítja. A `volatile` jelző sem védi a lista műveleteit, sem a jelző és a lista közös invariánsát. Számlálót külön atomi művelet akkor védhet, ha értékének nem kell együtt, egyazon állapotként változnia a sorral.
+## A többszálúság hátrányai
 
-<SourceLink id="sztech-m6">Microsoft Learn, lock</SourceLink> · <SourceLink id="sztech-m12">Microsoft Learn, volatile</SourceLink>
+A többszálúság növeli az alkalmazás bonyolultságát: meg kell oldani a szálak szinkronizációját, a közös adatok kölcsönös kizárását és a szálak közti jelzést, és minden közös adatnál végig kell gondolni, ki és mikor fér hozzá. A hiányos vagy rossz szinkronizáció pedig rendkívül nehezen kinyomozható hibákat okoz. Egy elmaradt kölcsönös kizárás miatt az alkalmazás például havonta egyszer elszáll, a hibát nem lehet reprodukálni, így debuggolni sem.
 
-</Block>
+Ugyanezért nehéz a tesztelés is: a versenyhelyzetek csak bizonyos időzítéseknél jelentkeznek, ezért egy teszt sokszor átmehet, mielőtt egyszer elbukna. A hibakereső is megváltoztatja az időzítést, így a hiba töréspont mellett gyakran el is tűnik.
 
-## Önellenőrzés megoldással
+A szálaknak futásidejű költsége is van. A túl sok szál terheli a rendszert: az ütemezőnek váltania kell köztük (a kontextusváltás processzoridőt visz el), és minden szálnak saját verme van, ami memóriát foglal. A szinkronizáció maga is lassít, a zárakra várakozó szálak pedig nem dolgoznak. Fennáll a holtpont veszélye, és a prioritások rossz megválasztása vagy egy igazságtalan zárolás miatt egyes szálak kiéhezhetnek, vagyis sokáig nem jutnak futási joghoz vagy erőforráshoz. A konkurens programozást nem lehet csak félig megtanulni: a felszínes tudással írt többszálú kód rosszabb, mint az egyszálú.
 
-<Block id="sztech-tobbszalusag-bekezdes-12">
+## Holtpont
 
-Egy munkás a gate zár birtokában szinkron Control.Invoke-ot hív. A UI callback ugyanazt a gate zárat kéri. Akkor is holtpont lehet, ha nincs Join? Igen. A munkás a callback befejezésére vár, a UI-szál a munkás zárára. A munkás készítsen konzisztens pillanatképet a zár alatt, engedje el a zárat, majd ütemezze a UI-frissítést.
+Holtpont (deadlock) akkor alakul ki, amikor két vagy több szál kölcsönösen egymásra vár: mindegyik birtokol egy erőforrást, és egy olyanra vár, amelyet egy másik tart, így egyik sem tud továbblépni. A probléma oka a foglalva várakozás.
 
-</Block>
+Coffman szerint a klasszikus erőforrás-holtponthoz négy feltételnek kell egyszerre teljesülnie. Kölcsönös kizárás: az erőforrást egyszerre csak egy szál használhatja. Foglalva várakozás: a szál megtartja a már megszerzett erőforrást, miközben egy másikra vár. Nincs erőszakos elvétel: az erőforrást csak a birtokosa engedheti el. Körkörös várakozás: a szálak várakozási láncot alkotnak, amelyben mindegyik a következő által tartott erőforrásra vár. Ha bármelyik feltételt kizárjuk, holtpont nem jöhet létre.
 
-<ExamExample title="Írásbeli gyakorlókérdés">
+A `lock`-kal könnyű holtpontot előidézni. Ha az alábbi `RunA` és `RunB` szálfüggvények nagyjából egyszerre indulnak, `RunA` megszerzi `syncObjectA`-t, `RunB` megszerzi `syncObjectB`-t, majd a belső `lock`-nál kölcsönösen egymásra várnak. A program egyik „hahó!” sort sem írja ki, és soha nem fejeződik be.
 
-Két Set után, várakozók nélkül, mit ad egy AutoResetEvent két egymás utáni WaitOne(0) hívása?
+```csharp
+static readonly object syncObjectA = new object();
+static readonly object syncObjectB = new object();
+
+static void RunA()
+{
+    Console.WriteLine("RunA: indulok...");
+    lock (syncObjectA)
+    {
+        Thread.Sleep(1000);
+        lock (syncObjectB) { Console.WriteLine("RunA: hahó!"); }
+    }
+}
+
+static void RunB()
+{
+    Console.WriteLine("RunB: indulok...");
+    lock (syncObjectB)
+    {
+        Thread.Sleep(1000);
+        lock (syncObjectA) { Console.WriteLine("RunB: hahó!"); }
+    }
+}
+```
+
+<Callout kind="figure" title="Ábra helye: Körkörös várakozás két szál és két erőforrás között">
+
+Szál1 birtokolja EF1-et és EF2-re vár, Szál2 birtokolja EF2-t és EF1-re vár: a várakozási gráfban kör keletkezik.
+
+</Callout>
+
+A holtpont felismerhető: a szálakból és erőforrásokból felépített irányított várakozási gráfban kört kell keresni. Ezt az adatbázis-kezelők meg is teszik, és egy „áldozat” tranzakciót visszagörgetnek, a saját .NET-kódunkhoz viszont nekünk kellene megírnunk. Ezért alkalmazásokban inkább az elkerülésre törekszünk.
+
+A legfontosabb elkerülési technika a rendezett erőforrás-foglalás: minden szálban ugyanabban a sorrendben foglaljuk le az erőforrásokat. Ez a körkörös várakozást zárja ki. A fenti példában elég `RunB` kódját átrendezni, hogy ő is előbb `syncObjectA`-t, majd `syncObjectB`-t zárolja. Ez nem mindig tehető meg, például ha a zárolási sorrendet a hívási lánc határozza meg.
+
+A második technika az időkorlát: a `Monitor.TryEnter` egy adott ideig próbálja megszerezni a zárat. Ha ez nem sikerül, a szál elengedi a már megszerzett erőforrásait, és később újrapróbálkozik vagy hibát jelez. Ez a foglalva várakozást és az elvétel hiányát töri meg. (Ha a szálak ugyanazzal az időzítéssel próbálkoznak újra, újra egymást akadályozhatják, ezért érdemes véletlenszerű késleltetést tenni a próbák közé.)
+
+```csharp
+static bool TryRunA()
+{
+    if (!Monitor.TryEnter(syncObjectA, TimeSpan.FromMilliseconds(500)))
+        return false;
+    try
+    {
+        if (!Monitor.TryEnter(syncObjectB, TimeSpan.FromMilliseconds(500)))
+            return false;               // A-t a külső finally elengedi
+        try { Console.WriteLine("RunA: hahó!"); return true; }
+        finally { Monitor.Exit(syncObjectB); }
+    }
+    finally { Monitor.Exit(syncObjectA); }
+}
+```
+
+A harmadik lehetőség, hogy a szál az összes szükséges erőforrást egyszerre foglalja le, és amíg nem kapja meg mindet, semmit sem tart. Kernelobjektumoknál erre való a `WaitHandle.WaitAll(new WaitHandle[] { mutexA, mutexB })`, amely csak akkor tér vissza, ha mindkét mutexet egyszerre megszerezte. Ez a foglalva várakozást zárja ki. Végül a holtpont esélyét csökkenti, ha a zárolt szakaszok rövidek, és zár birtokában nem hívunk ismeretlen kódot (visszahívást, eseménykezelőt, `Control.Invoke`-ot).
+
+<ExamExample title="Két zár ellenkező sorrendben">
+
+Egy többszálú .NET-alkalmazásban az egyik szál `lock` utasítással előbb X, majd Y objektumra szerez zárat, egy másik szál előbb Y-ra, majd X-re. Egy szóval: minek a veszélye áll fenn? Igaz-e, hogy ha két objektumra két szál eltérő sorrendben szerez zárat, nem alakulhat ki holtpont? Hogyan javítaná a kódot?
 
 <Reveal title="Megoldás">
 
-True, majd False. Az esemény egy jelzett állapotot tárol, azt az első várakozás elfogyasztja.
+Holtpont. Az állítás hamis: ha az első szál már birtokolja X-et, a második Y-t, akkor mindkettő a másik által tartott zárra vár, és a `lock` időkorlát nélkül vár, így örökre. A négy Coffman-feltétel mind teljesül, a körkörös várakozás éppen az eltérő sorrendből adódik. (Nem minden futáskor alakul ki, csak ha a két szál a két `lock` között összefésülődik.)
+
+Javítás: mindkét szál ugyanabban a sorrendben, előbb X-re, majd Y-ra zároljon. Ha ez nem oldható meg, a belső zárat `Monitor.TryEnter` időkorláttal kérje, és sikertelenség esetén engedje el a külsőt is, majd próbálkozzon újra.
+
+</Reveal>
+
+</ExamExample>
+
+<Summary>
+
+- A folyamat védelmi egység saját címtérrel és erőforrásokkal, a szál a futás és az ütemezés egysége, amely a folyamat címterén osztozik, de saját verme van. A többszálúság válaszkész felületet, párhuzamos végrehajtást és átlapolt I/O-t ad, de bonyolultsággal, nehéz hibakereséssel és holtpontveszéllyel jár.
+- A `Thread` a `Start` hívásra indul, a `Join` megvárja a végét. Az előtérszálak életben tartják a folyamatot, a háttérszálak nem. A szálfüggvény kivételét a szálban kell kezelni, a leállítás pedig kooperatív (`volatile` jelző, `Interrupt`), az `Abort` nem támogatott.
+- A nem atomi műveletek (`x++`, ellenőrzés és beállítás) versenyhelyzetet okoznak. A közös adatot mindig ugyanazzal a privát, a mező hatókörével egyező (statikus vagy példányszintű) zárobjektummal védjük. A `lock` reentráns, és kivételnél is felszabadul, egyetlen számlálóhoz az `Interlocked` elég.
+- Jelzésre az `AutoResetEvent` (egy `Set` egy várakozót enged át, mint egy forgókapu) és a `ManualResetEvent` (a `Reset`-ig mindenkit átenged, mint egy kapu) való. Vezérlőt csak a UI-szál érhet el, háttérszálból `Control.Invoke`/`BeginInvoke` kell.
+- A holtpont a négy Coffman-feltétel együttes teljesülésekor alakul ki. Egységes zárolási sorrenddel, `Monitor.TryEnter` időkorláttal vagy az erőforrások egyszerre foglalásával kerülhető el.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Mikor érdemes többszálú alkalmazást írni?">
+
+Mely esetekben célszerű többszálú alkalmazást készíteni? Adjon meg legalább három esetet rövid indoklással, ügyelve a pontos megfogalmazásra!
+
+<Reveal title="Megoldás">
+
+Átlagosan jobb CPU-kihasználás: amíg egy szál I/O-műveletre vár, egy másik szál futhat, és több mag esetén a munka szétosztható a magok között. Hosszú blokkoló művelet GUI-alkalmazásban: háttérszálban futtatva a fő szál a felhasználói eseményeket kezeli, a felület nem fagy be. Időzítésérzékeny feladatok: például a folyamatvezérlés egy külön, nagy prioritású szálban futtatható. Kiszolgáló (szerver) alkalmazások kisebb átlagos válaszideje: egy hosszú kérés nem tartja fel a később érkező, gyorsan kiszolgálható kéréseket.
+
+A „minden esetben gyorsabb” megfogalmazás hibás: a szálkezelés és a szinkronizáció költsége miatt a többszálú változat lassabb is lehet.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Igaz vagy hamis?">
+
+Döntse el az alábbi állításokról .NET-környezetben, hogy igazak-e!
+
+1. Az `x = 10` művelet atomi (és így szálbiztos), ha `x` típusa `int`.
+2. Az `x++` művelet atomi (és így szálbiztos), ha `x` típusa `int`.
+3. A `Mutex` előnye a `lock` utasítással szemben, hogy különböző folyamatok szálai között is használható.
+4. A `Semaphore` előnye a `Mutex`-szel szemben, hogy különböző folyamatok szálai között is használható.
+5. A `ReaderWriterLock` akkor célszerű a `lock` helyett, ha a védett erőforrást gyakran olvassuk és ritkán írjuk.
+6. A `ManualResetEvent` osztályt jellemzően kölcsönös kizárás megvalósítására használjuk.
+7. Két folyamat között a kölcsönös kizárás a `lock` utasítással megvalósítható.
+8. Egy .NET-folyamat a kilépéskor bevárja az összes előtérszálát.
+9. Szálak kiléptetésére a `Thread` osztály `Abort` művelete javasolt.
+10. A .NET `List<T>` osztálya szálbiztos.
+11. Az `Interlocked` osztály használatával eredetileg nem atomi műveleteket atomiként lehet elvégezni.
+12. Egy `AutoResetEvent` objektum automatikusan jelzett állapotba kerül, amikor egy szál várakozni kezd rá.
+
+<Reveal title="Megoldás">
+
+1. Igaz: a 32 bites és kisebb típusok írása atomi.
+2. Hamis: olvasás, növelés és visszaírás, a lépések közé más szál beékelődhet.
+3. Igaz: a nevesített `Mutex` rendszerszintű objektum, a `lock` csak folyamaton belül működik.
+4. Hamis: ezt mindkettő tudja, a `Semaphore` előnye, hogy N szálat is beengedhet.
+5. Igaz: egyszerre több olvasó lehet bent, csak az írás kizárólagos.
+6. Hamis: jelzésre és jelzésre való hatékony várakozásra használjuk.
+7. Hamis: ehhez nevesített `Mutex` (vagy `Semaphore`) kell.
+8. Igaz: a háttérszálakat viszont nem várja meg.
+9. Hamis: kooperatív leállítás kell (jelzőváltozó, `Interrupt`, `CancellationToken`), az `Abort` a modern .NET-ben nem is támogatott.
+10. Hamis: a példánytagjai nem szálbiztosak, külső zárolás kell.
+11. Igaz: például az `Increment` a `++` atomi megfelelője.
+12. Hamis: a `Set` hívása állítja jelzettre, és egy várakozó átengedése után áll vissza automatikusan nem jelzettre.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Egymásba ágyazott zárak">
+
+Mi történik az alábbi program futtatásakor? a) Kiírja a „Hello!” szöveget. b) Soha nem fejeződik be, mert az `f()` egy, a `Main`-ben már zárolt objektumra próbál zárolni (holtpont). c) Az `f()`-ben a `lock` kivételt dob, hogy ne alakuljon ki holtpont.
+
+```csharp
+class Program
+{
+    static object syncObject = new object();
+
+    static void Main(string[] args)
+    {
+        lock (syncObject) { f(); }
+    }
+
+    static void f()
+    {
+        lock (syncObject) { Console.WriteLine("Hello!"); }
+    }
+}
+```
+
+<Reveal title="Megoldás">
+
+Az a) a helyes. A `lock` reentráns: a zárat már birtokló szál ugyanazt a zárat újra megszerezheti, ilyenkor nem blokkolódik, és kivétel sem keletkezik. A zár csak akkor szabadul fel, amikor a szál mindkét `lock` blokkot elhagyta. Holtponthoz legalább két szál kellene, amelyek egymás zárjára várnak.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A Counter osztály zárolása">
+
+Mely állítások igazak az alábbi kódrészletre többszálú környezetben?
+
+```csharp
+class Counter
+{
+    int counter = 0;                        // *1
+    object syncRoot = new object();         // *2
+    public int GetValue()                   // *3
+    {
+        lock (syncRoot) { return counter; }
+    }
+    public void IncreaseCounter(int delta)  // *4
+    {
+        lock (syncRoot) { counter += delta; }
+    }
+}
+```
+
+1. A kód nem működne megfelelően, ha a *2 sorban a `syncRoot` típusát `int`-re cserélnénk.
+2. A *2 sor elejére nem kell beírni a `static` kulcsszót, anélkül is helyes a működés.
+3. A *4 `IncreaseCounter()` függvényben a `lock` utasítás eltávolítható.
+4. A *3 `GetValue()` függvényben a `lock` utasítás eltávolítható (legalább 32 bites környezetben).
+5. A *4 függvényben a `lock` eltávolítható, ha a függvény elé kiírjuk a `synchronized` kulcsszót.
+
+<Reveal title="Megoldás">
+
+1. Igaz: a `lock` paramétere csak referencia típus lehet, `int`-tel a kód le sem fordul.
+2. Igaz: a védett `counter` példányszintű, ezért a példányszintű zár a helyes és a hatékonyabb.
+3. Hamis: a `counter += delta` olvasás, összeadás és írás, nem atomi.
+4. Igaz: egy `int` olvasása atomi, így részleges értéket nem láthat a hívó. A zár nélküli olvasás csak a pillanatnyi értéket adja, amely a visszatérés után azonnal elavulhat, de ez zárral is így van.
+5. Hamis: `synchronized` kulcsszó C#-ban nincs, ez Java.
 
 </Reveal>
 
@@ -469,19 +1155,21 @@ True, majd False. Az esemény egy jelzett állapotot tárol, azt az első várak
 
 ## A fejezet forrásai
 
+- <SourceLink id="sztech-ea3" />
+- <SourceLink id="sztech-b14" />
+- <SourceLink id="sztech-x1" />
+- <SourceLink id="sztech-x2" />
 - <SourceLink id="sztech-c3" />
-- <SourceLink id="sztech-mslearn-20" />
-- <SourceLink id="sztech-mslearn-16" />
-- <SourceLink id="sztech-mslearn-21" />
-- <SourceLink id="sztech-b4" />
-- <SourceLink id="sztech-m7" />
 - <SourceLink id="sztech-m5" />
-- <SourceLink id="sztech-b8" />
-- <SourceLink id="sztech-b7" />
 - <SourceLink id="sztech-m6" />
-- <SourceLink id="sztech-m12" />
+- <SourceLink id="sztech-m7" />
 - <SourceLink id="sztech-m8" />
+- <SourceLink id="sztech-m12" />
 - <SourceLink id="sztech-m13" />
 - <SourceLink id="sztech-m14" />
+- <SourceLink id="sztech-mslearn-16" />
+- <SourceLink id="sztech-mslearn-21" />
+- <SourceLink id="sztech-mslearn-monitor-enter" />
+- <SourceLink id="sztech-mslearn-named-mutex" />
 
 </Sources>
