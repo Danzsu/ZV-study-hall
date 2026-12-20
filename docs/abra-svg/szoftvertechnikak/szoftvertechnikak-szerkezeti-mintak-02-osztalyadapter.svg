@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390">
+<defs>
+<marker id="inh" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L11.5,6 L0.6,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#1F3146" stroke-width="1.2"/></marker>
+<marker id="openT" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#2F7F72" stroke-width="1.2"/></marker>
+<marker id="call" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1F3146"/></marker>
+<marker id="dia" viewBox="0 0 20 12" refX="19.4" refY="6" markerWidth="26" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,6 L10,0.6 L19.4,6 L10,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="60" width="120" height="62" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.6"/>
+<text x="100.0" y="83.0" font-size="17" text-anchor="middle" font-weight="700">Client</text>
+<line x1="40" y1="94" x2="160" y2="94" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="40" y1="108" x2="160" y2="108" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="230" y="40" width="206" height="98" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="333.0" y="60.0" font-size="14" text-anchor="middle" fill="#38536A">«abstract»</text>
+<text x="333.0" y="81.0" font-size="17" text-anchor="middle" font-weight="700" font-style="italic">Target</text>
+<line x1="230" y1="92" x2="436" y2="92" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="230" y1="106" x2="436" y2="106" stroke="#1F3146" stroke-width="1.2"/>
+<text x="242.0" y="127.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + Request()</text>
+<rect x="590" y="56" width="181" height="80" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="680.5" y="79.0" font-size="17" text-anchor="middle" font-weight="700">Adaptee</text>
+<line x1="590" y1="90" x2="771" y2="90" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="590" y1="104" x2="771" y2="104" stroke="#1F3146" stroke-width="1.2"/>
+<text x="602.0" y="125.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ SpecificRequest()</text>
+<rect x="410" y="250" width="120" height="80" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="470.0" y="273.0" font-size="17" text-anchor="middle" font-weight="700">Adapter</text>
+<line x1="410" y1="284" x2="530" y2="284" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="410" y1="298" x2="530" y2="298" stroke="#1F3146" stroke-width="1.2"/>
+<text x="422.0" y="319.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ Request()</text>
+<path d="M160.0,90.0 L230.0,90.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<path d="M445.0,250.0 L353.0,138.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#inh)"/>
+<path d="M495.0,250.0 L680.5,136.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#inh)"/>
+<text x="603.8" y="213.0" font-size="15" fill="#38536A">implementáció</text>
+<path d="M620,265 H801 L815,279 V341 H620 z" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M801,265 V279 H815" fill="none" stroke="#1F3146" stroke-width="1.2"/>
+<text x="632.0" y="288.0" font-size="15" font-family="Consolas, 'Courier New', monospace">Request() {</text>
+<text x="648.5" y="308.0" font-size="15" font-family="Consolas, 'Courier New', monospace">SpecificRequest();</text>
+<text x="632.0" y="328.0" font-size="15" font-family="Consolas, 'Courier New', monospace">}</text>
+<path d="M530.0,314.0 L620.0,305.0" fill="none" stroke="#38536A" stroke-width="1.2" stroke-dasharray="5 4"/>
+</g>
+</svg>

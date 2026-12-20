@@ -28,7 +28,8 @@ A `pnpm-workspace.yaml` 7 napos minimális kiadási kort ír elő minden függő
 | `src/lib/rehype-note-layout.mjs` | A szövegközi forrásjelölések eltávolítása (a források a témakör végén, összecsukva jelennek meg), a kódblokkok párosítása a magyarázatukkal, illetve a „Fejezetvégi önellenőrzés” összecsukása; elé kerül a témakör saját fogalomtára (`TopicGlossary`, a `glossary.json` `topic`/`also` mezői alapján) |
 | `src/scripts/` | Kliensoldali viselkedés: téma, pomodoro (fejléc jobb sarka), JR.Kazeaze kabala és emlékeztetők (`companion.ts`), egyedi vízszintes görgetősávok (`scrollers.ts`), tartalomjegyzék, kereső, scroll story, Mermaid, ábranagyítás felugró ablakban (`figure-zoom.ts`) |
 | `public/` | Pixel-art hátterek a ZV Hub-ból (`lands/`, a témakörök fejlécei sorban váltják egymást), a kabala sprite-jai (`companion/`), a jegyzetek képei (`media/`) |
-| `docs/` | Tárgyankénti ábrajegyzék (`abrajegyzek-<tárgy>.md`): a még elkészítendő ábrák listája forrással és javaslattal. Az `abra-forrasok/<tárgy>/` mappában a hivatkozott dia- és könyvoldalak képei vannak, az újrarajzoláshoz. |
+| `docs/` | Tárgyankénti ábrajegyzék (`abrajegyzek-<tárgy>.md`): az ábrák listája forrással és javaslattal. Az `abra-forrasok/<tárgy>/` mappában a hivatkozott dia- és könyvoldalak képei vannak, az `abra-svg/<tárgy>/` mappában az ábrák SVG-forrásai. Az `abra-svg/render.py` headless Chrome-mal rendereli őket a `public/media/` PNG-jeivé, a `dark_preview.py` a sötét módú képszűrőt utánozza. |
+| `tools/source-compare-<tárgy>/` | Helyi összevető oldal: minden ábra a forrásoldal mellett, döntéssel és megjegyzéssel (fájlból is megnyitható; a `figures.js` az ábralista). |
 | `design-preview/` | Az elfogadott statikus design-előnézet, referenciának |
 
 A tartalmat egyszer másoltuk át a ZV Hub-ból (`scripts/import-from-zv-hub.mjs`). A szerkesztés már itt történik, ezért **ne futtasd újra az importot**: felülírná a `src/content`, `src/data` és `src/zv` mappákat.

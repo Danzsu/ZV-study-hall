@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="690" viewBox="0 0 900 690">
+<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="gx" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38536A"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="24" y="32" font-size="18" text-anchor="start" font-weight="700">A) Statikus tagváltozót nem statikus objektummal (zárral) védünk</text>
+<g><path d="M456,74 v-8 a9,9 0 0 1 18,0 v8" fill="none" stroke="#1F3146" stroke-width="2.5"/><rect x="451" y="74" width="28" height="22" rx="4" fill="#E2E8EC" stroke="#1F3146" stroke-width="2"/><circle cx="465" cy="83" r="3" fill="#1F3146"/><rect x="463.8" y="84" width="2.4" height="6" fill="#1F3146"/></g>
+<text x="465" y="122" font-size="17" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">obj1.syncObject</text>
+<rect x="395" y="150" width="140" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="465" y="175" font-size="17" text-anchor="middle" font-weight="700" font-family="Consolas, 'Courier New', monospace">var1</text>
+<text x="465" y="196" font-size="15" text-anchor="middle" fill="#38536A" font-family="Consolas, 'Courier New', monospace">(static)</text>
+<g><path d="M456,254 v-8 a9,9 0 0 1 18,0 v8" fill="none" stroke="#1F3146" stroke-width="2.5"/><rect x="451" y="254" width="28" height="22" rx="4" fill="#E2E8EC" stroke="#1F3146" stroke-width="2"/><circle cx="465" cy="263" r="3" fill="#1F3146"/><rect x="463.8" y="264" width="2.4" height="6" fill="#1F3146"/></g>
+<text x="465" y="302" font-size="17" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">obj2.syncObject</text>
+<g><rect x="233.2" y="156.95000000000002" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/><rect x="236.35" y="161.15" width="27.3" height="35.7" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/><line x1="236.35" y1="168.29000000000002" x2="263.65" y2="171.44000000000003" stroke="#2F7F72" stroke-width="1"/><line x1="236.35" y1="175.43" x2="263.65" y2="178.58" stroke="#2F7F72" stroke-width="1"/><line x1="236.35" y1="182.57" x2="263.65" y2="185.72" stroke="#2F7F72" stroke-width="1"/><line x1="236.35" y1="189.71" x2="263.65" y2="192.86" stroke="#2F7F72" stroke-width="1"/><rect x="233.2" y="195.8" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/></g>
+<text x="222" y="186" font-size="19" text-anchor="end">Szál1</text>
+<g><rect x="663.2" y="156.95000000000002" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/><rect x="666.35" y="161.15" width="27.3" height="35.7" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/><line x1="666.35" y1="168.29000000000002" x2="693.65" y2="171.44000000000003" stroke="#2F7F72" stroke-width="1"/><line x1="666.35" y1="175.43" x2="693.65" y2="178.58" stroke="#2F7F72" stroke-width="1"/><line x1="666.35" y1="182.57" x2="693.65" y2="185.72" stroke="#2F7F72" stroke-width="1"/><line x1="666.35" y1="189.71" x2="693.65" y2="192.86" stroke="#2F7F72" stroke-width="1"/><rect x="663.2" y="195.8" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/></g>
+<text x="708" y="186" font-size="19" text-anchor="start">Szál2</text>
+<path d="M250,156 C260,90 340,76 441,76" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<path d="M272,92 l6.0,7.0 l13.0,-17.0" fill="none" stroke="#2F7F72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="272" y1="179" x2="392" y2="179" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<path d="M320,162 l6.0,7.0 l13.0,-17.0" fill="none" stroke="#B4473C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="658" y1="179" x2="538" y2="179" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<path d="M598,162 l6.0,7.0 l13.0,-17.0" fill="none" stroke="#B4473C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M680,204 C674,250 590,262 489,262" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<path d="M630,236 l6.0,7.0 l13.0,-17.0" fill="none" stroke="#2F7F72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="770" y="290" font-size="16" text-anchor="middle" fill="#B4473C">Mindkét szál egyszerre</text>
+<text x="770" y="311" font-size="16" text-anchor="middle" fill="#B4473C">hozzáfér var1-hez</text>
+<line x1="20" y1="340" x2="880" y2="340" stroke="#C5D5E4" stroke-width="1.5"/>
+<text x="24" y="376" font-size="18" text-anchor="start" font-weight="700">B) Nem statikus tagváltozót statikus objektummal védünk</text>
+<rect x="395" y="400" width="140" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="465" y="435" font-size="17" text-anchor="middle" font-weight="700" font-family="Consolas, 'Courier New', monospace">obj1.var1</text>
+<g><path d="M456,518 v-8 a9,9 0 0 1 18,0 v8" fill="none" stroke="#1F3146" stroke-width="2.5"/><rect x="451" y="518" width="28" height="22" rx="4" fill="#E2E8EC" stroke="#1F3146" stroke-width="2"/><circle cx="465" cy="527" r="3" fill="#1F3146"/><rect x="463.8" y="528" width="2.4" height="6" fill="#1F3146"/></g>
+<text x="465" y="566" font-size="17" text-anchor="middle" font-family="Consolas, 'Courier New', monospace">syncObject (static)</text>
+<rect x="395" y="606" width="140" height="58" rx="6" fill="#DCEAFD" stroke="#1F3146" stroke-width="2"/>
+<text x="465" y="641" font-size="17" text-anchor="middle" font-weight="700" font-family="Consolas, 'Courier New', monospace">obj2.var1</text>
+<g><rect x="233.2" y="506.95" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/><rect x="236.35" y="511.15" width="27.3" height="35.7" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/><line x1="236.35" y1="518.29" x2="263.65" y2="521.4399999999999" stroke="#2F7F72" stroke-width="1"/><line x1="236.35" y1="525.43" x2="263.65" y2="528.5799999999999" stroke="#2F7F72" stroke-width="1"/><line x1="236.35" y1="532.5699999999999" x2="263.65" y2="535.7199999999999" stroke="#2F7F72" stroke-width="1"/><line x1="236.35" y1="539.71" x2="263.65" y2="542.86" stroke="#2F7F72" stroke-width="1"/><rect x="233.2" y="545.8000000000001" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/></g>
+<text x="222" y="536" font-size="19" text-anchor="end">Szál1</text>
+<g><rect x="663.2" y="506.95" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/><rect x="666.35" y="511.15" width="27.3" height="35.7" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/><line x1="666.35" y1="518.29" x2="693.65" y2="521.4399999999999" stroke="#2F7F72" stroke-width="1"/><line x1="666.35" y1="525.43" x2="693.65" y2="528.5799999999999" stroke="#2F7F72" stroke-width="1"/><line x1="666.35" y1="532.5699999999999" x2="693.65" y2="535.7199999999999" stroke="#2F7F72" stroke-width="1"/><line x1="666.35" y1="539.71" x2="693.65" y2="542.86" stroke="#2F7F72" stroke-width="1"/><rect x="663.2" y="545.8000000000001" width="33.6" height="5.25" rx="2.1" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/></g>
+<text x="708" y="536" font-size="19" text-anchor="start">Szál2</text>
+<path d="M250,506 C260,450 340,429 392,429" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<path d="M272,450 l6.0,7.0 l13.0,-17.0" fill="none" stroke="#2F7F72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="272" y1="529" x2="439" y2="529" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<path d="M330,512 l6.0,7.0 l13.0,-17.0" fill="none" stroke="#2F7F72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="658" y1="529" x2="491" y2="529" stroke="#38536A" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#gx)"/>
+<text x="580" y="516" font-size="16" text-anchor="middle" fill="#B4473C">blokkolt</text>
+<path d="M680,554 C674,612 590,635 538,635" fill="none" stroke="#38536A" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#gx)"/>
+<text x="770" y="650" font-size="16" text-anchor="middle" fill="#B4473C">Nem tud hozzáférni,</text>
+<text x="770" y="671" font-size="16" text-anchor="middle" fill="#B4473C">mert a központi zárra vár</text>
+</g>
+</svg>

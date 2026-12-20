@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="390" viewBox="0 0 720 390">
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+    <text x="60" y="42" font-size="19" font-weight="700">Rétegek:</text>
+
+    <rect x="60" y="62" width="520" height="52" rx="8" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="320" y="95" text-anchor="middle" font-size="19" font-weight="700">Alkalmazás</text>
+
+    <g fill="#D1EEE8" stroke="#1D6365" stroke-width="1.8">
+      <rect x="60" y="130" width="520" height="52" rx="8"/>
+      <rect x="60" y="194" width="520" height="52" rx="8"/>
+      <rect x="60" y="258" width="520" height="52" rx="8"/>
+    </g>
+    <g font-size="19" font-weight="700" text-anchor="middle">
+      <text x="320" y="163">Magasabb szintű .NET-komponensek</text>
+      <text x="320" y="227">Base Class Library (BCL)</text>
+      <text x="320" y="291">Common Language Runtime (CLR)</text>
+    </g>
+
+    <rect x="60" y="326" width="520" height="52" rx="8" fill="#E2E8EC" stroke="#38536A" stroke-width="1.8"/>
+    <text x="320" y="359" text-anchor="middle" font-size="19" font-weight="700">Operációs rendszer</text>
+
+    <!-- .NET bracket over the three middle layers -->
+    <path d="M592,130 H606 V310 H592 M606,220 H618" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+    <text x="640" y="227" font-size="20" font-weight="700" fill="#1D6365">.NET</text>
+  </g>
+</svg>

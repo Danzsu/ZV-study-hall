@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560">
+<defs>
+<marker id="inh" viewBox="0 0 12 12" refX="11.5" refY="6" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,0.6 L11.5,6 L0.6,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+<marker id="open" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#1F3146" stroke-width="1.2"/></marker>
+<marker id="openT" viewBox="0 0 12 12" refX="11.2" refY="6" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.8,0.8 L11.2,6 L0.8,11.2" fill="none" stroke="#2F7F72" stroke-width="1.2"/></marker>
+<marker id="call" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1 L12,6 L0,11 z" fill="#1F3146"/></marker>
+<marker id="dia" viewBox="0 0 20 12" refX="19.4" refY="6" markerWidth="26" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0.6,6 L10,0.6 L19.4,6 L10,11.4 z" fill="#fff" stroke="#1F3146" stroke-width="0.9"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="66" width="163" height="62" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.6"/>
+<text x="121.5" y="89.0" font-size="17" text-anchor="middle" font-weight="700">DrawingEditor</text>
+<line x1="40" y1="100" x2="203" y2="100" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="40" y1="114" x2="203" y2="114" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="330" y="30" width="288" height="118" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="474.0" y="50.0" font-size="14" text-anchor="middle" fill="#38536A">«abstract»</text>
+<text x="474.0" y="71.0" font-size="17" text-anchor="middle" font-weight="700" font-style="italic">Shape</text>
+<line x1="330" y1="82" x2="618" y2="82" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="330" y1="96" x2="618" y2="96" stroke="#1F3146" stroke-width="1.2"/>
+<text x="342.0" y="117.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + BoundingBox()</text>
+<text x="342.0" y="137.0" font-size="15" font-family="Consolas, 'Courier New', monospace" font-style="italic">«abstract» + CreateManipulator()</text>
+<rect x="790" y="40" width="120" height="62" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="850.0" y="63.0" font-size="17" text-anchor="middle" font-weight="700">TextView</text>
+<line x1="790" y1="74" x2="910" y2="74" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="790" y1="88" x2="910" y2="88" stroke="#1F3146" stroke-width="1.2"/>
+<rect x="110" y="300" width="197" height="100" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="208.5" y="323.0" font-size="17" text-anchor="middle" font-weight="700">LineShape</text>
+<line x1="110" y1="334" x2="307" y2="334" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="110" y1="348" x2="307" y2="348" stroke="#1F3146" stroke-width="1.2"/>
+<text x="122.0" y="369.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ BoundingBox()</text>
+<text x="122.0" y="389.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ CreateManipulator()</text>
+<rect x="400" y="300" width="197" height="100" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.6"/>
+<text x="498.5" y="323.0" font-size="17" text-anchor="middle" font-weight="700">TextShape</text>
+<line x1="400" y1="334" x2="597" y2="334" stroke="#1F3146" stroke-width="1.2"/>
+<line x1="400" y1="348" x2="597" y2="348" stroke="#1F3146" stroke-width="1.2"/>
+<text x="412.0" y="369.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ BoundingBox()</text>
+<text x="412.0" y="389.0" font-size="15" font-family="Consolas, 'Courier New', monospace">+ CreateManipulator()</text>
+<path d="M203.0,96.0 L330.0,96.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="322.0" y="118.0" font-size="15" text-anchor="end">0..*</text>
+<path d="M208.5,300.0 L440.0,148.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#inh)"/>
+<path d="M498.5,300.0 L530.0,148.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#inh)"/>
+<path d="M597.0,317.0 L850.0,317.0 L850.0,102.0" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)"/>
+<text x="840.0" y="128.0" font-size="15" text-anchor="end" font-family="Consolas, 'Courier New', monospace">+text</text>
+<path d="M660,360 H899 L913,374 V436 H660 z" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M899,360 V374 H913" fill="none" stroke="#1F3146" stroke-width="1.2"/>
+<text x="672.0" y="383.0" font-size="15" font-family="Consolas, 'Courier New', monospace">BoundingBox() {</text>
+<text x="688.5" y="403.0" font-size="15" font-family="Consolas, 'Courier New', monospace">return text-&gt;GetExtent();</text>
+<text x="672.0" y="423.0" font-size="15" font-family="Consolas, 'Courier New', monospace">}</text>
+<path d="M597.0,364.0 L660.0,390.0" fill="none" stroke="#38536A" stroke-width="1.2" stroke-dasharray="5 4"/>
+<path d="M620,460 H892 L906,474 V536 H620 z" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.4"/>
+<path d="M892,460 V474 H906" fill="none" stroke="#1F3146" stroke-width="1.2"/>
+<text x="632.0" y="483.0" font-size="15" font-family="Consolas, 'Courier New', monospace">CreateManipulator() {</text>
+<text x="648.5" y="503.0" font-size="15" font-family="Consolas, 'Courier New', monospace">return new TextManipulator();</text>
+<text x="632.0" y="523.0" font-size="15" font-family="Consolas, 'Courier New', monospace">}</text>
+<path d="M550.0,400.0 L620.0,490.0" fill="none" stroke="#38536A" stroke-width="1.2" stroke-dasharray="5 4"/>
+</g>
+</svg>

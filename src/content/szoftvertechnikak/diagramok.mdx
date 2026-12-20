@@ -18,11 +18,7 @@ Egy osztálydiagram olvasásakor öt kérdést érdemes sorban feltenni. Melyik 
 
 ## Az osztály doboza
 
-<Callout kind="figure" title="Ábra helye: Az osztály dobozának részei">
-
-Egyetlen osztálydoboz három rekesszel (név, attribútumok, műveletek), mellettük feliratokkal: hol áll a sztereotípia, a láthatósági jel, az aláhúzott statikus tag és a dőlt absztrakt művelet.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-01-osztalydoboz" caption="Az osztály dobozának részei" alt="Az «abstract» Shape osztály doboza három rekesszel: név, attribútumok és műveletek. A feliratok megmutatják a sztereotípiát, a dőlt absztrakt nevet és műveletet, az aláhúzott statikus Count mezőt és a tagok előtti láthatósági jeleket (+, #, -, ~)." />
 
 Az osztályt téglalap jelöli, amelyet vízszintes vonalak három rekeszre osztanak. Felül a név, középen az attribútumok (adattagok), alul a műveletek (metódusok). Csak a név kötelező. A minták ábráin az attribútumrekesz gyakran üres, és a műveleteknek is csak a mintához lényeges része szerepel. Az üres rekesz tehát nem azt jelenti, hogy az osztálynak nincs adattagja, csak azt, hogy ezen az ábrán nem fontos.
 
@@ -129,11 +125,7 @@ A rombusz nem nyílhegy. Az egész (a tartalmazó) oldalán ül, vagyis éppen a
 
 ### Általánosítás (öröklés)
 
-<Callout kind="figure" title="Ábra helye: Jelkártya – általánosítás">
-
-Két doboz egymás alatt: fent `Graphic` (dőlt név), lent `LineG`. Folytonos vonal köti össze őket, a felső végén, a `Graphic`-nél üres (fehér) háromszög. Mellette felirat: „a LineG egy Graphic”, és egy kis nyíl, hogy a vonal a gyerektől a szülő felé olvasandó.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-02-altalanositas" caption="Jelkártya: általánosítás" alt="A LineG doboztól folytonos vonal fut a dőlt nevű Graphic dobozig, a vonal végén, a Graphicnál üres háromszög. Oldalt nyíl jelzi, hogy a kapcsolat a gyerektől a szülő felé olvasandó: a LineG egy Graphic." />
 
 Az általánosítást folytonos vonal jelöli, amelynek a végén üres háromszög van. A háromszög a **szülőnél** (az általánosabb osztálynál) áll, a nyíl tehát a gyerektől a szülő felé mutat. Ha egy szülőnek több gyereke van, a vonalak egyetlen közös háromszögbe futhatnak össze, ahogy a minták ábráin is.
 
@@ -157,11 +149,7 @@ Tipikus hiba a háromszöget a gyereknél rajzolni, mert „a szülő adja tová
 
 ### Interfész megvalósítása
 
-<Callout kind="figure" title="Ábra helye: Jelkártya – interfész megvalósítása">
-
-Fent `«interface» ITemperatureSensor` doboz, lent `FahrenheitSensorAdapter`. Szaggatott vonal, a felső végén, az interfésznél üres háromszög. Mellette kicsiben a nyalóka-változat: az osztályhoz folytonos vonallal kötött kis kör `ITemperatureSensor` felirattal. Felirat: „a FahrenheitSensorAdapter megvalósítja az ITemperatureSensor interfészt”.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-03-megvalositas" caption="Jelkártya: interfész megvalósítása" alt="A FahrenheitSensorAdapter dobozától szaggatott vonal fut az «interface» ITemperatureSensor dobozig, a végén, az interfésznél üres háromszög. Jobbra ugyanez nyalóka-jelöléssel: az osztályhoz folytonos vonallal kötött kis kör ITemperatureSensor felirattal." />
 
 Az interfész megvalósítását (realizációját) szaggatott vonal és üres háromszög jelöli, a háromszög az **interfésznél** áll. Ugyanaz a forma, mint az öröklésnél, csak szaggatott vonallal. Egyes eszközök szaggatott, nyitott hegyű nyilat rajzolnak «realize» vagy «implements» felirattal, a nyalóka-jelölésnél pedig egyszerű folytonos vonal köti az osztályt a körhöz.
 
@@ -190,11 +178,7 @@ Tipikus hiba, hogy a megvalósítás folytonos vonalat kap, vagy az öröklés s
 
 ### Asszociáció
 
-<Callout kind="figure" title="Ábra helye: Jelkártya – asszociáció szerepnévvel és multiplicitással">
-
-Bal oldalon `Document`, jobb oldalon `View` doboz. Egy folytonos vonal a View felé nyitott nyílheggyel, a View-végen `-views` szerepnév és `0..*` multiplicitás. Egy második, ellentétes irányú vonal a Document felé nyitott nyílheggyel, a Document-végen `-document` és `1`. Feliratok: „egy dokumentumhoz 0..* nézet”, „egy nézethez pontosan 1 dokumentum”.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-04-asszociacio" caption="Jelkártya: asszociáció szerepnévvel és multiplicitással" alt="Document és View között két irányított asszociáció. A View felé mutató vonal View-végén -views és 0..*, a Document felé mutatóén -document és 1 áll. Alatta az olvasat: egy dokumentumhoz 0..* nézet, egy nézethez pontosan 1 dokumentum." />
 
 Az asszociációt két osztály közötti folytonos vonal jelöli. A végén álló nyitott nyílhegy a navigálhatóságot mutatja: a nyílhegy felőli osztály a másikból elérhető, vagyis a túloldali osztály hivatkozást tárol rá. Egy kis x a vonal végén azt jelenti, hogy arra nem navigálható. Ha egyik végén sincs jel, a navigálhatóság nincs megadva, ezt rendszerint kétirányúnak olvassuk. A minták ábráin a `Client` és az absztrakt szerep közötti nyíl is ilyen irányított asszociáció: a kliens hivatkozást tart rá.
 
@@ -256,11 +240,7 @@ Az Observer minta osztálydiagramján a Subject felől egy nyitott hegyű vonal 
 
 ### Aggregáció
 
-<Callout kind="figure" title="Ábra helye: Jelkártya – aggregáció">
-
-Bal oldalon `Context`, jobb oldalon `Strategy` doboz. Folytonos vonal, a Context-végen üres rombusz, a Strategy-végen nyitott nyílhegy és `strategy` szerepnév. Felirat: „a Context tartalmaz egy Strategyt, amely nélküle is létezhet”.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-05-aggregacio" caption="Jelkártya: aggregáció" alt="Context és Strategy között folytonos vonal, a Context-végen üres rombusz, a Strategy-végen nyitott nyílhegy és strategy szerepnév. A Context tartalmaz egy Strategyt, amely nélküle is létezhet." />
 
 Az aggregációt folytonos vonal jelöli, amelynek az egyik végén üres rombusz áll. A rombusz az **egész** (a tartalmazó) oldalán van, a túlsó végen a rész, ott lehet nyílhegy, szerepnév és multiplicitás. A diákon három helyen látszik: a Strategy ábráján Context ◇→ Strategy, a Composite ábráján Composite ◇→ Component `children 0..*` szerepnévvel, a Mementóén Caretaker ◇→ Memento.
 
@@ -292,11 +272,7 @@ Tipikus hiba a rombuszt a rész oldalára rajzolni. Kódból az aggregáció és
 
 ### Kompozíció
 
-<Callout kind="figure" title="Ábra helye: Jelkártya – kompozíció">
-
-Bal oldalon `Invoice`, jobb oldalon `InvoiceLine` doboz. Folytonos vonal, az Invoice-végen teli (fekete) rombusz és `1`, az InvoiceLine-végen `lines` szerepnév és `1..*`. Felirat: „a számla tételekből áll, a tételek a számlával együtt jönnek létre és szűnnek meg”.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-06-kompozicio" caption="Jelkártya: kompozíció" alt="Invoice és InvoiceLine között folytonos vonal, az Invoice-végen teli rombusz és 1, az InvoiceLine-végen -lines és 1..*. A tételek a számlával együtt jönnek létre és szűnnek meg." />
 
 A kompozíciós kapcsolatot teli (fekete) rombusz jelöli, szintén az **egész** oldalán. Az egész oldali multiplicitás legfeljebb 1 lehet (`1` vagy `0..1`), mert egy rész egyszerre csak egy egészhez tartozhat. Ritkábban a részt az egész dobozába rajzolják bele.
 
@@ -327,11 +303,7 @@ Tipikus hiba a teli rombusz ott, ahol a rész kívülről érkezik és cserélhe
 
 ### Függőség
 
-<Callout kind="figure" title="Ábra helye: Jelkártya – függőség">
-
-Bal oldalon `MyApplication`, jobb oldalon `MyDocument` doboz. Szaggatott vonal nyitott nyílheggyel a MyDocument felé, a vonalon `«create»` felirat. Felirat: „a MyApplication létrehoz MyDocument példányokat, de nem tárolja őket”.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-07-fuggoseg" caption="Jelkártya: függőség" alt="A MyApplication dobozától szaggatott, «create» feliratú vonal fut a MyDocument felé, a végén nyitott nyílheggyel. Alatta figyelmeztetés: szaggatott vonal üres háromszöggel megvalósítás, nyitott nyílheggyel függőség." />
 
 A függőségi kapcsolatot szaggatott vonal és nyitott nyílhegy jelöli, a használó (kliens) felől a **használt** osztály felé. A fajtáját sztereotípia pontosíthatja: «create» (példányt hoz létre), «use» (használja). A minták diáin a sztereotípia idézőjelek nélkül, egyszerű `Create` feliratként szerepel. Csomagok, rétegek között is ez a jel áll: a felső réteg függ az alsótól.
 
@@ -359,11 +331,7 @@ A szaggatott vonal végén álló jel két kapcsolatot különböztet meg, ezér
 
 ### A kapcsolatok egy táblázatban
 
-<Callout kind="figure" title="Ábra helye: A hat kapcsolat jele egy lapon">
-
-Hat sor, mindegyikben két kis doboz (X és Y) és köztük a kapcsolat jele: általánosítás, megvalósítás, asszociáció, aggregáció, kompozíció, függőség. Minden sor mellett a mondatminta, és egy kiemelés, melyik végen áll a jel.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-08-hat-kapcsolat" caption="A hat kapcsolat jele egy lapon" alt="Hat sor, mindegyikben egy X és egy Y doboz a kapcsolat jelével: általánosítás, megvalósítás, asszociáció, aggregáció, kompozíció, függőség. A jelet hordozó doboz kiemelt, mellette a mondatminta és a C#-megfelelő." />
 
 A mondatmintákban X az az osztály, amelynek a kódjában a másik, Y neve szerepel. Az öröklésnél ez a gyerek, a rombuszos kapcsolatoknál az egész.
 
@@ -428,11 +396,7 @@ A kész ábra az Observer minta: a Clock a ConcreteSubject, a DigitalDisplay a C
 
 A szekvenciadiagram egyetlen forgatókönyvet mutat: egy konkrét futás során melyik objektum melyiknek milyen üzenetet küld, és milyen sorrendben. Vízszintesen az objektumok állnak (nem az osztályok), függőlegesen lefelé telik az idő. A sorrend számít, a távolság nem: két nyíl közti hely semmit nem mond az eltelt időről. Az összes üzenetfajta és operátor: <LessonLink id="szofttech-uml-abratar" anchor="szekvenciadiagram">UML-ábratár: szekvenciadiagram</LessonLink>.
 
-<Callout kind="figure" title="Ábra helye: A szekvenciadiagram elemei egy ábrán">
-
-Elemkártya három életvonallal (`c : Client`, `doc1 : Document`, `v : View`): fejdoboz, szaggatott életvonal, aktivációs sáv, szinkron hívás teli nyílheggyel, szaggatott válasznyíl, önhívás egymásba ágyazott sávval, aszinkron üzenet nyitott nyílheggyel, létrehozó üzenet a lejjebb kezdődő fejdobozba, és X az egyik életvonal végén. Minden elem mellett rövid felirat.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-09-szekvencia-elemek" caption="A szekvenciadiagram elemei" alt="Három életvonal (c : Client, doc1 : Document, v : View) a szekvenciadiagram elemeivel: fejdoboz, életvonal, aktivációs sáv, «create» üzenet a lejjebb kezdődő v fejdobozába, SetData(x) szinkron hívás teli heggyel, UpdateAllViews() önhívás beágyazott sávval, Update() és GetData(), szaggatott data válasz, SaveAsync() aszinkron üzenet nyitott heggyel, végül Dispose() és X a v életvonalán." />
 
 ### Életvonal és aktivációs sáv
 
@@ -495,6 +459,8 @@ class Subject
     }
 }
 ```
+
+<Figure assetId="szoftvertechnikak-diagramok-11-opt-loop" caption="Az opt és a loop fragmentum a Subject kódjához" alt="c : Client SetState(value) hívást küld az s : Subjectnek. Ezen belül egy opt keret [value != state] feltétellel tartalmazza a Notify() önhívást, abban pedig egy loop keret [minden regisztrált megfigyelőre] az o : IObserver felé küldött Update() hívást." />
 
 ### A szekvenciadiagram és a kód
 
@@ -667,11 +633,7 @@ A két háromszögből a `: Subject` öröklés és az `override`, az asszociác
 
 ### A Composite rekurzív szerkezete
 
-<Callout kind="figure" title="Ábra helye: A Composite két vonala kiemelve">
-
-A Composite általános szerkezete, amelyen a Composite és a Component közötti két vonal ki van emelve: az öröklés (üres háromszög a Componentnél) és a visszafutó aggregáció (üres rombusz a Compositenál, nyitott nyílhegy a Componentnél, `+children` és `0..*`). A két vonal mellett a két mondat: „a Composite egy Component” és „a Composite Componenteket tartalmaz”.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-diagramok-10-composite-ket-vonal" caption="A Composite két vonala kiemelve" alt="A Composite minta szerkezete a dia alapján: Client → «abstract» Component, alatta Leaf és Composite öröklési vonallal. Kiemelve a Composite és a Component közti öröklés (a Composite egy Component) és a Compositenál üres rombusszal induló, a Componenthez +children 0..* végű aggregáció (a Composite Componenteket tartalmaz). A Composite Operation() megjegyzése minden gyereken meghívja az Operation()-t." />
 
 A Composite ábráján ugyanazt a két dobozt két vonal is összeköti, és ez a minta kulcsa. Az egyik az öröklés a Compositetól a Componentig: „a Composite egy Component”. A másik egy aggregáció, amely a Compositetól visszafut a Componenthez, a rombusz a Compositenál, a `children 0..*` a Component-végen: „a Composite akárhány Componentet tartalmaz”. A kettőből együtt következik a rekurzió. A gyerek Component típusú, tehát lehet levél, de lehet újabb Composite is, amelynek szintén vannak gyerekei.
 

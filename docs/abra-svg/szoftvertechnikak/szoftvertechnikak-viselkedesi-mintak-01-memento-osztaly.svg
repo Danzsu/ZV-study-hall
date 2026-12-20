@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350">
+<defs>
+<marker id="open" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="openT" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#1D6365" stroke-width="1.6"/></marker>
+<marker id="filled" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1.5 L13,7 L1,12.5 z" fill="#1F3146"/></marker>
+<marker id="tri" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L19,10 L1,19 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="diamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,7 L12,1 L23,7 L12,13 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="70" y="40" width="310" height="134" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M70,74 L70,46 Q70,40 76,40 L374,40 Q380,40 380,46 L380,74 z" fill="#DCEAFD"/>
+<text x="225.0" y="63" font-size="17" text-anchor="middle" font-weight="700">Originator</text>
+<line x1="70" y1="74" x2="380" y2="74" stroke="#1F3146" stroke-width="1.6"/>
+<text x="82" y="98.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- state</text>
+<line x1="70" y1="112" x2="380" y2="112" stroke="#1F3146" stroke-width="1.6"/>
+<text x="82" y="136.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ SetMemento ( [in] m : Memento )</text>
+<text x="82" y="160.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ CreateMemento ( ) : Memento</text>
+<rect x="70" y="40" width="310" height="134" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="520" y="40" width="170" height="134" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M520,74 L520,46 Q520,40 526,40 L684,40 Q690,40 690,46 L690,74 z" fill="#DCEAFD"/>
+<text x="605.0" y="63" font-size="17" text-anchor="middle" font-weight="700">Memento</text>
+<line x1="520" y1="74" x2="690" y2="74" stroke="#1F3146" stroke-width="1.6"/>
+<text x="532" y="98.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- state</text>
+<line x1="520" y1="112" x2="690" y2="112" stroke="#1F3146" stroke-width="1.6"/>
+<text x="532" y="136.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ GetState ( )</text>
+<text x="532" y="160.28" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">+ SetState ( )</text>
+<rect x="520" y="40" width="170" height="134" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<rect x="820" y="40" width="150" height="66" rx="6" fill="#F4F6FB" stroke="none"/>
+<path d="M820,74 L820,46 Q820,40 826,40 L964,40 Q970,40 970,46 L970,74 z" fill="#DCEAFD"/>
+<text x="895.0" y="63" font-size="17" text-anchor="middle" font-weight="700">Caretaker</text>
+<line x1="820" y1="74" x2="970" y2="74" stroke="#1F3146" stroke-width="1.6"/>
+<line x1="820" y1="90" x2="970" y2="90" stroke="#1F3146" stroke-width="1.6"/>
+<rect x="820" y="40" width="150" height="66" rx="6" fill="none" stroke="#1F3146" stroke-width="1.6" />
+<path d="M380,93.0 L520,93.0" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<text x="450" y="83.0" font-size="15" text-anchor="middle">«create»</text>
+<path d="M820,57 L690,57" fill="none" stroke="#1F3146" stroke-width="1.6" marker-start="url(#diamond)" marker-end="url(#open)"/>
+<text x="700" y="82" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">- memento</text>
+<path d="M70,215 L300.25,215 L314.25,229 L314.25,257 L70,257 z" fill="#fff" stroke="#38536A" stroke-width="1.5"/>
+<path d="M300.25,215 L300.25,229 L314.25,229" fill="#E2E8EC" stroke="#38536A" stroke-width="1.5"/>
+<text x="82" y="241" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">return new Memento(state)</text>
+<path d="M70,280 L267.25,280 L281.25,294 L281.25,322 L70,322 z" fill="#fff" stroke="#38536A" stroke-width="1.5"/>
+<path d="M267.25,280 L267.25,294 L281.25,294" fill="#E2E8EC" stroke="#38536A" stroke-width="1.5"/>
+<text x="82" y="306" font-size="15" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">state = m-&gt;GetState()</text>
+<path d="M70,155.0 L52,155.0 L52,236.0 L70,236.0" fill="none" stroke="#38536A" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M70,131.0 L34,131.0 L34,301.0 L70,301.0" fill="none" stroke="#38536A" stroke-width="1.4" stroke-dasharray="4 4"/>
+</g>
+</svg>

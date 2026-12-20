@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="660" viewBox="0 0 920 660">
+<defs>
+<marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="open" viewBox="-1 -1 13 12" refX="11" refY="5" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="tri" viewBox="-1 -1 18 18" refX="16" refY="8" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<line x1="40" y1="58" x2="880" y2="58" stroke="#1F3146" stroke-width="1.8"/>
+<circle cx="460" cy="58" r="32" fill="#D1EEE8" stroke="#1F3146" stroke-width="2"/>
+<circle cx="449" cy="50" r="3.5" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<circle cx="471" cy="50" r="3.5" fill="none" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M444,66 Q460,78 476,66" fill="none" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="437" y1="82" x2="405" y2="118" stroke="#1F3146" stroke-width="1.8" marker-end="url(#call)"/>
+<line x1="515" y1="118" x2="483" y2="82" stroke="#1F3146" stroke-width="1.8" marker-end="url(#call)"/>
+<rect x="60" y="120" width="800" height="50" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="460.0" y="152.0" font-size="20" text-anchor="middle" font-weight="700">Felhasználói felület komponensei</text>
+<rect x="60" y="170" width="800" height="50" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="460.0" y="202.0" font-size="20" text-anchor="middle" font-weight="700">Felhasználói folyamat komponensek</text>
+<rect x="60" y="220" width="800" height="50" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="460.0" y="252.0" font-size="20" text-anchor="middle" font-weight="700">Szolgáltatásinterfészek</text>
+<rect x="60" y="270" width="330" height="76" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="225.0" y="302.5" font-size="20" text-anchor="middle" font-weight="700">Üzleti</text>
+<text x="225.0" y="327.5" font-size="20" text-anchor="middle" font-weight="700">munkafolyamatok</text>
+<rect x="390" y="270" width="270" height="76" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="525.0" y="302.5" font-size="20" text-anchor="middle" font-weight="700">Üzleti</text>
+<text x="525.0" y="327.5" font-size="20" text-anchor="middle" font-weight="700">komponensek</text>
+<rect x="660" y="270" width="200" height="76" rx="0" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="760.0" y="302.5" font-size="20" text-anchor="middle" font-weight="700">Üzleti</text>
+<text x="760.0" y="327.5" font-size="20" text-anchor="middle" font-weight="700">entitások</text>
+<rect x="60" y="346" width="430" height="76" rx="0" fill="#D1EEE8" stroke="#1F3146" stroke-width="1.8"/>
+<text x="275.0" y="378.5" font-size="20" text-anchor="middle" font-weight="700">Adathozzáférési</text>
+<text x="275.0" y="403.5" font-size="20" text-anchor="middle" font-weight="700">logika</text>
+<rect x="490" y="346" width="370" height="76" rx="0" fill="#D1EEE8" stroke="#1F3146" stroke-width="1.8"/>
+<text x="675.0" y="378.5" font-size="20" text-anchor="middle" font-weight="700">Szolgáltatás-</text>
+<text x="675.0" y="403.5" font-size="20" text-anchor="middle" font-weight="700">ügynökök</text>
+<path d="M203,470 V570 A72,16 0 0 0 347,570 V470 Z" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<ellipse cx="275" cy="470" rx="72" ry="16" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="275" y="620" font-size="20" text-anchor="middle" font-weight="700">Adatforrások</text>
+<line x1="253" y1="424" x2="253" y2="456" stroke="#1F3146" stroke-width="1.8" marker-end="url(#call)"/>
+<line x1="297" y1="456" x2="297" y2="424" stroke="#1F3146" stroke-width="1.8" marker-end="url(#call)"/>
+<path d="M620,478 L652,446 H762 V556 L730,588 Z" fill="#E2E8EC" stroke="#1F3146" stroke-width="2" stroke-linejoin="round"/>
+<path d="M730,478 L762,446" fill="none" stroke="#1F3146" stroke-width="2"/>
+<rect x="620" y="478" width="110" height="110" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="2"/>
+<text x="691.0" y="638" font-size="20" text-anchor="middle" font-weight="700">Külső szolgáltatások</text>
+<line x1="670" y1="424" x2="670" y2="460" stroke="#1F3146" stroke-width="1.8" marker-end="url(#call)"/>
+<line x1="714" y1="460" x2="714" y2="424" stroke="#1F3146" stroke-width="1.8" marker-end="url(#call)"/>
+</g>
+</svg>

@@ -12,11 +12,7 @@ A rétegelés a legalapvetőbb szervezési elv: a kódot egymásra épülő rét
 
 Akárhány réteg lehet. Egy réteg szolgáltatásokat nyújt a felette levő rétegnek, és a saját szolgáltatásait az alatta levő réteg szolgáltatásaira építve valósítja meg. A lényeg a függőség iránya: egy réteg csak az alatta levőtől függ, fordítva nincs függőség. A rétegeket egyszerű dobozokkal vagy UML-ben csomagokkal jelöljük, a függőséget szaggatott nyíl mutatja lefelé.
 
-<Callout kind="figure" title="Ábra helye: Három réteg és a függőség iránya">
-
-Három egymás alatti csomag (3. réteg, 2. réteg, 1. réteg), köztük szaggatott függőségi nyilak mindig a felső rétegtől az alatta levő felé.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-retegek-01-harom-reteg" caption="Három réteg és a függőség iránya" alt="Három egymás alatti UML-csomag: 3. réteg, 2. réteg, 1. réteg; szaggatott függőségi nyilak mindig a felső csomagtól az alatta levő felé mutatnak." />
 
 A rétegzés a felelősségi körök szétválasztásának (SoC) elve architektúraszinten. Az információs rendszerekben három technikai felelősségi kör jelenik meg. A **felhasználói felület** (UI) lehetővé teszi, hogy a felhasználó interakcióba lépjen az alkalmazással (ablakok, vezérlők, weboldalak, parancssor), megjeleníti az adatokat, fogadja a lekérdező és módosító kéréseket, és elvégzi a megadott adatok első körös validálását. Az **adathozzáférés** az adatok lekérdezése és mentése, vagyis a perzisztencia; rétegként Data Access Layernek, röviden DAL-nak (Java világában inkább Persistence-nek) nevezzük. Az **üzleti logika** az üzleti és validációs szabályokat és a folyamatokat tartalmazza.
 
@@ -38,11 +34,7 @@ A kétrétegű architektúra (gyakori nevén kliens–szerver) két részből á
 
 A diasor webshop-példájában először csak funkcionálisan választjuk szét a modulokat (vevő, számlázás, fizetés, rendelés, kosár), majd minden modulon belül a felületet és az adathozzáférést is. A kétrétegű webshop ezeket két rétegbe csoportosítja: felül a User Interface réteg (Customer UI, Invoicing UI, Payment UI, Order UI, ShoppingBasket UI), alul a Data Access réteg a megfelelő adathozzáférési komponensekkel. A rétegek belül tovább partícionálhatók, például a UI rétegben MVVM-mel (nézetek, nézetmodellek és modellek).
 
-<Callout kind="figure" title="Ábra helye: Kétrétegű webshop">
-
-Két csomag egymás alatt: a User Interface rétegben öt UI-komponens (Customer, Invoicing, Payment, Order, ShoppingBasket), a Data Access rétegben az öt megfelelő adathozzáférési komponens; szaggatott függőségi nyíl a UI-tól a Data Access felé.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-retegek-02-ketretegu-webshop" caption="Kétrétegű webshop" alt="A User Interface csomagban Customer, Invoicing, Payment, Order és ShoppingBasket UI, a Data Access csomagban az öt megfelelő adathozzáférési komponens; szaggatott függőségi nyíl mutat a User Interface csomagtól a Data Access felé." />
 
 A kétrétegű architektúra alapkérdése, hogy hova tegyük az üzleti logikát (adatintegritás, üzleti szabályok, számítások, validálás). Az egyik lehetőség a **vastag kliens** (fat client): a kliensalkalmazás a felület mellett a feldolgozási logikát is tartalmazza, a szerver elsősorban tárol. A másik a **vastag szerver** (fat server): a logika az adatbázisban fut, **tárolt eljárások** (stored procedure), triggerek és nézetek formájában, a kliens csak megjelenít és adatot küld vagy fogad. A gyakorlatban a logika gyakran a felületbe kerül.
 
@@ -58,11 +50,7 @@ A két réteg akkor elég, ha az alkalmazás tipikusan egyszerű CRUD-adatművel
 
 A háromrétegű architektúra a kétrétegűt egy üzleti logikai réteggel (Business Logic Layer, BLL) bővíti, amely a felhasználói felület és az adathozzáférési réteg közé kerül. Ha az alkalmazásban jelentős az üzleti logika, azt a SoC alapján sem a felületbe, sem az adathozzáférési rétegbe nem praktikus tenni: más a felelősségi kör, és a logika nem lenne megérthető, tesztelhető, bővíthető és újrafelhasználható a felület vagy a DAL nélkül. A függőség felülről lefelé halad: a UI a BLL-től, a BLL a DAL-tól függ.
 
-<Callout kind="figure" title="Ábra helye: Háromrétegű webshop">
-
-Három csomag egymás alatt: User Interface (öt UI-komponens), Business Logic (Customer, Invoicing, Payment, Order és ShoppingBasket üzleti logika), Data Access (öt adathozzáférési komponens); szaggatott függőségi nyilak a UI-tól a BLL felé és a BLL-től a DAL felé.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-retegek-03-haromretegu-webshop" caption="Háromrétegű webshop" alt="Három csomag egymás alatt: User Interface öt UI-komponenssel, Business Logic az öt modul üzleti logikájával, Data Access az öt adathozzáférési komponenssel; szaggatott függőségi nyilak a User Interface-től a Business Logic, onnan a Data Access felé." />
 
 A **megjelenítési réteg** kezeli a felhasználóval való interakciót: megjeleníti az adatokat, fogadja a kéréseket, és elvégzi az első körös, kliensoldali validálást (például űrlapellenőrzést). Az **üzleti logikai réteg** független a megjelenítéstől, és üzleti szabályokat, validációs szabályokat és folyamatokat tartalmaz. Egyszerű validációs szabály, hogy egy árucikk neve nem maradhat üres, vagy hogy a születési dátum nem lehet a jövőben. Logikai szabály, hogy egy számlán legalább egy tételnek kell lennie, a végösszegnek egyeznie kell a tételek összegével, a bruttó ár a nettóból számítható, a kedvezmény az összegtől vagy a vevőtől függ, és két hallgató Neptun-kódja nem lehet azonos. Folyamat, hogy egy online megrendelést előbb-utóbb ki kell szállítani és ki kell számlázni, vagy ha nincs készleten az áru, törölni kell. Ide tartozhat a tranzakció- és jogosultságkezelés is. Az **adathozzáférési réteg** végzi a CRUD-műveleteket, a perzisztálást, és elrejti a felsőbb rétegek elől az adatbázis-kezelő rendszertől (például SQL Server, Oracle) való függést.
 
@@ -76,11 +64,7 @@ Az üzleti rétegben a **szolgáltatásinterfész** vékony réteg: a kliensek c
 
 Az adatrétegben az **adathozzáférési logika** (DAL) rejti el az adatforrások sajátosságait, a **szolgáltatásügynökök** pedig a külső rendszerekkel (például fizetési vagy szállítási szolgáltatással) kommunikálnak.
 
-<Callout kind="figure" title="Ábra helye: A háromrétegű modell szereplői">
-
-Három sáv: felül a felhasználói felület komponensei és a felhasználói folyamat komponensek; középen a szolgáltatásinterfészek, az üzleti munkafolyamatok, az üzleti komponensek és oldalt az üzleti entitások; alul az adathozzáférési logika és a szolgáltatásügynökök, alattuk az adatforrások és a külső szolgáltatások.
-
-</Callout>
+<Figure assetId="szoftvertechnikak-retegek-04-szereplok" caption="A háromrétegű modell szereplői" alt="A felhasználó a felhasználói felület komponenseivel érintkezik. Alattuk a felhasználói folyamat komponensek, a szolgáltatásinterfészek, egy sorban az üzleti munkafolyamatok, üzleti komponensek és üzleti entitások, legalul az adathozzáférési logika és a szolgáltatásügynökök, amelyek az adatforrásokkal, illetve a külső szolgáltatásokkal kommunikálnak." />
 
 ### A háromrétegű architektúra előnyei és hátrányai
 
@@ -148,7 +132,7 @@ $$
 B=5\cdot 1200=6000,\quad K=0{,}10\cdot 6000=600,\quad F=B-K=5400 \text{ Ft}
 $$
 
-<Diagram kind="mermaid" title="A rendelés foglalási szekvenciája" description="Öt darab foglalása sikeres, a készlet 8-ról 3-ra csökken, a szolgáltatás 5400 forintos árat ad." code={"sequenceDiagram\n  participant C as Kliens\n  participant S as Rendelési szolgáltatás\n  participant D as Készlettár\n  C->>S: Foglal(5)\n  Note over S: 5400 Ft\n  S->>D: Foglal, ha van legalább 5\n  Note over D: 8 → 3\n  D-->>S: siker\n  S-->>C: siker, 5400 Ft"} />
+<Figure assetId="szoftvertechnikak-retegek-05-foglalas" caption="A rendelés foglalási szekvenciája" alt="A Kliens Foglal(5)-öt hív a Rendelési szolgáltatáson, amely 5400 Ft-ot számol, majd a Készlettárnál foglal; a készlet 8-ról 3-ra csökken, és a siker 5400 Ft-tal visszajut a kliensig." />
 
 Az alábbi kódban a `Reservations` az üzleti réteg szolgáltatása, az `IStock` az adathozzáférési réteg szerződése, a `Main` két hívása pedig két különböző kliens hívási helyét szemlélteti. Az árazási szabály csak a szolgáltatásban szerepel.
 

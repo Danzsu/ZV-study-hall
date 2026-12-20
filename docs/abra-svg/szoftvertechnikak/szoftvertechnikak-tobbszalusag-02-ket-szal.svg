@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<defs><marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<text x="40" y="116" font-size="18" text-anchor="start" font-weight="700">Szál 1</text>
+<text x="40" y="216" font-size="18" text-anchor="start" font-weight="700">Szál 2</text>
+<rect x="160.0" y="96.0" width="105.39999999999998" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="265.4" y1="110" x2="370.8" y2="110" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="370.8" y="96.0" width="43.39999999999998" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="414.2" y1="110" x2="601.8" y2="110" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="601.8" y="96.0" width="105.30000000000007" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="707.1" y1="110" x2="752.1" y2="110" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<line x1="160.0" y1="210" x2="265.4" y2="210" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="265.4" y="196.0" width="105.40000000000003" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="370.8" y1="210" x2="414.2" y2="210" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="414.2" y="196.0" width="187.59999999999997" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="601.8" y1="210" x2="707.1" y2="210" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<rect x="707.1" y="196.0" width="85.29999999999995" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+<line x1="265.4" y1="124.0" x2="265.4" y2="195.0" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<line x1="370.8" y1="196.0" x2="370.8" y2="125.0" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<line x1="414.2" y1="124.0" x2="414.2" y2="195.0" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<line x1="601.8" y1="196.0" x2="601.8" y2="125.0" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<line x1="707.1" y1="124.0" x2="707.1" y2="195.0" stroke="#1F3146" stroke-width="1.6" marker-end="url(#ax)"/>
+<text x="205" y="166" font-size="17" text-anchor="middle" fill="#38536A" font-style="italic">Processzor</text>
+<line x1="752.1" y1="76" x2="752.1" y2="140" stroke="#1F3146" stroke-width="1.8"/>
+<text x="752.1" y="68" font-size="17" text-anchor="middle">Kész</text>
+<line x1="792.4" y1="180" x2="792.4" y2="262" stroke="#1F3146" stroke-width="1.8"/>
+<text x="800.4" y="176" font-size="17" text-anchor="start">Kész</text>
+<line x1="160.0" y1="262" x2="455" y2="262" stroke="#1F3146" stroke-width="1.8"/>
+<text x="482" y="268" font-size="17" text-anchor="middle" font-style="italic">Idő</text>
+<line x1="510" y1="262" x2="850" y2="262" stroke="#1F3146" stroke-width="1.8" marker-end="url(#ax)"/>
+<text x="40" y="310" font-size="16" text-anchor="start">I/O vagy tétlen</text>
+<line x1="170" y1="305" x2="230" y2="305" stroke="#38536A" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="40" y="340" font-size="16" text-anchor="start">Futás</text>
+<rect x="170" y="321.0" width="60" height="28" rx="2" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.8"/>
+</g>
+</svg>

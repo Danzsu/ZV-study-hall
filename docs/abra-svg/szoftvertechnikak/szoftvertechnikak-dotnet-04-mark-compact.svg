@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="500" viewBox="0 0 1040 500">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fff"/>
+  <g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+    <!-- panel frames -->
+    <rect x="10" y="10" width="300" height="480" rx="8" fill="none" stroke="#C5D5E4" stroke-width="1.5"/>
+    <rect x="320" y="10" width="710" height="480" rx="8" fill="none" stroke="#C5D5E4" stroke-width="1.5"/>
+
+    <!-- ===== A: allocation ===== -->
+    <text x="160" y="72" text-anchor="middle" font-size="18" font-weight="700">Memória foglalása</text>
+    <text x="160" y="98" text-anchor="middle" font-size="14" fill="#38536A">new: a mutató léptetése → gyors!</text>
+
+    <line x1="50" y1="470" x2="50" y2="132" stroke="#1F3146" stroke-width="2.5" marker-end="url(#arr)"/>
+    <text transform="translate(38 300) rotate(-90)" text-anchor="middle" font-size="13" fill="#38536A">növekvő címek</text>
+
+    <rect x="80" y="130" width="110" height="280" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+    <rect x="80" y="410" width="110" height="60" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5"/>
+    <text x="135" y="446" text-anchor="middle" font-size="17" font-weight="700">Obj1</text>
+
+    <path d="M193,410 L215,392 L215,400 L305,400 L305,420 L215,420 L215,428 Z" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/>
+    <text x="260" y="415" text-anchor="middle" font-size="13" font-weight="700" fill="#1D6365">NextObjPtr</text>
+
+    <!-- ===== B: mark & compact ===== -->
+    <text x="675" y="72" text-anchor="middle" font-size="18" font-weight="700">Memória felszabadítása</text>
+    <text x="675" y="98" text-anchor="middle" font-size="14" fill="#38536A">amikor szükséges (pl. kevés a szabad memória): mark &amp; compact</text>
+
+    <rect x="480" y="130" width="110" height="50" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+    <g fill="#E2E8EC" stroke="#1F3146" stroke-width="1.5">
+      <rect x="480" y="180" width="110" height="70"/>
+      <rect x="480" y="250" width="110" height="70"/>
+      <rect x="480" y="320" width="110" height="70"/>
+      <rect x="480" y="390" width="110" height="70"/>
+    </g>
+    <g font-size="17" font-weight="700" text-anchor="middle">
+      <text x="535" y="221">Obj4</text><text x="535" y="291">Obj3</text><text x="535" y="361">Obj2</text><text x="535" y="431">Obj1</text>
+    </g>
+
+    <rect x="335" y="285" width="100" height="50" rx="7" fill="#DCEAFD" stroke="#1F3146" stroke-width="1.5"/>
+    <text x="385" y="316" text-anchor="middle" font-size="16" font-weight="700">Gyökerek</text>
+    <g stroke="#1F3146" stroke-width="2.2" fill="none" marker-end="url(#arr)">
+      <line x1="435" y1="305" x2="479" y2="215"/>
+      <line x1="435" y1="310" x2="479" y2="285"/>
+      <line x1="435" y1="315" x2="479" y2="425"/>
+      <!-- Obj1 -> Obj2, Obj1 -> Obj3 -->
+      <path d="M590,428 H612 V355 H591"/>
+      <path d="M590,444 H632 V285 H591"/>
+    </g>
+
+    <path d="M593,180 L615,162 L615,170 L705,170 L705,190 L615,190 L615,198 Z" fill="#D1EEE8" stroke="#1D6365" stroke-width="1.5"/>
+    <text x="660" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1D6365">NextObjPtr</text>
+
+    <!-- steps -->
+    <g font-size="16" font-weight="700" fill="#1D6365">
+      <text x="728" y="140">1. Gyökerek</text>
+      <text x="728" y="180">2. Elérhetőségi gráf</text>
+      <text x="728" y="275">3. Takarítás</text>
+      <text x="728" y="315">4. Tömörítés</text>
+      <text x="728" y="410">5. Mutatók frissítése</text>
+    </g>
+    <g font-size="14" fill="#38536A">
+      <text x="748" y="201">A gyökerekből kiindulva építi fel: az</text>
+      <text x="748" y="219">onnan el nem érhető objektumok</text>
+      <text x="748" y="237">szabadítandók fel.</text>
+      <text x="748" y="336">A megmaradt objektumokat egymás</text>
+      <text x="748" y="354">mellé mozgatja a GC, hogy folytonos</text>
+      <text x="748" y="372">legyen a megmaradt szabad memória.</text>
+      <text x="748" y="431">Az előző lépésben a GC objektumokat</text>
+      <text x="748" y="449">mozgatott: az ezekre mutató</text>
+      <text x="748" y="467">referenciákat frissítenie kell a GC-nek.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="374" viewBox="0 0 480 374">
+<defs>
+<marker id="call" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker>
+<marker id="open" viewBox="-1 -1 13 12" refX="11" refY="5" markerWidth="14" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#1F3146" stroke-width="1.6"/></marker>
+<marker id="tri" viewBox="-1 -1 18 18" refX="16" refY="8" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L16,8 L0,16 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="40" y="24" width="100" height="34" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="40" y="58" width="400" height="56" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="52" y="47" font-size="16" text-anchor="start">3. réteg</text>
+<rect x="40" y="144" width="100" height="34" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="40" y="178" width="400" height="56" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="52" y="167" font-size="16" text-anchor="start">2. réteg</text>
+<rect x="40" y="264" width="100" height="34" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<rect x="40" y="298" width="400" height="56" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="52" y="287" font-size="16" text-anchor="start">1. réteg</text>
+<line x1="300" y1="114" x2="300" y2="178" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+<line x1="300" y1="234" x2="300" y2="298" stroke="#1F3146" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#open)"/>
+</g>
+</svg>
