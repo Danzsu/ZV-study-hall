@@ -6,7 +6,7 @@ import Pager from '../../components/Pager.astro'
 import GlossaryData from '../../components/GlossaryData.astro'
 import TopicSources from '../../components/TopicSources.astro'
 import { mdxComponents } from '../../components/mdx'
-import { noteModule, tocOf } from '../../lib/content'
+import { glossaryOf, noteModule, tocOf } from '../../lib/content'
 import { SUBJECTS, topicArt, withBase } from '../../lib/site'
 
 export function getStaticPaths() {
@@ -19,6 +19,12 @@ const { subject, topic, index } = Astro.props
 const note = noteModule(subject.slug, topic.slug)!
 const Content = note.default
 const toc = tocOf(note)
+// The topic glossary is rendered inside the note (see rehype-note-layout), before the last chapter-end check.
+const hasTopicTerms = glossaryOf(subject.slug).some(entry => entry.topic === topic.slug || entry.also.some(place => place.topic === topic.slug))
+if (hasTopicTerms) {
+  const lastCheck = toc.findLastIndex(item => /^(Fejezetvégi önellenőrzés|Önellenőrzés megoldással)$/i.test(item.text))
+  toc.splice(lastCheck === -1 ? toc.length : lastCheck, 0, { id: 'a-temakor-fogalmai', text: 'A témakör fogalmai' })
+}
 const objectives = note.frontmatter.objectives ?? []
 ---
 <Subject subject={subject} current={topic.slug} title={`${topic.n} ${topic.title} – ${subject.title}`} toc={toc}>

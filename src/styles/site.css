@@ -381,10 +381,16 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 .chip[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .g-list { margin: 1.8rem 0 0; columns: 2 380px; column-gap: 3rem; }
 .g-entry { break-inside: avoid; padding: 0 0 1.35rem; scroll-margin-top: calc(var(--topbar-h) + 20px); }
-.g-entry dt { font: 700 1.05rem/1.3 var(--body); }
-.g-entry:target dt { color: var(--accent); }
-.g-entry dd { margin: .25rem 0 0; font-size: .95rem; }
-.g-where { display: block; margin-top: .3rem; font-size: .78rem; color: var(--muted); }
+/* Term in the accent colour, its meaning on a light tinted block. */
+.g-entry dt { font: 700 1.05rem/1.3 var(--body); color: var(--accent); }
+.g-entry dt a { color: inherit; text-decoration: none; }
+.g-entry dt a:hover { text-decoration: underline; }
+.g-entry dd {
+  margin: .35rem 0 0; padding: .55rem .8rem; font-size: .95rem;
+  background: color-mix(in srgb, var(--wash) 75%, transparent); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0;
+}
+.g-entry:target dd { background: var(--wash); }
+.g-where { display: block; margin-top: .45rem; font-size: .78rem; color: var(--muted); }
 .g-where a { color: var(--muted); text-decoration-color: var(--border); }
 .g-where a:hover { color: var(--accent); }
 .g-more { font-size: .9rem; color: var(--muted); }
@@ -540,14 +546,20 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 .exam > :is(p, ul, ol):last-child { margin-bottom: 0; }
 .summary ul { margin: 0; }
 
-.figure { margin: 1.8rem auto; }
-.figure img, .figure video { width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
-:root[data-theme='arcade-dark'] .figure img { filter: invert(.88) hue-rotate(180deg); }
+/* Figures sit on a quiet framed panel, so they read as figures and not as loose images. */
+.figure {
+  margin: 2rem auto; padding: .9rem .9rem .8rem;
+  background: var(--surface-2); border: 1px solid color-mix(in srgb, var(--control-border) 70%, transparent); border-radius: 8px;
+}
+.figure img, .figure video { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; border-radius: 4px; background: #fff; }
+.figure-zoom { display: block; cursor: zoom-in; }
+:root[data-theme='arcade-dark'] :is(.figure, .zoom) img { filter: invert(.88) hue-rotate(180deg); }
 .figure figcaption { font-size: .85rem; font-weight: 650; color: var(--text); margin: .6rem 0 0; }
 .figure-desc { font-size: .85rem; line-height: 1.55; color: var(--muted); margin: .3rem 0 0; }
 .diagram figcaption { margin: 0 0 .6rem; }
 .diagram .figure-desc { margin-top: .5rem; }
-.diagram-canvas { background: var(--surface-2); border-radius: 4px; padding: 1rem; overflow-x: auto; text-align: center; }
+.diagram-canvas { border-radius: 4px; padding: .5rem; overflow-x: auto; text-align: center; }
+.diagram[data-rendered='true'] .diagram-canvas { cursor: zoom-in; }
 .diagram-canvas svg { max-width: 100%; height: auto; }
 .diagram-canvas:empty { min-height: 160px; }
 
@@ -821,3 +833,29 @@ astro-island > .lab { margin: 2.6rem 0 2rem; padding: 1.2rem 0 0; border-top: 2p
   text-decoration: underline; text-underline-offset: .22em; padding-inline: .35rem;
 }
 :root:root .lab button.button:is([aria-keyshortcuts='End'], [aria-keyshortcuts='Home']):hover { background: var(--wash); }
+
+/* Topic pages end with the topic's glossary and a folded chapter-end check. */
+.topic-glossary .g-list { margin-top: 1rem; }
+details.chapter-check { margin: 3rem 0 0; }
+details.chapter-check > summary { list-style: none; cursor: pointer; }
+details.chapter-check > summary::-webkit-details-marker { display: none; }
+details.chapter-check > summary h2 { margin: 0; }
+details.chapter-check > summary h2::after { content: '▸ lenyitás'; margin-left: auto; font: .8rem var(--display); color: var(--accent); }
+details.chapter-check[open] > summary h2::after { content: '▾ becsukás'; }
+.chapter-check-body { padding-top: .5rem; }
+
+/* Enlarged figure */
+dialog.zoom {
+  width: min(96vw, 1600px); max-width: none; max-height: 94vh; padding: 1.2rem; overflow: auto;
+  background: var(--surface); color: var(--text); border: 1px solid var(--control-border); border-radius: 10px;
+}
+dialog.zoom::backdrop { background: rgb(0 0 0 / .6); }
+dialog.zoom figure { margin: 0; text-align: center; }
+dialog.zoom :is(img, svg) { display: block; margin: 0 auto; max-width: 100%; max-height: calc(94vh - 6rem); width: auto; height: auto; }
+dialog.zoom img { width: 100%; object-fit: contain; background: #fff; border-radius: 4px; }
+dialog.zoom svg { width: 100%; }
+dialog.zoom figcaption { margin-top: .7rem; font-size: .9rem; font-weight: 650; }
+.zoom-close {
+  position: sticky; top: 0; float: right; width: 2rem; height: 2rem; margin: -.4rem -.4rem 0 0;
+  font-size: 1.4rem; line-height: 1; color: var(--text); background: var(--surface-2); border: 0; border-radius: 50%; cursor: pointer;
+}

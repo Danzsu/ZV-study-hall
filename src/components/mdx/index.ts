@@ -13,8 +13,9 @@ import SourceLink from './SourceLink.astro'
 import Sources from './Sources.astro'
 import Summary from './Summary.astro'
 import Term from './Term.astro'
+import TopicGlossary from './TopicGlossary.astro'
 import Video from './Video.astro'
 
 export const mdxComponents = {
-  Attachment, Block, Callout, Diagram, ExamExample, Figure, FrameSequence, LessonLink, Reveal, SourceLink, Sources, Summary, Term, Video,
+  Attachment, Block, Callout, Diagram, ExamExample, Figure, FrameSequence, LessonLink, Reveal, SourceLink, Sources, Summary, Term, TopicGlossary, Video,
 }

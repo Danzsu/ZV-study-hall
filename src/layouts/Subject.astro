@@ -11,7 +11,10 @@ const entries = [
   { n: '00', slug: 'index', title: 'Bevezető', href: withBase(`${subject.slug}/`) },
   ...subject.topics.map(t => ({ n: t.n, slug: t.slug, title: t.title, href: topicHref(subject.slug, t.slug) })),
 ]
-const glossary = { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topicHref(subject.slug, 'fogalomtar') }
+const glossary = [
+  { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topicHref(subject.slug, 'fogalomtar') },
+  ...(subject.hasGlossaryAppendix ? [{ n: 'Df', slug: 'definiciok', title: 'Kidolgozott definíciók', href: topicHref(subject.slug, 'definiciok') }] : []),
+]
 ---
 <Base title={title} footerArt={subjectArt(subject)}>
   <Fragment slot="lead">
@@ -30,7 +33,7 @@ const glossary = { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topi
   <div class="layout" data-subject={subject.slug} data-topic={current}>
     <aside class="sidebar" aria-label="Tartalomjegyzék">
       <p class="sidebar-label">Témakörök</p>
-      {[entries, [glossary]].map((group, groupIndex) => (
+      {[entries, glossary].map((group, groupIndex) => (
         <ul class:list={['toc', { 'toc-glossary': groupIndex === 1 }]}>
           {group.map(t => (
             <li class:list={[{ 'toc-current': t.slug === current }]}>
@@ -52,7 +55,7 @@ const glossary = { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topi
         <summary>Tartalom</summary>
         {toc.length > 0 && <ul class="mobile-toc-sections">{toc.map(item => <li><a href={`#${item.id}`}>{item.text}</a></li>)}</ul>}
         <ul class="mobile-toc-topics">
-          {[...entries, glossary].map(t => (
+          {[...entries, ...glossary].map(t => (
             <li><a href={t.href} aria-current={t.slug === current ? 'page' : undefined}><span>{t.n}</span> {t.title}</a></li>
           ))}
         </ul>
@@ -65,6 +68,7 @@ const glossary = { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topi
 
   <script>
     import '../scripts/toc'
+    import '../scripts/figure-zoom'
     import '../scripts/terms'
     import '../scripts/search'
   </script>

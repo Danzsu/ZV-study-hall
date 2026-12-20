@@ -17,6 +17,13 @@ function palette() {
     background: v('--surface'), primaryColor: v('--wash'), primaryTextColor: v('--text'), primaryBorderColor: v('--control-border'),
     lineColor: v('--muted'), secondaryColor: v('--surface-2'), tertiaryColor: v('--surface'), textColor: v('--text'),
     fontFamily: 'system-ui, sans-serif', fontSize: '15px',
+    // xychart ignores the general colours and falls back to a pale default palette.
+    xyChart: {
+      backgroundColor: v('--surface-2'), titleColor: v('--text'), dataLabelColor: v('--surface'),
+      xAxisLabelColor: v('--text'), xAxisTitleColor: v('--text'), xAxisTickColor: v('--muted'), xAxisLineColor: v('--muted'),
+      yAxisLabelColor: v('--text'), yAxisTitleColor: v('--text'), yAxisTickColor: v('--muted'), yAxisLineColor: v('--muted'),
+      plotColorPalette: [v('--accent'), v('--muted'), v('--control-border')].join(','),
+    },
   }
   probe.remove()
   return colors
