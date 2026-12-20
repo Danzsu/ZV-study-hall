@@ -927,5 +927,180 @@
   "mime": "image/png",
   "width": 1000,
   "height": 470
+ },
+ "szoftvertechnikak-mintak-peldakon-01-zh-naiv-feltetelek": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-01-zh-naiv-feltetelek.png",
+  "alt": "Középen az ExamGenerator.Generate(exam) három feltétellel, bal oldalon a Moodle-család, jobb oldalon a PDF-család három dokumentumosztálya. A harmadik, pirossal jelölt feltétel format == pdf, és igaz ágon a MoodleGradingGuide-ra mutat. Alul a moodle formátumú kimenet: két Moodle XML mellett egy piros PDF-es pontozás, mellette a naiv változat három baja.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 570
+ },
+ "szoftvertechnikak-mintak-peldakon-02-zh-gyar-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-02-zh-gyar-szerkezet.png",
+  "alt": "Az ExamGenerator egy factory asszociációval hivatkozik az IExamExportFactory interfészre, amelyet a MoodleExportFactory és a PdfExportFactory valósít meg. Középen az IQuestionSheet, IAnswerKey és IGradingGuide interfész, balra a három Moodle-, jobbra a három PDF-dokumentumosztály, mindegyik a saját gyárából kap «create» függőséget. Számozott körök jelölik az öt szerepet.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 700
+ },
+ "szoftvertechnikak-mintak-peldakon-03-ertesito-switch": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-03-ertesito-switch.png",
+  "alt": "A CourseNotifier.Notify() kódja, benne pirossal kiemelt switch három ággal, amelyekből «create» nyilak mutatnak a NeptunMessageChannel, az EmailChannel és a PushChannel osztályra. Egy piros szaggatott nyíl egy kérdőjeles SmsChannel dobozra mutat, alatta a DeadlineReminder.Remind() ugyanazzal a switch-csel, és a megjegyzés, hogy új csatornánál mindkettőt módosítani kell.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 425
+ },
+ "szoftvertechnikak-mintak-peldakon-04-ertesito-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-04-ertesito-szerkezet.png",
+  "alt": "Az absztrakt Notifier absztrakt CreateChannel() és Notify(ev, student) művelettel, mellette megjegyzésben a Notify() törzse. Leszármazottai a NeptunNotifier, az EmailNotifier és a PushNotifier, mindegyik felüldefiniálja a CreateChannel()-t, és «create» függőséggel hozza létre a saját csatornáját (NeptunMessageChannel, EmailChannel, PushChannel), amelyek az INotificationChannel interfészt valósítják meg. Számozott körök jelölik a hat részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 500
+ },
+ "szoftvertechnikak-mintak-peldakon-05-ertesito-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-05-ertesito-szekvencia.png",
+  "alt": "Szekvenciadiagram három szereplővel. A :ResultPublisher meghívja az :EmailNotifier Notify(ev, student) műveletét, az önmagán hívja a CreateChannel()-t, amely «create» üzenettel létrehozza az :EmailChannel objektumot, és visszaadja ch néven. Ezután a Notify() meghívja a csatorna Send(student, text) műveletét, végül visszatér a hívóhoz. Megjegyzés jelzi, hogy a hívás virtuális, ezért az EmailNotifier saját változata fut.",
+  "mime": "image/png",
+  "width": 900,
+  "height": 450
+ },
+ "szoftvertechnikak-mintak-peldakon-06-spooler-tobb-sor": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-06-spooler-tobb-sor.png",
+  "alt": "Három kliens (LabStation PC-07, LabStation PC-12, AdminPanel) mindegyike new PrintSpooler() hívással saját sort hoz létre. Az első két sorban egy-egy feladat áll, mindkettő 1-es sorszámmal, a második pirossal jelölve, a harmadik sor üres. Mindhárom sor ugyanarra a labornyomtatóra küld, a tálcán a két nyomtatás lapjai felváltva jönnek ki. Piros megjegyzések: a CancelAll() csak az üres sort üríti, és az azonosítók ütköznek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 490
+ },
+ "szoftvertechnikak-mintak-peldakon-07-spooler-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-07-spooler-szerkezet.png",
+  "alt": "A PrintSpooler osztály aláhúzott, statikus, Lazy típusú instance mezővel, jobs, sync és nextId mezővel, privát konstruktorral, aláhúzott statikus Instance tulajdonsággal, valamint Enqueue(), CancelAll() és Count taggal. A LabStation és az AdminPanel szaggatott függőséggel hivatkozik rá a PrintSpooler.Instance-en át. Megjegyzések mutatják a Lazy-inicializálást, az Instance törzsét és a zárral védett sorba tételt, számozott körök az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 390
+ },
+ "szoftvertechnikak-mintak-peldakon-08-spooler-di": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-08-spooler-di.png",
+  "alt": "Bal oldalon a LabStation piros, rejtett függőséggel közvetlenül a PrintSpooler statikus Instance tagját hívja, alatta a hátrányok: a konstruktor nem árulja el a függőséget, tesztben nem cserélhető, a tesztek közös sort látnak. Jobb oldalon a services.AddSingleton regisztráció, a konténer beadja a LabStationnek az IPrintSpooler interfészt, amelyet az éles PrintSpooler és a teszthez írt FakeSpooler is megvalósít.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 425
+ },
+ "szoftvertechnikak-mintak-peldakon-21-adapter-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-21-adapter-problema.png",
+  "alt": "A GradeStatistics, a FailingStudentsList és a GradeChart osztály mindegyike közvetlenül a nem módosítható NeptunExport osztálytól függ, és mindegyikben pirossal kiemelve ugyanaz a Split(';') és jegyszó–szám átalakítás szerepel. Mellettük egy minta exportszöveg, alattuk a figyelmeztetés, hogy formátumváltozáskor mindhármat át kell írni.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 520
+ },
+ "szoftvertechnikak-mintak-peldakon-22-adapter-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-22-adapter-szerkezet.png",
+  "alt": "Osztálydiagram számozott körökkel: a GradeStatistics (1) -source asszociációval az IGradeSource interfészt (2) használja. A NeptunExportAdapter (4) megvalósítja az IGradeSource-t, és -export asszociációval a NeptunExport osztályra (3) hivatkozik. Egy megjegyzés (5) a GetGrades törzsét mutatja: export hívása, Split(';'), jegyszó → szám, GradeRecord-ok.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 540
+ },
+ "szoftvertechnikak-mintak-peldakon-23-adapter-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-23-adapter-szekvencia.png",
+  "alt": "Szekvenciadiagram: a GradeStatistics az SZT01 kurzus jegyeit kéri az adaptertől GetGrades hívással, az adapter ExportCourse hívással, a 2026/27/1 félévvel szöveget kér a NeptunExporttól. Egy ciklusban minden adatsort Split(';')-tel bont, ToNumber-rel számmá alakítja a jegyszót, és GradeRecordot készít, végül a GradeRecordokat visszaadja a kliensnek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 440
+ },
+ "szoftvertechnikak-mintak-peldakon-24-composite-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-24-composite-problema.png",
+  "alt": "Felül három kliens (WorkloadReport, OutlineExporter, DeadlineCalendar), alattuk négy konkrét osztály (Section, LectureSlides, Quiz, Assignment), köztük tizenkét piros, szaggatott függőségi nyíl. Alul a TotalMinutes if-lánca, amelyben a négy típusvizsgáló sor pirossal ki van emelve, mellette a figyelmeztetés, hogy új elemfajtánál mindhárom láncot bővíteni kell.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 560
+ },
+ "szoftvertechnikak-mintak-peldakon-25-composite-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-25-composite-szerkezet.png",
+  "alt": "Osztálydiagram számozott körökkel: a WorkloadReport (1) az ICourseElement interfészt (2) használja (Title, GetWorkloadMinutes). Az interfészt a LectureSlides (3), a Quiz, az Assignment és a Section (4) valósítja meg. A Section -children, 0..* aggregációval (5) ICourseElement elemeket tartalmaz. Megjegyzések: a LectureSlides slideCount * 2-t ad, a Section a gyerekek GetWorkloadMinutes értékét összegzi.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 580
+ },
+ "szoftvertechnikak-mintak-peldakon-26-composite-fa": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-26-composite-fa.png",
+  "alt": "Objektumfa: a Szoftvertechnikák szakasz (75 + 230 + 190 = 495) gyerekei az 1. hét (60 + 15 = 75), a 2. hét (50 + 180 = 230) és a 3. hét (40 + 150 = 190). A hetekben előadásdiák, kvíz és házi feladat levelek vannak, a 3. hétben egy ZH-felkészülés szakasz (30 + 120 = 150) egy gyakorló kvízzel és egy mintafeladatsorral. A szakaszok kékek, a levelek zöldeskékek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 500
+ },
+ "szoftvertechnikak-mintak-peldakon-27-proxy-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-27-proxy-problema.png",
+  "alt": "A SlideBrowser ablaka a 14 előadás címével, mindegyik mellett piros „betöltve, 6 MB” címke. Csak a 11. sor, a Szerkezeti minták van sárgával kiemelve: a hallgató csak ezt nyitja meg. Mellette a naiv konstruktor ciklusa és egy piros összegzés: 14 PdfSlideDeck, kb. 84 MB memória és kb. 11 s várakozás, mielőtt a lista megjelenik.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 470
+ },
+ "szoftvertechnikak-mintak-peldakon-28-proxy-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-28-proxy-szerkezet.png",
+  "alt": "Osztálydiagram számozott körökkel: a SlideBrowser (1) 0..* ISlideDeck elemet (2) használ (Title, RenderPage). Az ISlideDecket a PdfSlideDeck (3) és a SlideDeckProxy (4) valósítja meg. A proxy path és title mezőt tárol, -realDeck, 0..1 asszociációval hivatkozik a PdfSlideDeckre, és «create» függőséggel létrehozza. A megjegyzés (5) a RenderPage törzse: realDeck ??= new PdfSlideDeck(path); return realDeck.RenderPage(page);, egy másik szerint a Title PDF nélkül válaszol.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 610
+ },
+ "szoftvertechnikak-mintak-peldakon-29-proxy-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-29-proxy-szekvencia.png",
+  "alt": "Szekvenciadiagram: egy ciklusban mind a 14 proxytól lekéri a böngésző a Title-t, a proxy a katalógusból, PDF nélkül válaszol. Az első RenderPage(1) hívásra a proxy egy opt blokkban (realDeck == null) létrehozza a PdfSlideDecket, amely lassan beolvassa a PDF-et, majd neki továbbítja a hívást. A második RenderPage(2) hívás már közvetlenül a meglévő PdfSlideDeckhez jut.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 790
+ },
+ "szoftvertechnikak-mintak-peldakon-41-memento-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-41-memento-problema.png",
+  "alt": "A Timetable négy publikus mezője pirossal kiemelve. A PlannerHistory szaggatott nyilakkal mezőnként kiolvassa és visszaírja a Placements, Conflicts és CreditTotal mezőt, az új LockedSlots mezőről nem tud. Egy másik osztály a CreditTotal mezőt 999-re írja át, így a kreditösszeg már nem egyezik a tárgyakkal.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 400
+ },
+ "szoftvertechnikak-mintak-peldakon-42-memento-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-42-memento-szerkezet.png",
+  "alt": "A PlannerPage a Timetable és a PlannerHistory osztályt használja. A Timetable privát mezői a placements, conflicts és creditTotal, műveletei között van a Save és a Restore. A beágyazott, privát TimetableSnapshot «create» függőséggel jön létre, és megvalósítja az ITimetableSnapshot interfészt (Label). A PlannerHistory aggregációval, 0..* multiplicitással tárolja az ITimetableSnapshot példányokat. Számozott körök jelölik az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 640
+ },
+ "szoftvertechnikak-mintak-peldakon-43-observer-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-43-observer-problema.png",
+  "alt": "A GradeBook három pirossal kiemelt mezőben a StudentApp, az EmailNotifier és a StatisticsPanel konkrét osztályra hivatkozik, és mindegyiket más nevű metódussal hívja. A Publish törzsét mutató megjegyzésben piros az új moodleSync.UploadGrades sor, amely a szaggatott, piros MoodleSync osztályra mutat: egy új értesítendő új mezőt, konstruktorparamétert és sort jelent.",
+  "mime": "image/png",
+  "width": 980,
+  "height": 470
+ },
+ "szoftvertechnikak-mintak-peldakon-44-observer-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-44-observer-szerkezet.png",
+  "alt": "A LecturerPortal a GradeBookot használja. A GradeBook observers szerepű, 0..* multiplicitású asszociációval ismeri az IGradeObserver interfészt (Update), amelyet a StudentApp, az EmailNotifier és a StatisticsPanel valósít meg. Megjegyzés mutatja, hogy a Notify minden megfigyelőn meghívja az Update műveletet. Számozott körök jelölik az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 600
+ },
+ "szoftvertechnikak-mintak-peldakon-45-observer-szekvencia": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-45-observer-szekvencia.png",
+  "alt": "A LecturerPortal háromszor meghívja a gradeBook Attach műveletét (app, mail, stats), majd a Publish(zh1) hívást küldi. A gradeBook Notify(zh1) önhívása után sorban Update(zh1) üzenetet küld az app, a mail és a stats objektumnak, amelyek push-értesítést, e-maileket, illetve hisztogramot készítenek.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 620
+ },
+ "szoftvertechnikak-mintak-peldakon-46-strategy-problema": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-46-strategy-problema.png",
+  "alt": "A FinalGradeCalculator FinalGrade metódusa rövidített kódként: switch a course.Code szerint, pirossal kiemelt SZT1, ADB2 és ALG3 ággal, végül default ággal. Három piros kártya (az SZT1 házi feladatának új súlya, egy új tárgy az ADB2 szabályával 50%-os küszöbbel, egy új tárgy pót-ZH-val) mind ugyanebbe a metódusba mutat.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 500
+ },
+ "szoftvertechnikak-mintak-peldakon-47-strategy-szerkezet": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-47-strategy-szerkezet.png",
+  "alt": "A GradingSetup «create» függőséggel hozza létre a FinalGradeCalculatort, amely policy szerepű aggregációval egy IGradingPolicy interfészre hivatkozik (FinalGrade). Az interfészt a WeightedAveragePolicy (zhWeight), a MinimumPerZhPolicy (minimumPercent) és a BestTwoOfThreePolicy valósítja meg, és «use» függőséggel használja a StudentRecord rekordot. Megjegyzés: aláírás nélkül nincs jegy, különben policy.FinalGrade. Számozott körök jelölik az öt részt.",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 640
+ },
+ "szoftvertechnikak-mintak-peldakon-48-strategy-harom-szabaly": {
+  "src": "media/szoftvertechnikak-mintak-peldakon-48-strategy-harom-szabaly.png",
+  "alt": "Az ABC123 hallgató eredményei: ZH1 64%, ZH2 35% (pirossal), ZH3 81%, házi feladat 90%, aláírás megvan. A WeightedAveragePolicy(0,7) 0,7 · 60 + 0,3 · 90 = 69%-ot számol, ez 3 (közepes); a MinimumPerZhPolicy(40) szerint a ZH2 35%-a a küszöb alatt van, ez 1 (elégtelen); a BestTwoOfThreePolicy a 81 és 64 átlagából 72,5%-ot számol, ez 4 (jó).",
+  "mime": "image/png",
+  "width": 1000,
+  "height": 430
  }
 }

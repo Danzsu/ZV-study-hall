@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450">
+<defs><marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F3146" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#1D6365" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="open-ink2" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#38536A" stroke-width="1.6" stroke-linejoin="miter"/></marker><marker id="tri" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L17,9 L1,17 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="diamond" viewBox="0 0 22 12" refX="21" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,6 L11,1 L21,6 L11,11 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/></marker><marker id="fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3146"/></marker><marker id="open-red" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#B4473C" stroke-width="1.6" stroke-linejoin="miter"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, 'Segoe UI', 'Liberation Sans', Helvetica, sans-serif" fill="#1F3146">
+<rect x="20" y="20" width="200" height="40" rx="6" fill="#E2E8EC" stroke="#1F3146" stroke-width="1.8"/>
+<text x="120" y="46" text-anchor="middle" font-size="16" fill="#1F3146" font-weight="700">:ResultPublisher</text>
+<line x1="120" y1="60" x2="120" y2="430" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="320" y="20" width="200" height="40" rx="6" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.8"/>
+<text x="420" y="46" text-anchor="middle" font-size="16" fill="#1F3146" font-weight="700">:EmailNotifier</text>
+<line x1="420" y1="60" x2="420" y2="430" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="630" y="190" width="200" height="40" rx="6" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.8"/>
+<text x="730" y="216" text-anchor="middle" font-size="16" fill="#1F3146" font-weight="700">:EmailChannel</text>
+<line x1="730" y1="230" x2="730" y2="430" stroke="#38536A" stroke-width="1.3" stroke-dasharray="6 5"/>
+<rect x="113" y="100" width="14" height="300" rx="0" fill="#fff" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="413" y="100" width="14" height="290" rx="0" fill="#F4F6FB" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="421" y="160" width="14" height="90" rx="0" fill="#fff" stroke="#1F3146" stroke-width="1.5"/>
+<rect x="723" y="300" width="14" height="40" rx="0" fill="#EDF6F6" stroke="#1F3146" stroke-width="1.5"/>
+<path d="M127,100 L413,100" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#fill)"/>
+<text x="270" y="92" text-anchor="middle" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Notify(ev, student)</text>
+<path d="M427,130 L490,130 L490,160 L435,160" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#fill)"/>
+<text x="500" y="140" text-anchor="start" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">CreateChannel()</text>
+<path d="M435,210 L630,210" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)" stroke-dasharray="7 5"/>
+<text x="532" y="202" text-anchor="middle" font-size="14" fill="#38536A">«create»</text>
+<path d="M723,245 L435,245" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)" stroke-dasharray="7 5"/>
+<text x="580" y="238" text-anchor="middle" font-size="14" fill="#38536A" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">ch</text>
+<path d="M427,300 L723,300" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#fill)"/>
+<text x="575" y="292" text-anchor="middle" font-size="15" fill="#1F3146" font-family="Consolas, 'Courier New', monospace" xml:space="preserve">Send(student, text)</text>
+<path d="M723,340 L427,340" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)" stroke-dasharray="7 5"/>
+<path d="M413,390 L127,390" fill="none" stroke="#1F3146" stroke-width="1.6" marker-end="url(#open)" stroke-dasharray="7 5"/>
+<path d="M156,150 H366 L380,164 V220 Q380,226 374,226 H156 Q150,226 150,220 V156 Q150,150 156,150 z" fill="#fff" stroke="#1F3146" stroke-width="1.6"/>
+<path d="M366,150 V164 H380" fill="none" stroke="#1F3146" stroke-width="1.4"/>
+<text x="162" y="174" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve"></text>
+<text x="162" y="194" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve"></text>
+<text x="162" y="214" font-family="Consolas, 'Courier New', monospace" font-size="14" xml:space="preserve"></text>
+<text x="162" y="174" text-anchor="start" font-size="14" fill="#1F3146">virtuális hívás: az</text>
+<text x="162" y="194" text-anchor="start" font-size="14" fill="#1F3146">EmailNotifier saját</text>
+<text x="162" y="214" text-anchor="start" font-size="14" fill="#1F3146">CreateChannel()-je fut</text>
+<path d="M380,170 L421,170" fill="none" stroke="#38536A" stroke-width="1.3" stroke-dasharray="7 5"/>
+</g>
+</svg>

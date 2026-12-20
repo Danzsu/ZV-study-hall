@@ -1,0 +1,1835 @@
+---
+title: "Tervezési minták példákon"
+n: "11"
+order: 11
+minutes: 90
+objectives: ["Mind a kilenc vizsgamintán mutasd meg egy kidolgozott példán, milyen problémát old meg, miért rossz a naiv megoldás, hogyan épül fel a minta, és mikor érdemes használni."]
+---
+
+import { SlideDeckProxyLab } from '@/components/slide-deck-proxy-lab'
+
+## Hogyan olvasd ezt a fejezetet?
+
+A Létrehozási, a Szerkezeti és a Viselkedési minták fejezet a vizsgán kért leírást adja: szándék, szerkezet, résztvevők, következmények. Ez a fejezet ugyanazt a kilenc mintát gyakorlati oldalról mutatja be, mindegyiket egy új, az egyetemi környezetből vett példán. A példák szándékosan mások, mint a vizsgaoldalakon, így egy minta két különböző helyzetben is látható.
+
+Minden minta ugyanazt az utat járja be. Először egy konkrét helyzet és a kézenfekvő, naiv megoldás, majd az, hogy ez hol és miért fáj. Ezt követi a minta ötlete, egy hétköznapi analógia, az UML-osztálydiagram számozott részekkel és a szerepek szokásos angol nevével, végül a kód, az alkalmazási helyzetek, az előnyök és hátrányok, valamint a kapcsolat a többi mintával. A kód C#-ízű vázlat: a lényeget mutatja, a hibakezelést és a mellékes részleteket elhagyja.
+
+A tárgykódok, a Neptun-kódok és a jegyszámítási szabályok a példák kedvéért kitaláltak.
+
+
+## Abstract Factory (Elvont gyár)
+
+### A probléma
+
+A tárgy oktatói egy ZH-generátorral állítják össze a zárthelyiket. A generátor egy feladatsorból (`Exam`) három dokumentumot készít: a feladatlapot, a megoldókulcsot és a javítóknak szóló pontozási útmutatót. Két kimeneti formátum kell. Az online ZH-hoz Moodle-importfájlok készülnek (kérdésbank-XML, a helyes válaszok és az értékelési útmutató Moodle-formában), a termes ZH-hoz nyomtatható PDF-ek (A és B csoportos feladatlap, kulcs, pontozótáblázat).
+
+A három dokumentum összetartozik, egy ZH-csomagban mindháromnak ugyanabból a formátumból kell jönnie. A PDF-kulcs a nyomtatott lap csoportjaira és sorszámaira hivatkozik, a Moodle a kérdéseket kérdésbank-azonosítóval és véletlen sorrendben adja ki, így egy vegyes csomagot a javító nem tud összepárosítani. A naiv generátor minden létrehozásnál maga dönt a formátumról:
+
+```csharp
+class ExamGenerator
+{
+    private readonly string format;   // "moodle" vagy "pdf"
+
+    public ExamGenerator(string format) => this.format = format;
+
+    public void Generate(Exam exam)
+    {
+        IQuestionSheet sheet = format == "moodle"
+            ? new MoodleQuestionSheet() : new PdfQuestionSheet();
+        IAnswerKey key = format == "moodle"
+            ? new MoodleAnswerKey() : new PdfAnswerKey();
+        IGradingGuide guide = format == "pdf"
+            ? new MoodleGradingGuide() : new PdfGradingGuide();   // elírt feltétel
+
+        sheet.Write(exam);
+        key.Write(exam);
+        guide.Write(exam);
+    }
+}
+```
+
+Három baj van vele. A formátumdöntés annyiszor ismétlődik, ahány dokumentum van, és minden más helyen is, ahol a generátor dokumentumot hoz létre (előnézet, egyetlen dokumentum újragenerálása). Semmi sem garantálja, hogy a három döntés ugyanarra jusson: a harmadik feltétel elírás, Moodle-formátumnál PDF-útmutatót ad, a fordító nem szól, és a hiba csak a ZH napján derül ki. Végül egy új formátum, például a tanszéki LaTeX-sablon, minden feltételt és minden ilyen helyet érint, mert a generátor mind a hat konkrét osztályt ismeri.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-01-zh-naiv-feltetelek" caption="A naiv ZH-generátor: formátumvizsgálat minden létrehozásnál" alt="Középen az ExamGenerator.Generate(exam) három feltétellel, bal oldalon a Moodle-család, jobb oldalon a PDF-család három dokumentumosztálya. A harmadik, pirossal jelölt feltétel format == pdf, és igaz ágon a MoodleGradingGuide-ra mutat. Alul a moodle formátumú kimenet: két Moodle XML mellett egy piros PDF-es pontozás, mellette a naiv változat három baja." />
+
+### A megoldás
+
+A formátumdöntést egyetlen objektumba zárjuk, egy **gyárba**, amely a család mindhárom dokumentumát elő tudja állítani. Az `IExamExportFactory` interfész dokumentumfajtánként egy létrehozó műveletet ad (`CreateQuestionSheet()`, `CreateAnswerKey()`, `CreateGradingGuide()`), és formátumonként egy konkrét gyár valósítja meg. A `MoodleExportFactory` csak Moodle-dokumentumokat, a `PdfExportFactory` csak PDF-eket ad vissza.
+
+Az `ExamGenerator` a konstruktorában kapja meg a gyárat, és csak interfészeket ismer. A formátumról egyetlen helyen, a program összerakásakor születik döntés, azzal, hogy melyik gyárobjektumot adjuk át. Ettől kezdve a keveredés szerkezetileg lehetetlen, mert egy gyár csak a saját családját tudja előállítani. Új formátumhoz egy új gyár és három új dokumentumosztály kell, a generátor kódja nem változik.
+
+### Valós analógia
+
+Az egyetemi sportnapon a csapatok a szertárostól kapják a felszerelést. A játékos annyit mond, hogy „kérek mezt, nadrágot és sportszárat”, és a kék csapat szertárosa mindhármat kékben adja, a fehér csapaté fehérben. A játékosnak nem kell tudnia, melyik polcon van a kék nadrág, és nem fordulhat elő, hogy kék mezhez fehér nadrágot kap. A „mez, nadrág, sportszár” kérés az absztrakt gyár három művelete (AbstractFactory), a két szertáros a két konkrét gyár (ConcreteFactory), a mez, a nadrág és a sportszár a termékfajták (AbstractProduct), a kék és a fehér darabok a konkrét termékek (ConcreteProduct), a játékos pedig a kliens (Client).
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-02-zh-gyar-szerkezet" caption="A ZH-generátor Abstract Factoryval" alt="Az ExamGenerator egy factory asszociációval hivatkozik az IExamExportFactory interfészre, amelyet a MoodleExportFactory és a PdfExportFactory valósít meg. Középen az IQuestionSheet, IAnswerKey és IGradingGuide interfész, balra a három Moodle-, jobbra a három PDF-dokumentumosztály, mindegyik a saját gyárából kap «create» függőséget. Számozott körök jelölik az öt szerepet." />
+
+1. `IExamExportFactory` (AbstractFactory): dokumentumfajtánként egy létrehozó művelet, amelynek visszatérési típusa mindig a termék interfésze.
+2. `MoodleExportFactory`, `PdfExportFactory` (ConcreteFactory): mindegyik egy család termékeit hozza létre. A konkrét dokumentumosztályok neve csak itt szerepel.
+3. `IQuestionSheet`, `IAnswerKey`, `IGradingGuide` (AbstractProduct): a három dokumentumfajta interfésze, itt egyetlen `Write(exam)` művelettel.
+4. `MoodleQuestionSheet` … `PdfGradingGuide` (ConcreteProduct): a hat konkrét dokumentum, fajtánként és családonként egy.
+5. `ExamGenerator` (Client): egy mezőben tartja a gyárat, és csak az 1. és a 3. pont interfészeit használja.
+
+### Példa kóddal
+
+A termékoldalon dokumentumfajtánként egy interfész áll, családonként egy-egy megvalósítással. A példában a `Write()` csak kiírja, milyen fájl készül; a valódi változat itt állítaná elő az XML-t vagy a PDF-et.
+
+```csharp
+record Exam(string Code, bool IsOnline);
+
+interface IQuestionSheet { void Write(Exam exam); }
+interface IAnswerKey     { void Write(Exam exam); }
+interface IGradingGuide  { void Write(Exam exam); }
+
+class MoodleQuestionSheet : IQuestionSheet
+{
+    public void Write(Exam exam) => Console.WriteLine($"{exam.Code}-kerdesek.xml (Moodle-kérdésbank)");
+}
+
+class PdfQuestionSheet : IQuestionSheet
+{
+    public void Write(Exam exam) => Console.WriteLine($"{exam.Code}-feladatlap.pdf (A és B csoport)");
+}
+
+// A MoodleAnswerKey, PdfAnswerKey, MoodleGradingGuide és PdfGradingGuide ugyanígy készül.
+```
+
+Az absztrakt gyár rögzíti, milyen dokumentumokból áll egy ZH-csomag. A konkrét gyárak egyetlen dolgot tudnak: a saját családjuk példányait adják vissza, mindig az interfész típusával.
+
+```csharp
+interface IExamExportFactory
+{
+    IQuestionSheet CreateQuestionSheet();
+    IAnswerKey CreateAnswerKey();
+    IGradingGuide CreateGradingGuide();
+}
+
+class MoodleExportFactory : IExamExportFactory
+{
+    public IQuestionSheet CreateQuestionSheet() => new MoodleQuestionSheet();
+    public IAnswerKey CreateAnswerKey() => new MoodleAnswerKey();
+    public IGradingGuide CreateGradingGuide() => new MoodleGradingGuide();
+}
+
+class PdfExportFactory : IExamExportFactory
+{
+    public IQuestionSheet CreateQuestionSheet() => new PdfQuestionSheet();
+    public IAnswerKey CreateAnswerKey() => new PdfAnswerKey();
+    public IGradingGuide CreateGradingGuide() => new PdfGradingGuide();
+}
+```
+
+A generátorból eltűnt minden feltétel. Nem tudja, és nem is kell tudnia, melyik formátumban dolgozik.
+
+```csharp
+class ExamGenerator
+{
+    private readonly IExamExportFactory factory;
+
+    public ExamGenerator(IExamExportFactory factory) => this.factory = factory;
+
+    public void Generate(Exam exam)
+    {
+        factory.CreateQuestionSheet().Write(exam);
+        factory.CreateAnswerKey().Write(exam);
+        factory.CreateGradingGuide().Write(exam);
+    }
+}
+```
+
+<Reveal title="Összerakás és kimenet">
+
+A formátumról egyetlen sor dönt, a program összerakásakor:
+
+```csharp
+var zh = new Exam("zh1", IsOnline: true);
+IExamExportFactory factory = zh.IsOnline ? new MoodleExportFactory() : new PdfExportFactory();
+new ExamGenerator(factory).Generate(zh);
+```
+
+A kimenet `zh1-kerdesek.xml (Moodle-kérdésbank)`, `zh1-kulcs.xml (Moodle, helyes válaszok)` és `zh1-ertekeles.xml (Moodle-értékelési útmutató)`. Termes ZH-nál (`IsOnline: false`) mindhárom sor PDF lesz. A naiv változat elírásához hasonló hiba itt nem fér el, mert a `MoodleExportFactory` nem is tud PDF-et adni.
+
+</Reveal>
+
+### Mikor használd?
+
+- Ha a program egymáshoz illő objektumok családjával dolgozik (itt egy ZH-csomaggal), és egy futásban csak egy család elemei kerülhetnek együvé.
+- Ha a családot a kliens módosítása nélkül, egyetlen helyen (konfiguráció, indítás, felhasználói választás) akarod cserélni.
+- Ha a családok száma várhatóan nő (új exportformátum), a termékfajtáké viszont stabil.
+- Ha a klienst tesztben egy olyan gyárral akarod futtatni, amely fájlírás helyett memóriába dolgozik.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| Egy család elemei nem keveredhetnek, a konzisztenciát a gyár garantálja. | Új dokumentumfajta (például jelenléti ív) az interfészt és minden konkrét gyárat érinti. |
+| A formátumdöntés egy helyre kerül, a kliens csak interfészeket ismer. | Sok új típus: három fajta és két család már hat termékosztály, plusz az interfészek és a gyárak. |
+| Új család a meglévő kód módosítása nélkül vezethető be. | Egyetlen termékfajtánál túlzás, ott elég egy Factory Method. |
+| Tesztben a gyár könnyen kicserélhető. | A család nem keverhető akkor sem, ha egyszer kivételesen kellene (például PDF-lap Moodle-kulccsal): ez a minta célja, de korlát is. |
+
+### Kapcsolat más mintákkal
+
+- Factory Method: a konkrét gyár minden `Create…()` művelete egy-egy gyártófüggvény. A különbség, hogy itt egy külön gyárobjektum dönt a változatról, nem a kliens leszármazottja.
+- Singleton: formátumonként egy gyárpéldány elég, ezért a konkrét gyár gyakran egyke, vagy egy DI-konténer tartja egyetlen példányban.
+- Strategy: a gyár beadása a kliensnek formailag olyan, mint egy stratégia beadása. A cél más: az Abstract Factory összetartozó objektumokat hoz létre, a Strategy egy algoritmust cserél.
+
+## Factory Method (Gyártófüggvény)
+
+### A probléma
+
+A tárgy rendszere kurzuseseményekről értesíti a hallgatókat: „A ZH eredménye elérhető”, „Holnap jár le a házi feladat határideje”, „A labor másik terembe költözött”. Az értesítés menete mindig ugyanaz: össze kell állítani a szöveget, el kell küldeni, és naplózni kell, kinek mi ment ki. Csak a csatorna más. Van, aki Neptun-üzenetet kap, van, aki e-mailt, a mobilalkalmazás használói pedig push értesítést.
+
+A naiv változat a küldés közepén választ csatornát, és ő tudja azt is, melyik csatornának melyik cím kell:
+
+```csharp
+class CourseNotifier
+{
+    public void Notify(CourseEvent ev, Student student, ChannelType channel)
+    {
+        string text = $"[{ev.CourseCode}] {ev.Message}";
+
+        switch (channel)
+        {
+            case ChannelType.Neptun:
+                new NeptunMessageChannel().Send(student.NeptunCode, text);
+                break;
+            case ChannelType.Email:
+                new EmailChannel().Send(student.Email, text);
+                break;
+            case ChannelType.Push:
+                new PushChannel().Send(student.DeviceToken, text);
+                break;
+        }
+
+        log.Add(ev, student, channel);
+    }
+}
+```
+
+A `Notify()` két, egymástól független okból változik: ha a küldés menete változik (újrapróbálás, csendes órák), és ha új csatorna jön. Egy SMS-csatornához bele kell nyúlni a már tesztelt küldési kódba, és ugyanez a `switch` megvan a határidő-emlékeztetőben (`DeadlineReminder`) is, ahol könnyű elfelejteni. A `CourseNotifier` mindhárom csatornaosztályt és mindhárom címfajtát ismeri.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-03-ertesito-switch" caption="A naiv értesítő: csatornaválasztás a küldés közepén" alt="A CourseNotifier.Notify() kódja, benne pirossal kiemelt switch három ággal, amelyekből «create» nyilak mutatnak a NeptunMessageChannel, az EmailChannel és a PushChannel osztályra. Egy piros szaggatott nyíl egy kérdőjeles SmsChannel dobozra mutat, alatta a DeadlineReminder.Remind() ugyanazzal a switch-csel, és a megjegyzés, hogy új csatornánál mindkettőt módosítani kell." />
+
+### A megoldás
+
+A menetet az ősosztály, a `Notifier` rögzíti a `Notify()` metódusban, a csatorna létrehozását viszont egy védett, absztrakt metódusra, a `CreateChannel()`-re bízza. Ez a **gyártófüggvény**. A `Notify()` tudja, mikor kell csatorna, a leszármazott (`NeptunNotifier`, `EmailNotifier`, `PushNotifier`) mondja meg, milyen. A csatornák közös interfésze az `INotificationChannel`, amelynek `Send()` művelete a hallgatót kapja, és maga választja ki a címet (Neptun-kód, e-mail-cím, eszköztoken).
+
+Új csatornához egy új csatornaosztály és egy új `Notifier`-leszármazott kell, a `Notify()` és a többi leszármazott érintetlen marad. A `Notify()` egy algoritmusvázat rögzít, amelynek egyik lépése felüldefiniálható, vagyis a gyártófüggvényt itt egy Template Method hívja. Ez a minta legjellemzőbb felhasználása.
+
+### Valós analógia
+
+Egy futárcég központi kézikönyve rögzíti a kézbesítés menetét: átvétel a feladótól, a csomag ellenőrzése, kiszállítás, aláíratás, visszaigazolás. A kiszállításnál a kézikönyv csak annyit ír, hogy „a telephely biztosítja a járművet”. A belvárosi telephely teherbiciklit ad, az agglomerációs kisteherautót. A kézikönyv menete a `Notify()` (a Creator rögzített művelete), a „jármű biztosítása” lépés a `CreateChannel()` (FactoryMethod), a telephelyek a konkrét `Notifier`-leszármazottak (ConcreteCreator), a jármű általában a termék (Product), a bicikli és a kisteherautó a konkrét termékek (ConcreteProduct).
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-04-ertesito-szerkezet" caption="Az értesítő Factory Methoddal" alt="Az absztrakt Notifier absztrakt CreateChannel() és Notify(ev, student) művelettel, mellette megjegyzésben a Notify() törzse. Leszármazottai a NeptunNotifier, az EmailNotifier és a PushNotifier, mindegyik felüldefiniálja a CreateChannel()-t, és «create» függőséggel hozza létre a saját csatornáját (NeptunMessageChannel, EmailChannel, PushChannel), amelyek az INotificationChannel interfészt valósítják meg. Számozott körök jelölik a hat részt." />
+
+1. `Notifier` (Creator): absztrakt ősosztály, tartalmazza az értesítés üzleti logikáját, és deklarálja a gyártófüggvényt.
+2. `Notify(ev, student)` (a Creator művelete, a GoF-ban AnOperation): a rögzített menet, amely a csatornát nem `new`-val, hanem a `CreateChannel()` hívásával szerzi.
+3. `CreateChannel()` (FactoryMethod): védett, absztrakt művelet `INotificationChannel` visszatérési típussal.
+4. `NeptunNotifier`, `EmailNotifier`, `PushNotifier` (ConcreteCreator): mindegyik egyetlen sort ír, a saját csatornáját hozza létre.
+5. `INotificationChannel` (Product): a csatornák közös interfésze, a `Notify()` csak ezt ismeri.
+6. `NeptunMessageChannel`, `EmailChannel`, `PushChannel` (ConcreteProduct): ezek végzik a tényleges küldést.
+
+### Példa kóddal
+
+Először a termékoldal. A csatornák egy interfészt valósítanak meg, és mindegyik maga tudja, a hallgató melyik címére kell küldenie.
+
+```csharp
+record Student(string NeptunCode, string Email, string DeviceToken);
+record CourseEvent(string CourseCode, string Message);
+
+interface INotificationChannel
+{
+    void Send(Student student, string text);
+}
+
+class EmailChannel : INotificationChannel
+{
+    public void Send(Student student, string text) =>
+        Console.WriteLine($"e-mail -> {student.Email}: {text}");
+}
+
+class NeptunMessageChannel : INotificationChannel
+{
+    public void Send(Student student, string text) =>
+        Console.WriteLine($"Neptun-üzenet -> {student.NeptunCode}: {text}");
+}
+
+// A PushChannel ugyanígy a student.DeviceToken címre küld.
+```
+
+A Creator rögzíti a menetet. A `CreateChannel()` védett, mert csak a `Notify()` belső lépése, kívülről senki sem hívja.
+
+```csharp
+abstract class Notifier
+{
+    private readonly List<string> log = new();
+
+    // A gyártófüggvény: a leszármazott dönti el, milyen csatornán megy ki az üzenet.
+    protected abstract INotificationChannel CreateChannel();
+
+    public void Notify(CourseEvent ev, Student student)
+    {
+        string text = $"[{ev.CourseCode}] {ev.Message}";
+        INotificationChannel channel = CreateChannel();
+        channel.Send(student, text);
+        log.Add($"{student.NeptunCode}: {ev.Message}");
+    }
+}
+```
+
+A konkrét Creatorok egyetlen metódust definiálnak felül. Egy SMS-csatornához egy `SmsChannel` és egy `SmsNotifier` kellene, a `Notifier` és a meglévő leszármazottak kódja nem változna.
+
+```csharp
+class EmailNotifier : Notifier
+{
+    protected override INotificationChannel CreateChannel() => new EmailChannel();
+}
+
+class NeptunNotifier : Notifier
+{
+    protected override INotificationChannel CreateChannel() => new NeptunMessageChannel();
+}
+
+class PushNotifier : Notifier
+{
+    protected override INotificationChannel CreateChannel() => new PushChannel();
+}
+```
+
+<Reveal title="Hívás és kimenet">
+
+Az eredményközlő szolgáltatás egy `Notifier` típusú változón át hív, és nem tudja, melyik leszármazott áll mögötte.
+
+```csharp
+var student = new Student("ABC123", "hallgato@example.edu", "token-42");
+Notifier notifier = new EmailNotifier();
+notifier.Notify(new CourseEvent("SZT", "A ZH eredménye elérhető"), student);
+// kimenet: e-mail -> hallgato@example.edu: [SZT] A ZH eredménye elérhető
+```
+
+A `Notify()` az ősben fut, a benne lévő `CreateChannel()` hívás viszont virtuális, ezért az `EmailNotifier` változata hajtódik végre, és `EmailChannel` jön létre. `NeptunNotifier`-rel ugyanez a hívás az `ABC123` Neptun-kódra küld, a menet változatlan.
+
+</Reveal>
+
+A hívások sorrendjét a szekvenciadiagram mutatja. Az `EmailNotifier` a saját `CreateChannel()`-jét hívja, ez hozza létre a csatornát, és a `Notify()` csak ezután küld.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-05-ertesito-szekvencia" caption="Egy értesítés útja a virtuális CreateChannel() hívással" alt="Szekvenciadiagram három szereplővel. A :ResultPublisher meghívja az :EmailNotifier Notify(ev, student) műveletét, az önmagán hívja a CreateChannel()-t, amely «create» üzenettel létrehozza az :EmailChannel objektumot, és visszaadja ch néven. Ezután a Notify() meghívja a csatorna Send(student, text) műveletét, végül visszatér a hívóhoz. Megjegyzés jelzi, hogy a hívás virtuális, ezért az EmailNotifier saját változata fut." />
+
+### Mikor használd?
+
+- Ha egy osztály rögzített menetének egyetlen lépése függ attól, milyen objektummal dolgozik (itt: melyik csatornával).
+- Ha keretrendszert vagy könyvtárat írsz, és a felhasználónak leszármaztatással kell saját terméket bevinnie.
+- Ha a létrehozást később finomítanád (gyorsítótárból visszaadott példány, naplózó burkoló) anélkül, hogy a hívó kód tudna róla.
+- Ha egyetlen termékfajtáról van szó. Több, összetartozó terméknél Abstract Factory kell.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| A `Notifier` nem függ konkrét csatornaosztálytól, csak az interfésztől. | Minden csatornához egy Creator-leszármazott is kell, így két párhuzamos hierarchia nő. |
+| Új csatorna a meglévő kód módosítása nélkül vezethető be. | A választás öröklésből jön, ezért egy `Notifier`-objektum futás közben nem vált csatornát. |
+| A küldés menete egy helyen van, nem másolódik csatornánként. | Ha a hallgató maga állítja be a csatornát, a leszármaztatás merev, ott jobb a csatornát kívülről beadni. |
+
+### Kapcsolat más mintákkal
+
+- Template Method: a `Notify()` sablonmetódus, a `CreateChannel()` az egyik felüldefiniálható lépése. A Factory Methodot jellemzően így hívják.
+- Abstract Factory: ha a csatorna mellé formázó és naplózó objektum is kellene, és ezeknek együtt kellene változniuk, a létrehozó műveletek egy külön gyárobjektumba költöznének.
+- Strategy: ha a gyártófüggvény helyett a konstruktor kap egy `INotificationChannel`-t (vagy egy `Func<INotificationChannel>`-t), a választás öröklés helyett kompozícióval, futás közben is cserélhetően történik.
+
+## Singleton (Egyke)
+
+### A probléma
+
+A tanszéki gépterem egyetlen hálózati nyomtatóját a nyomtatószerveren futó szolgáltatás kezeli. A szerver minden csatlakozott géphez egy `LabStation` kezelőobjektumot indít, saját szálon, ezek fogadják a hallgatók beadandóit és ZH-megoldásait. A laborvezető felülete (`AdminPanel`) mutatja a várakozó feladatokat, és szükség esetén törli őket. A nyomtatóhoz egyetlen sor kell, amely sorszámot ad a feladatoknak, és egyszerre csak egyet enged a nyomtatóra.
+
+A naiv változatban minden kódrész maga hozza létre a sort:
+
+```csharp
+class LabStation
+{
+    private readonly PrintSpooler spooler = new PrintSpooler();   // saját sor kezelőnként
+
+    public int Print(string user, string file) => spooler.Enqueue(user, file);
+}
+
+class AdminPanel
+{
+    private readonly PrintSpooler spooler = new PrintSpooler();   // és még egy
+
+    public void CancelAll() => spooler.CancelAll();
+}
+```
+
+Minden `new` új sort hoz létre. A PC-07 és a PC-12 kezelője két külön sorba tesz, mindkettő 1-es sorszámot ad, és a két sor egymásról nem tudva küld lapokat ugyanarra a nyomtatóra, így a kimenetben összekeverednek. A laborvezető `CancelAll()`-ja egy harmadik, üres sort ürít ki. Egy publikus statikus mező (`public static PrintSpooler Shared`) elérhetővé tenné a közös sort, de nem akadályozná meg, hogy valaki mégis `new`-t írjon, vagy felülírja a mezőt.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-06-spooler-tobb-sor" caption="Példányonként egy sor: három sor, egy nyomtató" alt="Három kliens (LabStation PC-07, LabStation PC-12, AdminPanel) mindegyike new PrintSpooler() hívással saját sort hoz létre. Az első két sorban egy-egy feladat áll, mindkettő 1-es sorszámmal, a második pirossal jelölve, a harmadik sor üres. Mindhárom sor ugyanarra a labornyomtatóra küld, a tálcán a két nyomtatás lapjai felváltva jönnek ki. Piros megjegyzések: a CancelAll() csak az üres sort üríti, és az azonosítók ütköznek." />
+
+### A megoldás
+
+Az osztály maga felel azért, hogy csak egy példánya legyen. A konstruktora privát, így kívülről nem lehet `new`-val példányosítani, és egy statikus tulajdonságon, a `PrintSpooler.Instance`-en adja ki az egyetlen példányt. Mindenki, aki a sort használja, ugyanezen a ponton éri el, ezért ugyanazt a sort, ugyanazt a sorszámlálót és ugyanazt a zárat látja.
+
+A kérések több szálon érkeznek, ezért a létrehozásnak is szálbiztosnak kell lennie, hiszen két szál egyszerre kérheti le először az `Instance`-et. C#-ban ezt a `Lazy<T>` vagy a statikus mező inicializálása oldja meg. A példány műveleteinek (sorba tétel, törlés) szálbiztonsága külön kérdés, azokat zárral kell védeni.
+
+### Valós analógia
+
+ZH-n egyetlen jelenléti ív kering a teremben. Mindenki ugyanarra a lapra írja alá a nevét, és a felügyelő a végén ebből az egy lapból tudja meg, ki volt jelen. Ha soronként külön ív indulna, a lapokat utólag össze kellene fésülni, és könnyen kimaradna vagy kétszer szerepelne valaki. Az ív az egyke (Singleton), az, hogy mindenki a felügyelőtől kapja és neki adja vissza, a globális hozzáférési pont (`Instance`), az pedig, hogy új ívet csak a felügyelő nyithat, a nem publikus konstruktor. Az analógia a hátrányt is mutatja: mindenki ugyanattól az egy laptól függ, és ezt a függést kívülről semmi sem jelzi.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-07-spooler-szerkezet" caption="A PrintSpooler mint Singleton" alt="A PrintSpooler osztály aláhúzott, statikus, Lazy típusú instance mezővel, jobs, sync és nextId mezővel, privát konstruktorral, aláhúzott statikus Instance tulajdonsággal, valamint Enqueue(), CancelAll() és Count taggal. A LabStation és az AdminPanel szaggatott függőséggel hivatkozik rá a PrintSpooler.Instance-en át. Megjegyzések mutatják a Lazy-inicializálást, az Instance törzsét és a zárral védett sorba tételt, számozott körök az öt részt." />
+
+1. `instance` (Singleton, a GoF-ban uniqueInstance): privát, statikus `Lazy<PrintSpooler>` mező. Az aláhúzás jelöli, hogy osztályszintű tag.
+2. `PrintSpooler()` (Singleton, nem publikus konstruktor): kívülről nem hívható, ezért `new PrintSpooler()` csak az osztályon belül, a `Lazy<T>` gyártófüggvényében fordul elő.
+3. `Instance` (Singleton, a GoF-ban `Instance()`): a statikus hozzáférési pont. Az első lekéréskor szálbiztosan létrehozza a példányt, utána mindig ugyanazt adja.
+4. `Enqueue()`, `CancelAll()`, `Count` (Singleton, a GoF-ban SingletonOperation): a sor tényleges munkája. A közös állapotot (`jobs`, `nextId`) zár védi.
+5. `LabStation`, `AdminPanel` (Client): `new` helyett a `PrintSpooler.Instance`-en át érik el a sort.
+
+### Példa kóddal
+
+A `Lazy<T>` alapértelmezett módja (`LazyThreadSafetyMode.ExecutionAndPublication`) garantálja, hogy a megadott gyártófüggvény legfeljebb egyszer, szálbiztosan fusson le, az első `Value` lekérdezéskor. Az osztály `sealed`: privát konstruktor mellett amúgy sem lehetne kívülről leszármaztatni belőle, a kulcsszó ezt a szándékot teszi láthatóvá.
+
+```csharp
+public sealed class PrintSpooler
+{
+    private static readonly Lazy<PrintSpooler> instance =
+        new(() => new PrintSpooler());
+
+    private readonly Queue<PrintJob> jobs = new();
+    private readonly object sync = new();
+    private int nextId = 1;
+
+    private PrintSpooler() => Console.WriteLine("Nyomtatási sor létrehozva");
+
+    public static PrintSpooler Instance => instance.Value;
+
+    public int Enqueue(string owner, string file)
+    {
+        lock (sync)
+        {
+            int id = nextId++;
+            jobs.Enqueue(new PrintJob(id, owner, file));
+            return id;
+        }
+    }
+
+    public void CancelAll()
+    {
+        lock (sync) jobs.Clear();
+    }
+
+    public int Count
+    {
+        get { lock (sync) return jobs.Count; }
+    }
+}
+```
+
+A kezelők és a laborvezető felülete mezők és `new` nélkül, ugyanazon a ponton érik el a sort.
+
+```csharp
+class LabStation
+{
+    public int Print(string user, string file) => PrintSpooler.Instance.Enqueue(user, file);
+}
+
+class AdminPanel
+{
+    public void CancelAll() => PrintSpooler.Instance.CancelAll();
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+Két gép kezelője két szálon, szinte egyszerre küld nyomtatást, majd a laborvezető megnézi a sort.
+
+```csharp
+var pc07 = new LabStation();
+var pc12 = new LabStation();
+await Task.WhenAll(
+    Task.Run(() => pc07.Print("hallgato07", "zh1-megoldas.pdf")),
+    Task.Run(() => pc12.Print("hallgato12", "labor4.pdf")));
+
+Console.WriteLine(PrintSpooler.Instance.Count);                                    // 2
+Console.WriteLine(ReferenceEquals(PrintSpooler.Instance, PrintSpooler.Instance));  // True
+```
+
+A „Nyomtatási sor létrehozva” sor pontosan egyszer jelenik meg, akármelyik szál kéri először a példányt, a két feladat pedig 1-es és 2-es sorszámot kap (hogy melyik melyiket, az a szálak ütemezésén múlik). A `new PrintSpooler()` kívülről fordítási hiba.
+
+</Reveal>
+
+A `Lazy<T>` nélküli, ugyanilyen szálbiztos változat a statikus mező inicializálására bízza a létrehozást, mert a futtatókörnyezet a típus inicializálását egyszer, szálbiztosan végzi el. Az üres statikus konstruktor miatt ez a típus első használatakor történik meg, nem korábban.
+
+```csharp
+public sealed class PrintSpooler
+{
+    public static PrintSpooler Instance { get; } = new PrintSpooler();
+
+    static PrintSpooler() { }
+    private PrintSpooler() { }
+
+    // ... a sor mezői és műveletei ugyanazok
+}
+```
+
+Modern .NET-alkalmazásokban az egyszeriséget gyakran nem maga az osztály, hanem a **függőséginjektáló konténer** (DI-konténer) biztosítja. A `PrintSpooler` ekkor közönséges, publikus konstruktorú osztály egy interfész mögött, a konténer pedig `AddSingleton` élettartammal regisztrálja: egyetlen példányt hoz létre, és mindenkinek azt adja be a konstruktorán keresztül.
+
+```csharp
+public interface IPrintSpooler
+{
+    int Enqueue(string owner, string file);
+    void CancelAll();
+}
+
+public sealed class PrintSpooler : IPrintSpooler
+{
+    // ugyanaz a sor, de publikus konstruktorral és statikus Instance nélkül
+}
+
+// a szolgáltatások regisztrálásakor (például a Program.cs-ben)
+services.AddSingleton<IPrintSpooler, PrintSpooler>();
+
+class LabStation
+{
+    private readonly IPrintSpooler spooler;
+
+    public LabStation(IPrintSpooler spooler) => this.spooler = spooler;
+
+    public int Print(string user, string file) => spooler.Enqueue(user, file);
+}
+```
+
+Így a függőség látszik a `LabStation` konstruktorán, és egy teszt egyszerűen `new LabStation(new FakeSpooler())` alakban, saját, üres sorral futhat. Az egyetlen példányt itt is a szálbiztos műveletek védik, a különbség az, hogy ki gondoskodik az egyszeriségről, és honnan tudja a kliens, hogy függ tőle.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-08-spooler-di" caption="Klasszikus Singleton és egyetlen példány DI-konténerből" alt="Bal oldalon a LabStation piros, rejtett függőséggel közvetlenül a PrintSpooler statikus Instance tagját hívja, alatta a hátrányok: a konstruktor nem árulja el a függőséget, tesztben nem cserélhető, a tesztek közös sort látnak. Jobb oldalon a services.AddSingleton regisztráció, a konténer beadja a LabStationnek az IPrintSpooler interfészt, amelyet az éles PrintSpooler és a teszthez írt FakeSpooler is megvalósít." />
+
+### Mikor használd?
+
+- Ha egy erőforrásból egy folyamaton belül tényleg pontosan egy kell (itt a nyomtató egyetlen sora), és egy második példány hibás működést okozna, nem csak pazarlást.
+- Ha sok, egymástól távoli kódrésznek kell ugyanazt az objektumot elérnie, és nincs DI-konténer, vagy nem éri meg bevezetni.
+- Ha a példány létrehozása drága, és csak az első használatkor akarod elvégezni.
+- Ha van DI-konténer, előbb az `AddSingleton` regisztrációt fontold meg: ugyanazt az egyszeriséget adja rejtett függőség nélkül.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| Garantáltan egy példány: közös sor, közös sorszámláló, közös zár. | Globális állapot és rejtett függőség: bárhonnan módosítható, és a `LabStation` konstruktorán nem látszik, hogy sort használ. |
+| Ellenőrzött hozzáférés: a konstruktor privát, a példányt senki sem cserélheti le. | Nehezen tesztelhető: nem helyettesíthető álobjektummal, és a tesztek egymás nyomtatási feladatait látják. |
+| Lusta, szálbiztos létrehozás `Lazy<T>`-vel, kevés kóddal. | Két felelősség egy osztályban: a sor kezelése és a saját példányszámának felügyelete. |
+| Ha később nyomtatónként egy sor kell, csak az `Instance` környéke változik, a kliensek nem. | Csak folyamaton belül egy: két szerverfolyamat két sort jelent, ott folyamatok közötti megoldás kell. |
+
+### Kapcsolat más mintákkal
+
+- Abstract Factory: formátumonként egy gyár elég, ezért a konkrét gyárak (például a `PdfExportFactory`) gyakran egykék, vagy a DI-konténer tartja őket egy példányban.
+- Proxy: ha a gépek nem a szerver folyamatán belül, hanem hálózaton át érnék el a sort, a kliensoldalon egy távoli proxy állna a sor helyén. Az egyszeriséget ekkor a szerver biztosítja, nem a kliens folyamata.
+- Facade: egy alrendszer homlokzatából jellemzően egy kell, ezért a Facade-objektum is gyakran egyke.
+
+## Adapter (Illesztő)
+
+### A probléma
+
+A tanszék új jegykezelő alkalmazást ír: átlagot számol egy kurzus jegyeiből, kilistázza a bukott hallgatókat, és grafikont rajzol a jegyeloszlásról. A tervezők egy egyszerű felületet képzeltek el, az `IGradeSource`-t. Ennek `GetGrades(courseCode)` művelete `GradeRecord` rekordokat ad vissza, mindegyikben egy Neptun-kódot és egy 1 és 5 közötti egész jegyet. Adatforrás viszont csak egy van: a régi `NeptunExport` osztály. Ez pontosvesszővel tagolt szöveget ad fejléccel, a jegyeket szóval írja („jeles”, „jó”, …), a még be nem írt jegy helyén pedig üres mezőt hagy. Az osztályt más rendszerek is használják, a forrása nem a miénk, ezért nem írhatjuk át.
+
+A kézenfekvő megoldás, hogy minden osztály maga hívja az exportot, és maga dolgozza fel a szöveget. Az átlagszámítás így néz ki:
+
+```csharp
+class GradeStatistics
+{
+    public double Average(string courseCode)
+    {
+        string text = new NeptunExport().ExportCourse(courseCode, "2026/27/1");
+        var grades = new List<int>();
+        foreach (string line in text.Split('\n').Skip(1))      // fejléc kihagyása
+        {
+            string[] fields = line.Split(';');
+            if (fields.Length < 3 || fields[2] == "") continue;
+            grades.Add(fields[2] switch
+            {
+                "jeles" => 5, "jó" => 4, "közepes" => 3, "elégséges" => 2, _ => 1
+            });
+        }
+        return grades.Average();
+    }
+}
+```
+
+Ugyanez a darabolás és szóból számra alakítás bekerül a `FailingStudentsList` és a `GradeChart` osztályba is. Az export formátuma (az oszlopok sorrendje, az elválasztó, a jegyszavak, a félév kódja) így három helyen van lemásolva. Ha a Neptun egy új oszlopot szúr be, három osztályt kell javítani, és könnyű egyet kihagyni. A `_ => 1` ág ráadásul minden ismeretlen szót csendben elégtelenné tesz.
+
+Az üzleti logika (átlag, bukások száma) összenőtt a szövegfeldolgozással, ezért egyik osztály sem tesztelhető valódi export nélkül. Ha később jön egy második jegyforrás, például a Moodle-ből letöltött pontszámok, mindhárom osztályba újabb ág kerül.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-21-adapter-problema" caption="A naiv jegykezelő: háromszor lemásolt exportfeldolgozás" alt="A GradeStatistics, a FailingStudentsList és a GradeChart osztály mindegyike közvetlenül a nem módosítható NeptunExport osztálytól függ, és mindegyikben pirossal kiemelve ugyanaz a Split(';') és jegyszó–szám átalakítás szerepel. Mellettük egy minta exportszöveg, alattuk a figyelmeztetés, hogy formátumváltozáskor mindhármat át kell írni." />
+
+### A megoldás
+
+Az átalakítást egyetlen osztályba tesszük, amely kifelé pontosan az `IGradeSource` felületét mutatja, belül pedig a régi exportot hívja. Ez a `NeptunExportAdapter`, egy **objektumadapter**: megvalósítja a Targetet (`IGradeSource`), és hivatkozást tart az Adaptee-re (`NeptunExport`). A `GetGrades` hívást az export hívásává alakítja, a kapott szöveget sorokra és mezőkre bontja, a jegyszót számmá alakítja, és `GradeRecord`-okat ad vissza. A félévet, amelyet a Target felülete nem ismer, de az export megkövetel, az adapter a konstruktorban kapja meg.
+
+A kliensek ettől kezdve csak az `IGradeSource`-t látják, és nem tudnak arról, hogy a jegyek egy szöveges exportból jönnek. Egy formátumváltozás egyetlen osztályt érint, a tesztekben pedig egy néhány rekordot visszaadó, kézzel írt `IGradeSource` állhat a Neptun helyén. Egy második jegyforráshoz egy második adapter kell, a kliensek változatlanok maradnak.
+
+### Valós analógia
+
+Aki egy félévet külföldi részképzésen tölt, a partneregyetemen A-tól F-ig terjedő betűjegyeket kap, a Neptun viszont csak 1-től 5-ig fogad el jegyet. Ezért sem a külföldi egyetem nem vált át, sem a Neptunt nem írják át: a kreditátviteli eljárásban egy átváltási táblázat alapján lesz a betűjegyből ötfokozatú jegy. A Neptun a kliens, az ötfokozatú jegybeírás a Target, a külföldi jegyigazolás az Adaptee, az átváltást végző ügyintézés a táblázattal együtt az Adapter.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-22-adapter-szerkezet" caption="A jegyforrás objektumadaptere" alt="Osztálydiagram számozott körökkel: a GradeStatistics (1) -source asszociációval az IGradeSource interfészt (2) használja. A NeptunExportAdapter (4) megvalósítja az IGradeSource-t, és -export asszociációval a NeptunExport osztályra (3) hivatkozik. Egy megjegyzés (5) a GetGrades törzsét mutatja: export hívása, Split(';'), jegyszó → szám, GradeRecord-ok." />
+
+1. `GradeStatistics` (Client): csak az `IGradeSource` felületen keresztül kér jegyeket. Ugyanígy dolgozik a `FailingStudentsList` és a `GradeChart` is.
+2. `IGradeSource` (Target): az a felület, amelyet az új alkalmazás elvár. A `GetGrades(courseCode)` egész jegyeket tartalmazó `GradeRecord`-okat ad.
+3. `NeptunExport` (Adaptee): a meglévő, nem módosítható osztály, amely a jegyeket szövegként adja vissza.
+4. `NeptunExportAdapter` (Adapter): megvalósítja a Targetet, és az `export` hivatkozáson át az Adaptee-nek delegál.
+5. A `GetGrades` törzse (az Adapter `Request` művelete, amely az Adaptee `SpecificRequest` műveletét hívja): itt történik a tényleges illesztés, a hívás átalakítása, a szöveg feldolgozása és a jegyszó átváltása.
+
+### Példa kóddal
+
+A Target egy interfész és egy rekord. Az Adaptee változatlan, csak a műveletének aláírását mutatjuk.
+
+Az adapter a konstruktorban kapja meg az Adaptee példányt és a félévet. A `GetGrades` kihagyja a fejlécet és a jegy nélküli sorokat. Ismeretlen jegyszóra kivételt dob: jobb azonnal észrevenni, ha az export új értéket kezd küldeni, mint csendben rossz átlagot számolni.
+
+```csharp
+record GradeRecord(string NeptunCode, int Grade);
+
+interface IGradeSource                               // Target
+{
+    IEnumerable<GradeRecord> GetGrades(string courseCode);
+}
+
+class NeptunExport                                   // Adaptee: régi kód, nem módosítható
+{
+    public string ExportCourse(string courseCode, string semester) { /* … */ }
+}
+
+class NeptunExportAdapter : IGradeSource             // Adapter
+{
+    private readonly NeptunExport export;
+    private readonly string semester;
+
+    public NeptunExportAdapter(NeptunExport export, string semester)
+    {
+        this.export = export;
+        this.semester = semester;
+    }
+
+    public IEnumerable<GradeRecord> GetGrades(string courseCode)
+    {
+        string text = export.ExportCourse(courseCode, semester);
+        foreach (string line in text.Split('\n').Skip(1))    // fejléc kihagyása
+        {
+            string[] fields = line.Split(';');
+            if (fields.Length < 3 || fields[2] == "") continue;  // még nincs jegy
+            yield return new GradeRecord(fields[0], ToNumber(fields[2]));
+        }
+    }
+
+    private static int ToNumber(string word) => word switch
+    {
+        "jeles" => 5, "jó" => 4, "közepes" => 3, "elégséges" => 2, "elégtelen" => 1,
+        _ => throw new FormatException($"Ismeretlen jegy: {word}")
+    };
+}
+```
+
+A kliens csak a Targetet ismeri, az adaptert a létrehozáskor kapja meg. A példában az export öt hallgató sorát adja vissza a fenti formátumban: négyen jelest, elégségest, elégtelent és jót kaptak, egy hallgatónak még nincs jegye.
+
+```csharp
+class GradeStatistics                                // Client
+{
+    private readonly IGradeSource source;
+
+    public GradeStatistics(IGradeSource source) => this.source = source;
+
+    public double Average(string courseCode) =>
+        source.GetGrades(courseCode).Average(g => g.Grade);
+
+    public int FailedCount(string courseCode) =>
+        source.GetGrades(courseCode).Count(g => g.Grade == 1);
+}
+
+IGradeSource source = new NeptunExportAdapter(new NeptunExport(), "2026/27/1");
+var stats = new GradeStatistics(source);
+Console.WriteLine(stats.Average("SZT01"));
+Console.WriteLine(stats.FailedCount("SZT01"));
+```
+
+<Reveal title="Kimenet és egy második jegyforrás">
+
+Az üres jegyű sor kimarad, a többi négy jegy 5, 2, 1 és 4. Az átlag (5 + 2 + 1 + 4) / 4 = 12 / 4, így az első sor `3`, a második `1`, mert egy elégtelen van.
+
+Ha a Moodle-ből is jönnek jegyek, egy `MoodleGradebookAdapter : IGradeSource` osztály kell, amely a pontszámokat váltja jeggyé. A `GradeStatistics` kódja nem változik, csak a létrehozáskor kap másik `IGradeSource`-t.
+
+</Reveal>
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-23-adapter-szekvencia" caption="Egy GetGrades hívás útja az adapteren át" alt="Szekvenciadiagram: a GradeStatistics az SZT01 kurzus jegyeit kéri az adaptertől GetGrades hívással, az adapter ExportCourse hívással, a 2026/27/1 félévvel szöveget kér a NeptunExporttól. Egy ciklusban minden adatsort Split(';')-tel bont, ToNumber-rel számmá alakítja a jegyszót, és GradeRecordot készít, végül a GradeRecordokat visszaadja a kliensnek." />
+
+### Mikor használd?
+
+- Egy meglévő osztályt kell használnod, de a felülete nem illik ahhoz, amit a kódod elvár, és az osztályt nem tudod vagy nem akarod módosítani (külső könyvtár, régi rendszer, más csapat kódja).
+- Az átalakítás nem triviális (formátum, mértékegység, kódolás, hibajelzés), és nem akarod minden kliensben megismételni.
+- Több, eltérő felületű forrást akarsz egyetlen közös felület mögé hozni, például a Neptun-exportot és a Moodle-pontszámokat.
+- A kliens kódját egy kicsi, a tesztekben könnyen helyettesíthető felülethez akarod kötni.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| Az átalakítás egy helyen van, a kliensek üzleti logikája tiszta marad (egyetlen felelősség elve). | Eggyel több osztály és interfész. Ha az illesztendő osztály a miénk és egyszerű, olcsóbb lehet magát átírni. |
+| Új jegyforrás új adapterrel jön, a kliensek nem változnak (nyitva zárt elv). | Az adapter csak azt tudja továbbadni, ami az Adaptee-ben megvan: ami az exportból hiányzik, azt nem pótolja. |
+| A kliensek valódi Neptun-export nélkül is tesztelhetők. | Az átalakítás információt veszíthet (a jegy nélküli sor egyszerűen kimarad), és az Adaptee változásait továbbra is követni kell, csak egy helyen. |
+
+### Kapcsolat más mintákkal
+
+- A Proxy szerkezete hasonló, az is becsomagol és delegál, de ugyanazt a felületet adja, mint a becsomagolt objektum. Az Adapter egy másikat.
+- Hogy a kliens `NeptunExportAdapter`-t vagy egy későbbi Moodle-adaptert kap, azt egy létrehozási pont, például egy Factory Method dönti el. A kliens ebből csak az `IGradeSource`-t látja.
+- A GoF többi mintája közül a Decorator megtartja a felületet, és új felelősséget ad hozzá, a Facade pedig egy egész alrendszer elé tesz új, egyszerűbb felületet. Az Adapter egy meglévő objektumot illeszt egy már adott felülethez.
+
+## Composite (Összetett)
+
+### A probléma
+
+Egy Moodle-kurzus tartalma fa. A kurzus hetekre, vagyis szakaszokra oszlik, egy hétben előadásdiák, kvízek és beadandó feladatok vannak, egy szakaszon belül pedig további szakasz is lehet, például a ZH előtti héten egy „ZH-felkészülés” blokk. A tanszék szeretné látni minden hét és az egész kurzus becsült hallgatói terhelését percben. Minden elemfajta máshogy becsül: az előadásdiánál diánként két percet számolunk, a kvíznél az időkorlátot, a beadandónál a megadott óraszám hatvanszorosát. Egy szakasz terhelése a benne lévő elemek terhelésének összege.
+
+Az első változatban a kliens maga dönti el, milyen elemmel van dolga, és a szakaszoknál maga hívja meg önmagát a gyerekekre:
+
+```csharp
+int TotalMinutes(object node)
+{
+    if (node is Section sec)
+        return sec.Children.Sum(TotalMinutes);
+    else if (node is LectureSlides l)
+        return l.SlideCount * 2;
+    else if (node is Quiz q)
+        return q.TimeLimit;
+    else if (node is Assignment a)
+        return a.Hours * 60;
+    else throw new ArgumentException();
+}
+```
+
+Önmagában ez működik, de a kliens mind a négy konkrét osztályt ismeri. A kurzusvázlat exportálója (`OutlineExporter`) és a határidőnaptár (`DeadlineCalendar`) ugyanígy bejárja a fát, ugyanilyen `if`-lánccal. Ha megjelenik egy új elemfajta, például egy videó a hosszával, mindhárom láncba új ágat kell írni. Amelyikből kimarad, ott a hiba csak futás közben, az `ArgumentException`-nél derül ki.
+
+A fa szerkezetének ismerete is szét van szórva: hogy egy szakasznak gyerekei vannak, és ezeket rekurzívan kell bejárni, azt minden kliens újra leírja.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-24-composite-problema" caption="Típusvizsgálat minden kliensben" alt="Felül három kliens (WorkloadReport, OutlineExporter, DeadlineCalendar), alattuk négy konkrét osztály (Section, LectureSlides, Quiz, Assignment), köztük tizenkét piros, szaggatott függőségi nyíl. Alul a TotalMinutes if-lánca, amelyben a négy típusvizsgáló sor pirossal ki van emelve, mellette a figyelmeztetés, hogy új elemfajtánál mindhárom láncot bővíteni kell." />
+
+### A megoldás
+
+Minden kurzuselem ugyanazt a felületet kapja: az `ICourseElement` egy címet és egy `GetWorkloadMinutes()` műveletet ír elő. A három elemfajta a saját képletével válaszol, ezek a levelek. A `Section` szintén megvalósítja az `ICourseElement`-et, a gyerekeit `ICourseElement` típusú listában tartja, és a `GetWorkloadMinutes`-ben a gyerekeitől kapott értékeket adja össze. Ez az összetett elem. A kliens a gyökérnek, egy hétnek vagy egyetlen kvíznek ugyanazt a kérdést teszi fel, a fa bejárását pedig a fa maga végzi.
+
+Mivel a gyerekek típusa `ICourseElement`, egy szakaszba levél és újabb szakasz is kerülhet, így a „ZH-felkészülés” blokk külön kód nélkül működik. Új elemfajta egy új osztály, a kliensek és a `Section` nem változnak. A gyerekeket kezelő `Add` csak a `Section`-ben van: ez a **biztonságos változat**, amelyben levélhez már fordításkor sem lehet gyereket adni.
+
+### Valós analógia
+
+Egy ZH pontozása ugyanígy épül fel. A dolgozat feladatokból áll, egy feladat lehet egyetlen kérdés, vagy részfeladatokra (a, b, c) bomlik, és egy részfeladatnak is lehetnek további részei. A javító minden szintnek ugyanazt a kérdést teszi fel: hány pont? A részfeladat maga tudja a pontszámát, a feladat összeadja a részeiét, a dolgozat a feladatokét, és az összeg a borítóra kerül. A javító a kliens, a „hány pont?” kérdés a közös művelet, a részfeladat a levél, a részekre bontott feladat és maga a dolgozat az összetett elem.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-25-composite-szerkezet" caption="A kurzusfa Composite-szerkezete" alt="Osztálydiagram számozott körökkel: a WorkloadReport (1) az ICourseElement interfészt (2) használja (Title, GetWorkloadMinutes). Az interfészt a LectureSlides (3), a Quiz, az Assignment és a Section (4) valósítja meg. A Section -children, 0..* aggregációval (5) ICourseElement elemeket tartalmaz. Megjegyzések: a LectureSlides slideCount * 2-t ad, a Section a gyerekek GetWorkloadMinutes értékét összegzi." />
+
+1. `WorkloadReport` (Client): a fa bármely elemét csak az `ICourseElement` felületen keresztül kezeli.
+2. `ICourseElement` (Component): a levelek és a szakaszok közös felülete, a `Title` és a `GetWorkloadMinutes()`.
+3. `LectureSlides`, `Quiz`, `Assignment` (Leaf): nincs gyerekük, a terhelést a saját adatukból számolják.
+4. `Section` (Composite): gyerekeket tárol, az `Add` csak itt van, a `GetWorkloadMinutes` a gyerekeinek továbbítja a kérdést, és összead.
+5. A `children` aggregáció (a Composite Component típusú gyerekgyűjteménye): egyetlen, közös lista levelekhez és szakaszokhoz, ettől lehet a fa tetszőleges mélységű.
+
+### Példa kóddal
+
+A Component egy interfész. A három levél csak abban különbözik, milyen adatot tárol, és abból hogyan számol percet. A `Section` a gyerekeit a konstruktorban vagy az `Add` hívással kapja meg.
+
+```csharp
+interface ICourseElement                             // Component
+{
+    string Title { get; }
+    int GetWorkloadMinutes();
+}
+
+class LectureSlides : ICourseElement                 // Leaf
+{
+    private readonly int slideCount;
+    public LectureSlides(string title, int slideCount) { Title = title; this.slideCount = slideCount; }
+    public string Title { get; }
+    public int GetWorkloadMinutes() => slideCount * 2;
+}
+
+class Quiz : ICourseElement                          // Leaf
+{
+    private readonly int timeLimit;
+    public Quiz(string title, int timeLimit) { Title = title; this.timeLimit = timeLimit; }
+    public string Title { get; }
+    public int GetWorkloadMinutes() => timeLimit;
+}
+
+class Assignment : ICourseElement                    // Leaf
+{
+    private readonly int hours;
+    public Assignment(string title, int hours) { Title = title; this.hours = hours; }
+    public string Title { get; }
+    public int GetWorkloadMinutes() => hours * 60;
+}
+
+class Section : ICourseElement                       // Composite
+{
+    private readonly List<ICourseElement> children = new();
+
+    public Section(string title, params ICourseElement[] items)
+    {
+        Title = title;
+        children.AddRange(items);
+    }
+
+    public string Title { get; }
+    public void Add(ICourseElement element) => children.Add(element);
+
+    public int GetWorkloadMinutes()
+    {
+        int sum = 0;
+        foreach (ICourseElement child in children)
+            sum += child.GetWorkloadMinutes();
+        return sum;
+    }
+}
+```
+
+A kliens egyetlen sor: kiírja a kapott elem címét és terhelését, akár egy kvízről, akár az egész kurzusról van szó. A kurzus három hétből áll, a harmadik héten a „ZH-felkészülés” egy beágyazott szakasz.
+
+```csharp
+class WorkloadReport                                 // Client
+{
+    public void Print(ICourseElement element) =>
+        Console.WriteLine($"{element.Title}: {element.GetWorkloadMinutes()} perc");
+}
+
+var week3 = new Section("3. hét",
+    new LectureSlides("Előadásdiák", 20),
+    new Section("ZH-felkészülés",
+        new Quiz("Gyakorló kvíz", 30),
+        new Assignment("Mintafeladatsor", 2)));
+
+var course = new Section("Szoftvertechnikák",
+    new Section("1. hét", new LectureSlides("Előadásdiák", 30), new Quiz("Heti kvíz", 15)),
+    new Section("2. hét", new LectureSlides("Előadásdiák", 25), new Assignment("1. házi feladat", 3)),
+    week3);
+
+var report = new WorkloadReport();
+report.Print(course);
+report.Print(week3);
+```
+
+<Reveal title="Kimenet és egy új elemfajta">
+
+```text
+Szoftvertechnikák: 495 perc
+3. hét: 190 perc
+```
+
+Az 1. hét 30 · 2 + 15 = 75, a 2. hét 25 · 2 + 3 · 60 = 230, a „ZH-felkészülés” 30 + 2 · 60 = 150, a 3. hét 20 · 2 + 150 = 190 perc. A kurzus 75 + 230 + 190 = 495 perc, vagyis 8 óra 15 perc.
+
+Ha a 3. hétbe bekerül egy 25 perces videó egy új `Video : ICourseElement` osztállyal (`GetWorkloadMinutes() => lengthMinutes`), a 3. hét 215, a kurzus 520 perc lesz. Ehhez a `WorkloadReport` és a `Section` kódjához nem kell hozzányúlni.
+
+</Reveal>
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-26-composite-fa" caption="Egy Moodle-kurzus fája a becsült terhelésekkel" alt="Objektumfa: a Szoftvertechnikák szakasz (75 + 230 + 190 = 495) gyerekei az 1. hét (60 + 15 = 75), a 2. hét (50 + 180 = 230) és a 3. hét (40 + 150 = 190). A hetekben előadásdiák, kvíz és házi feladat levelek vannak, a 3. hétben egy ZH-felkészülés szakasz (30 + 120 = 150) egy gyakorló kvízzel és egy mintafeladatsorral. A szakaszok kékek, a levelek zöldeskékek." />
+
+### Mikor használd?
+
+- Az adatod rész–egész hierarchia (kurzus, hét, tananyag; mappa és fájl; menü és menüpont), és a mélysége előre nem rögzített.
+- Egy műveletnek ugyanúgy kell működnie egyetlen elemen és egy egész részfán, és a kliensnek nem kell tudnia, melyikkel dolgozik.
+- A kliensekben `is`/`switch` típusvizsgálatok jelennek meg ugyanarra a fára, és ezek minden új elemfajtánál bővülnének.
+- Az összetett elem eredménye a részek eredményéből áll össze (összeg, maximum, felsorolás, kirajzolás).
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| A kliens egyetlen hívással kezeli az elemet és az egész részfát, nincs típusvizsgálat. | A közös felület túl engedékeny lehet: nehéz kikötni, hogy egy szakaszba csak bizonyos elemek kerüljenek, ezt csak futás közben lehet ellenőrizni. |
+| Új elemfajta új osztály, a kliensek és a `Section` nem változnak (nyitva zárt elv). | Ha az elemfajták nagyon különböző dolgokat tudnak (a beadandónak van határideje, a diának nincs), a közös felület szegényes vagy erőltetett lesz. |
+| A bejárás egy helyen, a `Section`-ben van, és tetszőleges mélységű fát kezel. | Minden lekérdezés bejárja a részfát. Nagy fánál gyorsítótárazni kell az összeget, és akkor módosításkor érvényteleníteni is. |
+
+### Kapcsolat más mintákkal
+
+- A Proxy jól megfér a Composite mellett: a fa egy diasor-levele a PDF-et egy helyettesen keresztül érheti el, így a kurzusfa felépítése egyetlen fájlt sem tölt be.
+- A Decorator szerkezete hasonló rekurzív kompozíció, de egyetlen elemet csomagol, és új felelősséget ad hozzá. A Composite sok gyereket fog össze, és az eredményeiket gyűjti.
+- A GoF-ból az Iterator a fa bejárására, a Visitor új műveletekre (például a határidőnaptárra) való, anélkül, hogy minden kurzuselem-osztályba új metódus kerülne.
+
+## Proxy (Helyettes)
+
+### A probléma
+
+A tárgy diaböngészője, a `SlideBrowser` cím szerint kilistázza a félév mind a 14 előadásának diasorát, és amikor a hallgató rákattint egyre, megjeleníti a kért oldalát. A diasorok PDF-ek, egyenként több megabájtosak. A `PdfSlideDeck` osztály a konstruktorában beolvassa és feldolgozza a teljes fájlt, utána már gyorsan rajzol oldalakat. Az első változat a lista megnyitásakor mindegyik diasort létrehozza:
+
+```csharp
+class SlideBrowser
+{
+    private readonly List<ISlideDeck> decks = new();
+
+    public SlideBrowser(IEnumerable<CatalogueEntry> catalogue)
+    {
+        foreach (var e in catalogue)
+            decks.Add(new PdfSlideDeck(e.Path));     // mind a 14 PDF beolvasása most
+    }
+
+    public void ShowList() { /* decks[i].Title kiírása */ }
+    public Image Open(int index, int page) => decks[index - 1].RenderPage(page);
+}
+```
+
+Ha egy PDF nagyjából 6 MB, és a beolvasása 0,8 másodperc, a lista csak 11 másodperc után jelenik meg, és 84 MB marad a memóriában. A hallgató ebből többnyire egyetlen diasort nyit meg, a címekhez pedig a katalógus is elég lenne, nem kellene hozzájuk a PDF.
+
+Kézenfekvő javítás, hogy a böngésző a listában `null`-t tárol, és kattintáskor tölt be. Ettől viszont minden művelet, amely egy diasort használ (megjelenítés, keresés, nyomtatás), ugyanazt a `null`-vizsgálatot és betöltést ismétli, a címet pedig külön kell tárolni. A betöltés szabálya így szétszóródik a kliensben.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-27-proxy-problema" caption="A naiv diaböngésző mind a 14 PDF-et betölti" alt="A SlideBrowser ablaka a 14 előadás címével, mindegyik mellett piros „betöltve, 6 MB” címke. Csak a 11. sor, a Szerkezeti minták van sárgával kiemelve: a hallgató csak ezt nyitja meg. Mellette a naiv konstruktor ciklusa és egy piros összegzés: 14 PdfSlideDeck, kb. 84 MB memória és kb. 11 s várakozás, mielőtt a lista megjelenik." />
+
+### A megoldás
+
+A böngésző a valódi diasorok helyett helyetteseket kap. A `SlideDeckProxy` ugyanazt az `ISlideDeck` felületet valósítja meg, mint a `PdfSlideDeck`, de csak a fájl útvonalát és a tárgykatalógusból vett címet tárolja. A `Title` kérdésre betöltés nélkül válaszol. Az első `RenderPage` hívásnál létrehozza a `PdfSlideDeck` példányt, eltárolja, és neki adja tovább a kérést, a későbbi hívások már a meglévő példányt használják. A `SlideBrowser` kódjából csak a létrehozás sora változik, a többi ugyanúgy az `ISlideDeck`-kel dolgozik.
+
+Ez a **virtuális proxy** (virtual proxy): egy drága objektum létrehozását addig halasztja, amíg tényleg szükség van rá. Ugyanez a szerkezet más célokra is használható. A védelmi proxy (protection proxy) továbbítás előtt ellenőrzi a hívó jogosultságát. A távoli proxy (remote proxy) egy másik gépen futó objektumot képvisel helyben, és a hívásokat hálózaton továbbítja. A gyorsítótárazó proxy (caching proxy) megjegyzi a drága kérések eredményét, és ismételt kérésre a tárolt értéket adja vissza.
+
+### Valós analógia
+
+Az egyetemi könyvtár katalógusában minden könyv szerepel, a könyvek nagy része viszont zárt raktárban van. A katalógusból a cím, a szerző és a jelzet a raktár megmozdítása nélkül kiderül. Amikor az olvasó kéri a könyvet, a könyvtáros egyszer elhozza a raktárból, és onnantól a kölcsönzőpultnál várja, a következő kérésnél már nem kell érte lemenni. A katalóguscédula a proxy, a polcon álló könyv a RealSubject, a raktárból hozatás a késleltetett létrehozás, az olvasó a kliens.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-28-proxy-szerkezet" caption="A diasor virtuális proxyja" alt="Osztálydiagram számozott körökkel: a SlideBrowser (1) 0..* ISlideDeck elemet (2) használ (Title, RenderPage). Az ISlideDecket a PdfSlideDeck (3) és a SlideDeckProxy (4) valósítja meg. A proxy path és title mezőt tárol, -realDeck, 0..1 asszociációval hivatkozik a PdfSlideDeckre, és «create» függőséggel létrehozza. A megjegyzés (5) a RenderPage törzse: realDeck ??= new PdfSlideDeck(path); return realDeck.RenderPage(page);, egy másik szerint a Title PDF nélkül válaszol." />
+
+1. `SlideBrowser` (Client): a diasorokat csak `ISlideDeck`-ként ismeri, nem tudja, hogy proxyt vagy valódi diasort kapott.
+2. `ISlideDeck` (Subject): a közös felület, `Title` és `RenderPage(page)`. Ezen múlik, hogy a proxy a valódi objektum helyére tehető.
+3. `PdfSlideDeck` (RealSubject): a valódi, drága objektum, a konstruktora beolvassa és feldolgozza a PDF-et.
+4. `SlideDeckProxy` (Proxy): tárolja az útvonalat és a címet, hivatkozást tart a (még esetleg nem létező) valódi diasorra, és ő hozza létre.
+5. A `RenderPage` törzse (a Proxy `Request` művelete, amely a RealSubject `Request` műveletét hívja): az első hívás létrehozza a `PdfSlideDeck`-et, minden hívás neki delegál.
+
+### Példa kóddal
+
+A Subject interfész két tagja a cím és egy oldal kirajzolása. A RealSubject a konstruktorban végzi a lassú munkát, a proxy pedig csak akkor hívja meg ezt a konstruktort, amikor egy oldalra tényleg szükség van.
+
+A `??=` operátor csak akkor hozza létre a `PdfSlideDeck` példányt, ha a `realDeck` még `null`. A proxy saját maga válaszol a `Title`-re a katalógusból kapott címmel.
+
+```csharp
+interface ISlideDeck                                 // Subject
+{
+    string Title { get; }
+    Image RenderPage(int page);
+}
+
+class PdfSlideDeck : ISlideDeck                      // RealSubject
+{
+    private readonly PdfDocument document;
+
+    public PdfSlideDeck(string path)
+    {
+        Console.WriteLine($"{path} beolvasása (lassú)");
+        document = PdfDocument.Load(path);           // a teljes, több MB-os fájl feldolgozása
+    }
+
+    public string Title => document.Title;
+    public Image RenderPage(int page) => document.Pages[page - 1].Render();
+}
+
+class SlideDeckProxy : ISlideDeck                    // Proxy (virtuális)
+{
+    private readonly string path;
+    private readonly string title;
+    private PdfSlideDeck? realDeck;
+
+    public SlideDeckProxy(string path, string title)
+    {
+        this.path = path;
+        this.title = title;
+    }
+
+    public string Title => title;                    // PDF nélkül
+
+    public Image RenderPage(int page)
+    {
+        realDeck ??= new PdfSlideDeck(path);
+        return realDeck.RenderPage(page);
+    }
+}
+```
+
+A böngésző a katalógus minden bejegyzéséhez egy proxyt hoz létre. A listázás csak a `Title`-t kérdezi, a kattintás a `RenderPage`-et. A példában a hallgató megnyitja a listát, majd a 11. diasor első két oldalát nézi meg.
+
+```csharp
+class SlideBrowser                                   // Client
+{
+    private readonly List<ISlideDeck> decks = new();
+
+    public SlideBrowser(IEnumerable<CatalogueEntry> catalogue)
+    {
+        foreach (var e in catalogue)
+            decks.Add(new SlideDeckProxy(e.Path, e.Title));   // az egyetlen változás
+    }
+
+    public void ShowList()
+    {
+        for (int i = 0; i < decks.Count; i++)
+            Console.WriteLine($"{i + 1}. {decks[i].Title}");
+    }
+
+    public Image Open(int index, int page) => decks[index - 1].RenderPage(page);
+}
+
+var browser = new SlideBrowser(catalogue);           // 14 bejegyzés a tárgykatalógusból
+browser.ShowList();
+browser.Open(11, 1);
+browser.Open(11, 2);
+```
+
+<Reveal title="Kimenet">
+
+```text
+1. .NET-alapok
+2. C# nyelvi eszközök I.
+…
+11. Szerkezeti minták
+…
+14. Összefoglalás
+eloadasok/ea11.pdf beolvasása (lassú)
+```
+
+A 14 cím azonnal megjelenik, PDF nélkül. Az első `Open` létrehozza a 11. diasor `PdfSlideDeck` példányát, a második ugyanazt használja, ezért a „beolvasása” sor csak egyszer szerepel. A memóriában egyetlen 6 MB-os diasor van a 14 helyett.
+
+Ha a böngésző több szálon is kérhet oldalt, a `??=` nem elég: két szál egyszerre láthatja `null`-nak a mezőt, és kétszer töltené be a fájlt. Ilyenkor zárolással vagy `Lazy<PdfSlideDeck>` mezővel kell védeni a létrehozást.
+
+</Reveal>
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-29-proxy-szekvencia" caption="Címlekérdezés és két oldal megnyitása a proxyn át" alt="Szekvenciadiagram: egy ciklusban mind a 14 proxytól lekéri a böngésző a Title-t, a proxy a katalógusból, PDF nélkül válaszol. Az első RenderPage(1) hívásra a proxy egy opt blokkban (realDeck == null) létrehozza a PdfSlideDecket, amely lassan beolvassa a PDF-et, majd neki továbbítja a hívást. A második RenderPage(2) hívás már közvetlenül a meglévő PdfSlideDeckhez jut." />
+
+A lenti labor ugyanezt a kattintássorozatot játssza le négy paklival, proxyval és proxy nélkül is.
+
+<SlideDeckProxyLab client:visible />
+
+### Mikor használd?
+
+- Egy objektum létrehozása drága (nagy fájl, adatbázis, hálózat), de nem mindig van rá szükség, vagy nem azonnal (virtuális proxy).
+- Az objektum elérése elé ellenőrzést, hálózati továbbítást vagy gyorsítótárat kell tenni, és ezt sem a valódi osztályban, sem a kliensekben nem akarod megoldani.
+- Van közös felület (vagy bevezethető), amelyen keresztül a kliens a valódi objektumot használja, így a helyettes észrevétlenül a helyére tehető.
+- A kérések egy része a valódi objektum nélkül is megválaszolható (itt a cím a katalógusból).
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| A lista azonnal megjelenik, és csak a megnyitott diasor kerül a memóriába. | A betöltés nem tűnik el, csak az első megnyitásra tolódik, ott a hallgató várni fog. |
+| A `SlideBrowser` és a `PdfSlideDeck` kódja nem változik, csak a létrehozási pont. | Eggyel több osztály és közvetítési szint, és a proxynak ismernie kell a valódi osztályt, hogy létrehozhassa. |
+| A proxy egyes kérésekre maga válaszol (`Title`), és kezelheti a valódi objektum életciklusát. | A proxy adata eltérhet a valódiétól (a katalógusbeli cím a PDF-ben lévőtől), többszálú használatnál pedig a késleltetett létrehozást védeni kell. |
+
+### Kapcsolat más mintákkal
+
+- Az Adapter más felületet ad a becsomagolt objektumhoz, a Proxy ugyanazt.
+- A Decorator szerkezete szinte azonos, a szándéka más: új felelősséget ad az objektumhoz, és a láncot jellemzően a kliens rakja össze. A Proxy a hozzáférést szabályozza, és gyakran maga hozza létre a valódi objektumot.
+- Hogy a kliens proxyt vagy valódi diasort kap, azt egy létrehozási pont döntheti el, például egy Factory Method, így a kliensnek még a konstruktorát sem kell módosítani.
+- A Composite fájának egy levele is lehet proxy: egy kurzusfa diasor-eleme a PDF-et csak megnyitáskor tölti be.
+
+## Memento (Emlékeztető)
+
+### A probléma
+
+Egy órarendtervezőben a hallgató a felvett tárgyakat húzással teszi idősávokba. A `Timetable` osztály tárolja az elhelyezéseket, a belőlük számolt ütközéseket (azokat az idősávokat, ahová két tárgy került) és a kreditösszeget. Ezek az órarend belső állapotát alkotják, és csak együtt érvényesek: a kreditösszegnek mindig a felvett tárgyak kreditjeinek összegével kell egyeznie. Ez az osztály **invariánsa**. A felületre visszavonás kell: egy rossz húzás után az előző elrendezésnek kell visszajönnie, ütközésekkel és kreditekkel együtt.
+
+A kézenfekvő megoldás, hogy a visszavonást kezelő `PlannerHistory` minden húzás előtt kimásolja az órarend mezőit, visszavonáskor pedig visszaírja őket. Ehhez a mezőknek publikusnak kell lenniük, írhatóan:
+
+```csharp
+public sealed record Placement(string CourseCode, int Credits, string Slot);
+
+public sealed class Timetable
+{
+    // csak a mentés miatt publikusak
+    public List<Placement> Placements = new();
+    public List<string> Conflicts = new();
+    public int CreditTotal;
+    // ... Place, Move
+}
+
+public sealed class PlannerHistory
+{
+    private readonly Stack<(List<Placement>, List<string>, int)> undoStack = new();
+
+    public void Backup(Timetable timetable) =>
+        undoStack.Push((new List<Placement>(timetable.Placements),
+                        new List<string>(timetable.Conflicts),
+                        timetable.CreditTotal));
+
+    public void Undo(Timetable timetable)
+    {
+        if (undoStack.Count == 0) return;
+        (timetable.Placements, timetable.Conflicts, timetable.CreditTotal) = undoStack.Pop();
+    }
+}
+```
+
+Ez a kód ma működik, de több ponton is fáj:
+
+- **Az egységbezárás megszűnik.** A mezők a visszavonás kedvéért lettek publikusak, így bármely osztály átírhatja a `CreditTotal`-t, és az órarend invariánsa sérülhet.
+- **A történet ismeri az órarend belső felépítését.** A verem elemtípusa az órarend mezőinek másolata; ha a `Timetable` belül átalakul (például az ütközéseket halmazban tartja), a `PlannerHistory` is módosul.
+- **Egy új mező csendben elrontja a visszavonást.** Ha később bekerül egy `LockedSlots` mező (a hallgató által rögzített sávok), és a `Backup` bővítése elmarad, a fordító nem jelez, a visszavonás viszont a rögzítéseket már nem állítja vissza.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-41-memento-problema" caption="A naiv visszavonás: a történet mezőnként másolja az órarendet" alt="A Timetable négy publikus mezője pirossal kiemelve. A PlannerHistory szaggatott nyilakkal mezőnként kiolvassa és visszaírja a Placements, Conflicts és CreditTotal mezőt, az új LockedSlots mezőről nem tud. Egy másik osztály a CreditTotal mezőt 999-re írja át, így a kreditösszeg már nem egyezik a tárgyakkal." />
+
+### A megoldás
+
+A Memento szerint a pillanatképet az állapot gazdája, a `Timetable` maga készíti el, és maga is olvassa vissza. A `Save` egy `TimetableSnapshot` objektumba csomagolja az elhelyezéseket, az ütközéseket és a kreditösszeget, a `Restore` pedig egy ilyen csomagból állítja vissza őket. A mezők privátak maradnak, mert rajtuk kívül senki nem olvassa és nem írja őket.
+
+A `PlannerHistory` csak tárolja a csomagokat egy veremben, és eldönti, mikor kell menteni és mikor visszaállítani. A csomag tartalmába nem lát bele: kifelé csak egy szűk felületet kap, amely egy feliratot ad (például „ADB2 → H 10:15”), hogy a menü kiírhassa, mit vonna vissza. Ha az órarend új mezőt kap, csak a `Save` és a `Restore` változik, mindkettő ugyanabban az osztályban, a mező mellett.
+
+### Valós analógia
+
+A könyvtár olvasótermébe táskát nem lehet bevinni, ezért a bejáratnál csomagmegőrző szekrények állnak. A hallgató maga pakolja be a táskáját, a szekrénysor pedig egy számot ad érte. A rendszer tudja, melyik szám melyik rekeszhez tartozik és mikor adták le, de a táskába nem néz bele. Távozáskor a hallgató a szám alapján visszakapja a táskát, és maga pakol ki belőle. A hallgató az Originator, a táska a Memento, a szekrénysor a Caretaker, a szám pedig a Memento szűk interfésze.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-42-memento-szerkezet" caption="Az órarendtervező Memento-szerkezete" alt="A PlannerPage a Timetable és a PlannerHistory osztályt használja. A Timetable privát mezői a placements, conflicts és creditTotal, műveletei között van a Save és a Restore. A beágyazott, privát TimetableSnapshot «create» függőséggel jön létre, és megvalósítja az ITimetableSnapshot interfészt (Label). A PlannerHistory aggregációval, 0..* multiplicitással tárolja az ITimetableSnapshot példányokat. Számozott körök jelölik az öt részt." />
+
+1. `Timetable` (Originator): az az objektum, amelynek az állapotát vissza kell tudni állítani. A `Save(label)` pillanatképet készít, a `Restore(s)` a pillanatképből visszaállítja a mezőit.
+2. `TimetableSnapshot` (Memento): a `Timetable` beágyazott, privát osztálya, amely a mentett állapot másolatát tárolja. A mezőit csak az órarend látja, ez a **széles interfész**.
+3. `ITimetableSnapshot` (a Memento szűk interfésze): ennyit lát a pillanatképből mindenki más, a mentés feliratát. A **szűk interfész** teszi lehetővé, hogy a csomagot tárolni és továbbadni lehessen, kinyitni ne.
+4. `PlannerHistory` (Caretaker): veremben tartja a pillanatképeket, húzás előtt mentést kér, visszavonáskor a verem tetejét adja vissza az órarendnek.
+5. `PlannerPage` (Client): a felület, amely a húzás és a visszavonás eseményét a történet és az órarend hívásaira fordítja.
+
+### Példa kóddal
+
+Az órarend mezői privátak, kifelé csak olvasható nézet jut belőlük: a felület kiírhatja a krediteket és az ütközéseket, de nem írhatja át őket. A `Save` új listákat készít, mert ha a pillanatkép az élő listára hivatkozna, a későbbi húzások a mentést is átírnák. A `Restore` ugyanezért másol vissza: ugyanaz a pillanatkép később újra visszaállítható maradjon.
+
+A `TimetableSnapshot` beágyazott privát record, így a mezőihez csak a `Timetable` fér hozzá. A `Restore` a kapott interfészt visszaalakítja a saját típusára; ezt csak az órarend teheti meg, mert más osztály nem is látja a `TimetableSnapshot` nevet.
+
+```csharp
+public interface ITimetableSnapshot // a Memento szűk interfésze
+{
+    string Label { get; }
+}
+
+public sealed class Timetable // Originator
+{
+    private List<Placement> placements = new();
+    private List<string> conflicts = new();
+    private int creditTotal;
+
+    public int CreditTotal => creditTotal;
+    public IReadOnlyList<string> Conflicts => conflicts;
+
+    public void Place(string courseCode, int credits, string slot)
+    {
+        placements.Add(new Placement(courseCode, credits, slot));
+        creditTotal += credits;
+        conflicts = FindConflicts();
+    }
+
+    public void Move(string courseCode, string newSlot)
+    {
+        int index = placements.FindIndex(p => p.CourseCode == courseCode);
+        placements[index] = placements[index] with { Slot = newSlot };
+        conflicts = FindConflicts();
+    }
+
+    public ITimetableSnapshot Save(string label) =>
+        new TimetableSnapshot(label, placements.ToList(), conflicts.ToList(), creditTotal);
+
+    public void Restore(ITimetableSnapshot snapshot)
+    {
+        var saved = (TimetableSnapshot)snapshot;
+        placements = saved.Placements.ToList();
+        conflicts = saved.Conflicts.ToList();
+        creditTotal = saved.CreditTotal;
+    }
+
+    private List<string> FindConflicts() =>
+        placements.GroupBy(p => p.Slot).Where(g => g.Count() > 1).Select(g => g.Key).ToList();
+
+    private sealed record TimetableSnapshot( // Memento
+        string Label,
+        IReadOnlyList<Placement> Placements,
+        IReadOnlyList<string> Conflicts,
+        int CreditTotal) : ITimetableSnapshot;
+}
+```
+
+A Caretaker egy verem és két művelet. A `Backup` az órarendtől kér pillanatképet, az `Undo` visszaadja neki a legutóbbit, és a feliratát is visszaadja, hogy a felület kiírhassa, mi történt. A kódjában sehol nem szerepel elhelyezés, ütközés vagy kredit.
+
+A felület minden húzás előtt menteni kér, és a mentést a művelet leírásával címkézi.
+
+```csharp
+public sealed class PlannerHistory // Caretaker
+{
+    private readonly Stack<ITimetableSnapshot> undoStack = new();
+    private readonly Timetable timetable;
+
+    public PlannerHistory(Timetable timetable) => this.timetable = timetable;
+
+    public void Backup(string label) => undoStack.Push(timetable.Save(label));
+
+    public string? Undo()
+    {
+        if (undoStack.Count == 0) return null;
+        ITimetableSnapshot snapshot = undoStack.Pop();
+        timetable.Restore(snapshot);
+        return snapshot.Label;
+    }
+}
+
+public sealed class PlannerPage // Client
+{
+    private readonly Timetable timetable = new();
+    private readonly PlannerHistory history;
+
+    public PlannerPage() => history = new PlannerHistory(timetable);
+
+    public void OnCourseDropped(string courseCode, string slot)
+    {
+        history.Backup($"{courseCode} → {slot}");
+        timetable.Move(courseCode, slot);
+    }
+
+    public void OnUndoClicked() => Console.WriteLine($"Visszavonva: {history.Undo()}");
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+```csharp
+var timetable = new Timetable();
+var history = new PlannerHistory(timetable);
+
+history.Backup("SZT1 felvétele");
+timetable.Place("SZT1", 5, "H 10:15");
+history.Backup("ADB2 felvétele");
+timetable.Place("ADB2", 4, "K 08:15");
+history.Backup("ADB2 → H 10:15");
+timetable.Move("ADB2", "H 10:15");
+Console.WriteLine($"{timetable.CreditTotal} kredit, ütközés: {timetable.Conflicts.Count}"); // 9 kredit, ütközés: 1
+
+Console.WriteLine(history.Undo());                                                           // ADB2 → H 10:15
+Console.WriteLine($"{timetable.CreditTotal} kredit, ütközés: {timetable.Conflicts.Count}"); // 9 kredit, ütközés: 0
+Console.WriteLine(history.Undo());                                                           // ADB2 felvétele
+Console.WriteLine($"{timetable.CreditTotal} kredit");                                       // 5 kredit
+```
+
+Az első visszavonás az ADB2-t visszateszi keddre, így az ütközés megszűnik, a kredit nem változik. A második az ADB2 felvétele előtti állapotot hozza vissza, a kreditösszeg is 5 lesz. Egyik lépésben sem kellett kívülről mezőt írni.
+
+</Reveal>
+
+### Mikor használd?
+
+- Ha egy objektum korábbi állapotát vissza kell állítani (visszavonás, „mégse” gomb, mentési pont), és az állapot nem számolható vissza egyszerűen az utolsó műveletből.
+- Ha az állapotot alkotó mezőket nem akarod publikussá tenni, mert invariánsuk van, vagy mert a belső felépítés még változhat.
+- Ha egy művelet több lépésből áll, és hiba esetén a kiinduló állapotra kell visszatérni (tranzakciószerű visszagörgetés).
+- Ha a mentéseket nyilvántartó kódot (veremkezelés, lépésszám-korlát) el akarod választani az állapot gazdájától.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| Az állapot privát marad, az invariánst csak az Originator kezeli. | Minden pillanatkép teljes másolat; nagy állapotnál vagy sok lépésnél sok memória kell (ilyenkor lépésszám-korlát vagy csak a változás mentése segít). |
+| Új mező esetén csak az Originator `Save` és `Restore` művelete változik. | A szűk és széles interfész kikényszerítése nyelvi eszközt igényel (C#-ban beágyazott privát osztály). |
+| A Caretaker egyszerű és újrahasznosítható: csak sorrendben tartja a csomagokat. | A Caretaker nem látja, mekkora egy pillanatkép, így a tárolt mennyiséget sem tudja becsülni. |
+
+### Kapcsolat más mintákkal
+
+- Command: a visszavonható parancs végrehajtás előtt Mementót kér, visszavonáskor azt adja vissza; ilyenkor maga a parancs a Caretaker.
+- Prototype: ha az állapot nem titok, az objektum klónozása egyszerűbb alternatíva lehet a külön Memento-osztálynál.
+- Composite: ha az Originator állapota fa szerkezetű, a pillanatképnek mély másolatot kell készítenie, különben a részfák közösek maradnak az élő objektummal.
+- Observer: a `Restore` után az órarendet mutató nézeteknek frissülniük kell; ezt jellemzően az Originator értesítése intézi.
+
+## Observer (Megfigyelő)
+
+### A probléma
+
+Az oktató a jegykezelő felületen közzéteszi egy ZH eredményeit. Ekkor több dolognak kell történnie: a hallgatói mobilalkalmazás push-értesítést küld, egy e-mail-értesítő levelet ír minden hallgatónak, a statisztikai panel pedig újrarajzolja a jegyek hisztogramját. A következő félévre már most kérik, hogy az eredmények a Moodle-kurzusba is átkerüljenek, és később valószínűleg más is jön.
+
+A naiv `GradeBook` mindhárom fogyasztót mezőben tartja, és a `Publish` sorban meghívja őket, mindegyiket a saját nevű metódusán:
+
+```csharp
+public sealed record ZhResult(string NeptunCode, int Points, int Grade);
+public sealed record ZhPublication(string ZhName, IReadOnlyList<ZhResult> Results);
+
+public sealed class GradeBook
+{
+    private readonly List<ZhPublication> publications = new();
+    private readonly StudentApp studentApp;
+    private readonly EmailNotifier emailNotifier;
+    private readonly StatisticsPanel statisticsPanel;
+
+    public GradeBook(StudentApp studentApp, EmailNotifier emailNotifier, StatisticsPanel statisticsPanel)
+    {
+        this.studentApp = studentApp;
+        this.emailNotifier = emailNotifier;
+        this.statisticsPanel = statisticsPanel;
+    }
+
+    public void Publish(ZhPublication publication)
+    {
+        publications.Add(publication);
+        studentApp.PushNotification(publication);
+        emailNotifier.SendEmails(publication);
+        statisticsPanel.RedrawHistogram(publication.Results);
+    }
+}
+```
+
+A gond az, hogy a jegynyilvántartás, amelynek az alkalmazás legstabilabb részének kellene lennie, a legváltozékonyabb részektől függ:
+
+- **Minden új fogyasztó a `GradeBook`-ot módosítja:** új mező, új konstruktorparaméter, új sor a `Publish`-ban. A Moodle-szinkron bevezetése egy már tesztelt osztályt nyit újra.
+- **A `GradeBook` nem használható nélkülük.** Egy tömeges importhoz vagy egységteszthez is mindhárom konkrét osztályt elő kell állítani, a levélküldővel együtt.
+- **Futás közben nem változtatható, ki értesül.** Ha a vizsgaidőszakban ki kell kapcsolni az e-maileket, ahhoz is kódot kell írni.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-43-observer-problema" caption="A naiv jegynyilvántartás minden fogyasztót közvetlenül hív" alt="A GradeBook három pirossal kiemelt mezőben a StudentApp, az EmailNotifier és a StatisticsPanel konkrét osztályra hivatkozik, és mindegyiket más nevű metódussal hívja. A Publish törzsét mutató megjegyzésben piros az új moodleSync.UploadGrades sor, amely a szaggatott, piros MoodleSync osztályra mutat: egy új értesítendő új mezőt, konstruktorparamétert és sort jelent." />
+
+### A megoldás
+
+Az Observer megfordítja a függést. A `GradeBook` nem ismeri a fogyasztókat, csak egy közös `IGradeObserver` interfészt, amelynek egyetlen művelete az `Update`. A fogyasztók maguk iratkoznak fel (`Attach`), és bármikor le is iratkozhatnak (`Detach`). Közzétételkor a jegynyilvántartás végigmegy a feliratkozók listáján, és mindegyiknek ugyanazt az üzenetet küldi.
+
+Így a `GradeBook` kódja nem változik, ha új fogyasztó jön: a Moodle-szinkron egy újabb `IGradeObserver`-megvalósítás, amelyet induláskor feliratkoztatunk. Hogy ki mit kezd az értesítéssel, az a fogyasztó dolga.
+
+### Valós analógia
+
+Egy rádióadó sugározza a műsorát, és nem tudja, hányan hallgatják. Aki odatekeri a készülékét, az hallja (feliratkozik), aki elteker, az már nem (leiratkozik). Ugyanaz a hír mindenkihez eljut, de ki-ki mást kezd vele: a taxis a közlekedési híreket figyeli, a kávézóban háttérzene szól. Az adó a Subject, a rádiókészülékek az Observerek, a frekvenciára hangolás az `Attach`, maga az adás a `Notify`.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-44-observer-szerkezet" caption="A jegynyilvántartás Observer-szerkezete" alt="A LecturerPortal a GradeBookot használja. A GradeBook observers szerepű, 0..* multiplicitású asszociációval ismeri az IGradeObserver interfészt (Update), amelyet a StudentApp, az EmailNotifier és a StatisticsPanel valósít meg. Megjegyzés mutatja, hogy a Notify minden megfigyelőn meghívja az Update műveletet. Számozott körök jelölik az öt részt." />
+
+1. `GradeBook` (Subject, egyben ConcreteSubject): tárolja a közzétett eredményeket és a feliratkozók listáját; az `Attach` és `Detach` kezeli a listát, a `Publish` után a privát `Notify` értesít.
+2. `IGradeObserver` (Observer): az egyetlen dolog, amit a `GradeBook` a fogyasztókról tud; az `Update` paraméterében a közzétett eredmények érkeznek.
+3. Az `observers` lista (a Subject 0..* asszociációja az Observer felé): futás közben változik, ettől lesz a kapcsolat laza.
+4. `StudentApp`, `EmailNotifier`, `StatisticsPanel` (ConcreteObserver): mindegyik a maga módján reagál, a `StatisticsPanel` például saját állapotot (a hisztogramot) tart konzisztensen a közzétett adatokkal.
+5. `LecturerPortal` (Client): az oktatói felület, amely induláskor feliratkoztatja a fogyasztókat, majd a gombnyomásra meghívja a `Publish` műveletet.
+
+A közzététel menetét a szekvenciadiagram mutatja. Először a három fogyasztó feliratkozik, majd a `Publish` hívás után a `Notify` a feliratkozás sorrendjében mindegyiknek elküldi az `Update` üzenetet. A `GradeBook` mindhárom esetben ugyanazt a műveletet hívja; hogy az egyik push-értesítést, a másik leveleket, a harmadik hisztogramot készít, az kívülről nem látszik.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-45-observer-szekvencia" caption="Feliratkozás, közzététel és értesítés" alt="A LecturerPortal háromszor meghívja a gradeBook Attach műveletét (app, mail, stats), majd a Publish(zh1) hívást küldi. A gradeBook Notify(zh1) önhívása után sorban Update(zh1) üzenetet küld az app, a mail és a stats objektumnak, amelyek push-értesítést, e-maileket, illetve hisztogramot készítenek." />
+
+### Példa kóddal
+
+Az értesítés itt push modellű: az `Update` paraméterében megérkezik a teljes közzététel, a megfigyelőnek nem kell visszakérdeznie. A `Notify` a lista másolatán halad végig (`ToArray`), így egy megfigyelő az értesítés közben biztonságosan leiratkozhat.
+
+```csharp
+public interface IGradeObserver // Observer
+{
+    void Update(ZhPublication publication);
+}
+
+public sealed class GradeBook // Subject
+{
+    private readonly List<IGradeObserver> observers = new();
+    private readonly List<ZhPublication> publications = new();
+
+    public void Attach(IGradeObserver observer) => observers.Add(observer);
+    public void Detach(IGradeObserver observer) => observers.Remove(observer);
+
+    public void Publish(ZhPublication publication)
+    {
+        publications.Add(publication);
+        Notify(publication);
+    }
+
+    private void Notify(ZhPublication publication)
+    {
+        foreach (var observer in observers.ToArray())
+            observer.Update(publication);
+    }
+}
+```
+
+A három fogyasztó egymásról és a `GradeBook` belsejéről sem tud. A konzolra írás itt a valódi küldést helyettesíti.
+
+```csharp
+public sealed class StudentApp : IGradeObserver
+{
+    public void Update(ZhPublication publication)
+    {
+        foreach (var result in publication.Results)
+            Console.WriteLine($"Push {result.NeptunCode}: {publication.ZhName} – {result.Grade}");
+    }
+}
+
+public sealed class EmailNotifier : IGradeObserver
+{
+    public void Update(ZhPublication publication) =>
+        Console.WriteLine($"E-mail {publication.Results.Count} hallgatónak: {publication.ZhName} eredményei");
+}
+
+public sealed class StatisticsPanel : IGradeObserver
+{
+    private readonly int[] histogram = new int[5];
+
+    public void Update(ZhPublication publication)
+    {
+        Array.Clear(histogram);
+        foreach (var result in publication.Results)
+            histogram[result.Grade - 1]++;
+        Console.WriteLine($"Hisztogram (1–5): {string.Join(" ", histogram)}");
+    }
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+```csharp
+var gradeBook = new GradeBook();
+gradeBook.Attach(new StudentApp());
+gradeBook.Attach(new EmailNotifier());
+gradeBook.Attach(new StatisticsPanel());
+
+gradeBook.Publish(new ZhPublication("ZH1", new[]
+{
+    new ZhResult("ABC123", 31, 4),
+    new ZhResult("XYZ789", 17, 2),
+    new ZhResult("QWE456", 36, 5),
+}));
+```
+
+A kimenet: „Push ABC123: ZH1 – 4”, „Push XYZ789: ZH1 – 2”, „Push QWE456: ZH1 – 5”, „E-mail 3 hallgatónak: ZH1 eredményei”, „Hisztogram (1–5): 0 1 0 1 1”. A sorrend a feliratkozás sorrendje. A Moodle-szinkronhoz egy `MoodleSync : IGradeObserver` osztály és egy újabb `Attach` sor kell, a `GradeBook` változatlan.
+
+</Reveal>
+
+C#-ban ugyanez nyelvi eszközzel, `event` taggal is megírható. Az esemény a feliratkozók listája: kívülről csak `+=` (Attach) és `-=` (Detach) használható rá, elsütni (Notify) csak a `GradeBook` tudja. Az Observer interfész helyét a delegate típus veszi át, így a fogyasztónak nem kell interfészt megvalósítania, bármely illeszkedő metódus vagy lambda feliratkozhat.
+
+```csharp
+public sealed class ZhPublishedEventArgs : EventArgs
+{
+    public ZhPublishedEventArgs(ZhPublication publication) => Publication = publication;
+    public ZhPublication Publication { get; }
+}
+
+public sealed class EventGradeBook
+{
+    public event EventHandler<ZhPublishedEventArgs>? ResultsPublished;
+
+    public void Publish(ZhPublication publication) =>
+        ResultsPublished?.Invoke(this, new ZhPublishedEventArgs(publication));
+}
+
+// feliratkozás:
+var statistics = new StatisticsPanel();
+gradeBook.ResultsPublished += (sender, e) => statistics.Update(e.Publication);
+```
+
+### Mikor használd?
+
+- Ha egy objektum változására több másiknak kell reagálnia, és nem tudod előre, hánynak vagy melyiknek.
+- Ha a változó objektumnak függetlennek kell maradnia az értesítettektől (például az üzleti logikának a felülettől).
+- Ha az értesítendők köre futás közben változik (be- és kikapcsolható értesítések, megnyíló és bezáródó nézetek).
+- Ha ugyanarra az eseményre egymástól független, különböző reakciók kellenek.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| A Subject csak az Observer interfészt ismeri, új fogyasztóhoz nem kell módosítani. | Az értesítések sorrendjére nincs garancia, a megfigyelők ne építsenek rá. |
+| A kapcsolatok futás közben építhetők és bonthatók. | Szinkron értesítésnél egy lassú vagy kivételt dobó megfigyelő a többieket is feltartja. |
+| A Subject egyedül, a fogyasztók nélkül is tesztelhető és újrahasznosítható. | Elfelejtett leiratkozásnál a Subject életben tartja a megfigyelőt (.NET-ben memóriaszivárgás). |
+| Minden fogyasztó a saját felelősségével foglalkozik. | Ha egy megfigyelő az `Update`-ben maga is módosít megfigyelt objektumot, nehezen követhető értesítési lánc indulhat. |
+
+### Kapcsolat más mintákkal
+
+- Mediator: az is a komponensek közti kommunikációt rendezi, de egy központi közvetítővel; a közvetítő és a komponensei között gyakran Observer-kapcsolat van.
+- Adapter: ha egy kész osztály (például egy külső levélküldő könyvtár) nem valósítja meg az `IGradeObserver` interfészt, adapterrel köthető be megfigyelőként.
+- Memento: a visszaállított állapotról a nézetek Observer-értesítéssel szerezhetnek tudomást.
+- Singleton: egy alkalmazásszintű eseményközvetítő gyakran egyetlen példány, de ez rejtett globális függést hoz, ezért érdemes inkább átadni.
+
+## Strategy (Stratégia)
+
+### A probléma
+
+A tanulmányi rendszer a félév végén kiszámolja a tárgyak végső jegyét, de minden tárgy másként. A példa három kitalált tárgyánál az SZT1 jegye a ZH-k átlagának 70%-ából és a házi feladat 30%-ából jön. Az ADB2-nél minden ZH-nak el kell érnie a 40%-ot, különben elégtelen, egyébként a ZH-átlag számít. Az ALG3-nál a három ZH közül a legjobb kettő átlaga dönt. A pontszámokból a jegyet mindhárom ugyanazzal a ponthatár-táblával kapja: 40%-tól 2, 55%-tól 3, 70%-tól 4, 85%-tól 5.
+
+A naiv megoldás egy metódus, amely a tárgy kódja szerint ágazik el:
+
+```csharp
+public sealed record StudentRecord(string NeptunCode, double[] ZhPercents, double HomeworkPercent,
+                                   bool HasSignature);
+
+public sealed class FinalGradeCalculator
+{
+    public int FinalGrade(Course course, StudentRecord record)
+    {
+        switch (course.Code)
+        {
+            case "SZT1": // ZH-átlag 70%, házi feladat 30%
+                double weighted = 0.7 * record.ZhPercents.Average() + 0.3 * record.HomeworkPercent;
+                return GradeScale.FromPercent(weighted);
+            case "ADB2": // minden ZH legalább 40%
+                if (record.ZhPercents.Any(p => p < 40)) return 1;
+                return GradeScale.FromPercent(record.ZhPercents.Average());
+            case "ALG3": // a három ZH-ból a legjobb kettő
+                double bestTwo = record.ZhPercents.OrderByDescending(p => p).Take(2).Average();
+                return GradeScale.FromPercent(bestTwo);
+            default:
+                throw new NotSupportedException($"Nincs jegyszámítási szabály: {course.Code}");
+        }
+    }
+}
+```
+
+Három tárgynál ez még átlátható, de minden új igény ugyanide fut be:
+
+- **Minden szabályváltozás ugyanazt a metódust módosítja.** Ha az SZT1-ben a házi feladat súlya 40% lesz, a többi tárgy ága is újra tesztelendő, mert ugyanabban a kódban van.
+- **A szabályok nem hasznosíthatók újra.** Egy új tárgy, amely az ADB2 szabályát kéri 50%-os küszöbbel, a meglévő ág másolatát kapja.
+- **Az ágak külön nem tesztelhetők, és a szabály a tárgykódhoz van drótozva.** Hogy melyik tárgy melyik szabályt használja, az a számítás közepén dől el, nem a tárgy beállításaiban.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-46-strategy-problema" caption="Egyetlen switch minden tárgy jegyszámítására" alt="A FinalGradeCalculator FinalGrade metódusa rövidített kódként: switch a course.Code szerint, pirossal kiemelt SZT1, ADB2 és ALG3 ággal, végül default ággal. Három piros kártya (az SZT1 házi feladatának új súlya, egy új tárgy az ADB2 szabályával 50%-os küszöbbel, egy új tárgy pót-ZH-val) mind ugyanebbe a metódusba mutat." />
+
+### A megoldás
+
+A Strategy minden jegyszámítási szabályt külön osztályba emel, közös `IGradingPolicy` interfésszel. A `FinalGradeCalculator` egy ilyen szabályra hivatkozik, és a számítás változó részét rábízza. Ami minden tárgyra közös, például hogy aláírás nélkül nincs jegy, az a kalkulátorban marad.
+
+A szabályt a kliens választja ki és adja át, például a tárgy beállításai alapján. Új szabály új osztály, a kalkulátor és a többi szabály változatlan. A paraméterek (a házi feladat súlya, a küszöb) a szabály konstruktorába kerülnek, így ugyanaz az osztály több tárgyat is kiszolgálhat.
+
+### Valós analógia
+
+Egy bajnokság tabellája a mérkőzések eredményéből rangsorolja a csapatokat. Holtverseny esetén azonban bajnokságonként más dönt: az egyik helyen a gólkülönbség, a másikon az egymás elleni eredmény, a harmadikon a több rúgott gól. A tabellát vezető rendszer mindenhol ugyanaz, a holtverseny feloldásának szabályát a versenykiírás adja meg. A tabella a Context, a holtversenyszabály a Strategy, az egyes szabályok a konkrét stratégiák, a versenykiírás pedig a kliens, amely választ közülük.
+
+### Szerkezet
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-47-strategy-szerkezet" caption="A jegyszámítás Strategy-szerkezete" alt="A GradingSetup «create» függőséggel hozza létre a FinalGradeCalculatort, amely policy szerepű aggregációval egy IGradingPolicy interfészre hivatkozik (FinalGrade). Az interfészt a WeightedAveragePolicy (zhWeight), a MinimumPerZhPolicy (minimumPercent) és a BestTwoOfThreePolicy valósítja meg, és «use» függőséggel használja a StudentRecord rekordot. Megjegyzés: aláírás nélkül nincs jegy, különben policy.FinalGrade. Számozott körök jelölik az öt részt." />
+
+1. `FinalGradeCalculator` (Context): egy `IGradingPolicy` referenciát tart, a `GradeCourse` minden hallgatóra a közös szabályt (aláírás nélkül nincs jegy) alkalmazza, a jegyet pedig a stratégiától kéri. A `SetPolicy` futás közbeni cserét enged.
+2. `IGradingPolicy` (Strategy): a közös interfész egyetlen művelettel, amely egy hallgató adataiból jegyet ad.
+3. `WeightedAveragePolicy`, `MinimumPerZhPolicy`, `BestTwoOfThreePolicy` (ConcreteStrategy): a három szabály, mindegyik a saját paramétereivel.
+4. `GradingSetup` (Client): a tárgykódhoz kiválasztja a szabályt, és ezzel hozza létre a kalkulátort. A választás itt egy szótár, nem egy elágazás a számítás közepén.
+5. `StudentRecord`: nem önálló szerep, hanem az adat, amelyet a Context átad a stratégiának; minden stratégia ugyanezt kapja, és azt használja belőle, amire szüksége van.
+
+Ugyanaz a hallgató három szabállyal három különböző jegyet kap. A súlyozott átlag 69%-ot ad, ez közepes; a 40%-os küszöb a 35%-os második ZH miatt nem teljesül; a legjobb két ZH átlaga 72,5%, ez jó.
+
+<Figure assetId="szoftvertechnikak-mintak-peldakon-48-strategy-harom-szabaly" caption="Ugyanaz a hallgató, három jegyszámítási szabály" alt="Az ABC123 hallgató eredményei: ZH1 64%, ZH2 35% (pirossal), ZH3 81%, házi feladat 90%, aláírás megvan. A WeightedAveragePolicy(0,7) 0,7 · 60 + 0,3 · 90 = 69%-ot számol, ez 3 (közepes); a MinimumPerZhPolicy(40) szerint a ZH2 35%-a a küszöb alatt van, ez 1 (elégtelen); a BestTwoOfThreePolicy a 81 és 64 átlagából 72,5%-ot számol, ez 4 (jó)." />
+
+### Példa kóddal
+
+A ponthatár-tábla minden szabálynak közös segédfüggvény. A három stratégia egy-egy rövid osztály, a paramétereik a konstruktorban érkeznek. A `MinimumPerZhPolicy` küszöbe ezért beállítható: egy 50%-os küszöbű új tárgyhoz nem kell új osztály.
+
+```csharp
+public static class GradeScale
+{
+    public static int FromPercent(double percent) => percent switch
+    {
+        >= 85 => 5,
+        >= 70 => 4,
+        >= 55 => 3,
+        >= 40 => 2,
+        _ => 1,
+    };
+}
+
+public interface IGradingPolicy // Strategy
+{
+    int FinalGrade(StudentRecord record);
+}
+
+public sealed class WeightedAveragePolicy : IGradingPolicy
+{
+    private readonly double zhWeight;
+    public WeightedAveragePolicy(double zhWeight) => this.zhWeight = zhWeight;
+
+    public int FinalGrade(StudentRecord record) =>
+        GradeScale.FromPercent(zhWeight * record.ZhPercents.Average()
+                               + (1 - zhWeight) * record.HomeworkPercent);
+}
+
+public sealed class MinimumPerZhPolicy : IGradingPolicy
+{
+    private readonly double minimumPercent;
+    public MinimumPerZhPolicy(double minimumPercent) => this.minimumPercent = minimumPercent;
+
+    public int FinalGrade(StudentRecord record) =>
+        record.ZhPercents.Any(p => p < minimumPercent)
+            ? 1
+            : GradeScale.FromPercent(record.ZhPercents.Average());
+}
+
+public sealed class BestTwoOfThreePolicy : IGradingPolicy
+{
+    public int FinalGrade(StudentRecord record) =>
+        GradeScale.FromPercent(record.ZhPercents.OrderByDescending(p => p).Take(2).Average());
+}
+```
+
+A Context a minden tárgyra érvényes részt végzi: végigmegy a hallgatókon, és aláírás nélkül nem ad jegyet (`null`). A jegy kiszámítását a stratégiára bízza, azt nem tudja, melyikkel dolgozik.
+
+A kliens egy szótárban rendeli a tárgykódokhoz a szabályokat. A tárgykód szerinti választás így is megmarad, de a beállításokban, egy helyen, a számítás kódjától elválasztva.
+
+```csharp
+public sealed class FinalGradeCalculator // Context
+{
+    private IGradingPolicy policy;
+
+    public FinalGradeCalculator(IGradingPolicy policy) => this.policy = policy;
+    public void SetPolicy(IGradingPolicy policy) => this.policy = policy;
+
+    public Dictionary<string, int?> GradeCourse(IEnumerable<StudentRecord> students)
+    {
+        var grades = new Dictionary<string, int?>();
+        foreach (var student in students)
+            grades[student.NeptunCode] = student.HasSignature ? policy.FinalGrade(student) : null;
+        return grades;
+    }
+}
+
+public sealed class GradingSetup // Client
+{
+    private readonly Dictionary<string, IGradingPolicy> policies = new()
+    {
+        ["SZT1"] = new WeightedAveragePolicy(zhWeight: 0.7),
+        ["ADB2"] = new MinimumPerZhPolicy(minimumPercent: 40),
+        ["ALG3"] = new BestTwoOfThreePolicy(),
+    };
+
+    public FinalGradeCalculator CalculatorFor(string courseCode) =>
+        new FinalGradeCalculator(policies[courseCode]);
+}
+```
+
+<Reveal title="Használat és kimenet">
+
+```csharp
+var setup = new GradingSetup();
+var student = new StudentRecord("ABC123", new[] { 64.0, 35.0, 81.0 }, 90, HasSignature: true);
+
+foreach (var code in new[] { "SZT1", "ADB2", "ALG3" })
+{
+    var grades = setup.CalculatorFor(code).GradeCourse(new[] { student });
+    Console.WriteLine($"{code}: {grades["ABC123"]}");
+}
+// SZT1: 3
+// ADB2: 1
+// ALG3: 4
+```
+
+A számítás menetét az ábra mutatja. Ha az SZT1-ben a házi feladat súlya 40%-ra nő, csak a szótár egy sora változik: `new WeightedAveragePolicy(zhWeight: 0.6)`.
+
+</Reveal>
+
+### Mikor használd?
+
+- Ha ugyanannak a feladatnak több változata van, és egy osztályban nagy `switch` vagy `if`-lánc választ közülük.
+- Ha a változatok között futás közben vagy beállítás alapján kell választani.
+- Ha a változatokat külön akarod tesztelni, újrahasznosítani vagy paraméterezni.
+- Ha sok osztály csak egyetlen viselkedésben tér el egymástól, és öröklés helyett ezt az egy viselkedést akarod cserélhetővé tenni.
+
+### Előnyök és hátrányok
+
+| Előny | Hátrány |
+| --- | --- |
+| Új szabály új osztály; a Context és a többi szabály változatlan (nyitott–zárt elv). | Több, apró osztály keletkezik; két ritkán változó algoritmusnál fölösleges bonyolítás. |
+| A szabályok külön tesztelhetők és paraméterezhetők. | A kliensnek ismernie kell a szabályokat és a különbségüket, hogy választani tudjon. |
+| A választás kikerül a számításból a beállításokba. | A közös interfész miatt minden stratégia ugyanazt az adatot kapja, akkor is, ha egy része nem kell neki. |
+| A stratégia futás közben cserélhető. | Egyműveletes stratégiánál egy delegate (`Func<StudentRecord, int>`) egyszerűbb lehet, de elveszik a név és a saját állapot. |
+
+### Kapcsolat más mintákkal
+
+- State: a szerkezete szinte azonos, de ott az állapotobjektumok maguk váltják egymást, míg a stratégiákat a kliens választja, és nem tudnak egymásról.
+- Template Method: ugyanezt öröklődéssel oldja meg, fordítási időben rögzítve; a Strategy kompozícióval, futás közben cserélhetően.
+- Factory Method és Abstract Factory: a `GradingSetup` szerepe, a megfelelő stratégia előállítása, gyakran egy gyárba kerül.
+- Decorator és Composite: a szabályok egymásba is építhetők, például egy küszöbszabály, amely teljesülés esetén egy másik szabályra delegál, vagy egy szabály, amely több részszabály eredményét kombinálja.
+
+<Summary>
+
+- Abstract Factory: a ZH-generátor az `IExamExportFactory` gyártól kéri a feladatlapot, a megoldókulcsot és a pontozási útmutatót; a `MoodleExportFactory` és a `PdfExportFactory` csak a saját családját állítja elő, így a formátum egyetlen helyen dől el, és egy ZH-csomagban nem keveredhet.
+- Factory Method: a `Notifier.Notify()` rögzíti az értesítés menetét (szöveg, küldés, naplózás), a csatornát a leszármazott felüldefiniált `CreateChannel()`-je hozza létre; új csatorna egy új leszármazottal jön, a menet érintetlen.
+- Singleton: a `PrintSpooler` privát konstruktorral, statikus `Instance`-szel és `Lazy<T>`-vel garantálja, hogy a gépterem nyomtatójához egy folyamaton belül egyetlen, szálbiztosan létrehozott sor tartozzon; a műveleteit külön zár védi, és ahol van DI-konténer, az `AddSingleton` regisztráció ugyanezt rejtett függőség nélkül adja.
+- Adapter: a `NeptunExportAdapter` a régi, szöveget adó `NeptunExport` (Adaptee) köré az új alkalmazás `IGradeSource` (Target) felületét teszi, így a formátum feldolgozása egyetlen osztályba kerül, és a kliensek egész jegyekkel dolgoznak.
+- Composite: a Moodle-kurzus minden eleme `ICourseElement`; a levelek (dia, kvíz, beadandó) maguk becsülnek, a `Section` a gyerekeitől kapott perceket adja össze, így a kliens típusvizsgálat nélkül kérdezheti egy elem vagy az egész kurzus terhelését.
+- Proxy: a `SlideDeckProxy` ugyanazt az `ISlideDeck` felületet adja, mint a `PdfSlideDeck`, a címre betöltés nélkül válaszol, és csak az első `RenderPage` hozza létre a valódi diasort (virtuális proxy); a védelmi, a távoli és a gyorsítótárazó proxy ugyanezt a szerkezetet más célra használja.
+- Memento: az órarendtervezőben a `Timetable` (Originator) maga készíti és olvassa vissza a `TimetableSnapshot` pillanatképet, a `PlannerHistory` (Caretaker) csak a szűk interfészen keresztül tárolja; így a visszavonáshoz nem kell publikussá tenni a mezőket, és egy új mező csak az Originatort érinti.
+- Observer: a `GradeBook` (Subject) a ZH-eredmények közzétételekor a feliratkozott fogyasztókat egy közös `IGradeObserver` interfészen értesíti; új fogyasztó (például Moodle-szinkron) a Subject módosítása nélkül köthető be, C#-ban `event`-tel is.
+- Strategy: a `FinalGradeCalculator` (Context) a tárgyanként eltérő jegyszámítást egy cserélhető `IGradingPolicy` stratégiára bízza; a hosszú `switch` helyett minden szabály külön, paraméterezhető és tesztelhető osztály, a választás a kliens beállításaiba kerül.
+
+</Summary>
+
+## Fejezetvégi önellenőrzés
+
+<ExamExample title="Melyik létrehozási minta, milyen szerepekkel?">
+
+A tárgy oktatási rendszerében három új igény merült fel. Döntsd el mindegyiknél, hogy Abstract Factory, Factory Method vagy Singleton illik-e rá, nevezd meg a minta szerepeit a saját osztályneveiddel, és indokold a választást!
+
+1. A vizsgajegyzőkönyv-exportnak magyar és angol nyelvű nyomtatványokat kell előállítania: fejlécet, jegylistát és aláírólapot. Egy jegyzőkönyvben a nyelvek nem keveredhetnek, és később német változat is jöhet.
+2. Egy keretrendszer `GradeImporter` ősosztálya beolvassa, ellenőrzi és rögzíti a jegyeket. Azt, hogy a forrás CSV- vagy Excel-fájl, a keretrendszert használó tanszékek döntik el, saját `GradeImporter`-leszármazottal.
+3. A kampusz beléptetőrendszerének szerverén egyetlen kártyaolvasó-illesztő objektum kezelheti a soros portot, mert két megnyitás ütközne. A kérések több szálon érkeznek.
+
+<Reveal title="Megoldás">
+
+1. Abstract Factory, mert három összetartozó termékfajta van, két (később három) családban. AbstractFactory: `IProtocolFactory` a `CreateHeader()`, `CreateGradeList()` és `CreateSignatureSheet()` művelettel. ConcreteFactory: `HungarianProtocolFactory`, `EnglishProtocolFactory`. AbstractProduct: `IHeader`, `IGradeList`, `ISignatureSheet`. ConcreteProduct: a hat nyelvi változat (például `HungarianHeader`, `EnglishSignatureSheet`). Client: a jegyzőkönyv-exportáló, amely csak a gyárat és az interfészeket ismeri. A német változat egy új gyár és három új termék, az exportáló nem változik.
+2. Factory Method, mert egyetlen termékfajta van, és a felhasználó amúgy is leszármaztat. Creator: `GradeImporter` az `Import()` művelettel (a menet: olvasás, ellenőrzés, rögzítés) és az absztrakt `CreateReader(): IGradeReader` gyártófüggvénnyel. ConcreteCreator: `CsvGradeImporter`, `ExcelGradeImporter`. Product: `IGradeReader`. ConcreteProduct: `CsvGradeReader`, `ExcelGradeReader`. Abstract Factory itt túlzás lenne, mert nincs termékcsalád.
+3. Singleton: `CardReaderPort` privát konstruktorral, statikus `Instance` tulajdonsággal, és a példány `Lazy<CardReaderPort>`-ral vagy statikus mezőinicializálással jön létre, így a port szálbiztosan, egyszer nyílik meg. Az olvasási műveleteket ezen felül zárral kell védeni. Ha a szerver DI-konténert használ, ugyanezt egy `ICardReaderPort` interfész és `AddSingleton` regisztráció adja, jobb tesztelhetőséggel. A Singleton csak a folyamaton belül véd: ha egy másik program is megnyitná a portot, azt az operációs rendszer foglaltsági hibája jelzi.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Keresd meg a hibákat a nyomtatási sorban!">
+
+Egy hallgató így írta meg a gépterem nyomtatási sorát. A sort a nyomtatószerver több szálon futó kezelői használják. Sorold fel, miért nem helyes Singleton ez az osztály, és milyen hibákat okozhat futás közben! Írd át helyesen!
+
+```csharp
+public class PrintSpooler
+{
+    public static PrintSpooler? Instance;
+    private readonly Queue<PrintJob> jobs = new();
+    private int nextId = 1;
+
+    public PrintSpooler() { }
+
+    public static PrintSpooler GetInstance()
+    {
+        if (Instance == null)
+            Instance = new PrintSpooler();
+        return Instance;
+    }
+
+    public int Enqueue(string owner, string file)
+    {
+        jobs.Enqueue(new PrintJob(nextId, owner, file));
+        return nextId++;
+    }
+}
+```
+
+<Reveal title="Megoldás">
+
+Négy hiba van benne:
+
+- A konstruktor publikus, így bárki írhat `new PrintSpooler()`-t, és létrejön egy második sor. Privát konstruktor kell.
+- Az `Instance` publikus, írható statikus mező, kívülről felülírható vagy `null`-ra állítható. Privát mező kell, kifelé csak olvasható hozzáférési ponttal.
+- A `GetInstance()` lusta létrehozása zár nélküli. Ha két szál egyszerre látja `null`-nak a mezőt, mindkettő létrehoz egy példányt, és a két kezelő két külön sorba dolgozik.
+- Az `Enqueue()` nem szálbiztos. A `nextId++` és a `Queue` módosítása zár nélkül fut, így két feladat ugyanazt a sorszámot kaphatja, és a sor belső állapota is sérülhet. Ez a példány létrehozásától független hiba: a helyes Singleton sem teszi szálbiztossá a műveleteket.
+
+A javított változat `Lazy<T>`-vel hozza létre a példányt, és zárral védi a közös állapotot:
+
+```csharp
+public sealed class PrintSpooler
+{
+    private static readonly Lazy<PrintSpooler> instance = new(() => new PrintSpooler());
+    private readonly Queue<PrintJob> jobs = new();
+    private readonly object sync = new();
+    private int nextId = 1;
+
+    private PrintSpooler() { }
+
+    public static PrintSpooler Instance => instance.Value;
+
+    public int Enqueue(string owner, string file)
+    {
+        lock (sync)
+        {
+            int id = nextId++;
+            jobs.Enqueue(new PrintJob(id, owner, file));
+            return id;
+        }
+    }
+}
+```
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Melyik szerkezeti minta, milyen szerepekkel?">
+
+Nevezze meg, melyik tervezési mintát valósítja meg az alábbi három osztály, és adja meg a szereplők szerepét (Client, Target, Adaptee, Adapter, Component, Leaf, Composite, Subject, RealSubject, Proxy)! Indokolja egy-egy mondatban, miért nem a másik két minta valamelyike.
+
+```csharp
+class MoodleGradebookAdapter : IGradeSource
+{
+    private readonly MoodleGradebook gradebook;
+    public MoodleGradebookAdapter(MoodleGradebook gradebook) => this.gradebook = gradebook;
+
+    public IEnumerable<GradeRecord> GetGrades(string courseCode) =>
+        gradebook.GetPoints(courseCode)
+                 .Select(p => new GradeRecord(p.NeptunCode, PointsToGrade(p.Points)));
+}
+
+class EnrolledOnlySlideDeck : ISlideDeck
+{
+    private readonly ISlideDeck inner;
+    private readonly Func<bool> isEnrolled;
+
+    public string Title => inner.Title;
+    public Image RenderPage(int page) =>
+        isEnrolled() ? inner.RenderPage(page) : throw new UnauthorizedAccessException();
+}
+
+class Folder : ICourseElement
+{
+    private readonly List<ICourseElement> files = new();
+    public string Title { get; }
+    public int GetWorkloadMinutes() => files.Sum(f => f.GetWorkloadMinutes());
+}
+```
+
+<Reveal title="Megoldás">
+
+- `MoodleGradebookAdapter`: Adapter. Az `IGradeSource` a Target, a `MoodleGradebook` az Adaptee, az osztály maga az objektumadapter, a Client az, aki `IGradeSource`-ként használja (például a `GradeStatistics`). A becsomagolt objektum felülete (`GetPoints`, pontszámok) más, mint amit a kliens kér (`GetGrades`, jegyek), ezért nem Proxy: a Proxy ugyanazt a felületet adná tovább.
+- `EnrolledOnlySlideDeck`: Proxy, pontosabban védelmi proxy. Az `ISlideDeck` a Subject, az `inner` mögötti objektum a RealSubject (lehet `PdfSlideDeck`, de akár egy `SlideDeckProxy` is, a helyettesek egymás elé láncolhatók). Ugyanazt a felületet valósítja meg, amelyet becsomagol, és csak a hozzáférést szabályozza, ezért nem Adapter.
+- `Folder`: Composite. Az `ICourseElement` a Component, a `Folder` a Composite, a gyűjteménye `ICourseElement` típusú, így fájl (Leaf) és további mappa is lehet benne. A `GetWorkloadMinutes` a gyerekeinek továbbítja a kérést és összead. Nem Proxy, mert nem egy objektum hozzáférését szabályozza, hanem sok gyerek eredményét gyűjti össze.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Számolás a fejezet példáival">
+
+1. A `NeptunExportAdapter` az alábbi exportot kapja. Mit ad a `GradeStatistics.Average("SZT01")` hívás? Ha hibát tapasztal, melyik osztályt kell módosítani a javításhoz?
+
+```text
+NEPTUNKOD;FELEV;JEGY
+A1B2C3;2026/27/1;közepes
+D4E5F6;2026/27/1;jeles
+G7H8J9;2026/27/1;
+K1L2M3;2026/27/1;elégtelen
+N4P5Q6;2026/27/1;nem jelent meg
+```
+
+2. A Moodle-kurzus fájában a 15 perces „Heti kvíz” átkerül az 1. hétről a 3. hét „ZH-felkészülés” szakaszába. Mennyi lesz az 1. hét, a „ZH-felkészülés”, a 3. hét és az egész kurzus terhelése? Melyik osztály kódját kell ehhez módosítani?
+3. A hallgató megnyitja a diaböngészőt, a 11. diasorban végiglapozza az 1–3. oldalt, megnéz egy oldalt a 12. diasorból, majd visszatér a 11. diasor 4. oldalára. Hányszor fut le a `PdfSlideDeck` konstruktora a naiv változatban, és hányszor a proxyval? Mekkora a betöltött PDF-ek összmérete a végén, ha egy diasor 6 MB?
+
+<Reveal title="Megoldás">
+
+1. Az első két adatsor 3-at és 5-öt ad, a jegy nélküli sor kimarad, a negyedik 1-et. Az ötödik sorban a „nem jelent meg” nem szerepel a `ToNumber` táblájában, ezért `FormatException` keletkezik. Mivel az `Average` végigolvassa a sorozatot, a hívás átlag helyett ezzel a kivétellel áll le. A javítás egyetlen helyen, a `NeptunExportAdapter`-ben történik: a „nem jelent meg” sort is ki kell hagyni (vagy külön állapotként jelezni). A kliensekhez nem kell nyúlni. Kihagyás esetén az átlag (3 + 5 + 1) / 3 = 3.
+2. Az 1. hét 60 perc lesz, a „ZH-felkészülés” 30 + 15 + 120 = 165, a 3. hét 40 + 165 = 205, a kurzus 60 + 230 + 205 = 495, vagyis nem változik, hiszen ugyanazok az elemek maradtak a fában. Egyik osztályt sem kell módosítani, csak a fát felépítő kódot (vagy a Moodle-ben az elem helyét): a `Section`-ök a következő lekérdezéskor a rekurzióval az új összeget adják.
+3. A naiv változatban a konstruktor a lista megnyitásakor 14-szer fut le, a lapozás már nem tölt be, a memóriában 14 · 6 = 84 MB van. A proxyval kétszer fut le: a 11. diasor első oldalánál és a 12. diasor megnyitásakor. A 11. diasorhoz való visszatérés a meglévő példányt használja. A végén 2 · 6 = 12 MB PDF van betöltve. A proxy a betöltött diasort nem engedi el, ehhez külön szabály kellene, például egy legfeljebb néhány diasort tartó gyorsítótár.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Kollégiumi szobabeosztó">
+
+Egy kollégiumi szobabeosztó alkalmazásban három igény van. (1) A diákbizottság tagja húzással rendezi a hallgatókat szobákba, és minden lépést vissza kell tudni vonni; a beosztás objektum belső adatait (szobák, férőhelyek, nemek szerinti szabályok) nem akarjuk kiadni. (2) A beosztás véglegesítésekor a hallgatók, a gondnokság és a beléptetőrendszer is értesül, és később újabb értesítendők is jöhetnek. (3) A felvételi pontszámítás (szociális, tanulmányi és közösségi pontok súlyozása) évente változik, és a régi évek szabályát is meg kell tartani az utólagos ellenőrzéshez. Melyik részfeladathoz melyik mintát választanád, és mely osztályok töltik be a szerepeket?
+
+<Reveal title="Megoldás">
+
+1. Memento. A beosztás az Originator: `Save` műveletével pillanatképet ad, `Restore` műveletével visszaáll. A pillanatkép a beosztás beágyazott, privát osztálya (Memento), kifelé csak egy feliratot mutató interfésszel. A visszavonási verem a Caretaker.
+2. Observer. A véglegesítést végző beosztás vagy egy külön kiadó objektum a Subject, a hallgatói értesítő, a gondnoksági lista és a beléptetőrendszer-illesztő egy közös értesítési interfészt valósít meg (ConcreteObserver). Új értesítendő új osztály és egy feliratkozás.
+3. Strategy. A pontszámító a Context, egy pontozási interfészre (Strategy) hivatkozik; az egyes évek szabályai a konkrét stratégiák. A régi évek szabálya megmarad osztályként, és az ellenőrzésnél a kliens azt adja át.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Leiratkozás lambdával">
+
+A statisztikai panel a félév végén leiratkozik a jegynyilvántartás eseményéről, mégis továbbra is értesítést kap. Mi a hiba, és hogyan javítható?
+
+```csharp
+gradeBook.ResultsPublished += (sender, e) => statistics.Update(e.Publication);
+// ...
+gradeBook.ResultsPublished -= (sender, e) => statistics.Update(e.Publication);
+```
+
+<Reveal title="Megoldás">
+
+A két lambda ugyanúgy néz ki, de két külön delegate példány jön létre két külön metódusra, így nem egyenlők. A `-=` a feliratkozók listájában nem talál egyezőt, ezért nem csinál semmit, és a panel feliratkozva marad (a jegynyilvántartás ráadásul életben is tartja). Javítás: a kezelőt el kell tárolni egy változóban, és ugyanazt a példányt kell feliratkoztatni és leiratkoztatni, vagy metóduscsoportot kell használni, például `gradeBook.ResultsPublished += statistics.OnResultsPublished;` és `-=` ugyanezzel. Az interfész alapú változatban ugyanez a `Detach(observer)` hívás, amelynek ugyanazt az objektumot kell kapnia, amelyet az `Attach` kapott.
+
+</Reveal>
+
+</ExamExample>
+
+<Sources>
+
+## A fejezet forrásai
+
+- <SourceLink id="sztech-peldak-sajat" />
+- <SourceLink id="sztech-ea6" />
+
+</Sources>

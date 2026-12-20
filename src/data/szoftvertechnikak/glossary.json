@@ -160,6 +160,16 @@
   "also": []
  },
  {
+  "id": "atlatszo-composite",
+  "term": "Átlátszó Composite",
+  "definition": "A Composite minta változata, amelyben a Component deklarálja a gyerekkezelő műveleteket: minden elem egyformán kezelhető, de a levélnek futás közben kell elutasítania őket.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "composite-összetett",
+  "also": []
+ },
+ {
   "id": "atomisag",
   "term": "Atomiság",
   "definition": "Atomi műveletnél más végrehajtó nem figyelhet meg részleges állapotot. Egy külön olvasásból és írásból álló növeléshez a teljes műveletsort kell védeni.",
@@ -217,6 +227,16 @@
   "n": "02",
   "topicTitle": "Felügyelt futtatókörnyezetek és .NET alapok",
   "anchor": "a-net-felépítése",
+  "also": []
+ },
+ {
+  "id": "biztonsagos-composite",
+  "term": "Biztonságos Composite",
+  "definition": "A Composite minta változata, amelyben csak a Composite osztály deklarálja a gyerekkezelő műveleteket, így levélhez gyereket adni már fordítási hiba.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "composite-összetett",
   "also": []
  },
  {
@@ -317,6 +337,16 @@
   "n": "03",
   "topicTitle": "Modern nyelvi eszközök C# nyelven",
   "anchor": "delegált-delegate",
+  "also": []
+ },
+ {
+  "id": "di-kontener",
+  "term": "DI-konténer",
+  "definition": "Függőséginjektáló konténer: létrehozza az objektumokat és a függőségeiket, kezeli az élettartamukat, és konstruktoron át adja át őket. Az AddSingleton regisztráció az egész alkalmazásnak egyetlen példányt ad.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "singleton-egyke",
   "also": []
  },
  {
@@ -520,6 +550,16 @@
   "also": []
  },
  {
+  "id": "gyorsitotarazo-proxy",
+  "term": "Gyorsítótárazó proxy",
+  "definition": "Proxy, amely a drága kérések eredményét ugyanazon interfész mögött megjegyzi, és az ismételt kérésekre a tárolt eredményből válaszol.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "proxy-helyettes",
+  "also": []
+ },
+ {
   "id": "haromretegu-architektura",
   "term": "Háromrétegű architektúra",
   "definition": "A kétrétegű architektúra bővítése egy üzleti logikai réteggel a felhasználói felület és az adathozzáférési réteg között; a függőség felülről lefelé halad.",
@@ -577,6 +617,16 @@
   "n": "04",
   "topicTitle": "Többszálú alkalmazások .NET-ben",
   "anchor": "atomi-műveletek-és-további-zárak",
+  "also": []
+ },
+ {
+  "id": "invarians",
+  "term": "Invariáns",
+  "definition": "Egy objektum állapotára vonatkozó feltétel, amelynek mindig teljesülnie kell, például hogy a kreditösszeg egyenlő a felvett tárgyak kreditjeinek összegével.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "memento-emlékeztető",
   "also": []
  },
  {
@@ -910,6 +960,16 @@
   "also": []
  },
  {
+  "id": "policy",
+  "term": "Policy (szabályobjektum)",
+  "definition": "A Strategy interfész gyakori elnevezése: egyetlen szabályt (például egy jegyszámítási szabályt) megtestesítő, cserélhető objektum.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "strategy-stratégia",
+  "also": []
+ },
+ {
   "id": "polimorf-hivas",
   "term": "Polimorf hívás",
   "definition": "Ős típusú hivatkozáson keresztül hívott absztrakt vagy virtuális művelet, amelynek a hivatkozott objektum tényleges típusa szerinti változata fut le.",
@@ -1007,6 +1067,16 @@
   "n": "03",
   "topicTitle": "Modern nyelvi eszközök C# nyelven",
   "anchor": "attribútum-és-reflexió",
+  "also": []
+ },
+ {
+  "id": "rejtett-fuggoseg",
+  "term": "Rejtett függőség",
+  "definition": "Olyan függőség, amelyet az osztály konstruktora és nyilvános felülete nem mutat, mert az osztály egy globális hozzáférési ponton (például egy statikus Instance tulajdonságon) keresztül éri el.",
+  "topic": "mintak-peldakon",
+  "n": "11",
+  "topicTitle": "Tervezési minták példákon",
+  "anchor": "singleton-egyke",
   "also": []
  },
  {
