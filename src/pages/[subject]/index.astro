@@ -22,8 +22,8 @@ const first = subject.topics[0]
 const toc = [
   { id: 'mi-ez', text: 'Mi ez az oldal?' },
   { id: 'temakorok', text: 'Témakörök' },
-  { id: 'abrak', text: 'Hogyan olvasd az ábrákat?' },
   ...(intro ? tocOf(intro) : []),
+  { id: 'abrak', text: 'Hogyan olvasd az ábrákat?' },
 ]
 ---
 <Subject subject={subject} current="index" title={`${subject.title} – ZV Study Hall`} toc={toc}>
@@ -54,6 +54,8 @@ const toc = [
       <li><a href={topicHref(subject.slug, 'fogalomtar')}><span class="num">Aa</span><b>Fogalomtár</b><small>{terms} fogalom egy helyen</small></a></li>
     </ol>
 
+    {Intro && <Intro components={mdxComponents} />}
+
     <h2 id="abrak">Hogyan olvasd az ábrákat?</h2>
     <p>Az oldalon néhány visszatérő elemmel találkozol. Ezek jelentése mindig ugyanaz.</p>
     <dl class="legend" data-pagefind-ignore="all">
@@ -75,7 +77,6 @@ const toc = [
       </div>
     </dl>
 
-    {Intro && <Intro components={mdxComponents} />}
     {intro && <TopicSources subject={subject.slug} topic="_intro" />}
     <Pager subject={subject} current="index" />
   </article>
