@@ -186,6 +186,30 @@ A régi bal részfa minden kulcsa 30-nál kisebb, tehát 37-nél is kisebb. A jo
 
 </Block>
 
+<Block id="algel-adatszerkezetek-bst-torles-elod">
+
+A két konvenció egyaránt helyes: a törlendő kulcs helyére a rákövetkezőt (a jobb részfa minimumát) vagy a megelőzőt (a bal részfa maximumát) is tehetjük, a keresőfa-invariáns mindkét esetben megmarad. A vizsgakérdések egy része a megelőzőt várja. Ha a rákövetkezővel kapott válasz nincs a lehetőségek között, számold ki az előddel is.
+
+</Block>
+
+<ExamExample title="Két gyerekes gyökér törlése">
+
+<Block id="algel-adatszerkezetek-bst-torles-pelda">
+
+A $40,20,60,10,30,50,70,25,35,55$ sorrendű beszúrással épített fában töröljük a 40-et. Mi lesz a gyökér, ha a rákövetkezőt használjuk, és mi, ha a megelőzőt? Add meg mindkét fa preorder bejárását is.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A rákövetkező a jobb részfa minimuma, az 50. Neki jobb gyereke van (55), ez a 60 bal gyereke lesz. Gyökér: 50, preorder: $50,20,10,30,25,35,60,55,70$.
+
+A megelőző a bal részfa maximuma, a 35, ez levél. Gyökér: 35, preorder: $35,20,10,30,25,60,50,55,70$.
+
+</Reveal>
+
 ### Bejárások és a kiegyensúlyozás szüksége
 
 <Block id="algel-adatszerkezetek-03-bekezdes-07">
@@ -237,6 +261,54 @@ A 30 törlése után szúrd be a 25-öt, majd töröld a 23-at. Ki lesz a 16 job
 A 25 a 23 jobb gyereke lesz. A 23 törlésekor ezt az egyetlen gyereket kötjük közvetlenül a 16-hoz, így a 16 jobb gyereke a 25.
 
 </Reveal>
+
+### Fa visszaépítése bejárásból
+
+<Block id="algel-adatszerkezetek-visszaepites-bst">
+
+Keresőfánál a preorder vagy a posztorder sorozat egyértelműen meghatározza a fát. Preorderben az első elem a gyökér, posztorderben az utolsó. A többi elem a gyökérnél kisebbekre és nagyobbakra vágódik: preorderben előbb a kisebbek, utána a nagyobbak állnak, posztorderben ugyanígy. A két blokk rekurzívan adja a bal és a jobb részfát. Ha a kisebb és a nagyobb elemek nem alkotnak két összefüggő blokkot, akkor nincs ilyen keresőfa.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-visszaepites-altalanos">
+
+Általános bináris fánál egyetlen bejárás nem elég. Az a két kétcsúcsú fa, amelyben a gyökérnek bal, illetve jobb gyereke van, azonos preorder és azonos posztorder sorozatot ad. Az inorder bejárással együtt viszont a preorder vagy a posztorder már egyértelmű. A keresőfa azért kivétel, mert inorder bejárása a kulcsok növekvő sorrendje, ezt nem kell megadni.
+
+</Block>
+
+<ExamExample title="Melyik állítás igaz a fára?">
+
+<Block id="algel-adatszerkezetek-visszaepites-pelda-1">
+
+Egy hét csúcsú keresőfa posztorder bejárása $4,7,6,5,12,14,11$. Melyik állítás igaz? A) A 6 levél. B) A 12 a gyökér jobb gyereke. C) Az 5 a gyökér bal gyereke. D) Nincs ilyen keresőfa. E) A többi állítás egyike sem igaz.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A gyökér a 11. A nála kisebbek $4,7,6,5$, a nagyobbak $12,14$, két összefüggő blokk. A bal blokk gyökere az 5, kisebb eleme a 4, nagyobbak a $7,6$, ezek gyökere a 6, jobb gyereke a 7. A jobb blokk gyökere a 14, bal gyereke a 12. Az A hamis (a 6-nak van jobb gyereke), a B hamis (a gyökér jobb gyereke a 14), a C igaz.
+
+</Reveal>
+
+<ExamExample title="Van-e ilyen keresőfa?">
+
+<Block id="algel-adatszerkezetek-visszaepites-pelda-2">
+
+Egy keresőfa preorder bejárása $9,4,6,12,10,15,11$. Rajzold fel a fát, vagy indokold, hogy nincs ilyen.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A gyökér a 9, a nála kisebbek $4,6$, a nagyobbak $12,10,15,11$, ez még összefüggő vágás. A jobb részfa gyökere a 12, utána a 10 kisebb nála, tehát a bal részfába tartozik. A maradék $15,11$ a 12-nél nagyobb lenne, de a 11 kisebb. A vágás nem összefüggő, ezért nincs ilyen keresőfa.
+
+</Reveal>
+
+<SourceLink id="algel-bst-bme">A keresőfa bejárásai és a fa egyértelmű visszaépítése a BME keresőfa-anyagán.</SourceLink>
 
 ### BSz2-előismeretek
 
@@ -357,6 +429,11 @@ Egy szinten állandó számú gyerekkel dolgozunk. A keresés és a felfelé jav
 
 ## B-fa. Keresés, beszúrás és lapelérések
 
+<Callout kind="tip" title="Tematikai megjegyzés">
+
+A régebbi ZV-tematikában szerepel, a 2026-os közös tematika már nem sorolja fel — érdemes átfutni.
+
+</Callout>
 
 ### Az elválasztó kulcs az útirányt jelöli
 
@@ -468,6 +545,12 @@ Ez egy bináris keresőfa, ezért a bal és jobb részfák kulcstartományai vá
 <Block id="algel-adatszerkezetek-05-bekezdes-02">
 
 Például egy fekete 40-es gyökérnek piros 20-as és fekete 60-as gyereke van. A 20 gyerekei a fekete 10 és 30, mindhárom alsó kulcsnak csak NIL-gyerekei vannak. A 40-től az alsó NIL-levelekig a gyökér nélkül minden úton két fekete csúcs van: a 10, 30 vagy 60 valamelyike és a végső NIL. A bal oldal mélyebb, mégis ugyanannyi fekete szintet használ.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-pf-tematika">
+
+A tematika szerint a piros-fekete fa műveleteinek részletei (a színjavítás és a forgatások) nem kellenek. A fenti tulajdonságokat és az ezekből adódó magasságkorlátot viszont tudni kell.
 
 </Block>
 
@@ -658,6 +741,44 @@ A 41 kezdőcíme 8. A 8 foglalt, a 9 törölt, a 10 foglalt, a 0 üres. A bejár
 
 </Reveal>
 
+### Vizsgakonvenciók: ütközés, próbairány, fordított feladat
+
+<Block id="algel-adatszerkezetek-hash-vizsga-utkozes">
+
+**Ütközés.** Ütközésnek azt számoljuk, ha a próbasor foglalt cellára lép. Üres vagy törölt cella nem ütközés. A törölt cellán a jegyzet eljárása szerint a beszúrás áthalad, de megjegyzi, és az új kulcs oda kerül. Két olvasat létezik: az egyik a beszúrás végleges helyéig számolja a foglalt cellákat, a másik a jegyzet beszúrási eljárását követve az első üres celláig, mert a duplikátum-ellenőrzés miatt addig kell menni. A fenti 41-es példában az első olvasat szerint 1 ütközés van (a 8-as cím), a második szerint 2 (a 8-as és a 10-es). Ha a feladat válaszlehetőségei közül csak az egyik olvasat ad megadott értéket, vagy a szöveg kimondja, hogy előbb ellenőrizni kell a kulcs meglétét, az dönt.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-hash-vizsga-irany">
+
+**Próbasor iránya.** A jegyzet lineáris próbája $h,h+1,h+2,\dots$ sorrendű. Egyes feladatok $h,h-1,h-2,\dots$ irányban lépnek. Ezt a feladat szövegéből kell kiolvasni, a körbefordulás modulo $m$ ilyenkor is ugyanúgy működik.
+
+</Block>
+
+<Block id="algel-adatszerkezetek-hash-vizsga-forditott">
+
+**Fordított feladat.** Adott a törlés utáni tábla, és azt kérdezik, hol volt a törölt elem. Egy $p$ pozíción álló, $h$ kezdőcímű kulcsnál a $h,\dots,p-1$ cellák mind foglaltak voltak a beszúrás pillanatában. Ha ezek közül valamelyik a mostani táblában üres, akkor ott állt a törölt elem. Azok az üres cellák, amelyeken egyetlen megmaradt kulcs próbasora sem halad át, nem árulnak el semmit.
+
+</Block>
+
+<ExamExample title="Hol volt a törölt elem?">
+
+<Block id="algel-adatszerkezetek-hash-vizsga-pelda">
+
+Egy $M=13$ méretű, kezdetben üres táblába $h(x)=x\bmod13$ és lineáris próba mellett hét különböző kulcsot raktunk be, majd egyet kitöröltünk. A törlés utáni nem üres cellák: $A[2]=15$, $A[3]=28$, $A[5]=31$, $A[6]=41$, $A[9]=22$, $A[11]=24$. Melyik cellában állt a törölt elem?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A 41 kezdőcíme $41\bmod13=2$, de a 6-os cellán áll. Beszúráskor tehát a 2, 3, 4 és 5 cellák foglaltak voltak. A 2, 3 és 5 ma is foglalt, a 4 üres, így a törölt elem a 4-es cellában volt. A 28 kezdőcíme 2, a 3-ason áll, ez a 2-es foglaltságát igazolja. A többi kulcs a saját címén áll, a többi üres cellát (0, 1, 7, 8, 10, 12) egyik próbasor sem érinti. A törölt kulcs például a 17 lehetett: $17\bmod13=4$.
+
+</Reveal>
+
+<SourceLink id="algel-hash-practice-bme">Az ütközésszámolás és a fordított törlési feladat a BME hasítási gyakorlatának mintájára.</SourceLink>
+
 ### Hash-költségek és újrahasítás
 
 <Block id="algel-adatszerkezetek-06-bekezdes-10">
@@ -690,6 +811,12 @@ $$
 - <LessonLink id="bsz2-algel-szamok">Számjegyek, maradék és bináris bemenethossz</LessonLink>
 
 ## Bináris kupac: két külön feltétel
+
+<Block id="algel-adatszerkezetek-minkupac-megfeleltetes">
+
+A BME Algel anyagai és zh-i a kupacot min-kupacként tárgyalják, fa alakban rajzolva, MINTÖR és BESZÚR művelettel, és a tömböt 1-től indexelik: az $i$ csúcs szülője $\lfloor i/2\rfloor$, gyerekei $2i$ és $2i+1$. Az alábbi max-kupacos leírás tükörképe ennek: a „nagyobb” és „kisebb” felcserélődik, a maximum kivétele a MINTÖR. A MINTÖR a gyökeret adja vissza, a tömb utolsó elemét a gyökérbe teszi, majd lefelé szivárogtatja a kisebbik gyerekkel cserélve, amíg mindkét gyerek legalább akkora. A BESZÚR a tömb végére illeszt, és felfelé cserél, amíg a szülő nagyobb. A 0-tól indexelt $i$ csúcs az 1-től indexeltben az $i+1$.
+
+</Block>
 
 
 <Block id="algel-adatszerkezetek-07-bekezdes-01">
@@ -761,6 +888,30 @@ Az építés utolsó süllyesztése előtt az 5 gyerekei 18 és 16. Miért a 18-
 Ha a 16 kerülne fel, a 18 továbbra is nagyobb lenne a szülőjénél. A 18 felcserélése után a gyökér mindkét gyereknél legalább akkora. A további hibát már csak az 5 új helyén kell javítani.
 
 </Reveal>
+
+### Min-kupac a BME-konvencióval
+
+<ExamExample title="Építés, BESZÚR és MINTÖR min-kupacban">
+
+<Block id="algel-adatszerkezetek-minkupac-pelda">
+
+A $9,4,7,2,8,5,3,6$ tömbből (1-től indexelve) építs min-kupacot lineáris kupacépítéssel. Szúrd be az 1-et, majd hajts végre egy MINTÖR-t. Add meg a kupacot minden lépés után.
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Építés a 4. csúcstól a gyökérig. A 4. csúcs (2) gyereke a 6, nincs csere. A 3. csúcs (7) a kisebbik gyerekkel, a 3-mal cserél: $9,4,3,2,8,5,7,6$. A 2. csúcs (4) a 2-vel cserél: $9,2,3,4,8,5,7,6$. A gyökér 9-ese a 2-vel, majd a 4-gyel, végül a 6-tal cserél. A kupac $[2,4,3,6,8,5,7,9]$.
+
+BESZÚR(1): az új elem a 9. helyre kerül, szülei rendre a 6 (4. hely), a 4 (2. hely) és a 2 (1. hely). Mindhárommal cserél, az eredmény $[1,2,3,4,8,5,7,9,6]$.
+
+MINTÖR: a kivett érték 1. A 6 a gyökérbe kerül, a kupac nyolcelemű: $[6,2,3,4,8,5,7,9]$. A kisebbik gyerek a 2, vele cserél, majd a 2. csúcs gyerekei közül a 4-gyel. A 6 a 4. csúcsról már nem mozdul, mert az egyetlen gyereke 9. A végeredmény $[2,4,3,6,8,5,7,9]$.
+
+</Reveal>
+
+<SourceLink id="algel-source-012">A min-kupac, a BESZÚR és a MINTÖR a BME Kupac-előadásában.</SourceLink>
 
 ### BSz2-előismeretek
 

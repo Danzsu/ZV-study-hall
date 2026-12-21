@@ -3,7 +3,7 @@ title: "Matematikai alapok (BSZ2)"
 n: "01"
 order: 1
 minutes: 45
-objectives: ["Megkülönböztetni a halmazt, a tömböt, a részhalmazt és a részsorozatot.","Felismerni, hogy a rendezés a kulcsot hasonlítja, a stabilitás pedig az egyenlő kulcsú rekordokra vonatkozik.","Megkülönböztetni a szükséges és az elégséges feltételt.","Azonosítani a ciklusinvariáns és az indukció szerepét algoritmusokban.","Ciklusok és felezések lépésszámát képlettel megadni."]
+objectives: ["Megkülönböztetni a halmazt, a tömböt, a részhalmazt és a részsorozatot.","Felismerni, hogy a rendezés a kulcsot hasonlítja, a stabilitás pedig az egyenlő kulcsú rekordokra vonatkozik.","Megkülönböztetni a szükséges és az elégséges feltételt.","Azonosítani a ciklusinvariáns és az indukció szerepét algoritmusokban.","Ciklusok és felezések lépésszámát képlettel megadni.","Leszámlálási feladatot szorzat- és összegszabállyal, komplementerrel, variációval, Hamilton-út- és körszámlálással megoldani.","Kvantoros és implikációs gráftulajdonságot olvasni, tagadni, és eldönteni, mit kell ellenőrizni."]
 ---
 
 import { PascalLab } from '@/components/dynamic-programming-labs'
@@ -86,6 +86,82 @@ Rögzíteni kell, hogy a rendezett rész az eredeti első $i$ rekordot tartalmaz
 
 </Reveal>
 
+## Logikai szövegértés
+
+### Kvantorok és implikáció gráftulajdonságokban
+
+<Block id="algel-alapok-logika-kvantorok">
+
+Gráftulajdonságnál a kvantorok sorrendje számít. A „van 2 csúcs, hogy minden csúcs vagy egyikük, vagy szomszédos velük” állításban a két csúcs az elején kiválasztott tanú, és ugyanaz a pár szolgál mindenkire. A „minden csúcshoz van 2 csúcs, amely…” változatban a pár csúcsonként változhat, ezért gyengébb állítás. Képlettel: $\exists x_1,x_2\ \forall v\,(v\in\{x_1,x_2\}\ \lor\ \exists i\ \{v,x_i\}\in E)$ az erős, a $\forall v\ \exists x_1,x_2\,(\dots)$ a gyenge. A „legalább az egyikkel” nem azt jelenti, hogy pontosan eggyel: több kiválasztott csúccsal is lehet szomszédos.
+
+A szabályos színezés feltétele implikáció: bármely $a,b$ csúcspárra, ha $\{a,b\}\in E$, akkor $f(a)\ne f(b)$. Csak az éleket korlátozza, a nem szomszédos csúcsok színe lehet azonos vagy különböző. A fordított implikáció ($f(a)\ne f(b)\Rightarrow\{a,b\}\in E$) más tulajdonság, azt jelentené, hogy a különböző színű csúcsok szomszédosak.
+
+Egy $k$ csúcsú klikk és a kifelé menő élek leírásánál két részt külön írunk fel: a klikk tagjai páronként szomszédosak, és mindegyik tagnak van szomszédja a klikken kívül. Négy csúcsra: $\exists x_1,\dots,x_4$ páronként különböző, $\forall i<j\ \{x_i,x_j\}\in E$, és $\forall i\ \exists v\notin\{x_1,\dots,x_4\}\ \{x_i,v\}\in E$. A második feltétel kvantorsorrendje fontos: minden $x_i$-hez külön $v$ is megengedett.
+
+</Block>
+
+<Callout kind="theorem" title="Tagadás">
+
+$\neg\forall x\,P(x)\equiv\exists x\,\neg P(x)$ és $\neg\exists x\,P(x)\equiv\forall x\,\neg P(x)$. Az implikáció tagadása $\neg(P\Rightarrow Q)\equiv P\land\neg Q$. Ezért a „minden él két végpontja különböző színű” tagadása: van olyan él, amelynek két végpontja azonos színű.
+
+</Callout>
+
+<ExamExample title="Két csúcs lefedi a gráfot?">
+
+Az 1–2–3–4–5 útgráfon vizsgáld meg, igaz-e: (a) van 2 csúcs, hogy minden csúcs vagy egyikük, vagy szomszédos legalább az egyikükkel; (b) van 2 csúcs, amelyek mindegyike minden más csúccsal szomszédos; (c) minden csúcsnak van szomszédja. Fogalmazd meg (a) tagadását is.
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(a) Igaz: a $\{2,4\}$ pár lefedi az 1-et és 3-at (a 2 szomszédai), az 5-öt és 3-at (a 4 szomszédai), a két kiválasztott csúcs pedig önmagát. (b) Hamis: ehhez mindkét csúcsnak négy szomszéd kellene, de útgráfban legfeljebb kettő van. (c) Igaz, nincs izolált csúcs.
+
+Az (a) tagadása: bármely két csúcshoz van olyan csúcs, amely különbözik tőlük, és egyikükkel sem szomszédos. Ez az útgráfra hamis, ahogy az (a) állítás igaz.
+
+</Reveal>
+
+### Mit kell ellenőrizni?
+
+<Block id="algel-alapok-logika-ellenorzes">
+
+Egy „ha $P$, akkor $Q$” szabályt csak úgy lehet megcáfolni, ha van olyan elem, ahol $P$ igaz, $Q$ pedig hamis. Kártyás feladatnál ezért azokat a lapokat kell megfordítani, amelyeknek a látható oldala már teljesíti $P$-t (a rejtett oldal lehet hamis $Q$), és azokat, amelyeknek a látható oldala már $\neg Q$ (a rejtett oldal lehet $P$). Az a lap, amelyen $\neg P$ látszik, sosem cáfolhat, és a $Q$-t mutató lap sem, mert a szabály a $Q$ mellett semmit nem ír elő $P$-ről.
+
+</Block>
+
+<ExamExample title="Betűs és számos lapok">
+
+Hat lap egyik oldalán betű, a másikon szám áll. A szabály: ha az egyik oldalon K betű van, akkor a másikon páratlan szám. A látható oldalak: K, M, 4, 7, 2, 5. Legkevesebb hány lapot kell megfordítani, és melyeket, hogy biztosan eldönthessük, megsérti-e valamelyik a szabályt?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+$P$: „az egyik oldalon K van”. $Q$: „a másik oldalon páratlan szám van”, tehát $\neg Q$ a páros szám. Meg kell fordítani a K lapot (rejtett oldala lehet páros), a 4-es és a 2-es lapot (rejtett oldala lehet K). Három lapot kell megfordítani. Az M lap nem érinti a szabályt. A 7-es és az 5-ös lap mögött K is állhat, de ez nem sértené a szabályt, mert a K mellett páratlan szám megengedett.
+
+</Reveal>
+
+### Zártsági feltétel
+
+<Block id="algel-alapok-logika-zartsag">
+
+A „ha $s\in S$ és $s$ egy adott alakú, akkor egy másik sztring is $S$-ben van” szabály csak egy irányba ad következményt. Ha az alakot teljesítő elem benne van, a szabály kényszeríti az eredményt, és az eredményre is újra alkalmazható. Visszafelé nem következik semmi: az, hogy az eredmény benne van $S$-ben, nem jelenti, hogy a kiinduló sztring is benne van. Egy halmaz, amely nem tartalmaz mást, mint ami kötelezően következik, a szabály szerint megengedett, ezért a nem kényszerített elemekről nem állítható, hogy benne vannak.
+
+</Block>
+
+<ExamExample title="Vezető nulla elhagyása">
+
+Az $S$ halmaz $\{0,1\}$ feletti sztringekből áll, és tudjuk, hogy $0010\in S$. A szabály: ha $s\in S$ és $s=0y$, akkor $y\in S$. Melyik állítás következik biztosan: (a) $010\in S$; (b) $10\in S$; (c) $00010\in S$; (d) $110\in S$?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A $0010=0\cdot010$ alakból $010\in S$, majd $010=0\cdot10$ miatt $10\in S$. A $10$ nem nullával kezdődik, így innen nincs további következmény. Tehát (a) és (b) biztosan igaz. A (c) a szabály megfordítását használná, hiszen $00010$-ből jutnánk a $0010$-hez, nem fordítva. A legkisebb megengedett halmaz a $\{0010,010,10\}$, amelyben sem a $00010$, sem a $110$ nincs benne, ezért (c) és (d) nem következik.
+
+</Reveal>
+
+<SourceLink id="bsz2-bme-tetelsor-2026">BME 2026-os záróvizsga tételsor és mintakérdések</SourceLink>
+
 ## Összegek, logaritmus és leszámlálás
 
 
@@ -152,6 +228,114 @@ Teljes páros gráfban $k$ élű párosításhoz válassz $k$ csúcsot a két ol
 **Rendezett blokkok.** Kilenc külön számot három azonos hosszú, megkülönböztetett blokkba rendezünk úgy, hogy minden blokk belül növekvő. Elsőre három értéket választunk kilencből, másodikra hármat hatból, utána a maradék mind a harmadikba kerül. A blokkok belső sorrendjét a kiválasztott halmaz rögzíti, ezért $\binom{9}{3}\binom{6}{3}=1680$ megoldás. Ugyanez $9!/(3!)^3$.
 
 </Block>
+
+### Leszámlálási receptek
+
+<Block id="algel-alapok-szamlalas-szabalyok">
+
+**Szorzat- és összegszabály.** Ha a választás egymás után $k$ lépésben történik, és a $j$-edik lépésben $a_j$ lehetőség van attól függetlenül, mit választottunk korábban, a végeredmények száma $a_1a_2\dotsm a_k$. Ha a megoldások két egymást kizáró esetbe esnek, a két darabszámot összeadjuk. A tipikus lépés: az esetszétválasztást ott végezzük, ahol a későbbi lépések lehetőségei megváltoznának, és minden esetben rögzítjük a pozíciók típusát. Váltakozó típusú sorozatnál ezért két eset van: az első elem az egyik vagy a másik típusú. Mindkettőben minden pozíció típusa már adott, és ismétlés megengedése esetén a pozíciók szorzódnak.
+
+</Block>
+
+<ExamExample title="Váltakozó kód">
+
+Egy hat karakteres kód felváltva tartalmaz számjegyet (0–9) és nagybetűt az A–D halmazból, ismétlés megengedett. Hány ilyen kód van?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Ha számjegy az első karakter, a típusok számjegy, betű, számjegy, betű, számjegy, betű. Ekkor $10^3\cdot4^3=64000$ kód van. Ha betű az első, a két típus helye felcserélődik, de a szorzat ugyanez, vagyis újabb 64000. A két eset kizárja egymást, így $2\cdot64000=128000$.
+
+Tipikus rossz válaszok: $14^6$ (nem veszi figyelembe a váltakozást), $10^3+4^3$ (összeadja a pozíciókat, pedig egymás utáni lépések), $64000$ (kimarad a kezdőtípus két esete).
+
+</Reveal>
+
+<Block id="algel-alapok-szamlalas-variacio">
+
+**Variáció és kombináció.** Ha $k$ pozíciót töltünk ki $n$ lehetséges elemmel, és számít, melyik elem melyik helyre kerül, két eset van. Ismétlődés megengedett: minden pozícióban $n$ választás, így $n^k$. Ismétlés nincs: a pozíciók választási lehetőségei $n,n-1,\dots,n-k+1$, így $n!/(n-k)!$. Ha csak a kiválasztott halmaz számít, az ismétlés nélküli variációt $k!$-sal osztjuk, mert egy halmazt $k!$ sorrendben írhatunk fel: $\binom{n}{k}=n!/(k!(n-k)!)$.
+
+</Block>
+
+<ExamExample title="Dobogó, kód és bizottság">
+
+Nyolc versenyzőből (a) hányféle arany–ezüst–bronz dobogó alakulhat ki, (b) hány három hosszú kód készíthető a nyolc versenyző nevének kezdőjeléből, ha a jel ismétlődhet, (c) hányféleképp választható ki három fős bizottság?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(a) A sorrend számít és senki sem kerülhet két helyre: $8\cdot7\cdot6=336$. (b) Minden pozícióban mind a nyolc jel megengedett: $8^3=512$. (c) Csak a halmaz számít: $336/3!=56=\binom{8}{3}$.
+
+Tipikus rossz válasz az (a) feladatra a $\binom{8}{3}=56$, mert ez a sorrendet elhagyja, és a $8^3=512$, mert ez ismétlést engedne meg, vagyis ugyanaz a versenyző több helyezést is kaphatna.
+
+</Reveal>
+
+<Block id="algel-alapok-szamlalas-komplementer">
+
+**Komplementer szerinti számolás.** Ha a keresett tulajdonság „legalább egy $A$-típusú és legalább egy $B$-típusú elem is van”, közvetlenül sok esetet kell szétválasztani. Egyszerűbb az összes lehetőségből levonni azokat, amelyekből az egyik típus teljesen hiányzik. Ha minden elem $A$ vagy $B$ típusú, akkor ezek két egymást kizáró eset: csak $A$ van, vagy csak $B$ van. A képlet így összes $-$ csak $A$ $-$ csak $B$. Ha a két kizárt halmaz átfedhetne, a szitaformula kell: $|X\cup Y|=|X|+|Y|-|X\cap Y|$, hogy a közös részt ne vonjuk le kétszer.
+
+</Block>
+
+<ExamExample title="Betű és számjegy is">
+
+Egy jelszó öt karakter hosszú. Minden karakter hat betű (A–F) vagy négy számjegy (0–3) valamelyike, ismétlés megengedett. Hány jelszóban van legalább egy betű és legalább egy számjegy is?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Összes jelszó: $10^5=100000$. Csak betűből áll: $6^5=7776$. Csak számjegyből áll: $4^5=1024$. A két kizárt halmaz diszjunkt, mert egy jelszó nem lehet egyszerre csak betű és csak számjegy. Az eredmény $100000-7776-1024=91200$.
+
+Rossz válasz például $10^5-6^5=92224$, mert ez csak a számjegy nélküli jelszavakat vonja le, a betű nélkülieket nem.
+
+</Reveal>
+
+<Block id="algel-alapok-szamlalas-hamilton">
+
+**Hamilton-út teljes gráfban.** Teljes gráfban bármely két csúcs szomszédos, ezért a Hamilton-utak a csúcsok sorrendjei. $n$ csúcsnál $n!$ sorrend van. Ha a feladat a kezdőcsúcsot rögzíti, a bejárás iránya is rögzített, és $(n-1)!$ sorrend marad. Ha az utat irányítatlan objektumnak tekintenénk, a fordított sorrend ugyanaz az út lenne, és a darabszámot kettővel kellene osztani. Ezt mindig a szövegből döntsd el, a „bejárási sorrend” vagy a „kezdőcsúcsból induló út” megfogalmazás általában sorrendet jelent.
+
+Feltételnél a csúcsokat színosztályokba soroljuk, és az osztályok helyét a sorrendben rögzítjük. Ha az első $n$ pozíció egy adott osztályé, a többi pedig a másiké, mindkét részt külön permutáljuk: $n!\cdot m!$, ha a második osztály $m$ csúcsú. Váltakozásnál a két osztály csúcsszáma legfeljebb eggyel térhet el, és az elrendezés a végeken álló osztállyal dől el. Blokkoknál (minden azonos színű csúcs egymás mellett van) két színosztály esetén két sorrend van: az egyik vagy a másik osztály áll elöl.
+
+</Block>
+
+<ExamExample title="Piros és kék csúcsok K₇-ben">
+
+A $K_7$ csúcsai közül négy piros, három kék. Hány Hamilton-út (sorrend) van, amelyben (a) az első négy csúcs piros, (b) az első négy csúcs piros és a kezdőcsúcs egy előre kijelölt piros csúcs, (c) a színek szigorúan váltakoznak, (d) az azonos színű csúcsok egy-egy összefüggő blokkot alkotnak?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(a) A négy piros csúcs $4!$ sorrendben, a három kék $3!$ sorrendben állhat, így $24\cdot6=144$. (b) A kijelölt piros csúcs az első helyre kerül, a másik három piros $3!$ sorrendben követi, a kékek $3!$: $6\cdot6=36$. (c) Négy piros és három kék csak úgy válthat színt minden lépésben, ha a sorrend piros–kék–piros–kék–piros–kék–piros. A pirosak $4!$, a kékek $3!$ módon töltik ki a helyeiket, így 144. Fordított kezdőszín nem lehetséges, mert négy kéket kellene elhelyezni. (d) Két blokksorrend van, piros elöl vagy kék elöl, mindegyikhez $4!\cdot3!$ belső sorrend: $2\cdot144=288$.
+
+Egy gyakori hiba a (c) feladatban a $2\cdot4!\cdot3!=288$, mert az megfeledkezik arról, hogy a csúcsszámok különbsége miatt csak az egyik kezdőszín működik.
+
+</Reveal>
+
+<Block id="algel-alapok-szamlalas-korok">
+
+**Körök számlálása.** A kör nem sorrend, hanem élhalmaz. Egy $k$ hosszú kör csúcssorozatát $k$ különböző csúcsból $n!/(n-k)!$ módon írhatjuk fel, de ugyanaz a kör $k$ különböző kezdőpontból és két irányban is felírható, vagyis $2k$ sorozat ad ugyanazt az élhalmazt. Ezért $k$ csúcsú körök száma $K_n$-ben $\binom{n}{k}\cdot k!/(2k)=\binom{n}{k}(k-1)!/2$. A Hamilton-körök száma így $(n-1)!/2$. Két kör azonos, ha ugyanazok az élei, nem az számít, honnan indulunk.
+
+Váltakozó színű négykört teljes gráfban úgy kapunk, hogy két piros és két kék csúcsot választunk. A négy csúcs között három különböző négykör van, de csak az az egy váltakozó, amelyben minden él különböző színű csúcsokat köt össze. Ezért ha $r$ piros és $b$ kék csúcs van, a váltakozó négykörök száma $\binom{r}{2}\binom{b}{2}$. Egyenlő osztályoknál ($r=b=n$) ez $\binom{n}{2}^2$.
+
+</Block>
+
+<ExamExample title="Körök K₆-ban, K₇-ben és színezett K₈-ban">
+
+(a) Hány Hamilton-kör van $K_6$-ban? (b) Hány ötcsúcsú kör van $K_7$-ben? (c) Egy $K_8$ csúcsai közül három piros, öt kék. Hány olyan négykör van benne, amelynek minden éle piros és kék csúcsot köt össze?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(a) $(6-1)!/2=60$. (b) Az öt csúcsot $\binom{7}{5}=21$ módon választjuk, és öt csúcson $4!/2=12$ kör van, így $21\cdot12=252$. (c) Két pirosat $\binom{3}{2}=3$, két kéket $\binom{5}{2}=10$ módon választunk, a négy csúcson pontosan egy váltakozó kör van: $3\cdot10=30$.
+
+A gyakori rossz válasz az (a) feladatra a $6!=720$, ami minden kezdőpontot és irányt külön körnek számol, és az $5!=120$, ami a kezdőpontot kiszűri, de az irányt nem. A (c) feladatra a $3\cdot10\cdot3=90$ hibás, mert az összes négykört számolja, nem csak a váltakozókat.
+
+</Reveal>
+
+<SourceLink id="bsz2-mit-diszkret-matematika">BME MIT, diszkrét matematikai tananyag (leszámlálás)</SourceLink>
 
 ### Várható költség és amortizált költség
 

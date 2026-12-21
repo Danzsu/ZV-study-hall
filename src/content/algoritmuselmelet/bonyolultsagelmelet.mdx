@@ -307,6 +307,45 @@ A prím és összetett számok kérdése a legalább 2 egész számok univerzum�
 
 </Block>
 
+#### coNP-beliség igazolása NEM-tanúval
+
+<Block id="algel-bonyolultsagelmelet-conp-sablon">
+
+A coNP-tagságot ugyanazzal a tanús érveléssel igazoljuk, mint az NP-tagságot, csak a NEM válaszra. A „minden … teljesül” alakú kérdés tagadása „van olyan …, amelyre nem teljesül”, ezért a NEM-tanú jellemzően egy ellenpélda. A megoldás négy része:
+
+1. A tanú leírása, és annak indoklása, hogy pontosan a NEM-példányokon létezik.
+2. A bemenet mérete, például szomszédsági mátrixnál $\Theta(n^2)$, binárisan adott számoknál a bitek száma.
+3. A tanú mérete, amely a bemenet méretének polinomja.
+4. Az ellenőrző, amely a tanút polinom időben elfogadja vagy elutasítja.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-conp-feszitofa-pelda">
+
+Kérdés: igaz-e, hogy a szomszédsági mátrixával adott G gráf minden feszítőfájában van legalább harmadfokú csúcs? A válasz pontosan akkor NEM, ha van olyan feszítőfa, amelyben minden fokszám legfeljebb 2. Ez a feszítőfa a tanú, $n-1$ él listájaként $O(n\log n)$ bit. Az ellenőrző megnézi, hogy a felsorolt élek különbözők és G-ben vannak, a belőlük álló részgráf összefüggő, és minden csúcs fokszáma legfeljebb 2. Ez a $\Theta(n^2)$ méretű bemeneten $O(n^2)$ idő. Ha G nem összefüggő, nincs feszítőfája, az állítás üresen igaz, és tanú sincs, ahogy egy IGEN-példánynál kell.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-conp-hamilton-komplementer">
+
+Egy legfeljebb másodfokú csúcsokból álló feszítőfa egy út az összes csúcson, vagyis Hamilton-út. A kérdés tehát a Hamilton-út komplementere. coNP-beli, NP-tagsága viszont nem várható: abból a Hamilton-út coNP-tagsága, és így NP=coNP következne, ahogy a 3SZÍN-ről szóló önellenőrző feladat mutatja.
+
+</Block>
+
+<ExamExample title="Egyetlen részhalmaz sem talál">
+
+Bemenet: pozitív egészek $a_1,\dots,a_n$ és egy T cél, binárisan. Kérdés: igaz-e, hogy semmilyen részhalmaz összege nem pontosan T? Igazold, hogy a probléma coNP-beli, majd döntsd el a 4, 6, 10, 15 listán T=19 és T=12 esetén.
+
+</ExamExample>
+
+<Reveal title="Megoldás · Egyetlen részhalmaz sem talál">
+
+A NEM-válasz tanúja egy T összegű részhalmaz, n bites kiválasztási vektorként. Pontosan akkor létezik, ha az állítás hamis. A bemenet legalább n bit, így a tanú nem hosszabb nála. Az ellenőrző összeadja a kiválasztott számokat, és T-vel veti össze, ez a bithosszban polinomiális. T=19 esetén a 4+15 választás, az 1001 vektor a tanú, a válasz NEM. T=12 esetén a részhalmazok különböző összegei 0, 4, 6, 10, 14, 15, 16, 19, 20, 21, 25, 29, 31, 35, köztük nincs 12, a válasz IGEN. Ezt nem rövid tanú igazolja, hanem a teljes felsorolás. A probléma a részhalmazösszeg komplementere, ezért NP-tagsága szintén nem várható.
+
+</Reveal>
+
+<SourceLink id="algel-np-tanu-bme">BME Algoritmuselmélet, P és NP osztályok. coNP-tagság igazolása tanúval.</SourceLink>
+
 ### P és NP: mi bizonyított, mi nyitott?
 
 <Block id="algel-bonyolultsagelmelet-03-bekezdes-11">
@@ -364,7 +403,7 @@ A pozitív egész m párosságát visszavezethetjük a néggyel való oszthatós
 | B coNP-beli | A coNP-beli | Az ekvivalencia mindkét oldalát tagadva a komplementerek között is ugyanaz az f működik. |
 | A nem P-beli | B sem lehet P-beli | Egy B-döntő az első sor szerint A-t is eldöntené. |
 | A NP-nehéz | B NP-nehéz | Bármely NP-problémát A-n át B-re vezethetünk. |
-| A P-beli | B P-tagságát ebből nem dönthetjük el | A leképezés B példányainak csak egy részét használhatja. |
+| A P-beli | B-ről semmi sem következik | Egy P-beli A bármely nemtriviális B-re redukálható, a redukció létezése tehát nem árul el semmit B-ről. |
 
 <Block id="algel-bonyolultsagelmelet-04-bekezdes-04">
 
@@ -399,6 +438,91 @@ B NP-nehéz, ha az NP minden döntési problémája visszavezethető B-re. NP-te
 A bizonyításhoz elég olyan már ismert NP-teljes A problémát választani, amelyre $A\le_p B$. Minden NP-beli probléma visszavezethető A-ra, így tranzitivitással B-re is. B NP-tagságát az új feladathoz tartozó tanú és ellenőrző igazolja. Ha B-hez polinomiális döntőt találnánk, az NP összes feladata P-be kerülne, ami P=NP-t eredményezne.
 
 </Block>
+
+### SAT, 3-SAT és az első NP-teljes probléma
+
+<Block id="algel-bonyolultsagelmelet-sat-cnf">
+
+A logikai változók és tagadásaik a literálok. Egy klóz literálok VAGY-kapcsolata, egy konjunktív normálformájú (CNF) formula klózok ÉS-kapcsolata. A SAT bemenete egy CNF formula, a kérdés pedig az, hogy van-e olyan igaz–hamis értékadás, amelyben minden klózban legalább egy literál igaz. A 3-SAT-ban minden klóz pontosan három literált tartalmaz. Az NP-tagság tanúja az értékadás, változónként egy bit, az ellenőrzés egyetlen menet a klózokon.
+
+</Block>
+
+$$
+(x\lor y\lor\lnot z)\land(\lnot x\lor z)\land(\lnot y\lor\lnot z)\land(x\lor z)
+$$
+
+<Reveal title="Kielégítő értékadás keresése">
+Ha z hamis, a második klóz hamis x-et, a negyedik igaz x-et követel, ezért z igaz. A harmadik klóz miatt ekkor y hamis, az első klóz pedig csak igaz x-szel teljesül. Az x=igaz, y=hamis, z=igaz az egyetlen kielégítő értékadás, a tanú az 101 bitsorozat.
+</Reveal>
+
+<Callout kind="theorem" title="Cook–Levin-tétel">
+
+A SAT NP-teljes.
+
+</Callout>
+
+<Block id="algel-bonyolultsagelmelet-sat-cook-levin">
+
+Ez volt az első NP-teljességi bizonyítás, ezért nem redukcióból indul. Tetszőleges NP-beli probléma ellenőrzőjének futását egy adott bemeneten polinomiális méretű CNF formulába kódolja, amely pontosan akkor kielégíthető, ha van elfogadott tanú. Minden további NP-teljességi bizonyítás már redukcióval és tranzitivitással dolgozik. A 3-SAT-hoz a hosszú klózokat új változóval daraboljuk: $(a\lor b\lor c\lor d)$ helyére $(a\lor b\lor u)\land(\lnot u\lor c\lor d)$ kerül, és a két alak kielégíthetősége megegyezik. A háromszínezhetőség NP-nehézsége 3-SAT-ból következik változónként és klózonként egy-egy kis részgráffal. A jegyzet ezt a láncot, SAT → 3-SAT → 3SZÍN, bizonyítás nélkül elfogadja, és a 3SZÍN-ből halad tovább. Két literálos klózokkal a 2-SAT P-beli, ahogy a kétszínezhetőség is.
+
+</Block>
+
+| Nevezetes NP-teljes probléma | Honnan jön a nehézsége a jegyzetben? |
+| --- | --- |
+| SAT | Cook–Levin-tétel |
+| 3-SAT | SAT, a klózok darabolásával |
+| 3SZÍN, k színnel színezhetőség | 3-SAT, ismert tétel. A 4SZÍN egy új csúccsal 3SZÍN-ből |
+| Független halmaz, klikk | 3SZÍN, illetve a komplementer gráf |
+| Hamilton-kör és Hamilton-út | Ismert tétel |
+| Részgráfizomorfizmus, utazóügynök döntési változata | Hamilton-kör |
+| 3DH, X3C | Ismert tétel, illetve 3DH |
+| Részhalmazösszeg, partíció | Ismert tétel |
+| 0/1 hátizsák, ládapakolás | Részhalmazösszeg, illetve partíció |
+| Egészértékű programozás | Független halmaz |
+
+<SourceLink id="algel-source-030">friedl: Bonyolultságelmélet. Cook és Levin eredménye és a 3SZÍN mint kiindulópont.</SourceLink>
+
+<SourceLink id="algel-source-028">BME, NP-teljes problémák, 2025. A SAT és a nevezetes NP-teljes problémák.</SourceLink>
+
+### Redukció P-beli és NP-teljes problémák között
+
+<Block id="algel-bonyolultsagelmelet-p-redukcio-konstrukcio">
+
+Egy B probléma nemtriviális, ha van IGEN- és NEM-példánya is. Rögzítsünk egy $y_1$ IGEN- és egy $y_0$ NEM-példányt. Ha A P-beli, az f átalakítás lefuttatja A polinomiális döntőjét x-en, és IGEN esetén $y_1$-et, NEM esetén $y_0$-t írja ki. Ez polinom idejű, és $x\in A\Leftrightarrow f(x)\in B$. Így minden P-beli probléma Karp-redukálható bármely nemtriviális problémára, B-ről pedig semmit nem kellett tudni. Triviális célra, amelynek minden példánya NEM, egy IGEN-példánnyal rendelkező A nem redukálható, mert az IGEN-példányt nincs hova képezni.
+
+</Block>
+
+<Block id="algel-bonyolultsagelmelet-p-redukcio-kovetkezmenyek">
+
+Egy NP-teljes probléma mindig nemtriviális, ezért a P-beli problémák feltétel nélkül redukálhatók rá. P≠NP mellett fordítva nincs redukció: ha egy NP-teljes probléma P-belire redukálódna, P-be kerülne, és vele az egész NP. Két NP-teljes probléma kölcsönösen redukálható egymásra, mert mindkettő NP-beli és mindkettő NP-nehéz. Ha P=NP lenne, minden nemtriviális P-beli probléma NP-teljes volna, ezért az ilyen besorolási kérdések kimondják a P≠NP feltevést.
+
+</Block>
+
+<ExamExample title="Körkeresés és független halmaz">
+
+Legyen X a kérdés, hogy egy irányított gráf tartalmaz-e irányított kört, Y pedig az, hogy egy irányítatlan gráfban van-e legalább k elemű független halmaz. P≠NP mellett melyik irányban létezik Karp-redukció? A létező irányra adj konkrét f-et.
+
+</ExamExample>
+
+<Reveal title="Megoldás · Körkeresés és független halmaz">
+
+X P-beli, mélységi bejárással visszaélt keresünk. Y NP-teljes. X ≺ Y: f lefuttatja a mélységi bejárást, és ha van kör, az egyetlen csúcsból álló gráfot írja ki k=1-gyel, ha nincs, ugyanezt k=2-vel. Az első IGEN-, a második NEM-példány. Y ≺ X nem létezik, mert X döntője ekkor Y-t is P-be vinné, és ebből P=NP következne.
+
+</Reveal>
+
+<ExamExample title="Négy nyíl, három probléma és a 3-SAT">
+
+K: van-e a gráfban legalább k csúcsú kör, ahol k a bemenet része? Ö: pontosan négy összefüggő komponense van-e a gráfnak? T: pontosan három páratlan fokú csúcsa van-e a gráfnak? P≠NP mellett melyik igaz: (a) Ö ≺ 3-SAT, (b) 3-SAT ≺ K, (c) K ≺ Ö, (d) Ö ≺ T?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Négy nyíl, három probléma és a 3-SAT">
+
+(a) Igaz, Ö szélességi bejárással P-beli, a 3-SAT nemtriviális. (b) Igaz, K is NP-teljes, mert k=n-nel a Hamilton-kör speciális esete, és két NP-teljes probléma kölcsönösen redukálható. (c) Hamis, NP-teljes probléma P-belire nem redukálható. (d) Hamis, és ehhez a P≠NP feltevés sem kell. A fokszámok összege páros, ezért a páratlan fokú csúcsok száma mindig páros, T-nek nincs IGEN-példánya. Ö IGEN-példányait nincs hova képezni.
+
+</Reveal>
+
+<SourceLink id="algel-np-redukcio-bme">BME Algoritmuselmélet, NP-teljességi gyakorlat. Redukciók P-beli és NP-teljes problémák között.</SourceLink>
 
 ### Egy NP-teljességi bizonyítás felépítése
 
@@ -559,6 +683,48 @@ A minta lineáris számú gráfelemből áll. A célprobléma tanújának hossza
 </Block>
 
 <SourceLink id="algel-bme-np-grafos">BME Algoritmuselmélet. További nevezetes gráfos NP-teljes döntési problémák.</SourceLink>
+
+### Hamilton-változatok és rokon kérdések
+
+<Block id="algel-bonyolultsagelmelet-hamilton-valtozatok-bevezeto">
+
+Sok vizsgakérdés egy Hamilton-probléma álruhája. Ha a küszöböt a csúcsszámhoz kötve Hamilton-kérdést kapunk, a változat NP-nehéz, és a keresett út, kör vagy fa rövid tanú, tehát NP-teljes. Ha a küszöb a rövid irányba mutat, vagy rögzített konstans, felsorolás vagy bejárás polinomiális döntőt ad.
+
+</Block>
+
+| Probléma | Osztály | Miért? |
+| --- | --- | --- |
+| Van-e legalább k élű út, irányítatlan vagy irányított gráfban, előírt végpontokkal is? | NP-teljes | k=n−1 esetén Hamilton-út. |
+| Van-e s-ből t-be legalább k élű út körmentes irányított gráfban? | P | Topologikus sorrendben $h(v)=\max_{(u,v)}h(u)+1$, összesen $O(n+m)$. |
+| Van-e legalább k, illetve pontosan k csúcsú kör? | NP-teljes | k=n esetén Hamilton-kör. |
+| Van-e legfeljebb k csúcsú kör? | P | Minden csúcsból szélességi bejárás. Egy nem-faél $(u,v)$ legfeljebb $d(u)+d(v)+1$ hosszú kört zár, a minimum a legrövidebb kör hossza, $O(n(n+m))$. |
+| Van-e pontosan c csúcsú kör, c rögzített konstans? | P | $O(n^c)$ csúcssorozat, mint a rögzített paraméteres esetekben. |
+| Van-e legfeljebb k levelű feszítőfa? | NP-teljes | k=2 esetén a feszítőfa egy út az összes csúcson, vagyis Hamilton-út. |
+| Van-e legfeljebb K összsúlyú Hamilton-kör? (utazóügynök, döntési) | NP-teljes | Minden él súlya 1 és K=n. Teljes gráfon a nem-élek 2-es súlyt kapnak. |
+| Van-e legalább k összsúlyú kör, pozitív élsúlyokkal? | NP-teljes | Egységsúlyokkal és k=n-nel Hamilton-kör. |
+| Van-e teljes párosítás páros gráfban (2DH)? | P | Magyar módszer, javítóutak. A hármas változat, a 3DH NP-teljes. |
+| Megoldható-e egy lineáris program valós változókkal? | P | Ismert polinomiális algoritmus létezik. Egész változókkal NP-teljes. |
+| Izomorf-e két gráf? | NP | Tanú a bijekció. Sem NP-teljessége, sem polinomiális algoritmusa nem ismert. |
+
+<Block id="algel-bonyolultsagelmelet-hamilton-valtozatok-minta">
+
+A feladat neve kevés a besoroláshoz, a korlát tárgya dönt. A legfeljebb K súlyú feszítőfa Kruskallal P-beli, a legfeljebb k levelű feszítőfa NP-teljes. A legfeljebb k csúcsú kör P-beli, a legalább k csúcsú NP-teljes. A leghosszabb út általános gráfban NP-teljes, körmentes irányított gráfban polinomiális, mert ott a topologikus sorrend kizárja, hogy egy csúcsot kétszer érintsünk.
+
+</Block>
+
+<ExamExample title="Négy út- és körkérdés besorolása">
+
+Egy irányítatlan G gráfra és k pozitív egészre döntsd el P≠NP mellett, melyik P-beli és melyik NP-teljes. (a) Van-e G-ben legfeljebb k élű kör? (b) G élei pozitív egész súlyúak. Van-e legalább k összsúlyú út? (c) Van-e G-ben pontosan 9 csúcsú kör? (d) Körmentes irányított gráfban van-e legalább k élű irányított út?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Négy út- és körkérdés besorolása">
+
+(a) P-beli, a legrövidebb kör minden csúcsból indított szélességi bejárással megkapható. (b) NP-teljes. A tanú az út, egységsúlyokkal és k=n−1-gyel pedig a Hamilton-út speciális esete. (c) P-beli, legfeljebb $n^9$ csúcssorozatot kell ellenőrizni. (d) P-beli, a leghosszabb út topologikus sorrendben dinamikus programozással számolható.
+
+</Reveal>
+
+<SourceLink id="algel-bme-np-grafos">BME Algoritmuselmélet. Út-, kör- és feszítőfa-változatok besorolása.</SourceLink>
 
 ### BSz2-előismeretek
 
@@ -818,6 +984,12 @@ Másik eset, hogy egy körnek legfeljebb két csúcsot szabad kihagynia. Ez a ko
 
 ## Elágazás és korlátozás. Maximális független ponthalmaz
 
+<Callout kind="tip" title="Tematikai megjegyzés">
+
+A régebbi ZV-tematikában szerepel, a 2026-os közös tematika már nem sorolja fel — érdemes átfutni.
+
+</Callout>
+
 
 ### Mit tárol egy keresési állapot?
 
@@ -908,6 +1080,12 @@ Nagy fokú, $d$ szomszédú csúcsnál a kizárás egy jelöltet vesz el, a befo
 - <LessonLink id="bsz2-algel-redukcio">Döntési feladat, tanú és a redukció iránya</LessonLink>
 
 ## Közelítő algoritmusok. Független élek, ládapakolás és utazóügynök
+
+<Callout kind="tip" title="Tematikai megjegyzés">
+
+A régebbi ZV-tematikában szerepel, a 2026-os közös tematika már nem sorolja fel — érdemes átfutni.
+
+</Callout>
 
 
 ### Melyik irányban ad garanciát a közelítés?
