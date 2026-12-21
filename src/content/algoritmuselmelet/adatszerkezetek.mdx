@@ -429,12 +429,6 @@ Egy szinten állandó számú gyerekkel dolgozunk. A keresés és a felfelé jav
 
 ## B-fa. Keresés, beszúrás és lapelérések
 
-<Callout kind="tip" title="Tematikai megjegyzés">
-
-A régebbi ZV-tematikában szerepel, a 2026-os közös tematika már nem sorolja fel — érdemes átfutni.
-
-</Callout>
-
 ### Az elválasztó kulcs az útirányt jelöli
 
 A kari előadás változatában a rekordok a leveleken találhatók. A belső lap elválasztó kulcsai a gyermekekhez tartozó tartományokat határolják. A levelek azonos mélységben vannak. Egy $m$-edrendű fában legfeljebb $m$ gyermek lehet egy belső csúcs alatt, és a gyökér kivételével legalább $\lceil m/2\rceil$. A többgyermekes lapokkal kevés szintet kell végigolvasni. <SourceLink id="algel-bfa-bme">BME előadás: B-fák</SourceLink>
@@ -774,6 +768,24 @@ Egy $M=13$ méretű, kezdetben üres táblába $h(x)=x\bmod13$ és lineáris pr�
 <Reveal title="Megoldás">
 
 A 41 kezdőcíme $41\bmod13=2$, de a 6-os cellán áll. Beszúráskor tehát a 2, 3, 4 és 5 cellák foglaltak voltak. A 2, 3 és 5 ma is foglalt, a 4 üres, így a törölt elem a 4-es cellában volt. A 28 kezdőcíme 2, a 3-ason áll, ez a 2-es foglaltságát igazolja. A többi kulcs a saját címén áll, a többi üres cellát (0, 1, 7, 8, 10, 12) egyik próbasor sem érinti. A törölt kulcs például a 17 lehetett: $17\bmod13=4$.
+
+</Reveal>
+
+<Block id="algel-adatszerkezetek-hash-vizsga-sorrend">
+
+**Beszúrási sorrend törlés nélkül.** Ugyanebből a megfigyelésből a sorrendre is következtethetünk. Ha a $p$ cellán álló kulcs kezdőcíme $h\ne p$, akkor a próbairány szerint $h$ és $p$ között álló cellák kulcsai előtte kerültek be. **Első** ezért csak olyan kulcs lehet, amely a saját kezdőcímén áll. **Utolsó** csak olyan kulcs lehet, amelynek a cellája egyetlen másik kulcs próbasorának sem belső eleme, vagyis senki nem lépett át rajta. Ekkor a kulcs elhagyása után a többi kulcs helye továbbra is magyarázható. Lefelé lépő próbánál ugyanígy, csak a $h,h-1,\dots$ sorrendben kell nézni a cellákat.
+
+</Block>
+
+<ExamExample title="Ki lehetett az első és az utolsó?">
+
+Egy 10 méretű táblába $h(x)=x\bmod10$ és felfelé lépő lineáris próba mellett hét kulcsot szúrtunk be, törlés nem volt. Az eredmény: $A[1]=21$, $A[2]=31$, $A[3]=12$, $A[4]=41$, $A[6]=56$, $A[7]=16$, $A[8]=27$, a 0, 5 és 9 cella üres. Mely kulcsok lehettek az elsők, és melyek az utolsók?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A próbasorok: a 31 az 1-esen, a 12 a 2-esen, a 41 az 1-es, 2-es és 3-as cellán lépett át, a 16 a 6-oson, a 27 a 7-esen. A saját címén a 21 és az 56 áll, ezek lehettek az elsők. Mindkettő valóban lehet első, mert az 1–4 és a 6–8 cellák blokkja egymástól függetlenül töltődik. Utolsó csak a 41 és a 27 lehetett, mert a 4-es és a 8-as cellán senki nem lépett át. Például a 12 nem lehetett utolsó: a 41 beszúrásakor a 3-as cellának már foglaltnak kellett lennie.
 
 </Reveal>
 

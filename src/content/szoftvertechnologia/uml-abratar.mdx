@@ -65,7 +65,7 @@ Egy ismeretlen ábrát érdemes mindig ugyanabban a sorrendben feldolgozni.
 
 ### Tipikus kérdések egy ábráról
 
-Az ábrás feladatok néhány visszatérő típusba sorolhatók. Szövegből kell kiegészíteni egy félkész diagramot nevekkel, kapcsolatokkal és multiplicitásokkal. Egy osztálydiagramhoz kell olyan példánymodellt adni, amely megfelel a diagramnak, de megsért egy új követelményt. Egy állapotgépen vagy aktivitáson adott bemenetsorra kell végigkövetni a lefutást. Egy szekvenciadiagramot kell kommunikációs diagrammá alakítani, vagy fordítva. Az összetett feladatokban több diagram ugyanazt a modellt mutatja, ezért a nevek és típusok egyezését is ellenőrizni kell.
+Az ábrás feladatok néhány visszatérő típusba sorolhatók. Szövegből kell kiegészíteni egy félkész diagramot nevekkel, kapcsolatokkal és multiplicitásokkal. Egy osztálydiagramhoz kell olyan példánymodellt adni, amely megfelel a diagramnak, de megsért egy új követelményt. Egy állapotgépen vagy aktivitáson adott bemenetsorra kell végigkövetni a lefutást. Egy szekvenciadiagramot kell kommunikációs diagrammá alakítani, vagy fordítva. Az összetett feladatokban több diagram ugyanazt a modellt mutatja, ezért a nevek és típusok egyezését is ellenőrizni kell. Osztálydiagramnál gyakori az „…, ezért …” szerkezetű állítás is, amelyet tagmondatonként kell értékelni; ennek szabályai az általánosításról szóló rész végén vannak.
 
 ## Vonalak és nyílhegyek egy táblázatban
 
@@ -458,6 +458,57 @@ A komponensdiagramon a sima függőség jelzi, hogy egy komponens a másikra ép
 - Realizáció folytonos vonallal, vagy általánosítás szaggatottal.
 - Asszociáció behúzása az absztrakt ősosztályhoz, amikor az alosztályokra eltérő multiplicitás vonatkozik. Ilyenkor az asszociáció az alosztályokhoz kerül.
 
+### Következtetés az ábráról: a tagmondat-kulcs
+
+Egy gyakori feladattípusban az osztálydiagram mellé „P, ezért Q” szerkezetű állítás tartozik, és a választ egy ötbetűs kulcsból kell kiválasztani:
+
+| Betű | Jelentés | Jel |
+| --- | --- | --- |
+| A | csak az első tagmondat igaz | (+ −) |
+| B | csak a második tagmondat igaz | (− +) |
+| C | mindkét tagmondat igaz, de a következtetés hamis | (+ + −) |
+| D | mindkét tagmondat igaz, és a következtetés is helyes | (+ + +) |
+| E | egyik tagmondat sem igaz | (− −) |
+
+A módszer: előbb a két tagmondatot külön-külön, csak az ábra alapján értékeld, és csak ha mindkettő igaz, vizsgáld meg, hogy az első valóban indokolja-e a másodikat. A C és a D között ez az egyetlen különbség: két igaz állítás között nem feltétlenül van ok-okozati kapcsolat. A tagmondatok értékelésénél ezek a szabályok döntenek a leggyakrabban:
+
+- **Az általánosítás nem asszociáció.** Nincs navigálhatósága és multiplicitása, az üres háromszög nem navigálhatósági nyíl. Ha egy tagmondat általánosítást asszociációnak nevez, vagy irányt tulajdonít neki, hamis.
+- **Az asszociációk is öröklődnek.** A leszármazott példánya az ős példánya is, ezért részt vehet az ős minden asszociációjában, ugyanazzal a multiplicitással. Ha az asszociáció csak egy leszármazotthoz kötődik, az ős közvetlen példányára nem vonatkozik, de az „ős vagy valamelyik leszármazottja” megfogalmazásra igen.
+- **A multiplicitást egy rögzített példányból olvasd.** „Egy W-hez hány V tartozik?” – erre a V végén álló szám felel.
+- **Láthatóság öröklésnél.** A védett (`#`) tagot az osztály és a leszármazottai érik el, az ős nem éri el a leszármazott védett tagját. A privát (`-`) tagot a leszármazott sem éri el. Az aláhúzás (statikus) a láthatóságon nem változtat.
+- **„A ismeri B-t”** akkor, ha A-ból B felé navigálható asszociáció (saját vagy örökölt) vagy A-ból B-re mutató függőség van. Ha csak B ismeri A-t, vagy A csak B egyik ősét ismeri, akkor A nem ismeri a B osztályt.
+- **Paraméter és helyettesíthetőség.** Egy `m(x : X)` műveletnek X bármely leszármazottjának példánya átadható; ehhez a művelet osztályának nem kell ismernie a leszármazottat.
+
+<ExamExample title="Öt állítás egy osztálydiagramról">
+
+Az osztálydiagram vonalai szövegesen:
+
+1. `L` és `K` között folytonos vonal, a `K` végén üres háromszög.
+2. `N` és `M` között folytonos vonal, az `M` végén üres háromszög.
+3. `K` és `M` között folytonos vonal, a `K` végén `1`, az `M` végén `2..*` és nyitott nyílhegy.
+4. `P` és `L` között folytonos vonal, a `P` végén teli rombusz és `1`, az `L` végén `0..3`.
+5. Az `N` osztály attribútuma `# kód : Integer`, aláhúzva; az `M` osztály művelete `+ frissít()`.
+
+Értékeld a kulccsal az alábbi állításokat!
+
+1. Az L és a K közötti vonal asszociáció, ezért egy L példány kapcsolatban állhat M példányokkal.
+2. Egy K példányhoz legalább két M tartozik, ezért egy L példányhoz is legalább két M tartozik.
+3. Az N kód attribútuma statikus és nem privát, ezért az M frissít() művelete közvetlenül módosíthatja.
+4. Egy L példány pontosan egy P példány része, ezért egy L példányhoz legalább két M tartozik.
+5. N az M általánosítása, ezért az M példányai öröklik az N kód attribútumát.
+
+<Reveal title="Megoldás">
+
+1. **B.** Az L–K vonal általánosítás (L egy K), nem asszociáció. A második tagmondat igaz: L a K–M asszociációt örökli.
+2. **D.** Egy K-hoz az M végén álló `2..*` szerint legalább két M tartozik, és mivel minden L egyben K, ez L-re is áll: a következtetés helyes.
+3. **A.** A `#` védett, az aláhúzás statikus, tehát nem privát. M azonban N őse, az ős pedig nem éri el a leszármazott védett tagját.
+4. **C.** Mindkét tagmondat igaz (a kompozit végén `1` áll, illetve L örökli a `2..*` multiplicitású asszociációt), de a második nem a kompozícióból következik, hanem az öröklésből.
+5. **E.** Fordítva van: N az M specializációja, az M az általános. Az öröklés az őstől a leszármazott felé halad, ezért M nem kapja meg N tagjait.
+
+</Reveal>
+
+</ExamExample>
+
 ## Szekvenciadiagram
 
 A szekvenciadiagram (sequence diagram) egy forgatókönyvet mutat be: szereplők közötti üzenetek időrendjét. Az idő fentről lefelé telik, a szereplők vízszintesen egymás mellett állnak. Az üzenetek közötti függőleges távolság nem arányos az eltelt idővel. A diagramot keret veszi körül, a fülben `sd` és az interakció neve áll.
@@ -541,7 +592,7 @@ A jegyek beolvasása `loop(1,*)`, mert legalább egyszer, felülről korlát né
 
 ## Kommunikációs diagram
 
-A kommunikációs diagram (communication diagram) ugyanazt az interakciót mutatja, mint a szekvenciadiagram, de nem az időrendet helyezi előtérbe, hanem azt, hogy a szereplők között milyen kapcsolatok mentén haladnak az üzenetek. Egy konkrét, többnyire szinkron hívásokból álló lefutás bemutatására alkalmas.
+A kommunikációs diagram (communication diagram, az UML 1.x-ben kollaborációs diagram) ugyanazt az interakciót mutatja, mint a szekvenciadiagram, de nem az időrendet helyezi előtérbe, hanem azt, hogy a szereplők között milyen kapcsolatok mentén haladnak az üzenetek. Egy konkrét, többnyire szinkron hívásokból álló lefutás bemutatására alkalmas.
 
 ### Objektumok, linkek és üzenetek
 
@@ -852,6 +903,7 @@ Aktivitásdiagram:
 - A modell az elemek összessége, a diagram ennek egy nézete; ami a diagramon nem szerepel, arról a diagram nem állít semmit.
 - A szaggatott vonal gyenge kapcsolat (függőség, realizáció, «include», «extend», válasz); az üres háromszög a szülőre vagy az interfészre, a rombusz az egészre mutat.
 - A multiplicitás a másik végen álló osztály egy példányára vonatkozik: az „egy A-hoz hány B” szám a B oldalán áll.
+- „P, ezért Q” állításnál előbb a két tagmondatot külön kell értékelni, és csak két igaz tagmondatnál a következtetést; az általánosítás nem asszociáció, de a leszármazott örökli az ős asszociációit.
 - Az «include» az alapesetből mutat a mindig végrehajtott esetre, az «extend» a feltételes kiterjesztő esetből az alapesetre.
 - A szekvenciadiagram részleges sorrendet ad; a kommunikációs diagram ugyanezt hierarchikus sorszámokkal fejezi ki.
 - Állapotváltáskor az exit belülről kifelé, utána az effekt, végül az entry kívülről befelé fut; az aktivitásban a döntés egy, a fork minden kimenetre ad tokent, a join mindre vár.

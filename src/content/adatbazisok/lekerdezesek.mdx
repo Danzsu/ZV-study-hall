@@ -329,7 +329,7 @@ A tankönyv szerint a lekérdezésfeldolgozás három lépése az **elemzés (sz
 
 A relációs rendszerben az optimalizálás a programozó közreműködése nélkül megvalósítható, mert a deklaratív lekérdezéshez algebrai eszközökkel több, eredményében ekvivalens alak található. A tankönyv példája a `SELECT DISTINCT egyenleg FROM számla WHERE egyenleg < 2500;` lekérdezés, amelynek két ekvivalens alakja $\pi_{\text{egyenleg}}(\sigma_{\text{egyenleg}\lt 2500}(\text{számla}))$ és $\sigma_{\text{egyenleg}\lt 2500}(\pi_{\text{egyenleg}}(\text{számla}))$. Az első előbb szelektál, aztán vetít, a második fordítva.
 
-A relációs algebrai műveletek sorozata a **relációs algebrai fa**: leveleiben a relációk, belső csomópontjaiban a műveletek. A **végrehajtási terv** a fa kiegészítve azzal, hogy a műveleteket milyen **sorrendben**, milyen **algoritmussal** (és milyen fizikai segédstruktúrával) és milyen **munkafolyamatba szervezve** (materializáció vagy pipelining) hajtjuk végre. A katalógus statisztikái a terv kiválasztásához kellenek, de nem részei a tervnek.
+A relációs algebrai műveletek sorozata a **relációs algebrai fa**: leveleiben a relációk, belső csomópontjaiban a műveletek. A **végrehajtási terv** a fa kiegészítve azzal, hogy a műveleteket milyen **sorrendben**, milyen **algoritmussal** (és milyen fizikai segédstruktúrával) és milyen **munkafolyamatba szervezve** (materializáció vagy pipelining) hajtjuk végre. A katalógus statisztikái a terv kiválasztásához kellenek, de nem részei a tervnek. Egy relációs algebrai kifejezésben tehát csak műveletek szerepelnek: hogy egy illesztést nested loop, block nested loop, merge join vagy hash join hajt végre, az csak a végrehajtási tervben dől el. Ha a kérdés az, milyen illesztési algoritmus van egy relációalgebrai kifejezésben, a válasz: semmilyen.
 
 </Block>
 
@@ -971,7 +971,7 @@ T₁ abortja után teendő: (1) a T₁ által B-n tartott zárat a DBMS-nek kell
 
 <Block id="adatbazisok-tranzakciok-szigoru-2pl">
 
-Egy tranzakció a **szigorú kétfázisú protokollt** követi, ha kétfázisú, továbbá (1) nem ír az adatbázisba, amíg a készpontját el nem érte, és (2) a zárait csak az adatbázisba írás után engedi el. A sorrend tehát: **COMMIT, adatbázisba írás, zárak elengedése**. Az 1. szabály miatt abortnál nem kell az adatbázist helyreállítani, a 2. miatt nem lehet piszkos adatot olvasni. **Tétel:** a szigorú 2PL-t követő tranzakciókból álló legális ütemezések sorosíthatók és lavinamentesek. A rendszerhibák ellen ez nem véd, ahhoz naplózás kell.
+Egy tranzakció a **szigorú kétfázisú protokollt** követi, ha kétfázisú, továbbá (1) nem ír az adatbázisba, amíg a készpontját el nem érte, és (2) a zárait csak az adatbázisba írás után engedi el. A sorrend tehát: **COMMIT, adatbázisba írás, zárak elengedése**. Az 1. szabály miatt abortnál nem kell az adatbázist helyreállítani, a 2. miatt nem lehet piszkos adatot olvasni. **Tétel:** a szigorú 2PL-t követő tranzakciókból álló legális ütemezések sorosíthatók és lavinamentesek. A rendszerhibák ellen ez nem véd, ahhoz naplózás kell. Vizsgán gyakori csapda az az állítás, hogy a zárak a commit után már elengedhetők: ez hamis, mert a commit és a zárelengedés között még az adatbázisba írásnak is meg kell történnie.
 
 </Block>
 
@@ -1184,7 +1184,7 @@ A készpont előtti felhasználói megszakításkor a munkaterület eldobható. 
 
 <Block id="adatbazisok-tranzakciok-bekezdes-21">
 
-Az **időbélyeg** minden tranzakcióhoz egyedien rendelt érték, amely arányos a kezdőidejével: t(T). Az időbélyeges ütemező csak olyan műveletet enged, amelynek hatása a növekvő időbélyegek szerinti soros ütemezésével egyezik, így **a soros ekvivalens a t(T) szerinti sorrend** (2PL-nél a zárpontok szerinti). Ha egy kérés sérti ezt, a tranzakció abortál, ezért a módszer alapvetően agresszív, és akkor praktikus, ha kevés a konfliktus.
+Az **időbélyeg** minden tranzakcióhoz egyedien rendelt érték, amely arányos a kezdőidejével: t(T). Az időbélyeges ütemező csak olyan műveletet enged, amelynek hatása a növekvő időbélyegek szerinti soros ütemezésével egyezik, így **a t(T) szerinti sorrend egy soros ekvivalens** (2PL-nél a zárpontok szerinti). Ha egy kérés sérti ezt, a tranzakció abortál, ezért a módszer alapvetően agresszív, és akkor praktikus, ha kevés a konfliktus.
 
 Az R/W modellben **R(A)** az A-t eddig olvasó, **W(A)** az A-t eddig író tranzakciók legnagyobb időbélyege.
 
@@ -1202,6 +1202,12 @@ Röviden: **olvasás, ha t(T) ≥ W(A); írás, ha t(T) ≥ R(A) és t(T) ≥ W(
 **Kitekintés.** A Thomas-féle írási szabály a (6) esetben abort helyett eldobja az elavult írást. A tankönyvben ez csak feladatként szerepel.
 
 </Block>
+
+<Callout kind="exam" title="Vizsgán: hány soros ekvivalense lehet egy ütemezésnek?">
+
+Az időbélyeges ütemező által átengedett ütemezésnek a t(T) szerinti sorrend **egy** soros ekvivalense, de nem feltétlenül az egyetlen: a soros ekvivalensek továbbra is a sorosítási gráf topologikus rendezései, és a közös adatot nem érintő tranzakciók bármilyen sorrendben állhatnak. Az sem igaz, hogy minden ütemezésnek van soros ekvivalense. Egy körös sorosítási gráfú ütemezés nem sorosítható, az időbélyeges ütemező az ilyet aborttal akadályozza meg. Ha egy állítás tetszőleges ütemezésről mondja, hogy „mindig van soros ekvivalense”, hamis, a vizsgakulcsok is így olvassák. Szigorú időbélyeges protokollhoz zár is kell (lásd lent).
+
+</Callout>
 
 <Block id="adatbazisok-tranzakciok-bekezdes-22">
 
@@ -1317,6 +1323,22 @@ Hány soros ekvivalense van az alábbi ütemezésnek, ha a LOCK–UNLOCK párok 
 <Reveal title="Megoldás">
 
 Egyszerű tranzakciómodell, élt a felszabadítás utáni első zárolás ad. A-n T₁ → T₂, B-n T₃ → T₁, C-n T₂ → T₃. A gráf T₁ → T₂ → T₃ → T₁ kör, ezért az ütemezés nem sorosítható, **0** soros ekvivalense van. A fenti laborban ez a „Vizsgakérdés” ütemezés.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Hány soros ekvivalens van időbélyegek mellett?">
+
+t(T₁) = 10, t(T₂) = 20, t(T₃) = 30, kezdetben minden R és W időbélyeg 0. Az ütemezés: T₁ WRITE A, T₃ WRITE B, T₂ WRITE A. Átengedi-e az időbélyeges ütemező, és hány soros ekvivalense van?
+
+<Reveal title="Megoldás">
+
+1. T₁ írhat, mert $10\ge R(A)=0$ és $10\ge W(A)=0$, utána $W(A)=10$.
+2. T₃ ugyanígy írja B-t, $W(B)=30$.
+3. T₂ írhat, mert $20\ge R(A)=0$ és $20\ge W(A)=10$, utána $W(A)=20$. Abort nincs, az ütemezés lefut.
+
+Közös adatot csak T₁ és T₂ használ (A), ezért a sorosítási gráf egyetlen éle T₁ → T₂. T₃ bárhová kerülhet: T₁T₂T₃, T₁T₃T₂ és T₃T₁T₂, összesen **3** soros ekvivalens. Az időbélyegek szerinti T₁, T₂, T₃ ezek egyike.
 
 </Reveal>
 

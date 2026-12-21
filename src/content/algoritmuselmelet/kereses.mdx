@@ -288,6 +288,26 @@ Hat kulcs-összehasonlítást és öt cserét végeztünk. Egy csere két tömb�
 
 </Reveal>
 
+<Block id="algel-bubble-sort-majdnem-rendezett">
+
+Majdnem rendezett tömbön a két irány nem szimmetrikus. Egy túl nagy elem egyetlen menetben akárhány helyet lép jobbra, mert amíg nagyobb a jobb szomszédjánál, minden összehasonlítás vele cserél. Egy túl kicsi elem viszont menetenként csak egy helyet lép balra. Ha egy rendezett tömb egyetlen elemét megnöveljük, a korai leállású buborékrendezés két menet után kész, ez $O(n)$. Ha a középső elemet minden másnál kisebbre csökkentjük, körülbelül $n/2$ menet kell, ez $\Theta(n^2)$ összehasonlítás. Leállási feltétel nélkül a buborékrendezés mindig $\Theta(n^2)$.
+
+A beszúrásos rendezés beszúró lépése egy elemet csak balra, a már rendezett előtagba tud mozgatni. Egy megnövelt elemnek jobbra kellene kerülnie, ezt egyetlen beszúró lépés nem végzi el. A teljes beszúrásos rendezés ettől még mindkét esetben $O(n)$ marad, mert az inverziók száma legfeljebb $n-1$.
+
+</Block>
+
+<ExamExample title="Egy elem elrontja a rendezett tömböt">
+
+Az $(1,2,\dots,9)$ tömb középső elemét, az 5-öt, egyszer 20-ra, egyszer 0-ra cseréljük. Hány menetet és hány összehasonlítást végez a korai leállású buborékrendezés a két esetben?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A 20 már az első menetben a tömb végére kerül, a második menet csere nélkül fut. Ez 2 menet, $8+7=15$ összehasonlítás. A 0 menetenként egy helyet lép balra, ezért négy cserés menet kell, és az ötödik menet igazolja a rendezettséget. Ez 5 menet, $8+7+6+5+4=30$ összehasonlítás. Kilenc helyett $2m+1$ elemre a második eset $m+1$ menet, ez $\Theta(n^2)$.
+
+</Reveal>
+
 <SourceLink id="algel-bubble-infoc">BME InfoC, a break utasítás példája. Háttér a csere nélküli menet utáni leálláshoz. A 4, 2, 2, 1 tömb és a műveletszámlálás saját példa.</SourceLink>
 
 ## Beszúrásos rendezés
@@ -440,6 +460,24 @@ Egy rekurziós szinten a szakaszok diszjunktak, így összes hosszuk legfeljebb 
 A tömbös változat használhat egyetlen újrahasznosított, $\Theta(n)$ méretű segédpuffert és $O(\log n)$ mélységű hívási vermet. Az összes segédtár ennél a megvalósításnál $\Theta(n)$.
 
 </Block>
+
+<Block id="algel-kereses-osszefesules-korlat">
+
+Két rendezett, $k$ és $\ell$ hosszú lista összefésülése legfeljebb $k+\ell-1$ összehasonlítást igényel. Minden összehasonlítás pontosan egy elemet ír a kimenetbe, és amikor az egyik lista elfogy, a maradék összehasonlítás nélkül megy át. Legalább egy elem így mindig összehasonlítás nélkül kerül ki. A legjobb eset $\min(k,\ell)$: ha a rövidebb lista minden eleme kisebb a hosszabb lista első eleménél, a rövidebb lista az első $\min(k,\ell)$ összehasonlítás után elfogy.
+
+</Block>
+
+<ExamExample title="Négy és három elem összefésülése">
+
+Hány összehasonlítást végez az összefésülés a $(2,5,8,11)$ és a $(3,6,9)$ listán? Adj meg egy négy- és egy háromelemű rendezett listát, amelyek összefésülése a lehető legkevesebb összehasonlítással jár.
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A kimenet $2,3,5,6,8,9$ sorrendben hat összehasonlítással jön létre, a 11 összehasonlítás nélkül kerül a végére. Ez a $4+3-1=6$ felső korlát. A minimum $\min(4,3)=3$, például a $(7,8,9,10)$ és az $(1,2,3)$ listán: három összehasonlítás után a rövidebb lista elfogy, a többi négy elem átmásolódik.
+
+</Reveal>
 
 ### Oszd meg és uralkodj
 

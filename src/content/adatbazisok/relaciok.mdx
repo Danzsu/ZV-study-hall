@@ -276,6 +276,8 @@ T1(A, B) és T2(B, C), egyik táblában sincs NULL. `SELECT T1.A AS R1, T1.B AS 
 
 A (d): a bal külső illesztés a bal oldal minden sorát megőrzi. A pár nélküli T1-sorokban R3 és R4 NULL, ezért (b) és (c) nem biztos. A pár nélküli T2-sorok kimaradnak, így (a) sem.
 
+Rokon kérdés: ha az illesztési attribútum T2-ben kulcs, minden T1-sorhoz legfeljebb egy pár jut. Az eredménynek ezért pontosan annyi sora van, mint T1-nek, és T1 oszlopaira vetítve éppen T1-et adja vissza, sem ismétlődő, sem elveszett sor nélkül.
+
 </Reveal>
 
 </ExamExample>
@@ -299,6 +301,18 @@ P: Ha egy relációs lekérdezőnyelv képes az unió, a különbség, a Descart
 <Reveal title="Megoldás">
 
 P igaz, Q hamis. A relációs teljesség definíció szerint a relációalgebra öt alapműveletének kifejezhetőségét jelenti. Ettől még nem kérdezhető le minden: például aggregálás vagy rekurzív lezárás (tranzitív lezárt) a relációalgebrában nem fejezhető ki.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Melyik halmazművelet nem fejezhető ki? (korábbi vizsgák)">
+
+A halmazalgebra alábbi műveletei közül melyiket nem tudjuk SQL-lekérdezéssel (és relációalgebrával) előállítani: metszet, Descartes-szorzat, komplementer, különbség?
+
+<Reveal title="Megoldás">
+
+A komplementert. Az unió, a különbség és a Descartes-szorzat alapművelet, a metszet ezekből felírható: $r\cap s=r\setminus(r\setminus s)$. SQL-ben rendre UNION, EXCEPT, INTERSECT és CROSS JOIN felel meg nekik. A komplementer az attribútumok értéktartományainak teljes szorzatából hagyná el a reláció sorait. Ez a tartomány általában végtelen vagy nincs tárolva, ezért az eredmény nem véges, tárolt adatokból előálló reláció. Csak egy megadott relációhoz képesti különbség képezhető, például egy, a lehetséges értékeket tartalmazó táblából.
 
 </Reveal>
 
@@ -469,13 +483,25 @@ A C saját kulcsához mindkét tulajdonos kulcsa hozzájön: $7+9+5=21$. Az attr
 
 </ExamExample>
 
-<ExamExample title="Minimális számú relációs séma (próbavizsga)">
+<ExamExample title="Gyenge egyedhalmaz két tulajdonossal, saját attribútum nélkül (korábbi vizsgák)">
 
-A próbavizsga ábrája a gyűjteményben nem maradt meg. A helyes válaszból visszafejtve: két egyedhalmaz, A (két attribútum, egyikük kulcs) és B (két attribútum, egyikük kulcs) között egy több-egy kapcsolat van, A a „több” oldal. Képezzük le minimális számú relációs sémára úgy, hogy a kényszerek megmaradjanak. Hány attribútuma van A és B sémájának, hány további séma jön létre, mennyi az attribútumszámok összege, és hány egyattribútumos (nem idegen) kulcs van?
+Az OKTATÓ(<u>o_id</u>) és a TEREM(<u>t_id</u>) egyedhalmaz egy-egy determináló kapcsolattal birtokolja a FOGADÓÓRA gyenge egyedhalmazt, amelynek nincs saját attribútuma. Melyik egyszerűbb diagram ekvivalens vele: (a) OKTATÓ és TEREM között több-több FOGADÓÓRA kapcsolat, nyíl nélkül; (b) ugyanez a kapcsolat nyíllal a TEREM felé; (c) két külön kapcsolat a két egyedhalmaz között?
 
 <Reveal title="Megoldás">
 
-A több-egy kapcsolatot A sémájába olvasztjuk: A(<u>a1</u>, a2, b1), ahol b1 idegen kulcs, B(<u>b1</u>, b2). Így A-nak 3, B-nek 2 attribútuma van, további séma nem kell (0), az összeg 5, és 2 egyattribútumos kulcs van (a1 és b1 a saját sémájában). Ez a próbavizsga helyes válasza: I–3, II–2, III–0, IV–5, V–2.
+Az (a). Az ekvivalenciát a relációs leképezések összevetésével döntsd el. A gyenge egyedhalmaz sémája a saját (itt üres) attribútumai mellé mindkét tulajdonos kulcsát megkapja: FOGADÓÓRA(<u style={{ textDecorationStyle: 'double' }}>o_id</u>, <u style={{ textDecorationStyle: 'double' }}>t_id</u>), kulcsa a két idegen kulcs együtt. A determináló kapcsolatok több-egyek, ezért nem kapnak saját sémát. Pontosan ezt a sémát adja egy OKTATÓ–TEREM több-több kapcsolat is. A (b) nyila miatt az o_id egyedül kulcs lenne, egy oktatónak csak egy terme lehetne. A (c) két kapcsolata két egymástól független párhalmazt tárolna egyetlen fogadóóra-halmaz helyett.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="Minimális számú relációs séma (próbavizsga)">
+
+Az ábrán két egyedhalmaz van: A az aláhúzott a kulccsal és a c attribútummal, B az aláhúzott b kulccsal és a d attribútummal. A köztük levő C kapcsolat nyila B felé mutat, tehát C több-egy, A a „több” oldal. Képezzük le minimális számú relációs sémára úgy, hogy a kényszerek megmaradjanak. Hány attribútuma van A és B sémájának, hány további séma jön létre, mennyi az attribútumszámok összege, és hány egyattribútumos (nem idegen) kulcs van?
+
+<Reveal title="Megoldás">
+
+A több-egy kapcsolatot A sémájába olvasztjuk: A(<u>a</u>, c, b), ahol b idegen kulcs, B(<u>b</u>, d). Így A-nak 3, B-nek 2 attribútuma van, további séma nem kell (0), az összeg 5, és 2 egyattribútumos kulcs van (a és b a saját sémájában). Ez a próbavizsga helyes válasza: I–3, II–2, III–0, IV–5, V–2.
 
 </Reveal>
 
@@ -575,6 +601,8 @@ szállító:
 Hogy a felbontás mindig helyreállítható-e, és mitől jobb az egyik felbontás a másiknál, azt a függések ismerete dönti el.
 
 Az **adatbázis-kényszerek** az adatbázis tartalmát korlátozó szabályok. **Értékfüggő** kényszer például $0<\text{TESTMAGASSÁG}<300$. **Értékfüggetlen** kényszer a tartalmazási függőség (az idegen kulcsok értékei a hivatkozott kulcsértékek részhalmazát adják), a funkcionális függőség és a többértékű függőség.
+
+Az SQL CREATE TABLE utasításában ezek közül nem mindegyik adható meg. A tartalmazási függőséget a FOREIGN KEY, az értékfüggő kényszert a CHECK, az egyediséget a PRIMARY KEY és a UNIQUE fejezi ki. Az utóbbi egy olyan funkcionális függés, amelynek bal oldala kulcs. Egy **általános** funkcionális függést, amelynek bal oldala nem kulcs (például irányítószám → város egy címtáblában), a CREATE TABLE nem tud előírni, mert a CHECK egyetlen sor értékeit vizsgálja, a függés viszont sorpárokra szól. Ilyen függést felbontással lehet kulcsfüggéssé alakítani, vagy triggerrel ellenőrizni.
 
 **Funkcionális függés**: $X,Y\subseteq R$ esetén $X\to Y$, ha bármely, R-re illeszkedő r reláció bármely két $t,t'$ sorára $t[X]=t'[X]$ esetén $t[Y]=t'[Y]$ (ahol $t[Z]=\pi_Z(t)$). Más szóval X értékei meghatározzák Y értékeit. A definíció egy **implikáció**: ha az A állítás „$t[X]=t'[X]$”, a B állítás „$t[Y]=t'[Y]$”, akkor a függés az $A\to B$ ($\neg A\vee B$) teljesülése minden sorpárra. A tankönyv példája: a szállítók relációjában NÉV → CÍM, mert két azonos nevű sorban a cím is azonos.
 
@@ -837,6 +865,18 @@ Az (a). A tankönyv a funkcionális függést a tartalmazási és a többérték
 
 </ExamExample>
 
+<ExamExample title="Mit nem fejez ki a CREATE TABLE? (korábbi vizsgák)">
+
+Melyik kényszerfajta nem adható meg egy SQL CREATE TABLE utasításban: tartalmazási függőség, funkcionális függés (például gyermek → édesanya), értékfüggő kényszer vagy egy attribútum egyedisége?
+
+<Reveal title="Megoldás">
+
+A funkcionális függés. A gyermek → édesanya függés bal oldala nem feltétlenül kulcsa a táblának, ezért nem UNIQUE- vagy PRIMARY KEY-kényszer, a sorpárokra szóló feltételt pedig a CHECK nem fogalmazhatja meg. A másik három rendre FOREIGN KEY, CHECK és UNIQUE (vagy PRIMARY KEY).
+
+</Reveal>
+
+</ExamExample>
+
 <ExamExample title="Állításpárok a normálformákról (kérdésbank)">
 
 Döntsd el mindegyiknél: igaz-e P, igaz-e Q, és ha mindkettő igaz, van-e köztük összefüggés.
@@ -863,11 +903,13 @@ Döntsd el mindegyiknél: igaz-e P, igaz-e Q, és ha mindkettő igaz, van-e köz
 
 <ExamExample title="Elsődleges és másodlagos attribútumok (kérdésbank)">
 
-Egy relációs sémának … Melyik igaz? Első változat: (a) a legmagasabb normálformája 3NF, ha minden attribútuma elsődleges; (b) a legmagasabb normálformája 2NF, ha nincs másodlagos attribútuma; (c) lehet, hogy minden attribútuma másodlagos; (d) a legalacsonyabb normálformája 3NF, ha nincs másodlagos attribútuma. Második változat: (a) lehet, hogy minden attribútuma elsődleges; (b) lehet, hogy minden attribútuma másodlagos; (c) a legmagasabb normálformája 2NF, ha nincs másodlagos attribútum; (d) a legmagasabb normálformája 3NF, ha minden attribútuma elsődleges.
+Egy relációs sémának … Melyik igaz? Első változat: (a) a legmagasabb normálformája 3NF, ha minden attribútuma elsődleges; (b) a legmagasabb normálformája 2NF, ha nincs másodlagos attribútuma; (c) lehet, hogy minden attribútuma másodlagos; (d) a legalacsonyabb normálformája 3NF, ha nincs másodlagos attribútuma. Második változat: (a) lehet, hogy minden attribútuma elsődleges; (b) lehet, hogy minden attribútuma másodlagos; (c) a legmagasabb normálformája 2NF, ha nincs másodlagos attribútum; (d) a legmagasabb normálformája 3NF, ha minden attribútuma elsődleges. Harmadik változat egy 1NF sémára: (a) a lehetséges legalacsonyabb normálformája 1NF, ha nincs másodlagos attribútuma; (b) a lehetséges legmagasabb 1NF, ha van másodlagos attribútuma; (c) a lehetséges legalacsonyabb 3NF, ha van másodlagos attribútuma; (d) a lehetséges legmagasabb 3NF, ha nincs másodlagos attribútuma.
 
 <Reveal title="Megoldás">
 
 Első változat: (d). Ha nincs másodlagos attribútum, minden nemtriviális függés jobb oldala elsődleges, ezért a 3NF 2. definíciója teljesül, a séma legalább 3NF. BCNF is lehet, ezért a „legmagasabb” állítások hamisak. Minden sémának van kulcsa, így nem lehet minden attribútum másodlagos. Második változat: (a), például R(A, B) függések nélkül, ahol az egyetlen kulcs AB.
+
+Harmadik változat: szakmailag egyik sem igaz. Másodlagos attribútum nélkül a séma legalább 3NF, tehát (a) és (d) hamis, másodlagos attribútummal pedig lehet 1NF is és BCNF is, tehát (b) és (c) is hamis. A 2023. januári vizsga kulcsa ennek ellenére az (a)-t fogadta el.
 
 </Reveal>
 
@@ -915,11 +957,23 @@ A → B miatt B, B → C miatt C, AC → D miatt D bekerül. A⁺ = ABCD. A csak
 
 <Block id="adatbazisok-normalformak-egysoros-fuggesek">
 
-Egyetlen rekord esetén bármely két kiválasztott sor azonos, így minden $X\to Y$ teljesül ezen a példányon. **Példa.** Három attribútumnál, ha mindkét oldalon nemüres részhalmaz szerepelhet, hét lehetőség van oldalanként. Ez $7\cdot7=49$ írásmód, a triviális függéseket is beleszámítva. Ha az üres halmaz mindkét oldalon megengedett, $8\cdot8=64$ írásmód. Ha csak az egyetlen attribútumot tartalmazó jobb oldalakat számítjuk, az eredmény ismét eltér. Rögzítsük, melyik értelmezést és a triviális eseteket kéri a feladat.
+Egyetlen rekord esetén bármely két kiválasztott sor azonos, így minden $X\to Y$ teljesül ezen a példányon. **Példa.** Három attribútumnál, ha mindkét oldalon nemüres részhalmaz szerepelhet, hét lehetőség van oldalanként. Ez $7\cdot7=49$ írásmód, a triviális függéseket is beleszámítva. Ha az üres halmaz mindkét oldalon megengedett, $8\cdot8=64$ írásmód. Ha csak az egyetlen attribútumot tartalmazó jobb oldalakat számítjuk, az eredmény ismét eltér. A vizsga az első konvenciót követi: nemüres bal és jobb oldal, a triviális függésekkel együtt. Így $n$ attribútumon egy egysoros példányon $(2^n-1)^2$ függés áll fenn, R(A, B)-n $3\cdot3=9$.
 
 A séma függősége minden megengedett példányra üzleti szabály. Egy pillanatnyilag egysoros mérési táblán az eszköz azonosítója és a mért hőmérséklet kölcsönösen meghatározza egymást a mintában. Ebből nem következik, hogy új mérések után azonos hőmérséklethez csak egy eszköz tartozhat.
 
 </Block>
+
+<ExamExample title="Hány függés áll fenn egy egysoros relációban?">
+
+Az R(A, B, C, D) sémájú relációnak egyetlen sora van. Hány funkcionális függés áll fenn rajta a vizsgakonvenció szerint, és ebből hány triviális?
+
+<Reveal title="Megoldás">
+
+Egyetlen sorban nincs két különböző sor, ezért minden $X\to Y$ teljesül. Nemüres részhalmazból $2^4-1=15$ van, így $15\cdot15=225$ függés áll fenn. Triviális az, amelynél $Y\subseteq X$: egy $k$ elemű bal oldalhoz $2^k-1$ nemüres jobb oldal tartozik, összesen $4\cdot1+6\cdot3+4\cdot7+1\cdot15=65$. Üres halmazt is megengedve $16\cdot16=256$ volna az eredmény, ezért mindig nézd meg, mit számol a feladat.
+
+</Reveal>
+
+</ExamExample>
 
 <ExamExample title="Érdemi és eseti függések halmaza (kérdésbank)">
 

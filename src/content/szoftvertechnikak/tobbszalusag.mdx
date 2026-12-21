@@ -655,6 +655,8 @@ static void Run()
 }
 ```
 
+A jelzőhöz nem kell `volatile`, ha az olvasó szál a ciklusában minden körben belép egy `lock` blokkba: a zár be- és kilépése memóriagát, így a szál a friss értéket látja. Egy `bool` vagy `int` írása önmagában atomi, ezért ha a jelzőt csak egy szál írja, a köré tett `lock` elhagyható. Ha viszont egy szűk ciklus zár nélkül olvassa, a `volatile` nem hagyható el.
+
 A jelzőváltozó nem segít, ha a szál egy másik osztály metódusában blokkolódik (például egy jelzésre vár), és így nem jut el a flag vizsgálatáig. Ilyenkor a második módszer a `Thread.Interrupt`: a célszálban `ThreadInterruptedException` keletkezik, ha `WaitSleepJoin` állapotban van, egyébként a legközelebbi blokkolásakor. A szál a kivételt elkapva rendezetten kiléphet. Egy soha nem blokkoló `while (true)` ciklusból viszont az `Interrupt` nem léptet ki.
 
 ```csharp

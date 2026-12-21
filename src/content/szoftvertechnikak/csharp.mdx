@@ -76,7 +76,7 @@ A csak olvasható tulajdonság írása már fordításkor kiderül. A validáci�
 
 <PropertyAccessLab client:visible />
 
-Gyakori, hogy a tulajdonság csak visszaadja és validáció nélkül beállítja egy tagváltozó értékét. Erre való az **automatikusan implementált tulajdonság** (auto-implemented property): ha a `get` és a `set` után nem adunk meg törzset, a fordító generál hozzá egy kódból nem látható tagváltozót. Kezdőérték is megadható. Az elérési ágak láthatósága külön szigorítható (lazítani nem lehet): a `private set` kívülről csak olvasható, belülről írható tulajdonságot ad. A csak `get` ággal rendelkező automatikus tulajdonság csak a konstruktorban vagy a kezdőértékkel kaphat értéket. Egyetlen kifejezésből álló gettert kifejezéstörzsű (expression-bodied) formában is írhatunk.
+Gyakori, hogy a tulajdonság csak visszaadja és validáció nélkül beállítja egy tagváltozó értékét. Erre való az **automatikusan implementált tulajdonság** (auto-implemented property): ha a `get` és a `set` után nem adunk meg törzset, a fordító generál hozzá egy kódból nem látható tagváltozót. Kezdőérték is megadható. Az elérési ágak láthatósága külön szigorítható (lazítani nem lehet): a `private set` kívülről csak olvasható, belülről írható tulajdonságot ad. A csak `get` ággal rendelkező automatikus tulajdonság csak a konstruktorban vagy a kezdőértékkel kaphat értéket. Egyetlen kifejezésből álló gettert kifejezéstörzsű (expression-bodied) formában is írhatunk. A `readonly` mezőmódosító: a mező csak a deklarációban vagy a konstruktorban kaphat értéket. Osztály tulajdonságára nem írható ki, csak olvasható tulajdonságot a `set` ág elhagyásával kapunk.
 
 ```csharp
 class Person

@@ -166,7 +166,7 @@ A pillanatképnek az élő objektumtól függetlennek kell lennie: értékmásol
 
 ### Kapcsolódó minták
 
-A Command és a Memento együtt adja a visszavonható parancsokat: a parancs a Caretaker, a dokumentum az Originator. A Prototype (klónozás) egyszerűbb alternatíva lehet, ha az objektum állapota publikus vagy könnyen másolható, és nem kell elrejteni.
+A Command és a Memento együtt adja a visszavonható parancsokat: a parancs a Caretaker, a dokumentum az Originator. A Prototype (klónozás) egyszerűbb alternatíva lehet, ha az objektum állapota publikus vagy könnyen másolható, és nem kell elrejteni. Vizsgán zavaró válaszként előfordul a Command Processor és a State is. A Command Processor a parancsobjektumokat futtatja és tárolja, visszavonáshoz gyakran Mementóval kombinálják, de nem a Memento résztvevője. A State állapotonként külön objektumot használ a viselkedés váltására, mentésre és visszaállításra nem való.
 
 <ExamExample title="Állítások a Memento mintáról">
 
@@ -215,7 +215,7 @@ Egy tanszéki levelezőlistán az oktató egyetlen levéllel értesíti a felira
 
 - **Subject**: tárolja a regisztrált Observereket, és interfészt ad a be- és kiregisztrálásukhoz (`Attach`, `Detach`), valamint az értesítésükhöz (`Notify`). A `Notify` végigmegy a listán, és mindegyik elemre meghívja az `Update` műveletet.
 - **Observer**: interfészt definiál azoknak az objektumoknak, amelyek értesülni szeretnének a Subject változásairól (absztrakt `Update` művelet).
-- **ConcreteSubject**: a megfigyelők számára érdekes állapotot tárolja (`GetState`, `SetState`), és az állapota megváltozásakor értesíti a regisztrált megfigyelőket.
+- **ConcreteSubject**: a megfigyelők számára érdekes állapotot tárolja (`GetState`, `SetState`), és az állapota megváltozásakor értesíti a regisztrált megfigyelőket. A megfigyelők listája és a `Notify` a Subject ősben van, a ConcreteSubject csak meghívja az örökölt `Notify`-t. Egyetlen lista van, nem megfigyelőtípusonként külön.
 - **ConcreteObserver**: referenciát tárol a megfigyelt ConcreteSubject objektumra, és olyan saját állapotot tart, amelyet a megfigyelt állapottal konzisztensen kell tartani. Megvalósítja az `Update` műveletet, amelyben lekérdezi a Subject állapotát, és frissíti a sajátját.
 
 A Subject és az Observer között 0..* multiplicitású asszociáció van (observers), a ConcreteObserver pedig a ConcreteSubjectre hivatkozik (subject). A lényeg, hogy a Subject csak az absztrakt Observer interfészt ismeri, a konkrét megfigyelőket nem.

@@ -1637,6 +1637,36 @@ Az optimum A–P–Q–R–B, 14. A mohó szabály A-ból R-be lép (2), onnan Q
 
 <SourceLink id="algel-bsz2-sulyozott-utak">BSZ2, 11. fejezet. Dijkstra algoritmusa több kezdőpontból.</SourceLink>
 
+### Legközelebbi kijelölt csúcs: közös forrás
+
+<Block id="algel-grafalgoritmusok-modellezes-szuperforras">
+
+Néhány csúcs ki van jelölve (posta, kórház, töltőállomás), és minden csúcsra a legközelebbi kijelölt csúcs távolsága kell, az élsúlyok nemnegatívak. Vegyél fel egy új $s^*$ csúcsot, és vezess belőle 0 súlyú élt minden kijelölt csúcsba. Egy $s^*$-ból induló út első éle egy kijelölt csúcsba visz, és onnan a gráf eredeti élein halad, ezért $d(s^*,v)$ éppen a $v$-hez legközelebbi kijelölt csúcs távolsága. Egyetlen Dijkstra-futás elég, szomszédsági mátrixszal $O(n^2)$.
+
+Az „igaz-e, hogy minden csúcstól legfeljebb $k$ távolságra van kijelölt csúcs” kérdésre a válasz akkor igen, ha $\max_v d(s^*,v)\le k$. A BFS itt hibás, mert súlyozott gráfon nem a legrövidebb utat adja. A minden csúcsból indított Dijkstra helyes, de mátrixos tárolással $O(n^3)$. A kijelöltekből egyenként indított futások $j$ kijelölt csúcsnál $j$-szeres költségűek. Irányított gráfban a „$v$-ből a legközelebbi kijelöltbe” kérdéshez a megfordított gráfon kell futtatni.
+
+</Block>
+
+<ExamExample title="Két posta hat városban">
+
+Az irányítatlan úthálózat élei: V1–V2 4, V2–V3 3, V3–V4 6, V4–V5 2, V5–V6 5, V1–V6 9, V3–V5 8. Posta a V2-ben és a V5-ben van. Igaz-e, hogy minden városból legfeljebb 4 km-en belül elérhető egy posta? És 5 km-en belül?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Két posta">
+
+Az új $s^*$ csúcsból 0 súlyú él megy V2-be és V5-be. A Dijkstra-futás eredménye:
+
+| Város | V1 | V2 | V3 | V4 | V5 | V6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| $d(s^*,\cdot)$ | 4 | 0 | 3 | 2 | 0 | 5 |
+
+A maximum 5, a V6-nál. A 4 km-es kérdésre tehát nem, az 5 km-esre igen a válasz. A V6-ból a V5-ös posta van közelebb (5), a V1-en át a V2-es 13 lenne.
+
+</Reveal>
+
+<SourceLink id="algel-bsz2-sulyozott-utak">BSZ2, 11. fejezet. Dijkstra algoritmusa és a legrövidebb utak.</SourceLink>
+
 ### Csúcsszínre szűkített legrövidebb út
 
 <Block id="algel-grafalgoritmusok-modellezes-szinek">
@@ -1684,12 +1714,6 @@ Befejezési nap szerint a sorrend M7, M1, M2, M3, M4, M5, M6. A mohó eljárás 
 <SourceLink id="algel-bsz2-topologia">BME BSZ2-jegyzet, 12. fejezet. Aciklikus irányított gráfok és topologikus sorrend.</SourceLink>
 
 ## Legrövidebb utak Floyd–Warshall-algoritmussal
-
-<Callout kind="tip" title="Tematikai megjegyzés">
-
-A régebbi ZV-tematikában szerepel, a 2026-os közös tematika már nem sorolja fel — érdemes átfutni.
-
-</Callout>
 
 
 ### Melyik köztes csúcs javítja az utat?
