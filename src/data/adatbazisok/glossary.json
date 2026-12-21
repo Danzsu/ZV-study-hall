@@ -362,7 +362,7 @@
  {
   "id": "idobelyeg",
   "term": "Időbélyeg",
-  "definition": "A tranzakcióhoz egyedien rendelt, a kezdőidejével arányos érték, t(T). A soros ekvivalens a növekvő időbélyegek sorrendje.",
+  "definition": "A tranzakcióhoz egyedien rendelt, a kezdőidejével arányos érték, t(T). Az időbélyeges ütemező által átengedett ütemezésnek a növekvő időbélyegek sorrendje egy soros ekvivalense, de nem feltétlenül az egyetlen.",
   "topic": "lekerdezesek",
   "n": "03",
   "topicTitle": "SQL, végrehajtási tervek és tranzakciók",

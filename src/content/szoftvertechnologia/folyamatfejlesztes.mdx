@@ -571,11 +571,22 @@ Egy webes jegykiadó csapat (1) kezeli a jóváhagyott igények változásait é
 
 </ExamExample>
 
+### Tipikus csapdák: kötelező szint és külső szabvány
+
+A CMMI-s állítások egy része abból hamis, hogy a modellnek olyan szerepet tulajdonít, amilyen nincs neki:
+
+- **Nincs ágazatilag kötelező szint.** Semmilyen szakterület (mesterséges intelligencia, orvosi, banki vagy biztonságkritikus szoftver) nem ír elő kötelező CMMI érettségi vagy képességi szintet, és „PPQA-tanúsítás” sincs. A biztonságkritikus ágazatoknak saját szabványaik vannak (például DO-178C a légi, ISO 26262 a közúti járműveknél), ezek a fejlesztési folyamatra és a bizonyítékokra adnak előírást, nem CMMI-szintet. Egy tender vagy megrendelő elvárhat szintet, de ez szerződéses feltétel, nem szakmai szabály.
+- **A szint nem külső tanúsítványokon múlik.** Az érettségi szint attól teljesül, hogy a hozzá tartozó folyamatterületek céljai teljesülnek, és ezt értékelés (SCAMPI) állapítja meg. Az, hogy a tesztelők ISTQB-, a követelménymérnökök IREB-vizsgával rendelkeznek, vagy a cég ISO 9001-tanúsítvánnyal bír, segítheti a célok elérését, de egyik sem feltétele és nem is bizonyítéka egy szintnek.
+- **CL4 és CL5 nincs.** A CMMI-DEV 1.3-ban a képességi szint legfeljebb 3, ezért a „legalább 4-es képességi szint kötelező” típusú állítás eleve hamis.
+- **A tendencia igaz, a szint nem következik belőle.** Ha egyre több folyamat éri el a magasabb képességi szintet, az a szervezet érettebbé válását jelzi; konkrét érettségi szint azonban csak az ekvivalens szakaszolás teljes feltételrendszeréből adódik.
+
 ## Egyéb modellek és szabványok
 
 ### ISO/IEC 15504 (SPICE)
 
 A **SPICE** (Software Process Improvement and Capability dEtermination) eredetileg az ISO/IEC 15504 szabványt kidolgozó projekt neve volt; ma a szabványra is így hivatkozunk. Utódja az ISO/IEC 330xx szabványcsalád. A SPICE **folytonos** modell: nem a szervezetet, hanem egyes folyamatokat értékel. A szervezet maga választja ki, mely folyamatokat értékeli és fejleszti. A folyamatokat egy folyamat-referenciamodell (szoftverre jellemzően az ISO/IEC 12207, autóiparra az Automotive SPICE saját modellje) adja.
+
+Ebből néhány gyakori csapda következik. A SPICE nem az ISO 9001 követelményeihez méri a folyamatokat: a minőségirányítási szabvány más célú, a SPICE a referenciamodell folyamatait értékeli. A szabványok viszonya is fordított, mint amit egy rosszul fogalmazott állítás sugall: a SPICE projekt eredménye az ISO/IEC 15504, az ISO/IEC 12207 önálló életciklus-szabvány, amelyre a SPICE támaszkodik. A SPICE nem ír elő dokumentumformát vagy életciklus-modellt sem, ezért egy RUP-ot vagy agilis módszert követő szervezet is megfelelhet a követelményeinek.
 
 Minden folyamatra hatfokú **képességi skálát** alkalmaz: 0 nem teljes (incomplete), 1 végrehajtott (performed), 2 menedzselt (managed), 3 kialakított (established), 4 előre jelezhető (predictable), 5 optimalizáló (optimizing). A szinteket folyamatattribútumok (például folyamatdefiníció, folyamatmérés) teljesülése alapján, négyfokú skálán (nem, részben, nagyrészt, teljesen teljesül) értékelik. Az értékelés eredménye a kiválasztott folyamatok **képességprofilja**, nem a cég érettségi szintje; ezért egy SPICE-értékelés nem egyenértékű egy CMM- vagy CMMI-értékeléssel, és a CMM nem a SPICE angol változata.
 
@@ -609,7 +620,7 @@ Agilis környezetben is mérünk: sebesség, burndown és burn-up diagram, átfu
 
 ## Kis szervezetek és a folyamatfejlesztés korlátai
 
-A folyamatfejlesztési modelleket eredetileg nagy szervezetekre, hosszú élettartamú, nagy rendszerekre tervezték. Kis szervezetben a teljes CMMI-program aránytalanul drága: a SCAMPI A értékelés, a szervezeti folyamatvagyon kiépítése és a mérési infrastruktúra jelentős költség, a dokumentációs teher pedig elvonja a kevés embert a fejlesztéstől. Kis csapatban az emberek képessége és az informális kommunikáció többet számít, mint a formalizált folyamat. Kis szervezeteknek ezért a könnyűsúlyú megközelítés való: a modellek egy-egy kiválasztott gyakorlatának átvétele (például verziókezelés, kódátvizsgálás, CI), agilis retrospektívek, az ISO/IEC 29110 egyszerűsített profiljai, vagy célzott, folytonos fejlesztés egy-két kritikus folyamaton.
+A folyamatfejlesztési modelleket eredetileg nagy szervezetekre, hosszú élettartamú, nagy rendszerekre tervezték. Kis szervezetben a teljes CMMI-program aránytalanul drága: a SCAMPI A értékelés, a szervezeti folyamatvagyon kiépítése és a mérési infrastruktúra jelentős költség, a dokumentációs teher pedig elvonja a kevés embert a fejlesztéstől. Kis csapatban az emberek képessége és az informális kommunikáció többet számít, mint a formalizált folyamat. Kis szervezeteknek ezért a könnyűsúlyú megközelítés való: a modellek egy-egy kiválasztott gyakorlatának átvétele (például verziókezelés, kódátvizsgálás, CI), agilis retrospektívek, az ISO/IEC 29110 egyszerűsített profiljai, vagy célzott, folytonos fejlesztés egy-két kritikus folyamaton. Mérni pár fős cégnél is érdemes: néhány, a GQM szerint egy konkrét célhoz választott és automatikusan gyűjthető mérőszám (például átfutási idő, visszanyitott hibák aránya) olcsó, és már a következő döntéshez ad alapot. Az az állítás tehát hamis, hogy a mérés csak nagy szervezetnél térül meg.
 
 A folyamatfejlesztés általános korlátai:
 
@@ -769,6 +780,9 @@ A szakaszos ábrázolás a szervezet egészét értékeli előre rögzített fol
 10. A tervezés (design) a CMMI-ben a 3-as érettségi szinten megjelenő műszaki megoldás (TS) része.
 11. A kétirányú követhetőség a 2-es szintű követelménymenedzsment (REQM) egyik eleme.
 12. A CMMI modell 5. érettségi szintjén a cégnél megértik a hibák okait, és képesek a folyamatokat célzottan fejleszteni.
+13. Egy orvosi diagnosztikai szoftvert fejlesztő cégnek legalább 3-as CMMI érettségi szinten kell lennie.
+14. Ha egy cég tesztelői mind ISTQB-vizsgát tettek, a cég eléri a 4-es érettségi szintet a tesztelés szempontjából.
+15. Ha egy szervezetben egyre több folyamat éri el a magasabb képességi szintet, a szervezet egyre érettebbé válik.
 
 <Reveal title="Megoldás">
 
@@ -784,6 +798,9 @@ A szakaszos ábrázolás a szervezet egészét értékeli előre rögzített fol
 10. **Igaz.** A tervezés a TS folyamatterület része.
 11. **Igaz.**
 12. **Igaz.** Ez az okelemzés (CAR) és a szervezeti teljesítménymenedzsment (OPM) szintje.
+13. **Hamis.** Egyetlen szakterület sem ír elő kötelező CMMI-szintet; az orvosi szoftverre ágazati szabványok vonatkoznak.
+14. **Hamis.** A szintet a folyamatterületek céljainak teljesülése adja, nem a munkatársak külső vizsgái; ráadásul a tesztelés (VER, VAL) 3. szintű terület, nem 4.
+15. **Igaz.** Ez a folyamatképesség és az érettség kapcsolata; konkrét szintet azonban csak az ekvivalens szakaszolás feltételei alapján lehet kimondani.
 
 </Reveal>
 
@@ -803,6 +820,9 @@ A szakaszos ábrázolás a szervezet egészét értékeli előre rögzített fol
 10. Az ISO 9001 a CMMI modellel együtt is alkalmazható.
 11. Az ISO 25000 szabványcsalád központi eleme a szoftvertermék.
 12. A folyamatok közül tulajdonképpen csak a kódolás befolyásolja a szoftver minőségét.
+13. A SPICE a folyamatokat az ISO 9001 követelményei alapján értékeli.
+14. RUP-ot alkalmazó cég nem felelhet meg a SPICE követelményeinek, mert a RUP nem a SPICE szerinti dokumentumformákat használja.
+15. Egy négyfős fejlesztőcégnél nem érdemes mérni, mert a mérés csak nagy szervezetnél térül meg.
 
 <Reveal title="Megoldás">
 
@@ -818,6 +838,9 @@ A szakaszos ábrázolás a szervezet egészét értékeli előre rögzített fol
 10. **Igaz.**
 11. **Igaz.** Az ISO 9001, a CMMI és az ISO 15504 központi eleme nem a termék, hanem a szervezet, illetve a folyamat.
 12. **Hamis.** A követelménykezelés, tervezés, tesztelés, konfigurációmenedzsment és projektirányítás is befolyásolja.
+13. **Hamis.** Folyamat-referenciamodell (szoftvernél az ISO/IEC 12207) folyamatait értékeli, nem a minőségirányítási rendszert.
+14. **Hamis.** A SPICE nem ír elő dokumentumformát, a folyamatok képességét értékeli, így RUP-pal is teljesíthető.
+15. **Hamis.** Kis cégnél is hasznos néhány célzott, olcsón gyűjthető mérőszám.
 
 </Reveal>
 

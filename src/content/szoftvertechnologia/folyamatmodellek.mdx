@@ -506,7 +506,7 @@ Minden esemény időkeretes (timeboxed). Az alábbi felső korlátok egy hónapo
 | Sprint Review | legfeljebb 4 óra | az eredmény bemutatása és vizsgálata az érintettekkel, a Product Backlog igazítása |
 | Sprint Retrospective | legfeljebb 3 óra | a minőség és a hatékonyság javításának megtervezése (emberek, kapcsolatok, folyamat, eszközök, Definition of Done) |
 
-A backlog finomítása (Product Backlog refinement) folyamatos tevékenység, nem formális esemény: a tételeket kisebbre bontják, pontosítják és becsülik. A napi állómegbeszélés (stand-up) klasszikus három kérdése: mit csináltam a legutóbbi megbeszélés óta, mit fogok csinálni a következőig, és akadályoz-e valami. A 2020-as Scrum Guide már nem írja elő ezeket a kérdéseket, csak a Sprint Goal felé haladás vizsgálatát. A Scrum tehát előírja a rövid sprinteket és a napi megbeszélést, amelynek célja az előrehaladás ellenőrzése és az akadályok azonnali azonosítása. A hat hónapos sprint ellentmond a Scrumnak.
+A backlog finomítása (Product Backlog refinement) folyamatos tevékenység, nem formális esemény: a tételeket kisebbre bontják, pontosítják és becsülik. A napi állómegbeszélés (stand-up) klasszikus három kérdése: mit csináltam a legutóbbi megbeszélés óta, mit fogok csinálni a következőig, és akadályoz-e valami. A 2020-as Scrum Guide már nem írja elő ezeket a kérdéseket, csak a Sprint Goal felé haladás vizsgálatát. Az időpontra is csak annyit ír elő, hogy a Daily Scrum minden munkanapon, azonos időben és helyen legyen; hogy a nap elején tartják, bevett szokás, de nem szabály. (Egy korábbi vizsga kulcsa a standupot „minden nap elején” tartottnak leíró állítást igaznak fogadta el: ott a napi rövid megbeszélés megléte számított, nem az időpont.) A Scrum tehát előírja a rövid sprinteket és a napi megbeszélést, amelynek célja az előrehaladás ellenőrzése és az akadályok azonnali azonosítása. A hat hónapos sprint ellentmond a Scrumnak.
 
 <Figure assetId="szoftvertechnologia-folyamatmodellek-16-a-scrum-esemenyei" caption="16. ábra. A Scrum eseményei. A tárgy előadásdiája alapján." />
 
@@ -550,6 +550,27 @@ A lemondás elfogadási feltétele tehát az, hogy a foglalás inaktívvá válj
 | User story | a kód hiba nélkül fordul; egység- és regressziós tesztek kész; kódátvizsgálás megtörtént; automatizált tesztek megírva és sikeresek; az elfogadási kritériumok teljesülnek; a Product Owner jóváhagyta |
 | Sprint | minden story teljesíti a saját DoD-jét; refaktorálás kész; teljesítmény- és biztonsági tesztelés megtörtént; a konfigurációs és build-változások dokumentálva; a sprint telepítésre kész |
 | Kiadás (release) | minden sprint teljesíti a DoD-t; az éles környezet és a CI/CD-folyamat működik; a visszaállítási eljárás dokumentált; a felhasználói súgó és az ügyféltámogatás felkészült; minden érintett jóváhagyta |
+
+A DoD tehát nem határidő: azt mondja meg, milyen feltételek mellett kész egy tétel, nem azt, hogy mikorra. Mindkét lista a teszttervezés közvetlen bemenete. Az elfogadási kritériumokból Given–When–Then szerkezetű forgatókönyvek és elfogadási tesztek lesznek, a DoD-ból pedig az, hogy milyen további tesztnek kell lefutnia (egység-, regressziós, teljesítmény- vagy biztonsági teszt). Agilis működésre utal, ha a tesztforgatókönyvek a user storykkal együtt, már a megvalósítás előtt készülnek, és ha a teszteseteket a DoD és az elfogadási kritériumok alapján tervezik.
+
+<ExamExample title="Tesztesetek egy story elfogadási kritériumaiból és DoD-jából">
+
+Story: „Hallgatóként szeretném lemondani a foglalásomat, hogy más is kikölcsönözhesse az eszközt.” Elfogadási kritériumok: (1) aktív foglalás az átvétel előtt lemondható; (2) lemondás után a foglalás inaktív, az előzménye megmarad; (3) már átvett eszköz foglalása nem mondható le; (4) a lemondás után az eszköz újra foglalható. A csapat DoD-jában szerepel, hogy az automatizált regressziós tesztek sikeresek, és a jogosultságot ellenőrző kódot átvizsgálták. Vezess le belőlük teszteseteket!
+
+<Reveal title="Megoldás">
+
+Az elfogadási kritériumokból egy-egy forgatókönyv:
+
+- **T1 (1, 2):** Adott egy aktív, még át nem vett foglalás; amikor a tulajdonos lemondja; akkor a foglalás inaktív, és az előzményei között megjelenik a lemondás.
+- **T2 (3):** Adott egy foglalás, amelynek eszközét már átvették; amikor a tulajdonos lemondaná; akkor a rendszer elutasítja, a foglalás aktív marad.
+- **T3 (4):** Adott egy éppen lemondott foglalás; amikor egy másik hallgató ugyanarra az időszakra foglal; akkor a foglalás létrejön.
+- **T4 (határeset az 1-hez):** Adott egy már lemondott foglalás; amikor újra lemondanák; akkor a rendszer elutasítja, és nem keletkezik új előzménybejegyzés.
+
+A DoD-ból: **T5** a meglévő foglalási és kölcsönzési regressziós tesztkészlet lefut a változás után; **T6** egy másik hallgató nem mondhatja le a foglalást (ez jogosultsági negatív teszt, amelyet a kódátvizsgálás mellett érdemes automatizálni). A T1–T4 a story „kész” állapotának feltétele, a T5–T6 a csapat közös minőségi szintjéé.
+
+</Reveal>
+
+</ExamExample>
 
 ### Burndown diagram
 
@@ -697,6 +718,8 @@ Melyik modellt vagy módszert javasolnád? (a) Vasúti biztosítóberendezés ve
 8. A RUP projektirányítási eljárásokat is tartalmaz.
 9. Szekvenciális modell szerint dolgozik az a cég, ahol a követelménykezelés, a tervezés, a kódolás és a tesztelés időben átlapolódhat.
 10. Az ISO/IEC 12207 szabvány semmilyen életciklus-modellt nem ír elő.
+11. Nem szekvenciális életciklusra utal, ha a kódolás csak a követelmények kidolgozása és a tervezés lezárása után kezdődik.
+12. Nem szekvenciális életciklusra utal, ha a követelményeket kisebb csoportokra bontják, és egy-egy iterációban egy csoportot valósítanak meg.
 
 <Reveal title="Megoldás">
 
@@ -710,6 +733,8 @@ Melyik modellt vagy módszert javasolnád? (a) Vasúti biztosítóberendezés ve
 8. Igaz: a projektmenedzsment az egyik támogató munkafolyamata.
 9. Hamis: a szekvenciális modellben a fázisok időben egymás után következnek, átlapolódás nincs.
 10. Igaz: folyamatokat sorol fel, a modellt a szervezet választja.
+11. Hamis: a fázisok szigorú egymásutánja éppen a szekvenciális modell jele, ugyanúgy, mint ha a tesztelés csak a kódolás után kezdődik. Egy korábbi vizsga kulcsa ezt nem szekvenciális jelként fogadta el, ami szakmailag nem védhető.
+12. Igaz: ez inkrementális, iteratív fejlesztés.
 
 </Reveal>
 
@@ -729,6 +754,9 @@ Melyik modellt vagy módszert javasolnád? (a) Vasúti biztosítóberendezés ve
 10. A Definition of Done agilis projektekben segít az átadási-átvételi feltételek megfogalmazásában.
 11. A folyamatos integráció az agilis projekttervezés és projektkövetés eszköze.
 12. Agilis fejlesztésnél a kódminőséget a refaktorálás hivatott növelni.
+13. A Definition of Done azt rögzíti, mikorra kell egy funkciónak elkészülnie.
+14. Agilis működésre utal, ha a teszteseteket a DoD-ban és az elfogadási kritériumokban leírtak alapján tervezik.
+15. Agilis projektben egy tervezési feladat jellemzően hetekig tart, és a sprint előtt lezárul.
 
 <Reveal title="Megoldás">
 
@@ -744,6 +772,9 @@ Melyik modellt vagy módszert javasolnád? (a) Vasúti biztosítóberendezés ve
 10. Igaz: rögzíti, mikor tekinthető késznek és átadhatónak egy tétel.
 11. Hamis: fejlesztési gyakorlat, nem tervezési vagy követési eszköz.
 12. Igaz: a viselkedés megtartásával folyamatosan javítják a belső szerkezetet.
+13. Hamis: a DoD a „kész” minőségi feltételeit adja meg, nem határidőt.
+14. Igaz: az elfogadási kritériumokból elfogadási tesztek, a DoD-ból a kötelezően lefuttatandó tesztfajták következnek.
+15. Hamis: agilis projektben a tervezés rövid (percek, órák, legfeljebb napok), a sprinten belül, a napi munka része.
 
 </Reveal>
 

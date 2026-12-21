@@ -30,7 +30,7 @@ A szomszédos lépések között absztrakciós különbségnek kell lennie: üzl
 
 ### Architektúra és részletes terv
 
-A két tervezési szint ugyanazokra a kérdésekre más léptékben válaszol.
+A két tervezési szint ugyanazokra a kérdésekre más léptékben válaszol. Az angol szakirodalom és a szabványok az architekturális tervet magas szintű tervnek (high-level design), a részletes tervet szoftver részletes tervnek (software detailed design, low-level design) is nevezik.
 
 | Szempont | Architekturális tervezés | Részletes tervezés |
 | --- | --- | --- |
@@ -414,7 +414,7 @@ A szabály kerüljön külön, önállóan tesztelhető komponensbe (Jogosultsá
 A részletes (modul- vagy unitszintű) terv egy komponens belsejét írja le: az osztályok felelősségét és együttműködését, az adatszerkezeteket és algoritmusokat, a műveletek szerződéseit, a belső működést (például állapotgéppel vagy adatfolyammal), valamint a hibakezelést. A részletesség a környezettől függ:
 
 - **Nagyvállalati vagy kritikus rendszerek:** minden fontosabb komponenshez, modulhoz terv készül; kiemelten az interfészek és az adatok definíciója, a belső működés megadása (állapotgép, adatfolyam).
-- **Agilis fejlesztés:** kevesebb előzetes tervezés, gyakran kollaboratív folyamat (közös ötletelés), a mindennapos munka része. A tervezési dokumentumokkal azonban agilis projektben is foglalkozni kell, a szoftvertervezés és a projekttervezés pedig nem válik élesen el egymástól.
+- **Agilis fejlesztés:** kevesebb előzetes tervezés, gyakran kollaboratív folyamat (közös ötletelés), a mindennapos munka része. Egy-egy tervezési feladat rövid: percekig, órákig, legfeljebb néhány napig tart, a sprinten belül, közvetlenül a megvalósítás előtt. A tervezési dokumentumokkal azonban agilis projektben is foglalkozni kell, a szoftvertervezés és a projekttervezés pedig nem válik élesen el egymástól.
 - **Ágensalapú fejlesztés:** az MI-ágensekkel végzett fejlesztésben a tervezési dokumentumok várhatóan hangsúlyosabbak lesznek, az emberi hozzáadott érték a tervben és a céges vagy projektszintű jó gyakorlatokban jelenik meg.
 
 Az ISO/IEC/IEEE 15289 szerint a szoftverterv leírása a rendszerek, alrendszerek, szoftverelemek jellemzőit és interfészeit tartalmazza:
@@ -426,9 +426,40 @@ Az ISO/IEC/IEEE 15289 szerint a szoftverterv leírása a rendszerek, alrendszere
 - a biztonsági szempontokat, az újrafelhasznált elemeket és a hibakezelést,
 - valamint követhetőségi információt az architektúra-komponensekig és a szoftverkövetelményekig, a protokollok specifikációját és a szoftver tervezési egységekre bontását.
 
-Az osztályszintű felelősségkiosztás vezérelve az egyetlen felelősség elve és az erős kohézió: minden osztálynak legyen egy jól megnevezhető feladata, és azok az adatok kerüljenek bele, amelyeken ez a feladat dolgozik. A tervezés során sem az osztálymodell, sem a szekvenciadiagram nem kötelező, és az UML sem az egyetlen lehetőség a viselkedés modellezésére: az eszközt a cél és a közönség határozza meg.
+Az osztályszintű felelősségkiosztás vezérelve az egyetlen felelősség elve és az erős kohézió: minden osztálynak legyen egy jól megnevezhető feladata, és azok az adatok kerüljenek bele, amelyeken ez a feladat dolgozik. A tervezés során sem az osztálymodell, sem a szekvenciadiagram nem kötelező, és az UML sem az egyetlen lehetőség a viselkedés modellezésére: az eszközt a cél és a közönség határozza meg. Ez szekvenciális, V-modell szerinti projektben is így van: a V-modell a fázisok és a hozzájuk tartozó ellenőrzési szintek rendjét írja elő, a terv jelölését nem.
 
 A tervezési minta (design pattern) gyakori megoldás egy gyakori problémára egy adott helyzetben. Példa a gyártófüggvény (Factory Method) létrehozási minta: ha a leszármazottaknak kell eldönteniük, milyen objektumot hozzanak létre, erre egy külön, felüldefiniálható metódus szolgál. A megfigyelő (Observer) minta egy alanyhoz több megfigyelőt kapcsol, és az alany állapotváltozásáról mindegyiket értesíti, így nem kell páronként kapcsolatot kiépíteni. A minták részletes tárgyalása a Szoftvertechnikák tárgyhoz tartozik.
+
+## A felhasználói felület tervezése
+
+A felhasználó a rendszert a felületén keresztül ismeri meg és ítéli meg. Egy egyébként helyes rendszer is kudarcot vall, ha a felülete félrevezet, és a felhasználó hibázik vagy inkább nem használja. A felhasználói felület (UI, grafikus felületnél GUI) tervezésének ezért saját elvei vannak, amelyek a felhasználó képességeiből és szokásaiból indulnak ki, nem a rendszer belső felépítéséből:
+
+| Elv | Lényege | Példa |
+| --- | --- | --- |
+| Ismerősség (user familiarity) | A felület a felhasználó szakterületének fogalmait és tárgyait használja, nem a rendszer belső fogalmait. | Egy könyvelő számlát és tételt lát, nem rekordot és táblát. |
+| Konzisztencia (consistency) | A hasonló műveletek hasonló módon érhetők el és indíthatók; a jelölések, az elrendezés és a gyorsbillentyűk egységesek. | A mentés minden képernyőn ugyanott van, ugyanazzal a billentyűparanccsal. |
+| Minimális meglepetés (minimal surprise) | A rendszer viselkedése kiszámítható: egy ismert művelet hasonló helyzetben hasonló hatással jár. | A „Mégse” gomb soha nem ment el semmit. |
+| Visszaállíthatóság (recoverability) | A felhasználó hibái után helyre lehet állni, és nem vész el adat. | Megerősítés törlés előtt, visszavonás, automatikus piszkozatmentés. |
+| Felhasználói útmutatás (user guidance) | A felület segít, ha a felhasználó elakad vagy hibázik. | Érthető hibaüzenet a teendővel együtt, környezetfüggő súgó. |
+| Felhasználói sokféleség (user diversity) | A felhasználók gyakorlottsága, kora és képességei eltérnek, a felületnek mindegyikükhöz alkalmazkodnia kell. | Nagyítható betű, nagy érintési felület, hosszabb időkorlát, a haladóknak gyorsbillentyű. |
+
+Az ISO/IEC 25010 ugyanezt a termékminőség oldaláról, a **használhatóság** aljellemzőivel írja le: a megfelelőség felismerhetősége, a tanulhatóság, a kezelhetőség, a felhasználói hibák elleni védelem, a felület esztétikája és az akadálymentesség. Ezekből mérhető nemfunkcionális követelmény is írható, például „egy új felhasználó segítség nélkül 10 perc alatt elvégez egy foglalást”.
+
+Két gyakori keveredés: a rövid válaszidő teljesítménykövetelmény, nem felülettervezési elv (és nem is minden szoftver alapkövetelménye); a kohézió és a Demeter-törvény (egy objektum csak a közvetlen ismerőseivel kommunikáljon) pedig objektum- és architektúratervezési elv, a felülethez nincs köze.
+
+<ExamExample title="Felülettervezési elvek egy leírt felhasználói körre">
+
+Egy gyógyszer-emlékeztető mobilalkalmazást elsősorban nyugdíjasok fognak használni. A megrendelő szerint sokan rosszul látnak, lassabban reagálnak, és nehezen találnak el kis gombokat; okostelefont többnyire csak telefonálásra használtak eddig. Mely elvek következnek közvetlenül a leírásból: (a) könnyű tanulhatóság, (b) rövid válaszidő, (c) a felhasználói sokféleség figyelembevétele, (d) erős kohézió az osztálytervben, (e) a Demeter-törvény betartása, (f) az adatvesztés minimalizálása?
+
+<Reveal title="Megoldás">
+
+**(a) és (c).** A gyenge látás, a lassú reakció és a pontatlan mozgás a felhasználói sokféleség esete: nagy betű, nagy gombok, türelmes időzítés kell. A kevés tapasztalat miatt a könnyű tanulhatóság is közvetlenül következik.
+
+A (b) teljesítménykövetelmény, és a leírás semmit nem mond a sebességről; az idős felhasználó inkább több időt igényel, nem kevesebbet. A (d) és az (e) a belső szerkezetre vonatkozik, a felhasználó nem érzékeli. Az (f) a visszaállíthatóság elve, amely minden felületre érvényes, de ebből a leírásból nem következik külön. Ha a kérdés a leírásból következő elveket kéri, az általános, minden rendszerre igaz elveket nem érdemes bejelölni.
+
+</Reveal>
+
+</ExamExample>
 
 ## Jó minőségű forráskód
 
@@ -825,6 +856,7 @@ private void printDetails(Invoice invoice, double outstanding) {
 - A tervezési elvek az absztrakció, a modularizáció információrejtéssel, valamint az erős kohézió és a laza csatolás; a SOLID, a DRY, a KISS és a YAGNI ezek gyakorlati szabályai.
 - Az architekturális stílus (rétegzett, kliens–szerver, tároló, csővezeték és szűrő, MVC, eseményvezérelt, mikroszolgáltatás) választását a nemfunkcionális követelmények döntik el, és minden választásnak ára van.
 - A műveleti szerződés előfeltétellel, utófeltétellel és invariánssal rögzíti, mit kér a hívótól és mit garantál a művelet; egy rendszerinvariánst a szerveroldali atomi művelet véd, nem a kliens.
+- A felhasználói felület tervezési elvei: ismerősség, konzisztencia, minimális meglepetés, visszaállíthatóság, felhasználói útmutatás és felhasználói sokféleség. A rövid válaszidő teljesítménykövetelmény, nem felülettervezési elv.
 - A forráskód minőségét kódolási irányelvek, kódátvizsgálás és statikus elemzés biztosítja; a code smellt viselkedésmegőrző, kis lépésekben, tesztekkel védett refaktorálás szünteti meg.
 
 </Summary>
@@ -845,6 +877,10 @@ Döntsd el az állításokról, igazak-e, és indokold!
 8. A rendszertervezés során készülő dokumentumokat nem kell verziókövetésnek alávetni; az a fontos, hogy a legvégső verzió rendelkezésre álljon.
 9. A design dokumentumokkal egy agilis projektben nem kell foglalkozni, mert agilis esetben a kód működése az elsődleges.
 10. A COSMIC agilis architektúra-tervezési módszer.
+11. V-modell szerinti fejlesztésben a tervezési fázisban kötelező UML-diagramokat készíteni.
+12. Egy grafikus felület tervezésekor törekedni kell arra, hogy a hasonló funkciók hasonló módon legyenek elérhetők.
+13. A felület tervezésekor figyelembe kell venni, hogy a felhasználók gyakorlottsága és képességei eltérnek.
+14. A rövid válaszidő a felhasználóifelület-tervezés egyik alapelve, ezért minden szoftvernél alapkövetelmény.
 
 <Reveal title="Megoldás">
 
@@ -858,6 +894,10 @@ Döntsd el az állításokról, igazak-e, és indokold!
 8. **Hamis.** A tervdokumentumok konfigurációs elemek, a változásaikat és az indoklásokat is követni kell, nem csak a végső változatot.
 9. **Hamis.** Agilis projektben kevesebb az előzetes tervezés, de a tervezés és a dokumentálás nem marad el, csak könnyebb formájú és folyamatos.
 10. **Hamis.** A COSMIC funkcionális méretmérési (funkciópont-jellegű) módszer, nem architektúra-tervezési módszer.
+11. **Hamis.** A V-modell a fázisok és az ellenőrzési szintek sorrendjét adja meg, a jelölést nem; az UML-t sem a V-modell, sem a CMMI nem teszi kötelezővé.
+12. **Igaz.** Ez a konzisztencia elve, amely a minimális meglepetést is szolgálja.
+13. **Igaz.** A felhasználói sokféleség elve: kezdő és haladó, idős és fiatal, ép és sérült látású felhasználó is boldoguljon.
+14. **Hamis.** A válaszidő teljesítménykövetelmény, nem felülettervezési elv, és a minőségi profiltól függ, mennyire fontos.
 
 </Reveal>
 

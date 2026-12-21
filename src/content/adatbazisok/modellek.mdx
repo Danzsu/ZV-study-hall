@@ -35,6 +35,12 @@ Az **adatbázis-séma** az adatbázis szerkezetének leírása: milyen adatokat,
 
 </Block>
 
+<Callout kind="exam" title="Vizsgán: adat, információ vagy tudás?">
+
+Két, első ránézésre ellentmondó állítás is helyes. Egy deklaratív lekérdezés eredménye **adat**: a DBMS értékeket ad vissza, az értelmezésük a felhasználó dolga (ezért nem DBMS-feladat az adatok értelmezhetőségének biztosítása). Maga a reláció viszont több, mint az előforduló értékek halmaza: az értékeket rekordokká rendeli össze, és megmondja, melyik érték melyik attribútumhoz tartozik. Így kontextusba helyezi az értékekhez rendelhető információt, tehát **tudást** is reprezentálhat. Az értékkészlet-halmazból ez az összerendelés nem állítható vissza: a \{38, Kiss\} halmazból nem derül ki, hogy Kiss lába 38-as.
+
+</Callout>
+
 <Block id="adatbazisok-adatbazis-kezelok-bekezdes-03">
 
 A tankönyv 1.1. ábrája szerint a használat két fázisra válik. Előbb a **sémafordító** lefordítja a DDL-ben megadott fogalmi sémát (1. fázis). Ezek a technikai metaadatok az adatbázis különösen védett részébe kerülnek, mert elvesztésükkel a teljes tartalom hozzáférhetetlenné válna. A lefordított sémának a használat (2. fázis, DML) teljes ideje alatt rendelkezésre kell állnia, ahogy egy program deklarációs részének. A DDL és a DML a korai rendszerekben élesen elvált, ma gyakran egy nyelvet alkotnak, ilyen az SQL. Ezután a felhasználói lekérdezéseket és az alkalmazások kéréseit a **lekérdezésfeldolgozó** alakítja az adatbázis-menedzser számára értelmezhető formára, és közben optimalizál is. A központi rész az **adatbázis-menedzser**: a lefordított séma alapján kiszolgálja a kéréseket, és ellátja a járulékos feladatokat. Az **állománykezelő** biztosítja a hozzáférést a fizikai adatbázishoz, többnyire az operációs rendszer szolgáltatásaira építve.
@@ -283,6 +289,22 @@ Külön jegyezd fel, van-e plusz adatlap, amikor indexből jutsz a rekordhoz. A 
 
 </Block>
 
+<ExamExample title="Átlagos rekordelérés vödrös hash-ben">
+
+9 000 rekordot 100 vödörben tárolunk, egy blokkba 20 rekord fér, a hash-függvény egyenletesen szór, a katalógus a memóriában van. Egy blokk elérése 1 ms. Mennyi egy egyedi kulcsú rekord átlagos elérési ideje?
+
+<Reveal title="Megoldás">
+
+1. Egy vödörbe $9000/100=90$ rekord jut, ez $90/20=4{,}5$ blokknyi: négy teli blokk és egy tízrekordos.
+2. Rekordonként súlyozva az átlag $(20\cdot(1+2+3+4)+10\cdot5)/90=250/90\approx2{,}78$ blokk, azaz kb. 2,78 ms. Ez a pontos érték.
+3. A $(L+1)/2$ közelítés tört $L=4{,}5$-del 2,75 blokkot ad, ez a pontos érték közelében marad. Felkerekített $L=\lceil4{,}5\rceil=5$ blokkal és egyformán valószínű találati blokkal $(5+1)/2=3$ blokk, a valódinál több, mert a félig telt utolsó blokk ugyanakkora súlyt kap, mint a teliek.
+
+A 2025. júniusi vizsga ugyanilyen feladatában (15 000 rekord, 20 rekord/blokk, 100 vödör, 0,5 ms) a pontos átlag kb. 4,27 blokk, azaz kb. 2,13 ms, ehhez a 2,125 ms-os opció áll a legközelebb, a kulcs viszont a felkerekített $\lceil7{,}5\rceil=8$ blokkos modellből adódó $(8+1)/2\cdot0{,}5=2{,}25$ ms-ot várja.
+
+</Reveal>
+
+</ExamExample>
+
 #### Rendezett állományban az első egyezéstől az utolsóig
 
 <Block id="adatbazisok-fizikai-szervezes-rendezett-talalatsor">
@@ -299,7 +321,7 @@ Külön jegyezd fel, van-e plusz adatlap, amikor indexből jutsz a rekordhoz. A 
 
 <Figure assetId="adatbazisok-indexelt-szervezes" caption="2b. ábra. Indexelt szervezés. Az Adatbázisok 2019-es jegyzete alapján." />
 
-**Ritka index**: indexrekord adatrekordok egy csoportjához, tipikusan egy blokkhoz tartozik, a blokk címével és a benne levő legkisebb (vagy a legnagyobb) kulccsal. Ehhez az adatállományt is rendezetten kell tárolni, legalábbis abban az értelemben, hogy egy adott kulcsintervallum minden rekordja ugyanabban a blokkban legyen. A blokkon belül viszont a rekordok szabadok. Az index blokkszáma $b_{ri}=\lceil n_{ri}/f_{ri}\rceil$, ahol $n_{ri}=b_r$. Kereséskor (például binárisan) megkeressük azt az indexrekordot, amelynek kulcsa a legnagyobb a $k_1$-nél kisebb vagy vele egyenlők közül, és a mutatott blokkot olvassuk. Beszúráskor, ha a blokk tele van, új blokkot kérünk, a rekordokat megfelezzük, és az új blokk legkisebb kulcsával új indexrekord keletkezik. Ha egy blokk legkisebb kulcsát töröljük, az indexrekordot is javítani kell. Ha a blokk egyetlen rekordját töröljük, a blokkra mutató indexrekordot is törölni kell, az üres blokkot pedig felszabadítjuk. Kulcsot érintő módosítás törlés, majd beszúrás. Az egyszintű ritka indexben bináris kereséssel $\log_2 b_{ri}$-vel arányos a keresési idő. Ez sokkal kevesebb a heap $b_r$-rel arányos költségénél, de több a hash akár 1 blokkműveleténél. Cserébe a háttértár kihasználtsága változó méretű állománynál is kézben tartható.
+**Ritka index**: indexrekord adatrekordok egy csoportjához, tipikusan egy blokkhoz tartozik, a blokk címével és a benne levő legkisebb (vagy a legnagyobb) kulccsal. Ehhez az adatállományt is rendezetten kell tárolni, legalábbis abban az értelemben, hogy egy adott kulcsintervallum minden rekordja ugyanabban a blokkban legyen. A blokkon belül viszont a rekordok szabadok. Az index blokkszáma $b_{ri}=\lceil n_{ri}/f_{ri}\rceil$, ahol $n_{ri}=b_r$. Kereséskor (például binárisan) megkeressük azt az indexrekordot, amelynek kulcsa a legnagyobb a $k_1$-nél kisebb vagy vele egyenlők közül, és a mutatott blokkot olvassuk. Beszúráskor, ha a blokk tele van, új blokkot kérünk, a rekordokat megfelezzük, és az új blokk legkisebb kulcsával új indexrekord keletkezik. Ha egy blokk legkisebb kulcsát töröljük, az indexrekordot is javítani kell. Ha a blokk egyetlen rekordját töröljük, a blokkra mutató indexrekordot is törölni kell, az üres blokkot pedig felszabadítjuk. Kulcsot érintő módosítás törlés, majd beszúrás. Az egyszintű ritka indexben bináris kereséssel $\log_2 b_{ri}$-vel arányos a keresési idő, egy rekord megtalálása legfeljebb $\lceil\log_2 b_{ri}\rceil+1$ blokkművelet (indexblokkok, majd egy adatblokk). Ez sokkal kevesebb a heap $b_r$-rel arányos költségénél, de több a hash akár 1 blokkműveleténél. Cserébe a háttértár kihasználtsága változó méretű állománynál is kézben tartható.
 
 **Sűrű index**: minden adatrekordhoz tartozik indexrekord, így $n_{si}=n_r$ és $b_{si}=\lceil n_r/f_{si}\rceil$. A mutató általában a rekordot tartalmazó blokkra, néha közvetlenül a rekordra mutat. Az utóbbi a blokkelérések számát nem csökkenti, legfeljebb a blokkon belüli keresést rövidíti. A tankönyv kiemeli, hogy a sűrű index **önmagában nem állományszervezési módszer**: mindig ráépül egy másik elérési mód, ritka index vagy hash. Hátránya a plusz hely, az eggyel több indirekció és a karbantartás. Előnye, hogy az adatállományt nem kell rendezetten tárolni (az új rekord bármely szabad helyre kerülhet), a ráépített ritka index jóval kisebb lehet, támogatja a több kulcs szerinti keresést, és az adatrekordok (csaknem) szabaddá tehetők, ha minden hivatkozás a sűrű indexen át történik.
 
@@ -527,6 +549,20 @@ A költség $HT_i+1$, ahol $HT_i=\lceil\log_{f_i} b_r\rceil$ és $b_r=\lceil n_r
 
 </ExamExample>
 
+<ExamExample title="A B*-fa költségének nagyságrendje (korábbi vizsgák)">
+
+Melyek igazak a blokkműveletekben mért keresési költségre, ha az állomány B*-fában van? 1) A fa magasságával lineárisan nő. 2) A fa magasságával logaritmikusan nő. 3) Az elágazási tényezővel lineárisan arányos. 4) Az elágazási tényezőtől logaritmikusan függ. 5) A rekordok beszúrási sorrendje nem hat rá. 6) A beszúrási sorrend hat rá.
+
+<Reveal title="Megoldás">
+
+Az 1), 4) és 6) igaz. A költség $HT_i+1$, ez a magasságban lineáris. Az elágazási tényező a logaritmus alapjában van: $HT_i\approx\ln b_r/\ln f_i$. Saját számpélda: 1 000 000 adatblokk fölött $f_i=100$ mellett $HT_i=3$, a keresés 4 blokkművelet, $f_i=1000$ mellett $HT_i=2$, a keresés 3 blokkművelet. A tízszeres elágazás csak egy szintet spórol meg. A beszúrási sorrend azért számít, mert a hasítások miatt a csomópontok kitöltöttsége, így a fa magassága is a sorrendtől függ. Növekvő kulcssorrendű beszúrásnál a felezve hasított csomópontok félig telve maradnak, a tényleges elágazás kb. 50, és ugyanerre az adatmennyiségre $\lceil\log_{50}10^6\rceil=4$ szint adódik.
+
+A vizsgakulcs a 4) állítást „logaritmikusan arányos az elágazási tényezőhöz” szóhasználattal fogadja el, pontosan a költség $1/\ln f_i$-vel arányos, tehát nagyobb elágazás kisebb költséget ad. A „lineárisan arányos” változat biztosan hamis.
+
+</Reveal>
+
+</ExamExample>
+
 <ExamExample title="A vödörkatalógus mérete (kérdésbank)">
 
 1000 bájtos blokkméret mellett mekkora egy 500 vödörből álló hash-állomány vödörkatalógusa, ha egy mutató 5, egy kulcs 10 bájtos? Válaszlehetőségek: 2500, 5000, 7500, 10 000 bájt.
@@ -659,6 +695,22 @@ Beszúrás 42-vel. P1 már tele van, az ideiglenes sorrend [30,39,42,47]. Az ado
 **Ellenőrzés.** A 42 beszúrása után a 41 keresése P1-re, a 42-é P4-re jut. Az index a tartományt határolja. A konkrét találathoz az adatlap kulcsait olvassuk ki.
 
 </Block>
+
+<ExamExample title="Legfeljebb hány blokkművelet egyszintű ritka indexszel?">
+
+1 000 000 egyedi kulcsú, 100 bájtos rekordot tárolunk, egy blokk hasznos mérete 2000 bájt, a kulcs 12, a mutató 8 bájtos, az adat- és az indexblokkok teljesen kitöltöttek. Legfeljebb hány blokkművelettel található meg egy rekord ritka indexen keresztül?
+
+<Reveal title="Megoldás">
+
+1. $f_r=\lfloor2000/100\rfloor=20$, így $b_r=1\,000\,000/20=50\,000$ adatblokk.
+2. A ritka index adatblokkonként egy bejegyzést tárol: $f_{ri}=\lfloor2000/(12+8)\rfloor=100$, $b_{ri}=\lceil50\,000/100\rceil=500$ indexblokk.
+3. Bináris keresés az indexben legfeljebb $\lceil\log_2500\rceil=9$ blokk, utána egy adatblokk: **10**.
+
+A „ritka index” itt egyetlen indexszintet jelent. Ha többszintű indexként (B*-faként) számolnánk, 500 → 5 → 1 indexblokk, azaz három szint és egy adatblokk, 4 művelet adódna, ez a feladat csapdája. Ugyanígy oldható meg a 2026. januári vizsga feladata (4 000 000 rekord, 200 B, 4000 B-os blokk, 10 B-os kulcs és mutató): 1000 indexblokk, $\lceil\log_21000\rceil+1=11$.
+
+</Reveal>
+
+</ExamExample>
 
 #### Többszintű ritka index. Amikor a hasítás eléri a gyökeret
 
@@ -1000,7 +1052,7 @@ A lefedés részleges, mert a két altípuson kívüli dolgozó megengedett. A s
 
 <Block id="adatbazisok-er-modell-ternaris-meghatarozas">
 
-**Kitekintés.** A tankönyv a nyilat csak bináris kapcsolatokon mutatja be, a ternáris kapcsolat nyila más jegyzetek konvenciója. Legyen három egyedhalmaz Telephely, Terméktípus és SzállításiMód. Ha egy adott telephely egy adott terméktípushoz legfeljebb egy módot jelölhet ki, a megszorítás két egyedhalmaz együtteséből következtet a harmadikra. A telephely és a terméktípus együtt határozza meg a módot. Ehhez ebben a konvencióban a nyíl a SzállításiMód felé mutat, összhangban azzal, hogy a nyíl a „legfeljebb egy” oldal felé mutat. Másik irányba rajzolt nyíl másik pár egyediségét kényszeríti ki.
+A ternáris kapcsolat által nem korlátozott párok vizsgán is előkerülnek: egy nyíl nélküli háromszereplős kapcsolatnál az volt a hiba, hogy a szöveg szerint két szereplő együtt egyértelműen meghatározza a harmadikat, a diagram viszont egy párhoz több harmadik elemet is megenged. A tankönyv a nyilat csak bináris kapcsolatokon mutatja be, a ternáris kapcsolat nyila más jegyzetek konvenciója. Legyen három egyedhalmaz Telephely, Terméktípus és SzállításiMód. Ha egy adott telephely egy adott terméktípushoz legfeljebb egy módot jelölhet ki, a megszorítás két egyedhalmaz együtteséből következtet a harmadikra. A telephely és a terméktípus együtt határozza meg a módot. Ehhez ebben a konvencióban a nyíl a SzállításiMód felé mutat, összhangban azzal, hogy a nyíl a „legfeljebb egy” oldal felé mutat. Másik irányba rajzolt nyíl másik pár egyediségét kényszeríti ki. Nyíl nélkül egy telephely ugyanahhoz a terméktípushoz több módot is kijelölhetne.
 
 Egy relációs megvalósításban a `Kijelölés(telephely_id, típus_id, mód_id)` első két oszlopa együtt kulcs, a három oszlop rendre idegen kulcs. A választott párból legfeljebb egy sor lehet. Ha **minden** megengedett párhoz kötelező a kijelölés, ezt külön lefedettségi feltételként kell érvényesíteni. Három külön bináris kapcsolat az összetartozó hármasokat általában nem tudja visszaállítani.
 

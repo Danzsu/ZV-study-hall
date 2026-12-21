@@ -160,6 +160,38 @@ A $0010=0\cdot010$ alakból $010\in S$, majd $010=0\cdot10$ miatt $10\in S$. A $
 
 </Reveal>
 
+### Melyik gráfosztályt írja le a feltétel?
+
+<Block id="algel-alapok-logika-grafosztaly">
+
+Egy „bármely csúcsokra, bármely sorrendben van él” típusú feltételt a tagadásán át érdemes olvasni. A tagadás egy tanút keres: néhány csúcsot és egy sorrendet, ahol a felsorolt párok egyike sem él. Ez a tanú a komplementer gráfban egy ismert szerkezet, például út vagy kör. A feltétel tehát azt mondja, hogy a komplementerben nincs ilyen szerkezet.
+
+Ha a feltétel azt írja, hogy van egy sorrend, amelyben az egymást követő párok élek, és minden él ilyen, akkor a második fele is számít. Az első rész csak a sorrendnek megfelelő utat vagy kört írja elő, a második kizár minden más élt. Partíciós feltételeknél fordítsd le a mondatokat halmazfogalomra: „minden élnek legalább egy végpontja $A$-ban van” azt jelenti, hogy $B$ független. Ha még $A$ is klikk, ez a split gráf: egy klikk és egy független halmaz egyesítése.
+
+Egy jelölt osztályt két irányban kell ellenőrizni: minden tagja teljesíti-e a feltételt, és minden teljesítő gráf benne van-e. Keresd az üresen teljesülő eseteket is, például ha a feltétel csak nem szomszédos párokra szól, a teljes gráf mindig teljesíti.
+
+</Block>
+
+<ExamExample title="Három feltétel, egy-egy gráfosztály">
+
+(1) Az $n\ge3$ csúcsú, irányítatlan $G$ gráfban bármely három különböző $v_1,v_2,v_3$ csúcsra a $\{v_1,v_2\}$ és a $\{v_2,v_3\}$ pár közül legalább az egyik él. Melyik igaz: $G$ teljes; $G$ összefüggő; $G$ komplementerében minden csúcs foka legfeljebb 1; $G$-ben nincs háromelemű független halmaz?
+
+(2) Az $n$ csúcsú, irányított $G$ csúcsai felsorolhatók $v_1,\dots,v_n$ sorrendben úgy, hogy minden $i<n$ esetén $(v_i,v_{i+1})$ él, és $G$-nek nincs más éle. Pontosan jellemzi-e ezt a „$G$-ben van irányított Hamilton-út”, illetve a „$G$ körmentes és $n-1$ éle van” állítás?
+
+(3) A $G$ csúcshalmaza két diszjunkt részre, $A$-ra és $B$-re bontható úgy, hogy minden élnek pontosan egy végpontja van $A$-ban. Melyik gráfosztály ez?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(1) A tagadás: van három csúcs, amely a komplementerben egy kétélű utat alkot. A feltétel ezért azt jelenti, hogy a komplementerben minden fok legfeljebb 1, vagyis a komplementer élei párosítást alkotnak. A „teljes” elégséges, de nem szükséges: a négycsúcsú kör teljesíti, a komplementere két független él. Az összefüggőség szükséges, de nem elégséges: a négycsúcsú út összefüggő, a komplementere viszont szintén négycsúcsú út. A „nincs háromelemű független halmaz” is csak szükséges: a háromcsúcsú, egyetlen élű gráfban nincs ilyen, de a feltétel elbukik rajta.
+
+(2) A feltétel pontosan azt mondja, hogy $G$ élei egyetlen irányított Hamilton-utat alkotnak. A „van Hamilton-út” gyengébb, mert más élt is megenged, például $v_1\to v_3$ élt is. A „körmentes és $n-1$ éle van” sem elég: az egy csúcsból a többi háromba mutató négycsúcsú csillag ilyen, de nincs benne Hamilton-út.
+
+(3) A „pontosan egy végpont” azt jelenti, hogy $A$-n belül és $B$-n belül sincs él, tehát $A$ és $B$ is független. Ez a páros gráfok osztálya.
+
+</Reveal>
+
 <SourceLink id="bsz2-bme-tetelsor-2026">BME 2026-os záróvizsga tételsor és mintakérdések</SourceLink>
 
 ## Összegek, logaritmus és leszámlálás

@@ -166,6 +166,30 @@ Az $O$ és az $\Omega$ egy már megadott függvényt hasonlít össze a becslés
 
 </Block>
 
+### Mit nem mond meg egy O-korlát?
+
+<Block id="algel-nagysagrendek-o-korlat-csapdak">
+
+Két függvény közös felső korlátjából semmi nem következik a kettő viszonyára. Az $f(n)=n^2$ és a $g(n)=n$ is $O(n^2)$, mégis $f\notin O(g)$. Ha $f=\Theta(n\sqrt n)$ és $g=\Theta(n^2)$, akkor $f\in O(g)$ igaz, de a „mindkettő $O(n^2)$” indoklás hibás. Helyes indoklás az, hogy $f/g$ korlátos, vagy az, hogy $f\in O(n^2)$ és $n^2\in O(g)$. Az utóbbihoz $g$ alsó korlátja kell, a $g=\Theta(n^2)$ ezt adja.
+
+Ugyanez a csapda algoritmusoknál: ha A futásideje $O(n\log n)$, B-é $O(n^2)$, abból nem következik, hogy A a gyorsabb, sem minden bemeneten, sem elég nagy bemeneten. A felső korlát nem szoros, B valójában akár lineáris is lehet, és a konstansokról semmit nem tudunk. Csak két $\Theta$-korlátból mondható, hogy elég nagy $n$-re az egyik gyorsabb. Fordítva viszont minden $O(n\log n)$ futásidő egyben $O(n^2)$ is, mert $O(n\log n)\subseteq O(n^2)$, így egy algoritmusra több különböző O-állítás is igaz.
+
+</Block>
+
+<ExamExample title="Négy állítás két algoritmusról">
+
+Az A algoritmus legrosszabb futásideje $O(n\log n)$, a B-é $O(n^2)$. Melyik állítás következik ebből? (a) A minden bemeneten legalább olyan gyors, mint B. (b) Elég nagy bemeneten A gyorsabb B-nél. (c) A futásideje $O(n^2)$. (d) Ha a két futásidő $\Theta(n\log n)$, illetve $\Theta(n^2)$, akkor elég nagy $n$-re A gyorsabb.
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(a) Nem következik: ha A futásideje $1000\,n\log_2 n$, B-é $n^2$, akkor például $n=1000$ mellett B a gyorsabb. (b) Nem következik: B futásideje lehet $5n$ is, ez is $O(n^2)$, és minden elég nagy $n$-re kisebb A $n\log_2 n$ futásidejénél. (c) Következik, mert $n\log_2 n\le n^2$ minden $n\ge1$ esetén. (d) Következik: $c_2n\log n<c_1n^2$, ha $\log n/n<c_1/c_2$, és ez elég nagy $n$-re teljesül.
+
+</Reveal>
+
+<SourceLink id="algel-growth-mit">Az O-jelölés mint felső korlát az MIT 6.006 első gyakorlatán. Az állítások és az ellenpéldák saját példák.</SourceLink>
+
 ### BSz2-előismeretek
 
 - <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
@@ -408,6 +432,26 @@ $$
 <Block id="algel-nagysagrendek-04-bekezdes-06">
 
 Ez összesen 35 olvasás. Mivel $n/i\ge1$, igaz, hogy $\frac{n}{2i}\le\lfloor n/i\rfloor\le n/i$. Az összeget így a harmonikus összeg fogja közre. A $\sum_{i=1}^n 1/i=\Theta(\log n)$ becslés adódik az $1/x$ görbe alatti terület és az egységszélességű téglalapok összehasonlításából. Következésképp $S(n)=\Theta(n\log n)$.
+
+</Block>
+
+#### Adatfüggő, de korlátos belső ciklus
+
+<Block id="algel-nagysagrendek-adatfuggo-belso-ciklus">
+
+A belső ciklus lépésszáma az adatoktól is függhet. Ha a feltétel miatt egy konstans korlát alatt marad, a két egymásba ágyazott ciklus mégis csak lineáris. Az alábbi eljárásban $A$ pozitív egészeket tartalmaz.
+
+</Block>
+
+```text
+i = 1…n:
+  amíg A[i] < 100:
+    A[i] ← 2·A[i]
+```
+
+<Block id="algel-nagysagrendek-adatfuggo-belso-ciklus-2">
+
+A legrosszabb eset $A[i]=1$, ekkor hét duplázás kell ($1\to128$). Egy 13-as értéknél csak három ($13\to104$), egy 100 feletti értéknél egy sem. Az összes lépés így legfeljebb $7n$, a futásidő $O(n)$, és ugyanezért $O(n^2)$ is. A két egymásba ágyazott ciklus látványa önmagában nem jelent négyzetes időt, a belső ciklus valódi korlátját kell megkeresni.
 
 </Block>
 

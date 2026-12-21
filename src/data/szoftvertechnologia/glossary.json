@@ -1186,6 +1186,16 @@
   "also": []
  },
  {
+  "id": "felhasznaloifelulet-tervezesi-elvek",
+  "term": "Felhasználóifelület-tervezési elvek",
+  "definition": "A felhasználói felület tervezésének általános elvei: ismerősség, konzisztencia, minimális meglepetés, visszaállíthatóság, felhasználói útmutatás és a felhasználói sokféleség figyelembevétele. A rövid válaszidő nem ilyen elv, hanem teljesítménykövetelmény.",
+  "topic": "tervezes",
+  "n": "03",
+  "topicTitle": "Architekturális és részletes tervezés",
+  "anchor": "a-felhasználói-felület-tervezése",
+  "also": []
+ },
+ {
   "id": "felsorolas",
   "term": "Felsorolás",
   "definition": "Előre megadott literálokból álló adattípus (enumeration); jele téglalap «enumeration» sztereotípiával.",

@@ -173,7 +173,7 @@ A táblázatok a záróvizsga kilenc témakörének definícióit adják a tank�
 | Redo naplózás | (T, begin); (T, A, új érték); (T, commit); napló kiírása; írás az adatbázisba; piszkos blokkok kiírása; zárak elengedése. |
 | Redo helyreállítás | Zárak felszabadítása; napló visszafelé, a commitált tranzakciók feljegyzése; visszamenni egy konzisztens állapotig; a feljegyzett tranzakciók értékeinek beírása. Idempotens. |
 | Ellenőrzési pont | Új tranzakció tiltása a futók befejezéséig, a módosult blokkok kiírása, a checkpoint naplózása és a napló kiírása. |
-| Időbélyeges R/W szabály | Olvasás, ha $t(T)\ge W(A)$; írás, ha $t(T)\ge R(A)$ és $t(T)\ge W(A)$; egyébként abort. A soros ekvivalens az időbélyegek sorrendje. |
+| Időbélyeges R/W szabály | Olvasás, ha $t(T)\ge W(A)$; írás, ha $t(T)\ge R(A)$ és $t(T)\ge W(A)$; egyébként abort. Az időbélyegek sorrendje egy soros ekvivalens, de lehet több is. |
 | MVCC | A régi verziók is megmaradnak, a verzió írási időbélyegével. Olvasáskor a legkésőbbi $W(A_i)<t(T)$ verzió, íráskor abort, ha van $W(A_i)<t(T)<R(A_i)$ verzió. Alapvetően konzervatív (pesszimista) módszer: kevesebb abort, de nagyobb tárigény. |
 | Granularitás | Az adathozzáférés (zárolás) egységeinek megválasztása, például adatbázis, reláció, blokk vagy rekord. Kritikus rendszertechnikai kérdés. |
 | Zár mint szinkronizációs primitív | Ha egy tranzakció olyan adategységet akar zárolni, amelyen más tranzakció zárat tart, addig nem mehet tovább, amíg a zár fel nem szabadul. |
