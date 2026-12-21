@@ -127,6 +127,16 @@
   "also": []
  },
  {
+  "id": "cook-levin-tetel",
+  "term": "Cook–Levin-tétel",
+  "definition": "A SAT NP-teljes. Ez az első NP-teljességi eredmény: bármely NP-beli probléma ellenőrzőjének futását polinomiális méretű CNF formulába kódolja. A további NP-teljességi bizonyítások már redukcióval indulnak innen.",
+  "topic": "bonyolultsagelmelet",
+  "n": "08",
+  "topicTitle": "Bonyolultságelmélet",
+  "anchor": "sat-3-sat-és-az-első-np-teljes-probléma",
+  "also": []
+ },
+ {
   "id": "csomopont-hasitas",
   "term": "Csomópont-hasítás",
   "definition": "Túlcsorduló csomópont szétosztása megengedett méretű csomópontokra, a szülő számára továbbadott elválasztással.",
@@ -575,6 +585,16 @@
   "n": "08",
   "topicTitle": "Bonyolultságelmélet",
   "anchor": "konstans-elemszám-és-konstans-kihagyás",
+  "also": []
+ },
+ {
+  "id": "sat",
+  "term": "SAT",
+  "definition": "Kielégíthetőségi probléma: van-e olyan igaz–hamis értékadás, amelyben egy CNF formula minden klózában legalább egy literál igaz. A 3-SAT-ban minden klóz pontosan három literálból áll, és az is NP-teljes.",
+  "topic": "bonyolultsagelmelet",
+  "n": "08",
+  "topicTitle": "Bonyolultságelmélet",
+  "anchor": "sat-3-sat-és-az-első-np-teljes-probléma",
   "also": []
  },
  {
