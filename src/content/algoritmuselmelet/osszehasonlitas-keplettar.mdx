@@ -7,8 +7,9 @@ objectives: ["A rendezési és keresési eljárások összevetése a stabilitás
 ---
 
 import { SortingComparison } from '@/components/sequence-labs'
-import { SortingLab } from '@/components/sequence-labs'
-import { RadixSortLab } from '@/components/radix-sort-lab'
+import { BucketSortStepper } from '@/components/steppers/bucket-sorts'
+import { HeapStepper } from '@/components/steppers/heap'
+import { SearchSortStepper } from '@/components/steppers/simple-sorts'
 
 ## Bevezetés
 
@@ -621,7 +622,7 @@ A tízesek szerint 203 és 204 egy ládába kerülnek. A sorrendjük az egyesek 
 
 </Block>
 
-<RadixSortLab client:visible initialValues="312, 204, 112, 41, 203" />
+<BucketSortStepper client:visible name="radix" />
 
 #### F8. Inverziók és tényleges tolások
 
@@ -635,7 +636,9 @@ $$
 T_{\text{beszúró}}=\Theta(n+I(A)).
 $$
 
-<SortingLab client:visible initial="insertion" initialValues="5, 2, 5, 1, 4" />
+<SearchSortStepper client:visible name="beszurasos" examples={[
+  { name: 'Hat inverzió: 5, 2, 5, 1, 4', params: { A: [5, 2, 5, 1, 4] } },
+]} />
 
 <Reveal title="Számold meg az inverziókat">
 
@@ -670,7 +673,9 @@ A példában hat rekordon dolgozunk. A táblázat minden sora az adott művelet 
 | Második maximum helyre kerül | 7, 5, 4, 2 | 9, 11 |
 | Rendezés vége | üres | 2, 4, 5, 7, 9, 11 |
 
-<SortingLab client:visible initial="heap" initialValues="4, 11, 7, 2, 9, 5" />
+<HeapStepper client:visible name="rendezes" examples={[
+  { name: 'Hat rekord: 4, 11, 7, 2, 9, 5', params: { A: [4, 11, 7, 2, 9, 5] } },
+]} />
 
 <Block id="algel-keplettar-04-bekezdes-03">
 

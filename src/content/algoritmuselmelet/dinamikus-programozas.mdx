@@ -6,12 +6,8 @@ minutes: 20
 objectives: ["Felismerni a három vizsgapéldában, hogy mit tárol egy állapot.","A fejezet végére önállóan felírni egy átmenetet, majd ellenőrizni a számolást.","Pontos mondatban megadni egy dinamikus programozási állapot jelentését.","Felsorolni az összes megengedett átmenetet, és választani érvényes számítási sorrendet.","Visszafejteni egy optimális megoldást, és külön becsülni az idő- és tárigényt."]
 ---
 
-import { EditDistanceLab } from '@/components/dynamic-programming-labs'
-import { FibonacciLab } from '@/components/dynamic-programming-labs'
-import { LcsLab } from '@/components/dynamic-programming-labs'
-import { LisLab } from '@/components/dynamic-programming-labs'
-import { PascalLab } from '@/components/dynamic-programming-labs'
-import { KnapsackLab } from '@/components/knapsack-lab'
+import { SequenceStepper } from '@/components/steppers/sequences'
+import { TableStepper } from '@/components/steppers/tables'
 
 ## Bevezetés
 
@@ -160,7 +156,7 @@ A 4. cella értéke $+\infty$. Az 5. állomás elérhető a 2. állomás felől,
 
 <Block id="algel-dinamikus-programozas-02-bekezdes-09">
 
-A Fibonacci-laborban $F_0=0$ és $F_1=1$. Minden további elem a két előző összege. Állítsd az indexet 7-re, és ellenőrizd a 13-as végeredményt. Figyeld meg, hogy itt két állapot **összege** kell. Az állomásos feladat két költségből a **kisebbet** választja.
+A Fibonacci-sorozatban $F_0=0$ és $F_1=1$. Minden további elem a két előző összege. Az első eset az $F_7=13$ értékig tölti ki a táblát. Figyeld meg, hogy itt két állapot **összege** kell. Az állomásos feladat két költségből a **kisebbet** választja.
 
 </Block>
 
@@ -174,7 +170,9 @@ Az <Term name="Állapot" variant="underline">állapotot</Term> a Fibonacci-péld
 
 </Callout>
 
-<FibonacciLab client:visible />
+<TableStepper client:visible name="fibonacci" examples={[
+  { name: 'n = 7', params: { n: 7 } },
+]} />
 
 ### Leghosszabb közös részsorozat
 
@@ -186,11 +184,13 @@ A $L[i,j]$ cella az első szöveg első $i$, illetve a második első $j$ karakt
 
 <Block id="algel-dinamikus-programozas-02-bekezdes-12">
 
-Írd be a **KERT** és **KERET** szavakat. A hossz 4, mert a teljes rövidebb szó megkapható a másodikból egy E kihagyásával. A részsorozat elemeinek sorrendje kötött, a helyük között lehet kihagyás.
+A **KERT** és **KERET** szavakra a hossz 4, mert a teljes rövidebb szó megkapható a másodikból egy E kihagyásával. A részsorozat elemeinek sorrendje kötött, a helyük között lehet kihagyás.
 
 </Block>
 
-<LcsLab client:visible />
+<SequenceStepper client:visible name="lcs" examples={[
+  { name: 'KERT és KERET', params: { X: 'KERT', Y: 'KERET', tie: 'fel' } },
+]} />
 
 <SourceLink id="algel-dp-lcs-mit">Az MIT 16. előadása ugyanezt a feladatot szuffixumokkal fogalmazza meg.</SourceLink>
 
@@ -208,7 +208,9 @@ Próbáld ki ugyanazt a két szót. A **KERT → KERET** átírás távolsága 1
 
 </Block>
 
-<EditDistanceLab client:visible />
+<SequenceStepper client:visible name="szerkesztesiTavolsag" examples={[
+  { name: 'KERT → KERET', params: { X: 'KERT', Y: 'KERET' } },
+]} />
 
 <SourceLink id="algel-dp-edit-mit">A szerkesztési távolság állapotai és határértékei az MIT 16. gyakorlatán.</SourceLink>
 
@@ -226,7 +228,7 @@ Az elődpozíció mutatja, melyik korábbi elemtől kaptuk a legjobb hosszt. A k
 
 </Block>
 
-<LisLab client:visible />
+<SequenceStepper client:visible name="novekvoReszsorozat" />
 
 ### Új állapot tervezése fán, prefixen és rácson
 
@@ -398,7 +400,7 @@ Az idő továbbra is $\Theta(nr)$, a tár $\Theta(r+1)$ tárolt egész szám. A 
 
 <Block id="algel-dinamikus-programozas-03-bekezdes-11">
 
-Állíts be 9 elemet és 4 kiválasztást. Kövesd a két előzményt az utolsó celláig. Próbáld ki a $k=0$ és a $k>n$ értékeket is.
+Az első esetben 9 elemből választunk 4-et. Kövesd a két előzményt az utolsó celláig.
 
 </Block>
 
@@ -408,7 +410,9 @@ A <Term name="Binomiális együttható" variant="highlight">binomiális együtth
 
 </Callout>
 
-<PascalLab client:visible />
+<TableStepper client:visible name="binomialis" examples={[
+  { name: 'C(9, 4)', params: { n: 9, k: 4 } },
+]} />
 
 <ExamExample title="Hány út kerül el egy kijelölt mezőt?">
 
@@ -511,6 +515,17 @@ Az optimum a szenzormodul és az adatgyűjtő. Tömegük $3+5=8$, értékük $8+
 
 </Block>
 
+<Block id="algel-dinamikus-programozas-04-moho">
+
+Ha a tárgyak darabolhatók, ugyanez a mohó sorrend optimális: az adatgyűjtő háromötöde kitölti a maradék helyet, az érték 21,2. A tört változat optimuma mindig felső korlát a 0/1 változatéra.
+
+</Block>
+
+<TableStepper client:visible name="mohoHatizsak" examples={[
+  { name: 'A négy eszköz, 0/1', params: { w: [2, 3, 5, 6], v: [6, 8, 12, 13], W: 8, valt: '01' } },
+  { name: 'A négy eszköz, darabolva', params: { w: [2, 3, 5, 6], v: [6, 8, 12, 13], W: 8, valt: 'tort' } },
+]} />
+
 ### Hátizsák algoritmus és bizonyítás
 
 ```text
@@ -573,28 +588,24 @@ A költség a kapacitás számértékétől függ. A $C=2^{15}$ szám 16 biten l
 
 <Block id="algel-dinamikus-programozas-04-bekezdes-13">
 
-Illeszd be a négy sort a tárgymezőbe, és a kapacitást állítsd 8-ra. Ugrás a végére után ellenőrizd az összértéket és a bekerült tárgyak sorszámát.
+Az első eset a fenti négy eszköz, 8-as kapacitással. Futtasd a végéig, és ellenőrizd az összértéket meg a bekerült tárgyak sorszámát.
 
 </Block>
-
-```text
-2 6
-3 8
-5 12
-6 13
-```
 
 <Callout kind="definition" title="Mit tárol a hátizsáktábla cellája?">
 
 <Block id="algel-dinamikus-programozas-04-bekezdes-14">
 
-A <Term name="Kapacitáskorlát" variant="both">kapacitáskorlát</Term> $c$ a legtöbb megengedett összsúly. A $D[i,c]$ cella az első $i$ tárgyból elérhető legnagyobb összértéket tárolja ebben a keretben. Ha a következő tárgy belefér, a labor összeveti a kihagyását a felvételével. Mindkét ág az előző sorból indul.
+A <Term name="Kapacitáskorlát" variant="both">kapacitáskorlát</Term> $c$ a legtöbb megengedett összsúly. A $D[i,c]$ cella az első $i$ tárgyból elérhető legnagyobb összértéket tárolja ebben a keretben. Ha a következő tárgy belefér, a léptető összeveti a kihagyását a felvételével. Mindkét ág az előző sorból indul.
 
 </Block>
 
 </Callout>
 
-<KnapsackLab client:visible />
+<TableStepper client:visible name="hatizsak" examples={[
+  { name: 'A négy eszköz, kapacitás 8', params: { w: [2, 3, 5, 6], v: [6, 8, 12, 13], W: 8 } },
+  { name: 'Ugyanez 9-es kapacitással', params: { w: [2, 3, 5, 6], v: [6, 8, 12, 13], W: 9 } },
+]} />
 
 <ExamExample title="Mi változik egy egységgel nagyobb keretnél?">
 
@@ -636,6 +647,10 @@ A válasz $P[n,b]$. A tábla $(n+1)(b+1)$ cellájának kitöltése $O(nb)$ lép�
 | 1 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 1 | 0 |
 | 3 | 1 | 0 | 0 | 1 | 1 | 1 | 0 | 1 | 1 | **1** |
+
+<TableStepper client:visible name="reszletosszeg" examples={[
+  { name: 'a = (3, 5, 4), b = 9', params: { w: [3, 5, 4], W: 9 } },
+]} />
 
 <Callout kind="warning" title="Saját sor vagy előző sor?">
 
