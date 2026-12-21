@@ -1,13 +1,5 @@
 export const graphShapes = {
-  bfs: { directed: false, weighted: false },
-  dijkstra: { directed: true, weighted: true },
-  'bellman-ford': { directed: true, weighted: true },
-  'dag-shortest-path': { directed: true, weighted: true },
-  kruskal: { directed: false, weighted: true },
   euler: { directed: false, weighted: false },
-  dfs: { directed: true, weighted: false },
-  'topological-dfs': { directed: true, weighted: false },
-  topological: { directed: true, weighted: false },
   'max-flow': { directed: true, weighted: true },
   menger: { directed: false, weighted: false },
   connectivity: { directed: false, weighted: false },
@@ -20,7 +12,7 @@ export function minimumGraphVertices(algorithm: Algorithm) {
 }
 export type Graph = { vertices: string[]; edges: Edge[] }
 type Edge = { from: string; to: string; weight: number }
-type EdgeState = 'selected' | 'rejected' | 'walking'
+type EdgeState = 'selected' | 'walking'
 type Row = { vertex: string; values: string[] }
 type ResidualArc = { from: string; to: string; capacity: number; edge: number; reverse: boolean }
 
@@ -30,21 +22,11 @@ export type Step = {
   rows: Row[]
   summary: string
   edges: (EdgeState | undefined)[]
-  edgeNotes?: (string | undefined)[]
   activeVertex?: string
   activeEdge?: number
-  codeLine?: number
-  unbounded?: string[]
-  topologicalOrder?: string[]
   decomposition?: FlowDecomposition
   menger?: MengerCertificate
   connectivity?: Connectivity
-  traversal?: {
-    stack: string[]
-    discovered: string[]
-    finished: string[]
-    order?: string[]
-  }
   flow?: {
     value: number
     amounts: number[]
@@ -103,332 +85,14 @@ export function parseGraph(algorithm: Algorithm, vertexInput: string, edgeInput:
     }
     // Thousandths keep comparisons and sums exact for decimal inputs.
     const weight = weighted ? Math.round(Number(weightText.replace(',', '.')) * 1000) : 0
-    if (weight < 0 && (algorithm === 'dijkstra' || algorithm === 'max-flow')) {
-      const quantity = algorithm === 'max-flow' ? 'kapacitása' : 'súlya'
-      throw new GraphInputError('edges', `${line}: a(z) ${from} → ${to} él ${quantity} legyen nemnegatív.`)
+    if (weight < 0 && algorithm === 'max-flow') {
+      throw new GraphInputError('edges', `${line}: a(z) ${from} → ${to} él kapacitása legyen nemnegatív.`)
     }
     seen.add(key)
     edges.push({ from, to, weight })
     if (edges.length > maximumGraphEdges) throw new GraphInputError('edges', `A laborban legfeljebb ${maximumGraphEdges} élt adhatsz meg.`)
   }
   return { vertices, edges }
-}
-
-export const breadthFirstCode = [
-  'd[s] ← 0, tedd s-t az üres sorba',
-  'amíg a sor nem üres: vedd ki az első csúcsot',
-  '  minden még fel nem fedezett szomszédra:',
-  '    d[v] ← d[u] + 1, előd[v] ← u, tedd v-t a sorba',
-  'az el nem ért csúcsok távolsága ∞',
-] as const
-
-function breadthFirst(graph: Graph, start: string): Step[] {
-  const adjacent = undirectedNeighbors(graph)
-  const distances = new Map([[start, 0]])
-  const parents = new Map<string, { vertex: string; edge: number }>()
-  const queue = [start]
-  const steps: Step[] = []
-  function record(codeLine: number, title: string, explanation: string, activeVertex?: string, activeEdge?: number) {
-    const tree = new Set([...parents.values()].map(({ edge }) => edge))
-    steps.push({ codeLine, title, explanation, activeVertex, activeEdge,
-      rows: graph.vertices.map(vertex => ({ vertex, values: [String(distances.get(vertex) ?? '∞'), parents.get(vertex)?.vertex ?? '—'] })),
-      summary: `Sor (elejétől): ${queue.join(' → ') || 'üres'}.`,
-      edges: graph.edges.map((_, index) => tree.has(index) ? 'selected' : undefined),
-      edgeNotes: graph.edges.map((_, index) => tree.has(index) ? 'BFS-fa éle' : undefined),
-    })
-  }
-  record(0, 'Kezdőállapot', `A sor kezdetben csak a(z) ${start} csúcsot tartalmazza.`, start)
-  while (queue.length) {
-    const vertex = queue.shift()!
-    record(1, `${vertex} kikerül a sorból`, `A(z) ${vertex} csúcs szomszédait vizsgáljuk.`, vertex)
-    for (const neighbor of adjacent.get(vertex)!) {
-      if (distances.has(neighbor.vertex)) continue
-      const distance = distances.get(vertex)! + 1
-      distances.set(neighbor.vertex, distance)
-      parents.set(neighbor.vertex, { vertex, edge: neighbor.edge })
-      queue.push(neighbor.vertex)
-      record(3, `${neighbor.vertex} sorba került`,
-        `A(z) ${neighbor.vertex} csúcs elődje ${vertex}, éltávolsága ${distance}.`, neighbor.vertex, neighbor.edge)
-    }
-  }
-  const unreachable = graph.vertices.filter(vertex => !distances.has(vertex))
-  record(4, 'A bejárás véget ért', unreachable.length ? `Elérhetetlen csúcsok: ${unreachable.join(', ')}.` : 'Minden csúcsot elértünk.')
-  return steps
-}
-
-function dijkstra(graph: Graph, start: string, target: string): Step[] {
-  const { vertices, edges } = graph
-  const outgoing = outgoingEdges(graph)
-  const distances = new Map(vertices.map(vertex => [vertex, vertex === start ? 0 : Infinity]))
-  const parents = new Map<string, number>()
-  const settled = new Set<string>()
-  const steps: Step[] = []
-  function record(codeLine: number, title: string, explanation: string, activeVertex?: string, activeEdge?: number, path?: number[]) {
-    const selected = new Set(path ?? parents.values())
-    steps.push({ codeLine, title, explanation, activeVertex, activeEdge,
-      rows: vertices.map(vertex => {
-        const parent = parents.get(vertex)
-        const distance = distances.get(vertex)!
-        return { vertex, values: [formatWeight(distance), parent === undefined ? '—' : edges[parent].from,
-          settled.has(vertex) ? 'Végleges' : path ? 'Elérhetetlen' : Number.isFinite(distance) ? 'Becsült' : 'Még nincs elérve'] }
-      }),
-      summary: `Véglegesített csúcsok: ${Array.from(settled).join(', ') || '—'}.`,
-      edges: edges.map((_, index) => selected.has(index) ? 'selected' : undefined),
-    })
-  }
-  record(0, 'Kezdőállapot', `${start} távolsága 0. A többi csúcshoz még nem ismerünk utat, ezért a távolságuk ∞.`, start)
-  while (true) {
-    let active: string | undefined
-    let smallest = Infinity
-    for (const vertex of vertices) {
-      const distance = distances.get(vertex)!
-      if (!settled.has(vertex) && distance < smallest) {
-        active = vertex
-        smallest = distance
-      }
-    }
-    if (active === undefined) break
-    settled.add(active)
-    record(1, `${active} véglegesítve`, `${formatWeight(smallest)} a legkisebb még nem véglegesített véges távolság. A nemnegatív élek miatt egy másik úton már nem kaphatunk kisebb értéket.`, active)
-    for (const index of outgoing.get(active)!) {
-      const edge = edges[index]
-      const name = `${edge.from} → ${edge.to}`
-      if (settled.has(edge.to)) {
-        record(2, `${name} kihagyva`, `${edge.to} távolsága már végleges.`, active, index)
-        continue
-      }
-      const candidate = smallest + edge.weight
-      const previous = distances.get(edge.to)!
-      const calculation = `${formatWeight(smallest)} + (${formatWeight(edge.weight)}) = ${formatWeight(candidate)}`
-      if (candidate < previous) {
-        distances.set(edge.to, candidate)
-        parents.set(edge.to, index)
-        record(4, `${name} javítja a távolságot`, `${calculation}, ami kisebb mint ${formatWeight(previous)}. ${edge.to} új elődje ${active}.`, active, index)
-      } else {
-        record(3, `${name} nem javít`, `${calculation}, ami legalább akkora, mint ${formatWeight(previous)}. A távolság és az előd változatlan.`, active, index)
-      }
-    }
-  }
-  const path: number[] = []
-  let end = target
-  while (parents.has(end)) {
-    const index = parents.get(end)!
-    path.unshift(index)
-    end = edges[index].from
-  }
-  const distance = distances.get(target)!
-  record(5, 'A futás véget ért', Number.isFinite(distance)
-    ? `Legrövidebb út: ${[start, ...path.map(index => edges[index].to)].join(' → ')}. Összsúly: ${formatWeight(distance)}.`
-    : `${target} elérhetetlen ${start} csúcsból. Nem maradt véges távolságú feldolgozatlan csúcs.`, target, undefined, path)
-  return steps
-}
-
-export const bellmanFordCode = [
-  'd[s] ← 0, minden más d[v] ← ∞',
-  'ismételd legfeljebb |V| − 1 menetben:',
-  '  előző ← d másolata',
-  '  minden u → v élre:',
-  '    ha előző[u] + w(u, v) < d[v]: frissítsd d[v]-t',
-  '  ha semmi sem változott: állj meg',
-  'jelöld a még javítható élek célcsúcsait',
-  'terjeszd a jelölést a kimenő éleken',
-  'a megjelölt csúcsok távolsága −∞',
-] as const
-
-export const dagShortestPathCode = [
-  'keress topologikus sorrendet',
-  'ha irányított kör van: állj meg',
-  'd[s] ← 0, minden más d[v] ← ∞',
-  'járd be a csúcsokat topologikus sorrendben',
-  '  minden u → v élre: jelölt ← d[u] + w(u, v)',
-  '  ha jelölt < d[v]: frissítsd a címkét és az elődöt',
-  'olvasd ki az utat a cél elődeiből',
-] as const
-
-function dagShortestPath(graph: Graph, start: string, target: string): Step[] {
-  const { vertices, edges } = graph
-  const { topologicalOrder, explanation, edges: cycleEdges, edgeNotes } = topological(graph).at(-1)!
-  const first: Step = { title: 'Topologikus rendezés', explanation: 'A súlyokat egyelőre figyelmen kívül hagyjuk.',
-    rows: [], summary: '', edges: [], codeLine: 0 }
-  if (!topologicalOrder) return [first, { title: 'Kör miatt megállt a futás', explanation,
-    rows: [], summary: '', edges: cycleEdges.map(state => state === 'rejected' ? 'walking' : undefined), edgeNotes, codeLine: 1 }]
-
-  const order = topologicalOrder
-  const distances = new Map(vertices.map(vertex => [vertex, vertex === start ? 0 : Infinity]))
-  const parents = new Map<string, number>()
-  const processed = new Set<string>()
-  const outgoing = outgoingEdges(graph)
-  const steps = [first]
-  function record(codeLine: number, title: string, explanation: string, activeVertex?: string, activeEdge?: number, path?: number[]) {
-    const selected = new Set(path ?? parents.values())
-    steps.push({ codeLine, title, explanation, activeVertex, activeEdge, topologicalOrder: order,
-      rows: vertices.map(vertex => {
-        const distance = distances.get(vertex)!
-        const parent = parents.get(vertex)
-        const state = Number.isFinite(distance) ? (processed.has(vertex) ? 'Végleges' : 'Becsült')
-          : processed.has(vertex) ? 'Elérhetetlen' : 'Még nincs elérve'
-        return { vertex, values: [formatWeight(distance), parent === undefined ? '—' : edges[parent].from, state] }
-      }),
-      summary: `Topologikus sorrend: ${order.join(' → ')}.`,
-      edges: edges.map((_, index) => selected.has(index) ? 'selected' : undefined),
-    })
-  }
-  record(2, 'Kezdőcímkék', `${start} távolsága 0. A többi csúcs címkéje ∞.`)
-  for (const vertex of order) {
-    processed.add(vertex)
-    const distance = distances.get(vertex)!
-    record(3, `${vertex} sorra kerül`, Number.isFinite(distance)
-      ? 'Minden bejövő él korábbi csúcsból indul, ezért a címke már végleges.'
-      : 'A csúcs elérhetetlen, így innen nem javíthatunk más címkéket.', vertex)
-    if (!Number.isFinite(distance)) continue
-    for (const index of outgoing.get(vertex)!) {
-      const { to, weight } = edges[index]
-      const candidate = distance + weight
-      const current = distances.get(to)!
-      const calculation = `${formatWeight(distance)} + (${formatWeight(weight)}) = ${formatWeight(candidate)}`
-      if (candidate < current) {
-        distances.set(to, candidate)
-        parents.set(to, index)
-        record(5, `${vertex} → ${to} javít`, `${calculation} < ${formatWeight(current)}.`, vertex, index)
-      } else {
-        record(4, `${vertex} → ${to} változatlan`, `${calculation}. A jelenlegi címke ${formatWeight(current)}.`, vertex, index)
-      }
-    }
-  }
-  const path: number[] = []
-  for (let vertex = target; parents.has(vertex);) {
-    const index = parents.get(vertex)!
-    path.unshift(index)
-    vertex = edges[index].from
-  }
-  const distance = distances.get(target)!
-  record(6, 'A futás véget ért', Number.isFinite(distance)
-    ? `Legrövidebb út: ${[start, ...path.map(index => edges[index].to)].join(' → ')}. Összsúly: ${formatWeight(distance)}.`
-    : `${target} elérhetetlen ${start} csúcsból.`, target, undefined, path)
-  return steps
-}
-
-function bellmanFord({ vertices, edges }: Graph, start: string, target: string): Step[] {
-  const distances = new Map(vertices.map(vertex => [vertex, vertex === start ? 0 : Infinity]))
-  const parents = new Map<string, number>()
-  const unbounded = new Set<string>()
-  const steps: Step[] = []
-  let round = 0
-  function record(codeLine: number, title: string, explanation: string, activeEdge?: number, path?: number[]) {
-    const selected = new Set(path ?? parents.values())
-    steps.push({ codeLine, title, explanation, activeEdge, activeVertex: activeEdge === undefined ? undefined : edges[activeEdge].to,
-      unbounded: [...unbounded],
-      rows: vertices.map(vertex => {
-        const parent = parents.get(vertex)
-        const distance = distances.get(vertex)!
-        const affected = unbounded.has(vertex)
-        return { vertex, values: [formatWeight(affected && codeLine === 8 ? -Infinity : distance),
-          affected || parent === undefined ? '—' : edges[parent].from,
-          affected ? 'Negatív kör érinti' : Number.isFinite(distance) ? 'Elérhető' : codeLine === 8 ? 'Elérhetetlen' : 'Még nincs elérve'] }
-      }),
-      summary: round ? `${round}. menet` : 'Előkészítés',
-      edges: edges.map((_, index) => selected.has(index) ? 'selected' : undefined),
-    })
-  }
-  record(0, 'Kezdőállapot', `${start} távolsága 0. A többi csúcs címkéje ∞.`)
-  for (round = 1; round < vertices.length; round++) {
-    const previous = new Map(distances)
-    let changed = false
-    record(2, `${round}. menet indul`, 'Az élek kezdőpontjainál csak az előző menet végén kapott értékeket használjuk.')
-    for (const [index, { from, to, weight }] of edges.entries()) {
-      const base = previous.get(from)!
-      const candidate = base + weight
-      const current = distances.get(to)!
-      if (candidate < current) {
-        distances.set(to, candidate)
-        parents.set(to, index)
-        changed = true
-        record(4, `${from} → ${to} javít`, `${formatWeight(base)} + (${formatWeight(weight)}) = ${formatWeight(candidate)} < ${formatWeight(current)}.`, index)
-      } else {
-        record(3, `${from} → ${to} változatlan`, Number.isFinite(base)
-          ? `Az új jelölt ${formatWeight(candidate)}, a jelenlegi címke ${formatWeight(current)}.`
-          : `${from} csúcshoz az előző menet végén még nem ismertünk utat.`, index)
-      }
-    }
-    if (!changed) {
-      record(5, 'Megállás', 'A teljes menet alatt egyetlen címke sem csökkent.')
-      break
-    }
-  }
-  round = Math.min(round, vertices.length - 1)
-  record(6, 'Negatív kör ellenőrzése', 'Egy külön ellenőrzésben a címkéket rögzítjük, és megkeressük a még javítható éleket.')
-  for (const [index, { from, to, weight }] of edges.entries()) {
-    if (distances.get(from)! + weight >= distances.get(to)!) continue
-    unbounded.add(to)
-    record(6, `${to} megjelölve`, `A(z) ${from} → ${to} él még javítana a címkén. A forrásból elérhető negatív kör hatása eljut ide.`, index)
-  }
-  // Set iteration visits new entries once, in insertion order.
-  for (const vertex of unbounded) {
-    for (const [index, { from, to }] of edges.entries()) {
-      if (vertex !== from || unbounded.has(to)) continue
-      unbounded.add(to)
-      record(7, `A jelölés eléri ${to} csúcsot`, `A körön tetszőlegesen sokszor áthaladhatunk, majd a(z) ${from} → ${to} él mentén továbbléphetünk.`, index)
-    }
-  }
-
-  const path: number[] = []
-  const distance = distances.get(target)!
-  if (!unbounded.has(target) && Number.isFinite(distance)) {
-    for (let vertex = target; vertex !== start;) {
-      const index = parents.get(vertex)!
-      path.unshift(index)
-      vertex = edges[index].from
-    }
-  }
-  record(8, 'A futás véget ért', unbounded.has(target)
-    ? `${target} távolsága −∞. A negatív kör egyre kisebb összsúlyú sétákat ad, így nincs legrövidebb út.`
-    : Number.isFinite(distance)
-      ? `Legrövidebb út: ${[start, ...path.map(index => edges[index].to)].join(' → ')}. Összsúly: ${formatWeight(distance)}.`
-      : `${target} elérhetetlen ${start} csúcsból.`, undefined, path)
-  return steps
-}
-
-function kruskal({ vertices, edges }: Graph): Step[] {
-  const components = new Map(vertices.map(vertex => [vertex, vertex]))
-  const order = edges.map((_, index) => index).sort((a, b) => edges[a].weight - edges[b].weight || a - b)
-  const states: Step['edges'] = edges.map(() => undefined)
-  let total = 0
-  let count = 0
-  const steps: Step[] = []
-  function record(title: string, explanation: string, activeEdge?: number) {
-    steps.push({ title, explanation, activeEdge, edges: [...states],
-      rows: vertices.map(vertex => ({ vertex, values: [components.get(vertex)!] })),
-      summary: `Összsúly: ${formatWeight(total)}. Kiválasztott élek: ${count}. Komponensek: ${vertices.length - count}.`,
-    })
-  }
-  const sortedNames = order.map(index => {
-    const { from, to, weight } = edges[index]
-    return `${from}–${to} (${formatWeight(weight)})`
-  })
-  record('Élsorrend', sortedNames.length
-    ? `Növekvő súly szerint vizsgálunk: ${sortedNames.join(', ')}. Azonos súlynál a bemeneti sorrend dönt.`
-    : 'A gráfnak nincs éle, ezért minden csúcs önálló komponens marad.')
-  for (const index of order) {
-    if (count === vertices.length - 1) break
-    const edge = edges[index]
-    const from = components.get(edge.from)!
-    const to = components.get(edge.to)!
-    const name = `${edge.from}–${edge.to}`
-    if (from === to) {
-      states[index] = 'rejected'
-      record(`${name} elutasítva`, 'A két végpont már egy komponensben van. Az új él kört zárna be.', index)
-    } else {
-      states[index] = 'selected'
-      count++
-      total += edge.weight
-      for (const vertex of vertices) if (components.get(vertex) === to) components.set(vertex, from)
-      record(`${name} elfogadva`, 'Ez a soron következő legkisebb súlyú él. Két külön komponenst köt össze, ezért felvesszük és egyesítjük őket.', index)
-    }
-  }
-  record('A futás véget ért', count === vertices.length - 1
-    ? `Elkészült a minimális feszítőfa. Összsúly: ${formatWeight(total)}.`
-    : `A gráf nem összefüggő. Minimális feszítőerdő készült ${vertices.length - count} komponenssel.`)
-  return steps
 }
 
 function euler({ vertices, edges }: Graph): Step[] {
@@ -497,151 +161,6 @@ function euler({ vertices, edges }: Graph): Step[] {
   return steps
 }
 
-function outgoingEdges({ vertices, edges }: Graph) {
-  const outgoing = new Map(vertices.map(vertex => [vertex, [] as number[]]))
-  edges.forEach(({ from }, index) => outgoing.get(from)!.push(index))
-  return outgoing
-}
-
-function dfs(graph: Graph, start: string, topological = false): Step[] {
-  const { vertices, edges } = graph
-  const outgoing = outgoingEdges(graph)
-  const discovered = new Map<string, number>()
-  const finished = new Map<string, number>()
-  const parents = new Map<string, string>()
-  const stack: string[] = []
-  const roots: string[] = []
-  const states: Step['edges'] = edges.map(() => undefined)
-  const notes: NonNullable<Step['edgeNotes']> = edges.map(() => undefined)
-  const steps: Step[] = []
-  let time = 0
-
-  function record(codeLine: number, title: string, explanation: string, activeVertex?: string, activeEdge?: number, cycle = false) {
-    const exited = Array.from(finished.keys())
-    steps.push({ codeLine, title, explanation, activeVertex, activeEdge, edges: [...states], edgeNotes: [...notes],
-      summary: `Verem (aljától a tetejéig): ${stack.join(' → ') || 'üres'}. Gyökerek: ${roots.join(', ') || '—'}.`,
-      traversal: {
-        stack: [...stack], discovered: Array.from(discovered.keys()), finished: exited,
-        order: topological && !cycle ? exited.toReversed() : undefined,
-      },
-      rows: vertices.map(vertex => {
-        const state = finished.has(vertex) ? 'Befejezett (fekete)' : discovered.has(vertex) ? 'Aktív (szürke)' : 'Fel nem fedezett (fehér)'
-        return { vertex, values: [String(discovered.get(vertex) ?? '—'), String(finished.get(vertex) ?? '—'), parents.get(vertex) ?? '—', state] }
-      }),
-    })
-  }
-
-  function visit(vertex: string, via?: number): boolean {
-    discovered.set(vertex, ++time)
-    stack.push(vertex)
-    record(1, `${vertex} felfedezve`, via === undefined
-      ? 'A következő még fel nem fedezett csúcsból új DFS-fa indul.'
-      : `${edges[via].from} → ${vertex} faél. A cél még fehér, ezért belépünk, és a verem tetejére kerül.`, vertex, via)
-    for (const index of outgoing.get(vertex)!) {
-      const { to } = edges[index]
-      const name = `${vertex} → ${to}`
-      if (!discovered.has(to)) {
-        states[index] = 'selected'
-        notes[index] = 'Faél'
-        parents.set(to, vertex)
-        if (!visit(to, index)) return false
-      } else if (!finished.has(to)) {
-        states[index] = 'rejected'
-        notes[index] = 'Visszaél'
-        if (topological) {
-          const cycle = [...stack.slice(stack.indexOf(to)), to]
-          record(2, 'Nincs topologikus sorrend', `A visszaél irányított kört zár: ${cycle.join(' → ')}.`, vertex, index, true)
-          return false
-        }
-        record(2, `${name} visszaél`, `${to} még a veremben van, ezért ez az él az aktuális ág egyik őséhez vezet és irányított kört zár.`, vertex, index)
-      } else {
-        const forward = discovered.get(vertex)! < discovered.get(to)!
-        notes[index] = forward ? 'Előreél' : 'Keresztél'
-        record(3, `${name} ${forward ? 'előreél' : 'keresztél'}`, forward
-          ? `${to} egy már befejezett leszármazott. Ezen az élen nem fedezünk fel új csúcsot.`
-          : `${to} korábban befejeződött, és nem az aktuális csúcs leszármazottja.`, vertex, index)
-      }
-    }
-    stack.pop()
-    finished.set(vertex, ++time)
-    record(4, `${vertex} befejezve`, 'Minden kimenő élét megvizsgáltuk. A csúcs kikerül a veremből, és befejezési időbélyeget kap.'
-      + (topological ? ' A készülő sorrend elejére kerül.' : ''), vertex)
-    return true
-  }
-
-  record(0, 'Kezdőállapot', 'Minden csúcs fehér, a verem üres. A be- és kilépéskor ugyanazt az órát növeljük.')
-  for (const vertex of [start, ...vertices]) {
-    if (discovered.has(vertex)) continue
-    roots.push(vertex)
-    if (!visit(vertex)) return steps
-  }
-  record(5, 'A futás véget ért', topological
-    ? `Topologikus sorrend: ${Array.from(finished.keys()).reverse().join(' → ')}. Minden él előrefelé mutat ebben a sorrendben.`
-    : `Minden csúcs befejeződött. Felfedezési sorrend: ${Array.from(discovered.keys()).join(' → ')}.`)
-  return steps
-}
-
-function topological(graph: Graph): Step[] {
-  const { vertices, edges } = graph
-  const outgoing = outgoingEdges(graph)
-  const incoming = new Map(vertices.map(vertex => [vertex, 0]))
-  for (const { to } of edges) incoming.set(to, incoming.get(to)! + 1)
-  const queue = vertices.filter(vertex => incoming.get(vertex) === 0)
-  const position = new Map<string, number>()
-  const states: Step['edges'] = edges.map(() => undefined)
-  const notes: NonNullable<Step['edgeNotes']> = edges.map(() => undefined)
-  const steps: Step[] = []
-
-  function record(title: string, explanation: string, activeVertex?: string, activeEdge?: number) {
-    steps.push({ title, explanation, activeVertex, activeEdge, edges: [...states], edgeNotes: [...notes],
-      summary: `Sor (elejétől): ${queue.join(' → ') || 'üres'}. Eddigi sorrend: ${Array.from(position.keys()).join(' → ') || '—'}.`,
-      rows: vertices.map(vertex => ({ vertex, values: [String(incoming.get(vertex)), String(position.get(vertex) ?? '—')] })),
-    })
-  }
-
-  record('Kezdőállapot', 'Kiszámoljuk a befokokat. A nulla befokú csúcsok a megadási sorrendben kerülnek a sorba.')
-  while (queue.length) {
-    const vertex = queue.shift()!
-    position.set(vertex, position.size + 1)
-    record(`${vertex} a sorrendbe került`, 'A sor elején állt, és már nincs olyan bejövő éle, amely még ki nem írt csúcsból indulna.', vertex)
-    for (const index of outgoing.get(vertex)!) {
-      const { to } = edges[index]
-      const before = incoming.get(to)!
-      const after = before - 1
-      incoming.set(to, after)
-      states[index] = 'selected'
-      notes[index] = 'Feldolgozott él'
-      if (after === 0) queue.push(to)
-      record(`${vertex} → ${to} feldolgozva`, `${to} befoka ${before}-ról ${after}-ra csökkent.${after === 0 ? ' A csúcs bekerül a sor végére.' : ''}`, vertex, index)
-    }
-  }
-  if (position.size === vertices.length) {
-    record('A futás véget ért', `Topologikus sorrend: ${Array.from(position.keys()).join(' → ')}. Minden él a sorrendben előre mutat.`)
-    steps.at(-1)!.topologicalOrder = [...position.keys()]
-  } else {
-    // Every remaining vertex has an incoming edge from another remaining vertex.
-    // Following these edges backwards eventually repeats a vertex and identifies a cycle.
-    const remaining = vertices.filter(vertex => !position.has(vertex))
-    const chain = new Map<string, number>()
-    const backwards: number[] = []
-    let vertex = remaining[0]
-    while (!chain.has(vertex)) {
-      chain.set(vertex, backwards.length)
-      const index = edges.findIndex(edge => edge.to === vertex && !position.has(edge.from))
-      backwards.push(index)
-      vertex = edges[index].from
-    }
-    const cycle = backwards.slice(chain.get(vertex)).reverse()
-    for (const index of cycle) {
-      states[index] = 'rejected'
-      notes[index] = 'A kör éle'
-    }
-    const cyclePath = [vertex, ...cycle.map(index => edges[index].to)]
-    record('Nincs topologikus sorrend', `A sor kiürült, de maradtak csúcsok: ${remaining.join(', ')}. A gráfban irányított kör van: ${cyclePath.join(' → ')}.`)
-  }
-  return steps
-}
-
 function maxFlow({ vertices, edges }: Graph, source: string, sink: string): Step[] {
   const amounts = edges.map(() => 0)
   let value = 0
@@ -707,14 +226,6 @@ function maxFlow({ vertices, edges }: Graph, source: string, sink: string): Step
 }
 
 export function graphTrace(algorithm: Algorithm, graph: Graph, start: string, target: string, mengerMode: MengerMode = 'edge'): Step[] {
-  if (algorithm === 'bfs') return breadthFirst(graph, start)
-  if (algorithm === 'dijkstra') return dijkstra(graph, start, target)
-  if (algorithm === 'bellman-ford') return bellmanFord(graph, start, target)
-  if (algorithm === 'dag-shortest-path') return dagShortestPath(graph, start, target)
-  if (algorithm === 'kruskal') return kruskal(graph)
-  if (algorithm === 'dfs') return dfs(graph, start)
-  if (algorithm === 'topological-dfs') return dfs(graph, start, true)
-  if (algorithm === 'topological') return topological(graph)
   if (algorithm === 'max-flow') return maxFlow(graph, start, target)
   if (algorithm === 'connectivity') {
     const connectivity = analyzeConnectivity(graph)

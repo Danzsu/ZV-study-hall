@@ -7,7 +7,8 @@ objectives: ["Felismerni, hogy a vizsgakérdés döntést, tanút, optimális é
 ---
 
 import { QueensLab } from '@/components/queens-lab'
-import { BinPackingLab } from '@/components/bin-packing-lab'
+import { ApproximationStepper } from '@/components/steppers/approximation'
+import { ReductionStepper } from '@/components/steppers/reductions'
 
 ## Bevezetés
 
@@ -455,6 +456,11 @@ $$
 Ha z hamis, a második klóz hamis x-et, a negyedik igaz x-et követel, ezért z igaz. A harmadik klóz miatt ekkor y hamis, az első klóz pedig csak igaz x-szel teljesül. Az x=igaz, y=hamis, z=igaz az egyetlen kielégítő értékadás, a tanú az 101 bitsorozat.
 </Reveal>
 
+<ReductionStepper client:visible name="satTanu" examples={[
+  { name: 'A fenti formula, 101', params: { phi: 'x ∨ y ∨ ¬z; ¬x ∨ z; ¬y ∨ ¬z; x ∨ z', a: 'x=I, y=H, z=I' } },
+  { name: 'Ugyanez, 111', params: { phi: 'x ∨ y ∨ ¬z; ¬x ∨ z; ¬y ∨ ¬z; x ∨ z', a: 'x=I, y=I, z=I' } },
+]} />
+
 <Callout kind="theorem" title="Cook–Levin-tétel">
 
 A SAT NP-teljes.
@@ -622,6 +628,18 @@ A helyesség és a méret bizonyítja, hogy a háromszínezhetőség Karp-reduk�
 
 </Block>
 
+### 3-SAT-ból független halmaz
+
+<Block id="algel-bonyolultsagelmelet-05-sat-fuggetlen">
+
+A 3-SAT a színezés nélkül, közvetlenül is visszavezethető. Minden klóz minden literálja kap egy csúcsot. Az egy klózhoz tartozó csúcsokat páronként összekötjük, és összekötünk minden $x$ és $\lnot x$ csúcspárt is. A küszöb a klózok száma. Kielégítő értékadásból klózonként egy igaz literált választunk, ezek között nincs él. Fordítva egy ekkora független halmaz minden klózból egy literált jelöl ki, és ezek ellentmondás nélkül egyszerre igazzá tehetők.
+
+</Block>
+
+<ReductionStepper client:visible name="satFuggetlenHalmaz" examples={[
+  { name: 'A korábbi formula', params: { phi: 'x ∨ y ∨ ¬z; ¬x ∨ z; ¬y ∨ ¬z; x ∨ z', a: 'x=I, y=H, z=I', mode: 'ertek' } },
+]} />
+
 ### Független halmazból klikk
 
 <Block id="algel-bonyolultsagelmelet-05-bekezdes-08">
@@ -639,6 +657,16 @@ Az x középpontú csillagban az x–p, x–q, x–r élek vannak. A p, q, r lev
 Az átalakítás minden párt legfeljebb egyszer vizsgál meg, ezért $O(n^2)$ párvizsgálat elég. Mivel a forrás NP-teljes, a klikk NP-nehéz, a tanúellenőrzéssel pedig NP-teljes.
 
 </Block>
+
+<Block id="algel-bonyolultsagelmelet-05-lefogo">
+
+A harmadik nézőpont a lefogó csúcshalmaz, amely minden él legalább egyik végpontját tartalmazza. Egy halmaz pontosan akkor független, ha a többi csúcs lefogó. A küszöb itt $k$ helyett $n-k$.
+
+</Block>
+
+<ReductionStepper client:visible name="klikkLefogo" examples={[
+  { name: 'A háromlevelű csillag', params: { G: 'x-p, x-q, x-r', S: 'p, q, r' } },
+]} />
 
 <SourceLink id="algel-bme-np-grafos">BME Algoritmuselmélet. Színezési jelöltek és komplementergráfos redukció.</SourceLink>
 
@@ -711,6 +739,17 @@ Sok vizsgakérdés egy Hamilton-probléma álruhája. Ha a küszöböt a csúcss
 A feladat neve kevés a besoroláshoz, a korlát tárgya dönt. A legfeljebb K súlyú feszítőfa Kruskallal P-beli, a legfeljebb k levelű feszítőfa NP-teljes. A legfeljebb k csúcsú kör P-beli, a legalább k csúcsú NP-teljes. A leghosszabb út általános gráfban NP-teljes, körmentes irányított gráfban polinomiális, mert ott a topologikus sorrend kizárja, hogy egy csúcsot kétszer érintsünk.
 
 </Block>
+
+<Block id="algel-bonyolultsagelmelet-hamilton-tsp">
+
+Az utazóügynök döntési változatánál a teljes gráfban az eredeti élek 1, a hiányzó élek 2 súlyt kapnak, a küszöb pedig $K=n$. Egy körút $n$ élből áll, ezért a súlya csak akkor lehet legfeljebb $n$, ha minden éle eredeti él.
+
+</Block>
+
+<ReductionStepper client:visible name="hamiltonTsp" examples={[
+  { name: 'Négypontos teljes gráf', params: { G: 'a-b, b-c, c-d, d-a, a-c, b-d', K: 'n' } },
+  { name: 'Négypontos út', params: { G: 'a-b, b-c, c-d', K: 'n' } },
+]} />
 
 <ExamExample title="Négy út- és körkérdés besorolása">
 
@@ -794,6 +833,16 @@ Minden aᵢ számból készítsünk egy tárgyat, amelynek súlya és értéke e
 A redukció és a hátizsák-ellenőrző együtt adja a döntési változat NP-teljességét. A törtrészekre bontható vagy ismételten választható tárgyak más megengedett megoldásokat adnának.
 
 </Block>
+
+<Block id="algel-bonyolultsagelmelet-06-reszhalmaz-particio">
+
+A részhalmazösszeg a partícióra is visszavezethető. Legyen a számok összege $S$. A listához hozzáveszünk egy $2S-T$ és egy $S+T$ értékű elemet, így az új összeg $4S$, egy rész pedig $2S$. A két új szám együtt $3S$, ezért külön oldalra kerül. A $2S-T$ mellé pontosan $T$ összegű eredeti elem kell. A léptető a célösszeget $b$-vel jelöli.
+
+</Block>
+
+<ReductionStepper client:visible name="reszletosszegParticio" examples={[
+  { name: '2, 4, 7 és b = 9', params: { a: [2, 4, 7], b: 9 } },
+]} />
 
 ### Ládapakolás mint döntési probléma
 
@@ -1068,6 +1117,18 @@ Nagy fokú, $d$ szomszédú csúcsnál a kizárás egy jelöltet vesz el, a befo
 
 </Block>
 
+### Hátizsák elágazással és korlátozással
+
+<Block id="algel-branch-and-bound-hatizsak">
+
+A 0/1 hátizsáknál minden szinten egy tárgyról döntünk. A felső korlát a maradék tárgyak darabolható változatának optimuma, amelyet az érték/súly arány szerinti mohó feltöltés ad. Ha ez nem nagyobb az eddigi legjobb értéknél, az ág lezárható. Az első eset ugyanaz a négy eszköz, amelyet a dinamikus programozásnál táblázattal oldottunk meg.
+
+</Block>
+
+<ApproximationStepper client:visible name="hatizsakKorlatozassal" examples={[
+  { name: 'Négy eszköz, W = 8', params: { items: [[2, 6], [3, 8], [5, 12], [6, 13]], W: 8 } },
+]} />
+
 ### BSz2-előismeretek
 
 - <LessonLink id="bsz2-algel-fak">Gyökeres fa, rekurzió és állapotfüggés</LessonLink>
@@ -1102,6 +1163,14 @@ Az út élei $ab,bc,cd$. Ha a bejárási sorrend $bc,ab,cd$, az algoritmus $bc$-
 
 </Reveal>
 
+<Block id="algel-approximation-lefogo">
+
+Ugyanez a mohó párosítás a legkisebb lefogó csúcshalmazra is kétszeres közelítést ad. Vegyük be minden kiválasztott él mindkét végpontját, ez $2|M|$ csúcs. Minden él lefogott, különben még felvehető lett volna. A kiválasztott éleknek nincs közös végpontjuk, ezért az optimum is legalább $|M|$ csúcsból áll.
+
+</Block>
+
+<ApproximationStepper client:visible name="lefogoHalmaz" />
+
 ### 2. Ládapakolás. First Fit és csökkenő sorrend
 
 <Callout kind="definition" title="Melyik ládát vizsgáljuk először?">
@@ -1114,11 +1183,14 @@ A kapacitás egységnyi, a tárgyak mérete $0<s_i\le1$. A cél a ládák szám�
 
 <Block id="algel-approximation-bekezdes-03">
 
-A gyakorlóban tízzel skáláztuk a méreteket. Így a láda kapacitása 10, a tárgyak mérete 4, 4, 6 és 6. A sorrend cseréje előtt tippeld meg, hogy a két 6-os tárgy mellé marad-e hely a 4-eseknek.
+A tárgyak mérete $0{,}4;\ 0{,}4;\ 0{,}6;\ 0{,}6$. A két futás előtt tippeld meg, hogy a két $0{,}6$ méretű tárgy mellé marad-e hely a kisebbeknek. A többi esetben a Next Fit is szerepel, amely csak az utolsóként nyitott ládát nézi.
 
 </Block>
 
-<BinPackingLab client:visible />
+<ApproximationStepper client:visible name="ladapakolas" examples={[
+  { name: 'First Fit', params: { a: [0.4, 0.4, 0.6, 0.6], alg: 'FF' } },
+  { name: 'First Fit Decreasing', params: { a: [0.4, 0.4, 0.6, 0.6], alg: 'FFD' } },
+]} />
 
 <Reveal title="Kövesd a négy tárgy pakolását">
 
@@ -1173,6 +1245,10 @@ Az A–B–C–B–A–D–A Euler-körséta ugyanezt a megduplázott fát járj
 **Bizonyítás.** Egy optimális körből bármelyik élt elhagyva feszítőutat kapunk. A minimális feszítőfa súlya ezért legfeljebb $\mathrm{OPT}$. Az Euler-körséta a fa súlyának kétszerese, az átlépések pedig a háromszög-egyenlőtlenség miatt nem növelik az út hosszát. Így a végső kör legfeljebb $2\mathrm{OPT}$.
 
 </Block>
+
+<ApproximationStepper client:visible name="metrikusTsp" examples={[
+  { name: 'A 4 × 3-as téglalap', params: { pts: [[0, 0], [4, 0], [4, 3], [0, 3]] } },
+]} />
 
 <Reveal title="Miért számít a háromszög-egyenlőtlenség?">
 

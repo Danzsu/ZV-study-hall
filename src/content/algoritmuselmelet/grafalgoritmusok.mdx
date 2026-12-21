@@ -8,9 +8,9 @@ objectives: ["A feladat bemenete és célja alapján kiválasztani a gráfalgori
 
 import { GraphDegreeLab } from '@/components/graph-degree-lab'
 import { GraphAlgorithmLab } from '@/components/graph-algorithm-lab'
-import { GraphTraversalLab } from '@/components/graph-algorithm-lab'
-import { BipartiteLab } from '@/components/bipartite-lab'
-import { FloydWarshallLab } from '@/components/dynamic-programming-labs'
+import { GraphTraversalStepper } from '@/components/steppers/graph-traversal'
+import { ShortestPathStepper } from '@/components/steppers/shortest-path'
+import { TreeMatchingStepper } from '@/components/steppers/tree-matching'
 
 ## Bevezetés
 
@@ -434,6 +434,16 @@ Irányítatlan gráfban a szülőélt a gyerek listájából is látjuk. Körker
 
 </Block>
 
+<Block id="algel-grafalgoritmusok-03-elosztalyozas">
+
+A léptető a közös óra helyett a két rangsort írja a csúcsokhoz. Az első esetben a fenti gráf élei a betűrendben előbb álló csúcsból indulnak, és az F→B él is bekerül.
+
+</Block>
+
+<GraphTraversalStepper client:visible name="elosztalyozas" examples={[
+  { name: 'A példagráf irányítva, F→B éllel', params: { E: 'A>B, A>C, B>D, C>D, C>E, D>F, E>F, F>B, G', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+]} />
+
 <SourceLink id="algel-mit-dfs">MIT 6.006, 10. előadás. Mélységi bejárás és irányított körök.</SourceLink>
 
 ### Irányítatlan gráf mélységi bejárása
@@ -497,7 +507,7 @@ A hét faél mind a nyolc csúcsot összeköti, D levél, faéle GD. Más éle c
 
 <Block id="algel-grafalgoritmusok-03-bekezdes-15">
 
-A laborban a fenti minta A–F része szerepel. Add hozzá a csúcsmezőhöz G-t, és indítsd újra A-ból a bejárást. Az élmezőhöz akkor kellene hozzányúlni, ha G-nek volna éle.
+A léptető a fenti gráffal indul, A-ból. G izolált, ezért a távolsága a végén is ∞. A második esetben az A–B él hiányzik.
 
 </Block>
 
@@ -511,34 +521,30 @@ A <Term name="Szélességi bejárás" variant="highlight">szélességi bejárás
 
 </Callout>
 
-<GraphAlgorithmLab client:visible algorithm="bfs" />
+<GraphTraversalStepper client:visible name="szelessegi" examples={[
+  { name: 'A példagráf, A-ból F-be', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F, G', s: 'A', t: 'F', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+  { name: 'Az A–B él nélkül', params: { E: 'A-C, B-D, C-D, C-E, D-F, E-F, G', s: 'A', t: 'B', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+]} />
 
 <Reveal title="A BFS ellenőrzése elérhetetlen csúccsal">
-F távolsága továbbra is 3, G távolsága végtelen. A sorban G egyszer sem szerepel. Ha a következő futásban az A–B élt is törlöd, B legrövidebb útja A–C–D–B, vagyis három él.
+F távolsága továbbra is 3, G távolsága végtelen. A sorban G egyszer sem szerepel. Az A–B él nélkül B legrövidebb útja A–C–D–B, vagyis három él.
 </Reveal>
 
 ### Próbáld ki a mélységi bejárást
 
 <Block id="algel-grafalgoritmusok-03-bekezdes-17">
 
-Másold a csúcsmezőbe az `A B C D E F G` sort, az élmezőbe pedig az alábbi hét sort. Ugyanazokat a végpontpárokat használjuk, most minden él az első csúcsból a másodikba mutat. Vezesd végig DFS-sel, majd adj a végére egy `F B` sort. A Mód mezőben válaszd a Topologikus rendezést, alkalmazd a módosított éllistát, majd futtasd végig a lépéseket.
+Az első eset az irányítatlan példagráf. A másodikban ugyanazokat a végpontpárokat használjuk, de minden él a betűrendben előbb álló csúcsból a másikba mutat. Vezesd végig papíron mindkettőt, mielőtt léptetnél.
 
 </Block>
 
-```text
-A B
-A C
-B D
-C D
-C E
-D F
-E F
-```
-
-<GraphTraversalLab client:visible mode="dfs" />
+<GraphTraversalStepper client:visible name="melysegi" examples={[
+  { name: 'A példagráf irányítatlanul', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F, G', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+  { name: 'Ugyanez irányítva', params: { E: 'A>B, A>C, B>D, C>D, C>E, D>F, E>F, G', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+]} />
 
 <Reveal title="A DFS-erdő és az új visszaél ellenőrzése">
-Az irányított változat felfedezési sorrendje A, B, D, F, C, E, G. F belépési és kilépési ideje 4/5, C-é 8/11, G-é 13/14. A C→D és E→F keresztél, mert D és F már visszatért, amikor az élhez érünk. Az F→B felvételekor B még aktív, tehát ez visszaél. A kör B→D→F→B, így a topologikus rendezés megáll.
+Az irányított változat felfedezési sorrendje A, B, D, F, C, E, G. F belépési és kilépési ideje 4/5, C-é 8/11, G-é 13/14. A C→D és E→F keresztél, mert D és F már visszatért, amikor az élhez érünk. Ha az F→B élt is felvesszük, B még aktív, tehát ez visszaél. A kör B→D→F→B, így topologikus sorrend sincs.
 </Reveal>
 
 ### BSz2-előismeretek
@@ -572,6 +578,32 @@ Irányított gráfban a teljes DFS az aktív, szürke csúcsba mutató éllel bi
 Irányított gráfban a DFS-gyökerek száma függhet a sorrendtől. Az A→C←B gráfban A, B, C sorrendben két, C, A, B sorrendben három gyökér lesz, miközben a nyilakat elhagyva egyetlen komponens van.
 
 </Block>
+
+### Próbáld ki a körkeresést
+
+<Block id="algel-grafalgoritmusok-04-korkereses">
+
+Az algoritmus az első visszaélnél megáll, és az elődökből kiolvassa a kört. Az irányítatlan példagráfban az A–C él zárja az A–B–D–C kört. Az irányított változatban az F→B él adja a B→D→F→B kört.
+
+</Block>
+
+<GraphTraversalStepper client:visible name="korkereses" examples={[
+  { name: 'A példagráf irányítatlanul', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F, G', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+  { name: 'Irányítva, F→B éllel', params: { E: 'A>B, A>C, B>D, C>D, C>E, D>F, E>F, F>B, G', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+]} />
+
+### Próbáld ki a kétszínezést
+
+<Block id="algel-grafalgoritmusok-04-paros-graf">
+
+A páros gráf felismeréséhez a BFS-rétegek paritása adja a két osztályt. Ha egy él két azonos osztályú csúcsot köt össze, a két faút és ez az él páratlan kört tartalmaz. Ez a kör a tanú arra, hogy a gráf nem páros.
+
+</Block>
+
+<GraphTraversalStepper client:visible name="parosGraf" examples={[
+  { name: 'A példagráf: páros', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+  { name: 'B–C éllel: van háromszög', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F, B-C', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+]} />
 
 ### Próbáld ki az összefüggőséget
 
@@ -637,20 +669,11 @@ A DAG irányított körmentes gráf. Topologikus sorrendjében minden nyíl elő
 
 <Block id="algel-grafalgoritmusok-04-bekezdes-10">
 
-Az alábbi gráf a két labor közös alapmintája az F nyelővel kibővítve. F-ből nem vezet ki él. Mindkét laborban állítsd a csúcsokat `A B C D E F` értékre, az éleket pedig az ábra alatti hat sorra.
+A két topologikus rendezés ugyanezzel a gráffal indul. F nyelő, nem vezet ki belőle él.
 
 </Block>
 
 <Diagram kind="mermaid" title="Közös bemenet két topologikus rendezéshez" description="A és B egyaránt C-be mutat. B-ből D-be is vezet él. C és D E-be mutatnak, E pedig F-be. F nyelő." code={"flowchart LR\n  A --> C\n  B --> C\n  B --> D\n  C --> E\n  D --> E\n  E --> F"} />
-
-```text
-A C
-B C
-B D
-C E
-D E
-E F
-```
 
 ### Próbáld ki a topologikus rendezést DFS-sel
 
@@ -662,11 +685,14 @@ Visszaél hiányában az u→v él célja előbb fejeződik be u-nál. Faél és
 
 <Block id="algel-grafalgoritmusok-04-bekezdes-12">
 
-A közös példához válaszd A-t kezdőcsúcsnak. Futtasd végig, majd vedd fel az `E B` sort, és ismételd meg a próbát. A labor eredeti, ötelemű bemenetének tippje is ugyanezt az élt használja.
+Futtasd végig a közös példát, majd válaszd azt az esetet, amelyben az E→B él is szerepel.
 
 </Block>
 
-<GraphTraversalLab client:visible mode="topological" />
+<GraphTraversalStepper client:visible name="topologikusDfs" examples={[
+  { name: 'Közös bemenet', params: { E: 'A>C, B>C, B>D, C>E, D>E, E>F', pos: { A: [0, 20], B: [0, 180], C: [120, 20], D: [120, 180], E: [240, 100], F: [350, 100] } } },
+  { name: 'E→B éllel', params: { E: 'A>C, B>C, B>D, C>E, D>E, E>F, E>B', pos: { A: [0, 20], B: [0, 180], C: [120, 20], D: [120, 180], E: [240, 100], F: [350, 100] } } },
+]} />
 
 <Reveal title="A befejezési lista és a visszaél">
 A kibővített körmentes mintában F, E, C, A, D, B a befejezési sorrend. Megfordítva B, D, A, C, E, F adódik. Az E→B hozzáadása után az A-ból induló bejárás belép C-be, E-be, majd B-be. B→C már aktív őshöz vezet. A jelzett kör C→E→B→C, ezért nem adható topologikus sorrend.
@@ -692,11 +718,14 @@ Ha elfogy a sor, de maradnak csúcsok, a megmaradt gráfban mindegyiküknek van 
 
 <Block id="algel-grafalgoritmusok-04-bekezdes-15">
 
-Futtasd végig az F-fel kibővített közös bemenetet, majd vedd fel az `E B` élt. A második futásban próbáld megmondani, milyen szerepet játszik F.
+Futtasd végig a közös bemenetet, majd az E→B éllel bővített esetet. A második futásban próbáld megmondani, milyen szerepet játszik F.
 
 </Block>
 
-<GraphAlgorithmLab client:visible algorithm="topological" />
+<GraphTraversalStepper client:visible name="topologikusKahn" examples={[
+  { name: 'Közös bemenet', params: { E: 'A>C, B>C, B>D, C>E, D>E, E>F', pos: { A: [0, 20], B: [0, 180], C: [120, 20], D: [120, 180], E: [240, 100], F: [350, 100] } } },
+  { name: 'E→B éllel', params: { E: 'A>C, B>C, B>D, C>E, D>E, E>F, E>B', pos: { A: [0, 20], B: [0, 180], C: [120, 20], D: [120, 180], E: [240, 100], F: [350, 100] } } },
+]} />
 
 <Reveal title="A nulla befokú sor elakadása">
 A körmentes változatban a kezdeti sor A, B. Kiírásuk után C és D, majd E és F következik, így A, B, C, D, E, F a sorrend. Az E→B felvétele után csak A kerül ki. A megmaradó csúcsok B, C, D, E és F. Például a B→C→E→B hármas valóban kör. F a bent maradt E-től kap élt, ezért a befoka nem csökken nullára. F mégsem lehet kör része, hiszen nincs kimenő éle.
@@ -780,7 +809,7 @@ Egy keresés és az út átfordítása listás gráfban $O(n+m)$ idejű. Az indu
 
 <Block id="algel-grafalgoritmusok-05-bekezdes-07">
 
-A labor kezdőgráfjának bal oldala az a, b, c hármas, jobb oldala az 1, 2, 3 hármas. Az élek a–1, a–2, b–2, b–3 és c–1. Az első két bővítés után választható M = \{a–1, b–2\}. A szabad c és 3 között nincs él. Keress utat c-ből úgy, hogy balról jobbra minden páratlan lépés M-en kívüli élen, jobbról balra minden páros lépés kijelölt élen haladjon.
+A példagráf bal oldala az a, b, c hármas, jobb oldala az 1, 2, 3 hármas. Az élek a–1, a–2, b–2, b–3 és c–1. Az első két bővítés után választható M = \{a–1, b–2\}. A szabad c és 3 között nincs él. Keress utat c-ből úgy, hogy balról jobbra minden páratlan lépés M-en kívüli élen, jobbról balra minden páros lépés kijelölt élen haladjon.
 
 </Block>
 
@@ -847,7 +876,7 @@ A Hall-feltétel szerint akkor fedhető le a bal oldal, ha minden bal oldali X r
 
 <Block id="algel-grafalgoritmusok-05-bekezdes-15">
 
-Futtasd végig a kezdőpéldát, majd lépj vissza kétszer, hogy megjelenjen az ötélű javítóút. A **Gráf szerkesztése** alatt kapcsold ki a b–3 élt. Futtasd újra a keresést, és lépj vissza az utolsó keresés elejéig. Jegyezd fel, melyik bal és jobb csúcsot éri el ez a keresés, majd a **Hall-feltétel** mód minden részhalmazt ellenőrző gombjával keresd meg a hiányt.
+Az első eset az M = \{a–1, b–2\} párosításból indul, és megtalálja az ötélű javítóutat. A második esetben hiányzik a b–3 él. Jegyezd fel, melyik bal és jobb csúcsot éri el a keresés, és ebből olvasd le a Hall-feltételt sértő halmazt.
 
 </Block>
 
@@ -855,13 +884,16 @@ Futtasd végig a kezdőpéldát, majd lépj vissza kétszer, hogy megjelenjen az
 
 <Block id="algel-grafalgoritmusok-05-bekezdes-16">
 
-A <Term name="Hall-feltétel" variant="highlight">Hall-feltétel</Term> a bal oldali $X$ részhalmaz szomszédait számolja. A laborban töröld a b–3 élt, válts Hall-feltétel módba, majd válassz ki egy olyan $X$-et, amelyre $|N(X)|<|X|$. Minden $X$-beli csúcshoz külön jobb oldali pár kellene, de nincs hozzá elég jelölt.
+A <Term name="Hall-feltétel" variant="highlight">Hall-feltétel</Term> a bal oldali $X$ részhalmaz szomszédait számolja. A b–3 él nélküli esetben keress olyan $X$-et, amelyre $|N(X)|<|X|$. Minden $X$-beli csúcshoz külön jobb oldali pár kellene, de nincs hozzá elég jelölt.
 
 </Block>
 
 </Callout>
 
-<BipartiteLab client:visible />
+<TreeMatchingStepper client:visible name="magyarModszer" examples={[
+  { name: 'Az ötélű javítóút', params: { A: ['a', 'b', 'c'], B: ['1', '2', '3'], E: 'a-1, a-2, b-2, b-3, c-1', M: 'a-1, b-2' } },
+  { name: 'A b–3 él nélkül', params: { A: ['a', 'b', 'c'], B: ['1', '2', '3'], E: 'a-1, a-2, b-2, c-1', M: 'a-1, b-2' } },
+]} />
 
 <Reveal title="Javítóút, csúcslefogás és Hall-ellenpélda">
 Az eredeti gráfon c→1→a→2→b→3 átfordítása c–1, a–2, b–3 választást ad. A b–3 él törlése után a keresés c-ből eléri 1-et és 2-t, valamint a és b csúcsot, de a szabad 3 csúcsot már nem. Így az elért bal oldal X = \{a,b,c\}, az elért jobb oldal N(X) = \{1,2\}. Ez a háromhoz képest csak két szomszéd, tehát a Hall-feltétel sérül. Az \{1,2\} csúcslefogás két csúccsal igazolja, hogy az a–1, b–2 párosítás maximális.
@@ -1112,32 +1144,26 @@ Ha az élek elfogynak az összes csúcs összekötése előtt, F minden eredeti 
 
 <Block id="algel-grafalgoritmusok-06-bekezdes-11">
 
-Írd a csúcsmezőbe az `A B C S D` sort. Az élek mezőjébe a következő sorokat írd. Az input szándékosan nincs súly szerint rendezve, így a labor első lépésében a vizsgálati sorrend is ellenőrizhető. Alkalmazás után léptess az első elutasításig, majd futtasd végig.
+Az első eset a fenti gráf. A bemenet szándékosan nincs súly szerint rendezve, így az első lépésben a vizsgálati sorrend is ellenőrizhető. Léptess az első elutasításig, majd futtasd végig.
 
 </Block>
-
-```text
-S A 5
-A C 4
-A B 2
-S B 6
-S C 7
-B C 3
-C D 8
-S D 10
-```
 
 <Callout kind="theorem" title="Miért biztonságos a legkönnyebb összekötés?">
 
 <Block id="algel-grafalgoritmusok-06-bekezdes-12">
 
-A <Term name="Vágási tulajdonság" variant="underline">vágási tulajdonságot</Term> úgy használjuk, hogy a vágás egyik oldala egy jelenlegi komponens. A korábban elfogadott élek egyike sem keresztezheti ezt a vágást. Összefüggő gráfban a határon legkisebb súlyú él hozzáadható úgy, hogy az eddigi élek még minimális feszítőfába egészíthetők legyenek. Ha a bemeneti gráf nem összefüggő, a teljes eredmény minimális feszítőerdő. A laborban hasonlítsd össze a külön komponenseket összekötő és a körzáró élt.
+A <Term name="Vágási tulajdonság" variant="underline">vágási tulajdonságot</Term> úgy használjuk, hogy a vágás egyik oldala egy jelenlegi komponens. A korábban elfogadott élek egyike sem keresztezheti ezt a vágást. Összefüggő gráfban a határon legkisebb súlyú él hozzáadható úgy, hogy az eddigi élek még minimális feszítőfába egészíthetők legyenek. Ha a bemeneti gráf nem összefüggő, a teljes eredmény minimális feszítőerdő. A léptetőben hasonlítsd össze a külön komponenseket összekötő és a körzáró élt.
 
 </Block>
 
 </Callout>
 
-<GraphAlgorithmLab client:visible algorithm="kruskal" />
+<TreeMatchingStepper client:visible name="kruskal" examples={[
+  { name: 'A példagráf', params: { E: 'S-A:5, A-C:4, A-B:2, S-B:6, S-C:7, B-C:3, C-D:8, S-D:10', pos: { S: { x: 0, y: 100 }, A: { x: 140, y: 0 }, B: { x: 150, y: 110 }, C: { x: 290, y: 60 }, D: { x: 290, y: 220 } } } },
+  { name: 'SB = 5, SA áll előrébb', params: { E: 'S-A:5, A-C:4, A-B:2, S-B:5, S-C:7, B-C:3, C-D:8, S-D:10', pos: { S: { x: 0, y: 100 }, A: { x: 140, y: 0 }, B: { x: 150, y: 110 }, C: { x: 290, y: 60 }, D: { x: 290, y: 220 } } } },
+  { name: 'SB = 5, SB áll előrébb', params: { E: 'A-C:4, A-B:2, S-B:5, S-A:5, S-C:7, B-C:3, C-D:8, S-D:10', pos: { S: { x: 0, y: 100 }, A: { x: 140, y: 0 }, B: { x: 150, y: 110 }, C: { x: 290, y: 60 }, D: { x: 290, y: 220 } } } },
+  { name: 'CD és SD nélkül', params: { E: 'S-A:5, A-C:4, A-B:2, S-B:6, S-C:7, B-C:3, D', pos: { S: { x: 0, y: 100 }, A: { x: 140, y: 0 }, B: { x: 150, y: 110 }, C: { x: 290, y: 60 }, D: { x: 290, y: 220 } } } },
+]} />
 
 <Reveal title="Az első elutasítás és a végső súly">
 Az első elfogadott élek AB és BC, majd AC az első elutasított él. Ekkor az erdő súlya marad 5. A teljes fa súlya 18, és négy éle van.
@@ -1145,12 +1171,12 @@ Az első elfogadott élek AB és BC, majd AC az első elutasított él. Ekkor az
 
 <Block id="algel-grafalgoritmusok-06-bekezdes-13">
 
-Változtasd SB súlyát 6-ról 5-re. Futtasd kétszer, a második futás előtt cseréld fel a két 5-ös él sorát. Ezután az eredeti súlyokkal töröld a CD és SD sort, de hagyd D-t a csúcslistában. Mindhárom futásnál nézd meg a kiválasztott éleket és az összsúlyt.
+Futtasd le a másik három esetet is. Kettőben SB súlya 6 helyett 5, és csak a két 5-ös él sorrendje tér el. A harmadikból a CD és az SD él hiányzik, így D izolált. Mindegyiknél nézd meg a kiválasztott éleket és az összsúlyt.
 
 </Block>
 
 <Reveal title="A holtverseny és az izolált csúcs megoldása">
-Az 5-ös holtversenyt a labor az élmező sorrendjével dönti el. SA és SB közül az előrébb állót választja, a másik már kört zárna. Két különböző fa adódik, mindkettő súlya 18. Ha CD és SD hiányzik, D izolált marad. Három élt kapunk 10 súllyal, tehát a kimenet kétkomponensű feszítőerdő.
+Az 5-ös holtversenyt a léptető a megadás sorrendjével dönti el. SA és SB közül az előrébb állót választja, a másik már kört zárna. Két különböző fa adódik, mindkettő súlya 18. Ha CD és SD hiányzik, D izolált marad. Három élt kapunk 10 súllyal, tehát a kimenet kétkomponensű feszítőerdő.
 </Reveal>
 
 ### UNIÓ–HOLVAN és a Kruskal-kód
@@ -1364,13 +1390,16 @@ Listás ábrázolásnál a rendezés és az összes relaxálás együtt $O(n+m)$
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-10">
 
-Az alábbi labor egyszerűbb kezdőpéldájában B megelőzi A-t a topologikus sorrendben, pedig A előbb kap kis címkét. A gráf szerkesztésekor az `A B 1` sor hozzáadása után alkalmazd a gráfot, és futtasd végig a lépéseket.
+Az első eset a fenti gráf minimumkeresése. A második egyszerűbb: B megelőzi A-t a topologikus sorrendben, pedig A előbb kap kis címkét. Mi történne, ha ebbe egy 1 súlyú A→B élt is felvennénk?
 
 </Block>
 
-<GraphAlgorithmLab client:visible algorithm="dag-shortest-path" />
+<ShortestPathStepper client:visible name="dag" examples={[
+  { name: 'A fenti DAG', params: { E: 'S>B:5, S>A:2, B>A:-4, B>C:1, A>C:2, A>T:8, C>T:3, Z>T:100', s: 'S', t: 'T', pos: { S: [0, 90], B: [110, 0], A: [110, 180, 'b'], C: [240, 0], T: [360, 90], Z: [360, 210, 'b'] } } },
+  { name: 'Négy csúcs, S, B, A, T sorrend', params: { E: 'S>A:1, S>B:4, B>A:-5, A>T:2, B>T:5', s: 'S', t: 'T', pos: { S: [0, 90], A: [150, 180, 'b'], B: [150, 0], T: [300, 90] } } },
+]} />
 
-<Reveal title="Mit jelez a DAG-labor a módosítás után?">
+<Reveal title="Mi történik az A→B él felvételekor?">
 B→A már létezett. Az A→B él bezárja az A→B→A kört, ezért nem állítható elő topologikus sorrend. Ebben a példában a kör súlya is negatív.
 </Reveal>
 
@@ -1425,32 +1454,23 @@ A cél kivételekor már megállhatunk. Lineáris minimumkereséssel $O(n^2+m)$ 
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-14">
 
-A közös példához írd a csúcsmezőbe az `S A B C T Z` sort, az élek mezőjébe a következő nyolc sort. Alkalmazás után válaszd S-t indulásnak és T-t célnak. Ugyanezt az éllistát használjuk a Bellman–Ford-laborban is.
+A léptető a közös példával indul, S-ből T-be. Ugyanezt a gráfot használjuk a Bellman–Ford-léptetőben is, ott a B→A él súlya más.
 
 </Block>
-
-```text
-S A 7
-S B 2
-S T 12
-B A 2
-B C 5
-A C 0
-A T 6
-C T 3
-```
 
 <Callout kind="definition" title="Mikor frissül a becslés és az előd?">
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-15">
 
-A <Term name="Relaxálás" variant="highlight">relaxálás</Term> során az $u$ csúcson keresztül kapott jelöltet, $d(u)+w(u,v)$ értékét hasonlítjuk össze $d(v)$ becslésével. Csak szigorú javulásnál írjuk felül a becslést és állítjuk $u$-ra az elődöt. A laborban keresd meg azt a lépést, amelyikben mindkettő változik.
+A <Term name="Relaxálás" variant="highlight">relaxálás</Term> során az $u$ csúcson keresztül kapott jelöltet, $d(u)+w(u,v)$ értékét hasonlítjuk össze $d(v)$ becslésével. Csak szigorú javulásnál írjuk felül a becslést és állítjuk $u$-ra az elődöt. A léptetőben keresd meg azt a lépést, amelyikben mindkettő változik.
 
 </Block>
 
 </Callout>
 
-<GraphAlgorithmLab client:visible algorithm="dijkstra" />
+<ShortestPathStepper client:visible name="dijkstra" examples={[
+  { name: 'A közös példa', params: { E: 'S, A, B, C, T, Z, S>A:7, S>B:2, S>T:12, B>A:2, B>C:5, A>C:0, A>T:6, C>T:3', s: 'S', t: 'T', pos: { S: [0, 0], A: [180, 90], B: [60, 190, 'b'], C: [300, 190, 'b'], T: [360, 0], Z: [375, 190, 'b'] } } },
+]} />
 
 <Reveal title="Dijkstra útja és a nulla súlyú él">
 A cél súlya 7, útja S→B→A→C→T. A és C címkéje egyaránt 4, mert A→C súlya nulla. C elődje A. Z címkéje végtelen marad.
@@ -1480,6 +1500,11 @@ Ha minden élhez hozzáadunk 4-et, az eredeti kételemű S→A→T út 12 súly�
 
 </Block>
 
+<ShortestPathStepper client:visible name="dijkstraNegativEl" examples={[
+  { name: 'Az ellenpélda', params: { E: 'S>A:2, S>B:5, B>A:-4, A>T:2', s: 'S', t: 'T', c: 0, pos: { S: [0, 90], A: [170, 0], B: [170, 180, 'b'], T: [330, 0] } } },
+  { name: 'Minden súlyhoz +4', params: { E: 'S>A:2, S>B:5, B>A:-4, A>T:2', s: 'S', t: 'T', c: 4, pos: { S: [0, 90], A: [170, 0], B: [170, 180, 'b'], T: [330, 0] } } },
+]} />
+
 ### Bellman–Ford: hány él használható?
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-18">
@@ -1508,7 +1533,7 @@ A közös, nemnegatív példán S címkéje 0, Z címkéje ∞ marad. A 7-es T-o
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-20">
 
-Két tömb használatakor az első sor mindig csak az egyélű utakat adja. A helyben frissítő változat ugyanabban a menetben felhasználhatja a friss címkét. Például két darab 1 súlyú élen, S→A és A→T sorrendben, a helyben frissítés már az első körben 2-t ad T-re. A két tömbös változatnak két kör kell. Az alábbi labor a két tömbös, élszám szerinti értékeket mutatja.
+Két tömb használatakor az első sor mindig csak az egyélű utakat adja. A helyben frissítő változat ugyanabban a menetben felhasználhatja a friss címkét. Például két darab 1 súlyú élen, S→A és A→T sorrendben, a helyben frissítés már az első körben 2-t ad T-re. A két tömbös változatnak két kör kell. A fenti táblázat a két tömbös, élszám szerinti értékeket mutatja. Az alábbi léptető helyben frissít, ezért a címkéi egy menet végén kisebbek is lehetnek a táblázat azonos soránál.
 
 </Block>
 
@@ -1567,11 +1592,14 @@ Véges célhoz az elődmutatókból állítható vissza az út. Elérhetetlenné
 
 <Block id="algel-grafalgoritmusok-07-bekezdes-26">
 
-Másold be a Dijkstra-feladat csúcsait és éleit. Cseréld a `B A 2` sort `B A -4`-re, futtasd végig a meneteket, majd adj hozzá egy `A B 1` sort, és ismételd meg a próbát. Válaszd mindkét futásban S-t forrásnak és T-t célnak. A végén ellenőrizd S és Z címkéjét is.
+Az első esetben a Dijkstra-feladat gráfján a B→A él súlya −4. A másodikba egy 1 súlyú A→B él is bekerül. A végén ellenőrizd S és Z címkéjét is.
 
 </Block>
 
-<GraphAlgorithmLab client:visible algorithm="bellman-ford" />
+<ShortestPathStepper client:visible name="bellmanFord" examples={[
+  { name: 'B→A súlya −4', params: { E: 'S, A, B, C, T, Z, S>A:7, S>B:2, S>T:12, B>A:-4, B>C:5, A>C:0, A>T:6, C>T:3', s: 'S', t: 'T', early: 'igen', pos: { S: [0, 0], A: [180, 90], B: [60, 190, 'b'], C: [300, 190, 'b'], T: [360, 0], Z: [375, 190, 'b'] } } },
+  { name: 'A→B éllel: negatív kör', params: { E: 'S, A, B, C, T, Z, S>A:7, S>B:2, S>T:12, B>A:-4, B>C:5, A>C:0, A>T:6, C>T:3, A>B:1', s: 'S', t: 'T', early: 'nem', pos: { S: [0, 0], A: [180, 90], B: [60, 190, 'b'], C: [300, 190, 'b'], T: [360, 0], Z: [375, 190, 'b'] } } },
+]} />
 
 <Reveal title="Bellman–Ford eredménye a két változaton">
 Az első futásban S→B→A→C→T súlya 2−4+0+3=1. Az új éllel a B→A→B kör súlya −3. A, B, C és T címkéje −∞ lesz. S-be a körből nincs visszaút, így címkéje 0. Z továbbra is elérhetetlen.
@@ -1831,17 +1859,21 @@ A→D esetén k teljes kör után A→B→D mentén léphetünk ki. A súly 9−
 
 <Block id="algel-floyd-warshall-bekezdes-08">
 
-Léptesd végig a kezdő példát, majd állítsd a C → A él súlyát először −1-re, aztán −2-re. Hasonlítsd össze a főátlót a két futás végén. A −1-es változatnál a kör súlya nulla, így a főátló nulla marad. A −2-es változatnál a futás negatív főátlót jelez. A labor mátrixa a számítás köztes véges értékeit őrzi meg, a végállapot szövege jelzi, hogy itt mind a kilenc rendezett csúcspár távolsága −∞.
+Léptesd végig a fenti példát, majd azt a két esetet, amelyben a C → A él súlya −1, illetve −2. Hasonlítsd össze a főátlót a két futás végén. A −1-es változatnál a kör súlya nulla, így a főátló nulla marad. A −2-es változatnál a futás negatív főátlót jelez. A mátrixban ekkor is véges számok állnak, de ezek nem valódi távolságok: mind a kilenc rendezett csúcspár távolsága −∞.
 
 </Block>
 
 <Callout kind="theorem" title="Melyik távolságra hat a negatív kör?">
 
-Ha egy $k$ csúcsra $D_{kk}<0$, akkor negatív összsúlyú zárt séta járható be onnan. Az $i$ és $j$ közötti távolság akkor lesz $-\infty$ a séta miatt, ha $i$-ből elérhető $k$, és $k$-ból elérhető $j$. A laborban a <Term name="Negatív főátló" variant="both">negatív főátló</Term> hívja fel a figyelmet erre a vizsgálatra.
+Ha egy $k$ csúcsra $D_{kk}<0$, akkor negatív összsúlyú zárt séta járható be onnan. Az $i$ és $j$ közötti távolság akkor lesz $-\infty$ a séta miatt, ha $i$-ből elérhető $k$, és $k$-ból elérhető $j$. A léptetőben a <Term name="Negatív főátló" variant="both">negatív főátló</Term> hívja fel a figyelmet erre a vizsgálatra.
 
 </Callout>
 
-<FloydWarshallLab client:visible />
+<ShortestPathStepper client:visible name="floyd" examples={[
+  { name: 'C → A súlya 4', params: { E: 'A>B:3, A>C:10, B>C:-2, C>A:4', pos: { A: [0, 170, 'l'], B: [130, 0, 't'], C: [260, 170, 'r'] } } },
+  { name: 'C → A súlya −1', params: { E: 'A>B:3, A>C:10, B>C:-2, C>A:-1', pos: { A: [0, 170, 'l'], B: [130, 0, 't'], C: [260, 170, 'r'] } } },
+  { name: 'C → A súlya −2', params: { E: 'A>B:3, A>C:10, B>C:-2, C>A:-2', pos: { A: [0, 170, 'l'], B: [130, 0, 't'], C: [260, 170, 'r'] } } },
+]} />
 
 ### BSz2-előismeretek
 

@@ -6,9 +6,10 @@ minutes: 35
 objectives: ["Elkülöníteni a rekordot, a rendezési kulcsot és a rekord eredeti helyét.","Megkülönböztetni a stabilitást, a rendezett kimenetet és a helyben működést.","Megnevezni, mely műveleteket számolja egy adott elemzés.","Rendezetlen tömbben megadni az első találat indexét.","Elmagyarázni, mely rekordokat zárja ki a lineáris keresés invariánsa."]
 ---
 
-import { BinarySearch } from '@/components/sequence-labs'
-import { SortingLab } from '@/components/sequence-labs'
-import { RadixSortLab } from '@/components/radix-sort-lab'
+import { BucketSortStepper } from '@/components/steppers/bucket-sorts'
+import { DivideSortStepper } from '@/components/steppers/divide-sorts'
+import { HeapStepper } from '@/components/steppers/heap'
+import { SearchSortStepper } from '@/components/steppers/simple-sorts'
 
 ## Alapfogalmak és jelölések
 
@@ -216,15 +217,14 @@ A bináris keresés <Term name="Rendezett tömb" variant="highlight">rendezett t
 
 <Block id="algel-kereses-03-bekezdes-07">
 
-A keresési tömb mezőbe másold be a következő naplót. Először állítsd be a 68-as célértéket, majd próbáld ki a 64-et.
+Az első két eset a mérési naplóban keres: a 68 benne van, a 64 nincs. A többi eset azt mutatja meg, mi történik a tömb szélén, egyelemű tömbön és ismétlődő kulcsoknál.
 
 </Block>
 
-```text
-4, 9, 13, 21, 34, 41, 57, 68, 82
-```
-
-<BinarySearch client:visible values={[2,4,8,12,16,23,38]} target={23} allowTargetChange={true} />
+<SearchSortStepper client:visible name="binarisKereses" examples={[
+  { name: 'Mérési napló, x = 68', params: { A: [4, 9, 13, 21, 34, 41, 57, 68, 82], x: 68 } },
+  { name: 'Mérési napló, x = 64', params: { A: [4, 9, 13, 21, 34, 41, 57, 68, 82], x: 64 } },
+]} />
 
 <ExamExample title="Mikor bizonyított a hiány?">
 
@@ -259,13 +259,11 @@ Balról jobbra hasonlítsd össze a szomszédokat. Akkor cserélj, ha a bal olda
 
 </Block>
 
-<SortingLab client:visible initial="bubble" />
-
 ### Kidolgozott feladat
 
 <Block id="algel-bubble-sort-bekezdes-02">
 
-Írd be a laborba a `4, 2, 2, 1` tömböt. Kövesd a két azonos értéket is. A jelölésük az eredeti helyüket mutatja.
+Rendezzük a `4, 2, 2, 1` tömböt. A léptető első esete ugyanez. Kövesd a két azonos értéket is: a betűjelük az eredeti sorrendjüket mutatja.
 
 </Block>
 
@@ -278,13 +276,17 @@ Balról jobbra hasonlítsd össze a szomszédokat. Akkor cserélj, ha a bal olda
 
 <Block id="algel-bubble-sort-bekezdes-03">
 
-Hat kulcs-összehasonlítást és öt cserét végeztünk. Egy csere két tömbírás, így a labor végén tíz tömbírás látható. A két egyenlő kulcs sorrendje megmarad, mert egyenlőség esetén nem cserélünk. Ez teszi stabillá a rendezést.
+Hat kulcs-összehasonlítást és öt cserét végeztünk. Egy csere két tömbírás, ez összesen tíz. A két egyenlő kulcs sorrendje megmarad, mert egyenlőség esetén nem cserélünk. Ez teszi stabillá a rendezést.
 
 </Block>
 
+<SearchSortStepper client:visible name="javitottBuborek" examples={[
+  { name: 'Kidolgozott feladat: 4, 2, 2, 1', params: { A: [4, 2, 2, 1] } },
+]} />
+
 <Reveal title="Mi történik eleve rendezett vagy fordított tömbnél?">
 
-  Rendezett tömbön az első menet $n-1$ összehasonlítást és nulla cserét végez. A megállási feltétellel ez $\Theta(n)$. Fordított sorrendű, különböző kulcsoknál az összes menet lefut, az összehasonlítások száma $(n-1)+(n-2)+\dots+1 = n(n-1)/2$. Ez $\Theta(n^2)$. A szokásos algoritmus a tömbön belül cserél, és $O(1)$ segédtárat használ. A tanulási labor külön eltárolja a megjelenített lépéseket.
+  Rendezett tömbön az első menet $n-1$ összehasonlítást és nulla cserét végez. A megállási feltétellel ez $\Theta(n)$. Fordított sorrendű, különböző kulcsoknál az összes menet lefut, az összehasonlítások száma $(n-1)+(n-2)+\dots+1 = n(n-1)/2$. Ez $\Theta(n^2)$. A szokásos algoritmus a tömbön belül cserél, és $O(1)$ segédtárat használ.
 
 </Reveal>
 
@@ -307,6 +309,16 @@ Az $(1,2,\dots,9)$ tömb középső elemét, az 5-öt, egyszer 20-ra, egyszer 0-
 A 20 már az első menetben a tömb végére kerül, a második menet csere nélkül fut. Ez 2 menet, $8+7=15$ összehasonlítás. A 0 menetenként egy helyet lép balra, ezért négy cserés menet kell, és az ötödik menet igazolja a rendezettséget. Ez 5 menet, $8+7+6+5+4=30$ összehasonlítás. Kilenc helyett $2m+1$ elemre a második eset $m+1$ menet, ez $\Theta(n^2)$.
 
 </Reveal>
+
+### Leállási feltétel nélkül
+
+<Block id="algel-bubble-sort-alapvaltozat">
+
+Az alapváltozat nem figyeli, volt-e csere. Futtasd le ugyanazt a rendezett tömböt mindkét léptetőn, és vesd össze az összehasonlítások számát.
+
+</Block>
+
+<SearchSortStepper client:visible name="buborek" />
 
 <SourceLink id="algel-bubble-infoc">BME InfoC, a break utasítás példája. Háttér a csere nélküli menet utáni leálláshoz. A 4, 2, 2, 1 tömb és a műveletszámlálás saját példa.</SourceLink>
 
@@ -366,7 +378,7 @@ i = 1…n-1:
 
 <Block id="algel-kereses-04-bekezdes-06">
 
-A labor a táblázatban szereplő öt kulccsal indul. Nézd meg az egyenlő hatosok eredeti sorszámát a rendezés előtt és után.
+A léptető a táblázatban szereplő öt kulccsal indul. Nézd meg a két hatos betűjelét a rendezés előtt és után.
 
 </Block>
 
@@ -380,7 +392,9 @@ A <Term name="Stabil rendezés" variant="highlight">stabil rendezés</Term> meg�
 
 </Callout>
 
-<SortingLab client:visible initial="insertion" initialValues="6, 2, 4, 6, 1" />
+<SearchSortStepper client:visible name="beszurasos" examples={[
+  { name: 'Munkajegyek: 6, 2, 4, 6, 1', params: { A: [6, 2, 4, 6, 1] } },
+]} />
 
 <ExamExample title="Mikor veszne el a stabilitás?">
 
@@ -425,7 +439,7 @@ A kimenet a már átvett legkisebb rekordokat tartalmazza rendezve. A maradék m
 
 <Block id="algel-kereses-05-bekezdes-03">
 
-Az előbbi felső szintű összefésüléshez 4 kulcspróba és 5 kimeneti tömbírás tartozik. A kisebb szakaszokat is beleszámolva 8 kulcspróba és 12 kimeneti tömbírás adódik. A labor tömbírásszámlálója a rendezett tömbbe végzett írásokat mutatja. A segédpuffer másolását külön kell számolni, ha az összes memóriaírás a kérdés.
+Az előbbi felső szintű összefésüléshez 4 kulcspróba és 5 kimeneti tömbírás tartozik. A kisebb szakaszokat is beleszámolva 8 kulcspróba és 12 kimeneti tömbírás adódik. A segédtömbbe másolást külön kell számolni, ha az összes memóriaírás a kérdés. A léptető mozgatásszámlálója mindkét irányt beleveszi, ezért 24-et mutat.
 
 </Block>
 
@@ -517,7 +531,7 @@ Kapcsolódó leckék: <LessonLink id="algel-dinamikus-programozas-02">Állapotb�
 
 <Block id="algel-kereses-05-bekezdes-07">
 
-Figyeld a laborban a két hatos döntetlenjét. A két rekord külön félből érkezik, mégis megmarad az eredeti sorrendjük.
+Figyeld a léptetőben a két hatos döntetlenjét. A két rekord külön félből érkezik, mégis megmarad az eredeti sorrendjük.
 
 </Block>
 
@@ -525,13 +539,15 @@ Figyeld a laborban a két hatos döntetlenjét. A két rekord külön félből �
 
 <Block id="algel-kereses-05-bekezdes-08">
 
-A <Term name="Stabil rendezés" variant="underline">stabilitás</Term> a feleken belül már teljesül, ha a rekurzív összefésülések is stabilak. Az eredeti tömb bal felében minden elem előbb állt a jobb fél elemeinél. Egyenlő kulcsnál a bal felet választva az összefésülés ezt a sorrendet is megőrzi. A laborban kövesd a két azonos kulcsú elem jelölését.
+A <Term name="Stabil rendezés" variant="underline">stabilitás</Term> a feleken belül már teljesül, ha a rekurzív összefésülések is stabilak. Az eredeti tömb bal felében minden elem előbb állt a jobb fél elemeinél. Egyenlő kulcsnál a bal felet választva az összefésülés ezt a sorrendet is megőrzi. A léptetőben kövesd a két azonos kulcsú elem jelölését.
 
 </Block>
 
 </Callout>
 
-<SortingLab client:visible initial="merge" initialValues="6, 2, 4, 6, 1" />
+<DivideSortStepper client:visible name="osszefesuleses" examples={[
+  { name: 'Munkajegyek: 6, 2, 4, 6, 1', params: { A: [6, 2, 4, 6, 1] } },
+]} />
 
 <ExamExample title="Mi történik, ha a jobb fél nyeri a döntetlent?">
 
@@ -624,7 +640,7 @@ Különböző kulcsoknál, ha minden hívásban az aktuális szakasz egyenletese
 
 <Block id="algel-kereses-06-bekezdes-08">
 
-A labor a munkajegyekkel indul. Figyeld meg a két hatos eredeti sorszámát, majd futtasd le a kisebb példát is.
+A léptető a munkajegyekkel indul. Figyeld meg a két hatos sorrendjét, majd futtasd le a négyelemű példát is.
 
 </Block>
 
@@ -634,7 +650,10 @@ Keresd a <Term name="Pivot" variant="highlight">pivotot</Term> az aktív szakasz
 
 </Callout>
 
-<SortingLab client:visible initial="quick" initialValues="6, 2, 4, 6, 1" />
+<DivideSortStepper client:visible name="gyors" examples={[
+  { name: 'Munkajegyek: 6, 2, 4, 6, 1', params: { A: [6, 2, 4, 6, 1] } },
+  { name: 'Egy felosztás: 9, 2, 7, 5', params: { A: [9, 2, 7, 5] } },
+]} />
 
 <ExamExample title="A felosztás egyetlen menete">
 
@@ -741,7 +760,7 @@ Ha minden kulcs egyenlő, a bemutatott süllyesztés az első szülő–gyerek e
 
 <Block id="algel-kereses-07-bekezdes-10">
 
-Lépj előre addig, amíg az első hatos véglegessé válik. A labor jelöli a végleges utótagot. Figyeld meg, hogy a következő visszasüllyesztés már csak a maradék részen történik.
+Lépj előre addig, amíg az első hatos véglegessé válik. A léptető jelöli a végleges utótagot. Figyeld meg, hogy a következő visszasüllyesztés már csak a maradék részen történik.
 
 </Block>
 
@@ -751,7 +770,9 @@ Kövesd a <Term name="Maximumkupac" variant="both">maximumkupac</Term> aktív r�
 
 </Callout>
 
-<SortingLab client:visible initial="heap" initialValues="6, 2, 4, 6, 1" />
+<HeapStepper client:visible name="rendezes" examples={[
+  { name: 'Munkajegyek: 6, 2, 4, 6, 1', params: { A: [6, 2, 4, 6, 1] } },
+]} />
 
 <ExamExample title="Melyik gyerekkel kell cserélni?">
 
@@ -825,6 +846,14 @@ $$
 A háromcsomagos fában vannak kétdöntéses bemenetek is. A hat különböző eredményhez azonban két döntés biztosan kevés, mert $2^2=4$.
 
 </Block>
+
+<Block id="algel-kereses-08-leptheto-fa">
+
+Egy másik algoritmus másik döntési fát ad. A beszúrásos rendezés először az első két elemet hasonlítja össze, a fája mégis ugyanolyan magas.
+
+</Block>
+
+<BucketSortStepper client:visible name="dontesiFa" />
 
 #### Miért lesz a becslés n log n?
 
@@ -904,6 +933,10 @@ Az egyesek $0$ és $9$ közé esnek. A $k$ számjegyű csomag közvetlenül a $k
 Az eredmény $[20,31,12,23_a,23_b,9]$. Az egyesek nemcsökkenő sorrendben vannak. A teljes címkék számsorrendjéhez a tízes helyiértéket is fel kell dolgozni.
 
 </Block>
+
+<BucketSortStepper client:visible name="lada" examples={[
+  { name: 'A hat csomag egyesei', params: { K: [3, 2, 3, 9, 1, 0], m: 10 } },
+]} />
 
 ### Helyesség, stabilitás és költség
 
@@ -990,7 +1023,7 @@ A második menetben a 20 és a két 23-as a 2-es ládába kerül. A 20 már az e
 
 <Block id="algel-kereses-10-bekezdes-05">
 
-A labor a hat csomag címkéjével indul. Az első lépésben ellenőrizd, hogy a 20 a két 23-as elé kerül. A másodikban figyeld meg a 2-es láda sorrendjét és a 9 vezető nulláját.
+A léptető a hat csomag címkéjével indul. Az első menetben ellenőrizd, hogy a 20 a két 23-as elé kerül. A másodikban figyeld meg a 2-es láda sorrendjét és a 9 vezető nulláját.
 
 </Block>
 
@@ -1000,7 +1033,9 @@ Az új számjegy dönti el, melyik ládába kerül a rekord. A ládán belül a 
 
 </Callout>
 
-<RadixSortLab client:visible initialValues="23, 12, 23, 9, 31, 20" />
+<BucketSortStepper client:visible name="radix" examples={[
+  { name: 'A hat csomag címkéje', params: { A: [23, 12, 23, 9, 31, 20], m: 10 } },
+]} />
 
 <ExamExample title="Mikor romlik el a teljes rendezés?">
 

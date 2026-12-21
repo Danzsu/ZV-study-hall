@@ -7,8 +7,10 @@ objectives: ["A szükséges műveletek alapján csoportosítani a fejezet adatsz
 ---
 
 import { BTreeInsertionLab } from '@/components/b-tree-insertion-lab'
-import { HashProbeLab } from '@/components/hash-probe-lab'
-import { SortingLab } from '@/components/sequence-labs'
+import { HashingStepper } from '@/components/steppers/hashing'
+import { HeapStepper } from '@/components/steppers/heap'
+import { SearchTreeStepper } from '@/components/steppers/search-tree'
+import { TwoThreeTreeStepper } from '@/components/steppers/two-three-tree'
 
 ## Bevezetés
 
@@ -162,6 +164,11 @@ A minimumhoz addig követjük a bal mutatót, amíg lehet. A maximumhoz jobbra h
 
 </Block>
 
+<SearchTreeStepper client:visible name="beszuras" examples={[
+  { name: 'A 25 beszúrása', params: { base: [30, 16, 48, 9, 23, 37, 59, 41], ins: [25] } },
+  { name: 'A fa felépítése üresből', params: { base: [], ins: [30, 16, 48, 9, 23, 37, 59, 41] } },
+]} />
+
 <SourceLink id="algel-bst-bme">Keresés, beszúrás és törlés a BME keresőfa-előadásában.</SourceLink>
 
 ### Törlés: a három eset
@@ -210,6 +217,13 @@ A megelőző a bal részfa maximuma, a 35, ez levél. Gyökér: 35, preorder: $3
 
 </Reveal>
 
+A léptető a rákövetkezőt használja.
+
+<SearchTreeStepper client:visible name="torles" examples={[
+  { name: 'A 30 törlése', params: { keys: [30, 16, 48, 9, 23, 37, 59, 41], x: 30 } },
+  { name: 'A 40 törlése', params: { keys: [40, 20, 60, 10, 30, 50, 70, 25, 35, 55], x: 40 } },
+]} />
+
 ### Bejárások és a kiegyensúlyozás szüksége
 
 <Block id="algel-adatszerkezetek-03-bekezdes-07">
@@ -245,6 +259,12 @@ Inorder(csúcs):
 Preordernél az írás mindkét hívás előtt, postordernél mindkettő után áll. Az üres gyermekkapcsolat mindhárom változatban a rekurzió bázisa.
 
 </Block>
+
+<SearchTreeStepper client:visible name="bejarasok" examples={[
+  { name: 'A 30 törlése után: inorder', params: { keys: [37, 16, 48, 9, 23, 41, 59], type: 'in' } },
+  { name: 'A 30 törlése után: preorder', params: { keys: [37, 16, 48, 9, 23, 41, 59], type: 'pre' } },
+  { name: 'A 30 törlése után: postorder', params: { keys: [37, 16, 48, 9, 23, 41, 59], type: 'post' } },
+]} />
 
 <ExamExample title="Törölj a már módosított fából">
 
@@ -307,6 +327,10 @@ Egy keresőfa preorder bejárása $9,4,6,12,10,15,11$. Rajzold fel a fát, vagy 
 A gyökér a 9, a nála kisebbek $4,6$, a nagyobbak $12,10,15,11$, ez még összefüggő vágás. A jobb részfa gyökere a 12, utána a 10 kisebb nála, tehát a bal részfába tartozik. A maradék $15,11$ a 12-nél nagyobb lenne, de a 11 kisebb. A vágás nem összefüggő, ezért nincs ilyen keresőfa.
 
 </Reveal>
+
+<SearchTreeStepper client:visible name="visszaepites" examples={[
+  { name: 'A hét csúcsú példa', params: { mode: 'post', P: [4, 7, 6, 5, 12, 14, 11], I: [4, 5, 6, 7, 11, 12, 14] } },
+]} />
 
 <SourceLink id="algel-bst-bme">A keresőfa bejárásai és a fa egyértelmű visszaépítése a BME keresőfa-anyagán.</SourceLink>
 
@@ -375,6 +399,10 @@ A csúcs kettévágása négy sorrendbe tett gyerekből két kétgyerekes csúcs
 
 </Block>
 
+<TwoThreeTreeStepper client:visible name="beszuras" examples={[
+  { name: 'A 25 beszúrása', params: { init: [2, 8, 14, 20, 40, 56, 27], ins: [25] } },
+]} />
+
 <SourceLink id="algel-two-three-practice-bme">A levélorientált beszúrás gyakorló példái a BME nyolcadik gyakorlatán.</SourceLink>
 
 ### 2–3 fa: törlés kölcsönzéssel
@@ -420,6 +448,11 @@ A bal részfa levelei 7 és 18, a jobb részfáé 34 és 43. Töröld a 7-et. Ad
 A jobb testvér nem tud kölcsönadni. A megmaradt 18-ast a 34 és 43 mellé vonjuk össze. A régi gyökér egyetlen gyereke lesz az új gyökér, amelynek útjelzői 34 és 43. A levelek $[18,34,43]$, minden levél egy élre van a gyökértől.
 
 </Reveal>
+
+<TwoThreeTreeStepper client:visible name="torles" examples={[
+  { name: 'Kölcsönzés: a 7 törlése', params: { init: [7, 18, 34, 43, 61], del: [7] } },
+  { name: 'Összevonás: a 7 törlése', params: { init: [7, 18, 34, 43], del: [7] } },
+]} />
 
 <Block id="algel-adatszerkezetek-04-bekezdes-11">
 
@@ -634,7 +667,13 @@ Tároljuk a $8,19,30,3$ kulcsokat egy $m=11$ vödrös táblában. A hasítási c
 
 A láncot a bemeneti sorrendben építettük fel. A 30 megtalálásához három kulcspróba kell. A hiányzó 41 szintén a 8-as vödörbe mutat, ezért mindhárom rekordot ellenőriznünk kell. Üres vödörnél egyetlen rekordpróba sem történik.
 
+A léptető az új rekordot a lánc elejére fűzi, így ugyanabban a vödörben a 30, 19, 8 sorrend áll elő, és a 30-hoz egy próba is elég. A hiányzó 41 keresése ekkor is mindhárom rekordot végignézi.
+
 </Block>
+
+<HashingStepper client:visible name="lancolas" examples={[
+  { name: 'A négy kulcs, majd 30 és 41 keresése', params: { m: 11, keys: [], ops: '+8 +19 +30 +3 ?30 ?41' } },
+]} />
 
 <SourceLink id="algel-hash-chaining-mit">Ütközés, láncolás és terheltség az MIT 6.006 előadásán.</SourceLink>
 
@@ -685,6 +724,10 @@ A 19 kettős lépésköze 10, így az első ütközés után $(8+10)\bmod11=7$. 
 
 </Block>
 
+<HashingStepper client:visible name="kettos" examples={[
+  { name: '8, 19, 30, 3', params: { m: 11, keys: [], ops: '+8 +19 +30 +3' } },
+]} />
+
 <SourceLink id="algel-hash-practice-bme">A három próbasor összehasonlítása a BME hasítási gyakorlatán.</SourceLink>
 
 ### Törlési jel: miért kell továbbkeresni?
@@ -705,11 +748,14 @@ A lineáris változatban töröljük a 19-et a 9-es helyről. Üresre állítva 
 
 <Callout kind="definition" title="Miért külön állapot a törölt cella?">
 
-A <Term name="Törlési jel" variant="underline">törlési jel</Term> átengedi a keresést a következő címre. A 30-as kulcs keresésekor hasonlítsd össze a két állapotot. A 41 beszúrásakor figyeld meg, hogy melyik címet jegyzi meg a próbasor, és melyiknél áll meg.
+A <Term name="Törlési jel" variant="underline">törlési jel</Term> átengedi a keresést a következő címre. A 30-as kulcs keresésekor hasonlítsd össze a két állapotot. A 41 beszúrásakor figyeld meg, hogy melyik címet jegyzi meg a próbasor, és melyiknél áll meg. A második esetben a 19 helyét hibásan üresre állítjuk, ezért a 30 keresése sikertelen.
 
 </Callout>
 
-<HashProbeLab client:visible />
+<HashingStepper client:visible name="linearis" examples={[
+  { name: 'Törlés, keresés, beszúrás', params: { m: 11, keys: [], ops: '+8 +19 +30 +3 -19 ?30 +41' } },
+  { name: 'Hibás törlés', params: { m: 11, keys: [8, 19, 30, 3], ops: '!19 ?30' } },
+]} />
 
 ### Nyílt címzés: keresés és beszúrás
 
@@ -879,11 +925,13 @@ Egy teljes fa magassága logaritmikus, ezért a beszúrás és a kivétel legros
 
 <Callout kind="definition" title="Kupac alakja és kulcssorrendje">
 
-A <Term name="Maximumkupac" variant="highlight">maximumkupac</Term> alakja megmondja, melyik tömbindex melyik csúcshoz tartozik. A kulcsok sorrendje dönti el, kell-e cserélni. A laborban figyeld meg, hogyan kerül fel a nagyobb gyerek, amikor megsérül a szülő és a gyerek közötti feltétel.
+A <Term name="Maximumkupac" variant="highlight">maximumkupac</Term> alakja megmondja, melyik tömbindex melyik csúcshoz tartozik. A kulcsok sorrendje dönti el, kell-e cserélni. A léptető a kupacépítés után a kupacos rendezést is végigviszi. Az első szakaszban figyeld meg, hogyan kerül fel a nagyobb gyerek, amikor megsérül a szülő és a gyerek közötti feltétel.
 
 </Callout>
 
-<SortingLab client:visible initial="heap" initialValues="5, 18, 7, 13, 8, 16" />
+<HeapStepper client:visible name="rendezes" examples={[
+  { name: '5, 18, 7, 13, 8, 16', params: { A: [5, 18, 7, 13, 8, 16] } },
+]} />
 
 <ExamExample title="A nagyobb gyerek kiválasztása">
 
@@ -922,6 +970,20 @@ BESZÚR(1): az új elem a 9. helyre kerül, szülei rendre a 6 (4. hely), a 4 (2
 MINTÖR: a kivett érték 1. A 6 a gyökérbe kerül, a kupac nyolcelemű: $[6,2,3,4,8,5,7,9]$. A kisebbik gyerek a 2, vele cserél, majd a 2. csúcs gyerekei közül a 4-gyel. A 6 a 4. csúcsról már nem mozdul, mert az egyetlen gyereke 9. A végeredmény $[2,4,3,6,8,5,7,9]$.
 
 </Reveal>
+
+A három lépés külön is végigkövethető.
+
+<HeapStepper client:visible name="epites" examples={[
+  { name: '9, 4, 7, 2, 8, 5, 3, 6', params: { A: [9, 4, 7, 2, 8, 5, 3, 6] } },
+]} />
+
+<HeapStepper client:visible name="beszuras" examples={[
+  { name: 'Az 1 beszúrása', params: { A: [2, 4, 3, 6, 8, 5, 7, 9], x: 1 } },
+]} />
+
+<HeapStepper client:visible name="minimumtorles" examples={[
+  { name: 'MINTÖR a beszúrás után', params: { A: [1, 2, 3, 4, 8, 5, 7, 9, 6] } },
+]} />
 
 <SourceLink id="algel-source-012">A min-kupac, a BESZÚR és a MINTÖR a BME Kupac-előadásában.</SourceLink>
 

@@ -6,7 +6,7 @@ minutes: 45
 objectives: ["Megkülönböztetni a halmazt, a tömböt, a részhalmazt és a részsorozatot.","Felismerni, hogy a rendezés a kulcsot hasonlítja, a stabilitás pedig az egyenlő kulcsú rekordokra vonatkozik.","Megkülönböztetni a szükséges és az elégséges feltételt.","Azonosítani a ciklusinvariáns és az indukció szerepét algoritmusokban.","Ciklusok és felezések lépésszámát képlettel megadni.","Leszámlálási feladatot szorzat- és összegszabállyal, komplementerrel, variációval, Hamilton-út- és körszámlálással megoldani.","Kvantoros és implikációs gráftulajdonságot olvasni, tagadni, és eldönteni, mit kell ellenőrizni."]
 ---
 
-import { PascalLab } from '@/components/dynamic-programming-labs'
+import { TableStepper } from '@/components/steppers/tables'
 
 ## Halmazok, tömbök és sorrend
 
@@ -219,7 +219,9 @@ Ha $1\le k<n$, akkor $\binom{n}{k}=\binom{n-1}{k-1}+\binom{n-1}{k}$. A sor két 
 
 A táblán figyeld meg, hogy a két előző sorbeli értékből hogyan keletkezik a következő cella. Keresd meg például, hányféleképp választhatsz két elemet négyből.
 
-<PascalLab client:visible />
+<TableStepper client:visible name="binomialis" examples={[
+  { name: 'C(4, 2)', params: { n: 4, k: 2 } },
+]} />
 
 <ExamExample title="Hat sorrend, két összehasonlítás">
 

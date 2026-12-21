@@ -7,7 +7,9 @@ objectives: ["Megkülönböztetni a sétát, utat, kört és a feszítőfát.","
 ---
 
 import { GraphAlgorithmLab } from '@/components/graph-algorithm-lab'
-import { BipartiteLab } from '@/components/bipartite-lab'
+import { GraphTraversalStepper } from '@/components/steppers/graph-traversal'
+import { ShortestPathStepper } from '@/components/steppers/shortest-path'
+import { TreeMatchingStepper } from '@/components/steppers/tree-matching'
 
 ## A gráfok nyelve az algoritmusokhoz
 
@@ -70,9 +72,12 @@ Súlyozatlan gráfban a kezdőcsúcsból elérhető csúcsokat a szélességi be
 
 </Callout>
 
-Futtasd végig a bejárást két különböző kezdőcsúcsból. Nézd meg, hogyan változnak a rétegek, és hasonlítsd össze az egyes lépésekben a sor és a távolságtábla állapotát.
+Futtasd végig ugyanazt a gráfot A-ból és E-ből is. Nézd meg, hogyan változnak a rétegek, és hasonlítsd össze az egyes lépésekben a sor és a távolságtábla állapotát.
 
-<GraphAlgorithmLab client:visible algorithm="bfs" />
+<GraphTraversalStepper client:visible name="szelessegi" examples={[
+  { name: 'Kezdőcsúcs: A', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F', s: 'A', t: 'F', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+  { name: 'Kezdőcsúcs: E', params: { E: 'A-B, A-C, B-D, C-D, C-E, D-F, E-F', s: 'E', t: 'B', pos: { A: [0, 100], B: [110, 20], C: [110, 180], D: [220, 20], E: [220, 180], F: [330, 100], G: [330, 220] } } },
+]} />
 
 ## Legrövidebb utak nemnegatív élsúlyokkal
 
@@ -105,9 +110,11 @@ A kezdőcsúcs értéke helyes, mert önmagába nulla hosszú út vezet. A köve
 
 ### Próbáld ki a távolságjavítást
 
-A mintában keresd meg azt a lépést, amelyikben az A csúcs elődje megváltozik. Lépj vissza, és hasonlítsd össze a két távolságot. Ezután válaszd célként az izolált Z csúcsot.
+A mintában keresd meg azt a lépést, amelyikben az A csúcs elődje megváltozik. Lépj vissza, és hasonlítsd össze a két távolságot. Figyeld meg azt is, mi marad az izolált Z címkéje.
 
-<GraphAlgorithmLab client:visible algorithm="dijkstra" />
+<ShortestPathStepper client:visible name="dijkstra" examples={[
+  { name: 'Öt csúcs, Z izolált', params: { E: 'S, A, B, T, Z, S>A:7, S>B:2, B>A:1, A>T:2, B>T:8', s: 'S', t: 'T', pos: { S: [0, 90], A: [160, 0], B: [160, 180, 'b'], T: [320, 90], Z: [320, 210, 'b'] } } },
+]} />
 
 ## Legrövidebb utak negatív élsúlyokkal
 
@@ -116,7 +123,7 @@ A Dijkstra-lecke kiegészítése az Algoritmuselmélet témáihoz.
 
 ### Mit tudunk egy menet után?
 
-A kezdőcsúcs címkéje nulla, a többié végtelen. A laborban az él kezdőpontjához mindig az előző menet végén rögzített címkét használjuk. Az első menet után így a legfeljebb egy, a második után a legfeljebb két élt tartalmazó élsorozatok legjobb összsúlyát ismerjük. Ezekben az élek ismétlődhetnek. Ha a teljes menetben egyetlen címke sem javul, a következő menet eredménye is ugyanaz lesz.
+A kezdőcsúcs címkéje nulla, a többié végtelen. Ha az él kezdőpontjához mindig az előző menet végén rögzített címkét használjuk, az első menet után a legfeljebb egy, a második után a legfeljebb két élt tartalmazó élsorozatok legjobb összsúlyát ismerjük. Ezekben az élek ismétlődhetnek. A léptető helyben frissít, így egy menetben több egymás utáni él hatása is megjelenhet, a végeredmény azonos. Ha a teljes menetben egyetlen címke sem javul, a következő menet eredménye is ugyanaz lesz.
 
 ### Melyik célpontot érinti a negatív kör?
 
@@ -128,17 +135,22 @@ Ha egy célhoz véges minimum tartozik, van hozzá legfeljebb |V| − 1 élből 
 
 ### Kövesd a címkéket
 
-Futtasd végig a mintát S forrásból T célba. Az X–Y kör az S csúcsból elérhetetlen. Adj hozzá egy `A B 1` élt, és futtasd újra. Ellenőrizd, hogy T és S közül melyiket éri el az új kör hatása.
+Az első esetben az X–Y kör az S csúcsból elérhetetlen, ezért nem zavarja a távolságokat. A másodikban egy 1 súlyú A→B él is szerepel. Döntsd el, hogy T és S közül melyiket éri el az új kör hatása.
 
-<GraphAlgorithmLab client:visible algorithm="bellman-ford" />
+<ShortestPathStepper client:visible name="bellmanFord" examples={[
+  { name: 'Elérhetetlen negatív kör', params: { E: 'S, A, B, T, X, Y, S>A:2, S>B:5, B>A:-6, A>T:2, X>Y:-2, Y>X:1', s: 'S', t: 'T', early: 'igen', pos: { S: [0, 90], A: [160, 0], B: [160, 180, 'b'], T: [320, 90], X: [420, 20], Y: [420, 160, 'b'] } } },
+  { name: 'A→B éllel: elérhető negatív kör', params: { E: 'S, A, B, T, X, Y, S>A:2, S>B:5, B>A:-6, A>T:2, X>Y:-2, Y>X:1, A>B:1', s: 'S', t: 'T', early: 'nem', pos: { S: [0, 90], A: [160, 0], B: [160, 180, 'b'], T: [320, 90], X: [420, 20], Y: [420, 160, 'b'] } } },
+]} />
 
 ### Ha a gráfban nincs irányított kör
 
 Irányított körmentes gráfban minden él előre mutat a topologikus sorrendben. Amikor egy csúcs sorra kerül, a lehetséges bejövő éleit előzőleg már megvizsgáltuk. A címkéje ekkor akkor is végleges, ha vannak negatív élsúlyok. A topologikus rendezéssel és a relaxálással együtt a futásidő szomszédsági listával O(|V| + |E|).
 
-A mintában S-ből A kap először kisebb címkét, mégis B kerül előbb sorra. Figyeld meg, milyen hatással van a B → A él az A elődjére. Ezután adj hozzá egy A → B élt. A kör miatt válts Bellman–Fordra, ha a súlyozott feladatot tovább vizsgálnád.
+A mintában S-ből A kap először kisebb címkét, mégis B kerül előbb sorra. Figyeld meg, milyen hatással van a B → A él az A elődjére. Egy A → B él kört zárna, ilyenkor Bellman–Fordra van szükség.
 
-<GraphAlgorithmLab client:visible algorithm="dag-shortest-path" />
+<ShortestPathStepper client:visible name="dag" examples={[
+  { name: 'S, B, A, T sorrend', params: { E: 'S>A:1, S>B:4, B>A:-5, A>T:2, B>T:5', s: 'S', t: 'T', pos: { S: [0, 90], A: [150, 180, 'b'], B: [150, 0], T: [300, 90] } } },
+]} />
 
 ## Euler-séták és Euler-körséták
 
@@ -233,9 +245,12 @@ A bal oldal pontosan akkor fedhető le párosítással, ha minden bal oldali $X$
 
 </Callout>
 
-Futtasd végig a párosítást, majd kapcsold ki a b–3 élt. Hall módban keresd meg azt az X halmazt, amelynek már nincs elég szomszédja.
+Futtasd végig a párosítást, majd nézd meg a b–3 él nélküli esetet. Mielőtt a végére érnél, keresd meg azt az X halmazt, amelynek már nincs elég szomszédja.
 
-<BipartiteLab client:visible />
+<TreeMatchingStepper client:visible name="magyarModszer" examples={[
+  { name: 'Az ötélű javítóút', params: { A: ['a', 'b', 'c'], B: ['1', '2', '3'], E: 'a-1, a-2, b-2, b-3, c-1', M: 'a-1, b-2' } },
+  { name: 'A b–3 él nélkül', params: { A: ['a', 'b', 'c'], B: ['1', '2', '3'], E: 'a-1, a-2, b-2, c-1', M: 'a-1, b-2' } },
+]} />
 
 ## Maximális folyam és minimális vágás
 
@@ -363,9 +378,12 @@ Tegyük fel, hogy egy optimális fa tartalmaz minden eddig elfogadott élt. Ha a
 
 ### Próbáld ki, mikor záródna kör
 
-A mintában figyeld meg az A és C közötti él elutasítását. Adj a csúcslistához egy új, izolált csúcsot is, és hasonlítsd össze a két futás eredményét.
+Az első esetben figyeld meg az A és C közötti él elutasítását. A másodikban van egy izolált E csúcs is, hasonlítsd össze a két futás eredményét.
 
-<GraphAlgorithmLab client:visible algorithm="kruskal" />
+<TreeMatchingStepper client:visible name="kruskal" examples={[
+  { name: 'Négy csúcs', params: { E: 'A-B:1, B-C:2, A-C:3, C-D:4, B-D:6' } },
+  { name: 'Izolált E csúccsal', params: { E: 'A-B:1, B-C:2, A-C:3, C-D:4, B-D:6, E' } },
+]} />
 
 ### Fejezetvégi ismétlés
 
