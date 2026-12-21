@@ -6,6 +6,9 @@ import trace from './lab-history.module.css'
 
 // Default pause between automatically played steps that carry a sentence of explanation.
 export const traceStepDelay = 2200
+const speeds = [0.5, 1, 2]
+// Only one lab plays at a time: starting one stops the other.
+let pauseActivePlayer: (() => void) | undefined
 
 // Arrow, Home and End keys on a playback button move through the trace, like the shared controls.
 export function traceKeyDestination(event: KeyboardEvent<HTMLElement>, index: number, last: number) {
@@ -50,6 +53,14 @@ export function useTracePlayback(index: number, last: number, setIndex: (index: 
 
   useEffect(() => {
     if (!running) return
+    const pause = () => setPlaying(false)
+    pauseActivePlayer?.()
+    pauseActivePlayer = pause
+    return () => { if (pauseActivePlayer === pause) pauseActivePlayer = undefined }
+  }, [running])
+
+  useEffect(() => {
+    if (!running) return
     function pauseWhenHidden() {
       if (document.hidden) setPlaying(false)
     }
@@ -70,11 +81,12 @@ export function useTracePlayback(index: number, last: number, setIndex: (index: 
     setIndex(next)
   }
 
-  const speedControl = <label className={panel.speed}>Lejátszási sebesség
-    <select className={styles.startSelect} value={speed} onChange={event => setSpeed(Number(event.target.value))}>
-      <option value="0.5">0,5×</option><option value="1">1×</option><option value="2">2×</option>
-    </select>
-  </label>
+  const speedControl = <div className={`speed-switch ${panel.speed}`} role="group" aria-label="Lejátszási sebesség">
+    <span aria-hidden="true">Sebesség</span>
+    {speeds.map(option => <button key={option} type="button" aria-pressed={speed === option} onClick={() => setSpeed(option)}>
+      {option.toLocaleString('hu')}×
+    </button>)}
+  </div>
   function toggle() {
     if (last < 1) return
     if (index === last) setIndex(0)
@@ -136,6 +148,8 @@ type TraceProps = {
   resetLabel?: string
   allowSeek?: boolean
   workspace?: { visual: ReactNode; status: ReactNode; speed?: ReactNode }
+  /** Two compact rows for a bar docked to the bottom of the screen. */
+  dock?: { speed: ReactNode }
 }
 
 export function GraphTraceControls(props: TraceProps) {
@@ -169,9 +183,20 @@ function TimedTrace(props: TraceProps) {
     onReset={reset && (() => { setPlaying(false); reset() })} />
 }
 
-function TraceView({ index, last, onMove, onReset, onPlayback, playing, replayable, resetLabel = 'Alaphelyzet', allowSeek = true, workspace, group }: TraceProps & {
+function TraceView({ index, last, onMove, onReset, onPlayback, playing, replayable, resetLabel = 'Alaphelyzet', allowSeek = true, workspace, dock, group }: TraceProps & {
   group?: React.RefObject<HTMLDivElement | null>
 }) {
+  const ownGroup = useRef<HTMLDivElement>(null)
+  const root = group ?? ownGroup
+  const pause = useRef(onPlayback)
+  useEffect(() => { pause.current = onPlayback })
+  useEffect(() => {
+    const lab = root.current?.closest('section')
+    if (!playing || !lab) return
+    const observer = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pause.current?.() })
+    observer.observe(lab)
+    return () => observer.disconnect()
+  }, [playing, root])
   const atStart = index === 0
   const finished = index === last
   function handleKey(event: KeyboardEvent<HTMLDivElement>) {
@@ -196,34 +221,40 @@ function TraceView({ index, last, onMove, onReset, onPlayback, playing, replayab
       data-frame={replayable ? index : undefined}
       title={workspace ? playLabel : undefined}
       onClick={() => (!finished || replay) && onPlayback()}>
-      {replay ? <span aria-hidden="true">↻</span> : playing ? <span className={panel.pause} aria-hidden="true" /> : <PixelIcon name="play" />}
+      <PixelIcon name={replay ? 'replay' : playing ? 'pause' : 'play'} size={replay || playing ? 16 : 18} />
       <span className={workspace ? panel.playLabel : undefined}>{playLabel}</span>
-      {replayable && last > 0 && <span aria-hidden="true" className={trace.elapsed} style={{ transform: `scaleX(${index / last})` }} />}
+      {replayable && !dock && last > 0 && <span aria-hidden="true" className={trace.elapsed} style={{ transform: `scaleX(${index / last})` }} />}
     </button>}
   </>
-  const secondary = <>
-    <button className="button" type="button" aria-keyshortcuts="End" aria-disabled={finished} onClick={() => !finished && onMove(last)}>
-      {!replayable && <PixelIcon name="play" size={16} />} Futtatás a végéig
+  const jumps = <>
+    <button className="button" type="button" aria-label="Futtatás a végéig" aria-keyshortcuts="End" aria-disabled={finished} onClick={() => !finished && onMove(last)}>
+      {(dock || !replayable) && <PixelIcon name={dock ? 'end' : 'play'} size={16} />} <span>Futtatás a végéig</span>
     </button>
-    <button className="button" type="button" aria-keyshortcuts="Home" onClick={onReset ?? (() => onMove(0))}>{resetLabel}</button>
-    {allowSeek && last > 1 && <label className={styles.traceSeek}>
-      <span>Ugrás lépéshez <strong aria-hidden="true">{index}/{last}</strong></span>
-      <input type="range" min={0} max={last} step={1} value={index}
-        aria-valuetext={index === 0 ? `Kezdőállapot, 0/${last}. lépés` : `${index}/${last}. lépés`}
-        onChange={event => {
-          if (workspace) event.currentTarget.focus({ preventScroll: true })
-          onMove(event.currentTarget.valueAsNumber)
-        }} />
-    </label>}
+    <button className="button" type="button" aria-label={resetLabel} aria-keyshortcuts="Home" onClick={onReset ?? (() => onMove(0))}>
+      {dock && <PixelIcon name="replay" size={16} />} <span>{resetLabel}</span>
+    </button>
   </>
-  return <div ref={group} className={`${styles.traceControls} ${workspace ? panel.workspace : trace.standardControls}`}
+  const seek = allowSeek && last > 1 && <label className={dock ? 'stepper-seek' : styles.traceSeek}>
+    <span>Ugrás lépéshez <strong aria-hidden="true">{index}/{last}</strong></span>
+    <input type="range" min={0} max={last} step={1} value={index}
+      aria-valuetext={index === 0 ? `Kezdőállapot, 0/${last}. lépés` : `${index}/${last}. lépés`}
+      onChange={event => {
+        if (workspace) event.currentTarget.focus({ preventScroll: true })
+        onMove(event.currentTarget.valueAsNumber)
+      }} />
+  </label>
+  if (dock) return <div ref={root} className="stepper-controls" role="group" aria-label="Futtatás vezérlése" onKeyDown={handleKey}>
+    <div>{primary}{jumps}</div>
+    <div>{seek}{dock.speed}</div>
+  </div>
+  return <div ref={root} className={`${styles.traceControls} ${workspace ? panel.workspace : trace.standardControls}`}
     role="group" aria-label="Futtatás vezérlése" onKeyDown={handleKey}>
     {workspace ? <div className={panel.deck}>
       <div className={panel.visual}>{workspace.visual}</div>
       <div className={panel.transport}>{primary}</div>
       {workspace.status}
-      <div className={panel.tools}>{secondary}{workspace.speed}</div>
-    </div> : <>{primary}{secondary}</>}
+      <div className={panel.tools}>{jumps}{seek}{workspace.speed}</div>
+    </div> : <>{primary}{jumps}{seek}</>}
   </div>
 }
 

@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { runStepper, util } from '@/lib/steppers/engine.js'
-import { createScene, layoutFrames, sceneMarkup } from '@/lib/steppers/scene.js'
+import { createScene, layoutFrames, sceneMarkup, usedLegend } from '@/lib/steppers/scene.js'
 import { GraphTraceControls, useTracePlayback } from './graph-trace-controls'
 import './algorithm-stepper.css'
 
@@ -39,7 +39,8 @@ export type Stepper = {
 }
 
 const { num, parseNums } = util as { num: (text: string, label: string) => number; parseNums: (text: string) => number[] }
-const stepDelay = 1600
+// Time to read the explanation of a step at normal speed, plus a glance at the drawing.
+const readingDelay = (text: string) => Math.min(10000, 900 + 40 * text.replace(/<[^>]+>/g, '').length)
 const custom = -1
 const noExamples: StepperCase[] = []
 const useBrowserLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
@@ -93,7 +94,7 @@ function Variables({ current, previous }: { current: Frame['vars']; previous: Fr
     <dl>
       {Object.entries(current).map(([name, value]) => <Fragment key={name}>
         <dt>{name}</dt>
-        <dd><span data-changed={(previous && showValue(previous[name]) !== showValue(value)) || undefined}>{showValue(value)}</span></dd>
+        <dd><span key={showValue(value)} data-changed={(previous && showValue(previous[name]) !== showValue(value)) || undefined}>{showValue(value)}</span></dd>
       </Fragment>)}
     </dl>
   </div>
@@ -149,8 +150,8 @@ export function AlgorithmStepper({ stepper, examples = noExamples }: { stepper: 
   const [index, setIndex] = useState(0)
   const { frames, layouts, boxes } = useMemo(() => prepare(stepper, params), [stepper, params])
   const last = frames.length - 1
-  const { move, controls, speedControl } = useTracePlayback(index, last, setIndex, stepDelay)
   const frame = frames[index]
+  const { move, controls, speedControl } = useTracePlayback(index, last, setIndex, readingDelay(frame.msg))
 
   // The server markup shows the first frame; the live scene replaces it and is patched from then on.
   const [firstFrame] = useState(() => ({ __html: sceneMarkup(frame.scene, layouts[index], boxes) }))
@@ -177,27 +178,42 @@ export function AlgorithmStepper({ stepper, examples = noExamples }: { stepper: 
     setParams(nextParams)
   }
 
+  // The arrows step from anywhere in the lab, except where a field needs them.
+  function handleArrow(event: KeyboardEvent<HTMLElement>) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if ((event.target as HTMLElement).closest('input, select, textarea')) return
+    const next = event.key === 'ArrowRight' ? index + 1 : event.key === 'ArrowLeft' ? index - 1 : undefined
+    if (next === undefined) return
+    event.preventDefault()
+    if (next >= 0 && next <= last) move(next)
+  }
+
+  const shownStates = useMemo(() => usedLegend(stepper.legend ?? [], layouts[index]), [stepper, layouts, index])
   const active = frame.line === null ? [] : [frame.line].flat()
-  return <section className="lab stepper" aria-labelledby={id}>
+  return <section className="lab stepper" aria-labelledby={id} tabIndex={-1} onKeyDown={handleArrow}>
     <h3 id={id}>{stepper.title}</h3>
     <div className="stepper-intro" dangerouslySetInnerHTML={{ __html: stepper.intro }} />
     <div className="stepper-cases" role="group" aria-label="Esetek">
       {cases.map((item, i) => <button key={item.name} type="button" aria-pressed={selected === i}
-        onClick={() => choose(i, item.params)}>{item.name}</button>)}
+        onClick={event => {
+          choose(i, item.params)
+          event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        }}>{item.name}</button>)}
       {selected === custom && <span>Saját bemenet</span>}
     </div>
     {stepper.inputs && <CustomInput stepper={stepper} params={params} onRun={next => choose(custom, next)} />}
     <div className="stepper-body" data-layout={stepper.layout}>
       <div className="stepper-main">
         <div ref={host} className="stepper-scene" dangerouslySetInnerHTML={firstFrame} />
+        {frame.stats && <div className="stepper-stats">
+          {Object.entries(frame.stats).map(([name, value]) => <span key={name}>{name}: <b>{showValue(value)}</b></span>)}
+        </div>}
         {stepper.legend && <p className="stepper-legend">
-          {stepper.legend.map(item => <span key={item.label} className={`chip s-${item.s}`}>{item.label}</span>)}
+          {stepper.legend.map(item => <span key={item.label} className={`chip s-${item.s}`} data-idle={!shownStates.has(item.s) || undefined}>{item.label}</span>)}
         </p>}
-        <GraphTraceControls {...controls} />
-        <div className="stepper-message" role="status" aria-atomic="true" dangerouslySetInnerHTML={{ __html: frame.msg }} />
-        <div className="stepper-meta">
-          {frame.stats && Object.entries(frame.stats).map(([name, value]) => <span key={name}>{name}: <b>{showValue(value)}</b></span>)}
-          {speedControl}
+        <div className="stepper-dock">
+          <div className="stepper-message" role="status" aria-atomic="true" dangerouslySetInnerHTML={{ __html: frame.msg }} />
+          <GraphTraceControls {...controls} dock={{ speed: speedControl }} />
         </div>
       </div>
       <div className="stepper-side">

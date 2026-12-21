@@ -40,7 +40,6 @@
 .edgeActions { display: flex; flex-wrap: wrap; align-items: end; gap: .45rem .65rem; }
 .edgeActions label { display: grid; gap: .2rem; font-weight: 650; }
 .edgeActions input { width: 7rem; min-height: 2.75rem; padding: .3rem .55rem; border: 1px solid var(--control-border); border-radius: .35rem; background: var(--background); color: var(--text); }
-.edgeActions button[aria-disabled='true'] { opacity: .65; cursor: default; }
 .edgeActions button[aria-pressed='true'] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .inspectGraph { justify-self: start; }
 .traceStart:focus { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -76,16 +75,10 @@
   overflow-wrap: anywhere;
 }
 .playLabel { display: none; }
-.pause { width: .85rem; height: 1rem; border-inline: .3rem solid currentColor; }
 .tools { grid-column: 1 / -1; }
 .tools > button:first-child { grid-column: 1; }
 .tools > button:first-child svg { display: none; }
-.speed { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
-.tools .speed {
-  grid-column: 1 / -1;
-  justify-content: space-between;
-  font-size: .88rem;
-}
+.tools .speed { grid-column: 1 / -1; }
 @container (min-width: 34rem) {
   .visual { grid-row: 1 / 3; grid-column: 1; }
   .deck { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto 1fr auto; }
@@ -93,7 +86,7 @@
   .transport { align-self: start; }
   .tools { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; }
   .tools > label { grid-column: auto; }
-  .tools .speed { display: grid; grid-column: auto; gap: .2rem; }
+  .tools .speed { grid-column: auto; }
 }
 @container (min-width: 42rem) {
   .transport:has(> :nth-child(3)) { grid-template-columns: .8fr 1.1fr 1.1fr; }

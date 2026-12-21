@@ -5,6 +5,9 @@ const glyphs = {
   back: 'M6 2h3v2H7v2H5v1h10v2H5v1h2v2h2v2H6v-2H4v-2H2V6h2V4h2z',
   next: 'M7 2h3v2h2v2h2v4h-2v2h-2v2H7v-2h2v-2h2V9H1V7h10V6H9V4H7z',
   flag: 'M2 1h2v1h10v2h-2v2h-2v2h2v2H4v5H2zm2 3v4h5V6h2V4z',
+  pause: 'M3 2h4v12H3zm6 0h4v12H9z',
+  replay: 'M5 2h5v2H5zm5 1h2v2h-2zm2-2h2v6H8V5h4zM3 3h2v2H3zM2 5h2v6H2zm1 6h2v2H3zm2 1h6v2H5zm6-1h2v2h-2zm1-2h2v2h-2z',
+  end: 'M2 2h2v1h2v2h2v2h2v2H8v2H6v2H4v1H2zm9 0h3v12h-3z',
   list: 'M2 2h3v3H2zm5 0h7v3H7zM2 7h3v3H2zm5 0h7v3H7zm-5 5h3v3H2zm5 0h7v3H7z',
 } as const
 

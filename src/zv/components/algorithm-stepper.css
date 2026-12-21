@@ -12,6 +12,7 @@
   --step-dim: light-dark(#eef1f8, #14173a); --step-dim-line: light-dark(#c3cbe0, #353b66); --step-dim-text: light-dark(#69728f, #8089b5);
   container-type: inline-size;
 }
+.stepper:focus { outline: none; }
 .stepper :is(.stepper-intro, .stepper-custom, .recap) p { margin: 0 0 .5rem; }
 .stepper h4 { margin: 0 0 .35rem; font-size: .88rem; color: var(--muted); }
 
@@ -20,7 +21,8 @@
   padding: .4rem .7rem; border: 2px solid var(--control-border); border-radius: 4px;
   background: var(--surface); color: var(--text); font: 600 .86rem/1.3 var(--body); text-align: start;
 }
-.stepper-cases button { cursor: pointer; }
+.stepper-cases button { cursor: pointer; transition: transform .08s, background-color .12s; }
+.stepper-cases button:active { transform: translateY(2px); }
 .stepper-cases button:hover { background: var(--wash); }
 .stepper-cases :is([aria-pressed='true'], span) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
@@ -46,20 +48,37 @@
 
 .stepper-scene { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem 1.2rem; padding: .8rem .5rem; background: var(--surface-2); }
 .stepper-break { flex-basis: 100%; height: 0; }
-.stepper-panel { max-width: 100%; overflow-x: auto; }
+/* The padding leaves room for elements that swap places in an arc. */
+.stepper-panel { max-width: 100%; margin-block: -.8rem; padding-block: .8rem; overflow-x: auto; }
 .stepper-panel-title { margin-bottom: .2rem; color: var(--muted); font-size: .82rem; font-weight: 600; text-align: center; }
-.stepper-panel svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
+.stepper-panel svg { display: block; overflow: visible; max-width: 100%; height: auto; margin-inline: auto; }
 .stepper-text { max-width: 34rem; font-size: .92rem; line-height: 1.5; }
 .stepper-text p { margin: 0 0 .3rem; }
 .stepper .stepper-legend { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin: .6rem 0 0; font-size: .78rem; }
+.stepper-legend .chip { transition: opacity .2s; }
+.stepper-legend [data-idle] { opacity: .5; }
 
-.stepper-message { margin-top: .9rem; padding: .7rem 1rem; border-inline-start: .25rem solid var(--accent); background: var(--wash); line-height: 1.55; min-height: 5.6rem; }
-.stepper-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.1rem; margin-top: .6rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
-.stepper-meta label { margin-inline-start: auto; font-size: .85rem; }
+.stepper-stats { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin-top: .6rem; font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+/* The explanation and the buttons stay at the bottom of the screen while the drawing is in view. */
+.stepper-dock { position: sticky; bottom: 0; z-index: 3; margin-top: .9rem; padding-block: .6rem; border-top: 2px solid var(--border); background: var(--surface); }
+.stepper-message { min-height: 5.6rem; max-height: 9.5rem; overflow-y: auto; padding: .4rem .9rem; border-inline-start: .25rem solid var(--accent); background: var(--wash); line-height: 1.55; }
+.stepper-controls > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .6rem; }
+.stepper-controls > div:last-child { flex-wrap: nowrap; gap: 1rem; margin-top: .35rem; }
+.stepper-controls [data-playback] { min-width: 8.6rem; }
+.stepper-controls .button { white-space: nowrap; }
+.stepper-controls [aria-keyshortcuts='End'] { margin-inline-start: auto; }
+.stepper-controls :is([aria-keyshortcuts='End'], [aria-keyshortcuts='Home']) svg { display: none; }
+.stepper-seek { flex: 1; min-width: 0; display: flex; flex-direction: row-reverse; align-items: center; gap: .7rem; }
+.stepper-seek span { font-size: 0; }
+.stepper-seek strong { display: block; min-width: 3.4rem; color: var(--accent); font-size: .88rem; font-variant-numeric: tabular-nums; text-align: end; }
+.stepper-seek input { flex: 1; min-width: 0; min-height: 2.75rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.stepper-controls .speed-switch { margin-inline-start: auto; }
 
 .stepper-code ol { margin: 0; padding: .5rem 0; list-style: none; counter-reset: line; background: var(--code-bg); font-size: .86rem; line-height: 1.5; }
 .stepper .stepper-code li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); margin: 0; padding: .05rem .6rem .05rem 0; counter-increment: line; }
 .stepper-code li::before { content: counter(line); padding-inline-end: .55rem; color: var(--muted); font-size: .76rem; line-height: 1.7; text-align: end; }
+.stepper-code li { transition: background-color .2s; }
 .stepper-code li[data-active] { background: var(--marker); }
 .stepper-code span { white-space: pre-wrap; }
 .stepper-code i { color: var(--muted); }
@@ -67,7 +86,8 @@
 .stepper-variables dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .9rem; margin: 0; font-size: .88rem; }
 .stepper-variables dt { color: var(--muted); font-weight: 400; }
 .stepper-variables dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.stepper-variables [data-changed] { margin-inline: -.3rem; padding-inline: .3rem; background: var(--marker); }
+.stepper-variables [data-changed] { margin-inline: -.3rem; padding-inline: .3rem; background: var(--marker); animation: stepper-changed .7s ease-out; }
+@keyframes stepper-changed { from { background: var(--action); color: var(--on-action); } }
 
 .stepper .ok { color: var(--success); font-weight: 600; }
 .stepper .bad { color: var(--step-bad-line); font-weight: 600; }
@@ -120,7 +140,27 @@
 .stepper svg text.t-w { fill: #fff; }
 
 @container (max-width: 34rem) {
-  .stepper-cases > * { font-size: .82rem; }
-  .stepper-message { padding: .6rem .75rem; min-height: 0; }
+  .stepper-cases { flex-wrap: nowrap; padding: .2rem 2.5rem .5rem 0; scrollbar-width: thin; overflow-x: auto; overscroll-behavior-x: contain; mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
+  .stepper-cases > * { flex: none; min-height: 44px; font-size: .86rem; }
+  .stepper-message { min-height: 6.2rem; padding: .3rem .7rem; font-size: .95rem; line-height: 1.45; }
+  .stepper-controls > div:first-child { display: grid; grid-template-columns: 1fr 1fr 2.4fr 1fr 1fr; gap: .35rem; }
+  .stepper-controls > div:last-child { gap: .6rem; }
+  .stepper-controls .button { min-width: 0; min-height: 44px; padding-inline: .2rem; }
+  .stepper-controls [data-playback='replay'] > svg { display: none; }
+  .stepper-controls :is([aria-keyshortcuts^='Arrow'], [aria-keyshortcuts='End'], [aria-keyshortcuts='Home']) span { display: none; }
+  .stepper-controls :is([aria-keyshortcuts='End'], [aria-keyshortcuts='Home']) svg { display: block; }
+  .stepper-seek strong { min-width: 0; }
+  .stepper-controls .speed-switch > span { display: none; }
+  .stepper-controls .speed-switch button { min-width: 2.4rem; }
+}
+@media (pointer: coarse) { .stepper-cases { scrollbar-width: none; } }
+@media (max-height: 34rem) { .stepper-dock { position: static; } }
+/* In one column the bar also stays while reading the pseudocode, so it leaves the drawing's column. */
+@container (max-width: 45.99rem) {
+  .stepper-body { display: flex; flex-direction: column; align-items: stretch; }
+  .stepper-main { display: contents; }
+  .stepper-main > * { width: 100%; }
+  .stepper-side { order: 1; }
+  .stepper-dock { order: 2; margin-top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .stepper svg * { transition: none !important; } }

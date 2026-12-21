@@ -4,14 +4,6 @@ button[data-playback]:has(.elapsed) { position: relative; }
   row-gap: .3rem;
   margin-bottom: .75rem;
 }
-:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback]) {
-  min-height: 44px;
-  border: none;
-  box-shadow: none;
-  background: transparent;
-  color: var(--accent);
-  padding-inline: .35rem;
-}
 .standardControls:has(> [data-playback]) > button[aria-keyshortcuts='End'],
 .standardControls:has(> [data-playback]) > button[aria-keyshortcuts='Home'] {
   text-decoration: underline;
@@ -22,9 +14,6 @@ button[data-playback]:has(.elapsed) { position: relative; }
   border: none;
   padding: 0;
   background: transparent;
-}
-:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback], [aria-disabled='true']):is(:hover,:focus-visible) {
-  background: var(--wash);
 }
 .elapsed { position: absolute; inset: auto .35rem .18rem; height: 2px; background: currentColor; transform-origin: left; }
 /* Full motion overrides the system setting; with reduced motion the bar changes length at once. */
@@ -51,12 +40,12 @@ button[data-playback]:has(.elapsed) { position: relative; }
     gap: .25rem;
     overflow-wrap: anywhere;
   }
-  .standardControls button[data-playback='replay'] > span[aria-hidden]:first-child { display: none; }
+  .standardControls button[data-playback='replay'] > svg { display: none; }
 }
 @container transport (width < 11.5rem) {
   .standardControls button[data-playback] > span:nth-child(2) { display: none; }
   .standardControls button[data-playback] > svg { width: 1.1rem; height: 1.1rem; }
-  .standardControls button[data-playback='replay'] > span[aria-hidden]:first-child { display: inline; }
+  .standardControls button[data-playback='replay'] > svg { display: inline; }
   .standardControls:has(> [data-playback]) > button:is([aria-keyshortcuts='End'],[aria-keyshortcuts='Home']) { grid-column: 1 / -1; }
 }
 
@@ -140,12 +129,3 @@ details.history {
     grid-template-columns: 10rem minmax(0, 1fr);
   }
 }
-
-:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback]) {
-  border: 1px solid var(--control-border); background: var(--surface);
-  color: var(--text); box-shadow: 0 2px var(--control-border); padding-inline: .5rem; text-decoration: none;
-}
-:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback], [aria-disabled='true']):is(:hover,:focus-visible) {
-  border-color: var(--accent); background: var(--wash); color: var(--accent);
-}
-:global(:root) .standardControls:has(> [data-playback]) > button:not([data-playback], [aria-disabled='true']):active { box-shadow: none; transform: translateY(2px); }
