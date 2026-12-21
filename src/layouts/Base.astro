@@ -30,6 +30,7 @@ const companion = (name: string) => withBase(`companion/${name}`)
   <meta name="description" content={description}>
   <meta name="robots" content="noindex">
   <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')}>
   <script is:inline>
     document.documentElement.dataset.theme = localStorage.getItem('zv-theme')
       || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light')

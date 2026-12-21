@@ -263,6 +263,10 @@ img { max-width: 100%; display: block; }
 .callout.tip .callout-title svg { color: var(--alert); }
 .callout p:last-child { margin: 0; }
 
+/* Opened content eases in; browsers without ::details-content show it at once. */
+details[open]::details-content { animation: open-content .2s ease-out; }
+@keyframes open-content { from { opacity: 0; transform: translateY(-6px); } }
+
 details.reveal { margin: -0.4rem 0 1.5rem; }
 details.reveal summary { cursor: pointer; padding: .35rem 0; font-weight: 650; color: var(--accent); list-style: none; display: flex; align-items: center; gap: .5rem; width: fit-content; }
 details.reveal summary:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -594,11 +598,27 @@ astro-island > .lab { margin: 2.6rem 0 2rem; padding: 1.2rem 0 0; border-top: 2p
   display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 38px; padding: .45rem .8rem;
   border: 2px solid var(--control-border); border-radius: 4px; background: var(--surface); color: var(--text);
   font: 600 .88rem/1.25 var(--body); text-decoration: none; cursor: pointer; box-shadow: var(--shadow-sm);
+  transition: transform .08s, box-shadow .08s, background-color .12s;
 }
-.button:hover:not(:disabled) { background: var(--wash); }
-.button:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
-.button:disabled { opacity: .5; cursor: not-allowed; }
-.button.primary, .primary.button { background: var(--action); color: var(--on-action); border-color: var(--edge); }
+.button.primary { background: var(--action); color: var(--on-action); border-color: var(--edge); }
+.button:not(:disabled, [aria-disabled='true']):hover { background: var(--wash); }
+.button.primary:not(:disabled, [aria-disabled='true']):hover { background: color-mix(in srgb, var(--action), #fff 28%); }
+.button:not(:disabled, [aria-disabled='true']):active { transform: translateY(3px); box-shadow: 0 0 0 var(--edge); }
+.button:is(:disabled, [aria-disabled='true']) { opacity: .55; cursor: not-allowed; box-shadow: none; }
+@media (pointer: coarse) { .button { min-height: 44px; } }
+
+.speed-switch { display: flex; align-items: center; font-size: .85rem; }
+.speed-switch > span { margin-inline-end: .5rem; }
+.speed-switch button {
+  flex: none; min-width: 2.75rem; min-height: 2.25rem; padding: 0 .4rem; border: 2px solid var(--control-border); border-radius: 0;
+  background: var(--surface); color: var(--text); font: 600 .82rem/1 var(--body); cursor: pointer; transition: background-color .12s;
+}
+.speed-switch button + button { margin-inline-start: -2px; }
+.speed-switch button:first-of-type { border-radius: 4px 0 0 4px; }
+.speed-switch button:last-of-type { border-radius: 0 4px 4px 0; }
+.speed-switch button:hover { background: var(--wash); }
+.speed-switch button[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+@media (pointer: coarse) { .speed-switch button { min-height: 2.75rem; } }
 .recap { border-top: 2px dashed var(--border); padding: .3rem 0; margin: 1rem 0; }
 .recap > summary { cursor: pointer; font-weight: 650; padding: .4rem 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -818,7 +838,8 @@ astro-island > .lab { margin: 2.6rem 0 2rem; padding: 1.2rem 0 0; border-top: 2p
 @media (max-width: 640px) {
   .prose { width: 100%; padding: 1.5rem 1rem; }
   .prose, .topic-hero-card { border-left: 0; border-right: 0; border-radius: 0; box-shadow: none; }
-  .kaz-edge { top: auto; bottom: 5.5rem; translate: none; }
+  /* Above the bar of an algorithm stepper, which docks to the bottom of the screen. */
+  .kaz-edge { top: auto; bottom: 16rem; translate: none; }
 }
 @media (prefers-reduced-motion: reduce) { :root { --motion-enter: 0ms; } }
 
@@ -840,7 +861,7 @@ astro-island > .lab { margin: 2.6rem 0 2rem; padding: 1.2rem 0 0; border-top: 2p
   border: 0; box-shadow: none; background: none; color: var(--accent);
   text-decoration: underline; text-underline-offset: .22em; padding-inline: .35rem;
 }
-:root:root .lab button.button:is([aria-keyshortcuts='End'], [aria-keyshortcuts='Home']):hover { background: var(--wash); }
+:root:root .lab button.button:is([aria-keyshortcuts='End'], [aria-keyshortcuts='Home']):not([aria-disabled='true']):hover { background: var(--wash); }
 
 /* Topic pages end with the topic's glossary and a folded chapter-end check. */
 .topic-glossary .g-list { margin-top: 1rem; }
@@ -858,6 +879,10 @@ dialog.zoom {
   background: var(--surface); color: var(--text); border: 1px solid var(--control-border); border-radius: 10px;
 }
 dialog.zoom::backdrop { background: rgb(0 0 0 / .6); }
+dialog.zoom[open] { animation: zoom-in .2s ease-out; }
+dialog.zoom[open]::backdrop { animation: zoom-fade .2s ease-out; }
+@keyframes zoom-in { from { opacity: 0; transform: scale(.96); } }
+@keyframes zoom-fade { from { opacity: 0; } }
 dialog.zoom figure { margin: 0; text-align: center; }
 dialog.zoom :is(img, svg) { display: block; margin: 0 auto; max-width: 100%; max-height: calc(94vh - 6rem); width: auto; height: auto; }
 dialog.zoom img { width: 100%; object-fit: contain; background: #fff; border-radius: 4px; }
