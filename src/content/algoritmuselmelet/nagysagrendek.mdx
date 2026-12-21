@@ -226,6 +226,37 @@ A lánc utolsó összehasonlítását közvetlenül is bizonyíthatod. Ha $q_n=n
 
 </Block>
 
+### Logaritmus és hatvány, a lánc folytatása
+
+<Block id="algel-nagysagrendek-bov-log-hatvany-01">
+
+A logaritmus hatványa minden polinomnál lassabban nő: bármely $k>0$ és $\varepsilon>0$ esetén $(\log n)^k\in O(n^\varepsilon)$, de $n^\varepsilon\notin O((\log n)^k)$. Az $\varepsilon$ tetszőlegesen kicsi lehet, és a $k$ tetszőlegesen nagy. Ebből a $\log$ tényező kezelése egyszerű: egész kitevő mellett eggyel rontja a nagyságrendet, tört kitevő mellett nem számít. Például $n^2\log^3 n\in O(n^3)$, mert $\log^3 n\in O(n)$, viszont $n^2\log^3 n\notin O(n^2)$, mert a hányados $\log^3 n\to\infty$. A tört kitevőket így hasonlítjuk: $\sqrt[3]{n^5}=n^{5/3}$. Az $n\log n\prec n^{4/3}\prec n^2/\log n$ sorrend a hányadosokból adódik: $n^{4/3}/(n\log n)=n^{1/3}/\log n\to\infty$, és $(n^2/\log n)/n^{4/3}=n^{2/3}/\log n\to\infty$.
+
+</Block>
+
+<Block id="algel-nagysagrendek-bov-log-hatvany-02">
+
+A láncot a polinomok fölött is folytathatjuk (a $\log$ kettes alapú):
+
+</Block>
+
+$$
+n^p\prec n^{\log n}=2^{(\log n)^2}\prec 2^n\prec n!\prec n^n\qquad(p\text{ rögzített}).
+$$
+
+| Lépés | Indok |
+| --- | --- |
+| $n^p\prec n^{\log n}$ | $n^p=2^{p\log n}$, és $p\log n\prec(\log n)^2$. |
+| $n^{\log n}\prec2^n$ | A kitevők: $(\log n)^2\prec n$. |
+| $2^n\prec n!$ | $n!\ge2\cdot3^{n-2}$, ezért $n!/2^n\ge2\cdot3^{n-2}/2^n\to\infty$. |
+| $n!\prec n^n$ | $n!/n^n=\tfrac1n\cdot\tfrac2n\cdots\tfrac nn\le\tfrac1n\to0$. |
+
+<Block id="algel-nagysagrendek-bov-log-hatvany-03">
+
+Egy ide tartozó összefüggés: $\log(n!)=\Theta(n\log n)$. Felső korlát: $n!\le n^n$. Alsó korlát: az első $n/2$ tényező után a többi legalább $n/2$, ezért $n!\ge(n/2)^{n/2}$. A pontos Stirling-képlet, $n!\approx\sqrt{2\pi n}\,(n/e)^n$, ugyanezt adja, de a vizsgához a fenti két becslés elég.
+
+</Block>
+
 ### Átalakítások a sorrend eldöntéséhez
 
 | Összehasonlítás | Számítás | Következtetés |
@@ -252,6 +283,48 @@ Ha két költség $f(n)$ és $g(n)$ nemnegatív, a maximumuk alulról, annak ké
 Az első terv $540\cdot512=276\,480$ műveletet ad. A másodikban $9\cdot512\cdot9+2\cdot512^2=565\,760$. A második költség több mint kétszerese az elsőnek. A táblázat kisebb bemenetein a második terv előnye látszott, a hányadosbecslés viszont igazolta, hogy ez az előny nem maradhat fenn.
 
 </Reveal>
+
+### Legkisebb kitevő, amelyre $f\in O(n^d)$
+
+<Block id="algel-nagysagrendek-bov-legkisebb-d-01">
+
+Egy feleletválasztós kérdés gyakran azt kérdezi, melyik a legkisebb pozitív egész $d$, amelyre $f(n)\in O(n^d)$. Három lépésben dönts. Először zárt alakra hozod az összeget, vagy felső és alsó becsléssel behatárolod. Összegnél a tagok számát és a legnagyobb tagot szorzod: $\sum_{k=1}^{m}k\le m\cdot m$, és a felső határ lehet $m=n^2$ is. Másodszor a növekedési lánccal kiválasztod a domináns tagot, így $f=\Theta(n^c(\log n)^k)$ alakot kapsz. Harmadszor leolvasod a kitevőt: tört $c$ esetén $d=\lceil c\rceil$, a $\log$ tényező nem számít; egész $c$ esetén $d=c$, kivéve ha $k>0$, mert akkor $d=c+1$.
+
+</Block>
+
+<ExamExample title="Domináns tag és logaritmus">
+
+<Block id="algel-nagysagrendek-bov-legkisebb-d-02">
+
+Melyik a legkisebb pozitív egész $d$, amelyre $f(n)=7n^2\log^3 n+100n^2\in O(n^d)$?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+A domináns tag $7n^2\log^3 n$, így $f=\Theta(n^2\log^3 n)$. Mivel $\log^3 n\in O(n)$, az $f\in O(n^3)$. Viszont $f/n^2\ge7\log^3 n\to\infty$, ezért $f\notin O(n^2)$. A válasz $d=3$.
+
+</Reveal>
+
+<ExamExample title="Összeg felső határral">
+
+<Block id="algel-nagysagrendek-bov-legkisebb-d-03">
+
+Melyik a legkisebb pozitív egész $d$, amelyre $g(n)=\sum_{k=1}^{n^2}k+5n^3\in O(n^d)$?
+
+</Block>
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Az összeg értéke $n^2(n^2+1)/2$. Felső becslés: legfeljebb $n^2$ tag, mindegyik legfeljebb $n^2$, így az összeg $\le n^4$. Alsó becslés: a felső $n^2/2$ tag mindegyike legalább $n^2/2$, így az összeg $\ge n^4/4$. Tehát az összeg $\Theta(n^4)$, ami az $5n^3$ tagot elnyeli: $g=\Theta(n^4)$. Ebből $d=4$.
+
+</Reveal>
+
+<SourceLink id="algel-source-003">A növekedési sorrend és a $\log$-hatvány összehasonlítás a nagyságrendes jegyzetben.</SourceLink>
 
 <Summary>
 

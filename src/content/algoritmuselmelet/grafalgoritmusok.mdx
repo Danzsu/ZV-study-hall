@@ -72,7 +72,7 @@ Vizsgafeladatban először rögzítsd, hogy mely csúcsok és élek alkotják a 
 
 <Block id="algel-grafalgoritmusok-01-bekezdes-03">
 
-A gráfokkal kapcsolatos jelölésekhez a Gráfok, utak és élsorozatok lecke ad alapot. Az Euler-körséta, a maximális folyam és Menger tétele kapcsolódó feladatokat mutat be. A Floyd–Warshall-lecke része a fejezet kötelező bejárásának.
+A gráfokkal kapcsolatos jelölésekhez a Gráfok, utak és élsorozatok lecke ad alapot. Az Euler-körséta, a maximális folyam és Menger tétele kapcsolódó feladatokat mutat be, ezeket a 2026-os tematika nem kéri. A Floyd–Warshall-lecke része a fejezet kötelező bejárásának.
 
 </Block>
 
@@ -436,6 +436,63 @@ Irányítatlan gráfban a szülőélt a gyerek listájából is látjuk. Körker
 
 <SourceLink id="algel-mit-dfs">MIT 6.006, 10. előadás. Mélységi bejárás és irányított körök.</SourceLink>
 
+### Irányítatlan gráf mélységi bejárása
+
+<Block id="algel-grafalgoritmusok-dfs-iranyitatlan-eltipusok">
+
+Irányítatlan gráfban a DFS csak faélt és visszaélt talál, előreél és keresztél nincs. Legyen uv tetszőleges él, és u-ba lépjünk be előbb. Ekkor v még fehér, u hívása pedig csak akkor zárul le, ha u teljes szomszédlistáját, köztük v-t is megvizsgálta. Ha v ekkor még fehér, uv faél. Ha nem, v-t u hívása alatt fedeztük fel, tehát v u leszármazottja. Minden nem-faél így egy csúcsot valamelyik ősével köt össze. Az irányított esetben előreélnek nevezett él itt ugyanaz az él, amelyet a leszármazott felől már visszaélként láttunk.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-dfs-iranyitatlan-visszafejtes">
+
+A mélységi és befejezési számokból a fa visszafejthető. u pontosan akkor őse v-nek, ha u mélységi száma kisebb, a befejezési száma pedig nagyobb v-énél. A közös óra időbélyegeivel ez az intervallumok beágyazása. v szülője az ősei közül a legnagyobb mélységi számú. Két olyan csúcs között, amelyek közül egyik sem őse a másiknak, nem futhat él, mert az keresztél volna.
+
+Ha a betűrendi döntések is rögzítettek, ez további visszaéleket zár ki. Ha a w leszármazott és az u ős között él fut, u a szomszédlistáján betűrendben ér el w-hez. Ez csak akkor nem teszi w-t u gyerekévé, ha w-t addigra u egy korábban bejárt gyerekének részfájában már felfedeztük. Tehát w betűje későbbi, mint u azon gyerekéé, amelynek részfájában w van.
+
+</Block>
+
+<Block id="algel-grafalgoritmusok-dfs-mindenhova-eljuto">
+
+Irányított gráfban a teljes DFS után vegyük az utoljára befejezett r csúcsot. Ha van olyan u csúcs, amelyből minden csúcs elérhető, akkor r is ilyen. Az u meglátogatásakor még fehér csúcsok mind u leszármazottjai lesznek, így u fája az utolsó fa, és ennek gyökere, r, eléri u-t. Elég tehát r-ből egy második bejárást indítani: ha mindent elér, megvan a keresett csúcs, ha nem, ilyen csúcs nincs. A két bejárás együtt $O(n+m)$.
+
+Az irányított gráf **erősen összefüggő**, ha bármely két csúcsa között mindkét irányban van irányított út. Olyan s, t pár, amelyre s-ből t-be van út, t-ből s-be viszont nincs, pontosan akkor létezik, ha van olyan u→v él, amelyre v-ből nem vezet út u-ba. Irányítás nélkül összefüggő gráfban ez éppen azt jelenti, hogy a gráf nem erősen összefüggő. Mind az n csúcsból indított BFS vagy DFS megadja az elérhetőségeket, így a kérdés $O(n(n+m))$ időben, polinomiálisan eldönthető.
+
+</Block>
+
+<ExamExample title="DFS-fa a mélységi és befejezési számokból">
+
+Egy hatcsúcsú irányítatlan gráfon teljes DFS-t futtattunk. A csúcsok mélységi és befejezési számai:
+
+| Csúcs | A | B | C | D | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mélységi szám | 2 | 4 | 6 | 1 | 5 | 3 |
+| Befejezési szám | 3 | 2 | 4 | 6 | 5 | 1 |
+
+Az F–B, C–D, B–D, A–E és E–F élek közül melyik lehet a gráfban?
+
+</ExamExample>
+
+<Reveal title="Megoldás · DFS-fa a számokból">
+
+D mélységi száma 1, befejezési száma 6, tehát D a gyökér. A (2/3) őse F-nek (3/1) és B-nek (4/2), E (5/5) őse C-nek (6/4). A szülők: A és E szülője D, F és B szülője A, C szülője E. A C–D és a B–D él lehet a gráfban, mindkettő visszaél a D ős felé. Az F–B két testvért, az A–E és az E–F két külön ágat kötne össze. Ezek keresztélek volnának, ezért nem lehetnek a gráfban.
+
+</Reveal>
+
+<ExamExample title="Fokszám a DFS-fa éleiből">
+
+Egy nyolccsúcsú irányítatlan gráfon DFS-t futtatunk, döntési helyzetben mindig a betűrendben korábbi csúcsot választjuk. A fába ebben a sorrendben kerülnek az élek: AB, BE, EC, CG, GD, BF, AH. Mennyi lehet D fokszáma?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Fokszám a DFS-fa éleiből">
+
+A hét faél mind a nyolc csúcsot összeköti, D levél, faéle GD. Más éle csak egy őséhez vezethet, ezek C, E, B és A. Ha CD él volna, C a betűrend szerint D-t előbb érné el, mint G-t, és D C gyereke lenne. Ugyanígy B előbb érné el D-t, mint E-t, tehát BD sem lehet. E viszont előbb C-be lép, és mire D-hez ér, D már fekete. A-nál ugyanez történik B részfájával. ED és AD tehát egymástól függetlenül lehet a gráfban, D fokszáma 1, 2 vagy 3.
+
+</Reveal>
+
+<SourceLink id="algel-bsz2-dfs">BME BSZ2-jegyzet, 12. fejezet. Mélységi és befejezési számok irányítatlan gráfban.</SourceLink>
+
 ### Próbáld ki a bejárást
 
 <Block id="algel-grafalgoritmusok-03-bekezdes-15">
@@ -548,6 +605,8 @@ Ezért C–D híd, C elvágó csúcs. A szimmetria miatt D is elvágó. A két h
 
 ### Euler-körséta irányítatlan gráfban
 
+A 2026-os tematika ezt nem kéri.
+
 <Block id="algel-grafalgoritmusok-04-bekezdes-07">
 
 Az Euler-körséta az összes élen pontosan egyszer megy végig, és ugyanoda érkezik, ahonnan indult. Csúcsot többször is érinthet. Akkor létezik, ha minden fokszám páros, és a pozitív fokszámú csúcsok egy komponensben vannak. Minden áthaladás egy be- és egy kilépő élt fogyaszt, így szükséges a párosság.
@@ -616,6 +675,8 @@ A kibővített körmentes mintában F, E, C, A, D, B a befejezési sorrend. Megf
 <SourceLink id="algel-mit-dfs">MIT 6.006, 10. előadás. A DFS és a fordított befejezési sorrend.</SourceLink>
 
 ### Próbáld ki Kahn algoritmusát
+
+A 2026-os tematika ezt nem kéri; a topologikus sorrendet a DFS-es módszerrel kérdezik.
 
 <Block id="algel-grafalgoritmusok-04-bekezdes-13">
 
@@ -825,6 +886,12 @@ Kötelező él két végpontja foglalt, ezért eltávolítjuk mindkettőt, a til
 
 ## Maximális folyam és minimális vágás
 
+<Callout kind="warning" title="Nem része a 2026-os tematikának">
+
+A BSc záróvizsga és az MSc felvétel közös Algoritmusok-tematikája ezt a részt nem kéri. Kiegészítésként maradt a jegyzetben.
+
+</Callout>
+
 
 ### Mennyi folyam jut el a nyelőig?
 
@@ -900,6 +967,12 @@ Bármely forrás–nyelő vágáson a kifelé menő és a befelé jövő folyam 
 - <LessonLink id="bsz2-algel-bizonyitas">Bizonyítás, indukció és ciklusinvariáns</LessonLink>
 
 ## Menger tétele és minimális elválasztók
+
+<Callout kind="warning" title="Nem része a 2026-os tematikának">
+
+A BSc záróvizsga és az MSc felvétel közös Algoritmusok-tematikája ezt a részt nem kéri. Kiegészítésként maradt a jegyzetben.
+
+</Callout>
 
 
 ### Élfüggetlen és belső csúcsfüggetlen utak
@@ -1166,6 +1239,30 @@ Növekvő súly szerint haladunk. Egy azonos súlyú csoport előtt húzd össze
 **Példa.** Négy telephely között A–B, B–C és A–C rendre $-5,-4,-1$ költségű, C–D költsége $3$, A–D költsége $6$. Ha a választott részgráf összefüggő kell legyen és maradhat benne kör, minden negatív él megéri. Vegyük fel őket, húzzuk össze az általuk összekötött csúcsokat, és a maradék nemnegatív élekből a komponensgráf Kruskal-fáját válasszuk. A példában a negatív háromszög mellé C–D kell, az összköltség $-7$. A minimum feszítőfa a $-1$ súlyú élt kihagyja és $-6$ költségű. Általánosan ugyanazt az összköltséget kapjuk, ha Kruskal feszítőfájához minden kimaradt negatív élt hozzáadunk. A negatív súlycsoportok feldolgozása után Kruskal ugyanazokat a komponenseket kötötte össze, mint az összes negatív él együtt.
 
 </Block>
+
+### Prim: egy csúcsból növesztett fa
+
+<Block id="algel-grafalgoritmusok-prim">
+
+Prim algoritmusa egyetlen csúcsból indul, és mindig egyetlen fát növeszt. Minden lépésben a fából kifelé vezető élek közül a legolcsóbbat veszi fel, a másik végpontjával együtt. Helyessége ugyanaz a vágási érv, mint Kruskalnál: a vágás egyik oldala az eddigi fa csúcshalmaza, ezt a fa élei tiszteletben tartják, és a felvett él ezen a vágáson minimális.
+
+Szomszédsági mátrixszal minden kívül álló csúcsra a fához vezető legolcsóbb él súlyát tartjuk nyilván. Egy lépés a minimum kiválasztása és a címkék frissítése, $O(n)$, összesen $O(n^2)$. Szomszédlistával és bináris kupaccal $O(m\log n)$. Sűrű gráfban, ahol m közel van n²-hez, a mátrixos változat a gyorsabb, ritka gráfban a kupacos. Kruskal $O(m\log n)$ ideje az élrendezésből jön, így ritka gráfban hasonló.
+
+</Block>
+
+<ExamExample title="Csak piros csúcsokon át">
+
+Irányítatlan gráfban s, a, b, c piros, k kék csúcs. Az élek súlya: s–a 3, s–b 4, a–b 2, s–c 6, b–c 3, s–k 1, k–c 1. Olyan élhalmazt keresünk, amelyben s-ből minden piros csúcsba vezet csak piros csúcsokon át haladó út, és a súlyösszeg minimális. Mit ad a kék csúcs elhagyása után Prim, és mit Dijkstra s-ből?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Csak piros csúcsokon át">
+
+A minimális élhalmaz feszítőfa a piros csúcsokon, ezért előbb töröljük k-t. Prim s-ből: s–a (3), majd a–b (2), végül b–c (3), összesen 8. Dijkstra s-ből a=3, b=4 és c=6 távolságot ad, a fája s–a, s–b, s–c, összesen 13. A legrövidebbút-fa az egyes utakat, a feszítőfa a teljes súlyt minimalizálja. A kék csúcsot nem lehet utólag levágni: a teljes gráf feszítőfájában s–k–c belső csúcsként használná k-t.
+
+</Reveal>
+
+<SourceLink id="algel-source-032">Rónyai–Ivanyos–Szabó: Algoritmusok, 6.6. Minimális költségű feszítőfák, Prim módszere.</SourceLink>
 
 ### BSz2-előismeretek
 
@@ -1487,7 +1584,112 @@ Az első futásban S→B→A→C→T súlya 2−4+0+3=1. Az új éllel a B→A�
 - <LessonLink id="bsz2-dijkstra">Relaxálás és Dijkstra feltétele</LessonLink>
 - <LessonLink id="bsz2-negativ-elsulyok">Negatív él, negatív kör és DAG</LessonLink>
 
+## Gráfmodellezési minták
+
+<Block id="algel-grafalgoritmusok-modellezes-bevezeto">
+
+A szöveges feladatok gyakran azt kérdezik, melyik tanult algoritmus és hányszor futtatva oldja meg a problémát. Először döntsd el, mi a csúcs, mi az él és mi a súly. Utána nézd meg, kell-e a gráfot szűkíteni, megfordítani, vagy több futás eredményét kell összerakni. Az előírt élt tartalmazó legolcsóbb összekötést a Kruskal-szakasz előírt élről szóló bekezdése, a választható ellenőrzőpontot és a csak felfelé haladó utat a Dijkstra-szakasz kötelező megállós része tárgyalja.
+
+</Block>
+
+### Kötelező megállók tetszőleges sorrendben
+
+<Block id="algel-grafalgoritmusok-modellezes-megallok">
+
+A-ból B-be kell eljutni úgy, hogy közben k adott megállót valamilyen sorrendben érintünk, az élsúlyok nemnegatívak. Egyetlen A-ból indított Dijkstra nem elég, mert a megállók egymás közötti távolságát nem adja meg. Az A→B legrövidebb út sem segít, hiszen semmi nem kényszeríti a megállókon át. Indíts Dijkstrát A-ból és mind a k megállóból, ez k+1 futás. Ezután a megállók minden sorrendjére összeadod az egymást követő pontok távolságát, és a legkisebb összeget választod. Irányítatlan gráfban d(u,v)=d(v,u), ezért a k megállóból indított futás az A-tól és a B-ig mért távolságot is megadja.
+
+Rögzített k mellett a k! sorrend kipróbálása konstans idő, így az összidő néhány Dijkstra-futás, mátrixos megvalósítással $O(n^2)$. Ha a végén vissza kell térni a kiindulópontba, B helyett ismét A a cél. Ha a megállók száma a bemenettel együtt nő, a feladat az utazóügynök-problémát tartalmazza, és nem várható rá polinomiális algoritmus.
+
+A „T időn belül, közben legalább egy M magasságú ponton át” feltétel ugyanennek a mintának a választható, egy megállós változata. Indíts Dijkstrát A-ból és B-ből, irányított gráfban B-ből a megfordított gráfon. A válasz akkor igen, ha valamely legalább M magas v csúcsra $d(A,v)+d(v,B)\le T$. Az A→B legrövidebb útnak nem kell magas ponton átmennie. A magas pontokra szűkített gráf pedig az út közbeeső, alacsonyabb pontjait is kizárná.
+
+</Block>
+
+<ExamExample title="Három megálló egy irányítatlan városban">
+
+Irányítatlan, nemnegatív súlyú úthálózatban A-ból B-be megyünk, közben a P, Q és R pontot kell érintenünk tetszőleges sorrendben. Három Dijkstra-futás, a P-ből, Q-ból és R-ből indított, ezt a táblázatot adta:
+
+| Indulás | A | P | Q | R | B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P | 3 | 0 | 6 | 5 | 7 |
+| Q | 5 | 6 | 0 | 3 | 5 |
+| R | 2 | 5 | 3 | 0 | 2 |
+
+Elég-e ez a három futás? Melyik a legrövidebb útvonal, és mit adna a „mindig a legközelebbi még nem érintett megálló” szabály?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Három megálló">
+
+Elég, mert a gráf irányítatlan, így például d(A,P) a P sorából olvasható.
+
+| Sorrend | Hossz |
+| --- | ---: |
+| A–P–Q–R–B | 3+6+3+2 = 14 |
+| A–P–R–Q–B | 3+5+3+5 = 16 |
+| A–Q–P–R–B | 5+6+5+2 = 18 |
+| A–Q–R–P–B | 5+3+5+7 = 20 |
+| A–R–P–Q–B | 2+5+6+5 = 18 |
+| A–R–Q–P–B | 2+3+6+7 = 18 |
+
+Az optimum A–P–Q–R–B, 14. A mohó szabály A-ból R-be lép (2), onnan Q-ba (3), majd P-be (6), végül B-be (7), ez 18.
+
+</Reveal>
+
+<SourceLink id="algel-bsz2-sulyozott-utak">BSZ2, 11. fejezet. Dijkstra algoritmusa több kezdőpontból.</SourceLink>
+
+### Csúcsszínre szűkített legrövidebb út
+
+<Block id="algel-grafalgoritmusok-modellezes-szinek">
+
+A és B színtelen, a többi csúcs piros vagy kék, és a legkevesebb élű olyan A→B utat keressük, amelynek belső csúcsai mind azonos színűek. A két színt külön kezeld. Töröld a kék csúcsokat, A és B maradjon, és a maradékon BFS-sel keresd az A-ból B-be vezető legrövidebb utat. Ugyanezt végezd el a piros csúcsok törlésével, a két eredmény közül a rövidebb a válasz. Irányított gráfban ugyanígy működik. Egységnyi élsúllyal Dijkstra is ugyanezt adja, csak lassabban. A teljes gráfon futtatott egyetlen BFS hibás lehet, mert a legrövidebb út vegyes színű is lehet.
+
+</Block>
+
+<ExamExample title="Egyszínű út">
+
+A és B színtelen, k1, k2, k3 kék, p1, p2, p3 piros. Az élek: A–k1, k1–k2, k2–k3, k3–B, A–p1, p1–p2, p2–p3, p3–B és k1–p3. Hány élű a legrövidebb egyszínű A–B út, és mit találna egy BFS a teljes gráfon?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Egyszínű út">
+
+A kék csúcsokra szűkítve A–k1–k2–k3–B, a pirosakra szűkítve A–p1–p2–p3–B adódik, mindkettő négy él. A válasz tehát 4. A teljes gráfon a BFS a háromélű A–k1–p3–B utat találja, amely vegyes színű, ezért nem megoldás.
+
+</Reveal>
+
+<SourceLink id="algel-mit-bfs">MIT 6.006, 9. előadás. BFS a szűkített gráfon.</SourceLink>
+
+### Nem átfedő megbízások és a leghosszabb út DAG-ban
+
+<Block id="algel-grafalgoritmusok-modellezes-megbizasok">
+
+Az i-edik megbízás a $k_i$-edik naptól a $v_i$-edik napig tart, közben mást nem végezhetünk. A kérdés, vállalható-e legalább k páronként nem átfedő megbízás. Építs irányított gráfot: a csúcsok a megbízások, i→j él pedig akkor fut, ha $v_i<k_j$, vagyis j az i vége után kezdődik. Az élek mentén a kezdőnap szigorúan nő, így a gráf DAG, és a kezdőnap szerinti sorrend topologikus. Egy út páronként nem átfedő megbízásokat sorol fel. Fordítva, a nem átfedő megbízások kezdés szerint rendezve utat alkotnak. A kérdés tehát az, van-e legalább k csúcsú út.
+
+DAG-ban a leghosszabb út topologikus sorrendben $O(n+m)$ idő alatt megkapható, itt $m\le n^2$. Általános gráfban a leghosszabb út keresése NP-nehéz, mert a Hamilton-út létezését is eldöntené. Ugyanerre a kérdésre egy mohó eljárás is helyes: rendezd a megbízásokat befejezési nap szerint, és mindig vedd fel a következőt, amely az utoljára választott vége után kezdődik.
+
+</Block>
+
+<ExamExample title="Hét megbízás">
+
+A megbízások napjai: M1 1–4, M2 3–5, M3 5–7, M4 6–9, M5 8–10, M6 10–12, M7 2–3. A határnapok is foglaltak. Elvállalható-e közülük legalább a fele, vagyis négy?
+
+</ExamExample>
+
+<Reveal title="Megoldás · Hét megbízás">
+
+Befejezési nap szerint a sorrend M7, M1, M2, M3, M4, M5, M6. A mohó eljárás M7-et választja (vége 3). M1 és M2 legkésőbb a 3. napon kezdődik, ezért kimarad, M3 bekerül (vége 7). M4 még M3 ideje alatt, a 6. napon kezdődne, M5 viszont bekerül (vége 10). M6 éppen M5 utolsó napján kezdődne, így kimarad. Legfeljebb három megbízás vállalható, például M7, M3, M5 vagy M1, M3, M5. A DAG leghosszabb útja is háromcsúcsú, ezért a válasz nem.
+
+</Reveal>
+
+<SourceLink id="algel-bsz2-topologia">BME BSZ2-jegyzet, 12. fejezet. Aciklikus irányított gráfok és topologikus sorrend.</SourceLink>
+
 ## Legrövidebb utak Floyd–Warshall-algoritmussal
+
+<Callout kind="tip" title="Tematikai megjegyzés">
+
+A régebbi ZV-tematikában szerepel, a 2026-os közös tematika már nem sorolja fel — érdemes átfutni.
+
+</Callout>
 
 
 ### Melyik köztes csúcs javítja az utat?
