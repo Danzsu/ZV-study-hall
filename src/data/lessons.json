@@ -550,5 +550,25 @@
  "sztech-mintak-peldakon": {
   "subject": "szoftvertechnikak",
   "topic": "mintak-peldakon"
+ },
+ "sztech-diagramok": {
+  "subject": "szoftvertechnikak",
+  "topic": "diagramok"
+ },
+ "sztech-letrehozasi-mintak": {
+  "subject": "szoftvertechnikak",
+  "topic": "letrehozasi-mintak"
+ },
+ "sztech-szerkezeti-mintak": {
+  "subject": "szoftvertechnikak",
+  "topic": "szerkezeti-mintak"
+ },
+ "sztech-viselkedesi-mintak": {
+  "subject": "szoftvertechnikak",
+  "topic": "viselkedesi-mintak"
+ },
+ "szoftvertechnologia-uml-viselkedes-jegyzet": {
+  "subject": "szoftvertechnologia",
+  "topic": "uml-viselkedes"
  }
 }
