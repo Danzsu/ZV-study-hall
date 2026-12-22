@@ -299,7 +299,11 @@ function finish() {
   next.querySelector('[data-label]')!.textContent = `Következő kör: ${Math.min(ROUND_SIZE, deckIds.length)} kártya`
   retry.onclick = () => startRound(pickRound(missed.map(id => cards.get(id)!), loadProgress()))
   show('result')
-  ;(missed.length ? retry : next).focus({ preventScroll: true })
+  // Enter starts the next round at once; the focus ring only appears when moving on with the keyboard.
+  const proceed = missed.length ? retry : next
+  proceed.classList.add('quiet-focus')
+  proceed.addEventListener('blur', () => proceed.classList.remove('quiet-focus'), { once: true })
+  proceed.focus({ preventScroll: true })
 
   enter([...views.result.children].map(element => ({ element, offset: '0 18px' })), { duration: 380, stagger: 60 })
   if (missed.length || reducedMotion()) return

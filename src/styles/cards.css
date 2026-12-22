@@ -49,7 +49,7 @@
   .sprite { display: block; height: auto; }
 
   /* Stepped pixel corners; --px is the size of one pixel. */
-  .pixel-edge, .arcade-btn .lip, .arcade-btn .lip::after, .arcade-btn .cap, .arcade-btn .cap::before, .arcade-btn .cap::after {
+  .pixel-edge, .arcade-btn:focus-visible::before, .arcade-btn .lip, .arcade-btn .lip::after, .arcade-btn .cap, .arcade-btn .cap::before, .arcade-btn .cap::after {
     clip-path: polygon(0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0, calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)), 100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%, calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px)));
   }
 
@@ -105,6 +105,10 @@
     -webkit-tap-highlight-color: transparent;
     text-decoration: none;
   }
+  /* The focus ring follows the stepped corners instead of drawing a plain rectangle around them. */
+  .arcade-btn:focus-visible { isolation: isolate; outline: none; }
+  .arcade-btn:focus-visible::before { content: ''; position: absolute; inset: -5px; z-index: -1; background: var(--accent); }
+  .arcade-btn.quiet-focus::before { display: none; }
   .arcade-btn .lip, .arcade-btn .cap { position: absolute; background: var(--outline); }
   .arcade-btn .lip { inset: var(--drop) 0 0; }
   .arcade-btn .lip::after { content: ''; position: absolute; inset: var(--px); background: var(--tone-deep); }
