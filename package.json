@@ -19,7 +19,7 @@
     "@astrojs/react": "7.1.10",
     "astro": "7.5.1",
     "github-slugger": "2.0.0",
-    "katex": "0.19.1",
+    "katex": "catalog:",
     "mermaid": "12.4.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
