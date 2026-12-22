@@ -1,9 +1,11 @@
 ---
+import { hasCards } from '../lib/content'
 import { topicHref, withBase, type Subject } from '../lib/site'
 const { subject, current } = Astro.props as { subject: Subject; current: string }
 const order = [
   { slug: 'index', n: '00', title: 'Bevezető' }, ...subject.topics, { slug: 'fogalomtar', n: 'Aa', title: 'Fogalomtár' },
   ...(subject.hasGlossaryAppendix ? [{ slug: 'definiciok', n: 'Df', title: 'Kidolgozott definíciók' }] : []),
+  ...(hasCards(subject.slug) ? [{ slug: 'memokartyak', n: 'Mk', title: 'Memókártyák' }] : []),
 ]
 const i = order.findIndex(t => t.slug === current)
 const href = (slug: string) => (slug === 'index' ? withBase(`${subject.slug}/`) : topicHref(subject.slug, slug))

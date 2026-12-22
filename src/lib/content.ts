@@ -1,4 +1,5 @@
 import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
+import { CARD_FILE } from './card-file.mjs'
 
 export type MdxModule = {
   default: AstroComponentFactory
@@ -29,6 +30,16 @@ export function citedSourcesOf(subject: string, file: string): string[] {
   if (raw.includes('<Sources')) return []
   return [...new Set([...raw.matchAll(/<SourceLink id="([^"]+)"/g)].map(match => match[1]))]
 }
+
+/** Ids of a subject's memory cards; empty when it has no deck. The saved progress is keyed by them. */
+export function cardIdsOf(subject: string): string[] {
+  const raw = rawNotes[`../content/${subject}/${CARD_FILE}.mdx`] ?? ''
+  const ids = [...raw.matchAll(/<Card id="([^"]+)"/g)].map(match => match[1])
+  const repeated = ids.find((id, index) => ids.indexOf(id) !== index)
+  if (repeated) throw new Error(`Repeated card id in ${subject}: ${repeated}`)
+  return ids
+}
+export const hasCards = (subject: string) => cardIdsOf(subject).length > 0
 
 /** Sidebar sections: the note's h2 headings, without the folded source list. */
 export const tocOf = (module: MdxModule | undefined) =>

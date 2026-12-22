@@ -1,0 +1,89 @@
+---
+import '../styles/cards.css'
+import ArcadeButton from './ArcadeButton.astro'
+import { mdxComponents } from './mdx'
+import { CARD_FILE } from '../lib/card-file.mjs'
+import { cardIdsOf, noteModule } from '../lib/content'
+import { sprite } from '../lib/pixel-sprites'
+import { hubArt, subjectArt, withBase, type Subject } from '../lib/site'
+
+/** With `chooser` the page starts with picking a deck, otherwise with the first card of the only deck. */
+interface Props { subjects: Subject[]; chooser?: boolean }
+const { subjects, chooser = false } = Astro.props
+
+const decks = subjects.map(subject => ({
+  slug: subject.slug, title: subject.title, art: subjectArt(subject), count: cardIdsOf(subject.slug).length,
+  Cards: noteModule(subject.slug, CARD_FILE)!.default,
+}))
+const mixed = { slug: 'mixed', title: 'Kevert pakli', art: hubArt, count: decks.reduce((sum, deck) => sum + deck.count, 0) }
+const choices = decks.length > 1 ? [mixed, ...decks] : decks
+
+const stars = Array.from({ length: 22 }, (_, i) => ({
+  size: 9 + (i % 3) * 5,
+  style: `left:${(i * 37 + 9) % 98}%;top:${(i * 53 + 6) % 92}%;animation-delay:${-(i * .7) % 3}s;animation-duration:${2 + (i % 4)}s`,
+}))
+const clouds = [[9, 150, 150, 20], [26, 90, 190, 90], [58, 190, 170, 130], [80, 120, 210, 40]]
+  .map(([top, width, duration, elapsed]) => ({ width, style: `top:${top}%;animation-duration:${duration}s;animation-delay:-${elapsed}s` }))
+const flat = { outline: false, color: 'currentColor' }
+---
+<main class="cards" id="cards">
+  <div class="sky" aria-hidden="true">
+    {stars.map(star => <span class="sky-star" style={star.style} set:html={sprite('star', star.size, flat)} />)}
+    {clouds.map(cloud => <span class="sky-cloud" style={cloud.style} set:html={sprite('cloud', cloud.width, flat)} />)}
+  </div>
+
+  {chooser && (
+    <section id="card-decks">
+      <h1>Melyik pakli jöjjön?</h1>
+      <p>Egy kör legfeljebb 18 kártya. Először azok jönnek, amelyek még nem mentek.</p>
+      <div class="deck-grid" id="deck-grid">
+        {choices.map(deck => (
+          <button class="deck" type="button" data-deck={deck.slug}>
+            <span class="deck-under pixel-edge"></span><span class="deck-under pixel-edge"></span>
+            <span class="deck-top"><span class="frame-edge pixel-edge"><span class="frame-rim pixel-edge"><span class="frame-line pixel-edge"><span class="frame-face pixel-edge">
+              <span class="card-art art-bg" style={deck.art}></span>
+              <span class="caption"><strong>{deck.title}</strong><small data-deck-count>{deck.count} kártya</small></span>
+            </span></span></span></span></span>
+          </button>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section id="card-round" hidden={chooser}>
+    {!chooser && <h1 class="visually-hidden">Memókártyák – {decks[0].title}</h1>}
+    <div class="hud">
+      <ArcadeButton class="small decks-link" icon="decks" size={18} href={withBase('memokartyak/')} title="Másik pakli" />
+      <ArcadeButton class="small" id="card-undo" icon="undo" size={22} title="Előző válasz visszavonása" />
+      <div class="round-track" id="round-track" role="img"></div>
+      <div class="coins" id="coins"><span class="coin" id="coin" set:html={sprite('coin', 32)} /><b id="coin-count">0</b></div>
+    </div>
+    <div class="side unknown" id="side-unknown">
+      <div class="pile" aria-hidden="true"></div><b class="pile-count">0</b>
+      <ArcadeButton class="red" id="answer-unknown" icon="cross" size={56} title="Még nem megy" /><kbd>←</kbd>
+    </div>
+    <div class="card-table" id="card-table"></div>
+    <div class="side known" id="side-known">
+      <div class="pile" aria-hidden="true"></div><b class="pile-count">0</b>
+      <ArcadeButton class="green" id="answer-known" icon="check" size={66} title="Tudom" /><kbd>→</kbd>
+    </div>
+    <div class="flip-bar"><ArcadeButton class="gold" id="card-flip" icon="flip" size={48} title="Kártya megfordítása" /><kbd>szóköz</kbd></div>
+  </section>
+
+  <section id="card-result" aria-live="polite" data-done-image={withBase('companion/jump.gif')} data-more-image={withBase('companion/think.gif')} hidden>
+    <img id="result-image" alt="">
+    <h2 id="result-title"></h2>
+    <div class="result-score" id="result-score"></div>
+    <p id="result-text"></p>
+    <div class="result-actions">
+      <ArcadeButton class="gold" id="result-retry" label="Még egy kör" />
+      <ArcadeButton id="result-next" label="Következő kör" />
+      <ArcadeButton class="decks-link" href={withBase('memokartyak/')} label="Másik pakli" />
+    </div>
+  </section>
+
+  {decks.map(({ slug, title, art, Cards }) => (
+    <template data-deck={slug} data-title={title} data-art={art}><Cards components={mdxComponents} /></template>
+  ))}
+</main>
+<script>import '../scripts/cards/game'</script>

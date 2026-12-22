@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro'
 import Icon from '../components/Icon.astro'
+import { hasCards } from '../lib/content'
 import { subjectArt, topicHref, withBase, type Subject } from '../lib/site'
 
 export type TocItem = { id: string; text: string }
@@ -11,12 +12,14 @@ const entries = [
   { n: '00', slug: 'index', title: 'Bevezető', href: withBase(`${subject.slug}/`) },
   ...subject.topics.map(t => ({ n: t.n, slug: t.slug, title: t.title, href: topicHref(subject.slug, t.slug) })),
 ]
+const cardsHref = hasCards(subject.slug) ? topicHref(subject.slug, 'memokartyak') : undefined
 const glossary = [
   { n: 'Aa', slug: 'fogalomtar', title: 'Fogalomtár', href: topicHref(subject.slug, 'fogalomtar') },
   ...(subject.hasGlossaryAppendix ? [{ n: 'Df', slug: 'definiciok', title: 'Kidolgozott definíciók', href: topicHref(subject.slug, 'definiciok') }] : []),
+  ...(cardsHref ? [{ n: 'Mk', slug: 'memokartyak', title: 'Memókártyák', href: cardsHref }] : []),
 ]
 ---
-<Base title={title} footerArt={subjectArt(subject)}>
+<Base title={title} footerArt={subjectArt(subject)} cardsHref={cardsHref}>
   <Fragment slot="lead">
     <a class="brand" href={withBase()} aria-label="Vissza a tárgyakhoz"><span class="brand-mark">ZV</span></a>
     <span class="crumb-sep">/</span>

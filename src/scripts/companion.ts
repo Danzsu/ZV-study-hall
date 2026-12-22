@@ -9,6 +9,7 @@ const MINUTE = 60_000
 const STORAGE = { options: 'zv-kaz-options', clock: 'zv-kaz-clock', pause: 'zv-kaz-pause' }
 const DEFAULT_OPTIONS: Options = { enabled: true, water: true, rest: true }
 const base = document.body.dataset.base ?? '/'
+const quiet = 'quietCompanion' in document.body.dataset
 const sprite = (scene: string) => `${base}companion/${scene}${['wave', 'nod', 'wake', 'ears', 'tail', 'side-peek'].includes(scene) ? '.webp' : '.gif'}`
 
 const TIPS = [
@@ -144,7 +145,7 @@ restore.addEventListener('click', () => {
 })
 function applyEnabled() {
   const { enabled } = options()
-  edge.hidden = !enabled
+  edge.hidden = !enabled || quiet
   restore.hidden = enabled
   if (!enabled) hideNotice()
 }
@@ -207,7 +208,7 @@ function tick() {
     if (reminder) showCard(reminder)
     return
   }
-  if (!enabled || !visible || !document.hasFocus() || resting || busy() || reducedMotion() || now < clock.spontaneous) return
+  if (quiet || !enabled || !visible || !document.hasFocus() || resting || busy() || reducedMotion() || now < clock.spontaneous) return
   clock.spontaneous = nextVisit(now)
   save(STORAGE.clock, clock, true)
   showNotice(MOMENTS[Math.floor(Math.random() * MOMENTS.length)])

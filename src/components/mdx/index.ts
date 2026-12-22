@@ -3,6 +3,7 @@
 import Attachment from './Attachment.astro'
 import Block from './Block.astro'
 import Callout from './Callout.astro'
+import Card from './Card.astro'
 import Diagram from './Diagram.astro'
 import ExamExample from './ExamExample.astro'
 import Figure from './Figure.astro'
@@ -17,5 +18,5 @@ import TopicGlossary from './TopicGlossary.astro'
 import Video from './Video.astro'
 
 export const mdxComponents = {
-  Attachment, Block, Callout, Diagram, ExamExample, Figure, FrameSequence, LessonLink, Reveal, SourceLink, Sources, Summary, Term, TopicGlossary, Video,
+  Attachment, Block, Callout, Card, Diagram, ExamExample, Figure, FrameSequence, LessonLink, Reveal, SourceLink, Sources, Summary, Term, TopicGlossary, Video,
 }
