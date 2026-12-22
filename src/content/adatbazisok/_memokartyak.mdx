@@ -1,0 +1,335 @@
+<Card id="dbms" title="DBMS: rétegek és feladatok" keywords={['három réteg', 'adatfüggetlenség', 'járulékos feladatok']} freq={0} source="pdf">
+
+| | |
+| --- | --- |
+| Nézet | külső séma: amit egy felhasználó lát |
+| Fogalmi | logikai adatbázis: a valóság modellje |
+| Fizikai | állományok, blokkok, indexek |
+
+- **Fizikai adatfüggetlenség:** a tárolás cseréje (például új index) nem érinti a fogalmi szintet. Gyakorlatilag mindig teljesül.
+- **Logikai adatfüggetlenség:** a fogalmi szint változása nem érinti a nézeteket. Nem mindig teljesül.
+- **Adatvédelem:** jogosultságok. **Adatbiztonság:** mentés, naplózás.
+- **Integritás:** az adatok helyessége (formai, referenciális, strukturális).
+- **Szinkronitás:** az egyidejű felhasználók ne zavarják egymást.
+
+</Card>
+
+<Card id="keresesi-koltseg" title="Keresési költségek" keywords={['heap', 'hash', 'ritka index', 'sűrű index', 'B*-fa']} freq={9} source="pdf">
+
+| | blokkművelet | intervallum |
+| --- | --- | --- |
+| Heap | átlag $\frac{b_r+1}{2}$, legrosszabb $b_r$ | nem segíti |
+| Hash | átlag $\frac{L+1}{2}$, legrosszabb $L$ | nem segíti |
+| Ritka index | $\lceil\log_2 b_i\rceil+1$ | igen |
+| Sűrű, rajta ritka | $\lceil\log_2 b_i\rceil+2$ | igen |
+| B*-fa | $\lceil\log_{f_i} b_r\rceil+1$ | igen |
+
+- $b_r$ az adat, $b_i$ a ritka index, $L$ a vödör blokkjainak száma, $f_i$ a fa elágazása.
+- Az átlag egyedi kulcsú, sikeres keresésre szól.
+- **Blokkok száma:** $f_r=\lfloor b/s_r\rfloor$ rekord fér egy blokkba, $b_r=\lceil n_r/f_r\rceil$.
+- **Indexnél az utolsó $+1$** az adatblokk olvasása.
+
+</Card>
+
+<Card id="hash" title="Vödrös hash" keywords={['vödörkatalógus', 'átlagos keresés', 'sikertelen keresés', 'egyenetlen vödrök']} freq={8} source="pdf">
+
+- **Elv:** $h(K)$ kijelöli a $B$ vödör egyikét, azon belül sorban olvasunk.
+- **Katalógus mérete:** $B\cdot p$ bájt, vödrönként egy mutató. Nem függ a kulcs méretétől és a rekordok számától.
+- **Vödör hossza** egyenletes szórásnál: $L=\left\lceil\frac{n_r}{B\cdot f_r}\right\rceil$ blokk.
+- **Sikeres keresés:** átlagosan $\frac{L+1}{2}$. **Sikertelen:** a teljes vödör, $L$. Ha a katalógus nincs a memóriában, $+1$.
+- **Példa:** 9000 rekord, 100 vödör, 20 rekord/blokk: $L=\lceil4{,}5\rceil=5$, átlag 3, sikertelen 5 blokk.
+- **Eltérő elérési idők oka:** egyenetlen kulcseloszlás vagy rossz hash-függvény.
+- **Intervallumkeresésre** nem jó.
+
+</Card>
+
+<Card id="b-csillag-fa" title="B*-fa" keywords={['elágazási tényező', 'magasság', 'keresés', 'visszaszámolás']} freq={7} source="pdf">
+
+| | |
+| --- | --- |
+| Elágazás | $f_i=\left\lfloor\frac{b+k}{k+p}\right\rfloor$ |
+| Magasság | $HT=\lceil\log_{f_i}b_r\rceil$ |
+| Keresés | $HT+1$ blokkművelet |
+
+- **Többszintű ritka index:** minden levél egyforma mélyen van.
+- **A költség** a magassággal lineárisan, a rekordok számával logaritmikusan nő. Az elágazástól is logaritmikusan függ: nagyobb elágazás, kisebb költség.
+- **Beszúrási sorrend:** számít, mert a félig telt csomópontok miatt magasabb lehet a fa.
+- **Példa:** $b=4000$, $k=p=10$: $f_i=\lfloor4010/20\rfloor=200$.
+- **Visszafelé:** 20 ms, blokkonként 5 ms → 4 olvasás, 3 indexszint. Ha $f_i=5$ és $f_r=3$, legfeljebb $5^3\cdot3=375$ rekord.
+
+</Card>
+
+<Card id="ritka-suru-index" title="Ritka és sűrű index" keywords={['bejegyzések száma', 'rendezettség', 'bináris keresés', 'két kulcs']} freq={3} source="pdf">
+
+| | ritka | sűrű |
+| --- | --- | --- |
+| Bejegyzés | blokkonként: $b_r$ | rekordonként: $n_r$ |
+| Indexblokk | $\lceil b_r/f_i\rceil$ | $\lceil n_r/f_i\rceil$ |
+| Adatállomány | rendezett | lehet rendezetlen |
+| Önállóan | elég | nem, ritka index vagy hash épül rá |
+
+- **Egy indexblokkban** $f_i=\lfloor b/(k+p)\rfloor$ bejegyzés fér el.
+- **Keresés ritka indexszel:** $\lceil\log_2 b_i\rceil+1$.
+- **Példa:** $b_r=3200$, $f_i=50$: $b_i=64$, a keresés $6+1=7$.
+- **Kulcsméret visszafelé:** keresési költség → $b_i$ → $f_i$ → $k$.
+- **Két kulcs, rendezetlen állomány:** két sűrű index, mindegyiken egy-egy ritka.
+
+</Card>
+
+<Card id="er-elemek" title="ER-elemek és kardinalitás" keywords={['jelölések', 'nyíl', 'legfeljebb hány kapcsolat', 'fölösleges kapcsolat']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Téglalap | egyedhalmaz |
+| Ellipszis | attribútum, a kulcs aláhúzva |
+| Rombusz | kapcsolat, másik rombuszhoz nem köthető |
+| Háromszög | isa, nyíl az általánosabb felé |
+| Nyíl | a „legfeljebb egy” oldal felé mutat |
+
+- **Legfeljebb hány kapcsolat?** 10 és 20 egyednél több-több: 200, több-egy: a „több” oldal mérete, egy-egy: 10.
+- **Egy kapcsolatpéldány** mindig egy-egy egyedet köt össze. A kardinalitás a típusé.
+- **Nincs az ER-ben:** idegen kulcs és művelet.
+- **Fölösleges** a bináris kapcsolat, ha a párjai a hármas kapcsolatból kiolvashatók. A hármas marad.
+
+</Card>
+
+<Card id="gyenge-egyedhalmaz" title="Gyenge egyedhalmaz" keywords={['tulajdonos', 'determináló kapcsolat', 'séma kulcsa']} freq={5} source="notes">
+
+- **Mikor gyenge?** A saját attribútumai nem azonosítják, kell hozzá a tulajdonos kulcsa is.
+- **Determináló kapcsolat:** kötelező, több-egy, a nyíl a tulajdonos felé mutat. Több tulajdonos is lehet.
+- **Jelölés:** kettős téglalap, kettős rombusz.
+- **A séma kulcsa:** saját megkülönböztető attribútumok + minden tulajdonos kulcsa.
+- **Példa:** 7 saját, a tulajdonosok kulcsa 9 és 5 elemű: $7+9+5=21$. A tulajdonosok többi attribútuma nem számít.
+- **KURZUS**(<u>tárgykód</u>, <u>félév</u>, <u>előadó</u>): a tárgykód a TÁRGY kulcsa, itt idegen kulcs is.
+- **A determináló kapcsolat** nem kap külön sémát.
+- **Nem ugyanaz**, mint a specializáció (isa).
+
+</Card>
+
+<Card id="er-lekepezes" title="ER-ből tábla" keywords={['1:N', 'N:M', 'idegen kulcs', 'hány séma']} freq={5} source="pdf">
+
+| | |
+| --- | --- |
+| Egyedhalmaz | saját séma, a kulcsa megmarad |
+| 1:N | idegen kulcs az N oldalon |
+| N:M | külön séma, kulcsa a két kulcs együtt |
+| 1:1 | egyedi idegen kulcs az egyik oldalon |
+| Gyenge | a tulajdonos kulcsa is bekerül a kulcsba |
+| isa | az altípus az örökölt attribútumokat is megkapja |
+
+- **A kapcsolat attribútuma** oda kerül, ahová a kapcsolat.
+- **Sémák száma:** legfeljebb az egyed- és kapcsolattípusok számának összege.
+- **Példa:** A(<u>a</u>, c) több-egy B(<u>b</u>, d) → A(<u>a</u>, c, b) és B(<u>b</u>, d). Két séma, öt attribútum.
+- **Kötelező részvétel** az N oldalon: NOT NULL.
+
+</Card>
+
+<Card id="relacioalgebra" title="Relációalgebra" keywords={['alapműveletek', 'illesztések', 'hányados', 'mit nem tud']} freq={9} source="pdf">
+
+| | |
+| --- | --- |
+| Alapművelet | $\cup,\ \setminus,\ \times,\ \pi,\ \sigma$ |
+| Metszet | $r\cap s=r\setminus(r\setminus s)$ |
+| Θ-illesztés | $\sigma_\Theta(r\times s)$, vetítés nincs benne |
+| Természetes | az azonos nevű oszlopok egyeznek, és egyszer maradnak meg |
+| Hányados | $r\div s$: ami minden $s$-beli sorral együtt szerepel $r$-ben |
+
+- **Nem fejezhető ki:** komplementer, összegzés (aggregálás), tranzitív lezárt.
+- **Halmaz:** az eredmény mindig reláció, ismétlődő sor nélkül.
+- **Legnagyobb elem:** $r_1\setminus\pi_{r_1.A}\,\sigma_{r_1.A\lt r_2.A}(r_1\times r_2)$, ahol $r_2$ az $r_1$ másolata.
+- **Relációsan teljes** a nyelv, ha az öt alapműveletet ki tudja fejezni.
+
+</Card>
+
+<Card id="illesztes-rekordszam" title="Illesztések rekordszáma" keywords={['természetes illesztés', 'idegen kulcs', 'LEFT JOIN', 'becslés']} freq={9} source="notes">
+
+Legyen $r$-nek $n$, $s$-nek $m$ sora.
+
+| | sorok száma |
+| --- | --- |
+| Szorzat | pontosan $n\cdot m$ |
+| Természetes | $0$ és $n\cdot m$ között |
+| Ha a közös rész $s$ kulcsa | legfeljebb $n$ |
+| Ha $r$ idegen kulcsán illesztünk | pontosan $n$, ha nincs NULL |
+| $r$ LEFT JOIN $s$ | legalább $n$ |
+
+- **$n\cdot m$ sor lesz,** ha nincs közös nevű attribútum, vagy ha a közös értékek mindenhol azonosak.
+- **Példa:** $n$ személy, $m$ gépjármű, minden járműnek egy tulajdonosa van: $m$ sor.
+- **LEFT JOIN:** ha az illesztési oszlop $s$-ben kulcs, pontosan $n$ sor.
+- **Egyenlőségi szűrés:** egyenletes eloszlásnál várhatóan $n/V$ sor, ahol $V$ a különböző értékek száma.
+
+</Card>
+
+<Card id="sql-relacioalgebra" title="SQL és relációalgebra" keywords={['megfeleltetés', 'DISTINCT', 'Θ vagy természetes', 'NOT EXISTS']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| $\pi$ | SELECT DISTINCT |
+| $\sigma$ | WHERE |
+| $\times$ | FROM r, s |
+| $\bowtie_\Theta$ | FROM r, s WHERE Θ |
+| $\bowtie$ | NATURAL JOIN |
+| $\cup,\ \setminus,\ \cap$ | UNION, EXCEPT, INTERSECT |
+
+- **Ismétlődés:** a sima SELECT és a UNION ALL megtartja, a DISTINCT és a UNION kiszűri.
+- **Csapda:** R(A, B, C) és S(A, B, D) esetén a WHERE r.A = s.A Θ-illesztés. A természetes B egyezését is kérné.
+- **Hányados** („mindegyiket”): két egymásba ágyazott NOT EXISTS.
+- **NOT IN:** ha a listában NULL van, egyetlen sor sem felel meg.
+- **Csak SQL-ben van:** összegzés, rendezés.
+
+</Card>
+
+<Card id="select-left-join" title="SELECT és LEFT JOIN" keywords={['végrehajtási sorrend', 'ON vagy WHERE', 'NULL', 'COUNT']} freq={9} source="notes">
+
+- **Sorrend:** FROM, JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY.
+- **WHERE** sorokat, **HAVING** csoportokat szűr. GROUP BY mellett a SELECT-ben csak csoportosító oszlop, oszlopfüggvény és konstans állhat.
+- **LEFT JOIN:** a bal tábla minden sora megmarad. Pár nélkül a jobb oldal NULL.
+- **A jobb tábla értékszűrése** az ON-ba való. A WHERE kidobja a pár nélküli sorokat.
+- **Csak a pár nélküliek:** WHERE s.kulcs IS NULL.
+- **NULL:** az összehasonlítás ismeretlen, a WHERE csak az igazat tartja meg.
+- **COUNT(\*)** a sorokat, **COUNT(oszlop)** a nem NULL értékeket számolja. A SUM és az AVG kihagyja a NULL-t.
+
+</Card>
+
+<Card id="fuggosegek" title="Mit jelent az X → Y függés?" keywords={['érdemi és eseti', 'triviális', 'egysoros reláció', 'kényszer']} freq={9} source="notes">
+
+- **Jelentése:** ha két sor $X$-en egyezik, akkor $Y$-on is, a séma minden relációjában.
+- **Nem jelenti,** hogy $Y$ kiszámítható $X$-ből, és a fordítottját sem.
+- **Érdemi:** a valóság szabálya. **Eseti:** egy adott relációban teljesül. Minden érdemi egyben eseti is.
+- **Egy táblából** az érdemi függés csak cáfolható, nem bizonyítható.
+- **Triviális,** ha $Y\subseteq X$.
+- **Egysoros relációban** minden függés fennáll: $n$ attribútumnál $(2^n-1)^2$, nemüres oldalakkal.
+- **Értékfüggetlen kényszer.** A CREATE TABLE csak akkor tudja előírni, ha $X$ kulcs (PRIMARY KEY, UNIQUE).
+- **Armstrong-axiómák:** reflexivitás, tranzitivitás, bővíthetőség. Minden igaz függés levezethető velük.
+
+</Card>
+
+<Card id="lezart-kulcs" title="Lezárt és kulcs" keywords={['X⁺', 'szuperkulcs', 'kulcskeresés', 'elsődleges attribútum']} freq={9} source="notes">
+
+- **$X^+$ számítása:** indulj $X$-ből. Ha egy függés bal oldala már benne van, vedd hozzá a jobb oldalát, amíg bővül.
+- **$X\to Y$ levezethető** pontosan akkor, ha $Y\subseteq X^+$.
+- **Szuperkulcs:** $X^+=R$. **Kulcs:** olyan szuperkulcs, amelyből semmi sem hagyható el.
+- **Kulcskeresés:** ami egyetlen nemtriviális függés jobb oldalán sincs, az minden kulcsban benne van. Ha ezek lezártja $R$, ez az egyetlen kulcs.
+- **Példa:** R(A,B,C,D,E), A→B, C→D, BD→E. A és C kell, $(AC)^+=ABCDE$, a kulcs AC.
+- **Elsődleges attribútum:** legalább egy kulcs eleme. A többi másodlagos.
+- **Kulcs mindig van,** mert az összes attribútum együtt szuperkulcs.
+
+</Card>
+
+<Card id="normalformak" title="Normálformák" keywords={['1NF', '2NF', '3NF', 'BCNF', 'gyors szabályok']} freq={9} source="pdf">
+
+| | |
+| --- | --- |
+| 1NF | minden érték atomi |
+| 2NF | másodlagos attribútum nem függ kulcs valódi részétől |
+| 3NF | minden nemtriviális $X\to A$: $X$ szuperkulcs, vagy $A$ elsődleges |
+| BCNF | minden nemtriviális $X\to A$: $X$ szuperkulcs |
+
+- **Sorrend:** BCNF ⇒ 3NF ⇒ 2NF ⇒ 1NF.
+- **3NF másképp:** másodlagos attribútum nem függ tranzitívan kulcstól. A részleges függése is tranzitív, fordítva nem.
+- **1NF sémánál:** nincs másodlagos attribútum → legalább 3NF. Minden kulcs egyszerű → legalább 2NF. Legfeljebb két attribútum → BCNF.
+- **3NF, de nem BCNF:** AB→C, C→B. A kulcsok AB és AC, minden attribútum elsődleges, de C nem szuperkulcs.
+
+</Card>
+
+<Card id="redundancia" title="Redundancia és anomáliák" keywords={['mikor van', 'három anomália', 'BCNF', 'egyedi bal oldal']} freq={9} source="notes">
+
+- **Redundáns** az az érték, amely a reláció többi értékéből egy ismert szabállyal kikövetkeztethető.
+- **Függés miatt akkor van,** ha $X\to A$ nemtriviális, $X$ nem szuperkulcs, és két sor $X$-en egyezik.
+- **BCNF-ben** nincs függés miatti redundancia. Ha minden nemtriviális függés bal oldala egyedi, a séma BCNF.
+- **Módosítási anomália:** egy adatot több helyen kell átírni.
+- **Beszúrási:** új szállító nem vehető fel, amíg nem szállít semmit.
+- **Törlési:** az utolsó tétellel a szállító címe is elvész.
+- **Megoldás:** felbontás, például (név, cím) és (név, tétel, ár).
+- **Ismétlődés önmagában** nem redundancia: sok embernek lehet barna szeme.
+
+</Card>
+
+<Card id="vegrehajtasi-terv" title="Végrehajtási terv" keywords={['mi a része', 'költség', 'kanonikus alak', 'heurisztika']} freq={9} source="notes">
+
+- **Része:** a műveletek sorrendje, algoritmusa és munkafolyamata.
+- **Nem része:** a katalógus statisztikái és a becsült rekordszám.
+- **Költség:** a blokkműveletek száma, a végeredmény kiírása nélkül. Egy blokkművelet ideje a tervek sorrendjén nem változtat.
+- **Kanonikus alak:** $\pi_L(\sigma_F(R_1\times\dots\times R_n))$.
+- **Heurisztika:** szelekciók süllyesztése → levelek átrendezése → szorzatból join → vetítések süllyesztése.
+- **Költségalapú:** a legolcsóbbnak becsült tervet választja. Hátránya a sok terv: 3 reláció illesztése már 12 alak.
+- **Materializáció:** a köztes eredmény lemezre kerül. **Pipelining:** azonnal továbbmegy, de rendezni nem lehet benne.
+
+</Card>
+
+<Card id="illesztes-koltseg" title="Illesztések költsége" keywords={['nested loop', 'block nested loop', 'merge', 'hash']} freq={9} source="pdf">
+
+| | $r$ kívül, $s$ belül |
+| --- | --- |
+| Nested loop | $b_r+n_r\cdot b_s$ |
+| Block nested | $b_r+b_r\cdot b_s$ |
+| Indexelt nested | $b_r+n_r\cdot c$ |
+| Merge | $b_r+b_s$ + rendezések |
+| Hash | kb. $3(b_r+b_s)$, a tankönyvben nincs képlet |
+
+- **Ha az egyik befér a memóriába,** a két nested loop költsége $b_r+b_s$.
+- **Sorrend:** nested loopnál számold ki mindkettőt, a kisebb a legjobb becslés.
+- **Az index** a nested és a block nested loop költségén nem változtat. Az indexeltnél $c$ egy indexelt keresés ára.
+- **Block nested loop:** ugyanannyi rekordpárt vizsgál, csak kevesebb blokkot olvas.
+- **Példa:** $n_r=1000$, $b_r=100$, $b_s=50$: nested 50 100, block 5100, rendezett merge 150.
+
+</Card>
+
+<Card id="acid" title="ACID és helyreállítás" keywords={['négy tulajdonság', 'anomáliák', 'redo', 'hibafajták']} freq={7} source="pdf">
+
+| | |
+| --- | --- |
+| Atomicitás | mindent vagy semmit |
+| Konzisztencia | konzisztens állapotból konzisztensbe |
+| Izoláció | mintha más nem futna |
+| Tartósság | commit után nem vész el |
+
+- **Piszkos olvasás:** nem véglegesített adatot olvas. **Elveszett módosítás:** egymást írják felül.
+- **Nem megismételhető olvasás:** másodszorra más az érték. **Fantom:** más a rekordhalmaz.
+- **Redo protokoll:** commit a naplóba → napló lemezre → írás az adatbázisba → zárak elengedése.
+- **Undo nem kell,** mert commit előtt nem ír az adatbázisba.
+- **Tranzakcióhiba:** abort (patt, megszakítás). **Rendszerhiba:** a memória vész el, napló kell. **Médiahiba:** a lemez sérül, mentés kell.
+
+</Card>
+
+<Card id="ketfazisu-zarolas" title="Kétfázisú zárolás (2PL)" keywords={['zárpont', 'szigorú 2PL', 'mi ellen nem véd', 'patt']} freq={5} source="pdf">
+
+- **2PL:** a tranzakció minden zárkérése megelőzi az első elengedést.
+- **Tétel:** ha minden tranzakció 2PL, a legális ütemezés sorosítható. Fordítva nem igaz.
+- **Zárpont:** az utolsó zár megszerzése. A zárpontok sorrendje egy soros ekvivalens.
+- **Szigorú 2PL:** COMMIT → írás az adatbázisba → zárak elengedése. Commit után tehát még nem engedhetők el azonnal.
+- **A szigorú véd** piszkos olvasás és lavina ellen. Abort után undo sem kell.
+- **Nem zárja ki** a pattot és a megszakítást, és **nem véd** rendszer- és médiahiba ellen.
+- **Patt:** kör a várakozási gráfban. Az él a várakoztatótól a várakozóhoz mutat.
+- **RLOCK–WLOCK modellben** csak két RLOCK fér össze.
+
+</Card>
+
+<Card id="fa-protokoll-idobelyeg" title="Fa protokoll és időbélyeg" keywords={['első zár', 'szülő zárja', 'R(A) és W(A)', 'abort']} freq={3} source="notes">
+
+- **Fa protokoll:** az első zár bárhová kerülhet, a többi csak akkor, ha a szülőn épp tart zárat. Egy csúcsot kétszer nem zárolhat.
+- **Nem kell 2PL-nek lennie,** a legális ütemezés mégis sorosítható.
+- **Figyelmeztető protokoll:** a LOCK a teljes részfát zárolja, előtte a gyökértől lefelé WARN kell. Ez kétfázisú.
+
+| Időbélyeg | feltétel, különben abort |
+| --- | --- |
+| Olvasás | $t(T)\ge W(A)$ |
+| Írás | $t(T)\ge R(A)$ és $t(T)\ge W(A)$ |
+
+- $R(A)$ és $W(A)$: az $A$-t eddig olvasó, illetve író tranzakciók legnagyobb időbélyege.
+- **Soros ekvivalens:** az időbélyegek sorrendje biztosan az, de lehet több is.
+- **Tetszőleges ütemezésnek** nem mindig van soros ekvivalense.
+
+</Card>
+
+<Card id="sorosithatosag" title="Sorosíthatóság" keywords={['sorosítási gráf', 'körmentes', 'soros ekvivalensek száma', 'várakozási gráf']} freq={7} source="notes">
+
+- **Sorosítható:** a hatása megegyezik valamelyik soros ütemezésével. Az ütemezés pontosan ekkor korrekt.
+- **Sorosítási gráf:** $T_i\to T_j$, ha egy adaton $T_i$ zárja után $T_j$ zárol először.
+- **RLOCK–WLOCK modellben** két olvasás között nincs él.
+- **Tétel:** sorosítható ⇔ a gráf körmentes.
+- **Soros ekvivalensek száma:** a gráf topologikus sorrendjeinek száma. Körnél 0.
+- **Példa:** A-n $T_1\to T_2$, B-n $T_3\to T_1$, C-n $T_2\to T_3$: kör, tehát 0. Ha három tranzakciónál csak $T_1\to T_2$ él van: 3.
+- **Várakozási gráf:** a pattot mutatja. A patt és a sorosíthatóság egymástól független.
+
+</Card>
