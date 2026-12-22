@@ -38,7 +38,7 @@ A mozgás szabályai:
 | Tárgyoldalak fejléce | Gomb a témaváltó mellett, a tárgy paklijára visz |
 | Tárgyoldalak oldalsávja, mobil tartalomjegyzéke és lapozója | „Memókártyák” az utolsó helyen, a Kidolgozott definíciók (vagy ha nincs, a Fogalomtár) után |
 
-A kártyaoldalakon az oldal saját fejléce marad (téma, időzítő). JR.Kazeaze emlékeztetői működnek, de a jobb szélen kukucskáló füle nem látszik, mert a „tudom” gombra esne.
+A kártyaoldalak teljes szélességűek: az oldal saját fejléce marad (téma, időzítő), oldalsáv, kereső és lapozó nincs rajtuk. JR.Kazeaze ezeken az oldalakon csak az ivás- és pihenőemlékeztetőt mutatja, úgy, hogy a „tudom” gombot ne takarja. A jobb szélen kukucskáló füle és a magától felugró tippjei itt nem jelennek meg.
 
 ## Egy kör menete
 
@@ -52,12 +52,14 @@ A kártyaoldalakon az oldal saját fejléce marad (téma, időzítő). JR.Kazeaz
 ## Méret és olvashatóság
 
 - Minden kártya egyforma és rögzített méretű, görgetés nincs rajta. A betűméret a tartalomhoz igazodik.
-- Alsó határ: 14 képpont 1366×768-on, 12 képpont 390×760-on. Amelyik kártya ez alá esne, azt két részre bontjuk (1/2, 2/2), és mindkét rész önmagában is érthető.
+- Alsó határ: 14 képpont gépen, 12 képpont telefonon, a legkisebb ellenőrzött méreteken (1280×640 és 360×640) is. Amelyik kártya ez alá esne, azt két részre bontjuk (1/2, 2/2), és mindkét rész önmagában is érthető. A mintából ez a „Tervezési minták egy mondatban” kártyát biztosan érinti, az NP-teljes problémáknál pedig a két rész közti elosztást.
 - Gépre tervezzük, de 360 képpont szélességig használható.
 
 ## Tartalom
 
-96 kártya, a válogatás alapja kizárólag a 2022–2026-os kilenc sor (nyolc éles és a 2026. januári próbavizsga). ★: a téma legalább hat sorban szerepelt.
+96 kártya, a bontások miatt legfeljebb 100. A válogatás alapja kizárólag a 2022–2026-os kilenc sor (nyolc éles és a 2026. januári próbavizsga). ★: a téma legalább hat sorban szerepelt.
+
+A kártyán látható szám a tárgy bevezetőjének gyakorisági táblázataiból jön: ha a kártyának van saját kérdéstípusa, annak a sora, különben a hivatalos témaköré. Külön számolás nem készül. Ahol a szám és a lenti ★ eltér, a szám az érvényes.
 
 - **Algoritmuselmélet (29, ebből 3 BSZ2):** O–Ω–Θ és mestertétel★, nagyságrendi csapdák★, rendezések táblázata, összefésülés számolása★, radix, bináris keresés; adatszerkezetek, keresési út★, fabejárások★, hash törlési jellel; BFS★, DFS-éltípusok★, topologikus sorrend, gráfalgoritmusok táblázata, feszítőfa★, Dijkstra★, Floyd és Bellman–Ford, útkeresés szöveges feladatban★; P–NP–NP-teljes★, NP-teljes problémák 1/2 és 2/2, „P vagy NP?”★, Karp-redukció★; tervezési módszerek, DP-recept★, DP-típusok★. BSZ2: leszámlálási alapok★, leszámlálás gráfokban★, gráfosztályok felismerése★.
 - **Szoftvertechnológia (22):** folyamatmodellek★, szekvenciális vagy iteratív★, RUP és V-modell, agilis kiáltvány★, Scrum és agilis jelek★; jó követelmény★, funkcionális vagy nem★, tervezés★, architektúrastílusok és GUI; osztálydiagram, aktivitásdiagram, szekvencia és állapotgép; verifikáció és validáció★, fekete és fehér doboz★, statikus tesztelés★, lefedettség; projekt és kockázat★, konfigurációmenedzsment★, minőség és ISO★, CMMI-szintek★, CMMI-folyamatterületek★, SPICE★.
@@ -66,9 +68,9 @@ A kártyaoldalakon az oldal saját fejléce marad (téma, időzítő). JR.Kazeaz
 
 Három csere a korábban elfogadott listához képest (javaslat, ezzel a tervvel együtt fogadható el): a „gráfelméleti tételek egyben” helyére a Floyd és Bellman–Ford kerül, a `volatile` a lock-szabályok kártyájára, a kupacos rendezés pedig kikerül a rendezések táblázatából. A hivatalos témalista a Floydot, a Bellman–Fordot és a `volatile`-t kéri, a kupacos rendezést nem.
 
-A 2022-es sorok öt szabálya is felkerül (a jegyzetbe külön munkában már bekerültek): a két legkisebb súlyú él minden minimális feszítőfában benne van (különböző súlyoknál); az összefésüléses rendezés teljes összehasonlításszáma; a természetes illesztés legfeljebb n·m sora; melyik kapcsolat fölösleges egy ER-diagramon; biztonságkritikus projektnél az idő és a költség sem hanyagolható el.
+A 2022-es sorok öt szabálya is felkerül (a jegyzetbe külön munkában kerülnek be): a két legkisebb súlyú él minden minimális feszítőfában benne van (különböző súlyoknál); az összefésüléses rendezés teljes összehasonlításszáma; a természetes illesztés legfeljebb n·m sora; melyik kapcsolat fölösleges egy ER-diagramon; biztonságkritikus projektnél az idő és a költség sem hanyagolható el.
 
-**Források:** a felkészítő PDF összefoglaló dobozai a felhasználó kérésére átvehetők, a többi saját megfogalmazás az oldal jegyzeteiből. A hátlap jelzi, melyik kártya „PDF-doboz” és melyik „pótolt”. Vizsgafeladat szövege nem kerül kártyára. Minden állítást össze kell vetni az oldal jegyzetével; eltérésnél a jegyzet és a kártya közül a hibásat javítjuk.
+**Források:** a felkészítő PDF (`zarovizsga_felkeszito_jegyzet_egyben_dobozok_abrakkal.pdf`, a felhasználó gépén, a repóba nem kerül be) összefoglaló dobozai a felhasználó kérésére átvehetők, a többi saját megfogalmazás az oldal jegyzeteiből. A hátlap jelzi, melyik kártya „PDF-doboz” és melyik „pótolt”. Vizsgafeladat szövege nem kerül kártyára. A dobozok helye: nagyságrend 19., rendezések 35., NP-teljes problémák 82., bonyolultság 85., tervezési módszerek 102., agilis 112., szoftvertechnológia 132., minták 171., keresési költségek 182., ACID 201., adatbázisok 208. oldal. Minden állítást össze kell vetni az oldal jegyzetével; eltérésnél a jegyzet és a kártya közül a hibásat javítjuk.
 
 ## Megoldási lehetőségek
 
@@ -105,7 +107,7 @@ Kötöttségek:
 
 ## Ütemezés
 
-Minden lépés külön PR, és önmagában is használható oldalt ad.
+Minden lépés külön PR, és önmagában is használható oldalt ad. Az első előtt a `main` ágba kell kerülnie a gyakorisági táblázatoknak és az öt 2022-es szabálynak (mindkettő a `feat/vizsga-gyakorisag` ágon készül), mert a kártyák ezekre épülnek.
 
 1. Játék, mindkét oldal, belépési pontok, az Algoritmuselmélet 29 kártyájával. Amelyik tárgynak még nincs kártyája, annál a gombok és a pakli nem jelennek meg.
 2. Adatbázisok.
