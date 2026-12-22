@@ -8,7 +8,9 @@ const SPRITES = {
   decks: ['www.www', 'www.www', 'www.www', '.......', 'www.www', 'www.www', 'www.www'],
   coin: ['..llll..', '.lyyyyd.', 'lyylkyyd', 'lyylkyyd', 'lyylkyyd', 'lyylkyyd', '.yyyyyd.', '..dddd..'],
   star: ['..w..', '..w..', 'wwwww', '..w..', '..w..'],
-  cloud: ['.....wwww.......', '...wwwwwwww.ww..', '..wwwwwwwwwwwww.', '.wwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwww'],
+  cloud: ['........wwwww...........', '......wwwwwwwww..www....', '...ww.wwwwwwwwwwwwwww...', '..wwwwwwwwwwwwwwwwwwwww.', '.wwwwwwwwwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwwwwwwwwwww', '..wwwwwwwwwwwwwwwwwww...'],
+  cloudlet: ['....www.......', '..wwwwwwwww...', '.wwwwwwwwwwww.', 'wwwwwwwwwwwwww', '...wwwwwwww...'],
+  disc: ['....wwwwww....', '..wwwwwwwwww..', '.wwwwwwwwwwww.', '.wwwwwwwwwwww.', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', '.wwwwwwwwwwww.', '.wwwwwwwwwwww.', '..wwwwwwwwww..', '....wwwwww....'],
 }
 const COLORS: Record<string, string> = { w: '#fff', l: '#fff3a6', y: '#ffc91f', d: '#c97a00', k: '#a35c00' }
 const OUTLINE = '#0b0d2b'
@@ -19,13 +21,13 @@ export type SpriteName = keyof typeof SPRITES
 type SpriteOptions = { color?: string; shade?: string; outline?: boolean }
 
 /** An SVG of the sprite, `width` pixels wide. Only the white pixels take `color` and `shade`. */
-export function sprite(name: SpriteName, width: number, { color = COLORS.w, shade = SHADE, outline = true }: SpriteOptions = {}): string {
+export function sprite(name: SpriteName, width: number, { color = COLORS.w, outline = true, shade = outline ? SHADE : color }: SpriteOptions = {}): string {
   const rows: string[] = SPRITES[name]
   const [columns, height] = [rows[0].length, rows.length]
   const filled = (x: number, y: number) => (rows[y]?.[x] ?? '.') !== '.'
   const colorAt = (x: number, y: number) => {
     if (rows[y][x] !== 'w') return COLORS[rows[y][x]]
-    return outline && !filled(x, y + 1) ? shade : color
+    return filled(x, y + 1) ? color : shade
   }
   const margin = outline ? 1 : 0
   let pixels = ''

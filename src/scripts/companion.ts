@@ -69,7 +69,7 @@ const edge = document.getElementById('kaz-edge') as HTMLButtonElement
 const panel = document.getElementById('kaz-panel') as HTMLDialogElement
 const bubble = document.getElementById('kaz-bubble') as HTMLElement
 const stage = document.getElementById('kaz-stage-img') as HTMLImageElement
-const restore = document.getElementById('kaz-restore') as HTMLButtonElement
+const restore = document.getElementById('kaz-restore') as HTMLButtonElement | null
 const breakButton = document.getElementById('kaz-break') as HTMLButtonElement
 const tipButton = document.getElementById('kaz-tip') as HTMLButtonElement
 let tipIndex = Math.floor(Math.random() * TIPS.length)
@@ -138,7 +138,7 @@ for (const input of panel.querySelectorAll<HTMLInputElement>('[data-kaz-option]'
     applyEnabled()
   })
 }
-restore.addEventListener('click', () => {
+restore?.addEventListener('click', () => {
   save(STORAGE.options, { ...options(), enabled: true })
   panel.querySelector<HTMLInputElement>('[data-kaz-option="enabled"]')!.checked = true
   applyEnabled()
@@ -146,7 +146,7 @@ restore.addEventListener('click', () => {
 function applyEnabled() {
   const { enabled } = options()
   edge.hidden = !enabled || quiet
-  restore.hidden = enabled
+  if (restore) restore.hidden = enabled
   if (!enabled) hideNotice()
 }
 
