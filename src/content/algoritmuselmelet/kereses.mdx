@@ -493,6 +493,28 @@ A kimenet $2,3,5,6,8,9$ sorrendben hat összehasonlítással jön létre, a 11 �
 
 </Reveal>
 
+<Block id="algel-kereses-osszefesules-teljes-szam">
+
+**A teljes rendezés összehasonlításai.** Az egyes összefésülések számait minden szinten össze kell adni. Kettes hatvány $n$ esetén minden szinten $n/2$ összehasonlítás a minimum, mert két $m$ hosszú rész összefésülése legalább $m$ összehasonlítás. A $\log_2 n$ szinten ez összesen $\frac n2\log_2 n$. Rendezett bemenet pontosan ennyit ad. A maximum $n\log_2 n-n+1$, ekkor minden összefésülés a $k+\ell-1$ felső korlátot éri el.
+
+</Block>
+
+<ExamExample title="Hány összehasonlítás a teljes összefésüléses rendezés?">
+
+Hány összehasonlítást végez az alapváltozat (a) az $1,2,\dots,16$ növekvő tömbön, (b) a $[6,5,8,7,1,2,3,4]$ tömbön, (c) az $[1,5,3,7,2,6,4,8]$ tömbön?
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+(a) Négy szint van, mindegyiken 8 összehasonlítás: $8\cdot4=32$. A rendezettség nem ad lineáris költséget, mert az alapváltozat nem veszi észre.
+
+(b) Az elempárok rendezése 4 összehasonlítás. Az $[5,6]$ és $[7,8]$, illetve az $[1,2]$ és $[3,4]$ összefésülése 2–2. A végén az $[5,6,7,8]$ és az $[1,2,3,4]$ összefésülése 4, mert a jobb oldali lista fogy el előbb. Összesen $4+2+2+4=12$, ez a minimum.
+
+(c) Az elempárok itt is 4 összehasonlítást adnak. Az $[1,5]$ és $[3,7]$, illetve a $[2,6]$ és $[4,8]$ összefésülése 3–3, az $[1,3,5,7]$ és $[2,4,6,8]$ összefésülése 7. Összesen $4+3+3+7=17$, ez a maximum.
+
+</Reveal>
+
 ### Oszd meg és uralkodj
 
 <Callout kind="definition" title="Az általános algoritmustervezési módszer">
@@ -673,6 +695,11 @@ Az 5 a pivot. A 9 túl nagy, a 2 bekerül a bal rész elejére, a 7 marad a nagy
 
 ## Kupacos rendezés
 
+<Callout kind="warning" title="Nem része a 2026-os tematikának">
+
+A hivatalos témalista a kupacos rendezést nem nevezi meg. Kiegészítésként maradt a jegyzetben.
+
+</Callout>
 
 <Block id="algel-kereses-07-bekezdes-01">
 

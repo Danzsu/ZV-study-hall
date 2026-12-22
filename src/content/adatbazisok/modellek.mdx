@@ -942,6 +942,24 @@ A téves bináris felbontás konkrét ellenpéldája. Jelöljük az oktatókat O
 
 </Block>
 
+<Block id="adatbazisok-er-modell-folosleges-kapcsolat">
+
+**Mikor fölösleges egy kapcsolattípus?** Ha a hármas kapcsolat már rögzíti a teljes eseményt, a párok kiolvashatók belőle. Az ugyanezeket a párokat külön tároló bináris kapcsolatok nem adnak új információt, csak redundanciát, és ellent is mondhatnak a hármasnak. Ilyenkor a binárisakat kell törölni, a hármast nem, mert az a párokból nem állítható vissza. Egy bináris kapcsolat akkor marad, ha önálló tényt ír le, például azt, hogy egy edző melyik csoportért felel akkor is, ha még nem tartott nekik órát.
+
+</Block>
+
+<ExamExample title="Melyik kapcsolattípust kell törölni?">
+
+Egy edzőterem azt akarja kimutatni, hogy melyik edző melyik csoportnak melyik teremben és mikor tartott órát. A diagramon szerepel az ÓRA: EDZŐ, CSOPORT, TEREM kapcsolat időpont attribútummal, továbbá három bináris kapcsolat a megtartott órák alapján: TANÍT: EDZŐ, CSOPORT; HASZNÁL: CSOPORT, TEREM; JÁR: EDZŐ, TEREM. Mit kell módosítani?
+
+<Reveal title="Megoldás">
+
+A TANÍT, a HASZNÁL és a JÁR kapcsolatot törölni kell, mert mindhárom az ÓRA vetülete. Egyetlen bináris törlése nem elég, mert a másik kettő redundanciája megmarad. Az ÓRA nem törölhető: a három párból nem derül ki, hogy egy adott időpontban ki, kinek és hol tartott órát.
+
+</Reveal>
+
+</ExamExample>
+
 ### Számosság vizsgafeladaton
 
 <Block id="adatbazisok-er-modell-bovites-01">
