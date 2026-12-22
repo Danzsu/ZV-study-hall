@@ -49,7 +49,7 @@ A **természetes illesztés** a két reláció azonos nevű attribútumain egyez
 
 $$r\bowtie s=\pi_{R\cup S}\,\sigma_{(R.X_1=S.X_1)\wedge\dots\wedge(R.X_n=S.X_n)}(r\times s).$$
 
-Az $R\cup S$ unió biztosítja, hogy az azonos nevű attribútumok csak egyszer szerepeljenek az eredmény sémájában. Közös nevű attribútum hiányában a természetes illesztés Descartes-szorzatba megy át.
+Az $R\cup S$ unió biztosítja, hogy az azonos nevű attribútumok csak egyszer szerepeljenek az eredmény sémájában. Közös nevű attribútum hiányában a természetes illesztés Descartes-szorzatba megy át. Ha r-nek n, s-nek m sora van, az eredménynek ezért **legfeljebb $n\cdot m$** sora lehet, legalább pedig 0.
 
 **Példa.** Legyen $r(A,B)=\{(a,b),(a,c),(b,b)\}$ és $s(A,C)=\{(a,c),(b,c)\}$. A szorzatban s attribútumát A′ jelöli.
 
@@ -289,6 +289,18 @@ Tulajdonos(személyi_szám, név, születési_dátum, anyja_neve), kulcs: szemé
 <Reveal title="Megoldás">
 
 m. Minden gépjárműnek pontosan egy tulajdonosa van (idegen kulcs a Tulajdonos kulcsára), ezért minden gépjármű-sor pontosan egy párt talál. A „2 gépjármű/személy” csak azt mondja, hogy $m\approx 2n$, a sorok száma akkor is a gépjárművek száma.
+
+</Reveal>
+
+</ExamExample>
+
+<ExamExample title="A természetes illesztés legnagyobb mérete">
+
+Az egyik relációnak n, a másiknak m sora van. Legfeljebb hány sora lehet a természetes illesztésüknek? Lehetőségek: max(n, m), min(n, m), n + m, n · m.
+
+<Reveal title="Megoldás">
+
+n · m. Ennyi sor lesz, ha nincs közös nevű attribútum, vagy ha a közös attribútumok értéke minden sorban azonos, mert ekkor minden sor minden sorral párosul. Kisebb korlátot csak külön feltétel ad: ha a közös attribútumok az egyik relációban kulcsot alkotnak, a másik reláció minden sora legfeljebb egy párt talál.
 
 </Reveal>
 

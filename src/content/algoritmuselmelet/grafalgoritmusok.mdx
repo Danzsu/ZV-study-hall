@@ -1101,6 +1101,24 @@ A kör tulajdonsága is ellenőrizhető élcserével. Egy kör egyedül legnehez
 
 </Block>
 
+<Block id="algel-grafalgoritmusok-06-szelso-elek">
+
+**A legkisebb és a legnagyobb súlyú élek.** Legyen a gráf egyszerű és összefüggő, az élsúlyok pedig páronként különbözők. Ekkor egyetlen minimális feszítőfa van, és a **két legkisebb súlyú él** biztosan benne van: Kruskal ezeket vizsgálja először, két él pedig egyszerű gráfban nem zárhat kört. A harmadik legkisebb él már kimaradhat, ha az első kettővel háromszöget alkot. A **legnagyobb súlyú él** kimarad, ha rajta van egy körön, mert ott ő a legnehezebb. Ha viszont nincs rajta körön (híd), minden feszítőfában szerepel.
+
+</Block>
+
+<ExamExample title="Mely élek vannak biztosan a feszítőfában?">
+
+Egy egyszerű, összefüggő gráfnak legalább három éle van, és minden élsúlya különböző. Melyik állítás igaz mindig? (A) Minden minimális feszítőfa tartalmazza a legkisebb súlyú élt. (B) Minden minimális feszítőfa tartalmazza a második legkisebb súlyú élt. (C) Egyik minimális feszítőfa sem tartalmazza a legnagyobb súlyú élt.
+
+</ExamExample>
+
+<Reveal title="Megoldás">
+
+Az A és a B igaz, a C nem. Ellenpélda a C-re: az A–B él súlya 1, a B–C élé 2, az A–C élé 3, a C–D élé 4. A feszítőfa élei az 1, 2 és 4 súlyúak. A D csúcsot csak a legnagyobb súlyú él köti be, a harmadik legkisebb él viszont kört zárna.
+
+</Reveal>
+
 <SourceLink id="algel-bsz2-feszitofa">BME BSZ2-jegyzet, 3. fejezet. Az élcsere és Kruskal algoritmusa.</SourceLink>
 
 ### Kruskal: rendezés és körmentes bővítés
