@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro'
+import CardGame from '../components/CardGame.astro'
+import { hasCards } from '../lib/content'
+import { SUBJECTS, withBase } from '../lib/site'
+---
+<Base title="Memókártyák – ZV Study Hall" description="Memókártyák a BME VIK záróvizsga négy tárgyához" quietCompanion>
+  <Fragment slot="lead">
+    <a class="brand" href={withBase()} aria-label="Vissza a tárgyakhoz"><span class="brand-mark">ZV</span></a>
+    <span class="crumb-sep">/</span>
+    <a class="subject-name" href={withBase('memokartyak/')}>Memókártyák</a>
+  </Fragment>
+  <CardGame subjects={SUBJECTS.filter(subject => hasCards(subject.slug))} chooser />
+</Base>

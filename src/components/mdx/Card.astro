@@ -1,0 +1,52 @@
+---
+// One memory card, used only in _memokartyak.mdx. The slot is the back. The game (scripts/cards/)
+// clones the card and fills in what depends on the deck: the subject's name, picture and colour.
+import { CHECK_COLORS, CROSS_COLORS, sprite } from '../../lib/pixel-sprites'
+
+interface Props {
+  id: string
+  title: string
+  part?: string
+  keywords: string[]
+  /** In how many of the nine exam sets the topic came up; from the tables in the subject's intro. */
+  freq: number
+  source: 'pdf' | 'notes'
+}
+const { id, title, part, keywords, freq, source } = Astro.props
+const EXAM_SETS = 9
+if (!keywords?.length) throw new Error(`Card "${id}" has no keywords`)
+if (!Number.isInteger(freq) || freq < 0 || freq > EXAM_SETS) throw new Error(`Card "${id}": freq must be 0-${EXAM_SETS}, got ${freq}`)
+const depthLayers = [-5, -2.5, 0, 2.5, 5]
+---
+<article class="card" data-card={id} data-freq={freq}>
+  <div class="card-mover">
+    <i class="card-shadow pixel-edge"></i>
+    <div class="card-tilt"><div class="card-turn">
+      {depthLayers.map(z => <i class="card-depth pixel-edge" style={`transform:translateZ(${z}px)`}></i>)}
+      <div class="card-side front">
+        <div class="frame-edge pixel-edge"><div class="frame-rim pixel-edge"><div class="frame-line pixel-edge"><div class="frame-face pixel-edge">
+          <div class="card-art art-bg"></div>
+          <div class="card-subject"></div>
+          <div class="caption">
+            <h2 class="card-title">{title}{part && <span class="card-part"> {part}</span>}</h2>
+            <p class="card-keywords">{keywords.map(keyword => <><span>{keyword}</span>{' '}</>)}</p>
+            <p class="card-freq">
+              <span class="freq-dots" aria-hidden="true">{Array.from({ length: EXAM_SETS }, (_, i) => <i class:list={[{ on: i < freq }]}></i>)}</span>
+              {freq ? `${freq} vizsgasorban volt a ${EXAM_SETS}-ből` : 'A témalistán szerepel, külön kérdés még nem volt'}
+            </p>
+          </div>
+          <i class="card-tint"></i><i class="card-dim"></i><i class="card-glare"></i>
+        </div></div></div></div>
+      </div>
+      <div class="card-side back" aria-hidden="true">
+        <div class="frame-edge pixel-edge"><div class="frame-rim pixel-edge"><div class="frame-line pixel-edge"><div class="frame-face pixel-edge">
+          <div class="card-strip"><span>{title}{part && ` ${part}`}</span><small>{source === 'pdf' ? 'PDF-doboz' : 'pótolt'}</small></div>
+          <div class="card-content"><slot /></div>
+          <i class="card-tint"></i><i class="card-dim"></i><i class="card-glare"></i>
+        </div></div></div></div>
+      </div>
+    </div></div>
+    <div class="stamp known" set:html={sprite('check', 230, CHECK_COLORS)} />
+    <div class="stamp unknown" set:html={sprite('cross', 200, CROSS_COLORS)} />
+  </div>
+</article>

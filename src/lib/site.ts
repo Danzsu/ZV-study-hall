@@ -25,6 +25,9 @@ export function subjectArt(subject: Subject): string {
   return `--day:url(${withBase(`lands/${name}-day-desktop.webp`)});--night:url(${withBase(`lands/${name}-night-desktop.webp`)})`
 }
 
+/** The landing page's picture, also the default footer. */
+export const hubArt = `--day:url(${withBase('lands/hub-day-desktop.webp')});--night:url(${withBase('lands/hub-night-desktop.webp')})`
+
 export function topicArt(index: number): string {
   const name = TOPIC_ART[index % TOPIC_ART.length]
   return `--day:url(${withBase(`lands/topic-${name}-day.webp`)});--night:url(${withBase(`lands/topic-${name}-night.webp`)})`

@@ -1,12 +1,12 @@
 ---
 import '../styles/site.css'
 import 'katex/dist/katex.min.css'
-import { withBase } from '../lib/site'
+import { hubArt, withBase } from '../lib/site'
 import Icon from '../components/Icon.astro'
 
-interface Props { title: string; description?: string; footerArt?: string }
-const hubArt = `--day:url(${withBase('lands/hub-day-desktop.webp')});--night:url(${withBase('lands/hub-night-desktop.webp')})`
-const { title, description = 'BME VIK záróvizsga felkészítő jegyzetek', footerArt = hubArt } = Astro.props
+/** `quietCompanion`: JR.Kazeaze only brings the reminders, without peeking in or offering tips. */
+interface Props { title: string; description?: string; footerArt?: string; cardsHref?: string; quietCompanion?: boolean }
+const { title, description = 'BME VIK záróvizsga felkészítő jegyzetek', footerArt = hubArt, cardsHref, quietCompanion = false } = Astro.props
 const phases = [
   { id: 'focus', label: 'Fókusz', icon: 'focus' },
   { id: 'short', label: 'Rövid szünet', icon: 'cup' },
@@ -36,7 +36,7 @@ const companion = (name: string) => withBase(`companion/${name}`)
       || (matchMedia('(prefers-color-scheme: dark)').matches ? 'arcade-dark' : 'arcade-light')
   </script>
 </head>
-<body data-base={withBase()}>
+<body data-base={withBase()} data-quiet-companion={quietCompanion ? '' : undefined}>
   <header class="topbar">
     <div class="topbar-lead">
       <slot name="lead">
@@ -46,8 +46,10 @@ const companion = (name: string) => withBase(`companion/${name}`)
     <div class="topbar-center">
       <slot name="search" />
       {hasSearch && <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása"><Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" /></button>}
+      {hasSearch && cardsHref && <a class="btn icon" href={cardsHref} aria-label="Memókártyák" title="Memókártyák"><Icon name="cards" /></a>}
     </div>
     <div class="topbar-end">
+      {!hasSearch && cardsHref && <a class="btn icon" href={cardsHref} aria-label="Memókártyák" title="Memókártyák"><Icon name="cards" /></a>}
       {!hasSearch && <button class="btn icon" id="theme-toggle" type="button" aria-label="Téma váltása"><Icon name="moon" class="when-light" /><Icon name="sun" class="when-dark" /></button>}
       <button class="pomo-widget" id="pomo-toggle" type="button" aria-label="Pomodoro" aria-expanded="false" aria-controls="pomo-panel">
         <Icon name="tomato" class="pomo-idle-icon" />

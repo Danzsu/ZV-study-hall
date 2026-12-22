@@ -2,6 +2,7 @@
 // first one is decided in the browser, in reading order (see src/scripts/terms.ts).
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { isCardFile } from './card-file.mjs'
 
 const PROSE_PARENTS = new Set(['p', 'li', 'td', 'th', 'dd'])
 const SKIP_ELEMENTS = new Set(['a', 'code', 'pre', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'button', 'svg', 'math', 'script', 'style'])
@@ -69,7 +70,7 @@ export default function rehypeTerms() {
   return (tree, file) => {
     const path = String(file.path ?? file.history?.[0] ?? '').replace(/\\/g, '/')
     const subject = /src\/content\/([^/]+)\//.exec(path)?.[1]
-    if (!subject) return
+    if (!subject || isCardFile(file)) return
     const matchers = matchersFor(subject)
     if (matchers.length) walk(tree, matchers, false)
   }

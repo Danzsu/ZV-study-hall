@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro'
 import Icon from '../components/Icon.astro'
-import { SUBJECTS, subjectArt, withBase } from '../lib/site'
+import { SUBJECTS, hubArt, subjectArt, withBase } from '../lib/site'
 
-const hub = `--day:url(${withBase('lands/hub-day-desktop.webp')});--night:url(${withBase('lands/hub-night-desktop.webp')})`
 const preview = 3
 ---
-<Base title="ZV Study Hall – BME VIK záróvizsga felkészítő" footerArt={hub}>
+<Base title="ZV Study Hall – BME VIK záróvizsga felkészítő" cardsHref={withBase('memokartyak/')}>
   <main>
-    <section class="landing-hero art-bg" style={hub}>
+    <section class="landing-hero art-bg" style={hubArt}>
       <div class="landing-wrap">
         <div class="landing-title">
           <p class="eyebrow">Mérnökinformatikus BSc</p>

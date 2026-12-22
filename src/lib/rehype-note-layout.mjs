@@ -9,6 +9,7 @@
 //    (<TopicGlossary>) goes right before the last one, or at the end when a topic has none.
 
 import path from 'node:path'
+import { isCardFile } from './card-file.mjs'
 
 const MAX_INTRO_PARAGRAPHS = 3
 
@@ -114,6 +115,7 @@ function foldChapterChecks(tree, file) {
 
 export default function rehypeNoteLayout() {
   return (tree, file) => {
+    if (isCardFile(file)) return
     walk(tree, false)
     foldChapterChecks(tree, file)
   }
