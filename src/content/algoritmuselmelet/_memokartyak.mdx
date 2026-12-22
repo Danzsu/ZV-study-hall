@@ -1,0 +1,397 @@
+<Card id="nagysagrend" title="Lépésszám és nagyságrend" keywords={['O', 'Ω', 'Θ', 'sorrend', 'mestertétel']} freq={9} source="pdf">
+
+| | |
+| --- | --- |
+| $O$ | felső korlát (legfeljebb ennyi, konstansszorzó erejéig) |
+| $\Omega$ | alsó korlát |
+| $\Theta$ | pontos nagyságrend |
+| Sorrend | $\log n \ll \sqrt n \ll n \ll n\log n$ $\ll n^2 \ll 2^n \ll n!$ |
+| Mestertétel | $T(n)=a\,T(n/b)+\Theta(n^d)$<br/>$a$ és $b^d$ viszonya:<br/>kisebb → $n^d$<br/>egyenlő → $n^d\log n$<br/>nagyobb → $n^{\log_b a}$ |
+
+</Card>
+
+<Card id="nagysagrend-csapdak" title="Nagyságrendi csapdák" keywords={['logaritmus alapja', 'log-hatvány', 'összegek', 'legkisebb d']} freq={9} source="notes">
+
+- **A logaritmus alapja** nem számít, az exponenciálisé igen: $\log_5 n=\Theta(\log_2 n)$, de $2^n\ll3^n$.
+- $\log(n^3)=3\log n$, viszont $(\log n)^3$ gyorsabban nő.
+- **Log-hatvány:** $(\log n)^k\ll n^{\varepsilon}$ minden $k$-ra és $\varepsilon>0$-ra.
+- $2^{\log_2 n}=n$. Az $n^{\log n}=2^{(\log n)^2}$ minden polinomnál gyorsabb, $2^n$-nél lassabb.
+- $\log(n!)=\Theta(n\log n)$
+- **Összeg:** $\sum_{k=1}^{n}k=\Theta(n^2)$, $\sum_{k=1}^{n^2}k=\Theta(n^4)$, $1+2+4+\dots+2^h=2^{h+1}-1$.
+- **Legkisebb egész $d$, hogy $f\in O(n^d)$:** ha $f=\Theta(n^c\log^k n)$, akkor tört $c$-nél $\lceil c\rceil$, egész $c$-nél $c$, de $k>0$ esetén $c+1$.
+
+</Card>
+
+<Card id="rendezesek" title="Rendezések összehasonlítása" keywords={['lépésszám', 'extra memória', 'stabil', 'alsó korlát']} freq={7} source="pdf">
+
+| | lépésszám | memória | stabil |
+| --- | --- | --- | --- |
+| Buborék | $n^2$, legjobb esetben $n$ | $O(1)$ | igen |
+| Beszúrásos | $n^2$, legjobb esetben $n$ | $O(1)$ | igen |
+| Összefésülő | mindig $n\log n$ | $O(n)$ | igen |
+| Gyors | átlagosan $n\log n$, legrosszabb $n^2$ | átlagosan $O(\log n)$ | nem |
+| Láda | mindig $n+m$ | $O({n+m})$ | igen |
+| Radix | mindig $d({n+m})$ | $O({n+m})$ | igen |
+
+- **Alsó korlát** összehasonlító rendezésre: $\lceil\log_2 n!\rceil=\Omega(n\log n)$.
+- A láda- és a radixrendezés nem hasonlít össze, ezért rájuk ez nem vonatkozik.
+
+</Card>
+
+<Card id="osszefesules" title="Összefésülés: hány összehasonlítás?" keywords={['egy összefésülés', 'teljes rendezés', 'rendezett bemenet']} freq={7} source="notes">
+
+- **Egy összefésülés** ($k$ és $\ell$ hosszú rendezett lista): legalább $\min(k,\ell)$, legfeljebb $k+\ell-1$. Ha az egyik lista elfogy, a maradék átmásolása 0 összehasonlítás.
+- **Teljes rendezés** ($n$ kettőhatvány): legalább $\frac n2\log_2 n$, legfeljebb $n\log_2 n-n+1$.
+- **Példa:** $n=8$ esetén legalább 12, legfeljebb 17.
+- **Rendezett bemeneten** is $\Theta(n\log n)$: pontosan a minimumot adja, nem $n-1$-et.
+- **Számoláskor** szintenként add össze: előbb az elempárok, aztán a négyesek, és így tovább.
+- **Stabil**, ha egyenlőségnél a bal listából veszünk. Segédtára $\Theta(n)$.
+
+</Card>
+
+<Card id="radix" title="Láda- és radixrendezés" keywords={['menetek száma', 'stabil menet', 'költség', 'invariáns']} freq={7} source="notes">
+
+- **Láda:** a kulcsok $m$-féle értéket vehetnek fel, minden érték külön láda. Költsége $n+m$.
+- **Radix:** a legkisebb helyiértéktől halad, minden menet egy stabil ládarendezés az adott jegy szerint.
+- **Menetek száma** = a leghosszabb kulcs jegyeinek száma, függetlenül $n$-től.
+- **Költség:** $d$ menet, $b$ alapú számrendszer: $\Theta(d(n+b))$. Lineáris, ha $d$ állandó és $b=O(n)$.
+- **Invariáns:** $t$ menet után az alsó $t$ jegy szerint rendezett a sorozat. Ehhez kell a stabilitás.
+- **Példa:** 23, 12, 9, 31, 20 az egyesek után: 20, 31, 12, 23, 09. A tízesek után: 09, 12, 20, 23, 31.
+
+</Card>
+
+<Card id="binaris-kereses" title="Bináris keresés és alsó korlátok" keywords={['rendezett tömb', 'felezés', 'lineáris', 'döntési fa']} freq={7} source="notes">
+
+- **Feltétel:** rendezett tömb. A középső elemmel hasonlítunk, és a felét eldobjuk.
+- **Legrosszabb eset:** $\lceil\log_2(n+1)\rceil$ összehasonlítás. Például $n=7$: 3, $n=8$: 4, $n=1000$: 10.
+- **Lineáris keresés:** legrosszabb esetben $n$. Rendezetlen tömbben ennél jobb nincs.
+- **Mindkettő optimális** a maga helyén.
+- **Egyetlen kereséshez** nem éri meg rendezni: a rendezés $n\log n$, a lineáris keresés csak $n$.
+- **Rendezés alsó korlátja:** a döntési fának $n!$ levele van, ezért a mélysége legalább $\lceil\log_2 n!\rceil$. Például $n=3$: 3, $n=4$: 5.
+
+</Card>
+
+<Card id="adatszerkezetek" title="Adatszerkezetek összehasonlítása" keywords={['keresés', 'beszúrás', 'garancia', 'mire jó']} freq={9} source="notes">
+
+| | keresés | beszúrás | jellemző |
+| --- | --- | --- | --- |
+| Rendezetlen tömb | $n$ | 1 | nincs rend |
+| Rendezett tömb | $\log n$ | $n$ | eltolás kell |
+| Keresőfa | $h$, akár $n$ | $h$, akár $n$ | lánc is lehet |
+| 2–3 fa | $\log n$ | $\log n$ | egyforma mély levelek |
+| B-fa | $\log n$ | $\log n$ | kevés lemezolvasás |
+| Hash | átlag 1, akár $n$ | átlag 1 | nincs sorrend |
+
+- **Keresés és beszúrás is garantáltan $\log n$:** 2–3 fa és B-fa.
+- **Intervallum, minimum, rákövetkező:** rendezett szerkezet kell, a hash nem jó.
+
+</Card>
+
+<Card id="keresesi-ut" title="Keresőfa: lehetséges-e az út?" keywords={['intervallum', 'beszúrási sorrend', 'törlés', 'rákövetkező']} freq={8} source="notes">
+
+- **Szabály:** a bal részfa minden kulcsa kisebb, a jobb részfa minden kulcsa nagyobb a csúcsnál.
+- **Keresési út ellenőrzése:** vezess egy $(a,b)$ intervallumot. Balra lépve $b$, jobbra lépve $a$ lesz az aktuális kulcs. Minden további kulcsnak bele kell esnie.
+- **Példa:** az 50 keresésekor 30, 48, 45 nem lehet, mert 48 után csak nagyobb jöhet.
+- **Beszúrási sorrend:** törlés nélkül a szülő mindig a gyereke előtt került be. Növekvő sorrendből lánc lesz.
+- **Törlés:** a levél eltűnik, az egyetlen gyerek feljebb lép. Két gyereknél a jobb részfa minimuma vagy a bal részfa maximuma kerül a helyére.
+- **Rákövetkező:** a jobb részfa minimuma. Ha nincs jobb részfa, az első ős, amelynek a bal részfájából jövünk.
+
+</Card>
+
+<Card id="fabejarasok" title="Fabejárások és visszaépítés" keywords={['inorder', 'preorder', 'posztorder', 'egyértelmű-e']} freq={8} source="notes">
+
+| | |
+| --- | --- |
+| Inorder | bal, gyökér, jobb. Keresőfánál növekvő sorrend |
+| Preorder | gyökér, bal, jobb. Az első elem a gyökér |
+| Posztorder | bal, jobb, gyökér. Az utolsó elem a gyökér |
+
+- **Keresőfa:** egyetlen preorder vagy posztorder már meghatározza. Az inorder magában semmit nem mond az alakjáról.
+- **Tetszőleges bináris fa:** inorder kell, és mellé a preorder vagy a posztorder.
+- **Visszaépítés:** vedd ki a gyökeret, a többi legyen egy kisebb, majd egy nagyobb elemekből álló blokk. Ha keverednek, nincs ilyen keresőfa.
+- **Példa** (posztorder): 4, 7, 6, 5, 12, 14, 11. Gyökér a 11, bal részfa 4, 7, 6, 5, jobb részfa 12, 14.
+
+</Card>
+
+<Card id="hash" title="Hash nyílt címzéssel" keywords={['próbasor', 'törlési jel', 'ki volt az első', 'ki volt az utolsó']} freq={2} source="notes">
+
+- **Próbasor:** lineáris $h, h+1, h+2,\dots$; négyzetes $h, h\pm1, h\pm4,\dots$; kettős $h+i\cdot h_2$, mind $\bmod\ m$. A próba iránya feladatonként eltérhet.
+- **Keresés:** más kulcson és törölt cellán továbblép, találatnál vagy üres cellán megáll.
+- **Törlési jel** nélkül a mögötte lévő kulcsok elvesznének. Beszúrásnál a cella újra használható.
+- **Elsőként bekerült kulcs** (ha nem volt törlés): csak olyan lehet, amelyik a saját $h(k)$ helyén áll.
+- **Utolsóként bekerült kulcs:** csak olyan, amelynek a celláján más kulcs nem lépett át.
+- **Hol volt a törölt elem?** Azon az üres cellán, amelyen egy megmaradt kulcs próbasora átmegy.
+- **Láncolásnál** a keresés átlagosan $O(1+\alpha)$, ahol $\alpha=n/m$.
+
+</Card>
+
+<Card id="bfs" title="Szélességi bejárás (BFS)" keywords={['sor', 'rétegek', 'lehetséges élek', 'mire jó']} freq={6} source="notes">
+
+- **Működés:** sor, rétegenként halad. $d(v)$ a legkevesebb élű út hossza. Költsége $O(n+m)$, mátrixszal $O(n^2)$.
+- **Szülő:** az a szomszéd, amelyiket elsőként vettük ki a sorból.
+- **További él irányítatlan gráfban:** csak azonos vagy szomszédos rétegek között lehet.
+- **Szomszédos rétegnél** $v$-be csak olyan felső csúcsból mehet, amely $v$ szülője után került sorra.
+- **Mire jó:** legrövidebb út súlyozatlan gráfban, komponensek, páros-e a gráf.
+- **Páros gráf:** pontosan akkor, ha egyik komponensben sincs él azonos rétegen belül.
+- **Nem jó** különböző élsúlyoknál: a kevés él nem jelent kis összsúlyt.
+
+</Card>
+
+<Card id="dfs-eltipusok" title="Mélységi bejárás és éltípusok" keywords={['mélységi szám', 'befejezési szám', 'visszaél', 'kör']} freq={6} source="notes">
+
+| $x\to y$ él | mélységi szám | befejezési szám |
+| --- | --- | --- |
+| **Faél, előreél** | $x$ kisebb | $x$ nagyobb |
+| **Visszaél** ($y$ őse $x$-nek) | $x$ nagyobb | $x$ kisebb |
+| **Keresztél** | $x$ nagyobb | $x$ nagyobb |
+
+- **Ős:** kisebb mélységi és nagyobb befejezési száma van, mint a leszármazottnak.
+- **Irányítatlan gráfban** csak faél és visszaél van. Két külön ág között nem futhat él.
+- **Irányított kör** pontosan akkor van, ha van visszaél.
+- **Betűrendes bejárásnál** csak olyan újabb él lehet, amelytől a bejárási fa nem változik.
+- **Költség:** $O(n+m)$, mátrixszal $O(n^2)$.
+
+</Card>
+
+<Card id="topologikus-sorrend" title="Topologikus sorrend" keywords={['DAG', 'ellenőrzés', 'két módszer', 'legrövidebb és leghosszabb út']} freq={1} source="notes">
+
+- **Jelentése:** olyan sorrend, amelyben minden él előre mutat.
+- **Pontosan akkor létezik**, ha nincs irányított kör (DAG).
+- **Ellenőrzés:** minden $u\to v$ élre $u$ álljon előbb. Az elsőbe nem megy be él, az utolsóból nem megy ki.
+- **DFS-sel:** a befejezési számok csökkenő sorrendje.
+- **Kahn:** mindig egy olyan csúcs jön, amelybe már nem megy be él, majd töröljük.
+- **Egyértelmű**, ha minden egymást követő pár között van él.
+- **Utak DAG-ban:** a legrövidebb és a leghosszabb út is $O(n+m)$, negatív súlyokkal is.
+
+</Card>
+
+<Card id="grafalgoritmusok" title="Melyik gráfalgoritmus mire?" keywords={['legrövidebb út', 'feszítőfa', 'párosítás', 'költség']} freq={9} source="notes">
+
+| feladat | algoritmus | költség |
+| --- | --- | --- |
+| Legrövidebb út, súlyozatlan | BFS | $n+m$ |
+| Nemnegatív élsúlyok | Dijkstra | $n^2$ vagy $(n+m)\log n$ |
+| Negatív él, de nincs negatív kör | Bellman–Ford | $nm$ |
+| Minden csúcspár között | Floyd | $n^3$ |
+| DAG-ban, a leghosszabb is | topologikus sorrend | $n+m$ |
+| Minimális feszítőfa | Kruskal, Prim | $m\log n$, illetve $n^2$ |
+| Irányított kör, komponensek | DFS, BFS | $n+m$ |
+| Páros gráf párosítása | magyar módszer | $n(n+m)$ |
+
+</Card>
+
+<Card id="feszitofa" title="Minimális feszítőfa" keywords={['Kruskal', 'Prim', 'mely él van biztosan benne', 'hány van']} freq={6} source="notes">
+
+- **Kruskal:** növekvő súly szerint veszi az éleket, ha nem zárnak kört. **Prim:** egy csúcsból indul, mindig a legolcsóbb kifelé menő élt veszi. Mindig $n-1$ él lesz.
+- **Vágás:** ha egy vágásban egyetlen legkisebb él van, az minden minimális feszítőfában benne van.
+- **Kör:** egy kör egyetlen legnagyobb éle egyikben sincs benne.
+- **Egyszerű gráf, csupa különböző súly:** egyetlen fa van, a két legkisebb él biztosan benne van. A harmadik már kimaradhat. A legnagyobb csak akkor van benne, ha híd.
+- **Hány fa van?** Azonos súlyú élcsoportonként, az olcsóbbakat összehúzva számolj, majd szorozz.
+- **Csapda:** a feszítőfában két csúcs távolsága nem feltétlenül a legrövidebb út.
+
+</Card>
+
+<Card id="dijkstra" title="Dijkstra" keywords={['mikor jó', 'lépések', 'költség', 'mi helyette']} freq={6} source="notes">
+
+- **Mikor:** egy kezdőpontból minden csúcsba, ha nincs negatív élsúly.
+- **Lépés:** a legkisebb távolságú nem kész csúcs ($u$) kész lesz. Minden $u\to v$ élre $d(v)=\min(d(v),\,d(u)+w(u,v))$.
+- **Költség:** tömbbel $O(n^2)$, kupaccal $O((n+m)\log n)$.
+- **Helyette:** súlyozatlan gráfban BFS, $O(n+m)$. Negatív élnél Bellman–Ford, $O(nm)$, ha nincs negatív kör.
+- **Több kezdőpont:** új csúcs, belőle 0 súlyú él mindegyikhez, és egy futtatás.
+- **Kötelező köztes pont:** két futtatás, a két távolság összege.
+
+</Card>
+
+<Card id="floyd-bellman-ford" title="Floyd és Bellman–Ford" keywords={['negatív él', 'negatív kör', 'minden pár', 'költség']} freq={0} source="notes">
+
+- **Bellman–Ford:** egy kezdőpontból, negatív élekkel is. $n-1$ menetben minden élen javít: $O(nm)$.
+- **$k$ menet után** a legfeljebb $k$ élű utak közül a legjobbat már megtalálta.
+- **Negatív kör:** ha az $n$-edik menetben is van javulás, akkor a kezdőpontból elérhető egy negatív kör.
+- **Floyd:** minden csúcspár között. $D[i,j]=\min(D[i,j],\,D[i,k]+D[k,j])$, a külső ciklus a $k$ köztes csúcs: $O(n^3)$ idő, $O(n^2)$ tár.
+- **Negatív körnél** a Floyd főátlójában negatív szám jelenik meg.
+- **Negatív él, de nincs negatív kör:** mindkettő helyes, Dijkstra viszont hibázhat.
+
+</Card>
+
+<Card id="utkereses-szovegben" title="Útkeresés szöveges feladatban" keywords={['csúcs, él, súly', 'legközelebbi', 'kötelező megálló', 'tiltott pont']} freq={6} source="notes">
+
+- **Először:** mi a csúcs, mi az él, mi a súly? Legkevesebb lépés: BFS. Nemnegatív idő vagy költség: Dijkstra.
+- **Legközelebbi kijelölt pont:** új csúcs, belőle 0 súlyú él a kijelöltekhez, egy Dijkstra (irányítottnál a fordított gráfon).
+- **Legalább egy pont egy halmazból:** Dijkstra $A$-ból, a fordított gráfon $B$-ből, és a $\min\,d(A,v)+d(v,B)$.
+- **$k$ rögzített megálló tetszőleges sorrendben:** Dijkstra $A$-ból és minden megállóból, majd a $k!$ sorrend. Ha $k$ is a bemenet része, ez már az utazóügynök.
+- **Tiltott csúcs, egyszínű út:** töröld, ami nem használható, és a maradékon keress.
+- **Leghosszabb út:** általában NP-teljes, DAG-ban topologikus sorrenddel megy.
+
+</Card>
+
+<Card id="p-np" title="P, NP és NP-teljes" keywords={['tanú', 'visszavezetés', 'bizonyítás lépései', 'láncok']} freq={9} source="pdf">
+
+- **P:** polinom időben eldönthető. **NP:** polinom hosszú, polinom időben ellenőrizhető tanú IGEN-példányra. **coNP:** tanú NEM-példányra.
+- $P\subseteq NP\cap coNP$. Nyitott: $P=NP$? $NP=coNP$?
+- $A\le_p B$: polinomiális $f$, $x\in A\Leftrightarrow {f(x)\in B.}$ „$A$ nem nehezebb $B$-nél.”
+- **NP-teljes** = NP-beli és NP-nehéz. Az első: SAT (Cook–Levin).
+- **Bizonyítás:** (1) az új probléma NP-beli, (2) egy ismert NP-teljes visszavezethető az újra.
+- **Láncok:** SAT → 3-SAT → független csúcshalmaz ↔ klikk ↔ lefogó csúcshalmaz. 3-SAT → 3-színezés. 3-SAT → Hamilton-kör → utazóügynök. Részletösszeg → partíció → hátizsák, ládapakolás.
+
+</Card>
+
+<Card id="np-teljes-1" title="NP-teljes problémák" part="1/2" keywords={['SAT', 'csúcshalmazok', 'színezés', 'Hamilton', 'utazóügynök']} freq={9} source="pdf">
+
+| | |
+| --- | --- |
+| SAT, 3-SAT | CNF-formula (3 literálos klózokkal). Kielégíthető-e? |
+| Független csúcshalmaz | $G,k$. Van-e $k$ páronként nem szomszédos csúcs? |
+| Klikk | $G,k$. Van-e $k$ páronként szomszédos csúcs? |
+| Lefogó csúcshalmaz | $G,k$. Van-e $k$ csúcs, amely minden élt lefog? |
+| 3-színezés | $G$. Kiszínezhető-e 3 színnel? ($k\ge3$ színre NP-teljes, 2 színre P) |
+| Hamilton-kör, -út | $G$. Van-e minden csúcson pontosan egyszer átmenő kör, illetve út? |
+| Utazóügynök (TSP) | Élsúlyozott teljes gráf, $K$. Van-e legfeljebb $K$ súlyú Hamilton-kör? |
+| Leghosszabb út | $G,k$. Van-e legalább $k$ hosszú egyszerű út? |
+
+</Card>
+
+<Card id="np-teljes-2" title="NP-teljes problémák" part="2/2" keywords={['részletösszeg', 'partíció', 'hátizsák', 'ládák', 'lefedés']} freq={9} source="pdf">
+
+| | |
+| --- | --- |
+| Részletösszeg | $a_1,\dots,a_n,b$ pozitív egészek. Van-e $b$ összegű részhalmaz? |
+| Partíció | $a_1,\dots,a_n$. Szétoszthatók-e két egyenlő összegű részre? |
+| Hátizsák | súlyok, értékek, $W$, $K$. Van-e legfeljebb $W$ súlyú, legalább $K$ értékű részhalmaz? |
+| Ládapakolás | $a_i\in(0,1]$, $k$. Elfér-e $k$ egységnyi ládában? |
+| 3-dim. házasítás | $T\subseteq X\times Y\times Z$, mindhárom $n$ elemű. Van-e $n$ diszjunkt hármas? |
+| Pontos lefedés hármasokkal | $3n$ elemű alaphalmaz, háromelemű részhalmazok. Kiválasztható-e $n$ diszjunkt? |
+| Egészértékű programozás | $Ax\le b$. Van-e egész megoldás? |
+
+</Card>
+
+<Card id="p-vagy-np" title="P vagy NP-teljes?" keywords={['rögzített szám', 'legalább vagy legfeljebb', 'speciális gráf']} freq={9} source="notes">
+
+| P-beli | NP-teljes |
+| --- | --- |
+| 2-színezés | 3-színezés |
+| legrövidebb út; leghosszabb út DAG-ban | leghosszabb út általános gráfban |
+| van-e legfeljebb $k$ csúcsú kör | van-e legalább $k$ csúcsú kör |
+| 5 csúcsú klikk (rögzített szám) | $k$ csúcsú klikk, $k$ a bemenet része |
+| legfeljebb 5 tárgyas hátizsák | hátizsák, részletösszeg |
+| legfeljebb $K$ súlyú feszítőfa | legfeljebb $k$ levelű feszítőfa |
+| párosítás páros gráfban | háromdimenziós házasítás |
+| Euler-kör | Hamilton-kör |
+| lineáris programozás | egészértékű programozás |
+
+- **Rögzített $c$ elemet választasz?** Legfeljebb $n^c$ jelölt van, végig lehet nézni: P.
+- **Csapda:** a 3 szín is rögzített, mégis minden csúcsról dönteni kell. Az „$n-2$ csúcsú kör” sem könnyű.
+
+</Card>
+
+<Card id="karp-redukcio" title="Karp-redukció: merre vezethető?" keywords={['definíció', 'irány', 'P ≠ NP mellett', 'következmények']} freq={9} source="notes">
+
+- **$A\le_p B$:** polinom időben számolható $f$, amelyre $x\in A$ pontosan akkor, ha $f(x)\in B$.
+- **Lefelé öröklődik:** ha $B$ P-beli, $A$ is az. Ha $B$ NP-beli, $A$ is az.
+- **Felfelé öröklődik:** ha $A$ NP-nehéz, $B$ is az.
+- **Nem következik semmi** abból, hogy $A$ könnyű vagy $B$ nehéz.
+
+| ha P ≠ NP | |
+| --- | --- |
+| P-beli → NP-teljes | igen |
+| P-beli → P-beli | igen, ha a célnak van IGEN- és NEM-példánya is |
+| NP-teljes → NP-teljes | igen, oda-vissza |
+| NP-teljes → P-beli | nem |
+
+- **Új probléma nehézségéhez** az ismert NP-teljest vezesd az újra, ne fordítva.
+
+</Card>
+
+<Card id="tervezesi-modszerek" title="Algoritmustervezési módszerek" keywords={['oszd meg és uralkodj', 'dinamikus programozás', 'korlátozás', 'közelítés']} freq={9} source="pdf">
+
+- **Oszd meg és uralkodj:** független részfeladatok, rekurzió, mestertétel.
+- **Dinamikus programozás:** átfedő részfeladatok, táblázat. A hátizsák $\Theta(nW)$, ez pszeudopolinomiális.
+- **Elágazás és korlátozás:** keresési fa, korlát (például tört hátizsák), és levágjuk azt az ágat, amely már nem lehet jobb. Pontos, de legrosszabb esetben exponenciális.
+- **Közelítés:** gyors, és garantált, mennyivel lehet rosszabb az optimumnál.
+
+| | garancia |
+| --- | --- |
+| Lefogó csúcshalmaz | maximális párosítás végpontjai, 2-szeres |
+| Ládapakolás | NF, FF 2-szeres, FFD $\frac{11}{9}$-szeres + állandó |
+| Metrikus utazóügynök | feszítőfa duplázása, 2-szeres |
+| Általános utazóügynök | nincs konstans, ha P ≠ NP |
+
+</Card>
+
+<Card id="dp-recept" title="Dinamikus programozás: recept" keywords={['részfeladat', 'kezdőérték', 'rekurzió', 'hol a válasz']} freq={9} source="notes">
+
+1. **Részfeladat egy mondatban:** „$T[i]$ az első $i$ elemből…” vagy „az $i$-edik elemmel végződő…”.
+2. **Kezdőérték:** a legkisebb eset. Lehetetlen állapot minimumnál $\infty$, maximumnál $-\infty$. Ha megoldásokat számolsz, az üres megoldás 1.
+3. **Rekurzió:** mi lehetett az utolsó döntés? Az esetekből min, max, összeg vagy „vagy”.
+4. **Sorrend:** mire egy cellához érsz, a felhasznált cellák legyenek készen.
+5. **Válasz:** „első $i$” jelentésnél az utolsó cella, „$i$-vel végződő” jelentésnél az összes cella legjobbja.
+6. **Költség:** cellák száma szorozva egy cella munkájával. A megoldást visszafelé olvasod ki.
+
+**Ellenőrzés:** számold ki a választ egy 3–4 elemű példán, és vesd össze a felkínált képlettel.
+
+</Card>
+
+<Card id="dp-tipusok" title="Dinamikus programozás: típusok" keywords={['hátizsák', 'részsorozatok', 'résztömb', 'rács']} freq={9} source="notes">
+
+| | rekurzió |
+| --- | --- |
+| Hátizsák, $nW$ | $T[i,c]=\max(T[i{-}1,c],\ T[i{-}1,c{-}w_i]+v_i)$ |
+| Részletösszeg, $nb$ | $T[i,s]=T[i{-}1,s]$ vagy $T[i{-}1,s{-}a_i]$ |
+| Közös részsorozat, $nm$ | egyezésnél $T[i{-}1,j{-}1]+1$, különben $\max(T[i{-}1,j],\ T[i,j{-}1])$ |
+| Növekvő részsorozat, $n^2$ | $L[i]=1+\max L[j]$, ahol $j<i$, $a_j<a_i$ (ha nincs ilyen, 1) |
+| Maximális résztömb, $n$ | $L[i]=\max(a_i,\ L[i{-}1]+a_i)$ |
+| Út rácson, $nm$ | $T[i,j]=a_{ij}+\max(T[i{-}1,j],\ T[i,j{-}1])$ |
+| $\binom nk$, $nk$ | $\binom{n-1}{k-1}+\binom{n-1}{k}$ |
+
+- Ha $w_i>c$ (vagy $a_i>s$), csak a kihagyás marad.
+- Az $L$-es soroknál a válasz a legnagyobb $L[i]$.
+
+</Card>
+
+<Card id="leszamlalas" title="Leszámlálás" keywords={['számít a sorrend?', 'ismétlődhet?', 'legalább egy', 'egymás mellett']} freq={9} source="notes">
+
+| | ismétlés nélkül | ismétléssel |
+| --- | --- | --- |
+| Mindet sorba | $n!$ | $\dfrac{n!}{k_1!\,k_2!\cdots}$ |
+| $k$-t, sorrend számít | $\dfrac{n!}{(n-k)!}$ | $n^k$ |
+| $k$-t, sorrend nem számít | $\dbinom{n}{k}$ | $\dbinom{n+k-1}{k}$ |
+
+- **„Legalább egy”:** összes mínusz az, ahol egy sincs.
+- **„Ez is, az is legyen”:** összes − ahol ez nincs − ahol az nincs + ahol egyik sincs.
+- **„Egymás mellett”:** a blokk egy elem, belül külön sorba rakod.
+- **Egymás utáni döntések** szorzódnak, egymást kizáró esetek összeadódnak.
+
+</Card>
+
+<Card id="leszamlalas-grafokban" title="Leszámlálás gráfokban" keywords={['Hamilton-út', 'Hamilton-kör', 'párosítás', 'váltakozó színek']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Hamilton-út $K_n$-ben | $n!$ bejárási sorrend, irányítás nélkül $n!/2$ |
+| Rögzített kezdőcsúccsal | $(n-1)!$ |
+| Hamilton-kör $K_n$-ben | $(n-1)!/2$ |
+| $k$ csúcsú kör $K_n$-ben | $\binom nk\cdot(k-1)!/2$ |
+| Teljes párosítás | $K_{2n}$-ben $\dfrac{(2n)!}{2^n\,n!}$, $K_{n,n}$-ben $n!$ |
+| $k$ élű párosítás $K_{a,b}$-ben | $\binom ak\binom bk\,k!$ |
+
+- **Váltakozó színek** ($a$ piros, $b$ kék csúcs, sorrend): ha $a=b$, akkor $2\cdot a!\,b!$. Ha 1 az eltérés, $a!\,b!$. Különben 0.
+- **Színek egy-egy blokkban:** $2\cdot a!\,b!$.
+- **Miért osztunk?** Egy kört $k$ kezdőpontból és 2 irányban is felírhatsz, egy párosítás párjai pedig felcserélhetők.
+
+</Card>
+
+<Card id="grafosztalyok" title="Melyik gráfosztály ez?" keywords={['fa', 'páros gráf', 'klikk', 'komplementer']} freq={6} source="notes">
+
+| | |
+| --- | --- |
+| Fa | összefüggő és körmentes; $n-1$ él; bármely két csúcs között egyetlen út |
+| Páros gráf | minden él a két rész között fut; nincs páratlan kör; 2 színnel színezhető |
+| Kör | összefüggő, és minden fok 2 |
+| Teljes gráf, klikk | bármely két csúcs szomszédos; $\binom n2$ él |
+| Split gráf | egy klikk és egy független halmaz egyesítése |
+| Út | van Hamilton-útja, és azon kívül nincs más éle |
+
+- **„Minden él egyik vége $A$-ban van”:** $B$ független. **„Pontosan egyik vége”:** páros gráf.
+- **„Bármely három csúcsra…” típusnál tagadj:** mi hiányzik a komplementerből? Például ha ott nincs kétélű út, a komplementer minden foka legfeljebb 1.
+- **Ellenőrizd két irányban:** minden ilyen gráf jó-e, és minden jó gráf ilyen-e.
+
+</Card>
