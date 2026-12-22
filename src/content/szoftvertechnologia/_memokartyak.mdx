@@ -1,0 +1,381 @@
+<Card id="folyamatmodellek" title="Folyamatmodellek egy mondatban" keywords={['vízesés', 'V-modell', 'spirál', 'RUP', 'agilis']} freq={7} source="pdf">
+
+| | |
+| --- | --- |
+| Vízesés | szekvenciális, minden fázis dokumentummal zárul |
+| V-modell | szekvenciális, minden tervezési szintnek tesztszint a párja |
+| Evolúciós | gyors első változat, korai felhasználói visszajelzés |
+| Inkrementális | részletekben szállít, a legfontosabbat először |
+| Spirál | kockázatvezérelt, minden kör négy szektoron halad át |
+| RUP | négy fázis, iteratív, használatieset-vezérelt |
+| Agilis | rövid ciklusok, változó követelmények, működő szoftver |
+
+- **Közös alap:** specifikáció, tervezés és implementáció, verifikáció és validáció, evolúció.
+- **Nincs legjobb modell:** a követelmények stabilitása, a kockázat, a méret és a szabályozás dönt.
+
+</Card>
+
+<Card id="szekvencialis-iterativ" title="Szekvenciális vagy iteratív?" keywords={['árulkodó jelek', 'iteráció', 'inkrementum']} freq={7} source="notes">
+
+| | |
+| --- | --- |
+| Szekvenciális | a következő fázis csak az előző lezárása után indul, nincs átlapolódás |
+| Iteratív | ugyanazt a részt dolgozzuk át újra, a visszajelzés alapján |
+| Inkrementális | új, használható résszel bővül a termék |
+
+- **Szekvenciális jel:** a kódolás csak a kész követelmények és tervek után kezdődik, a teszt csak a kódolás után.
+- **Iteratív jel:** a követelményeket csoportokra bontják, és körönként egy csoportot valósítanak meg.
+- **Szekvenciális:** vízesés, V-modell. **Nem az:** RUP, Scrum, spirál.
+- **Együtt is járnak:** a sprint iteráció, az eredménye inkrementum.
+- **Inkrementumon belül** egy „kis vízesés” fut le.
+
+</Card>
+
+<Card id="v-modell-rup" title="V-modell és RUP" keywords={['szintpárok', 'kritikus rendszer', 'négy fázis']} freq={7} source="notes">
+
+| Bal szár | Jobb szár |
+| --- | --- |
+| Követelmények | validáció, átvétel |
+| Rendszerspecifikáció | rendszerteszt |
+| Architektúraterv | integrációs teszt |
+| Modulterv | modulteszt |
+
+- **V-modell:** a tesztet a bal száron tervezik, a jobb száron hajtják végre. Kritikus rendszerhez való.
+- **A validáció** a végén fut le, de már a követelményelemzéskor megtervezik.
+- **RUP-fázisok:** kezdés, kidolgozás, megvalósítás, átadás. Mindegyik mérföldkővel zárul.
+- **A RUP** iteratív, de nem agilis: tervvezérelt, sok munkaterméket ír elő. Projektirányítást is tartalmaz.
+- **Az UML** egyik V-modelles fázisban sem kötelező.
+
+</Card>
+
+<Card id="agilis-kialtvany" title="Agilis kiáltvány" keywords={['négy érték', 'működő szoftver', 'változás']} freq={9} source="pdf">
+
+| Többre tartjuk | mint |
+| --- | --- |
+| Egyének és interakciók | folyamatok és eszközök |
+| Működő szoftver | átfogó dokumentáció |
+| Együttműködés a megrendelővel | szerződéses egyeztetés |
+| Reagálás a változásra | a terv követése |
+
+- **A jobb oldal is értékes,** csak a bal oldal fontosabb.
+- **Elvek:** gyakori szállítás, napi közös munka az üzleti oldallal, személyes beszélgetés, önszerveződő csapat, egyszerűség, fenntartható tempó.
+- **A haladás mércéje** a működő szoftver.
+- **A változó követelmény** a fejlesztés késői szakaszában is jöhet.
+
+</Card>
+
+<Card id="scrum" title="Scrum és az agilis jelek" keywords={['sprint', 'burndown', 'Definition of Done']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Szerepek | Product Owner, Scrum Master, fejlesztők |
+| Események | Sprint, Planning, Daily (15 perc), Review, Retrospective |
+| Termékek | Product Backlog, Sprint Backlog, inkrementum |
+
+- **Sprint:** legfeljebb egy hónap, állandó hosszúságú.
+- **Definition of Done:** mikor minőségileg kész egy tétel. Nem határidő.
+- **Burndown:** a hátralévő munka az idő függvényében.
+- **Agilis jel:** user story, burndown, gyakori kiadás, állandó kapcsolat az ügyféllel, tesztelő a csapatban.
+- **Nem agilis jel:** elkülönített tesztelők, havi egyeztetés, előre teljesen rögzített követelmények.
+- **Agilisan is kell:** dokumentáció, becslés, követhetőség, tervezés, konfigurációmenedzsment.
+
+</Card>
+
+<Card id="jo-kovetelmeny" title="A jó követelmény" keywords={['egyértelmű', 'ellenőrizhető', 'konzisztens', 'nyomonkövethető']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Azonosítható | egyedi azonosítója van |
+| Egyértelmű | csak egyféleképpen érthető |
+| Konzisztens | nem mond ellent másiknak |
+| Ellenőrizhető | eldönthető, hogy teljesül-e |
+| Nyomonkövethető | igényig vissza, tervig, kódig, tesztig előre |
+
+- **A mit és a miért** szerepel benne, a hogyan nem.
+- **Mérhető nemfunkcionális:** mérőszám, küszöb, mértékegység, környezet. „Gyors” helyett: 100 egyidejű kliensnél a válaszidők 95%-a legfeljebb 300 ms.
+- **Bárki felvetheti:** felhasználó, megrendelő, fejlesztő is.
+- **Priorizálni** minden projektben kell, és a prioritás változhat. MoSCoW: Must, Should, Could, Won't.
+- **Validálás:** felülvizsgálat, példák, prototípus, tesztesetek.
+
+</Card>
+
+<Card id="funkcionalis" title="Funkcionális vagy nemfunkcionális?" keywords={['mit tesz', 'milyen jól', 'termék, szervezeti, külső']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Funkcionális | mit tesz a rendszer: bemenet, reakció, üzleti szabály |
+| Nemfunkcionális | milyen jól, milyen feltételek közt, milyen környezetben |
+
+- **Funkcionális:** ki módosíthat jelszót, hány termék fér a kosárba, hová visz a Home gomb.
+- **Nemfunkcionális:** egyidejű felhasználók száma, válaszidő, támogatott platform, betanulási idő, karbantartási leállás.
+- **Csapda:** a jogosultsági szabály funkcionális, hiába biztonsági eredetű.
+- **Nemfunkcionális csoportok:** termék (megbízhatóság, teljesítmény), szervezeti (fejlesztési nyelv, folyamat), külső (jogszabály, etika).
+- **A megbízhatóság** a termékre vonatkozó nemfunkcionális követelmény.
+
+</Card>
+
+<Card id="tervezes" title="Tervezési elvek" keywords={['kohézió', 'csatolás', 'statikus és dinamikus nézet']} freq={8} source="notes">
+
+| | |
+| --- | --- |
+| Erős kohézió | egy modul egy jól körülhatárolt feladatot lát el |
+| Laza csatolás | a modulok keveset tudnak egymásról |
+| Információrejtés | a belső döntés az interfész mögött marad |
+
+- **Két nézet kell:** a statikus a szerkezetet, a dinamikus a viselkedést írja le.
+- **Az UML nem kötelező,** és nem az egyetlen mód a viselkedés leírására.
+- **Alternatívákat** és architekturális stílusokat mindig meg kell vizsgálni, alkalmazni nem kötelező őket.
+- **A tervdokumentum** is verziókövetett konfigurációs elem, nem csak a végső változata.
+- **Agilis projektben is** van tervezés, csak könnyebb formában, folyamatosan.
+- **Refaktorálás:** a viselkedés marad, a belső szerkezet javul.
+
+</Card>
+
+<Card id="architektura-gui" title="Architektúrastílusok és GUI-elvek" keywords={['rétegzett', 'MVC', 'tároló', 'konzisztencia']} freq={8} source="notes">
+
+| | |
+| --- | --- |
+| Rétegzett | minden réteg csak az alatta lévőt hívja |
+| Kliens–szerver | központi szolgáltatás, sok kliens |
+| Tároló | közös adattár, nagy megosztott adat |
+| Csővezeték | egymás utáni átalakítások |
+| MVC | interaktív rendszer, egy adatnak több nézete |
+| Mikroszolgáltatás | külön telepíthető szolgáltatások saját adattal |
+
+- **A választást** főleg a nemfunkcionális követelmények döntik el.
+- **Ütközés:** a teljesítmény kevés nagy, a karbantarthatóság sok kicsi komponenst kíván.
+- **GUI-elvek:** ismerősség, konzisztencia, minimális meglepetés, visszaállíthatóság, útmutatás, felhasználói sokféleség.
+- **Nem GUI-elv:** a rövid válaszidő (teljesítménykövetelmény) és a kohézió.
+
+</Card>
+
+<Card id="osztalydiagram" title="Osztálydiagram olvasása" keywords={['multiplicitás', 'láthatóság', 'öröklés', 'kompozíció']} freq={2} source="notes">
+
+| | |
+| --- | --- |
+| Üres háromszög | általánosítás, az ősre mutat |
+| Szaggatott, üres háromszög | interfész megvalósítása |
+| Üres rombusz | aggregáció, az egész oldalán |
+| Teli rombusz | kompozíció: az egésszel a rész is törlődik |
+| Nyitott nyíl | folytonos vonallal navigálható asszociáció, szaggatottal függőség |
+
+- **Multiplicitás:** a túlsó végen álló szám mondja meg, hány partnere lehet egy példánynak.
+- **Láthatóság:** `+` nyilvános, `-` privát, `#` védett, `~` csomagszintű. Aláhúzva statikus.
+- **Leszármazottból** a `+` és a `#` tag elérhető, a `-` nem.
+- **Az asszociáció is öröklődik,** ugyanazzal a multiplicitással.
+- **Az általánosításnak** nincs multiplicitása és navigálhatósága.
+
+</Card>
+
+<Card id="aktivitasdiagram" title="Aktivitásdiagram olvasása" keywords={['token', 'fork', 'join', 'döntés', 'egyesítés']} freq={1} source="notes">
+
+| | |
+| --- | --- |
+| Akció | akkor indul, ha minden bemenetén van token |
+| Döntés | egyetlen kimenetre enged, az igaz őrfeltételűre |
+| Egyesítés | minden tokent továbbad, nem vár |
+| Fork | minden kimenetre ad egy tokent |
+| Join | minden bemenetén megvár egyet, utána egyet ad |
+| Folyam vége | csak az ide érkező tokent nyeli el |
+| Aktivitás vége | az első token az egészet leállítja |
+
+- **Fork után** az ágak sorrendje tetszőleges.
+- **Holtpont:** döntés ágait join zárja, mert csak az egyiken jön token.
+- **Többszöri futás:** fork ágait egyesítés zárja, ezért a folytatás áganként egyszer elindul.
+- **Adatfolyam** csak akkor van az ábrán, ha objektumcsomópont vagy pin is van. Különben vezérlési folyam.
+- **Partíció (úszósáv):** ki végzi az akciót.
+
+</Card>
+
+<Card id="szekvencia-allapotgep" title="Szekvenciadiagram és állapotgép" keywords={['életvonal', 'alt, opt, loop', 'trigger', 'őrfeltétel']} freq={0} source="notes">
+
+| | |
+| --- | --- |
+| Szinkron | folytonos vonal, teli nyílhegy, a hívó vár |
+| Aszinkron | folytonos vonal, nyitott nyílhegy, nem vár |
+| Válasz | szaggatott vonal |
+| alt | legfeljebb egy ág fut le |
+| opt | lefut vagy kimarad |
+| loop | ismétlés korlátokkal |
+| par | párhuzamos ágak, az eseményeik keveredhetnek |
+
+- **Önátmenetnél** lefut az exit és az entry is, belső átmenetnél egyik sem.
+- **Átmenet címkéje:** `trigger [őrfeltétel] / effekt`. Mindhárom rész elhagyható.
+- **Sorrend:** exit belülről kifelé, effekt, entry kívülről befelé.
+- **Nem kezelt esemény** elvész, az állapot marad.
+
+</Card>
+
+<Card id="verifikacio-validacio" title="Verifikáció és validáció" keywords={['jól építjük', 'a jót építjük', 'hibafogalmak', 'alapelvek']} freq={8} source="pdf">
+
+| | |
+| --- | --- |
+| Verifikáció | jól építjük-e a rendszert? Alapja a specifikáció |
+| Validáció | a jó rendszert építjük-e? Alapja a valós igény |
+
+- **Rossz specifikációt** a verifikáció nem vesz észre, a validáció igen.
+- **Hibalánc:** tévedés → hiba a termékben → hibás állapot → meghibásodás.
+- **A tesztelés** a hiba jelenlétét mutatja ki, a hiányát nem. Kimerítő teszt nem lehetséges.
+- **Alapelvek:** korai tesztelés, hibák csoportosulása, féregirtó paradoxon, kontextusfüggés, a hibamentesség téveszméje (hibátlanul is lehet rossz a termék).
+- **Szintek:** egység, integráció, rendszer, elfogadás.
+- **Nem ugyanaz:** a tesztelés és a hibakeresés. A tesztelés több a tesztek futtatásánál.
+
+</Card>
+
+<Card id="fekete-feher-doboz" title="Fekete és fehér doboz" keywords={['specifikáció', 'kódszerkezet', 'határérték', 'utak']} freq={8} source="notes">
+
+| | Fekete doboz | Fehér doboz |
+| --- | --- | --- |
+| Alapja | követelményspecifikáció | a kód belső szerkezete |
+| Szemlélet | függvény | gráf |
+| Technikák | ekvivalenciaosztály, határérték, döntési tábla, állapotátmenet | utasítás-, döntési, feltétel-, útlefedettség, adatfolyam |
+
+- **Mindkettő dinamikus:** a teszteket le kell futtatni.
+- **Más nevük:** funkcionális (specifikációalapú) és strukturális tesztelés.
+- **Ekvivalenciaosztály:** egy osztályból egy érték elég. Minden érvénytelen osztály külön tesztet kap.
+- **Határérték:** a határ mindkét oldalát teszteljük, például 65 és 66.
+- **Döntési tábla:** szabályonként egy teszt.
+
+</Card>
+
+<Card id="statikus-teszteles" title="Statikus tesztelés" keywords={['futtatás nélkül', 'inspekció', 'peer review', 'statikus elemzés']} freq={8} source="notes">
+
+| | |
+| --- | --- |
+| Informális | nincs rögzített folyamat, gyors visszajelzés |
+| Átvizsgálás | a szerző vezeti végig a többieket |
+| Technikai | szakértőkkel, moderátorral, dokumentáltan |
+| Inspekció | a legformálisabb (Fagan), mérőszámokkal |
+| Statikus elemzés | eszköz keres hibamintát a kódban |
+
+- **Nem futtat kódot,** ezért a kódolás előtt és után is használható.
+- **Tárgya bármi lehet:** követelmény, terv, kód, teszt.
+- **A páros szemle** (peer review) és az inspekció is statikus.
+- **Nem váltja ki a tesztelést:** teljesítményt és együttműködést nem mér.
+- **Csapda:** tesztesetet írni a követelményből már a dinamikus teszteléshez tartozik.
+
+</Card>
+
+<Card id="lefedettseg" title="Lefedettség számolása" keywords={['utasítás', 'döntés', 'MC/DC', 'ciklomatikus szám']} freq={1} source="notes">
+
+| | |
+| --- | --- |
+| Utasítás | lefutott különböző utasítás / összes utasítás |
+| Döntési | előfordult különböző kimenet / összes döntési kimenet |
+| Feltétel | minden részfeltétel volt igaz és hamis is |
+| MC/DC | minden feltétel önállóan is megfordítja a döntést |
+| Út | minden végrehajtási út |
+
+- **Nevező:** a döntések kimeneteit összeadjuk, nem szorozzuk. Három kétirányú döntés: 6.
+- **Hiányzó `else`** ágnak is van hamis kimenete. A ciklusfeltétel is döntés.
+- **100% döntési** → 100% utasítás. Fordítva nem igaz.
+- **A feltétellefedettség** nem garantálja a döntésit.
+- **Ciklomatikus szám:** $M = E - N + 2$, kétirányú döntéseknél döntések száma + 1.
+- **100% lefedettség** sem jelent hibamentességet.
+
+</Card>
+
+<Card id="projekt-kockazat" title="Projekt és kockázat" keywords={['projektháromszög', 'kritikus út', 'kitettség']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Projektháromszög | hatókör, idő, költség, középen a minőség |
+| Kritikus út | nulla tartalékú tevékenységek, a leghosszabb út |
+| Kitettség | valószínűség · veszteség |
+
+- **Biztonságkritikus projektnél** a biztonság az első, de az idő és a költség sem hanyagolható el.
+- **A kockázat** nem csökkenthető garantáltan nullára.
+- **Stratégiák:** elkerülés, csökkentés, vészhelyzeti terv, áthárítás, elfogadás.
+- **Típusok:** projekt (ütem, erőforrás), termék (minőség), üzleti (szervezet).
+- **A kritikus út** csúszása a befejezést is tolja. Az utat az időtartamok és a függőségek jelölik ki, a költség nem.
+- **A projektterv** több a Gantt-diagramnál.
+- **Projektkorlát** az idő, a költség, az erőforrás és a minőség. A termék válaszideje nem az.
+
+</Card>
+
+<Card id="konfiguraciomenedzsment" title="Konfigurációmenedzsment" keywords={['konfigurációs elem', 'baseline', 'változáskezelés', 'CCB']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Konfigurációs elem | kód, követelmény, terv, teszt, doksi, akár hardver |
+| Baseline | elfogadott, rögzített állapot, csak formálisan módosítható |
+| Revízió | az előző verziót váltja fel |
+| Variáns | párhuzamosan élő verzió, például platformonként |
+| Kiadás | átadott verzió |
+
+- **Nem csak a kódot** kell kezelni. A baseline-okat is tárolni kell.
+- **Agilis projektben is kell:** a napi egyeztetés nem pótolja.
+- **Változáskérés:** benyújtás → érvényesség → hatás- és költségelemzés → CCB-döntés → megvalósítás, teszt → lezárás.
+- **Négy fő tevékenysége:** változáskezelés, verziókezelés, rendszerépítés (build), kiadáskezelés.
+
+</Card>
+
+<Card id="minoseg-iso" title="Minőség és ISO 9001" keywords={['QA', 'QC', 'minőségi profil', 'ISO 25000']} freq={7} source="notes">
+
+| | |
+| --- | --- |
+| Minőségbiztosítás | folyamatközpontú, megelőz (QA) |
+| Minőségellenőrzés | termékközpontú, feltár (QC), eszköze a tesztelés |
+| ISO 9001 | a minőségirányítási rendszer tanúsítható követelményei |
+| ISO 25000 | a szoftvertermék minőségéről szól |
+
+- **Az ISO 9001** nem a terméket és nem a kódot minősíti. Bármely szervezetre jó, agilisra is.
+- **Hangsúlya:** vevői elégedettség, folyamatszemlélet, folyamatos fejlesztés.
+- **A minőség** nem állandó, és függ a szoftver típusától, ezért kell minőségi profil.
+- **Csak teszteléssel** a minőség nem biztosítható. Minden folyamat hat rá, nem csak a kódolás.
+- **Költség:** a megfelelőségé hosszú távon kisebb, mint a nemmegfelelőségé.
+
+</Card>
+
+<Card id="cmmi-szintek" title="CMMI érettségi szintek" keywords={['Kezdeti', 'Menedzselt', 'Definiált', 'Optimalizáló']} freq={8} source="pdf">
+
+| | |
+| --- | --- |
+| 1 Kezdeti | ad hoc, a siker egyéneken múlik |
+| 2 Menedzselt | projektszintű tervezés és követés, a siker ismételhető |
+| 3 Definiált | szervezeti szabványfolyamat, a projektek testre szabják |
+| 4 Kvantitatívan menedzselt | mennyiségi célok, statisztikai irányítás |
+| 5 Optimalizáló | hibaokok megszüntetése, folyamatos fejlesztés |
+
+- **Kumulatív:** a szinthez az alatta lévők minden folyamatterülete is kell.
+- **Szakaszos:** a szervezetet értékeli, érettségi szint 1–5.
+- **Folytonos:** folyamatterületenként értékel, képességi szint 0–3. CL4 és CL5 az 1.3-ban nincs, a 4. és az 5. érettségi szinthez is CL3 kell.
+- **Azt írja elő, mit** kell elérni, nem azt, hogyan. Agilis cégnél is használható.
+- **Nincs ágazat,** ahol kötelező szint lenne. Külső vizsga vagy ISO-tanúsítvány nem ad szintet.
+
+</Card>
+
+<Card id="cmmi-teruletek" title="CMMI: melyik terület melyik szinten?" keywords={['REQM', 'RD', 'MA', 'RSKM', 'CAR']} freq={8} source="pdf">
+
+| | |
+| --- | --- |
+| 2.&nbsp;szint | REQM követelménymenedzsment, PP projekttervezés, PMC projektkövetés, SAM beszállítók, MA mérés, PPQA minőségbiztosítás, CM konfiguráció |
+| 3.&nbsp;szint | RD követelményfejlesztés, TS műszaki megoldás, PI integráció, VER, VAL, OPF, OPD, OT képzés, IPM, RSKM kockázat, DAR döntés |
+| 4.&nbsp;szint | OPP folyamatteljesítmény, QPM kvantitatív projektmenedzsment |
+| 5.&nbsp;szint | OPM teljesítménymenedzsment, CAR okelemzés |
+
+- **Csapdák:** REQM 2, de RD 3. A mérés (MA) 2, nem 4. A kockázat (RSKM) 3.
+- **A tervezés (design)** a TS része, a tesztelés a VER és a VAL része: 3. szint.
+- **Kétirányú követhetőség:** REQM, 2. szint.
+- **Kötelező** a sajátos és az általános cél. A gyakorlat csak elvárt.
+
+</Card>
+
+<Card id="spice" title="SPICE (ISO/IEC 15504)" keywords={['folytonos', 'képességi profil', '0–5']} freq={8} source="notes">
+
+| | |
+| --- | --- |
+| 0 | nem teljes |
+| 1 | végrehajtott |
+| 2 | menedzselt |
+| 3 | kialakított |
+| 4 | előre jelezhető |
+| 5 | optimalizáló |
+
+- **Folytonos modell:** egyes folyamatokat értékel, nem a céget. Érettségi szintet nem ad.
+- **Eredménye:** a kiválasztott folyamatok képességprofilja. A cég választja ki őket.
+- **Mihez mér?** Referenciamodellhez, szoftvernél ez jellemzően az ISO/IEC 12207. Nem az ISO 9001-hez.
+- **Nem ír elő** életciklust vagy dokumentumformát, RUP-pal és agilisan is teljesíthető.
+- **CMMI-vel szemben:** ott a képességi szint 0–3, és van szakaszos ábrázolás is.
+
+</Card>

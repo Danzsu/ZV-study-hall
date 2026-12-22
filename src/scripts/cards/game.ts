@@ -288,7 +288,7 @@ function finish() {
     + (missed.length ? score(sprite('cross', 42, CROSS_COLORS), missed.length, 'még nem') : '')
     + score(sprite('coin', 42), state.coins, 'érme')
   const deckIds = cardsOf(deckName).map(card => card.id)
-  byId('result-text').textContent = `A pakliból ${knownCount(deckIds, loadProgress())} kártya megy a ${deckIds.length}-ből.`
+  byId('result-text').textContent = `A pakli ${deckIds.length} kártyájából ${knownCount(deckIds, loadProgress())} megy.`
     + (state.bestStreak > 1 ? ` Leghosszabb sorozatod: ${state.bestStreak}.` : '')
 
   const retry = byId('result-retry')
