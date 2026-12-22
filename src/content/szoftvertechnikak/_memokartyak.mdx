@@ -1,0 +1,343 @@
+<Card id="mintak-egy-mondatban" title="A kilenc minta egy mondatban" keywords={['létrehozási', 'szerkezeti', 'viselkedési']} freq={9} source="pdf">
+
+| | |
+| --- | --- |
+| Abstract Factory | termékcsaládot hoz létre, a kliens nem ismeri a konkrét osztályokat |
+| Factory Method | a leszármazott dönti el, mi készül |
+| Singleton | egy példány, globális elérés |
+| Adapter | más interfészt a várt interfésszé alakít |
+| Composite | fa: levél és csoport egységesen kezelve |
+| Proxy | azonos interfészű helyettes, hozzáférést szabályoz |
+| Memento | állapot mentése, az egységbezárás megmarad |
+| Observer | változáskor minden feliratkozót értesít |
+| Strategy | cserélhető algoritmus közös interfész mögött |
+
+</Card>
+
+<Card id="melyik-minta" title="Melyik mintát válaszd?" keywords={['összetéveszthető párok', 'árulkodó jelek']} freq={9} source="pdf">
+
+- **Adapter vagy Proxy:** más interfészt ad → Adapter. Ugyanazt adja → Proxy.
+- **Factory Method vagy Abstract Factory:** egy termék, örökléssel → FM. Termékcsalád, gyárobjektummal → AF.
+- **Composite vagy Observer:** a gyűjtemény gazdája maga is a közös típus → Composite. Csak értesít → Observer.
+- **Strategy vagy State:** a kliens választ → Strategy. Az objektum maga vált → State.
+- **Strategy vagy Template Method:** kompozíció, futás közben cserélhető → Strategy. Öröklés, rögzített váz → Template Method.
+- **Decorator:** ugyanaz az interfész, de új felelősséget ad, és egymásba ágyazható.
+
+</Card>
+
+<Card id="abstract-factory" title="Abstract Factory" keywords={['termékcsalád', 'gyárobjektum', 'kompozíció']} freq={4} source="notes">
+
+| | |
+| --- | --- |
+| AbstractFactory | minden termékfajtához egy létrehozó művelet |
+| ConcreteFactory | egy család termékeit adja |
+| AbstractProduct | egy termékfajta interfésze |
+| Client | csak absztrakt gyárat és terméket ismer |
+
+- **Mikor?** Összeillő termékeket kell együtt cserélni: téma, platform, adatbázis-szolgáltató, játékszint.
+- **Új család** könnyen jön: új gyár és új termékek, a kliens nem változik.
+- **Új termékfajta** nehéz: az absztrakt gyárat és minden konkrét gyárat módosítani kell.
+- **Csere:** másik gyárobjektum átadása, akár futás közben.
+- **A családok** nem keverednek, mert egy gyár csak a sajátját adja.
+
+</Card>
+
+<Card id="factory-method" title="Factory Method" keywords={['gyártófüggvény', 'keretrendszer', 'öröklés']} freq={2} source="notes">
+
+| | |
+| --- | --- |
+| Creator | tudja, mikor kell a termék, a gyártófüggvényt hívja |
+| ConcreteCreator | felüldefiniálja, megadja, mi készül |
+| Product | a termékek közös interfésze |
+
+- **Mikor?** A keretrendszer hoz létre objektumot, de a típusát csak a ráépülő alkalmazás ismeri.
+- **Példa:** `NewDocument()` az ősben, az absztrakt `CreateDocument()` a leszármazottban kap törzset.
+- **Más neve:** virtuális konstruktor. Statikus `Create()` nem ez a minta, mert nem definiálható felül.
+- **Hátránya:** új termékhez új Creator-leszármazott kell, és a választás fordítási időben rögzül.
+
+</Card>
+
+<Card id="singleton" title="Singleton" keywords={['egy példány', 'statikus Instance', 'szálbiztos létrehozás']} freq={0} source="notes">
+
+- **Kellékei:** statikus tagváltozó, statikus `Instance` metódus vagy property, nem publikus (védett vagy privát) konstruktor.
+- **Nem kell hozzá:** globális változó, absztrakt vagy virtuális metódus, védett destruktor.
+- **Lusta létrehozás** zár nélkül nem szálbiztos: két szál két példányt is létrehozhat.
+- **Szálbiztos:** statikus inicializálás vagy `Lazy<T>`. A példány műveleteit ettől még külön kell védeni.
+- **Egy folyamaton belül** érvényes. Ha a programból egyszerre csak egy futhat, nevesített `Mutex` kell.
+- **Hátránya:** rejtett függőség, nehezebb unit teszt.
+
+</Card>
+
+<Card id="adapter" title="Adapter" keywords={['Target', 'Adaptee', 'objektumadapter', 'osztályadapter']} freq={4} source="notes">
+
+| | |
+| --- | --- |
+| Target | az interfész, amelyet a kliens vár |
+| Adaptee | a meglévő osztály, más interfésszel |
+| Adapter | Targetnek látszik, az Adaptee-nek delegál |
+
+- **Mikor?** Meglévő (régi, külső) osztály kell, de más az interfésze, mint amit a kliens vár.
+- **Objektumadapter:** tagváltozóban tartja az Adaptee-t. Az alosztályaival is működik.
+- **Osztályadapter:** mindkettőből származik. C#-ban csak akkor megy, ha a Target interfész.
+- **Az irány:** az Adapter hívja az Adaptee-t, fordítva soha. Az Adaptee nem valósítja meg a Targetet.
+- **Példa:** Celsiust váró termosztát, Fahrenheitben mérő érzékelő.
+
+</Card>
+
+<Card id="composite" title="Composite" keywords={['rész–egész fa', 'Component', 'Leaf', 'rekurzió']} freq={5} source="notes">
+
+| | |
+| --- | --- |
+| Component | közös ős vagy interfész a művelettel |
+| Leaf | nincs gyereke, a műveletet maga végzi el |
+| Composite | Component-gyűjteménye van, a gyerekeknek továbbít |
+
+- **Célja:** a kliensnek ne kelljen megkülönböztetnie az elemi és az összetett objektumot.
+- **Egyetlen gyűjtemény** van, a Composite osztályban, Component típussal. Külön Leaf-lista nincs.
+- **Kódból:** `foreach` a gyerekeken, és mindegyiken az azonos nevű műveletet hívja.
+- **`Add` a Componentben:** átlátszó, de levélre is hívható. **A Compositeban:** biztonságos.
+- **Példák:** mappa és fájl, szervezet és személy, ablakvezérlők.
+
+</Card>
+
+<Card id="proxy" title="Proxy" keywords={['Subject', 'távoli', 'virtuális', 'védelmi']} freq={6} source="notes">
+
+| | |
+| --- | --- |
+| Távoli | másik gépen vagy folyamatban lévő objektumot képvisel |
+| Virtuális | csak az első használatkor hozza létre a drága objektumot |
+| Védelmi | jogosultságot ellenőriz |
+| Okos referencia | hivatkozást számol, zárol |
+
+- **Szerkezete:** a Proxy és a RealSubject ugyanazt a Subject interfészt valósítja meg.
+- **A kliens** a proxyval beszél, de nem tud róla, mert csak a Subjectet ismeri.
+- **Példa:** a kép helyettese a méretet előre tudja, a képet az első rajzoláskor tölti be.
+- **Beékeléskor** sem a kliens, sem a valódi osztály nem változik.
+- **Nem célja** az elemi és összetett objektumok egységes kezelése, az a Composite.
+
+</Card>
+
+<Card id="memento" title="Memento" keywords={['Originator', 'Caretaker', 'visszavonás']} freq={5} source="notes">
+
+| | |
+| --- | --- |
+| Originator | az állapot gazdája: elkészíti és visszaolvassa a mentést |
+| Memento | az állapot másolata |
+| Caretaker | tárolja a mementókat, de nem néz beléjük |
+
+- **Célja:** menteni és visszaállítani úgy, hogy az egységbezárás megmarad. Tipikusan Undo.
+- **Műveletei:** `CreateMemento()` ment, `SetMemento(m)` visszaállít. Mindkettő az Originatoré.
+- **Két interfész:** a Caretaker felé szűk, az Originator felé széles.
+- **Nem célja:** az állapot védése módosítástól vagy a szálbiztos hozzáférés.
+- **Hátránya:** nagy állapotnál sok memória. Másolat kell, nem hivatkozás.
+
+</Card>
+
+<Card id="observer" title="Observer" keywords={['Subject', 'Attach', 'Notify', 'Update']} freq={3} source="notes">
+
+| | |
+| --- | --- |
+| Subject | a megfigyelők listája, `Attach`, `Detach`, `Notify` |
+| Observer | közös interfész, `Update` |
+| ConcreteSubject | az állapot, változáskor `Notify`-t hív |
+| ConcreteObserver | `Update`-ben lekérdezi az állapotot |
+
+- **Sorrend:** `SetState` → `Notify` → minden megfigyelőn `Update` → `GetState`.
+- **A kezdeményező** megfigyelő is kap értesítést.
+- **A Subject** csak az interfészt ismeri, új megfigyelőhöz nem kell módosítani.
+- **Pull:** a megfigyelő kérdez vissza. **Push:** az adat az értesítéssel jön.
+- **.NET-ben:** `event`, `+=` és `-=`. **Erre épül** a Dokumentum–Nézet.
+
+</Card>
+
+<Card id="strategy" title="Strategy" keywords={['Context', 'cserélhető algoritmus', 'kompozíció']} freq={5} source="notes">
+
+| | |
+| --- | --- |
+| Strategy | az algoritmus közös interfésze |
+| ConcreteStrategy | egy-egy változat |
+| Context | Strategy típusú referenciát tart, annak delegál |
+
+- **Mikor?** Ugyanaz a feladat többféleképpen végezhető, és újabb változat is jöhet: fizetési mód, árazás, rendezés.
+- **A referencia típusa** interfész vagy absztrakt ős, nem konkrét algoritmus.
+- **Több szempont:** szempontonként külön interfész és referencia. Nem leszármazott minden kombinációra.
+- **Csere** futás közben is: `SetStrategy`. A választás a kliensé.
+- **Új algoritmus** új osztály, a Context nem változik.
+
+</Card>
+
+<Card id="forditas-gc" title="Fordítás és szemétgyűjtés" keywords={['IL', 'JIT', 'CLR', 'GC']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| C#-fordító | forrás → IL és metaadat, szerelvénybe |
+| JIT | IL → natív kód, a metódus első hívásakor (telepítéskor is lehet előre fordítani) |
+| CLR | betölt, ellenőriz, fordíttat, futtat |
+
+- **Az IL** processzorfüggetlen, a processzor közvetlenül nem futtatja.
+- **Köztes nyelvvel** $n$ nyelvhez és $m$ platformhoz $n\cdot m$ helyett $n+m$ fordító kell.
+- **A GC** a gyökerekből elérhető objektumokat hagyja meg. Nem hivatkozásszámláló, az elérhetetlen kör is begyűjthető.
+- **Nem azonnal** szabadít fel, hanem egy későbbi, előre nem tudható gyűjtéskor.
+- **Fájl, kapcsolat:** `Dispose` és `using` kell, a GC csak a felügyelt memóriát kezeli.
+
+</Card>
+
+<Card id="szerelvenyek" title="Szerelvények és DLL hell" keywords={['assembly', 'manifest', 'privát', 'azonosított']} freq={9} source="notes">
+
+- **Szerelvény:** `.dll` vagy `.exe`, a telepítés és a verziózás egysége. Egy alkalmazás több szerelvényből is állhat.
+- **Tartalma:** IL kód, típusok metaadatai, manifest, erőforrások. Natív kód nincs benne.
+- **Privát:** az alkalmazás mappájába másoljuk, ez az egyszerűbb telepítés.
+- **Azonosított:** név, verzió, kultúra és a kiadó nyilvános kulcsa teszi egyedivé. A GAC-ban (csak .NET Framework) több verzió is elfér.
+- **Az azonosított szerelvény** a kiadó privát kulcsával alá van írva, de nem titkosított.
+- **DLL hell:** egy telepítés a közös mappában nem kompatibilis verzióval írja felül a DLL-t, és egy másik program elromlik.
+
+</Card>
+
+<Card id="property-attributum" title="Property és attribútum" keywords={['get', 'set', 'private set', 'reflexió']} freq={9} source="notes">
+
+- **Használat:** `p.Width = 10;` a `set` ágat futtatja, az új érték neve `value`.
+- **Elhagyható** a `get` vagy a `set` is. `set` nélkül csak olvasható.
+- **Csak belülről írható:** `get { return speed; } private set { speed = value; }`
+- **Automatikus:** `{ get; set; }`. Validálni nem tud, ahhoz mező és kézzel írt `set` kell.
+- **Attribútum:** deklaratív metaadat osztályhoz, metódushoz, mezőhöz. Magától nem csinál semmit, a fordító vagy reflexióval egy program olvassa ki.
+- **Jelölése** szögletes zárójel: `[Serializable]`. A `@` a Java jelölése.
+- **Saját attribútum:** a `System.Attribute` leszármazottja.
+
+</Card>
+
+<Card id="delegate" title="Delegate" keywords={['metódusreferencia', 'multicast', 'Func', 'Action']} freq={9} source="notes">
+
+- **Típusos metódusreferencia:** a típus a paraméterlistát és a visszatérési típust rögzíti.
+- **Típus:** `delegate int Compare(object a, object b);`
+- **Objektum:** `Compare c = MyCompare;` majd `c(x, y)`. Lehet lokális változó, mező és paraméter is.
+- **Statikus és példánymetódusra** is mutathat.
+- **Multicast:** `+=` hozzáad, `-=` kivesz. Sorban, ugyanazon a szálon futnak, az utolsó eredménye tér vissza.
+- **Kivételnél** a lista maradéka nem fut le.
+- **Mire jó?** Algoritmusnak kódot adunk át, például rendezőnek az összehasonlítást.
+- **Beépített:** `Func` visszatérési értékkel, `Action` anélkül.
+
+</Card>
+
+<Card id="esemeny" title="Esemény négy sorban" keywords={['delegate típus', 'event', 'null-vizsgálat', 'elsütés']} freq={9} source="notes">
+
+```csharp
+delegate void Handler(int o, int n);
+public event Handler Changed;
+if (Changed != null)
+    Changed(oldValue, newValue);
+```
+
+- **Az `event` után** a delegate típusa és az esemény neve áll, paraméterlista nélkül.
+- **Vizsgálni és hívni** az eseményt kell, nem a típust. Feliratkozó nélkül `null`.
+- **Kívülről** csak `+=` és `-=` használható, elsütni csak a deklaráló osztály tudja.
+- **`event` nélkül** is lefordul, de kívülről felülírható és elsüthető.
+- **A kezelők** sorban, a kiváltó szálon futnak.
+
+</Card>
+
+<Card id="lock-volatile" title="Lock, atomi művelet, volatile" keywords={['kritikus szakasz', 'x++', 'Interlocked']} freq={8} source="notes">
+
+- **`lock`:** ugyanarra az objektumra egyszerre egy szál léphet be, a többi blokkolva vár.
+- **Paramétere** csak referencia típus. Legyen privát, `readonly` objektum, ne `this`, `typeof` vagy szöveg.
+- **Újrahívható:** ugyanaz a szál ismét beléphet, nincs holtpont. Kivételnél is elengedi a zárat.
+- **Atomi:** `int`, `bool` és referencia írása, olvasása. **Nem atomi:** `x++`, `x += y`.
+- **`Interlocked`:** atomi növelés zár nélkül.
+- **`volatile`:** a másik szál a friss értéket látja. A `++` ettől nem lesz atomi. Nem kell, ha minden elérés `lock` alatt van.
+- **Folyamatok között** nem `lock`, hanem nevesített `Mutex` kell.
+
+</Card>
+
+<Card id="zar-hatokore" title="Statikus vagy példányzár?" keywords={['zárobjektum', 'szálbiztos osztály', 'List<T>']} freq={8} source="notes">
+
+| adat | zár | eredmény |
+| --- | --- | --- |
+| példány | példány | jó |
+| statikus | statikus | jó |
+| példány | statikus | szálbiztos, de feleslegesen lassú |
+| statikus | példány | nem szálbiztos |
+
+- **Szabály:** a zár hatóköre egyezzen a védett adatéval.
+- **Statikus adat, példányzár:** objektumonként más zár védi, két szál egyszerre bejut.
+- **A `List<T>`** nem szálbiztos: az olvasást és az írást is ugyanazzal a zárral kell védeni.
+- **Egyetlen `int`** olvasásánál a `lock` elhagyható, `+=` esetén nem.
+- **`synchronized`** C#-ban nincs, az Java.
+
+</Card>
+
+<Card id="auto-manual-reset" title="AutoResetEvent, ManualResetEvent" keywords={['Set', 'Reset', 'WaitOne', 'jelzés']} freq={8} source="notes">
+
+| | Auto | Manual |
+| --- | --- | --- |
+| Hasonlat | forgókapu | kapu |
+| Egy `Set` | egy várakozót enged át | mindenkit átenged |
+| Visszaáll | magától, egy szál után | csak `Reset` hívásra |
+| Mire jó? | egy feldolgozó ébredjen | mindenki induljon |
+
+- **Jelzésre** valók, nem kölcsönös kizárásra. Arra `lock` vagy `Mutex` kell.
+- **`WaitOne`** passzívan vár, amíg az esemény jelzett nem lesz.
+- **A `Set` nem számol:** két `Set` várakozó nélkül egy jelzésnek számít.
+- **Ha nincs várakozó,** a jelzés megmarad: Auto esetén az első `WaitOne`-ig, Manual esetén a `Reset`-ig.
+- **`WaitAny`** bármelyikre, **`WaitAll`** mindegyikre vár.
+
+</Card>
+
+<Card id="szalkezeles" title="Szálkezelés" keywords={['Join', 'Mutex', 'Invoke', 'thread pool', 'holtpont']} freq={8} source="notes">
+
+- **Egy folyamat szálai** közös címtérben futnak, saját vermük van. A folyamatok el vannak szigetelve.
+- **`Join`** megvárja egy másik szál végét. **`Sleep`** a hívót altatja.
+- **Az előtérszálakat** a folyamat megvárja, a háttérszálakat leállítja.
+- **`Mutex`** folyamatok között is zár, **`Semaphore`** legfeljebb $N$ szálat enged be, **`ReaderWriterLock`** sok olvasóhoz jó.
+- **Vezérlőhöz** csak a létrehozó szál nyúlhat. Más szálból `Control.Invoke` kell.
+- **Thread pool:** rövid feladatokra, kész háttérszálakkal.
+- **Leállítás:** `volatile` jelző és `Join`. Az `Abort` kerülendő.
+- **Holtpont ellen:** mindig azonos sorrendben zárolj.
+
+</Card>
+
+<Card id="dokumentum-nezet" title="Dokumentum–Nézet" keywords={['UpdateAllViews', 'Update', 'GetData', 'Observer']} freq={9} source="notes">
+
+| | |
+| --- | --- |
+| Dokumentum | adat, nézetek listája, `UpdateAllViews` |
+| Nézet | megjelenít, felhasználói bemenetet kezel, `Update` |
+
+- **Sorrend:** nézet → `SetData` → a dokumentum `UpdateAllViews` → minden nézet `Update` → `GetData`.
+- **Az adatot** a nézet kérdezi le, nem paraméterben kapja. A módosító nézet is értesül.
+- **Hivatkozás** mindkét irányban van, de a dokumentum csak a közös View típust ismeri.
+- **Új nézethez** a dokumentumot nem kell módosítani.
+- **Nincs Controller,** a bemenetet a nézet kezeli.
+- **Observer** a mintája, nem Composite. Egy dokumentum több nézetét tartja konzisztensen.
+
+</Card>
+
+<Card id="csovezetek" title="Csővezeték" keywords={['szűrő', 'push', 'pull', 'aktív szűrő']} freq={7} source="notes">
+
+| ki vezérel | a szűrő kódja |
+| --- | --- |
+| Adatforrás (push) | `Write(data)`, a végén `nextFilter.Write` |
+| Adatnyelő (pull) | `Read()`, az elején `prevFilter.Read` |
+| Aktív szűrő | ciklus: `Read` a bemenetről, `Write` a kimenetre |
+
+- **Az adat** mindig a forrástól a nyelő felé halad, csak a hívás iránya más.
+- **Passzív szűrőben** nincs vezérlő ciklus, a szomszédja hívja. Passzív szűrő nem vezérel.
+- **Több aktív szűrő:** mindegyik saját szálon fut, közöttük pufferelő cső.
+- **Előnye:** a szűrők kombinálhatók, cserélhetők. Aktív szűrőkkel párhuzamos.
+- **Hátránya:** nehéz a hibakezelés, az adatot sokszor kell átalakítani.
+
+</Card>
+
+<Card id="retegek" title="Két- és háromrétegű architektúra" keywords={['UI', 'üzleti logika', 'DAL', 'vastag kliens']} freq={3} source="notes">
+
+| | rétegek |
+| --- | --- |
+| Kétrétegű | felület, adathozzáférés |
+| Háromrétegű | felület, üzleti logika, adathozzáférés |
+
+- **Függőség:** egy réteg csak az alatta lévőtől függ.
+- **Kétrétegűben az üzleti logika** a kliensben van (vastag kliens) vagy tárolt eljárásokban (vastag szerver).
+- **Kétrétegű elég,** ha egyszerű CRUD-műveletek vannak, és gyorsan el kell készülnie.
+- **Háromrétegű előnye:** a logika egy helyen van, tesztelhető, több felület használhatja, az adatbázisséma a kliensektől függetlenül átszervezhető.
+- **Ára:** összetettebb, lassabban fejleszthető, egy új mező minden réteget érinthet.
+- **Layer** logikai réteg a kódban, **tier** fizikai szint, külön gépen.
+
+</Card>

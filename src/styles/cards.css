@@ -54,12 +54,32 @@
   }
 
   /* ---------- Sky ---------- */
-  .sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: url('../assets/bg/dots-day.svg'), var(--sky); }
+  .sky { --land-px: 6px; position: fixed; inset: 0; z-index: -1; overflow: hidden; background: url('../assets/bg/dots-day.svg'), var(--sky); }
   :root[data-theme='arcade-dark'] & .sky { background-image: url('../assets/bg/dots-night.svg'), var(--sky); }
   .sky-star { position: absolute; color: #fff; opacity: .2; animation: cards-twinkle 3s steps(3) infinite alternate; display: none; }
   :root[data-theme='arcade-dark'] & .sky-star { display: block; }
-  .sky-cloud { position: absolute; color: #fff; opacity: .75; animation: cards-drift linear infinite; }
-  :root[data-theme='arcade-dark'] & .sky-cloud { color: #4a3a96; opacity: .35; }
+  .sky-orb {
+    position: absolute; right: 4.5%; top: 10%;
+    color: light-dark(#fff3b8, #f3edff);
+    border-radius: 50%;
+    box-shadow: 0 0 0 18px light-dark(#ffffff47, #b9a5ff1c), 0 0 0 42px light-dark(#ffffff2e, #b9a5ff12);
+  }
+  .sky-cloud { --cloud-shade: light-dark(#d3e6fb, #35297a); position: absolute; color: light-dark(#fff, #4a3a96); animation: cards-drift linear infinite; }
+  .sky-cloud.cloudlet { --columns: 14; }
+  .sky-cloud svg { width: calc(var(--land-px) * var(--columns, 24)); }
+  .sky-cloud.far { --cloud-shade: light-dark(#d5e9ff, #2a2163); color: light-dark(#e6f3ff, #33287a); }
+  .sky-cloud.far svg { width: calc(var(--land-px) * var(--columns, 24) * .5); }
+
+  /* The hills keep a whole number of screen pixels per drawn pixel. */
+  .land { position: absolute; bottom: 0; left: 50%; width: calc(var(--land-px) * 640); max-width: none; translate: -50% 0; }
+  .land.far { --body: light-dark(#a9c8ee, #2b2468); --rim: light-dark(#eef6ff, #4d4199); }
+  .land.middle { --body: light-dark(#8ccfb4, #1f2a5c); --rim: light-dark(#a9e0c6, #2f3d7c); --deep: light-dark(#74bba6, #1a2250); }
+  .land.near { --body: light-dark(#5fb98a, #131a40); --rim: light-dark(#92dda6, #28366e); --deep: light-dark(#2f8a6c, #0d1230); --leaf: light-dark(#46a67c, #1b2654); --trunk: light-dark(#7a5a48, #0a0d26); }
+  .land .body { fill: var(--body); }
+  .land .rim { fill: var(--rim); }
+  .land .deep { fill: var(--deep); }
+  .land .leaf { fill: var(--leaf); }
+  .land .trunk { fill: var(--trunk); }
 
   /* ---------- Buttons: the cap stands above the lip and sinks onto it when pressed ---------- */
   .arcade-btn {
@@ -373,7 +393,10 @@
   .card-content thead th { color: var(--muted); font-size: .88em; }
   .card-content code, .card-content pre { font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; background: var(--code-bg); font-variant-ligatures: none; }
   .card-content code { padding: 0 .25em; font-size: .94em; }
-  .card-content pre { padding: .6em .8em; font-size: .94em; line-height: 1.3; border-left: 4px solid var(--tone); }
+  .card-content pre { padding: .6em .8em; font-size: .94em; line-height: 1.3; border-left: 4px solid var(--tone); flex: none; }
+  /* The highlighter sets its own background and scrollbar inline; here the text shrinks instead. */
+  .card-content pre.astro-code { background: var(--code-bg) !important; overflow: visible !important; }
+  .card-content pre code { padding: 0; font-size: 1em; background: none; }
   .katex { font-size: 1.04em; }
   .spark { position: fixed; z-index: 20; pointer-events: none; }
   .streak-banner {
@@ -400,6 +423,8 @@
   .result-actions { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
   .result-actions .arcade-btn { width: auto; height: 66px; }
   @media (max-width: 1079px) {
+    /* There is no free sky beside the controls, so it stands low, above the hills. */
+    .sky-orb { top: auto; bottom: calc(var(--land-px) * 46); }
     #card-round {
       grid-template-columns: 1fr 1fr 1fr;
       grid-template-rows: auto minmax(0, 1fr) auto;
@@ -415,6 +440,14 @@
     .side .arcade-btn svg, .flip-bar .arcade-btn svg { height: 36px; width: auto; }
     .deck-grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 230px; gap: 28px 24px; }
     .deck[data-deck='mixed'] { grid-row: auto; grid-column: 1 / -1; }
+  }
+  @media (max-width: 620px), (max-height: 720px) {
+    .sky { --land-px: 4px; }
+    .sky-orb svg { width: 56px; }
+  }
+  @media (min-width: 1080px) and (min-height: 1000px) {
+    .sky { --land-px: 8px; }
+    .sky-orb svg { width: 112px; }
   }
   @media (max-width: 620px) {
     #card-decks { padding-inline: 14px; }

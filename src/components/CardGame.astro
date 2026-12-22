@@ -4,6 +4,7 @@ import ArcadeButton from './ArcadeButton.astro'
 import { mdxComponents } from './mdx'
 import { CARD_FILE } from '../lib/card-file.mjs'
 import { cardIdsOf, noteModule } from '../lib/content'
+import { landscape } from '../lib/pixel-landscape'
 import { sprite } from '../lib/pixel-sprites'
 import { hubArt, subjectArt, withBase, type Subject } from '../lib/site'
 
@@ -22,14 +23,17 @@ const stars = Array.from({ length: 22 }, (_, i) => ({
   size: 9 + (i % 3) * 5,
   style: `left:${(i * 37 + 9) % 98}%;top:${(i * 53 + 6) % 92}%;animation-delay:${-(i * .7) % 3}s;animation-duration:${2 + (i % 4)}s`,
 }))
-const clouds = [[9, 150, 150, 20], [26, 90, 190, 90], [58, 190, 170, 130], [80, 120, 210, 40]]
-  .map(([top, width, duration, elapsed]) => ({ width, style: `top:${top}%;animation-duration:${duration}s;animation-delay:-${elapsed}s` }))
+// The far clouds are small, pale and slow.
+const clouds = ([['cloudlet', 'far', 14, 230, 60], ['cloudlet', 'far', 30, 260, 190], ['cloud', 'far', 40, 240, 120], ['cloudlet', '', 8, 170, 25], ['cloud', '', 21, 150, 95], ['cloud', '', 48, 190, 20]] as const)
+  .map(([shape, depth, top, duration, elapsed]) => ({ shape, depth, style: `top:${top}%;animation-duration:${duration}s;animation-delay:-${elapsed}s` }))
 const flat = { outline: false, color: 'currentColor' }
 ---
 <main class="cards" id="cards">
   <div class="sky" aria-hidden="true">
     {stars.map(star => <span class="sky-star" style={star.style} set:html={sprite('star', star.size, flat)} />)}
-    {clouds.map(cloud => <span class="sky-cloud" style={cloud.style} set:html={sprite('cloud', cloud.width, flat)} />)}
+    <span class="sky-orb" set:html={sprite('disc', 84, flat)} />
+    {clouds.map(cloud => <span class:list={['sky-cloud', cloud.shape, cloud.depth]} style={cloud.style} set:html={sprite(cloud.shape, 0, { ...flat, shade: 'var(--cloud-shade)' })} />)}
+    <Fragment set:html={landscape()} />
   </div>
 
   {chooser && (

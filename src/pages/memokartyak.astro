@@ -4,7 +4,7 @@ import CardGame from '../components/CardGame.astro'
 import { hasCards } from '../lib/content'
 import { SUBJECTS, withBase } from '../lib/site'
 ---
-<Base title="Memókártyák – ZV Study Hall" description="Memókártyák a BME VIK záróvizsga négy tárgyához" quietCompanion>
+<Base title="Memókártyák – ZV Study Hall" description="Memókártyák a BME VIK záróvizsga négy tárgyához" footer={false} quietCompanion>
   <Fragment slot="lead">
     <a class="brand" href={withBase()} aria-label="Vissza a tárgyakhoz"><span class="brand-mark">ZV</span></a>
     <span class="crumb-sep">/</span>

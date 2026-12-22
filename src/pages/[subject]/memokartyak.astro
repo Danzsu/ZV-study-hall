@@ -2,14 +2,14 @@
 import Base from '../../layouts/Base.astro'
 import CardGame from '../../components/CardGame.astro'
 import { hasCards } from '../../lib/content'
-import { SUBJECTS, subjectArt, withBase } from '../../lib/site'
+import { SUBJECTS, withBase } from '../../lib/site'
 
 export function getStaticPaths() {
   return SUBJECTS.filter(subject => hasCards(subject.slug)).map(subject => ({ params: { subject: subject.slug }, props: { subject } }))
 }
 const { subject } = Astro.props
 ---
-<Base title={`Memókártyák – ${subject.title}`} footerArt={subjectArt(subject)} quietCompanion>
+<Base title={`Memókártyák – ${subject.title}`} footer={false} quietCompanion>
   <Fragment slot="lead">
     <a class="brand" href={withBase()} aria-label="Vissza a tárgyakhoz"><span class="brand-mark">ZV</span></a>
     <span class="crumb-sep">/</span>
