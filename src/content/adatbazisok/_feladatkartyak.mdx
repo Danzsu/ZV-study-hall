@@ -1,0 +1,277 @@
+<Card id="hash-koltseg" title="Hash: idő és vödrök száma" situation="Vödrös hash-állomány adatait kapod. Mennyi egy keresés átlagos ideje, vagy visszafelé: hány vödör kell ahhoz, hogy ennyi legyen?" freq={5}>
+
+- **Miből látszik:** rekordszám, vödrök száma, blokkidő. Vagy egy túl hosszú vödör okát kérdezik.
+- **Módszer:** egyenletes szórásnál egy vödör $L=\left\lceil\frac{n_r}{B\cdot f_r}\right\rceil$ blokk. Ha a hash-tábla nincs a memóriában, a keresés $+1$.
+  - Egyedi kulcs, van találat: átlagosan $\frac{L+1}{2}$ blokk.
+  - Nincs találat, vagy a kulcs nem egyedi: a teljes vödör, $L$ blokk.
+- **Visszafelé:** $x$ az átlagos idő és a blokkidő hányadosa. Nem egyedi kulcsnál $L=x$, egyedinél $L=2x-1$, és $B=\left\lceil\frac{\text{összes blokk}}{L}\right\rceil$.
+- **Példa:** 12 000 rekord, 80 vödör, 25 rekord/blokk, 2 ms. $L=6$, az átlag 3,5 blokk, azaz 7 ms.
+- **Csapda:** $L$-et előbb kerekítsd fel. $h(K)=K\bmod m$ esetén csak a kijelölt vödörben keress. Túltelt vödör oka: rossz hash-függvény vagy egyenetlen kulcsok.
+
+</Card>
+
+<Card id="ritka-index-szamolas" title="Ritka index: költség és kulcsméret" situation="Rendezett állományra ritka index épül. Legfeljebb hány blokkművelet egy keresés, vagy mekkora lehetett a kulcs?" freq={2}>
+
+- **Miből látszik:** „ritka index”, blokkméret, mutatóméret, blokkonkénti rekord- vagy bejegyzésszám.
+- **Előre:**
+  1. Adatblokkok: $b_r=\lceil n_r/f_r\rceil$.
+  2. Bejegyzés egy indexblokkban: $f_i=\left\lfloor\frac{b}{k+p}\right\rfloor$.
+  3. Indexblokkok: $b_i=\lceil b_r/f_i\rceil$.
+  4. Keresés egyedi kulcsra: $\lceil\log_2b_i\rceil+1$.
+- **Visszafelé, teli blokkoknál:** a blokkméret $f_r\cdot s_r$, egy bejegyzés $b/f_i$ bájt, ebből a mutatót levonva marad a kulcs.
+- **Példa:** $b_r=12\,000$, $b=1200$, $k=16$, $p=8$: $f_i=50$, $b_i=240$, a keresés $8+1=9$.
+- **Csapda:** a ritka index egyetlen szint, ne számold B*-faként. Blokkonként van benne bejegyzés, nem rekordonként. A blokkidő gyakran fölösleges adat.
+
+</Card>
+
+<Card id="b-fa-szamolas" title="B*-fa: szintek és nagyságrend" situation="Egy B*-fa adatait vagy egy mért keresési időt kapsz. Mekkora az elágazás, hány blokkot olvas a keresés, és mivel arányos a költség?" freq={7}>
+
+- **Elágazás:** $f_i=\left\lfloor\frac{b+k}{k+p}\right\rfloor$. **Magasság:** $HT=\lceil\log_{f_i}b_r\rceil$.
+- **Keresés:** egyedi kulcsra $HT+1$. Ha $SC$ rekord egyezik, a kulcs szerint rendezett állományban $HT+\lceil SC/f_r\rceil$, másképp $HT+SC$.
+- **Példa:** $b=3000$, $k=20$, $p=10$: $f_i=100$. $b_r=50\,000$ blokkhoz $HT=3$, a keresés 4 blokk.
+- **Időből visszafelé** (egyedi kulcs, a fa nincs a memóriában): idő osztva a blokkidővel. Vonj le 1 adatblokkot, és ha a fa sűrű indexre épül, még 1-et. A maradék $HT$, az alsó faszint legfeljebb $f_i^{HT-1}$ blokk.
+- **Mivel arányos?** A magassággal lineárisan, a rekordszámmal logaritmikusan. Az elágazástól is logaritmikusan függ: nagyobb elágazás, kisebb költség.
+- **Csapda:** a beszúrási sorrend is számít, mert félig telt csomópontokkal magasabb lehet a fa.
+
+</Card>
+
+<Card id="kulcsmeret-hatasa" title="Mire hat a kulcs mérete?" situation="Hosszabb lesz a keresési kulcs. Hogyan döntöd el egy méretről vagy költségről, hogy megváltozhat-e tőle?" freq={3}>
+
+- **Miből látszik:** a kulcs hosszának hatását kérdezik különböző szervezésekre.
+- **Módszer:** írd fel a képletet, és nézd meg, benne van-e a kulcs. Közvetve is lehet: a kulcs a rekord része, ezért hosszabb kulccsal kevesebb rekord férhet egy blokkba.
+
+| | függ a kulcs méretétől? |
+| --- | --- |
+| hash-tábla (vödörkatalógus) mérete, $B\cdot p$ | **nem**, csak mutatókat tárol |
+| B*-fa magassága | igen, az elágazáson át |
+| heap-keresés, $b_r$ | igen, több blokk lehet |
+| nested loop, $b_r+n_r\cdot b_s$ | igen, több blokk lehet |
+
+- **Csapda:** a hash-tábla mérete nem ugyanaz, mint a hash-keresés költsége. A vödrök hossza már függ a rekord, tehát a kulcs méretétől is.
+
+</Card>
+
+<Card id="kereses-index-nelkul" title="Keresés index nélkül" situation="Nincs index: az állományt végig kell olvasni, vagy rendezett, és bináris kereséssel megtalálható az összes egyező rekord. Hány blokkművelet?" freq={2}>
+
+- **Miből látszik:** „semmilyen segédstruktúra”, „lineáris keresés”, „bináris keresés lehetséges”.
+- **A keresett mező szerint rendezett állomány:** $\lceil\log_2b_r\rceil+\left\lceil\frac{SC}{f_r}\right\rceil-1$. Az első tag megtalálja az első találati blokkot, a többi a találatok végigolvasása.
+- **$SC$**, vagyis hány rekord egyezik: egyenletes eloszlásnál rekordszám osztva a különböző értékek számával.
+- **Példa:** 8000 blokk, 30 rekord/blokk, egy értékhez 240 rekord tartozik: $13+8-1=20$.
+- **Lineáris keresés:** blokkok száma szorozva a blokkidővel. Teli blokkoknál ötször nagyobb, de háromszor lassabb blokkal az idő a $\frac35$-ére csökken.
+- **Csapda:** a $-1$ azért kell, mert az első találati blokkot már beolvastad.
+
+</Card>
+
+<Card id="nested-loop-sorrend" title="Nested loop: melyik legyen kívül?" situation="Két tábla rekord- és blokkszámát ismered. Mennyi a nested loop join költsége a legrosszabb esetben, és melyik tábla legyen a külső ciklusban?" freq={2}>
+
+- **Miből látszik:** „egymásba ágyazott ciklikus illesztés”, $n_r,b_r,n_s,b_s$ a válaszokban.
+- **Módszer:** a külső táblát egyszer olvasod végig, a belsőt a külső minden **rekordjához** újra: $b_{\text{külső}}+n_{\text{külső}}\cdot b_{\text{belső}}$.
+- **Sorrend:** számold ki mindkettőt, és a kisebbet válaszd.
+- **Példa:** $r$: 2000 rekord, 100 blokk. $s$: 500 rekord, 50 blokk.
+  - $r$ kívül: $100+2000\cdot50=100\,100$.
+  - $s$ kívül: $50+500\cdot100=50\,050$, ez a jobb.
+- **Ha az egyik tábla elfér a memóriában:** az legyen belül, a költség csak $b_r+b_s$.
+- **Csapda:** $b_r+b_r\cdot b_s$ a **blokkos** változat képlete. Itt a külső tábla rekordszáma szoroz.
+
+</Card>
+
+<Card id="blokkos-join" title="Blokkos nested loop: mi változik?" situation="Ugyanazt az illesztést több algoritmus is elvégezheti. Melyik olvas kevesebbet, számít-e az index, és lehet-e más az eredmény?" freq={3}>
+
+- **Miből látszik:** nested loop, block nested loop, merge vagy hash join összevetése.
+- **Módszer:** válaszd szét a három kérdést.
+  - **Eredmény:** mindig ugyanaz. Az algoritmus csak a kiszámítás módja.
+  - **Költség** (legrosszabb eset, $r$ kívül): a blokkos változat $b_r+b_r\cdot b_s$, a sima $b_r+n_r\cdot b_s$.
+  - **Index:** sem a simának, sem a blokkosnak nem számít, mert a belső ciklus végigolvassa a táblát. Az indexet az indexalapú nested loop használja.
+- **Példa:** $n_r=2000$, $b_r=100$, $b_s=50$: sima 100 100, blokkos 5100.
+- **Csapda:** a blokkos változat ugyanannyi rekordpárt hasonlít össze, csak kevesebb blokkot olvas. A költségből nem következik, hány sora lesz az eredménynek.
+
+</Card>
+
+<Card id="join-sorok-szama" title="Hány sora lesz az illesztésnek?" situation="Ismered két tábla sorainak számát, n és m. Hány sora lehet a természetes vagy a kulcs szerinti illesztésüknek?" freq={4}>
+
+- **Miből látszik:** a válaszokban $n$, $m$, $n+m$, $n\cdot m$, $\max(n,m)$ áll.
+- **Módszer:** nézd meg, melyik oszlopon illesztünk. Természetes illesztésnél ezek az azonos nevűek. Az első táblának $n$, a másodiknak $m$ sora van.
+
+| illesztési oszlop | sorok száma |
+| --- | --- |
+| nincs (se azonos név, se feltétel) | pontosan $n\cdot m$ |
+| semmit nem tudni róla | legfeljebb $n\cdot m$ |
+| a második táblában kulcs | legfeljebb $n$ |
+| az elsőben erre mutató idegen kulcs, NULL nélkül | pontosan $n$ |
+
+- **Példa:** 300 diák, 2000 dolgozat, minden dolgozatnak egy szerzője van: 2000 sor.
+- **Csapda:** az „egy diáknak átlagosan hány dolgozata van” fölösleges adat, a sorok száma a dolgozatok száma. A $\max(n,m)$ nem felső korlát.
+
+</Card>
+
+<Card id="kapcsolatok-szama" title="Legfeljebb hány kapcsolat lehet?" situation="Két egyedhalmaz méretét és a köztük lévő kapcsolat típusát ismered. Hány kapcsolat lehet köztük, és mit jelent egyetlen kapcsolat?" freq={4}>
+
+- **Miből látszik:** „hány eleme lehet?”, nyíl az ábrán, vagy több-egy és több-több a szövegben.
+- **Módszer:** olvasd le a nyilat, az a „legfeljebb egy” oldal felé mutat.
+
+| $A$ mérete $a$, $B$ mérete $b$ | legfeljebb |
+| --- | --- |
+| több-több, nincs nyíl | $a\cdot b$ |
+| több-egy, nyíl $B$ felé | $a$ |
+| egy-egy | $\min(a,b)$ |
+
+- **Legalább** 0, ha egyik oldalon sem kötelező a részvétel.
+- **Példa:** 12 autó, 30 garázs, egy autó legfeljebb egy garázsban áll: 0 és 12 között.
+- **Csapda:** egyetlen kapcsolat mindig egy-egy egyedet köt össze, több-több típusnál is. Kardinalitása a típusnak van. Két halmaz között több kapcsolattípus is lehet, ezért két egyed között is több kapcsolat.
+
+</Card>
+
+<Card id="er-hibak" title="ER-ábra: hibás vagy fölösleges elem" situation="Egy ER-diagramot vagy róla szóló állításokat kapsz. Mi nem szerepelhet rajta, mi hiányzik, és mit lehet elhagyni?" freq={5}>
+
+- **Miből látszik:** „mi nem lehet ER-diagram része?”, „milyen módosítás kell?”.
+- **Hibás:**
+  - két téglalap között közvetlen él, rombusz nélkül (az isa kivétel);
+  - rombuszhoz kötött rombusz;
+  - idegen kulcs attribútumként: az csak a táblákban jelenik meg;
+  - több-több determináló kapcsolat.
+- **Hiányzik:** gyenge egyedhalmazhoz mindig kell legalább egy determináló kapcsolat, a normálhoz kulcs.
+- **Fölösleges:** az a kétszereplős kapcsolat, amelynek a párjai egy háromszereplősből kiolvashatók. Ezeket mind töröld, a hármas marad.
+- **Csapda:** ha több fölösleges kapcsolat van, egyet törölni kevés. A gyenge egyedhalmaz nem specializáció.
+
+</Card>
+
+<Card id="er-tabla-lepesek" title="ER-ábrából táblák" situation="Egy kis ER-diagramhoz kell a legkevesebb táblát megadni. Hova kerül a kapcsolat, mi lesz a kulcs, és melyik ábra egyenértékű vele?" freq={6}>
+
+- **Miből látszik:** ellipszisek aláhúzott kulccsal, egy nyíl, esetleg kettős keretek.
+- **Módszer:**
+  1. Minden téglalapból tábla lesz.
+  2. Több-egy (a nyíl az „egy” felé mutat): az „egy” oldal kulcsa idegen kulcs a „több” oldalon. Új tábla nem kell.
+  3. Több-több: külön tábla, kulcsa a két kulcs együtt.
+  4. Gyenge egyedhalmaz: a tulajdonos kulcsa is a kulcs része.
+- **Példa:** HOTEL(<u>név</u>, város) a tulajdonos, a gyenge SZOBA attribútumai szám és ár. Ebből SZOBA(<u>név</u>, <u>szám</u>, ár).
+- **Egyenértékű ábra:** írd fel mindkettő tábláit, és azokat hasonlítsd össze. Két tulajdonosú, saját attribútum nélküli gyenge egyedhalmaz ugyanaz, mint egy több-több kapcsolat.
+- **Csapda:** a sima több-egynél az idegen kulcs nem része a kulcsnak, a gyengénél igen.
+
+</Card>
+
+<Card id="harmas-kapcsolat" title="Egy hármas vagy több kettős?" situation="Három szereplő van a szövegben. Egyetlen háromszereplős kapcsolat kell, vagy elég több kétszereplős, és elég szigorú-e az ábra?" freq={3}>
+
+- **Miből látszik:** három főnév, és hogy „ki, mit, hol” vagy „melyikhez mi tartozik”.
+- **Módszer:** írj fel egyetlen adatot, amelyet tárolni kell.
+  - **Három név kell bele egyszerre:** hármas kapcsolat. „Ezt a tárgyat ez az oktató ebben a teremben tartotta.”
+  - **Két külön mondatra bomlik:** két kettős. „Melyik oktató melyik tárgyat tarthatja” és „melyik tárgy melyik teremben van”.
+- **Elég szigorú-e?** Nyíl nélküli hármasban minden párhoz több harmadik is tartozhat. Ha a szöveg szerint kettő eldönti a harmadikat, ezt a kikötést az ábra még nem fejezi ki.
+- **Csapda:** a hármas mellé rajzolt kettős fölösleges, ha a párjai a hármasból kiolvashatók. Fordítva, három kettősből a hármas általában nem állítható vissza.
+
+</Card>
+
+<Card id="fugg-vagy-fugghet" title="Függ, vagy csak függhet?" situation="Egy tábla tartalmát vagy egy X → Y függést ismersz. Mi következik belőle biztosan, és mi nem?" freq={4}>
+
+- **Miből látszik:** „tudjuk, hogy ebben a relációban…”, „mit jelent $X\to Y$?”, „hány függés áll fenn?”.
+- **Módszer:** nézd meg, egy tábláról vagy a sémáról szól-e.
+  - **Egy tábla:** ha egyező $A$-hoz mindig egyező $B$ tartozik, $B$ csak **függhet** $A$-tól. Cáfolni tudod, bizonyítani nem.
+  - **A séma:** a függés szabály, értékek nélkül is van értelme.
+- **$X\to Y$ jelentése:** egyező $X$-hez egyező $Y$ tartozik. Visszafelé nem feltétlenül igaz, és új $X$-hez $Y$ nem számolható ki.
+- **Kikövetkeztetés:** csak akkor megy, ha ugyanaz az $X$ egy másik sorban már szerepel.
+- **Egysoros tábla:** minden függés fennáll. $n$ oszlopnál $(2^n-1)^2$, ha egyik oldal sem üres. Három oszlopra 49.
+- **Csapda:** általános függést a CREATE TABLE nem tud előírni, csak kulcsot, egyediséget, idegen kulcsot és értékfeltételt.
+
+</Card>
+
+<Card id="fugges-levezetese" title="Levezethető-e a függés?" situation="Adott néhány függés, és négy új közül kell kiválasztani, melyik következik belőlük, vagy melyik nem feltétlenül igaz." freq={2}>
+
+- **Miből látszik:** betűk és nyilak, „melyik vezethető le?”.
+- **Módszer:** minden válasznál a **bal oldal lezártját** számold: indulj a bal oldallal, és add hozzá minden olyan függés jobb oldalát, amelynek a bal oldala már megvan, amíg bővül. Akkor jó, ha a teljes jobb oldal bekerült.
+- **Példa:** AB→C, C→D, BE→A.
+  - BE→D? $(BE)^+=BEACD$: igen.
+  - BC→A? $(BC)^+=BCD$: nem.
+- **Gyors kizárás:** ami egyik függés jobb oldalán sem szerepel, az csak akkor jöhet ki, ha a bal oldalon már ott van. A példában ilyen B és E.
+- **Egyedi oszlop** mindent meghatároz, mert kulcs. Őt viszont más oszlop nem feltétlenül.
+- **Csapda:** a függés nem fordítható meg, és a jobb oldal minden betűje kell.
+
+</Card>
+
+<Card id="normalforma-becsles" title="Normálforma másodlagos nélkül" situation="Egy 1NF sémáról csak annyit tudsz, hogy van-e másodlagos attribútuma. Mi a legalacsonyabb és a legmagasabb normálforma, amelyben lehet?" freq={4}>
+
+- **Miből látszik:** „legmagasabb” vagy „legalacsonyabb normálforma”, „minden attribútum elsődleges”.
+- **Módszer:** a 2NF és a 3NF csak a másodlagos attribútumokra tilt valamit.
+
+| 1NF séma | legalább | legfeljebb |
+| --- | --- | --- |
+| nincs másodlagos attribútum | 3NF | BCNF |
+| van másodlagos attribútum | 1NF | BCNF |
+| minden kulcs egyetlen attribútum | 2NF | BCNF |
+| legfeljebb két attribútum | BCNF | BCNF |
+
+- **Példa:** R(A, B), nemtriviális függés nélkül. A kulcs AB, minden elsődleges, és a séma BCNF.
+- **Csapda:** a „minden elsődleges, tehát legfeljebb 3NF” hamis, mert BCNF is lehet. Olyan séma nincs, amelyben minden attribútum másodlagos, hiszen kulcs mindig van.
+
+</Card>
+
+<Card id="redundancia-egyedi" title="Van-e redundancia?" situation="Azt tudod, hogy minden nemtriviális függés bal oldala egyedi a séma minden relációjában. Lehet-e függés miatti redundancia?" freq={5}>
+
+- **Miből látszik:** „egyedi bal oldal”, „redundancia függés miatt”.
+- **Módszer:** függés miatt akkor ismétlődik fölöslegesen egy adat, ha **két sor bal oldala megegyezik**, mert akkor a jobb oldal is.
+  - Egyedi bal oldalnál nincs két ilyen sor, tehát **egyetlen relációban sincs** függés miatti redundancia. Ez a BCNF.
+  - Ha egy bal oldal nem egyedi (nem szuperkulcs), lehet ilyen reláció.
+- **Példa:** (rendelés, vevő, vevő címe), ahol vevő → cím. A vevő több rendelésnél is szerepelhet, a címe ilyenkor ismétlődik. Külön vevőtáblával megszűnik.
+- **Csapda:** az ismétlődő érték magában nem redundancia. BCNF-ben is lehet két vevő ugyanabban a városban. A válasz csak a **függés miatti** redundanciáról szól.
+
+</Card>
+
+<Card id="algebra-vagy-sql" title="Relációalgebra vagy csak SQL?" situation="Egy műveletről vagy egy SELECT egyik részéről kell eldönteni, van-e megfelelője a relációalgebrában, és miből épül fel." freq={6}>
+
+- **Miből látszik:** „melyik nem fejezhető ki?”, „mi a vetítés SQL-ben?”.
+
+| SQL | relációalgebra |
+| --- | --- |
+| SELECT DISTINCT | vetítés |
+| WHERE | kiválasztás |
+| FROM r, s | szorzat |
+| GROUP BY, összegzés, ORDER BY | **nincs** |
+
+- **Egyikben sincs komplementer:** csak két ismert tábla különbsége képezhető. Unió, metszet, különbség és szorzat mindkettőben van.
+- **Θ-illesztés:** szorzat, majd kiválasztás. Vetítés nincs benne, a természetes illesztésben van.
+- **Algoritmus** (nested loop, hash, merge) algebrai kifejezésben nem szerepel, csak a végrehajtási tervben.
+- **Csapda:** a sima SELECT megtarthat ismétlődő sorokat, ezért magában nem vetítés.
+
+</Card>
+
+<Card id="left-join-distinct" title="LEFT JOIN és DISTINCT" situation="Egy rövid lekérdezés eredményéről kell igaz állítást választani. Mely sorok maradnak meg, hol lehet NULL, és kell-e külön kiszűrni az ismétlődést?" freq={5}>
+
+- **Miből látszik:** LEFT JOIN két kis táblával, vagy „mi felel meg a DISTINCT-nek az algebrában?”.
+- **LEFT JOIN, három lépés:**
+  1. A bal tábla **minden** sora megmarad, ha nincs utána WHERE.
+  2. Ahol nincs pár, a jobb oldali oszlopok értéke NULL. A két illesztett oszlop ezért nem mindig egyezik.
+  3. Több pár esetén a bal sor többször jelenik meg. Ha az illesztett oszlop a jobb táblában kulcs, erre nincs mód: pontosan annyi sor lesz, mint balra.
+- **Példa:** balra 1, 2, 3, jobbra 2, 2, 4. Eredmény: 1 (NULL), 2, 2, 3 (NULL), azaz 4 sor. A 4 kimarad.
+- **DISTINCT:** SQL-ben kell, mert a SELECT megtartja az ismétlődő sorokat. Az algebrában nem, mert a reláció halmaz.
+- **Csapda:** a jobb tábla pár nélküli sorai elvesznek.
+
+</Card>
+
+<Card id="terv-resze-e" title="Végrehajtási terv: mi tartozik bele?" situation="Melyik elem nem része a végrehajtási tervnek, melyik nem hat a költségére, vagy melyik lépés nem szerepel a heurisztikus optimalizálásban?" freq={4}>
+
+- **Miből látszik:** „melyik NEM…” kérdés a tervről, a költségről vagy a katalógusról.
+
+| | igen | nem |
+| --- | --- | --- |
+| **A terv része** | műveletek sorrendje, algoritmus, index | az eredmény várható sorszáma |
+| **Hat a költségre** | külső tábla, index, pipeline | egy blokkművelet ideje |
+| **A katalógusban van** | rekordszám, blokkszám, rekordméret, $SC$ | a mezők száma |
+
+- **Heurisztika:** szelekciók le → levelek átrendezése → szorzatból illesztés → vetítések le. A **szorzatot nem süllyesztjük**, hanem kiváltjuk.
+- **$SC(A,r)$:** hány **rekord** felel meg átlagosan egy $A=\dots$ feltételnek, ha van ilyen. Nem blokk és nem arány.
+- **Csapda:** a költség a blokkműveletek **száma**, nem az ideje.
+
+</Card>
+
+<Card id="protokollok-vedelme" title="Protokollok: mitől véd, mitől nem?" situation="Szigorú kétfázisú zárolásról, fa protokollról vagy időbélyegekről szóló állítások közül kell kiválasztani az igazat vagy a hamisat." freq={7}>
+
+| | biztosan | nem |
+| --- | --- | --- |
+| Szigorú 2PL | sorosítható, nincs lavina | patt, éhezés lehet |
+| Fa protokoll | sorosítható | nem mindig kétfázisú |
+| Időbélyeg | amit átenged, sorosítható az időbélyegek sorrendjében | más sorrend is jó lehet |
+
+- **Szigorú 2PL:** commit → írás az adatbázisba → zárak elengedése. Memóriahiba ellen nem véd, a patt miatti abortot kezeli.
+- **Fa protokoll:** az első zár bárhová kerülhet, a többi csak akkor, ha a szülőn épp ő tart zárat. Elengedni bármikor lehet, újra zárolni nem.
+- **Tetszőleges ütemezésnek** nulla, egy vagy több soros ekvivalense lehet.
+- **Csapda:** kör a **várakozási** gráfban: patt, a sorosíthatóságról nem dönt. Kör a **sorosítási** gráfban: nem sorosítható.
+
+</Card>
