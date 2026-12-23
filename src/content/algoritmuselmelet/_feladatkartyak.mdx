@@ -54,6 +54,39 @@
 
 </Card>
 
+<Card id="egy-elem-elromlott" title="Rendezett tömb, egy elem megváltozott" situation="Egy növekvő tömbben egyetlen elem értéke megváltozik. Melyik rendezés hozza gyorsan helyre, és hány menet kell?" freq={1}>
+
+- **Miből látszik:** „rendezett volt, egy elemet növeltünk vagy csökkentettünk”.
+- **Módszer:** döntsd el, merre kell mennie az elemnek, és hogy az eljárás egy menetben arra viszi-e.
+
+| | megnőtt: jobbra kell | csökkent: balra kell |
+| --- | --- | --- |
+| buborék, balról jobbra | **1 menet**, $n-1$ hasonlítás | menetenként csak egy hely |
+| beszúrás a tőle balra lévő részbe | nem segít | **1 beszúrás** elég |
+
+- **Példa:** 2, 5, 8, 11, 14. Ha az 5 helyére 12 kerül, egy menet elviszi a végleges helyére. Ha a 11 helyére 3, két helyet kell balra lépnie: két menet.
+- **Teljes beszúrásos rendezés:** mindkét esetben $O(n)$, mert legfeljebb $n-1$ inverzió keletkezett.
+- **Csapda:** a korai leállású buboréknál még egy csere nélküli menet is lefut. Egyetlen szomszédcsere általában kevés. Ha a buborék jobbról balra halad, a két eset szerepet cserél.
+
+</Card>
+
+<Card id="binaris-hanyadik" title="Bináris keresés: hányadikra találja meg?" situation="Adott hosszú rendezett tömbben, ismert helyen áll a keresett elem. Hányadik összehasonlításnál derül ki?" freq={1}>
+
+- **Miből látszik:** rendezett tömb és egy keresett elem. Csak a hossz és az elem **helye** számít, az értékek nem.
+- **Módszer:** írd fel a tartományt, vedd a közepét, és tartsd meg azt a felét, ahol az elem van. Számold a közepeket.
+- **Példa:** 11 elem, a keresett a 7. helyen, lefelé kerekítve.
+
+| tartomány | közép | döntés |
+| --- | --- | --- |
+| 1–11 | 6 | jobbra |
+| 7–11 | 9 | balra |
+| 7–8 | 7 | megvan, a **3.** lépésben |
+
+- **Gyors ellenőrzés:** az első lépés 1 elemet talál meg, a második legfeljebb 2-t, a $k$-adik legfeljebb $2^{k-1}$-et.
+- **Csapda:** a $\lceil\log_2(n+1)\rceil$ a **legrosszabb** eset, egy adott elem hamarabb is meglehet. Páros hossznál számít, merre kerekítünk, és nézd meg, 0-tól vagy 1-től indul-e a számozás.
+
+</Card>
+
 <Card id="belefer-e" title="Belefér-e ennyi lépésbe?" situation="Tömbön vagy tárolt számokon kell eldönteni valamit. Melyik eljárás vagy adatszerkezet oldja meg O(n), illetve O(log n) lépésben?" freq={4}>
 
 - **Miből látszik:** a válaszok egy eljárást párosítanak egy lépésszámmal.
@@ -116,6 +149,18 @@
 
 </Card>
 
+<Card id="topologikus-e" title="Jó-e ez a topologikus sorrend?" situation="Egy irányított gráfhoz csúcssorrendeket sorolnak fel. Melyik topologikus sorrend, vagy miért nincs ilyen?" freq={1}>
+
+- **Miből látszik:** irányított gráf és négy-öt felsorolás a csúcsairól.
+- **Módszer, ellenőrzéshez:**
+  1. Az első csúcsba nem mehet be él, az utolsóból nem mehet ki. Ez több választ rögtön kizár.
+  2. A maradéknál menj végig az **éleken**: a kezdőpont előbb áll-e, mint a végpont? Egyetlen visszafelé mutató él elrontja.
+- **Módszer, készítéshez:** futtass DFS-t az összes csúcs eléréséig, és írd fel a csúcsokat a befejezési számok csökkenő sorrendjében.
+- **Példa:** élek: $a\to c$, $b\to c$, $b\to d$, $c\to e$. Az $a,b,d,c,e$ jó. Az $a,c,b,d,e$ rossz, mert a $b\to c$ él visszafelé mutat.
+- **Csapda:** több jó sorrend is lehet. A szomszédos csúcsok között nem kell élnek lennie. Ha a gráfban irányított kör van, egyik sorrend sem jó.
+
+</Card>
+
 <Card id="kruskal-x-suly" title="Kruskal ismeretlen élsúllyal" situation="Egy él súlya x, néhány súly egyforma, vagy mind különböző. Melyik él van biztosan benne a minimális feszítőfában, és hány különböző fa jöhet ki?" freq={4}>
 
 - **Miből látszik:** „ha $x<\dots$, akkor biztosan bekerül”, „bármi is $x$ értéke”.
@@ -173,8 +218,9 @@
 - **Miből látszik:** „pontosan mely gráfok ilyenek?”.
 - **Módszer:**
   1. Mondd el egyetlen magyar mondatban: mi között van biztosan él, és mi között nincs.
-  2. Próbáld ki kis gráfokon: út, háromszög, négyes kör, két külön él.
+  2. Próbáld ki: út, háromszög, négyes kör, két külön él.
   3. Ellenőrizd oda-vissza: minden ilyen gráf jó-e, és csak ezek jók-e.
+  4. „Legalább az egyik pár él”: nézd a komplementert.
 
 | ha ezt mondja | akkor |
 | --- | --- |
