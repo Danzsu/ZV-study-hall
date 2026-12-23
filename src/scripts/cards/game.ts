@@ -1,5 +1,5 @@
 // The memory card round: which card is on top, what has been answered, and what the browser remembers.
-import { cardKey, cardsIn, DEFAULT_CHOICE, knownCount, MIXED, parseProgress, pickRound, shuffle, type CardKind, type Choice, type Progress } from '../../lib/card-round'
+import { answeredCount, cardKey, cardsIn, DEFAULT_CHOICE, forgetCards, knownCount, MIXED, parseProgress, pickRound, shuffle, type CardKind, type Choice, type Progress } from '../../lib/card-round'
 import { CHECK_COLORS, CROSS_COLORS, sprite } from '../../lib/pixel-sprites'
 import { flyCoins, landOnPile, moveAnswerIcon, SPARK_COLORS, sparks, streakBanner } from './effects'
 import { createCardMenu } from './menu'
@@ -39,7 +39,8 @@ for (const template of root.querySelectorAll<HTMLTemplateElement>('template[data
 const cardsOf = (deck: string, kind: CardKind) => cardsIn([...cards.values()], deck, kind)
 function statusOf(deck: string, kind: CardKind) {
   const ids = cardsOf(deck, kind).map(card => card.id)
-  return { total: ids.length, known: knownCount(ids, loadProgress()) }
+  const progress = loadProgress()
+  return { total: ids.length, known: knownCount(ids, progress), answered: answeredCount(ids, progress) }
 }
 
 let memory: Progress = {}
@@ -48,12 +49,13 @@ function loadProgress(): Progress {
   try { memory = parseProgress(localStorage.getItem(STORAGE_KEY)) } catch { /* storage is blocked: remember within the page */ }
   return memory
 }
-function remember(id: string, entry: Progress[string] | undefined) {
-  const progress = { ...loadProgress() }
-  if (entry) progress[id] = entry
-  else delete progress[id]
+function saveProgress(progress: Progress) {
   memory = progress
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)) } catch { /* see loadProgress */ }
+}
+function remember(id: string, entry: Progress[string] | undefined) {
+  const others = forgetCards([id], loadProgress())
+  saveProgress(entry ? { ...others, [id]: entry } : others)
 }
 
 // ---------- Views ----------
@@ -347,6 +349,7 @@ const { subjectHref } = root.dataset
 const titleOf = (deck: string) => (deckGrid?.querySelector(`[data-deck="${deck}"] strong`)?.textContent ?? root.querySelector<HTMLElement>('template')!.dataset.title!)
 const menu = createCardMenu({
   statusOf,
+  onReset: (deck, kind) => saveProgress(forgetCards(cardsOf(deck, kind).map(card => card.id), loadProgress())),
   onStart(deck, chosen) {
     if (views.decks && !views.decks.hidden) leaveDecks(deck, chosen)
     else startDeck(deck, chosen)

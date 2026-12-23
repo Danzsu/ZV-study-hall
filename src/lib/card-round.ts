@@ -47,6 +47,12 @@ export function parseProgress(raw: string | null): Progress {
 }
 
 export const knownCount = (ids: string[], progress: Progress) => ids.filter(id => progress[id]?.known).length
+export const answeredCount = (ids: string[], progress: Progress) => ids.filter(id => progress[id]).length
+
+export function forgetCards(ids: string[], progress: Progress): Progress {
+  const forgotten = new Set(ids)
+  return Object.fromEntries(Object.entries(progress).filter(([id]) => !forgotten.has(id)))
+}
 
 /** Not-yet-known cards first, then unseen ones by exam frequency, then known ones, longest unseen first. */
 export function pickRound(cards: CardInfo[], progress: Progress, size: number, random: () => number = Math.random): string[] {

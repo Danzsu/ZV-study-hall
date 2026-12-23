@@ -14,29 +14,32 @@ const kinds = [
   <form method="dialog" class="frame-edge pixel-edge"><div class="frame-rim pixel-edge"><div class="frame-line pixel-edge"><div class="frame-face pixel-edge">
     <ArcadeButton class="small" id="card-menu-close" icon="cross" size={18} title="Bezárás" />
     <h2 id="card-menu-title"></h2>
-    <fieldset>
-      <legend>Mit gyakorolnál?</legend>
-      <div class="kinds">
-        {kinds.map(({ kind, title, text, icon }) => (
-          <label class:list={['kind', kind]}>
-            <input type="radio" name="kind" value={kind} checked={kind === DEFAULT_CHOICE.kind}>
-            <span class="kind-body">
-              <i class="kind-lip pixel-edge"></i>
-              <span class="kind-cap pixel-edge"><span class="kind-rim pixel-edge"><span class="kind-face pixel-edge">
-                <span class="kind-icon" set:html={icon} />
-                <span class="kind-text">
-                  <strong>{title}</strong>
-                  <span>{text}</span>
-                  <small data-status></small>
-                  <span class="kind-bar" aria-hidden="true"><i data-bar></i></span>
-                </span>
-              </span></span></span>
-              <i class="kind-check pixel-edge" set:html={sprite('check', 27, { outline: false, shade: '#dfffee' })} />
-            </span>
-          </label>
-        ))}
-      </div>
-    </fieldset>
+    <div class="kind-choice">
+      <fieldset>
+        <legend>Mit gyakorolnál?</legend>
+        <div class="kinds">
+          {kinds.map(({ kind, title, text, icon }) => (
+            <label class:list={['kind', kind]}>
+              <input type="radio" name="kind" value={kind} checked={kind === DEFAULT_CHOICE.kind}>
+              <span class="kind-body">
+                <i class="kind-lip pixel-edge"></i>
+                <span class="kind-cap pixel-edge"><span class="kind-rim pixel-edge"><span class="kind-face pixel-edge">
+                  <span class="kind-icon" set:html={icon} />
+                  <span class="kind-text">
+                    <strong>{title}</strong>
+                    <span>{text}</span>
+                    <small data-status></small>
+                    <span class="kind-bar" aria-hidden="true"><i data-bar></i></span>
+                  </span>
+                </span></span></span>
+                <i class="kind-check pixel-edge" set:html={sprite('check', 27, { outline: false, shade: '#dfffee' })} />
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <button type="button" class="reset-link" id="card-menu-reset"><Fragment set:html={sprite('undo', 18, { color: 'currentColor', outline: false })} />Haladás törlése</button>
+    </div>
     <div class="menu-foot">
       <fieldset>
         <legend>Hány kártya legyen?</legend>
@@ -50,6 +53,11 @@ const kinds = [
         </div>
       </fieldset>
       <ArcadeButton class="gold" id="card-menu-start" type="submit" value="start" label="Kezdés" />
+    </div>
+    <div class="reset-question" role="group" aria-labelledby="card-reset-title" aria-describedby="card-reset-text" hidden>
+      <p><strong id="card-reset-title">Törlöd a haladást?</strong><span id="card-reset-text"></span></p>
+      <ArcadeButton id="card-reset-no" label="Mégse" />
+      <ArcadeButton class="red" id="card-reset-yes" label="Törlöm" />
     </div>
   </div></div></div></form>
 </dialog>

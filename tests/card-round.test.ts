@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { cardKey, cardsIn, DEFAULT_CHOICE, knownCount, parseChoice, parseProgress, pickRound, ROUND_SIZES, type Progress } from '../src/lib/card-round.ts'
+import { answeredCount, cardKey, cardsIn, DEFAULT_CHOICE, forgetCards, knownCount, parseChoice, parseProgress, pickRound, ROUND_SIZES, type Progress } from '../src/lib/card-round.ts'
 
 const deck = (count: number, freq: (i: number) => number = () => 5) =>
   Array.from({ length: count }, (_, i) => ({ id: `c${i}`, freq: freq(i) }))
@@ -44,6 +44,15 @@ test('damaged saves are ignored entry by entry', () => {
 
 test('cards that no longer exist do not count as known', () => {
   assert.equal(knownCount(['c0', 'c1'], { c0: { known: true, at: 1 }, c1: { known: false, at: 1 }, gone: { known: true, at: 1 } }), 1)
+})
+
+test('a reset forgets both known and not-yet-known answers, but only those of the given cards', () => {
+  const kept = { 'b/x': { known: true, at: 3 }, 'a/method/x': { known: false, at: 4 } }
+  const progress: Progress = { 'a/x': { known: true, at: 1 }, 'a/y': { known: false, at: 2 }, ...kept }
+  const ids = ['a/x', 'a/y', 'a/never-seen']
+  assert.equal(answeredCount(ids, progress), 2)
+  assert.deepEqual(forgetCards(ids, progress), kept)
+  assert.equal(answeredCount(ids, forgetCards(ids, progress)), 0)
 })
 
 test('theory and task cards never share a round, not even in the mixed deck', () => {
