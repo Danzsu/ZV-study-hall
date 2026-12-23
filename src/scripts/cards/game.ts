@@ -1,16 +1,16 @@
 // The memory card round: which card is on top, what has been answered, and what the browser remembers.
-import { knownCount, parseProgress, pickRound, ROUND_SIZE, type Progress } from '../../lib/card-round'
+import { cardKey, cardsIn, DEFAULT_CHOICE, knownCount, MIXED, parseProgress, pickRound, shuffle, type CardKind, type Choice, type Progress } from '../../lib/card-round'
 import { CHECK_COLORS, CROSS_COLORS, sprite } from '../../lib/pixel-sprites'
 import { flyCoins, landOnPile, moveAnswerIcon, SPARK_COLORS, sparks, streakBanner } from './effects'
+import { createCardMenu } from './menu'
 import { createCardMotion, enter, reducedMotion, type Side } from './motion'
 
-type Card = { id: string; freq: number; deck: HTMLTemplateElement; source: Element }
+type Card = { id: string; freq: number; deck: string; kind: CardKind; template: HTMLTemplateElement; source: Element }
 type RoundState = { queue: string[]; answers: Record<string, Side>; streak: number; bestStreak: number; coins: number }
 type Answered = { before: RoundState; id: string; side: Side; savedBefore?: Progress[string] }
 
 const STORAGE_KEY = 'zv-cards'
 const VISIBLE_CARDS = 3
-const MIXED = 'mixed'
 const PILE_SIZE = 7
 
 const byId = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T
@@ -28,13 +28,19 @@ const pileOf = (side: Side) => sides[side].querySelector<HTMLElement>('.pile')!
 
 // ---------- Cards and saved progress ----------
 const cards = new Map<string, Card>()
-for (const deck of root.querySelectorAll<HTMLTemplateElement>('template[data-deck]')) {
-  for (const source of deck.content.querySelectorAll<HTMLElement>('[data-card]')) {
-    const id = `${deck.dataset.deck}/${source.dataset.card}`
-    cards.set(id, { id, freq: Number(source.dataset.freq), deck, source })
+for (const template of root.querySelectorAll<HTMLTemplateElement>('template[data-deck]')) {
+  const deck = template.dataset.deck!
+  const kind = template.dataset.kind as CardKind
+  for (const source of template.content.querySelectorAll<HTMLElement>('[data-card]')) {
+    const id = cardKey(deck, kind, source.dataset.card!)
+    cards.set(id, { id, freq: Number(source.dataset.freq), deck, kind, template, source })
   }
 }
-const cardsOf = (deck: string) => [...cards.values()].filter(card => deck === MIXED || card.deck.dataset.deck === deck)
+const cardsOf = (deck: string, kind: CardKind) => cardsIn([...cards.values()], deck, kind)
+function statusOf(deck: string, kind: CardKind) {
+  const ids = cardsOf(deck, kind).map(card => card.id)
+  return { total: ids.length, known: knownCount(ids, loadProgress()) }
+}
 
 let memory: Progress = {}
 /** Read afresh each time, so that two open tabs do not overwrite each other's answers. */
@@ -57,22 +63,14 @@ function show(view: keyof typeof views) {
 }
 const isPlaying = () => !views.round.hidden
 
-function showDeckCounts() {
-  const progress = loadProgress()
-  for (const button of deckGrid?.querySelectorAll<HTMLElement>('.deck') ?? []) {
-    const ids = cardsOf(button.dataset.deck!).map(card => card.id)
-    const known = knownCount(ids, progress)
-    button.querySelector('[data-deck-count]')!.textContent = known ? `${ids.length} kártyából ${known} megy` : `${ids.length} kártya`
-  }
-}
 function showDecks() {
   clearTable()
-  showDeckCounts()
   show('decks')
 }
 
 // ---------- State of the round ----------
 let deckName = MIXED
+let choice: Choice = DEFAULT_CHOICE
 let roundIds: string[] = []
 let state: RoundState = { queue: [], answers: {}, streak: 0, bestStreak: 0, coins: 0 }
 let history: Answered[] = []
@@ -107,18 +105,19 @@ function startRound(ids: string[], from?: DOMRect) {
     { element: sides.known, offset: '18px 0' }, { element: root.querySelector('.flip-bar')!, offset: '0 14px' },
   ], { delay: 140 })
 }
-const startDeck = (deck: string, from?: DOMRect) => {
+function startDeck(deck: string, chosen: Choice, from?: DOMRect) {
   deckName = deck
-  startRound(pickRound(cardsOf(deck), loadProgress()), from)
+  choice = chosen
+  startRound(pickRound(cardsOf(deck, chosen.kind), loadProgress(), chosen.size), from)
 }
 
 // ---------- Drawing ----------
 function createCard(id: string): HTMLElement {
-  const { deck, source } = cards.get(id)!
+  const { deck, kind, template, source } = cards.get(id)!
   const element = document.importNode(source, true) as HTMLElement
-  element.dataset.deck = deck.dataset.deck
-  element.querySelector('.card-subject')!.textContent = deck.dataset.title!
-  element.querySelector('.card-art')!.setAttribute('style', deck.dataset.art!)
+  element.dataset.deck = deck
+  element.querySelector('.card-subject')!.textContent = template.dataset.title! + (kind === 'method' ? ' – feladatmegoldás' : '')
+  element.querySelector('.card-art')!.setAttribute('style', template.dataset.art!)
   return element
 }
 
@@ -287,8 +286,8 @@ function finish() {
   byId('result-score').innerHTML = score(sprite('check', 48, CHECK_COLORS), known, 'megy')
     + (missed.length ? score(sprite('cross', 42, CROSS_COLORS), missed.length, 'még nem') : '')
     + score(sprite('coin', 42), state.coins, 'érme')
-  const deckIds = cardsOf(deckName).map(card => card.id)
-  byId('result-text').textContent = `A pakli ${deckIds.length} kártyájából ${knownCount(deckIds, loadProgress())} megy.`
+  const status = statusOf(deckName, choice.kind)
+  byId('result-text').textContent = `A pakli ${status.total} ${choice.kind === 'theory' ? 'elméleti kártyájából' : 'feladatkártyájából'} ${status.known} megy.`
     + (state.bestStreak > 1 ? ` Leghosszabb sorozatod: ${state.bestStreak}.` : '')
 
   const retry = byId('result-retry')
@@ -296,8 +295,8 @@ function finish() {
   retry.hidden = !missed.length
   retry.querySelector('[data-label]')!.textContent = `Még egyszer: ${missed.length} kártya`
   next.classList.toggle('gold', !missed.length)
-  next.querySelector('[data-label]')!.textContent = `Következő kör: ${Math.min(ROUND_SIZE, deckIds.length)} kártya`
-  retry.onclick = () => startRound(pickRound(missed.map(id => cards.get(id)!), loadProgress()))
+  next.querySelector('[data-label]')!.textContent = `Következő kör: ${Math.min(choice.size, status.total)} kártya`
+  retry.onclick = () => startRound(shuffle(missed))
   show('result')
   // Enter starts the next round at once; the focus ring only appears when moving on with the keyboard.
   const proceed = missed.length ? retry : next
@@ -313,7 +312,8 @@ function finish() {
 // ---------- Input ----------
 flipButton.addEventListener('click', () => motion.turn())
 undoButton.addEventListener('click', undo)
-byId('result-next').addEventListener('click', () => startDeck(deckName))
+byId('result-next').addEventListener('click', () => startDeck(deckName, choice))
+byId('result-menu').addEventListener('click', () => openMenu(deckName))
 for (const side of ['known', 'unknown'] as const) answerButtons[side].addEventListener('click', () => answer(side))
 // A clicked button must not keep the focus, or space would press it again instead of turning the card.
 views.round.addEventListener('mousedown', event => { if ((event.target as Element).closest('button')) event.preventDefault() })
@@ -342,26 +342,42 @@ const refit = () => { if (isPlaying()) onTable.forEach(fitText) }
 addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = window.setTimeout(refit, 120) })
 document.fonts.addEventListener('loadingdone', refit) // the fonts of the formulas arrive late
 
-// ---------- Choosing a deck ----------
+// ---------- Choosing a deck, then the cards ----------
+const { subjectHref } = root.dataset
+const titleOf = (deck: string) => (deckGrid?.querySelector(`[data-deck="${deck}"] strong`)?.textContent ?? root.querySelector<HTMLElement>('template')!.dataset.title!)
+const menu = createCardMenu({
+  statusOf,
+  onStart(deck, chosen) {
+    if (views.decks && !views.decks.hidden) leaveDecks(deck, chosen)
+    else startDeck(deck, chosen)
+  },
+  // Without a deck chooser there is nothing behind the menu until the first round.
+  onCancel() { if (subjectHref && views.round.hidden && views.result.hidden) location.href = subjectHref },
+})
+const openMenu = (deck: string) => menu.open({ slug: deck, title: titleOf(deck) })
+
+function leaveDecks(deck: string, chosen: Choice) {
+  const button = deckGrid!.querySelector<HTMLElement>(`[data-deck="${deck}"]`)!
+  button.classList.add('chosen')
+  deckGrid!.classList.add('leaving')
+  setTimeout(() => {
+    const from = button.getBoundingClientRect()
+    button.classList.remove('chosen')
+    deckGrid!.classList.remove('leaving')
+    window.history.pushState(null, '')
+    startDeck(deck, chosen, from)
+  }, reducedMotion() ? 0 : 170)
+}
+
 if (deckGrid) {
   // A round is a step in the browser history, so Back returns to the decks instead of leaving the page.
   addEventListener('popstate', showDecks)
-  addEventListener('pageshow', showDeckCounts)
   for (const link of root.querySelectorAll('.decks-link')) {
     link.addEventListener('click', event => { event.preventDefault(); window.history.back() })
   }
   deckGrid.addEventListener('click', event => {
     const chosen = (event.target as Element).closest<HTMLElement>('.deck')
-    if (!chosen || deckGrid.classList.contains('leaving')) return
-    chosen.classList.add('chosen')
-    deckGrid.classList.add('leaving')
-    setTimeout(() => {
-      const from = chosen.getBoundingClientRect()
-      chosen.classList.remove('chosen')
-      deckGrid.classList.remove('leaving')
-      window.history.pushState(null, '')
-      startDeck(chosen.dataset.deck!, from)
-    }, reducedMotion() ? 0 : 170)
+    if (chosen && !deckGrid.classList.contains('leaving')) openMenu(chosen.dataset.deck!)
   })
   // The deck under the mouse leans towards it.
   const leanDeck = (deck: HTMLElement, x: number, y: number) => {
@@ -378,4 +394,9 @@ if (deckGrid) {
     const deck = (event.target as Element).closest<HTMLElement>('.deck')
     if (deck && !deck.contains(event.relatedTarget as Node)) leanDeck(deck, 0, 0)
   })
-} else startDeck(root.querySelector('template')!.dataset.deck!)
+} else {
+  const deck = root.querySelector('template')!.dataset.deck!
+  openMenu(deck)
+  // Coming back from the subject's page to a page kept in memory, where the menu was closed.
+  addEventListener('pageshow', event => { if (event.persisted && views.round.hidden && views.result.hidden) openMenu(deck) })
+}

@@ -1,0 +1,55 @@
+---
+import '../styles/card-menu.css'
+import ArcadeButton from './ArcadeButton.astro'
+import { DEFAULT_CHOICE, ROUND_SIZES } from '../lib/card-round'
+import { sprite } from '../lib/pixel-sprites'
+
+// The menu between a deck and its round: which kind of card, and how many. scripts/cards/menu.ts fills it in.
+const kinds = [
+  { kind: 'theory', title: 'Elmélet', text: 'Fogalmak, képletek és szabályok átismétlése', icon: sprite('book', 75) },
+  { kind: 'method', title: 'Feladatmegoldás', text: 'Miről ismered fel a típust, és hogyan oldod meg', icon: sprite('bulb', 65) },
+]
+---
+<dialog class="card-menu" id="card-menu" aria-labelledby="card-menu-title">
+  <form method="dialog" class="frame-edge pixel-edge"><div class="frame-rim pixel-edge"><div class="frame-line pixel-edge"><div class="frame-face pixel-edge">
+    <ArcadeButton class="small" id="card-menu-close" icon="cross" size={18} title="Bezárás" />
+    <h2 id="card-menu-title"></h2>
+    <fieldset>
+      <legend>Mit gyakorolnál?</legend>
+      <div class="kinds">
+        {kinds.map(({ kind, title, text, icon }) => (
+          <label class:list={['kind', kind]}>
+            <input type="radio" name="kind" value={kind} checked={kind === DEFAULT_CHOICE.kind}>
+            <span class="kind-body">
+              <i class="kind-lip pixel-edge"></i>
+              <span class="kind-cap pixel-edge"><span class="kind-rim pixel-edge"><span class="kind-face pixel-edge">
+                <span class="kind-icon" set:html={icon} />
+                <span class="kind-text">
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                  <small data-status></small>
+                  <span class="kind-bar" aria-hidden="true"><i data-bar></i></span>
+                </span>
+              </span></span></span>
+              <i class="kind-check pixel-edge" set:html={sprite('check', 27, { outline: false, shade: '#dfffee' })} />
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="menu-foot">
+      <fieldset>
+        <legend>Hány kártya legyen?</legend>
+        <div class="sizes">
+          {ROUND_SIZES.map(size => (
+            <label>
+              <input type="radio" name="size" value={size} checked={size === DEFAULT_CHOICE.size}>
+              <span class="arcade-btn"><i class="lip"></i><span class="cap"><span>{size}</span></span></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <ArcadeButton class="gold" id="card-menu-start" type="submit" value="start" label="Kezdés" />
+    </div>
+  </div></div></div></form>
+</dialog>

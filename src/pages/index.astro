@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import ArcadeButton from '../components/ArcadeButton.astro'
 import Icon from '../components/Icon.astro'
 import { SUBJECTS, hubArt, subjectArt, withBase } from '../lib/site'
 
@@ -13,6 +14,7 @@ const preview = 3
           <p class="eyebrow">Mérnökinformatikus BSc</p>
           <h1>BME VIK záróvizsga felkészítő</h1>
           <p>Négy tárgy, témakörönként végiggörgethető jegyzetek, interaktív példák és részletes fogalomtár.</p>
+          <ArcadeButton class="gold cards-link" icon="decks" size={27} href={withBase('memokartyak/')} label="Memókártyák" />
         </div>
 
         <div class="subjects">

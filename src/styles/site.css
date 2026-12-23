@@ -446,6 +446,7 @@ table.data thead th { background: var(--wash); font-weight: 650; }
 }
 .landing-title h1 { font: clamp(2rem, 4.2vw, 3.3rem)/1.02 var(--display); margin: 0 0 .5rem; }
 .landing-title p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+.landing-title .cards-link { width: fit-content; height: 60px; margin-top: 1rem; }
 .subjects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
 .subject-card {
   display: flex; flex-direction: column; text-decoration: none; color: var(--text);

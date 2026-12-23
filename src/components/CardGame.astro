@@ -1,23 +1,29 @@
 ---
 import '../styles/cards.css'
 import ArcadeButton from './ArcadeButton.astro'
+import CardMenu from './CardMenu.astro'
 import { mdxComponents } from './mdx'
-import { CARD_FILE } from '../lib/card-file.mjs'
+import { CARD_FILES } from '../lib/card-file.mjs'
+import { MIXED, type CardKind } from '../lib/card-round'
 import { cardIdsOf, noteModule } from '../lib/content'
 import { landscape } from '../lib/pixel-landscape'
 import { sprite } from '../lib/pixel-sprites'
 import { hubArt, subjectArt, withBase, type Subject } from '../lib/site'
 
-/** With `chooser` the page starts with picking a deck, otherwise with the first card of the only deck. */
+/** With `chooser` the page starts with picking a deck, otherwise with the menu of the only deck. */
 interface Props { subjects: Subject[]; chooser?: boolean }
 const { subjects, chooser = false } = Astro.props
 
 const decks = subjects.map(subject => ({
-  slug: subject.slug, title: subject.title, art: subjectArt(subject), count: cardIdsOf(subject.slug).length,
-  Cards: noteModule(subject.slug, CARD_FILE)!.default,
+  slug: subject.slug, title: subject.title, art: subjectArt(subject),
+  theory: cardIdsOf(subject.slug, 'theory').length, method: cardIdsOf(subject.slug, 'method').length,
 }))
-const mixed = { slug: 'mixed', title: 'Kevert pakli', art: hubArt, count: decks.reduce((sum, deck) => sum + deck.count, 0) }
+const total = (kind: CardKind) => decks.reduce((sum, deck) => sum + deck[kind], 0)
+const mixed = { slug: MIXED, title: 'Kevert pakli', art: hubArt, theory: total('theory'), method: total('method') }
 const choices = decks.length > 1 ? [mixed, ...decks] : decks
+
+const piles = decks.flatMap(deck => (['theory', 'method'] as const).filter(kind => deck[kind])
+  .map(kind => ({ ...deck, kind, Cards: noteModule(deck.slug, CARD_FILES[kind])!.default })))
 
 const stars = Array.from({ length: 22 }, (_, i) => ({
   size: 9 + (i % 3) * 5,
@@ -28,9 +34,9 @@ const clouds = ([['cloudlet', 'far', 14, 230, 60], ['cloudlet', 'far', 30, 260, 
   .map(([shape, depth, top, duration, elapsed]) => ({ shape, depth, style: `top:${top}%;animation-duration:${duration}s;animation-delay:-${elapsed}s` }))
 const flat = { outline: false, color: 'currentColor' }
 ---
-<main class="cards" id="cards">
+<main class="cards" id="cards" data-subject-href={chooser ? undefined : withBase(`${decks[0].slug}/`)}>
   <div class="sky" aria-hidden="true">
-    {stars.map(star => <span class="sky-star" style={star.style} set:html={sprite('star', star.size, flat)} />)}
+    <div class="sky-stars">{stars.map(star => <span class="sky-star" style={star.style} set:html={sprite('star', star.size, flat)} />)}</div>
     <span class="sky-orb" set:html={sprite('disc', 84, flat)} />
     {clouds.map(cloud => <span class:list={['sky-cloud', cloud.shape, cloud.depth]} style={cloud.style} set:html={sprite(cloud.shape, 0, { ...flat, shade: 'var(--cloud-shade)' })} />)}
     <Fragment set:html={landscape()} />
@@ -39,14 +45,14 @@ const flat = { outline: false, color: 'currentColor' }
   {chooser && (
     <section id="card-decks">
       <h1>Melyik pakli jöjjön?</h1>
-      <p>Egy kör legfeljebb 18 kártya. Először azok jönnek, amelyek még nem mentek.</p>
+      <p>Mindig azok a kártyák jönnek először, amelyek még nem mentek.</p>
       <div class="deck-grid" id="deck-grid">
         {choices.map(deck => (
           <button class="deck" type="button" data-deck={deck.slug}>
             <span class="deck-under pixel-edge"></span><span class="deck-under pixel-edge"></span>
             <span class="deck-top"><span class="frame-edge pixel-edge"><span class="frame-rim pixel-edge"><span class="frame-line pixel-edge"><span class="frame-face pixel-edge">
               <span class="card-art art-bg" style={deck.art}></span>
-              <span class="caption"><strong>{deck.title}</strong><small data-deck-count>{deck.count} kártya</small></span>
+              <span class="caption"><strong>{deck.title}</strong><small>{deck.theory} elmélet{deck.method > 0 && `, ${deck.method} feladat`}</small></span>
             </span></span></span></span></span>
           </button>
         ))}
@@ -54,7 +60,7 @@ const flat = { outline: false, color: 'currentColor' }
     </section>
   )}
 
-  <section id="card-round" hidden={chooser}>
+  <section id="card-round" hidden>
     {!chooser && <h1 class="visually-hidden">Memókártyák – {decks[0].title}</h1>}
     <div class="hud">
       <ArcadeButton class="small decks-link" icon="decks" size={18} href={withBase('memokartyak/')} title="Másik pakli" />
@@ -82,12 +88,15 @@ const flat = { outline: false, color: 'currentColor' }
     <div class="result-actions">
       <ArcadeButton class="gold" id="result-retry" label="Még egy kör" />
       <ArcadeButton id="result-next" label="Következő kör" />
+      <ArcadeButton id="result-menu" label="Más beállítás" />
       <ArcadeButton class="decks-link" href={withBase('memokartyak/')} label="Másik pakli" />
     </div>
   </section>
 
-  {decks.map(({ slug, title, art, Cards }) => (
-    <template data-deck={slug} data-title={title} data-art={art}><Cards components={mdxComponents} /></template>
+  <CardMenu />
+
+  {piles.map(({ slug, kind, title, art, Cards }) => (
+    <template data-deck={slug} data-kind={kind} data-title={title} data-art={art}><Cards components={mdxComponents} /></template>
   ))}
 </main>
 <script>import '../scripts/cards/game'</script>

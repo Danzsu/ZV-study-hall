@@ -1,0 +1,317 @@
+<Card id="hianyzo-kulcs" title="Keresési út hiányzó számmal" situation="Látod, milyen kulcsokon ment át a keresés egy keresőfában, de az egyik szám ismeretlen vagy hibás. Mi állhat a helyén?" freq={4}>
+
+- **Miből látszik:** kulcsok sorozata, benne egy $x$, vagy „melyik cserével lesz belőle keresési út?”.
+- **Módszer:** vezess egy $(a,b)$ intervallumot. Jobbra lépve $a$, balra lépve $b$ lesz az aktuális kulcs. Az $x$ előtti utolsó lépés irányát az $x$ utáni kulcsok mutatják. Az $x$-re két feltétel van: essen az intervallumba, és az utána jövő kulcsok mind ugyanazon az oldalán legyenek.
+- **Példa:** 6, 19, $x$, 15, 11. Az $x$ 6 és 19 közötti, a 15 és a 11 pedig egy oldalon van: $6<x<11$ vagy $15<x<19$.
+- **Két keresés közös része:** az a kulcs az utolsó közös, amelynél a két keresett szám szétválik, vagy az egyik megvan. A gyökér mindig közös.
+- **Csapda:** gyakran két külön tartomány is jó. A példában csak a 11 és 15 közötti rész esik ki.
+
+</Card>
+
+<Card id="fa-sorrendbol" title="Keresőfa sorrendből vagy bejárásból" situation="Egy keresőfa beszúrási sorrendjét vagy egyik bejárását ismered. Melyik állítás igaz biztosan a fára?" freq={5}>
+
+- **Miből látszik:** „mi igaz biztosan?”, „melyik sorrend adja ezt a fát?”, pre- vagy posztorder lista.
+- **Módszer, beszúrásnál:** törlés nélkül az első elem a gyökér, az utolsó levél. Minden szülő a gyereke előtt jön, a külön ágak egymás közti sorrendje mindegy.
+- **Módszer, bejárásnál:** preorderben az első, posztorderben az utolsó elem a gyökér. A többi egy kisebb és egy nagyobb blokkra esik szét, ezeken ismételd.
+- **Példa:** preorder 7, 5, 2, 12, 9, 10. Gyökér a 7, balra 5 és 2, jobbra 12, 9 és 10. A 10 levél, a 9 jobb gyereke.
+- **Csapda:** ismeretlen sorrendnél a magasság és a középső elem helye nem biztos, a fa lánc is lehet. Az utolsó elem levél, de nem feltétlenül a legmélyebb.
+
+</Card>
+
+<Card id="hash-visszafejtes" title="Hash-tábla visszafejtése" situation="Egy kitöltött, nyílt címzésű hash-táblát látsz. Melyik kulcs kerülhetett be elsőként vagy utoljára, és hol áll meg egy keresés?" freq={2}>
+
+- **Miből látszik:** kész tábla, $h(K)=K\bmod m$, lineáris próba, és a sorrendre kérdeznek.
+- **Módszer:**
+  1. Írd minden kulcs mellé a $h(K)$ értékét, és hogy mely cellákon lépett át.
+  2. **Első** csak olyan lehetett, amelyik a saját helyén áll.
+  3. **Utolsó** csak olyan, amelynek a celláján más kulcs nem lépett át.
+  4. **Keresés:** törlési jelen továbbmegy, üres cellán megáll. Új kulcs az első törölt vagy üres cellába kerül.
+- **Példa:** $m=5$, növekvő próba, a 2., 3., 4. cellában 12, 7, 4. A 7 átlépett a 12-n. Első a 12 vagy a 4, utolsó a 7 vagy a 4 lehetett.
+- **Csapda:** nézd meg a próba irányát. Az „első” és az „utolsó” szabálya csak akkor igaz, ha nem volt törlés.
+
+</Card>
+
+<Card id="osszefesules-szamolas" title="Összefésülés: számold meg" situation="Egy konkrét tömböt összefésüléses rendezéssel rendezel. Hány összehasonlítás történik összesen?" freq={4}>
+
+- **Miből látszik:** 8 vagy 16 elemű tömb, vagy két rendezett lista hossza és a „legfeljebb hány”.
+- **Módszer:** haladj alulról, szintenként: párok, négyesek, nyolcasok. Minden összehasonlítás egy elemet tesz ki. Addig számolj, amíg az egyik lista utolsó eleme is kikerül. A maradék másolása ingyen van.
+- **Gyors eset:** ha az egyik fél minden eleme kisebb a másikénál, ott annak a félnek a hossza a válasz, amelyikben a kisebb számok vannak. Teljesen rendezett tömbnél, $n=2^k$ elemre összesen $\frac n2\log_2 n$.
+- **Példa:** 3, 1, 2, 4. A párok 1 + 1. Az (1, 3) és a (2, 4) összefésülése 3. Összesen 5.
+- **Csapda:** rendezett bemeneten sem 0, és nem is $n-1$ az eredmény. Két lista összefésülése legfeljebb $k+\ell-1$, nem $k\cdot\ell$.
+
+</Card>
+
+<Card id="radix-menetek" title="Radix: menetek, ládák, sorrend" situation="Azonos hosszú szavakat radixrendezéssel rendezel. Hány menet és hány láda kell, és két szó sorrendje mikor cserélődik meg?" freq={2}>
+
+- **Miből látszik:** rögzített ábécé, azonos hosszú kulcsok, „melyik fázisban előzi meg?”.
+- **Módszer:** a menetek száma a kulcs hossza, a ládák száma minden menetben az ábécé mérete.
+- **Két szó viszonya** $t$ menet után: az utolsó $t$ karakterük dönt. Ha azok egyformák, a kiinduló sorrendjük marad.
+- **Példa:** bac, abc.
+  1. menet: c és c egyforma, marad.
+  2. menet: „ac” és „bc”, a bac marad elöl.
+  3. menet: a teljes szó dönt, az abc kerül előre.
+- **Csapda:** hátulról halad, nem elölről. A rendezendő szavak száma nem számít bele a menetekbe, és a két szám (menet, láda) könnyen felcserélhető.
+
+</Card>
+
+<Card id="belefer-e" title="Belefér-e ennyi lépésbe?" situation="Tömbön vagy tárolt számokon kell eldönteni valamit. Melyik eljárás vagy adatszerkezet oldja meg O(n), illetve O(log n) lépésben?" freq={4}>
+
+- **Miből látszik:** a válaszok egy eljárást párosítanak egy lépésszámmal.
+- **Módszer:** a legegyszerűbb eszközt keresd, és külön ellenőrizd a hozzá írt lépésszámot.
+  - Legnagyobb eltérés: minimum és maximum, $O(n)$.
+  - $x$ és egy belőle számolt érték is benne van-e: két keresés. Rendezve $O(\log n)$, rendezetlenül $O(n)$.
+  - Garantált $O(\log n)$ keresés: rendezett tömb vagy 2–3 fa. Láncolt listában rendezve is $O(n)$.
+  - Rendezett tömbben megnőtt egy elem: a buborékrendezés egy menete helyreteszi, $O(n)$.
+- **Csapda:** a sima keresőfa és a hash legrosszabb esetben $n$ lépés. Összehasonlító rendezés általában nem fér $O(n)$-be, a ládarendezés is csak kis értékkészletnél. Ami $O(\log n)$, az $O(n)$ is.
+
+</Card>
+
+<Card id="fuggvenyek" title="Függvények nagyságrendje" situation="Két-három hosszú képletet kapsz sok taggal és nagy szorzókkal. Melyik melyiknek az O-ja?" freq={5}>
+
+- **Miből látszik:** ijesztő konstansok, és $f\in O(g)$ alakú válaszok.
+- **Módszer:**
+  1. Összegből csak a leggyorsabban növő tag marad, a szorzója nélkül. Szorzatnál a tényezőkkel külön csináld meg.
+  2. Tedd sorba: $\log n\ll\sqrt n\ll n\ll n\log n$ $\ll n^2\ll n^2\log n\ll n^3$ $\ll 2^n\ll n!\ll n^n$.
+  3. $f\in O(g)$, ha $f$ nem nő gyorsabban $g$-nél.
+- **Példa:** $(n+\sqrt n)(\sqrt n+7)+n\log n$. A szorzat $n^{1{,}5}$, ez a nagyobb. Tehát $O(n^2)$, de nem $O(n\log n)$.
+- **Csapda:** a kitevőben a szorzó is számít: $2^{3n}=8^n$ nem $O(2^n)$. Abból, hogy $f$ és $g$ is $O(n^4)$, nem következik $f\in O(g)$. Az indoklást is ellenőrizd.
+
+</Card>
+
+<Card id="mit-allit-az-o" title="Mit állít az O, és mit nem?" situation="Csak annyit tudsz egy algoritmusról, hogy a lépésszáma O(n²), vagy egy rövid kódból kell megmondanod. Mi következik belőle?" freq={3}>
+
+- **Miből látszik:** „mi igaz biztosan?”, vagy pszeudokód és $O$-s válaszok.
+- **Módszer:** az $O$ csak felső korlát. Elég nagy $n$-re legfeljebb $c\cdot n^2$ lépés, de lehet sokkal kevesebb is.
+- **Két algoritmus:** egy $O(n^2)$-es és egy $O(n^3)$-ös közül nem tudni, melyik a gyorsabb, sem kicsi, sem nagy bemeneten.
+- **Biztosan hamis:** „minden $n$-re van bemenet, amelyen legalább $2^n$ lépést tesz”. Nagy $n$-re $c\cdot n^2<2^n$.
+- **Kódnál:** egymás utáni ciklusok összeadódnak, az egymásba ágyazottaknál a belső futásait add össze. A legrosszabb eset számít.
+- **Csapda:** ha a kód lineáris, akkor $O(n)$ és $O(n^2)$ is igaz. Pontos nagyságrendet a $\Theta$ ad.
+
+</Card>
+
+<Card id="bfs-tovabbi-elek" title="BFS-fa: milyen él lehet még?" situation="Ismered egy irányítatlan gráf BFS-fáját és a csúcsok elérési sorrendjét. Milyen további éle lehet a gráfnak, és összesen legfeljebb hány?" freq={3}>
+
+- **Miből látszik:** faélek felsorolva a bekerülés sorrendjében, „lehet-e él köztük?”.
+- **Módszer:**
+  1. Rajzold a csúcsokat rétegekbe, elérési sorrendben.
+  2. Rétegen belül bármely két csúcs között lehet él.
+  3. Szomszédos rétegben $v$-be csak a szülője **után** sorra kerülő felső csúcsból mehet. Korábbiból nem, mert az vette volna fel.
+  4. Két réteget átugró él nincs.
+- **Példa:** faélek AB, AC, BD, CE. Lehet még BC, DE és CD. A BE nem, mert B előbb jött, mint C. Legfeljebb 4 + 3 = 7 él.
+- **Csapda:** a fán kívüli él mindig csak „lehetséges”, sosem „biztos”. Ha a fa minden csúcsot tartalmaz, a gráf biztosan összefüggő.
+
+</Card>
+
+<Card id="dfs-elek" title="DFS: milyen él lehet köztük?" situation="Ismered a DFS-fát, vagy a mélységi (elérési) és a befejezési számokat. Milyen él futhat két csúcs között?" freq={3}>
+
+- **Miből látszik:** két számsor vagy faélek, a válaszokban faél, előreél, visszaél, keresztél.
+- **Irányított $x\to y$ élnél** nézd meg, hol tart $y$:
+  - $y$ később indult, előbb fejeződött be: faél vagy előreél;
+  - $y$ előbb indult, később fejeződött be: visszaél;
+  - $y$ előbb indult és előbb be is fejeződött: keresztél;
+  - $y$ később indult és később fejeződött be: ilyen él **nem lehet**.
+- **Irányítatlan gráfnál** él csak ős és leszármazott között futhat. Betűrendes bejárásnál a $w$ ős és $u$ között csak akkor, ha a $w$-ből $u$ felé vezető ág első csúcsa megelőzi $u$-t.
+- **Lehetséges fokszám:** a faélek, plusz a még megengedett ősök és leszármazottak.
+- **Csapda:** a mélységi szám magában kevés.
+
+</Card>
+
+<Card id="kruskal-x-suly" title="Kruskal ismeretlen élsúllyal" situation="Egy él súlya x, néhány súly egyforma, vagy mind különböző. Melyik él van biztosan benne a minimális feszítőfában, és hány különböző fa jöhet ki?" freq={4}>
+
+- **Miből látszik:** „ha $x<\dots$, akkor biztosan bekerül”, „bármi is $x$ értéke”.
+- **Módszer:** hagyd el az $x$ súlyú $uv$ élt, és futtasd így a Kruskalt. Legyen $m$ a legnagyobb súly a kapott fa $u$–$v$ útján.
+  - $x<m$: biztosan bekerül. $x>m$: biztosan kimarad.
+  - $x=m$: az egyenlő súlyok sorrendjétől függ.
+  - Nincs $u$–$v$ út: híd, mindig bekerül.
+- **Példa:** háromszög, a másik két él 2 és 5. Itt $m=5$: a 4 bekerül, a 6 nem.
+- **Hány fa lehet?** Haladj súlycsoportonként. Az olcsóbb éleket húzd össze, számold meg a választásokat, és szorozd össze.
+- **Csupa különböző súlynál** a két legkisebb él biztosan benne van, a legnagyobb csak akkor, ha híd.
+- **Csapda:** $x$ más élek sorsát is megváltoztatja. Egy él biztosan kimarad, ha a két vége között van csupa nála kisebb súlyú út. A „hányadikként kerül be” kérdéshez futtasd végig.
+
+</Card>
+
+<Card id="olcso-osszekotes" title="Olcsó összekötés" situation="Éleket kell kiválasztani úgy, hogy minden szükséges pont elérhető legyen, és a kiválasztott élek összsúlya a lehető legkisebb legyen." freq={2}>
+
+- **Miből látszik:** a kiválasztott élek **összege** számít. Ha az egyes utak hossza, az Dijkstra.
+- **Módszer:** minimális feszítőfa, Kruskallal vagy Primmel. Ha bizonyos csúcsokat nem szabad használni, előbb töröld őket, és a maradék gráfon futtasd.
+- **Negatív élek:** a Kruskal és a Prim ezekkel is jó. Ha viszont nem kell fát kapni, csak elérhetőséget, akkor a feszítőfa mellé vedd be az összes negatív élt is.
+- **Példa:** háromszög −1, −2, −3 súlyokkal. A feszítőfa −5, mindhárom él együtt −6.
+- **Csapda:** a legrövidebb utak éleinek összsúlya általában nem minimális. Ha csak néhány pontot kell összekötni, és a többi szabadon használható közbülső pont, a feszítőfa sem ad mindig jó választ.
+
+</Card>
+
+<Card id="melyik-utkereso" title="BFS, Dijkstra vagy Bellman–Ford?" situation="El lehet-e jutni valahova, vagy melyik a legrövidebb út? Több algoritmus közül kell kiválasztani azt, amelyik biztosan jó." freq={3}>
+
+- **Miből látszik:** térkép vagy hálózat szövegben, a válaszokban algoritmusnevek.
+- **Módszer:** az élsúly dönt.
+
+| | |
+| --- | --- |
+| csak elérhetőség, vagy egyforma élek | BFS |
+| nemnegatív súlyok | Dijkstra |
+| irányított gráf, negatív él, de nincs negatív kör | Bellman–Ford |
+| elérhető negatív kör | egyik sem biztosan |
+
+- **Tiltott él vagy csúcs:** hagyd el, és a maradék gráfban keress.
+- **Keret** (üzemanyag, idő): Dijkstra, majd azok a csúcsok jók, ahol $d(v)\le$ keret.
+- **Csapda:** ne adj minden élhez ugyanakkora számot, hogy pozitívak legyenek. Ez a sok élű utakat jobban drágítja, és más út lehet a legrövidebb. Irányítatlan gráfban már egyetlen negatív él is negatív kör, mert oda-vissza járható.
+
+</Card>
+
+<Card id="ut-megalloval" title="Út kötelező megállóval" situation="A-ból B-be mész, de útba kell ejteni egyet a kijelölt helyek közül. Vagy: minden pontból a legközelebbi kijelölt hely távolsága kell." freq={3}>
+
+- **Miből látszik:** „útközben megállunk…”, „legalább egy ilyen pontot érintve”, „bármelyik pontból $k$-n belül van”.
+- **Megálló útközben:** egy Dijkstra $A$-ból, egy $B$-ből (irányított gráfnál megfordított éleken). A válasz a legkisebb $d_A(v)+d_B(v)$ a kijelölt $v$ pontokon.
+- **Legközelebbi kijelölt hely:** új csúcs, belőle 0 súlyú él mindegyikhez, és onnan **egyetlen** Dijkstra. Irányítatlan gráfban így minden pontra megvan a távolság.
+- **Költség:** szomszédossági mátrixszal mindkettő $O(n^2)$. Külön Dijkstra minden csúcsból $O(n^3)$ lenne.
+- **Csapda:** a legrövidebb $A$–$B$ út nem biztos, hogy érint kijelölt pontot. Az sem elég, hogy $B$ és a megálló külön-külön belefér az időbe. Súlyozott gráfban BFS nem jó.
+
+</Card>
+
+<Card id="grafosztaly-kepletbol" title="Gráfosztály képletekből" situation="Halmazokkal, függvénnyel vagy csúcsok sorrendjével leírt tulajdonságot kapsz. Pontosan melyik gráfokra igaz?" freq={6}>
+
+- **Miből látszik:** „pontosan mely gráfok ilyenek?”.
+- **Módszer:**
+  1. Mondd el egyetlen magyar mondatban: mi között van biztosan él, és mi között nincs.
+  2. Próbáld ki kis gráfokon: út, háromszög, négyes kör, két külön él.
+  3. Ellenőrizd oda-vissza: minden ilyen gráf jó-e, és csak ezek jók-e.
+
+| ha ezt mondja | akkor |
+| --- | --- |
+| két csoport van, és minden él a kettő között fut | páros gráf |
+| $A$-n belül bármely két csúcs szomszédos | $A$ klikk |
+| minden élnek van vége $A$-ban | az $A$-n kívüli csúcsok között nincs él |
+| bármely két csúcs között pontosan egy út van | fa |
+
+- **Csapda:** „van benne ilyen kör” és „az egész gráf egy kör” nem ugyanaz. Keresd, kizárja-e a leírás a többi élt.
+
+</Card>
+
+<Card id="dp-kezdo-es-valasz" title="DP: kezdőérték és válasz" situation="Meg van adva, mit jelent a T táblázat egy cellája. Mi kerül a kezdő cellákba, és hol olvasod le a választ?" freq={4}>
+
+- **Miből látszik:** „hogyan állítsuk be a kezdeti értékeket?”, „mi adja meg a keresett számot?”.
+- **Kezdőérték:** helyettesítsd be a legkisebb esetet a cella jelentésébe.
+  - Hányféleképpen: 1, ahol egy mód van, 0, ahova nem lehet eljutni.
+  - Legnagyobb összeg: az ott álló szám, plusz ami előtte összegyűjthető. Ha a sorban jobbra is léphetsz, csupa pozitív számnál a sor elejéről indulni sosem rosszabb.
+  - Tömbben tárolt, $2^k-1$ csúcsú teljes fa: a levelek az $i\ge2^{k-1}$ indexek, a saját számukból.
+- **Válasz:** ha a cél egyetlen cella, az a cella. Ha az utolsó sorban bárhol végezhetsz, darabszámnál a sor **összege**, legnagyobb értéknél a **maximuma**, legkisebbnél a **minimuma**.
+- **Csapda:** $T[n,j]$ az utolsó sor, $T[i,n]$ az utolsó oszlop. A feladat végpontja dönti el, melyik kell.
+
+</Card>
+
+<Card id="dp-melyik-rekurzio" title="DP: melyik rekurzió jó?" situation="Négy hasonló rekurzió közül kell választani. Összeg, maximum, és kell-e a végére +1 vagy a cella saját értéke?" freq={6}>
+
+- **Miből látszik:** a válaszok csak a $\max$, a $+$ vagy a végső tag miatt térnek el.
+- **Módszer:** a cella jelentése eldönti.
+
+| kérdés | rekurzió |
+| --- | --- |
+| hányféleképpen | az esetek **összege**, $+1$ nélkül |
+| legnagyobb, legkisebb összeg | $\max$ vagy $\min$, plusz a saját szám |
+| hány ilyen elem van a részfában | a részek összege, $+1$, ha ez is ilyen |
+| legtöbb ilyen elem egy úton | $\max$, $+1$, ha ez is ilyen |
+| részfa legnagyobb eleme | $\max$ a gyerekekből és a saját számból |
+
+- **Esetek:** az utolsó lépés minden fajtája egy tag. $2\times n$-es sáv dominókkal: $D[n]=D[n-1]+D[n-2]$.
+- **Ellenőrzés:** számold ki kézzel az első nem kezdő cellát.
+- **Csapda:** módok számolásánál egy lépés nem új mód, ezért nincs $+1$.
+
+</Card>
+
+<Card id="dp-tabla-jelentese" title="DP: mit jelent a táblázat?" situation="Csak a kitöltési szabályt vagy a táblázat egy sorát látod. Mit jelent egy cella, és mi lesz a következő érték?" freq={3}>
+
+- **Miből látszik:** kész képlet, és „mit ad meg?”, vagy egy kitöltött hátizsák-sor.
+- **Módszer:** számolj végig 4–5 elemet kézzel, pozitívval és negatívval is. Az állításokat ezen a példán zárd ki.
+- **Ismerős alak:** $L[i]=\max(L[i-1]+a_i,\ a_i)$ a legnagyobb összeg az $i$-nél **végződő** résztömbökön.
+- **Hátizsák új sora:** $\max$ a fölötte lévő érték és a fölötte $w$ hellyel balra lévő $+\,v$. Ha $w$ nem fér be, marad a fölötte lévő.
+- **Példa:** az előző sor 0, 0, 3, 3, 5 (kapacitás 0–4), az új tárgy súlya 2, értéke 4. Az új sor 0, 0, 4, 4, 7.
+- **Csapda:** mindig az **előző** sorból számolj, különben egy tárgyat többször vennél. Az utolsó $L[i]$ nem feltétlenül a legnagyobb.
+
+</Card>
+
+<Card id="leszamlalas-kotott" title="Leszámlálás kötött elemekkel" situation="Hányféleképpen lehet választani, szétosztani vagy sorba rakni, ha néhány elem helye vagy sorrendje előre meg van kötve?" freq={4}>
+
+- **Miből látszik:** „úgy, hogy a kedvencek benne legyenek”, „két hely tartalma azonos”, „ezen belül növekvő”.
+- **Módszer:** a kötött elemeket tedd a helyükre, és csak a szabad döntéseket szorozd össze.
+
+| kötöttség | eredmény |
+| --- | --- |
+| $k$-t választasz $n$-ből, $c$ biztosan benne van | $\binom{n-c}{k-c}$ |
+| két ember közt osztasz szét $n$ különbözőt, $c$ gazdája adott | $2^{n-c}$ |
+| két hely tartalma egyforma | a kettő egyetlen döntés |
+| $m$ blokk, mindegyikben $k$ szám növekvően | $\dfrac{(mk)!}{(k!)^m}$ |
+
+- **Példa:** 8 könyvből 4-et viszel, 2 biztosan jön: $\binom62=15$.
+- **Csapda:** a kötött elemekért ne szorozz még egyszer. Összeadni csak egymást kizáró eseteket szabad.
+
+</Card>
+
+<Card id="leszamlalas-grafban" title="Leszámlálás teljes gráfban" situation="Számozott csúcsú teljes vagy teljes páros gráfban hány párosítás, út, háromszög vagy kör felel meg a feltételnek?" freq={5}>
+
+- **Miből látszik:** $K_n$ vagy $K_{a,b}$, esetleg színezett csúcsok, és „hány különböző”.
+- **Módszer:**
+  1. **Létezik-e?** Páros gráfban nincs páratlan kör: 0.
+  2. Válaszd ki a csúcsokat, színenként.
+  3. Kösd össze őket, és oszd el annyival, ahányszor ugyanazt megszámoltad.
+
+| | |
+| --- | --- |
+| teljes párosítás $K_{2n}$-ben | $\dfrac{(2n)!}{2^n\,n!}$ |
+| nem bővíthető párosítás $K_{a,b}$-ben, $a\le b$ | $\binom ba\,a!$ |
+| kétszínű háromszög, $p$ piros, $k$ kék | $\binom p2k+p\binom k2$ |
+| Hamilton-út, elöl mind a $p$ piros | $p!\,k!$ |
+
+- **Csapda:** a párosítás élei között nincs sorrend, ezért kell az $n!$-sal osztani. Teljes páros gráfban a nem bővíthető párosítás a kisebb oldal minden csúcsát lefedi, más páros gráfban nem feltétlenül.
+
+</Card>
+
+<Card id="rogzitett-korlat" title="Nehéznek látszik, de rögzített" situation="A feladat egy NP-teljes problémára hasonlít, de a korlát konkrét szám: „legfeljebb 4 tárgy”, „50 csúcsú klikk”. P-ben van?" freq={4}>
+
+- **Miből látszik:** konkrét szám áll ott, ahol az ismert problémában a bemenethez tartozó $k$ szerepel.
+- **Módszer:** $c$ elemet legfeljebb $n^c$-féleképpen lehet kiválasztani. Mindet végignézed, egyenként gyorsan ellenőrzöd: polinomiális. Tehát P-ben van, és így NP-ben is.
+- **Több rögzített szám** sem baj: legfeljebb 3 új él és 40 csúcs kiválasztása együtt is polinom sok eset.
+- **Ha $k$ a bemenet része**, a kitevő is nő: a klikk és a $k$ élű kör ekkor NP-teljes.
+- **Csapda:** a hatalmas konstans is konstans. A 3-színezés és a 2 ládás ládapakolás viszont hiába rögzít kis számot: minden csúcsról vagy tárgyról dönteni kell, ez $3^n$, illetve $2^n$ eset. A „legfeljebb 7 csúcs kivételével mind” sem rögzített méret.
+
+</Card>
+
+<Card id="alruhas-problema" title="Ismert probléma álruhában" situation="Hétköznapi szöveget vagy egy ismert probléma apró változatát kapod. P-ben van, vagy NP-teljes?" freq={4}>
+
+- **Miből látszik:** a probléma neve nem szerepel, csak az, mit kell eldönteni.
+- **Módszer:** előbb keress rá gyors algoritmust.
+  - Elérhetőség, legrövidebb út, 2-színezés, legkisebb súlyú feszítőfa, párosítás páros gráfban: **P**.
+  - Minden vagy majdnem minden csúcson átmenő út vagy kör, legalább $k$ hosszú út, legfeljebb $k$ levelű feszítőfa: **NP-teljes**.
+- **Előírt él párosításban:** a kötelező élt vedd ki a két végpontjával együtt, a tiltottat töröld, és a maradékban keress teljes párosítást. Ez is P.
+- **A gráf fajtája dönthet:** a leghosszabb út irányított körmentes gráfban P-beli, általában NP-teljes.
+- **Csapda:** P része NP-nek. Könnyű feladatnál a „P-ben és NP-ben is” a helyes válasz, a „P-ben, de nem NP-ben” sosem.
+
+</Card>
+
+<Card id="karp-ket-problema" title="Karp-redukció: két probléma" situation="Két konkrét eldöntési problémát kapsz, X-et és Y-t. Melyik vezethető vissza a másikra, ha P ≠ NP?" freq={6}>
+
+- **Miből látszik:** „$X$ Karp-redukálható $Y$-ra, de fordítva nem” típusú válaszok.
+- **Módszer:** előbb mindkettőt sorold be, csak utána nézd az irányt.
+
+| $X$ | $Y$ | $X\to Y$ | $Y\to X$ |
+| --- | --- | --- | --- |
+| P | NP-teljes | igen | nem |
+| NP-teljes | NP-teljes | igen | igen |
+| P | P | igen | igen |
+
+- **Besorolás:** 2 szín P, 3 vagy több NP-teljes. Párosítás páros gráfban P. Klikk, független halmaz, részletösszeg, partíció, utazóügynök NP-teljes.
+- **Csapda:** a **könnyebb** vezethető a nehezebbre. Az utolsó sor feltétele, hogy a célproblémának legyen IGEN- és NEM-példánya is, ez a szokásos feladatoknál teljesül.
+
+</Card>
+
+<Card id="karp-betukkel" title="Karp-redukció betűkkel" situation="X, Y és Z problémákról csak annyit tudsz, melyik van NP-ben, melyik NP-teljes, és melyik vezethető melyikre. Mi következik biztosan?" freq={3}>
+
+- **Miből látszik:** nincs konkrét feladat, csak betűk, és „biztos” vagy „lehetséges”.
+- **Módszer:** rajzolj nyilat a visszavezetés irányába: $X\to Y$, azaz $Y$ legalább olyan nehéz, mint $X$.
+  - $Y$ NP-teljes, $X$ NP-beli: $X\to Y$ **biztosan** igaz.
+  - Ugyanekkor $Y\to X$ csak **lehetséges**: pontosan akkor igaz, ha $X$ is NP-teljes.
+  - $X\to Y$ és $Y$ NP-beli: $X$ is NP-beli, de lehet könnyű.
+  - $Y\to X$, $Y$ NP-teljes, $X$ NP-beli: $X$ is NP-teljes.
+- **Nem mond semmit:** $X\to Z$ a $Z$ nehézségéről, ha $X$-ről nem tudod, hogy nehéz.
+- **Csapda:** az NP-beli nem azt jelenti, hogy nehéz, mert P is része. Keress ellenpéldát egy P-beli $X$-szel.
+
+</Card>

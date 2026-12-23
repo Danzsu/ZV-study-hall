@@ -1,0 +1,136 @@
+/* The menu between a deck and its round. Its tiles work like the arcade buttons: they stand on a lip,
+   the chosen one rises in gold with a check mark, and a press sinks them. */
+
+dialog.card-menu {
+  --rim: var(--tone);
+  width: min(740px, 100vw - 24px);
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  background: none;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(14px) scale(.96);
+  transition: opacity .16s ease-out, transform .16s ease-out, overlay .16s allow-discrete, display .16s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+    transform: none;
+    transition-duration: .24s;
+    transition-timing-function: cubic-bezier(.23, 1, .32, 1);
+    @starting-style { opacity: 0; transform: translateY(14px) scale(.96); }
+  }
+  &::backdrop { background: light-dark(#12183fb8, #04051acc); opacity: 0; transition: opacity .2s ease-out, overlay .2s allow-discrete, display .2s allow-discrete; }
+  &[open]::backdrop { opacity: 1; @starting-style { opacity: 0; } }
+
+  .frame-edge, .frame-rim, .frame-line, .frame-face { height: auto; }
+  .frame-edge { --px: 5px; }
+  .frame-face { padding: 22px 28px 28px; gap: 24px; }
+  h2 { font: 400 2.2rem/1.05 var(--display); margin: 0; padding-right: 60px; }
+  fieldset { border: 0; margin: 0; padding: 0; }
+  legend { font: 400 1.3rem/1.2 var(--display); padding: 0; margin: 0 0 .55rem; }
+  label { display: block; position: relative; cursor: pointer; }
+  input { position: absolute; opacity: 0; pointer-events: none; }
+  #card-menu-close { position: absolute; right: 14px; top: 14px; z-index: 2; }
+
+  /* ---------- Kind of card ---------- */
+  .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding-top: 6px; }
+  .kind.theory { --kind: #57b6ff; }
+  .kind.method { --kind: #ff9d4d; }
+  .kind-body { --lip: 9px; --px: 5px; position: relative; display: block; height: 100%; padding-bottom: var(--lip); }
+  .kind-lip { position: absolute; inset: var(--lip) 0 0; background: var(--outline); }
+  .kind-lip::after { content: ''; position: absolute; inset: 4px; clip-path: inherit; background: color-mix(in srgb, var(--kind), #000 45%); }
+  .kind-cap { position: relative; display: flex; height: 100%; padding: 4px; background: var(--outline); transition: transform .38s var(--spring); }
+  .kind-rim { --px: 4px; flex: 1; display: flex; transition: padding .16s steps(3); }
+  .kind-face { --px: 3px; flex: 1; display: flex; flex-direction: column; background: light-dark(#f3f6ff, #1a1e45); transition: background-color .16s; }
+  .kind-icon {
+    display: grid;
+    place-items: center;
+    height: 112px;
+    background: var(--checker), var(--kind);
+    box-shadow: inset 0 4px 0 color-mix(in srgb, var(--kind), #fff 45%), inset 0 -4px 0 color-mix(in srgb, var(--kind), #000 30%);
+    filter: saturate(.55);
+    transition: filter .2s;
+  }
+  .kind-icon svg { transition: transform .45s var(--spring); }
+  .kind-text { flex: 1; display: flex; flex-direction: column; gap: .15rem; padding: .75rem .95rem 1rem; }
+  .kind-text strong { font: 400 1.65rem/1.1 var(--display); }
+  .kind-text > span { color: var(--muted); font-size: .98rem; line-height: 1.35; }
+  .kind-text small { margin-top: auto; padding-top: .7rem; font-size: .92rem; }
+  .kind-text .kind-bar { height: 14px; margin-top: .3rem; padding: 3px; background: var(--outline); }
+  .kind-bar i { display: block; height: 100%; background: var(--green); box-shadow: inset 0 2px 0 var(--green-light); }
+  .narrow-only { display: none; }
+  .kind-check {
+    --px: 3px;
+    position: absolute;
+    right: -9px;
+    top: -11px;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 42px;
+    background: var(--outline);
+    opacity: 0;
+    transform: scale(.4) rotate(-14deg);
+    transition: transform .16s ease-out, opacity .1s;
+  }
+  .kind-check::before { content: ''; position: absolute; inset: 4px; background: var(--green); box-shadow: inset 0 3px 0 var(--green-light), inset 0 -3px 0 var(--green-deep); }
+  .kind-check svg { position: relative; }
+
+  :checked + .kind-body {
+    .kind-cap { transform: translateY(-5px); }
+    .kind-lip::after { background: var(--gold-deep); }
+    .kind-rim { padding: 6px; background: var(--checker), linear-gradient(var(--gold-light) 0 5px, var(--gold) 0); }
+    .kind-face { background: light-dark(#fffbe8, #272c5e); }
+    .kind-icon { filter: none; }
+    .kind-icon svg { transform: scale(1.2); }
+    .kind-check { opacity: 1; transform: none; transition: transform .42s var(--spring) .05s, opacity .08s .05s; }
+  }
+  @media (hover: hover) {
+    .kind:hover :enabled:not(:checked) + .kind-body .kind-cap { transform: translateY(-3px); }
+    .kind:hover :enabled:not(:checked) + .kind-body .kind-icon { filter: saturate(.85); }
+  }
+  .kind:active :enabled + .kind-body .kind-cap { transform: translateY(6px); transition-duration: .05s; }
+  .kind:has(:disabled) { cursor: default; }
+  :disabled + .kind-body { opacity: .5; }
+  :focus-visible + .kind-body .kind-cap { background: var(--accent); }
+
+  /* ---------- Number of cards, start ---------- */
+  .menu-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .sizes { display: flex; gap: 12px; }
+  .sizes .arcade-btn { width: 84px; height: 56px; --drop: 7px; }
+  .sizes .cap span { font-size: 1.6rem; }
+  .sizes :checked + .arcade-btn { --tone: var(--gold); --tone-deep: var(--gold-deep); --tone-light: var(--gold-light); --ink: #2a1700; }
+  .sizes :checked + .arcade-btn .cap { transform: translateY(5px); }
+  .sizes :focus-visible + .arcade-btn { isolation: isolate; }
+  .sizes :focus-visible + .arcade-btn::before { content: ''; position: absolute; inset: -5px; z-index: -1; clip-path: inherit; background: var(--accent); }
+  #card-menu-start { width: auto; height: 64px; }
+  #card-menu-start .cap { padding: 0 1.8rem; }
+  #card-menu-start .cap span { font-size: 1.7rem; }
+
+  @media (max-width: 620px) {
+    .frame-face { padding: 16px 14px 18px; gap: 16px; }
+    h2 { font-size: 1.75rem; }
+    .kinds { gap: 12px; }
+    .kind-icon { height: 72px; }
+    .kind-icon svg { zoom: .6; }
+    .kind-text { padding: .5rem .3rem .6rem .5rem; }
+    .kind-text strong { font-size: 1.05rem; }
+    .kind-text > span { font-size: .9rem; }
+    .wide-only { display: none; }
+    .narrow-only { display: inline; }
+    .kind-check { right: -5px; width: 40px; height: 36px; }
+    .menu-foot { flex-direction: column; align-items: stretch; gap: 16px; }
+    #card-menu-start .cap { width: 100%; }
+  }
+  @media (max-width: 380px) {
+    .kind-text strong { font-size: .9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &, &::backdrop, .kind-body * { transition: none; }
+  }
+}
