@@ -83,30 +83,32 @@ Zárójelben: hány sorban volt ilyen kérdés.
 
 ### Adatbázisok (20)
 
-A ★ legalább öt sorban szereplő típus. A pontos számot a kártyák írásakor soronként visszakeresve kapják, ugyanígy a következő két tárgynál.
+Zárójelben: hány sorban volt ilyen kérdés.
 
-1. Hash-keresés átlagos költsége és a vödrök száma★
-2. Ritka index: blokkműveletek száma és visszafelé a kulcs mérete
-3. B*-fa: elágazás, magasság és legkisebb szintszám
-4. Mit befolyásol a keresési kulcs mérete, és mit nem?
-5. Rendezett állomány: bináris keresés és a találatok beolvasása
-6. Nested loop legrosszabb költsége, és melyik legyen a külső tábla?
-7. Blokkos nested loop: mikor nem számít az index?
-8. Természetes illesztés: hány sor lehet az eredményben?★
-9. Kapcsolat számossága: legfeljebb hány párosítás?
-10. ER-ábra: mi hibás, mi hiányzik, mi fölösleges?★
-11. ER-ábrából táblák: hova kerül a kulcs, gyenge egyednél is?★
-12. Hármas kapcsolat vagy több kettős?
-13. Függ vagy csak függhet? Mit árul el egyetlen tábla tartalma?
-14. Függés levezetése lezárttal
-15. Legmagasabb és legalacsonyabb normálforma másodlagos attribútum nélkül★
-16. Van-e redundancia, ha a bal oldal kulcs?★
-17. Mit tud a relációalgebra és mit csak az SQL?★
-18. LEFT JOIN és DISTINCT: mi lesz pontosan az eredmény?
-19. Végrehajtási terv és heurisztika: melyik lépés nem helyes?★
-20. Zárolás, fa protokoll, időbélyeg: mitől véd, és mitől nem?★
+1. Hash-keresés átlagos költsége és a vödrök száma (5)
+2. Ritka index: blokkműveletek száma és visszafelé a kulcs mérete (2)
+3. B*-fa: elágazás, magasság és legkisebb szintszám (7)
+4. Mit befolyásol a keresési kulcs mérete, és mit nem? (3)
+5. Keresés index nélkül: lineáris vagy bináris keresés és a találatok beolvasása (2)
+6. Nested loop legrosszabb költsége, és melyik legyen a külső tábla? (2)
+7. Blokkos nested loop: mikor nem számít az index? (3)
+8. Természetes illesztés: hány sor lehet az eredményben? (4)
+9. Kapcsolat számossága: legfeljebb hány párosítás? (4)
+10. ER-ábra: mi hibás, mi hiányzik, mi fölösleges? (5)
+11. ER-ábrából táblák: hova kerül a kulcs, gyenge egyednél is? (6)
+12. Hármas kapcsolat vagy több kettős? (3)
+13. Függ vagy csak függhet? Mit árul el egyetlen tábla tartalma? (4)
+14. Függés levezetése lezárttal (2)
+15. Legmagasabb és legalacsonyabb normálforma másodlagos attribútum nélkül (4)
+16. Van-e redundancia, ha a bal oldal kulcs? (5)
+17. Mit tud a relációalgebra és mit csak az SQL? (6)
+18. LEFT JOIN és DISTINCT: mi lesz pontosan az eredmény? (5)
+19. Végrehajtási terv és heurisztika: melyik lépés nem helyes? (4)
+20. Zárolás, fa protokoll, időbélyeg: mitől véd, és mitől nem? (7)
 
 ### Szoftvertechnikák (20)
+
+A ★ legalább öt sorban szereplő típus. A pontos számot a kártyák írásakor soronként visszakeresve kapják, ugyanígy a következő tárgynál.
 
 1. Minta leírásból: Strategy vagy Observer?★
 2. Minta leírásból: Proxy vagy Adapter?★
