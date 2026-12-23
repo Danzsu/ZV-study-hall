@@ -1,13 +1,14 @@
 ---
+import '../styles/arcade.css'
 import { sprite, type SpriteName } from '../lib/pixel-sprites'
 
-interface Props { icon?: SpriteName; size?: number; label?: string; class?: string; href?: string; id?: string; title?: string; hidden?: boolean }
-const { icon, size = 48, label, class: className = '', href, title, ...rest } = Astro.props
+interface Props { icon?: SpriteName; size?: number; label?: string; class?: string; href?: string; id?: string; title?: string; hidden?: boolean; type?: 'submit'; value?: string }
+const { icon, size = 48, label, class: className = '', href, title, type = 'button', ...rest } = Astro.props
 const Tag = href ? 'a' : 'button'
 // Small buttons carry a flat icon in the text colour, the big ones an outlined sprite.
 const iconOptions = className.includes('small') ? { color: 'currentColor', outline: false } : {}
 ---
-<Tag class:list={['arcade-btn', className, { labelled: label }]} href={href} type={href ? undefined : 'button'} title={title} aria-label={title} {...rest}>
+<Tag class:list={['arcade-btn', className, { labelled: label }]} href={href} type={href ? undefined : type} title={title} aria-label={title} {...rest}>
   <i class="lip"></i>
   <span class="cap">{icon && <Fragment set:html={sprite(icon, size, iconOptions)} />}{label && <span data-label>{label}</span>}</span>
 </Tag>

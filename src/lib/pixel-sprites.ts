@@ -10,9 +10,11 @@ const SPRITES = {
   star: ['..w..', '..w..', 'wwwww', '..w..', '..w..'],
   cloud: ['........wwwww...........', '......wwwwwwwww..www....', '...ww.wwwwwwwwwwwwwww...', '..wwwwwwwwwwwwwwwwwwwww.', '.wwwwwwwwwwwwwwwwwwwwwww', 'wwwwwwwwwwwwwwwwwwwwwwww', '..wwwwwwwwwwwwwwwwwww...'],
   cloudlet: ['....www.......', '..wwwwwwwww...', '.wwwwwwwwwwww.', 'wwwwwwwwwwwwww', '...wwwwwwww...'],
+  book: ['.wwww...wwww.', 'wwwwww.wwwwww', 'wsssww.wwsssw', 'wwwwww.wwwwww', 'wsssww.wwsssw', 'wwwwww.wwwwww', 'wsssww.wwsssw', 'wwwwwwwwwwwww', '.ssss.w.ssss.'],
+  bulb: ['...yyyyy...', '..yllyyyy..', '.yllyyyyyd.', '.ylyyyyyyd.', '.yyyyyyyyd.', '..yyyyyyd..', '...yyyyd...', '....yyd....', '....www....', '....ggg....', '.....g.....'],
   disc: ['....wwwwww....', '..wwwwwwwwww..', '.wwwwwwwwwwww.', '.wwwwwwwwwwww.', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', 'wwwwwwwwwwwwww', '.wwwwwwwwwwww.', '.wwwwwwwwwwww.', '..wwwwwwwwww..', '....wwwwww....'],
 }
-const COLORS: Record<string, string> = { w: '#fff', l: '#fff3a6', y: '#ffc91f', d: '#c97a00', k: '#a35c00' }
+const COLORS: Record<string, string> = { w: '#fff', l: '#fff3a6', y: '#ffc91f', d: '#c97a00', k: '#a35c00', s: '#b9c6ee', g: '#8d98c9' }
 const OUTLINE = '#0b0d2b'
 const SHADE = '#c9d2f2'
 const NEIGHBOURS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]

@@ -1,0 +1,93 @@
+/* The arcade look shared by the memory cards and the button that leads to them:
+   colours, stepped pixel corners and the button itself. */
+
+@keyframes cards-glint {
+  0%, 62% { background-position: 130% 0; }
+  100% { background-position: -30% 0; }
+}
+@keyframes cards-hop {
+  35% { translate: 0 -12px; }
+}
+
+.cards, .arcade-btn {
+  --outline: light-dark(#1b2247, #04051a);
+  --green: #2fd67b; --green-deep: #0b7a45; --green-light: #a9ffcf;
+  --red: #ff5468; --red-deep: #9c1737; --red-light: #ffc0c6;
+  --gold: #ffcb1f; --gold-deep: #b86400; --gold-light: #fff2a8;
+  --spring: linear(0, .36 8%, .82 17%, 1.11 28%, 1.15 34%, 1.05 50%, .98 65%, 1 82%, 1);
+  --checker: conic-gradient(#0000001c 25%, #0000 0 50%, #0000001c 0 75%, #0000 0) 0 0 / 8px 8px;
+}
+
+/* Stepped pixel corners; --px is the size of one pixel. */
+.pixel-edge, .arcade-btn:focus-visible::before, .arcade-btn .lip, .arcade-btn .lip::after, .arcade-btn .cap, .arcade-btn .cap::before, .arcade-btn .cap::after {
+  clip-path: polygon(0 calc(2 * var(--px)), var(--px) calc(2 * var(--px)), var(--px) var(--px), calc(2 * var(--px)) var(--px), calc(2 * var(--px)) 0, calc(100% - 2 * var(--px)) 0, calc(100% - 2 * var(--px)) var(--px), calc(100% - var(--px)) var(--px), calc(100% - var(--px)) calc(2 * var(--px)), 100% calc(2 * var(--px)), 100% calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - 2 * var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) calc(100% - var(--px)), calc(100% - 2 * var(--px)) 100%, calc(2 * var(--px)) 100%, calc(2 * var(--px)) calc(100% - var(--px)), var(--px) calc(100% - var(--px)), var(--px) calc(100% - 2 * var(--px)), 0 calc(100% - 2 * var(--px)));
+}
+
+/* ---------- Buttons: the cap stands above the lip and sinks onto it when pressed ---------- */
+.arcade-btn {
+  --px: 4px;
+  --drop: 8px;
+  --tone: light-dark(#fff, #262b5c);
+  --tone-deep: light-dark(#8b9bc9, #0f1238);
+  --tone-light: light-dark(#fff, #5b65ad);
+  --ink: var(--text);
+  position: relative;
+  display: block;
+  flex: none;
+  height: 72px;
+  width: 112px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+/* The focus ring follows the stepped corners instead of drawing a plain rectangle around them. */
+.arcade-btn:focus-visible { isolation: isolate; outline: none; }
+.arcade-btn:focus-visible::before { content: ''; position: absolute; inset: -5px; z-index: -1; background: var(--accent); }
+.arcade-btn.quiet-focus::before { display: none; }
+.arcade-btn .lip, .arcade-btn .cap { position: absolute; background: var(--outline); }
+.arcade-btn .lip { inset: var(--drop) 0 0; }
+.arcade-btn .lip::after { content: ''; position: absolute; inset: var(--px); background: var(--tone-deep); }
+.arcade-btn .cap { inset: 0 0 var(--drop); display: flex; align-items: center; justify-content: center; gap: .55rem; transition: transform .42s var(--spring); }
+.arcade-btn .cap::before {
+  content: '';
+  position: absolute;
+  inset: var(--px);
+  background: var(--checker), linear-gradient(color-mix(in srgb, var(--tone), #fff 14%) 0 50%, var(--tone) 0);
+  box-shadow: inset 0 var(--px) 0 var(--tone-light), inset var(--px) 0 0 color-mix(in srgb, var(--tone), var(--tone-light) 55%), inset 0 calc(-1 * var(--px)) 0 color-mix(in srgb, var(--tone), var(--tone-deep) 55%), inset calc(-1 * var(--px)) 0 0 color-mix(in srgb, var(--tone), var(--tone-deep) 35%);
+}
+.arcade-btn .cap::after {
+  content: '';
+  position: absolute;
+  inset: var(--px);
+  background: linear-gradient(115deg, #0000 42%, #ffffffa6 0 48%, #0000 0 51%, #ffffff70 0 54%, #0000 0) 130% 0 / 260% 100% no-repeat;
+}
+.arcade-btn .cap > * { position: relative; z-index: 1; }
+.arcade-btn .cap span { font: 1.35rem/1 var(--display); white-space: nowrap; }
+.arcade-btn .sprite { display: block; height: auto; }
+.arcade-btn svg { transition: transform .4s var(--spring), rotate .45s var(--spring); }
+@media (hover: hover) {
+  .arcade-btn:hover .cap { transform: translateY(-3px); }
+  .arcade-btn:hover .cap::after { background-position: -30% 0; transition: background-position .55s steps(14); }
+  .arcade-btn:hover svg { transform: scale(1.14); }
+}
+.arcade-btn:active .cap, .arcade-btn.pressed .cap { transform: translateY(var(--drop)); transition-duration: .05s; }
+.arcade-btn:active svg, .arcade-btn.pressed svg { transform: scale(.9); transition-duration: .05s; }
+.arcade-btn:disabled { opacity: .4; pointer-events: none; }
+.arcade-btn.small { --drop: 5px; --px: 3px; height: 43px; width: 46px; }
+.arcade-btn.small.labelled { width: auto; }
+.arcade-btn.labelled { display: flex; align-items: flex-start; }
+.arcade-btn.labelled .cap { position: relative; inset: auto; height: calc(100% - var(--drop)); padding: 0 1.1rem; }
+.arcade-btn.small.labelled .cap { padding: 0 .85rem; }
+.arcade-btn.small .cap span { font-size: 1.2rem; }
+.arcade-btn.red { --tone: var(--red); --tone-deep: var(--red-deep); --tone-light: var(--red-light); --ink: #fff; }
+.arcade-btn.green { --tone: var(--green); --tone-deep: var(--green-deep); --tone-light: var(--green-light); --ink: #fff; }
+.arcade-btn.gold { --tone: var(--gold); --tone-deep: var(--gold-deep); --tone-light: var(--gold-light); --ink: #2a1700; }
+.arcade-btn.gold.inviting .cap::after { animation: cards-glint 3.4s steps(40) infinite; }
+.arcade-btn.hop { animation: cards-hop .5s var(--spring); }

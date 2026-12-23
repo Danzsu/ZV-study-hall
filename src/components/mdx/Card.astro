@@ -1,5 +1,5 @@
 ---
-// One memory card, used only in _memokartyak.mdx. The slot is the back. The game (scripts/cards/)
+// One memory card, used only in _memokartyak.mdx and _feladatkartyak.mdx. The slot is the back. The game (scripts/cards/)
 // clones the card and fills in what depends on the deck: the subject's name, picture and colour.
 import { CHECK_COLORS, CROSS_COLORS, sprite } from '../../lib/pixel-sprites'
 
@@ -7,14 +7,19 @@ interface Props {
   id: string
   title: string
   part?: string
-  keywords: string[]
-  /** In how many of the nine exam sets the topic came up; from the tables in the subject's intro. */
+  /** On the front of a theory card. */
+  keywords?: string[]
+  /** On the front of a task card instead: what the task looks like, in our own words. */
+  situation?: string
+  /** In how many of the nine exam sets the topic, or this type of task, came up. */
   freq: number
-  source: 'pdf' | 'notes'
+  source?: 'pdf' | 'notes'
 }
-const { id, title, part, keywords, freq, source } = Astro.props
+const { id, title, part, keywords = [], situation, freq, source } = Astro.props
 const EXAM_SETS = 9
-if (!keywords?.length) throw new Error(`Card "${id}" has no keywords`)
+if (!keywords.length === !situation) throw new Error(`Card "${id}" needs either keywords or a situation`)
+const label = situation ? 'feladattípus' : source === 'pdf' ? 'PDF-doboz' : 'pótolt'
+const seen = situation ? `Ilyen kérdés ${freq} vizsgasorban volt a ${EXAM_SETS}-ből` : `${freq} vizsgasorban volt a ${EXAM_SETS}-ből`
 if (!Number.isInteger(freq) || freq < 0 || freq > EXAM_SETS) throw new Error(`Card "${id}": freq must be 0-${EXAM_SETS}, got ${freq}`)
 const depthLayers = [-5, -2.5, 0, 2.5, 5]
 ---
@@ -29,10 +34,12 @@ const depthLayers = [-5, -2.5, 0, 2.5, 5]
           <div class="card-subject"></div>
           <div class="caption">
             <h2 class="card-title">{title}{part && <span class="card-part"> {part}</span>}</h2>
-            <p class="card-keywords">{keywords.map(keyword => <><span>{keyword}</span>{' '}</>)}</p>
+            {situation
+              ? <p class="card-situation">{situation}</p>
+              : <p class="card-keywords">{keywords.map(keyword => <><span>{keyword}</span>{' '}</>)}</p>}
             <p class="card-freq">
               <span class="freq-dots" aria-hidden="true">{Array.from({ length: EXAM_SETS }, (_, i) => <i class:list={[{ on: i < freq }]}></i>)}</span>
-              {freq ? `${freq} vizsgasorban volt a ${EXAM_SETS}-ből` : 'A témalistán szerepel, külön kérdés még nem volt'}
+              {freq ? seen : 'A témalistán szerepel, külön kérdés még nem volt'}
             </p>
           </div>
           <i class="card-tint"></i><i class="card-dim"></i><i class="card-glare"></i>
@@ -40,7 +47,7 @@ const depthLayers = [-5, -2.5, 0, 2.5, 5]
       </div>
       <div class="card-side back" aria-hidden="true">
         <div class="frame-edge pixel-edge"><div class="frame-rim pixel-edge"><div class="frame-line pixel-edge"><div class="frame-face pixel-edge">
-          <div class="card-strip"><span>{title}{part && ` ${part}`}</span><small>{source === 'pdf' ? 'PDF-doboz' : 'pótolt'}</small></div>
+          <div class="card-strip"><span>{title}{part && ` ${part}`}</span><small>{label}</small></div>
           <div class="card-content"><slot /></div>
           <i class="card-tint"></i><i class="card-dim"></i><i class="card-glare"></i>
         </div></div></div></div>
