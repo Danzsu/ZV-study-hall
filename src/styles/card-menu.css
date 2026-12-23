@@ -37,6 +37,25 @@ dialog.card-menu {
   #card-menu-close { position: absolute; right: 14px; top: 14px; z-index: 2; }
 
   /* ---------- Kind of card ---------- */
+  .kind-choice { position: relative; }
+  .reset-link {
+    position: absolute;
+    right: 0;
+    top: -.35rem;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    border: 0;
+    padding: .4rem 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: .98rem;
+    cursor: pointer;
+    &[hidden] { display: none; }
+    &:active { transform: translateY(2px); }
+    @media (hover: hover) { &:hover { color: var(--text); text-decoration: underline; text-underline-offset: .25em; } }
+  }
   .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding-top: 6px; }
   .kind.theory { --kind: #57b6ff; }
   .kind.method { --kind: #ff9d4d; }
@@ -61,7 +80,7 @@ dialog.card-menu {
   .kind-text > span { color: var(--muted); font-size: .98rem; line-height: 1.35; }
   .kind-text small { margin-top: auto; padding-top: .7rem; font-size: .92rem; }
   .kind-text .kind-bar { height: 14px; margin-top: .3rem; padding: 3px; background: var(--outline); }
-  .kind-bar i { display: block; height: 100%; background: var(--green); box-shadow: inset 0 2px 0 var(--green-light); }
+  .kind-bar i { display: block; height: 100%; background: var(--green); box-shadow: inset 0 2px 0 var(--green-light); transition: width .35s cubic-bezier(.23, 1, .32, 1); }
   .narrow-only { display: none; }
   .kind-check {
     --px: 3px;
@@ -101,6 +120,7 @@ dialog.card-menu {
 
   /* ---------- Number of cards, start ---------- */
   .menu-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .menu-foot[hidden], .reset-question[hidden] { display: none; }
   .sizes { display: flex; gap: 12px; }
   .sizes .arcade-btn { width: 84px; height: 56px; --drop: 7px; }
   .sizes .cap span { font-size: 1.6rem; }
@@ -108,9 +128,17 @@ dialog.card-menu {
   .sizes :checked + .arcade-btn .cap { transform: translateY(5px); }
   .sizes :focus-visible + .arcade-btn { isolation: isolate; }
   .sizes :focus-visible + .arcade-btn::before { content: ''; position: absolute; inset: -5px; z-index: -1; clip-path: inherit; background: var(--accent); }
-  #card-menu-start { width: auto; height: 64px; }
+  #card-menu-start, .reset-question .arcade-btn { width: auto; height: 64px; }
   #card-menu-start .cap { padding: 0 1.8rem; }
   #card-menu-start .cap span { font-size: 1.7rem; }
+
+  /* ---------- Forgetting the progress ---------- */
+  /* As tall as .menu-foot, whose place it takes, so that the menu does not jump. */
+  .reset-question { display: flex; align-items: flex-end; gap: 14px; min-height: 89.75px; }
+  .reset-question p { flex: 1; align-self: center; margin: 0; }
+  .reset-question strong { display: block; font: 400 1.3rem/1.2 var(--display); margin-bottom: .1rem; }
+  .reset-question .cap { padding: 0 1.3rem; }
+  .reset-question .cap span { font-size: 1.4rem; }
 
   @media (max-width: 620px) {
     .frame-face { padding: 16px 14px 18px; gap: 16px; }
@@ -126,6 +154,10 @@ dialog.card-menu {
     .kind-check { right: -5px; width: 40px; height: 36px; }
     .menu-foot { flex-direction: column; align-items: stretch; gap: 16px; }
     #card-menu-start .cap { width: 100%; }
+    .reset-question { flex-wrap: wrap; row-gap: 7px; align-content: space-between; min-height: 169.75px; }
+    .reset-question p { flex-basis: 100%; }
+    .reset-question .arcade-btn { flex: 1; }
+    .reset-question .cap { width: 100%; }
   }
   @media (max-width: 380px) {
     .kind-text strong { font-size: .9rem; }
