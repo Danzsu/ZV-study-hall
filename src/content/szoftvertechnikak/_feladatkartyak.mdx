@@ -1,0 +1,329 @@
+<Card id="strategy-vagy-observer" title="Strategy vagy Observer?" situation="Egy szöveg leírja, mit kell tudnia a programnak, és hogy később bővíteni szeretnék. Egy cserélhető módszer kell, vagy több értesített fél?" freq={6}>
+
+- **Miből látszik:** rövid leírás, a válaszok között mintanevek.
+- **Módszer:** kérdezd meg, hány dolog történik egyszerre.
+
+| | |
+| --- | --- |
+| több módszerből egyszerre **egy** működik | Strategy |
+| egy változásra **mindenki** reagál, aki feliratkozott | Observer |
+
+- **Több szempont szerint bővíthető:** szintén Strategy, szempontonként külön interfésszel. A Template Method minden kombinációhoz új leszármazottat kérne.
+- **Példa:** az ellenfél támadó vagy védekező módban játszik: Strategy. Gólnál frissül az eredményjelző, megszólal a duda, és naplóbejegyzés készül: Observer.
+- **Csapda:** az „értesítés” szó kevés. Ha az értesítés **módjai** közül kell egyet kiválasztani, az Strategy. A feladatból vett, kitalált osztálynevek nem minták.
+
+</Card>
+
+<Card id="proxy-vagy-adapter" title="Proxy vagy Adapter?" situation="Egy meglévő osztály és a kliens közé új osztály kerül. Proxy ez vagy Adapter, és melyik állítás igaz róla?" freq={8}>
+
+- **Miből látszik:** a meglévő kódot nem szabad módosítani, mégis más viselkedés vagy más interfész kell.
+- **Módszer:** hasonlítsd össze az új osztály interfészét a régiével.
+
+| | Proxy | Adapter |
+| --- | --- | --- |
+| interfésze | ugyanaz, mint az eredetié | más: amit a kliens vár |
+| célja | hozzáférés szabályozása | összeillesztés |
+| jelek | cache, jogosultság, késleltetett betöltés, távoli gép | régi vagy külső osztály, eltérő műveletnevek |
+
+- **Közös:** a kliens csak a közös típust ismeri, és az új osztállyal beszél.
+- **Példa:** a képtár elé letöltési korlát kerül, a műveletek ugyanazok: Proxy.
+- **Csapda:** a Proxy nem köteles minden kérést továbbadni, a cache-ből maga is válaszolhat. A fastruktúra nem ide, hanem a Composite-hoz tartozik.
+
+</Card>
+
+<Card id="melyik-gyar" title="Abstract Factory vagy Factory Method?" situation="Objektumokat kell létrehozni úgy, hogy a kliens ne ismerje a konkrét osztályukat. Melyik gyár való ide?" freq={5}>
+
+- **Miből látszik:** stílus, platform, modell vagy szolgáltató kiválasztása, és ehhez illő objektumok.
+- **Módszer:** számold meg, hányféle terméket kell együtt cserélni.
+
+| | |
+| --- | --- |
+| több, összeillő termékfajta | Abstract Factory |
+| egyetlen termék, a típusát a leszármazott adja meg | Factory Method |
+
+- **Kódból:** a mezőben tartott gyárobjektumon több `Create…` műveletet hívnak: Abstract Factory. Az osztály a **saját** virtuális `Create…` műveletét hívja: Factory Method.
+- **Példa:** egy társasjátékban a kiválasztott világ adja a táblát, a bábukat és a kártyákat: Abstract Factory.
+- **Csapda:** a Factory Method ősosztálya úgy hoz létre objektumot, hogy a konkrét típusát nem ismeri. Ez igaz állítás. Új termék**fajta** az Abstract Factoryban minden gyárat érint.
+
+</Card>
+
+<Card id="memento-felismerese" title="Memento: ki készíti, ki tárolja?" situation="Egy objektum állapotát kell elmenteni és később visszaállítani, de a mezői privátok maradnak. Melyik osztálynak milyen művelete van?" freq={5}>
+
+- **Miből látszik:** visszavonás, mentés, visszaállítás, és az, hogy a tagváltozók nem lehetnek nyilvánosak.
+- **Módszer:** minden állításnál nézd meg, kié a művelet.
+
+| | |
+| --- | --- |
+| mentés készítése | **Originator**, Mementót ad vissza |
+| visszaállítás | **Originator**, Mementót kap paraméterként |
+| tárolás | Caretaker, nem néz bele |
+
+- **Példa:** a rajzprogram vászna `CreateMemento()` hívásra pillanatképet ad, a visszavonás gombja ezt adja vissza neki a `SetMemento(m)` hívással.
+- **Csapda:** a szereplők felcserélése. A Memento nem kér el Originatort, és nem is ad vissza olyat. Az Originator mezői nem lesznek nyilvánosak. A `CommandProcessor` másik minta szereplője.
+
+</Card>
+
+<Card id="composite-felismerese" title="Composite: hol a gyűjtemény?" situation="Elemek és csoportok tetszőleges mélységben egymásba ágyazhatók, és egy művelet mindegyiken ugyanúgy hívható. Mi a minta, és melyik osztály mit tárol?" freq={5}>
+
+- **Miből látszik:** tartalmazás több szinten, és egy összesítés: teljes ár, méret, darabszám.
+- **Módszer:** három dolgot ellenőrizz.
+  1. A levélnek és az összetettnek közös őse vagy interfésze van.
+  2. A gyerekeket **egyetlen** gyűjtemény tárolja, az összetett osztályban, közös típussal.
+  3. Az összetett művelete ciklusban meghívja a gyerekek ugyanilyen nevű műveletét.
+- **Példa:** ajándékcsomagban termékek és kisebb csomagok vannak. A csomag ára a benne lévő elemek árának összege.
+- **Csapda:** két külön gyűjtemény, egy a levelekre és egy a csoportokra, nem Composite. A gyerekek gyűjteménye nem a közös ősben van. A kliens saját listája nem számít. Az „Aggregator” és a „Container” nem tanult minta.
+
+</Card>
+
+<Card id="minta-kodbol" title="Melyik minta van a kódban?" situation="Rövid C#-kódot kapsz interfésszel és két-három osztállyal. Hogyan ismered fel a mintát?" freq={4}>
+
+- **Miből látszik:** „melyik mintát valósítja meg a kódrészlet?”
+- **Módszer:** az osztálynevek helyett azt nézd, mit tart a mezőjében az osztály, és mit csinál vele.
+
+| ami a kódban van | minta |
+| --- | --- |
+| a saját interfészének gyűjteménye, `foreach` | Composite |
+| **egy** objektum ugyanazzal az interfésszel, előtte vizsgálat | Proxy |
+| egy objektum **más** interfésszel, átalakított hívás | Adapter |
+| gyárobjektum, több `Create…` hívás | Abstract Factory |
+| lista, `Attach`, mindenkin `Update` | Observer |
+| interfész típusú, cserélhető algoritmus | Strategy |
+
+- **Csapda:** a kliens csak azt mutatja, hogy a közös interfészt használja, ez több mintánál is így van. Observernél a lista gazdája maga nem megfigyelő, Composite-nál viszont ő is a közös típusba tartozik.
+
+</Card>
+
+<Card id="minta-szereploi" title="Ki kit ismer a mintában?" situation="Állításokat kapsz egy minta szereplőiről: ki kiből származik, ki tárolja a listát, ki hív kit. Melyik igaz?" freq={7}>
+
+- **Miből látszik:** a minta neve adott, a válaszokban az angol szereplőnevek állnak.
+- **Módszer:** rajzold fel fejben a nyilakat, és az állítást olvasd rá.
+
+| minta | a döntő nyilak |
+| --- | --- |
+| Adapter | Client → Target ← Adapter → Adaptee |
+| Observer | a **Subject** tárol és értesít, az Observer `Update`-et kap |
+| Proxy | Client → Subject ← Proxy → RealSubject |
+| Composite | Composite → Component-gyűjtemény |
+
+- **Adapter:** a Targetet az Adapter valósítja meg, az Adaptee nem. Az osztályadapter az Adaptee-ből is származik.
+- **Observer:** új megfigyelőtípushoz egyik meglévő osztályt sem kell módosítani. A lista és az értesítés az ős Subjectben van, nem a ConcreteSubjectben.
+- **Csapda:** a megfordított irány. „Az Adaptee hívja az Adaptert” és „a Subject a megfigyelőből származik” is hamis.
+
+</Card>
+
+<Card id="esemeny-sorai" title="Esemény: melyik négy sor kell?" situation="Egy osztály eseménnyel jelzi, hogy valami történt, és egy adatot is átad. A felsorolt C#-sorok közül melyik négy kell?" freq={9}>
+
+- **Miből látszik:** sok hasonló sor, és „biztonságos elsütés”.
+- **Módszer:** négy sort keress, ebben a sorrendben.
+
+| | jó sor | a hibás párja |
+| --- | --- | --- |
+| típus | `delegate void H(int x);` | `event void E(int x);` |
+| esemény | `public event H E;` | `public event H E(int x);` |
+| vizsgálat | `if (E != null)` | `if (H != null)` |
+| elsütés | `E(x);` | `H(x);` |
+
+- **Fogódzó:** paraméterlista csak a típusnál és a hívásnál van. A vizsgálat és a hívás az **esemény** nevével megy, nem a típuséval.
+- **Teljes kódnál:** hiányzik-e a `delegate` szó, az `event` szó vagy a `null`-vizsgálat? Ha bármelyik hiányzik, a megoldás nem jó.
+- **Csapda:** a `public H E;` lefordul, de nem esemény: kívülről felülírható és elsüthető.
+
+</Card>
+
+<Card id="property-allitasok" title="Property: mi igaz rá?" situation="Állításokat kapsz egy C#-tulajdonságról, vagy csak olvashatóra kell megírni. Melyik változat a jó?" freq={9}>
+
+- **Miből látszik:** `get`, `set`, `value`, egy osztály és egy objektuma a példában.
+- **Módszer:** kezeld mezőként: `k.Speed = 5;` és `int s = k.Speed;`. `SetSpeed(5)` vagy `GetSpeed()` nem jön létre.
+- **Csak olvasható:** hagyd el a `set` ágat.
+
+| | |
+| --- | --- |
+| `{ get { return speed; } }` | jó, ezen át sehonnan sem állítható |
+| `private set` | az osztályon belül állítható |
+| üres vagy kivételt dobó `set` | lefordul az értékadás, ezért rosszabb |
+| kézi `get` mellé `set;` | ebben a tárgyban hibás |
+
+- **Igaz állítások:** a `get` és a `set` láthatósága eltérhet. Az automatikus tulajdonsághoz nem kell mezőt írni, és a számított tulajdonsághoz sem.
+- **Csapda:** a `readonly` mezőre való, nem tulajdonságra. A `set` után nincs zárójel, az új érték neve `value`.
+
+</Card>
+
+<Card id="attributum-delegate" title="Attribútum vagy delegate?" situation="Igaz–hamis állítások között a tulajdonság, az attribútum és a delegate szerepét keverik össze. Hogyan választod szét őket?" freq={8}>
+
+- **Miből látszik:** egy kérdésben mindhárom szerepel, és az állítás csak egy szóban téved.
+- **Módszer:** tedd az állítás mellé a definíciót.
+
+| | |
+| --- | --- |
+| attribútum | deklaratív adat osztályhoz, mezőhöz, metódushoz, jele `[Név]` |
+| delegate | típusos hivatkozás metódusra |
+| tulajdonság | mezőként használt `get` és `set` |
+
+- **Delegate-ről igaz:** a típusát a `delegate` szó vezeti be, változónak `=` jellel is adható érték, lambda is, és paraméterként átadható.
+- **Eseményről igaz:** feliratkozás `+=`, leiratkozás `-=`.
+- **Példa:** „a tulajdonsággal metaadatot csatolunk az osztályhoz”: hamis, az az attribútum.
+- **Csapda:** a `@Név` jelölés a Javáé. Eseményre kívülről az `=` már nem használható, csak a sima delegate-változóra.
+
+</Card>
+
+<Card id="dotnet-allitasok" title=".NET: ki mit fordít, mikor takarít?" situation="Állításokat kapsz a .NET platformról: fordítás, szemétgyűjtés, szerelvények, verziók. Melyik igaz?" freq={9}>
+
+- **Miből látszik:** JIT, IL, CLR, exe és dll, „azonnal felszabadul”.
+- **Módszer:** előbb keresd meg, melyik lépésről szól.
+
+| | |
+| --- | --- |
+| C#-fordító | forráskód → IL, ez kerül a szerelvénybe |
+| JIT, a CLR része | IL → gépi kód, jellemzően futáskor |
+| GC | később, előre nem tudható időpontban |
+| `Dispose` | nem felügyelt erőforrás, azonnal |
+
+- **Szerelvényről igaz:** az exe és a dll is az, egy alkalmazás többől is állhat.
+- **Verzió:** új Major szám esetén inkompatibilitásra kell számítani.
+- **Telepítés:** privátnál a dll az exe mellé kerül. Azonosított szerelvényt több program is használhat, több verzióban is.
+- **Csapda:** a „JIT a C#-kódot fordítja” és az „azonnal felszabadul az utolsó hivatkozás után” hamis. DLL hellnél a **korábban** telepített program romlik el. .NET-re nem csak C#-ban lehet fejleszteni.
+
+</Card>
+
+<Card id="hany-szal-indul" title="Reset-esemény: hány szál indul?" situation="Több szál vár egy AutoResetEvent vagy ManualResetEvent objektumra, és az jelzett lesz. Hány mehet tovább?" freq={8}>
+
+- **Miből látszik:** az állítás a jelzett állapotról és a várakozó szálakról szól.
+- **Módszer:** olvasd el, melyik fajta, utána kövesd az állapotot.
+
+| | Auto | Manual |
+| --- | --- | --- |
+| jelzésre továbbmegy | egy várakozó | mindegyik |
+| utána az állapot | magától nem jelzett | jelzett marad |
+| kikapcsolás | az átengedett szál után | `Reset()` |
+
+- **Közös:** `Set()` jelez, `WaitOne()` vár.
+- **Példa:** 4 szál vár. Egy `Set()` után Auto esetén 3 vár tovább, Manual esetén egy sem, és aki később érkezik, az is átmegy.
+- **Csapda:** a várakozás nem jelez, attól nem lesz jelzett az objektum. Nem kölcsönös kizárásra valók. `UnSet()` művelet nincs, és ezek nem C#-események, tehát `+=` sincs rajtuk.
+
+</Card>
+
+<Card id="szal-vege" title="Szál indulása és vége" situation="Állításokat kapsz arról, hogyan indul egy szál, ki várja meg a végét, és mikor áll le a program. Melyik igaz?" freq={7}>
+
+- **Miből látszik:** `Thread`, `Start`, `Join`, előtér- és háttérszál.
+- **Módszer:** nézd végig a szál életét.
+
+| | |
+| --- | --- |
+| létrehozás | a szálfüggvényt a `Thread` **konstruktora** kapja, delegate-ként |
+| indulás | `Start()`, a szálfüggvény paraméterét adhatod át benne |
+| bevárás | `t.Join()`: a hívó megvárja `t` végét |
+| program vége | amikor az utolsó **előtérszál** is véget ér |
+
+- **Példa:** a főszál végzett, egy előtérszál még 5 másodpercig dolgozik: a program 5 másodpercig fut. Ha háttérszál, azonnal leáll.
+- **Leállítás:** jelzőváltozóval kérd meg a szálat, és várd be. Az `Abort` nem ajánlott.
+- **Csapda:** a folyamat nem várja be a háttérszálakat. Egy új `Thread` alapból előtérszál, a thread pool szálai háttérszálak.
+
+</Card>
+
+<Card id="hianyzo-lock" title="Hiányzik-e a lock, és hol?" situation="Egy osztály műveleteit több szál hívja. Hova kell lock, hogy az osztály szálbiztos legyen, de feleslegesen semmi ne várjon?" freq={7}>
+
+- **Miből látszik:** számozott kódsorok, „szálbiztos”, „minimális zárolás”.
+- **Módszer:**
+  1. Keresd meg a közös, változó adatot.
+  2. Jelöld be **minden** műveletét. Kivétel a magában álló egyszerű írás és olvasás (`bool`, `int`, referencia).
+  3. Ami együtt helyes, az egy blokk: a vizsgálat és a rá épülő módosítás.
+  4. Mindenhol ugyanaz a zárobjektum legyen.
+- **Példa:** `if (!ar.ContainsKey(k)) ar.Add(k, 0);` egészben kerül a blokkba, és a másik műveletben lévő `ar.Remove(k)` köré is kell zár.
+- **Hol ne legyen:** várakozó ciklus köré ne tedd, mert amíg bent van a szál, senki más nem fér az adathoz.
+- **Csapda:** ha csak a módosítás van bent, két szál is átjuthat a vizsgálaton. A közös számláló `++` művelete is ide tartozik.
+
+</Card>
+
+<Card id="statikus-zar" title="Kell-e static a zárobjektum elé?" situation="Egy osztályban zárobjektum védi az adatot. Statikus legyen, vagy objektumonként külön?" freq={7}>
+
+- **Miből látszik:** `static` a zár vagy az adat előtt, több objektum, „célszerű-e eltávolítani?”
+- **Módszer:** nézd meg az **adatot**, és a zár legyen ugyanolyan.
+
+| adat | zár | teendő |
+| --- | --- | --- |
+| statikus | példány | hibás, a zár elé is `static` kell |
+| példány | statikus | jó, de lassú, a `static` elhagyható |
+| egyforma | egyforma | rendben |
+
+- **Miért hibás az első?** Minden objektum a saját zárját fogja, így két objektumon keresztül két szál egyszerre éri el a közös adatot.
+- **Példa:** az összes nyomtató közös lapszámlálóját objektumonkénti zár védi: két nyomtató egyszerre módosíthatja.
+- **Csapda:** a statikus zár példányadatnál is megvalósítja a kizárást. Az állítás, hogy „nem véd, mert statikus”, hamis. Csak feleslegesen várakoztat.
+
+</Card>
+
+<Card id="ket-zar-folosleges" title="Két zár, felesleges zár" situation="Van lock a kódban, mégis gyanús: két külön zárobjektumot használ, vagy olyat véd, amit nem kellene. Mit írsz át?" freq={5}>
+
+- **Miből látszik:** két zárobjektum egy osztályban, vagy `lock` egyetlen jelző beállítása körül.
+- **Módszer:** nézd meg, melyik zár melyik adatot védi.
+- **Két zár, egy adat:** ha az írás az egyik, az olvasás a másik zárat fogja, nem zárják ki egymást. Mindkettő ugyanazt fogja, ehhez elég az egyiket átírni.
+- **Két zár, két független adat:** ez rendben van.
+- **Felesleges `lock`:** egyetlen `bool` vagy `int` egyszerű írása vagy olvasása atomi. A blokk elhagyható, ha sehol nincs rá „vizsgál, majd ír”, és a másik szál friss értéket lát: a jelző `volatile`, vagy az olvasó minden körben belép egy `lock` blokkba.
+- **Mi lehet zárobjektum?** Csak referencia típusú objektum. `int` vagy `double` változóra a fordító hibát ad, kezdőértékkel is.
+- **Csapda:** a `static` nem javítja meg a két különböző zárat. C#-ban `synchronized` kulcsszó nincs.
+
+</Card>
+
+<Card id="melyik-muvelet-atomi" title="Melyik művelethez kell zár?" situation="Egy osztály több egysoros művelete ugyanazt a mezőt használja. Melyik nem maradhat kölcsönös kizárás nélkül?" freq={5}>
+
+- **Miből látszik:** „mely műveleteknél kell kölcsönös kizárás?”, vagy „a `++` szálbiztos”.
+- **Módszer:** bontsd lépésekre. Ha olvas is, és abból ír is, közbevághat egy másik szál.
+
+| `int x`, `long y`, `List<string> l` | kell zár? |
+| --- | --- |
+| `x = n;` vagy `return x;` | önmagában nem, atomi |
+| `x++`, `x *= 2` | igen: olvas, számol, ír |
+| `if (x == 0) x = n;` | igen: vizsgál, majd ír |
+| `l.Remove(s)` | igen, a lista nem szálbiztos |
+| `y` olvasása, írása | igen, 32 biten nem atomi |
+
+- **Zár helyett:** egyetlen számlálóra `Interlocked.Increment` is jó.
+- **Csapda:** attól, hogy egyetlen sor, még nem atomi. A `volatile` csak a friss értéket biztosítja, a `++` attól sem lesz egy lépés.
+
+</Card>
+
+<Card id="dokumentum-nezet-allitasok" title="Dokumentum–Nézet: ki kit értesít?" situation="Állításokat vagy több kódváltozatot kapsz a Dokumentum–Nézet architektúrára. Melyik a jó?" freq={9}>
+
+- **Miből látszik:** dokumentum, nézetek, frissítés, konzisztencia.
+- **Módszer:** kövesd végig egy módosítás útját: nézet → dokumentum → **minden** nézet `Update` → a nézet lekérdezi az adatot.
+- **Kódban négy dolgot keress:**
+  1. a dokumentum **egy** listában tartja a közös típusú nézeteket;
+  2. módosítás után a lista minden elemét értesíti;
+  3. a nézetnek van hivatkozása a dokumentumra;
+  4. a nézet maga kéri el az adatot, nem paraméterben kapja.
+- **Példa:** új grafikonnézet kerül a táblázat mellé. Csak új osztály kell, a dokumentum nem változik.
+- **Csapda:** a nézetek nem egymást értesítik, nincs típusonként külön lista, és nem tárolnak másolatot. A bemenetet a nézet kezeli, Controller nincs. Egy dokumentum nézeteit hangolja össze, nem több dokumentumot.
+
+</Card>
+
+<Card id="ki-vezerel" title="Csővezeték: ki vezérel?" situation="Egy szűrő pszeudokódját látod, vagy forgatókönyvet kell választani egy célhoz. Melyik elem vezérel?" freq={7}>
+
+- **Miből látszik:** `Read`, `Write`, `Run`, `ProcessData`, vagy „jól használja ki a processzormagokat”.
+- **Módszer:** két kérdés elég.
+
+| van ciklus a szűrőben? | mit hív? | ki vezérel? |
+| --- | --- | --- |
+| nincs | a következőt, `Write` | adatforrás |
+| nincs | az előzőt, `Read` | adatnyelő |
+| van | mindkettőt | aktív szűrő |
+
+- **Párhuzamos feldolgozás:** több aktív szűrő, külön szálakon, közöttük pufferelő csövekkel.
+- **Igaz állítások:** forrás és nyelő is van a láncban, a szűrők cserélhetők és kombinálhatók. A hibakezelés nehéz, nem egyszerű.
+- **Csapda:** „passzív szűrő által vezérelt” forgatókönyv nincs. A `Read` láncban a hívás visszafelé megy, az adat mégis a nyelő felé halad.
+
+</Card>
+
+<Card id="retegek-allitasok" title="Hány réteg, és ki kit hívhat?" situation="Egy architektúráról azt kérdezik, melyik réteg van benne, hova kerül az üzleti logika, vagy hívhatja-e egyik réteg a másikat." freq={3}>
+
+- **Miből látszik:** kétrétegű, háromrétegű, Business Logic Layer.
+- **Módszer:** írd fel a rétegeket fentről lefelé, a hívás csak az eggyel lejjebb lévőbe mehet.
+
+| | |
+| --- | --- |
+| kétrétegű | felület → adathozzáférés |
+| háromrétegű | felület → **üzleti logika** → adathozzáférés |
+
+- **Üzleti logika kétrétegűben:** van, csak nem külön rétegben: a kliensben vagy tárolt eljárásokban.
+- **Mit nyersz a harmadikkal?** Egy helyen vannak a szabályok, tesztelhetők, és több felület is használhatja őket. Az ára több kód és munka.
+- **Példa:** a webes és a mobilos felület ugyanazt a kedvezményt számolja: a szabály az üzleti rétegbe kerül.
+- **Csapda:** a kétrétegű architektúrának nincs külön üzleti logikai rétege. A Dokumentum–Nézet nem három réteg, hanem adat és megjelenítés szétválasztása.
+
+</Card>

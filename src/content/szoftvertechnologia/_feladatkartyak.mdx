@@ -1,0 +1,346 @@
+<Card id="kerdes-iranya" title="Mit kér a kérdés: igazat vagy hamisat?" situation="Négy-öt állítás közül kell választani, de hol az igazakat, hol a hamisakat kérik. Hogyan nem csúszol el rajta?" freq={6}>
+
+- **Miből látszik:** a kérdésben IGAZ, HAMIS, HIBÁS vagy NEM szerepel, gyakran nagybetűvel.
+- **Módszer:**
+  1. Húzd alá a kérdezett irányt.
+  2. Minden állítás mellé írj I vagy H betűt, a kérdéstől függetlenül.
+  3. Csak ezután válaszd ki a kérdezett betűket.
+- **Tagadó állításnál** ítéld meg az állító párját, majd fordítsd meg az eredményt. „Nem elég csak tesztelni”: elég-e csak tesztelni? Nem, tehát az állítás igaz.
+- **Példa:** „Melyik NEM agilis jel?” I és H helyett írd mellé: agilis vagy nem agilis, és a nem agilisat jelöld.
+- **Csapda:** a kettős tagadás, és az, hogy az első igaz állításnál megállsz, miközben a hamisat kérik. Nézd meg azt is, hány választ lehet jelölni.
+
+</Card>
+
+<Card id="tulzo-szavak" title="Túlzó szavak az állításban" situation="Az állítás ismerősen hangzik, de van benne egy „minden”, „csak”, „kötelező” vagy „garantáltan”. Elfogadod?" freq={8}>
+
+- **Miből látszik:** mindig, soha, csak, kizárólag, teljesen, nullára, kötelező, elegendő.
+- **Módszer:** keress **egyetlen** ellenpéldát. Ha találsz, az állítás hamis.
+
+| túlzás | ellenpélda |
+| --- | --- |
+| a kockázat nullára csökkenthető | garancia nincs rá |
+| a minőséghez elég a tesztelés | megelőzés is kell |
+| biztonságkritikus projektnél a költség nem számít | ott is korlát |
+| csak a forráskódot kell verziókezelni | terv, teszt, követelmény is |
+| az UML kötelező | egyik modell sem írja elő |
+
+- **Csapda:** a túlzó szó csak gyanús, nem döntő. „A CMMI-ben egy érettségi szinthez az alacsonyabb szintek **minden** folyamatterülete is kell”: ez igaz. A „lehet” és a „segíthet” viszont többnyire igaz állítást jelez.
+
+</Card>
+
+<Card id="agilisben-nem-kell" title="„Agilisban ez nem kell”" situation="Az állítás szerint agilis fejlesztésnél elhagyható a dokumentáció, a tervezés vagy valami hasonló. Igaz lehet?" freq={8}>
+
+- **Miből látszik:** agilis, és mellette „nem szükséges”, „felesleges”, „helyettesíti”.
+- **Módszer:** kérdezd meg, a tevékenység **eltűnik**-e, vagy csak **könnyebb formát** kap. Szinte mindig az utóbbi.
+
+| ez agilisan is van | milyen formában? |
+| --- | --- |
+| követelmény, követhetőség | priorizált user storyk azonosítóval |
+| tervezés, dokumentáció | amennyi hasznos, folyamatosan |
+| becslés, kockázat | story pont, sprintenkénti átnézés |
+| konfigurációkezelés | verziókezelő, automatikus build |
+| teszt és tesztstratégia | végig, a csapaton belül |
+
+- **Példa:** „a feladattábla kiváltja a követhetőséget”: hamis, a kettőnek más a célja.
+- **Csapda:** ami tényleg nem kell: **minden** követelmény teljes rögzítése az elején, és a terv követése mindenáron. A kiáltvány bal oldala fontosabb, de a jobb oldal is értékes.
+
+</Card>
+
+<Card id="agilis-jelek" title="Agilis csapat-e? Jelek" situation="Egy csapat szokásait sorolják fel. Melyik utal agilis működésre, melyik ellene, és melyikből nem derül ki semmi?" freq={7}>
+
+- **Miből látszik:** „mi utal arra, hogy agilis?”, „mi mutatja, hogy nem az?”
+- **Módszer:** három kupacba rakd a jeleket.
+
+| | |
+| --- | --- |
+| **mellette** | gyakori kiadás, sprint, user storyk, burndown, refaktorálás, tesztelő a csapatban, napi kapcsolat az ügyféllel |
+| **ellene** | előre lezárt követelmények, az ügyfél csak átadáskor lát eredményt, felülről kiosztott feladatok, elszigetelt tesztelők |
+| **nem dönt** | UML-ábra, kódolási szabvány, verziókezelő, CMMI-szint, tesztstratégia |
+
+- **Példa:** a csapat minden sprint végén bemutatja az eredményt, és a kész tételeket a Definition of Done alapján fogadja el: agilis jel.
+- **Csapda:** az ismerős szó kevés. A Definition of Done **nem határidő**, hanem a kész állapot feltétele. Az iteráció önmagában nem agilis, a RUP is iteratív.
+
+</Card>
+
+<Card id="szekvencialis-jelek" title="Egymás után vagy körökben?" situation="Leírják, hogyan dolgozik egy csapat, vagy megneveznek egy modellt. Szekvenciális a fejlesztés vagy iteratív?" freq={6}>
+
+- **Miből látszik:** fázisok, kódolás kezdete, tesztelés ideje, követelmények csoportjai.
+- **Módszer:** egy kérdés dönt: visszatérnek-e ugyanahhoz a tevékenységhez **új körben**, terv szerint?
+
+| szekvenciális | iteratív vagy inkrementális |
+| --- | --- |
+| a kódolás a **teljes** terv lezárása után indul | a követelmények egy csoportja készül el körönként |
+| a teszt a végén jön | minden körben van teszt |
+| vízesés, V-modell | RUP, Scrum, spirál |
+
+- **Miért jó iterálni?** Hamarabb jön visszajelzés, a kockázatos részt előre lehet venni.
+- **Példa:** „a tíz modult háromhavonta, kettesével adjuk át”: inkrementális.
+- **Csapda:** egy körön belül is a terv után kódolnak, ettől még iteratív. A V-modellben a teszt **tervezése** korán elkezdődik, a modell mégis szekvenciális.
+
+</Card>
+
+<Card id="funkcionalis-besorolas" title="Besorolás: funkcionális vagy nem?" situation="Követelménymondatokat kapsz, és ki kell válogatni a funkcionálisakat vagy a nemfunkcionálisakat. Mi dönt?" freq={7}>
+
+- **Miből látszik:** „az alábbiak közül melyik nemfunkcionális?”
+- **Módszer:** tedd fel sorban a kérdéseket.
+  1. Megmondja, **mit tesz** a rendszer egy bemenetre, eseményre, szabály szerint? Funkcionális.
+  2. Azt mondja meg, **milyen gyorsan**, hány embernek, milyen környezetben, mikor elérhetően, mennyi betanulással? Nemfunkcionális.
+
+| mondat | típus |
+| --- | --- |
+| lejárt jeggyel a kapu nem nyílik ki | funkcionális |
+| a kapu 1 másodpercen belül válaszol | nemfunkcionális |
+| egy jegy legfeljebb ötször használható | funkcionális |
+| legfeljebb ezer kapu csatlakozhat | nemfunkcionális |
+
+- **Csapda:** a szám nem dönt. Az üzleti szabályban lévő korlát funkcionális, a terhelésre vonatkozó nem az. A jogosultság szabálya biztonsági eredetű, de funkcionális.
+
+</Card>
+
+<Card id="kell-kellene-lehet" title="Kell, kellene, lehet" situation="Egy követelménymondatról kell megmondani, mennyire kötelező, vagy mi hiányzik belőle. Mit nézel meg?" freq={2}>
+
+- **Miből látszik:** MUST, SHALL, SHOULD, MAY, vagy „melyik jó követelmény?”
+- **Módszer:** előbb a segédige, utána az ismérvek.
+
+| | |
+| --- | --- |
+| **kell** (MUST, SHALL) | kötelező, nélküle nem felel meg |
+| **kellene** (SHOULD) | ajánlott, indokolt esetben eltérhetünk tőle |
+| **lehet** (MAY) | választható |
+
+- **Négy ismérv:** azonosítható, egyértelmű, ellenőrizhető, nem mond ellent másiknak.
+- **Példa:** „a mentés legyen gyors”: nem ellenőrizhető. Jobb: „a mentés 100 egyidejű felhasználónál legfeljebb 2 másodpercig tart”.
+- **Azonosító:** ezzel köthető össze a tervvel, a kóddal és a teszttel, akár kódbeli megjegyzésben.
+- **Csapda:** a SHOULD nem kötelező, de nem is szabadon elhagyható: az eltérést mérlegelni kell.
+
+</Card>
+
+<Card id="esettanulmany" title="Esettanulmány: igaz, hamis, nem tudni" situation="Egy cég vagy projekt rövid leírását kapod, utána állításokat. Melyik következik a szövegből?" freq={2}>
+
+- **Miből látszik:** hosszabb történet, és „a leírás alapján” kérdez.
+- **Módszer:** minden állításhoz keresd meg a mondatot, amelyik eldönti.
+  1. Van mondat, amely önmagában vagy tanult szabállyal alátámasztja: igaz.
+  2. Van mondat vagy tanult szabály, amely kizárja: hamis.
+  3. Egyik sincs: nem dönthető el.
+- **Mit gyűjts ki először?** Fejlesztési modell, csapat felépítése, mérések, tesztelés, szabvány vagy szint.
+- **Példa:** „a csapat minden kiadás után megméri a hibaszámot.” Van mérés: igaz. „A cég 4-es érettségi szintű”: nem dönthető el, egy mérésből nem derül ki.
+- **Csapda:** a saját tapasztalatoddal ne egészítsd ki a szöveget. Ha nincs „nem dönthető el” válasz, azt jelöld, ami a szövegből **közvetlenül** következik.
+
+</Card>
+
+<Card id="cmmi-parositas" title="CMMI: melyik szinten jelenik meg?" situation="Egy tevékenységhez kell megadni az érettségi szintet, vagy a hibás párosítást kell megtalálni. Hogyan?" freq={7}>
+
+- **Miből látszik:** tevékenység és szám egymás mellett.
+- **Módszer:** kérdezd meg, mire való a tevékenység.
+
+| mire való? | szint |
+| --- | --- |
+| egy **projekt** kézben tartása: terv, követés, követelmények változása, konfiguráció, mérés, minőségbiztosítás, beszállító | 2 |
+| **mérnöki munka**: követelmények kidolgozása, tervezés, integráció, verifikáció, validáció | 3 |
+| **szervezeti** közös folyamat, képzés, kockázat, döntéselemzés | 3 |
+| statisztikai irányítás | 4 |
+| hibaokok megszüntetése, folyamatos javítás | 5 |
+
+- **Példa:** „a követelmények változásának és követhetőségének kezelése”: REQM, 2. szint.
+- **Csapda:** három pár csúszik el gyakran. Követelmény**menedzsment** 2, **fejlesztés** 3. Mérés 2, **statisztikai** irányítás 4. Projekttervezés 2, szoftver**tervezés** 3. A kockázat 3, pedig projektfeladatnak látszik.
+
+</Card>
+
+<Card id="cmmi-ceg-szintje" title="Mit jelent, hogy a cég 2-es vagy 3-as?" situation="A cégről tudod az érettségi szintjét, vagy leírják a működését. Mi következik belőle biztosan?" freq={7}>
+
+- **Miből látszik:** „egy CMMI 3-as cégnél…”, „melyik szintre utal?”
+- **Módszer:** keresd, meddig terjed a szabályozás.
+
+| | |
+| --- | --- |
+| egyéneken múlik a siker | 1 |
+| projektenként tervezett, projektenként eltérhet | 2 |
+| közös szervezeti folyamat, ebből szabják testre | 3 |
+| számszerű célok, statisztika | 4 |
+| mérés alapján folyamatosan javul | 5 |
+
+- **Biztosan igaz:** a 3-as cég a 2-es szint minden területét is teljesíti. A 2-eshez a szoftvertervezés és a tesztelés még nem tartozik.
+- **Nem következik:** milyen életciklust vagy eszközt használ, van-e ISO 9001-tanúsítványa vagy vizsgázott tesztelője.
+- **Példa:** „minden csapat a közös folyamatból indul, és a saját projektjéhez igazítja”: 3.
+- **Csapda:** a közös folyamat nem jelent egyforma projekteket. Egyik szakterületen sincs kötelező szint.
+
+</Card>
+
+<Card id="cmmi-vagy-spice" title="CMMI vagy SPICE?" situation="Az állítás érettségről, képességről vagy szintek számáról szól. Melyik modellre igaz?" freq={6}>
+
+- **Miből látszik:** szakaszos, folytonos, képességi vagy érettségi szint, ISO/IEC 15504.
+- **Módszer:** két kérdés: **mit** értékel, és **meddig** megy a skála?
+
+| | mit értékel? | skála |
+| --- | --- | --- |
+| CMMI szakaszos | a szervezetet | érettség 1–5 |
+| CMMI folytonos | egy folyamatterületet | képesség 0–3 |
+| SPICE | egy kiválasztott folyamatot | képesség 0–5 |
+
+- **SPICE-ra igaz:** folytonos, az ISO/IEC 12207 folyamataihoz mér, hat szintje van, eredménye képességprofil, agilisan és RUP-pal is teljesíthető.
+- **Példa:** „a cég SPICE szerint 3-as érettségű”: hamis, a SPICE a folyamatait értékeli.
+- **Csapda:** a CMMI-DEV 1.3-ban nincs 4-es és 5-ös **képességi** szint, érettségi viszont van. A SPICE-eredmény nem váltható át CMMI-szintre, és nem az ISO 9001-hez mér.
+
+</Card>
+
+<Card id="melyik-szabvany" title="Melyik szabvány miről szól?" situation="Egy szabvány számát és egy állítást kapsz: terméket, folyamatot vagy szervezetet értékel? Hogyan döntöd el?" freq={7}>
+
+- **Miből látszik:** számok: 9001, 12207, 15504, 25000.
+- **Módszer:** kösd a számot egyetlen szóhoz, utána ellenőrizd az állítást.
+
+| | |
+| --- | --- |
+| ISO 9001 | **minőségirányítás**, bármely ágazat |
+| ISO/IEC 12207 | szoftver-**életciklus** folyamatai |
+| ISO/IEC 15504 | folyamatok **képessége** (SPICE) |
+| ISO/IEC 25000 | szoftver**termék** minősége |
+| ISO/IEC 29110 | **nagyon kis** cégek (≤ 25 fő) |
+| TMMi | **tesztelési** folyamat érettsége |
+
+- **Példa:** „az ISO/IEC 25000 a fejlesztési folyamatot értékeli”: hamis, az a termékről szól.
+- **Csapda:** a folyamat- és a termékszabvány felcserélése. A 12207 életciklusmodellt nem ír elő.
+
+</Card>
+
+<Card id="iso-9001-allitasok" title="ISO 9001: mi igaz rá?" situation="Állításokat kapsz az ISO 9001 szabványról: kire vonatkozik, mit tanúsít, mire épül. Melyik igaz?" freq={5}>
+
+- **Miből látszik:** 9001, tanúsítvány, audit, minőségirányítás.
+- **Módszer:** cseréld ki a szabványt erre a mondatra: „a szervezet úgy dolgozik, ahogy a minőségirányítási rendszere leírja, és ez megfelel a követelményeknek.” Ami a termékről vagy a kódról szól, az gyanús.
+
+| igaz | hamis |
+| --- | --- |
+| bármilyen szervezet használhatja | csak szoftvercégeknek szól |
+| a vevői elégedettség központi | a termék hibátlanságát tanúsítja |
+| folyamatszemléletű, folyamatos fejlesztést kér | a forráskódot vizsgálja |
+| agilis cég is megfelelhet neki | vízesésmodellt ír elő |
+
+- **Példa:** „a tanúsítvánnyal rendelkező cég CMMI 3-as”: hamis, a kettő más követelményrendszer, de együtt is használható.
+- **Csapda:** a tanúsítvány nem garantálja a termék minőségét, csak a szervezet működésére vonatkozik.
+
+</Card>
+
+<Card id="doboz-felismerese" title="Fekete vagy fehér doboz?" situation="Egy tesztelési technikát vagy tesztesetet írnak le. Melyik csoportba tartozik, és mire épül?" freq={8}>
+
+- **Miből látszik:** technika neve, vagy az, hogy miből készült a teszt.
+- **Módszer:** kérdezd meg, **kell-e hozzá látni a kódot**.
+
+| nem kell: fekete | kell: fehér |
+| --- | --- |
+| ekvivalenciaosztály, határérték | utasítás- és döntési lefedettség |
+| döntési tábla, állapotátmenet | feltétel- és útlefedettség |
+| használati eset | adatfolyam |
+| alapja a specifikáció, szemlélete **függvény** | alapja a kód szerkezete, szemlélete **gráf** |
+
+- **Példa:** „18 éven aluliak nem léphetnek be”: a 17 és a 18 a két határérték, fekete doboz. „Fusson le a hibaág is”: fehér doboz.
+- **Csapda:** mindkettő **dinamikus**, tehát futtatni kell a programot. A kódszemle nem fehér doboz, hanem statikus vizsgálat. A fekete doboz a nem kért, extra kódot könnyen kihagyja.
+
+</Card>
+
+<Card id="statikus-vagy-dinamikus" title="Statikus vagy dinamikus?" situation="Ellenőrzési módszereket sorolnak fel, vagy azt kérdezik, mire jó a statikus tesztelés. Mi dönt?" freq={7}>
+
+- **Miből látszik:** szemle, átvizsgálás, statikus elemzés, egységteszt, terheléses teszt.
+- **Módszer:** egy kérdés dönt: **fut-e** a vizsgált program?
+
+| nem fut: statikus | fut: dinamikus |
+| --- | --- |
+| inspekció, páros szemle | egység- és integrációs teszt |
+| követelmény átnézése | terheléses teszt |
+| elemzőeszköz a kódon | teszt a specifikációból |
+
+- **Mikor?** Statikus a kódolás **előtt és után** is. Dinamikus csak futtatható program esetén.
+- **Mit talál?** A statikus magát a hibát, a dinamikus a hibás működést.
+- **Példa:** a forráskódot egy eszköz futtatás nélkül átnézi, és nem használt változót jelez: statikus.
+- **Csapda:** a tesztesetek írása követelményből nem statikus tesztelés. Az elemzőeszköz jelzése lehet téves riasztás, és ha nem jelez, az sem bizonyít hibamentességet.
+
+</Card>
+
+<Card id="minoseg-allitasok" title="Minőség: mi igaz rá?" situation="Állításokat kapsz a szoftver minőségéről: mi hat rá, hogyan mérhető, mi biztosítja. Melyik igaz?" freq={6}>
+
+- **Miből látszik:** minőségbiztosítás, minőségi modell, metrika, „csak teszteléssel”.
+- **Módszer:** döntsd el, a **termékről** vagy a **folyamatról** szól, utána keresd a túlzást.
+
+| | |
+| --- | --- |
+| minőségbiztosítás | a folyamatra figyel, megelőz |
+| minőségellenőrzés | a terméket vizsgálja, hibát tár fel |
+| minőségi modell | jellemzőkre bontja a minőséget |
+
+- **Igaz:** a követelményektől a karbantartásig minden tevékenység hat rá. Más jellemző fontos egy játéknál és egy szívritmus-szabályozónál. Változhat az idővel, és attól is függ, ki értékeli.
+- **Hamis:** elég hozzá a tesztelés. Csak a kódoláson múlik. Egyetlen szám minden szoftverre megadja.
+- **Példa:** „új oktatást szervezünk a hibák megelőzésére”: minőségbiztosítás.
+- **Csapda:** a jó folyamat segít, de nem garantálja a jó terméket.
+
+</Card>
+
+<Card id="kockazat-allitasok" title="Kockázat: mit lehet elérni vele?" situation="Állításokat kapsz a kockázatkezelésről, vagy egy intézkedésről kell megmondani, melyik stratégia. Hogyan?" freq={8}>
+
+- **Miből látszik:** kockázat, tartalék, elkerülés, csökkentés, „megszüntethető”.
+- **Módszer:** nézd meg, az intézkedés mire hat.
+
+| mire hat? | stratégia |
+| --- | --- |
+| az okát veszi el | elkerülés |
+| a valószínűséget vagy a hatást csökkenti | csökkentés |
+| ha bekövetkezik, mit teszünk | vészhelyzeti terv |
+| más viseli a kárt | áthárítás |
+| tudatosan vállaljuk, tartalékkal | elfogadás |
+
+- **Rangsor:** valószínűség · veszteség. Például $0{,}2 \cdot 30 = 6$ nap.
+- **Igaz:** a projekt végéig ismételni kell, agilis csapatnál is. Az iterációk is csökkentik a kockázatot.
+- **Csapda:** nullára garantáltan egyik stratégia sem viszi. Ritka, de katasztrofális kockázatot akkor is kezelj, ha a szorzat kicsi.
+
+</Card>
+
+<Card id="uml-tervezes-kotelezo" title="UML és tervezés: kötelező-e?" situation="Az állítás szerint egy ábra, egy terv vagy egy stílus használata kötelező. Melyik állítás állja meg a helyét?" freq={6}>
+
+- **Miből látszik:** UML, V-modell, statikus és dinamikus nézet, architektúrastílus.
+- **Módszer:** válaszd szét a **tevékenységet** és a **jelölést**. Tervezni kell, de hogy milyen jelöléssel, az választás.
+
+| igaz | hamis |
+| --- | --- |
+| a szerkezetet és a viselkedést is le kell írni | a viselkedés csak UML-lel írható le |
+| az UML jelölés, bármely folyamatban használható | az UML előír egy módszert |
+| több alternatívát kell megvizsgálni | mindig kötelező egy ismert stílus |
+| a köztes tervváltozatot is meg kell őrizni | elég a végleges terv |
+
+- **Felületnél** elv a felhasználói sokféleség, a tanulhatóság, a konzisztencia és a minimális meglepetés.
+- **Csapda:** a rövid válaszidő nem felülettervezési elv, hanem teljesítménykövetelmény. A kohézió és a csatolás a belső szerkezetről szól.
+
+</Card>
+
+<Card id="uml-ket-tagmondat" title="UML-ábra: két tagmondat és az „ezért”" situation="Osztálydiagram mellett „P, ezért Q” alakú állítást kapsz. Igaz-e P, igaz-e Q, és tényleg P miatt igaz-e Q?" freq={2}>
+
+- **Miből látszik:** „ezért” vagy „mert” az állítás közepén. „Mert” esetén a második tagmondat az indok (P).
+- **Módszer:**
+  1. Takard le Q-t, és döntsd el P-t az ábráról.
+  2. Takard le P-t, és döntsd el Q-t.
+  3. Csak ha **mindkettő igaz**, akkor nézd meg, P indokolja-e Q-t.
+- **Szabályok, amelyek dönteni szoktak:**
+  - az általánosítás nem asszociáció, nincs száma és iránya;
+  - az asszociáció öröklődik, a számaival együtt;
+  - `#` tagot az ős nem ér el a leszármazottban;
+  - ahol az ős a paraméter típusa, oda a leszármazott is átadható.
+- **Példa:** „a Kutya az Állatból származik, ezért van gazdája”, és az Állat–Gazda vonal Gazda felőli végén 1 áll: mindkettő igaz, és az öröklés indokolja.
+- **Csapda:** két igaz tagmondat még nem jelent helyes következtetést.
+
+</Card>
+
+<Card id="lefedettseg-szamolas" title="Lefedettség: számold ki" situation="Rövid kódot és egy-két tesztet kapsz. Hány százalék az utasítás- és a döntési lefedettség?" freq={1}>
+
+- **Miből látszik:** kód, konkrét bemenetek, százalék.
+- **Módszer:**
+  1. **Nevezők:** az utasítások száma, illetve kétirányú döntésenként két kimenet.
+  2. Pipáld, ami a teszteken lefutott, mindent egyszer, és oszd el a nevezővel.
+- **Példa:**
+
+```java
+s = 0;
+if (a > 0) s = 1;
+if (b > 0) s = s + 2;
+```
+
+Az $a=1$, $b=1$ teszttel minden utasítás lefut: 100%. A négy döntési kimenetből kettő volt: 50%. Az $a=0$, $b=0$ teszttel együtt ez is 100%.
+
+- **Csapda:** a hiányzó `else` is kimenet, és a ciklusfeltétel is döntés. A kimeneteket összeadjuk. Nézd meg, utasításnak számít-e maga az `if` sor.
+
+</Card>

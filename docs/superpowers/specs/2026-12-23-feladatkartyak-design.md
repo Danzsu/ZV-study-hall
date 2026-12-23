@@ -48,11 +48,11 @@ A kiválasztott változat: [kattintható minta](https://claude.ai/artifact/HcREp
 - A kezdőlap nagy dobozában a bevezető szöveg alatt **Memókártyák** gomb visz a `/memokartyak/` oldalra.
 - A pakliválasztón a kártyaszám a cím alá kerül („22 elmélet, 20 feladat”), így nem csúszik össze a címmel. A háttér csillagai kikerülik a szöveget, az „Algel + BSZ2” egy sorban marad. A „legfeljebb 18 kártya” mondat megszűnik.
 
-## A 84 kártya
+## A 87 kártya
 
 Alapja a 2022–2026-os kilenc sor (nyolc éles és a 2026. januári próbavizsga).
 
-### Algel + BSZ2 (24)
+### Algel + BSZ2 (27)
 
 Zárójelben: hány sorban volt ilyen kérdés.
 
@@ -80,6 +80,9 @@ Zárójelben: hány sorban volt ilyen kérdés.
 22. P-beli vagy NP-teljes probléma álruhában. (4)
 23. Karp-redukció két konkrét probléma között: melyik irány igaz? (6)
 24. Karp-redukció X, Y, Z betűkkel: mi következik biztosan? (3)
+25. Bináris keresés: hányadik összehasonlításra találja meg? (1)
+26. Rendezett tömb, egy elem megváltozott: melyik rendezés segít? (1)
+27. Topologikus sorrend felismerése. (1)
 
 ### Adatbázisok (20)
 
@@ -108,51 +111,53 @@ Zárójelben: hány sorban volt ilyen kérdés.
 
 ### Szoftvertechnikák (20)
 
-A ★ legalább öt sorban szereplő típus. A pontos számot a kártyák írásakor soronként visszakeresve kapják, ugyanígy a következő tárgynál.
+Zárójelben: hány sorban volt ilyen kérdés.
 
-1. Minta leírásból: Strategy vagy Observer?★
-2. Minta leírásból: Proxy vagy Adapter?★
-3. Minta leírásból: Abstract Factory vagy Factory Method?★
-4. Minta leírásból: Memento
-5. Minta leírásból: Composite
-6. Minta felismerése kódból
-7. Szereplők a mintában: ki kit ismer?★
-8. Esemény négy sora: melyik sor hova kerül?★
-9. Property: mi igaz rá, és mikor csak olvasható?★
-10. Attribútum: mire való, és hogyan írjuk le?★
-11. .NET igaz–hamis: JIT, IL, szerelvény, szemétgyűjtés★
-12. Auto- vagy ManualResetEvent: hány szál indul tovább?★
-13. Előtér- és háttérszál, `Join`: mikor ér véget a program?
-14. Hiányzik-e a `lock`, és hova kerüljön?★
-15. Statikus vagy példányszintű zárobjektum?★
-16. Két különböző zárobjektum és a fölösleges `lock`
-17. Melyik művelet igényel kölcsönös kizárást?
-18. Dokumentum–Nézet: igaz–hamis állítások és a hiányzó hívás★
-19. Csővezeték: ki vezérel, melyik szűrő aktív?★
-20. Rétegek: ki kit hívhat, és mit nyerünk vele?
+1. Minta leírásból: Strategy vagy Observer? (6)
+2. Minta leírásból: Proxy vagy Adapter? (8)
+3. Minta leírásból: Abstract Factory vagy Factory Method? (5)
+4. Minta leírásból: Memento (5)
+5. Minta leírásból: Composite (5)
+6. Minta felismerése kódból (4)
+7. Szereplők a mintában: ki kit ismer? (7)
+8. Esemény négy sora: melyik sor hova kerül? (9)
+9. Property: mi igaz rá, és mikor csak olvasható? (9)
+10. Attribútum, delegate vagy tulajdonság: melyik mire való? (8)
+11. .NET igaz–hamis: JIT, IL, szerelvény, szemétgyűjtés (9)
+12. Auto- vagy ManualResetEvent: hány szál indul tovább? (8)
+13. Előtér- és háttérszál, `Join`: mikor ér véget a program? (7)
+14. Hiányzik-e a `lock`, és hova kerüljön? (7)
+15. Statikus vagy példányszintű zárobjektum? (7)
+16. Két különböző zárobjektum és a fölösleges `lock` (5)
+17. Melyik művelet igényel kölcsönös kizárást? (5)
+18. Dokumentum–Nézet: igaz–hamis állítások és a hiányzó hívás (9)
+19. Csővezeték: ki vezérel, melyik szűrő aktív? (7)
+20. Rétegek: ki kit hívhat, és mit nyerünk vele? (3)
 
 ### Szoftvertechnológia (20)
 
-1. Olvasd el a kérdés irányát: IGAZ, HAMIS, HIBÁS, NEM★
-2. Túlzó szavak: „minden”, „csak”, „kötelező”, „nullára”★
-3. „Agilisben ez nem kell”★
-4. Mi utal agilis működésre, és mi nem dönt el semmit?★
-5. Szekvenciális vagy iteratív fejlesztés?★
-6. Funkcionális vagy nemfunkcionális követelmény?★
-7. Jó követelmény-e, és mit jelent a „kell”, a „kellene” és a „lehet”?
-8. Esettanulmány: igaz, hamis vagy nem dönthető el?
-9. CMMI-folyamat és érettségi szint párosítása★
-10. Mit jelent a 2-es és mit a 3-as szint a cégnél?★
-11. CMMI vagy SPICE: lépcsős, folytonos, hány szint?★
-12. Melyik szabvány miről szól: cég, termék vagy folyamat?★
-13. ISO 9001-állítások
-14. Fekete vagy fehér doboz?★
-15. Statikus vagy dinamikus tesztelés?
-16. Minőség: állítások a mérésről és a tesztelésről★
-17. Kockázatkezelés: mit lehet elérni vele?★
-18. UML és tervezés: mi kötelező, és mi nem?★
-19. UML-ábrából állítás: két tagmondat és a következtetés
-20. Utasítás- és döntéslefedettség kiszámolása
+Zárójelben: hány sorban volt ilyen kérdés.
+
+1. Olvasd el a kérdés irányát: IGAZ, HAMIS, HIBÁS, NEM (6)
+2. Túlzó szavak: „minden”, „csak”, „kötelező”, „nullára” (8)
+3. „Agilisben ez nem kell” (8)
+4. Mi utal agilis működésre, és mi nem dönt el semmit? (7)
+5. Szekvenciális vagy iteratív fejlesztés? (6)
+6. Funkcionális vagy nemfunkcionális követelmény? (7)
+7. Jó követelmény-e, és mit jelent a „kell”, a „kellene” és a „lehet”? (2)
+8. Esettanulmány: igaz, hamis vagy nem dönthető el? (2)
+9. CMMI-folyamat és érettségi szint párosítása (7)
+10. Mit jelent a 2-es és mit a 3-as szint a cégnél? (7)
+11. CMMI vagy SPICE: lépcsős, folytonos, hány szint? (6)
+12. Melyik szabvány miről szól: cég, termék vagy folyamat? (7)
+13. ISO 9001-állítások (5)
+14. Fekete vagy fehér doboz? (8)
+15. Statikus vagy dinamikus tesztelés? (7)
+16. Minőség: állítások a mérésről és a tesztelésről (6)
+17. Kockázatkezelés: mit lehet elérni vele? (8)
+18. UML és tervezés: mi kötelező, és mi nem? (6)
+19. UML-ábrából állítás: két tagmondat és a következtetés (2)
+20. Utasítás- és döntéslefedettség kiszámolása (1)
 
 Néhány vizsgamegoldás ellentmond a jegyzetnek (például a „legalacsonyabb normálforma” egyik 2023-as válasza). Ilyen állítás csak akkor kerül kártyára, ha a jegyzet alapján ellenőrizhető.
 
@@ -190,5 +195,4 @@ Minden lépés külön PR.
 
 1. Menü, kezdőlapi gomb, pakliválasztó javításai, Algel + BSZ2 24 kártyája.
 2. Adatbázisok.
-3. Szoftvertechnikák.
-4. Szoftvertechnológia.
+3. Szoftvertechnikák, Szoftvertechnológia és három további Algel-kártya.
